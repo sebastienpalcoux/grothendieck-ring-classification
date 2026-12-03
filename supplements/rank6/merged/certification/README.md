@@ -50,3 +50,7 @@ See the [chapter review](round_d/MATHEMATICAL_REVIEW.md), [release replay](round
 ## Round e
 
 See the [chapter review](round_e/MATHEMATICAL_REVIEW.md), [release replay](round_e/release/SUMMARY.json), [simple-dimension verifier](round_e/verify_incidence.py) and [output on all 61 tensors](round_e/incidence.json). The edition-d document identities, audit and manifest are under `editions/20261203d/`.
+
+## Round f
+
+The [verification guide](round_f/README.md) and [chapter review](round_f/MATHEMATICAL_REVIEW.md) describe the exact checks and their scope. The [census coverage](round_f/coverage.json) combines the new tests with the remaining historical certificates. The [29-task release](round_f/release/SUMMARY.json) and [dense four-prime reconstruction](round_f/dense.json) were repeated. The [edition-e documents](editions/20261203e/) preserve the earlier identities, audit, manifest and revision letter.

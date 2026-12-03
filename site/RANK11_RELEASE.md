@@ -6,12 +6,11 @@ Its 182 source-bound ledger entries give 155 general complex exclusions and
 original basis order and both tensor hashes are unchanged.
 
 The current paper is `publications/rank11/paper/rank11.pdf` and its self-contained
-TeX source. `data/current_publication_revision.json` selects the current PDFs
-for ranks 2–11, binds the two new high-rank ledgers and lists all seven open cases.
-The earlier `current_document_revision.json` and eight-paper page inventory
-remain frozen inputs to the historical rank-two through rank-eight proof
-archives. The current ten-paper inventory is
-`data/current_manuscript_page_counts.json`.
+TeX source. The [current publication manifest](../data/current_publication_revision.json)
+covers ranks 2–12 and lists the three open cases. The
+[page inventory](../data/current_manuscript_page_counts.json) lists the eleven current
+classification manuscripts. Older inventories and their receipts are retained
+with the corresponding publication stages.
 
 Run additive builders last when rebuilding older snapshots, because the
 historical tensor exporter prunes files outside its original inventory:

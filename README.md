@@ -2,8 +2,8 @@
 
 ## Grothendieck rings of complex fusion categories: rank 6
 
-**3 December 2026 · merged working edition 20261203e.**
-The [591-page book](manuscripts/rank6.pdf) combines sphericality, the unrestricted classification of **61 based rings**, and the categorical constructions in one self-contained source. It includes the exact unitary construction of **C5+40**. The sharp bounds are **μ ≤ 40** and **FPdim ≤ 810 + 360√5**, obtained from the completed classification.
+**4 December 2026 · merged working edition 20261204f.**
+The [583-page book](manuscripts/rank6.pdf) combines sphericality, the unrestricted classification of **61 based rings**, and the categorical constructions in one self-contained source. It includes the exact unitary construction of **C5+40**. The sharp bounds are **μ ≤ 40** and **FPdim ≤ 810 + 360√5**, obtained from the completed classification.
 
 [Single-file TeX](manuscripts/rank6.tex) · [Reading guide](manuscripts/rank6/README.md) · [Census, code and certification](supplements/rank6/merged/README.md)
 
@@ -20,7 +20,7 @@ Five independently readable volumes classify the based rings without assuming a 
 | 3 | [PDF](manuscripts/rank3.pdf) | [TeX](manuscripts/rank3.tex) | 10 | Computer-free; 5 based rings |
 | 4 | [PDF](manuscripts/rank4.pdf) | [TeX](manuscripts/rank4.tex) | 50 | Computer-assisted spherical descent; 15 based rings |
 | 5 | [PDF](manuscripts/rank5.pdf) | [TeX](manuscripts/rank5.tex) | 72 | Sphericality and Galois pseudo-unitarity; 17 based rings |
-| 6 | [PDF](manuscripts/rank6.pdf) | [TeX](manuscripts/rank6.tex) | 591 | Computer-assisted sphericality and classification; 61 based rings |
+| 6 | [PDF](manuscripts/rank6.pdf) | [TeX](manuscripts/rank6.tex) | 583 | Computer-assisted sphericality and classification; 61 based rings |
 
 [Series submission sources and revision letters](manuscripts/hexagon/README.md) ·
 [Rank-four proof and exact replay](manuscripts/rank4/README.md).
@@ -32,7 +32,7 @@ The rank-five paper proves the sharp bounds **μ ≤ 4** and
 [Exact structural and classification replay](supplements/rank5/sharp/README.md).
 
 <!-- current-frontier -->
-**Current classification · 3 December 2026.** The merged rank-six book constructs R6_4_155 and R6_8_1660 and, as a Morita-theoretic consequence, R8_3_941. **Three cases remain unresolved in the repository's stated census ranges:** R8_3_928, R8_3_1154 and R9_2_137. The earlier R8_3_1768 general exclusion and all recorded restrictions on the remaining cases are retained. [Current realization overlay](data/rank6_merged_revision.json) · [Construction proofs and exact checks](supplements/rank6/merged/README.md).
+**Current classification · 4 December 2026.** The merged rank-six book constructs R6_4_155 and R6_8_1660 and, as a Morita-theoretic consequence, R8_3_941. **Three cases remain unresolved in the repository's stated census ranges:** R8_3_928, R8_3_1154 and R9_2_137. The earlier R8_3_1768 general exclusion and all recorded restrictions on the remaining cases are retained. [Current realization overlay](data/rank6_merged_revision.json) · [Construction proofs and exact checks](supplements/rank6/merged/README.md).
 <!-- /current-frontier -->
 
 **Which low-rank fusion rings admit fusion categories over ℂ?**

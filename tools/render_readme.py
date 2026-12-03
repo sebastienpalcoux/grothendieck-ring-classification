@@ -17,7 +17,8 @@ args=parser.parse_args()
 successor=ROOT/'data/rank6_merged_revision.json'
 if successor.is_file() and json.loads(successor.read_text()).get('schema')=='rank6-merged-publication/v1':
     import sys,hashlib
-    receipt=json.loads((ROOT/'data/manuscript_editions/2026-12-03/status_receipt.json').read_text())
+    edition_date=json.loads(successor.read_text())['date']
+    receipt=json.loads((ROOT/'data/manuscript_editions'/edition_date/'status_receipt.json').read_text())
     for name in ('README.md','docs/PROJECT_GUIDE.md'):
         source=ROOT/name
         if args.check and hashlib.sha256(source.read_bytes()).hexdigest()!=receipt['files'][name]['after_sha256']:

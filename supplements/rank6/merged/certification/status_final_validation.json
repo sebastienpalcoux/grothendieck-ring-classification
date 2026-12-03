@@ -1,7 +1,7 @@
 {
   "schema": "rank6-review-validation/v3",
-  "date": "2026-12-03",
-  "revision": "20261203e",
+  "date": "2026-12-04",
+  "revision": "20261204f",
   "status": "PASS",
   "rank6_models": 61,
   "rank6_census": {
@@ -23,24 +23,31 @@
   "canonical_documents_bound": true,
   "canonical_documents": {
     "manuscripts/rank6.tex": {
-      "sha256": "a733922d278e2bf493cb0bceca6ec03780540821f2d093ef7b0cdeccf01dc69e",
-      "bytes": 2269758
+      "sha256": "fb218449b6ca314bba8e11f5ef573f1295ec28e3a7745624bb9eea3ed0951d5f",
+      "bytes": 2238585
     },
     "manuscripts/rank6.pdf": {
-      "sha256": "168ce5bed0ac591368ca5ee2104605f58fcd791822efd7e081fe67062f3bcc51",
-      "bytes": 4408496
+      "sha256": "5d60da1f1843502adee898160e9e272a0e27a1c64f00a1c6d3ac18ee2ceb7fcd",
+      "bytes": 4359902
     },
     "manuscripts/hexagon/hexagon-rank-6-source.zip": {
-      "sha256": "d9cd2e9312b470fdd0bdd545dc10ee6fe3b2e11c64199c5bae42c80f0773d803",
-      "bytes": 753690
+      "sha256": "4d397902f279de2541ae803d8b0b9bc80e52219b8432a918c9346558f3b6e157",
+      "bytes": 744109
     }
   },
-  "report": "round_e/MATHEMATICAL_REVIEW.md",
+  "report": "round_f/MATHEMATICAL_REVIEW.md",
   "rank_three_triples": 610,
   "odd_exponent_rings": 11,
   "integral_simple_rings": 16,
   "integral_square_rings": 27,
   "no_proper_nontrivial_subring": 9,
   "dense_izumi_evaluations": 256,
-  "dense_izumi_cubic_entries": 1677721600
+  "dense_izumi_cubic_entries": 1677721600,
+  "pages": 583,
+  "census_coverage": "round_f/coverage.json",
+  "census_associativity_entries": 32945616,
+  "independent_two_test_exclusions": 24140,
+  "historical_certificates_replayed": 1211,
+  "immutable_certificates_replayed": 11,
+  "excluded_cases_accounted_for": 25362
 }

@@ -73,7 +73,7 @@ assert.equal(caseSource.split(caseEnd).length,2,"Expected one case application e
 function casesFor(search) {
   const sandbox=context(search);vm.createContext(sandbox);
   vm.runInContext(caseSource.replace(caseEnd,
-    "  globalThis.testCases={parseFilters,scopeText,matchesFilters,caseURL,downloadLink,safeURL,isProfileID,categoryClosure,categoryExclusionText,categoryDiagram,braidedStatusText,renderBraidedStatus,renderCategorification,renderSources};\n})();"),sandbox);
+    "  globalThis.testCases={parseFilters,scopeText,matchesFilters,caseURL,downloadLink,safeURL,isProfileID,categoryClosure,categoryExclusionText,categoryDiagram,braidedStatusText,renderBraidedStatus,renderCategorification,renderResearch,renderSources};\n})();"),sandbox);
   sandbox.testCases.parseFilters();return sandbox.testCases;
 }
 const selections=[
@@ -93,6 +93,14 @@ for(const [query,count] of selections) {
 for(const query of ["?rank=-1","?rank=0","?m=1.5","?max_m=NaN","?rank=9007199254740992","?m=3&max_m=3"])
   assert.throws(()=>casesFor(query),undefined,`Invalid filter accepted: ${query}`);
 const caseAPI=casesFor("");
+for (const id of ["R6_4_155","R6_8_1660","R8_3_941"]) {
+  const ring=resolved.find(row=>row.id===id);
+  const research=caseAPI.renderResearch(ring,false);
+  const headings=descendants(research).filter(node=>node.tagName==="summary").map(node=>node.textContent);
+  assert(headings.includes("Constructed categorical model"), id+" must present the current construction");
+  assert(headings.some(title=>title.startsWith("Earlier research stages")), id+" must retain the prior proof record");
+  assert(!headings.includes("Current proof and remaining gap"), id+" must not foreground a superseded open case");
+}
 for(const id of ["Half-E6-m16","C5+40"]) {
   assert(caseAPI.isProfileID(id),`Missing named profile route: ${id}`);
   assert.equal(new URL(caseAPI.caseURL({id}),origin).searchParams.get("id"),id,"Identifiers must survive URL encoding");
@@ -384,10 +392,10 @@ for (const original of realized) {const {properties,...record}=state.models.find
 assert.equal(state.data.rows.length,atlas.rows.length+5);
 assert.equal(state.data.scope.length,atlas.scope.length+4);
 assert.equal(new Set(state.models.map(r=>r.id)).size,537);
-assert.equal(state.data.current_publication_documents.date,"2026-12-03");
-assert.equal(state.data.latest_catalogue_publication.date,"2026-12-03");
+assert.equal(state.data.current_publication_documents.date,atlas.rank6_edition.date);
+assert.equal(state.data.latest_catalogue_publication.date,atlas.rank6_edition.date);
 assert.equal(state.data.latest_catalogue_publication.source_url,atlas.rank6_edition.source_url);
-assert.equal(state.data.publication_date,"2026-12-03");
+assert.equal(state.data.publication_date,atlas.rank6_edition.date);
 for(const [rank,total,models,open] of [[9,142,40,1],[10,194,58,0],[11,182,27,0],[12,632,152,0]]) {
   assert.equal(state.data.rows.find(r=>r.rank===rank).rings,total);
   assert.equal(state.data.grothendieck_rows.find(r=>r.rank===rank).rings,models);

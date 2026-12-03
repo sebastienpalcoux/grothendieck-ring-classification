@@ -1,16 +1,16 @@
 # Braided scope of the unresolved and retained cases
 
 Braiding is a separate requirement from pivotality, sphericality,
-pseudo-unitarity and unitarity. Every one of the six current unresolved cases is excluded
-from braided categorification without a pivotality assumption. The three unresolved rank-eight cases have unconditional braided exclusions.
+pseudo-unitarity and unitarity. All three current unresolved rings are excluded from braided categorification without a pivotality assumption. The table also lists earlier cases with established unbraided realizations or general exclusions.
 The retained four-case sphericalization gates also apply to the now generally
 excluded R8_3_1768. All conclusions retain
 the project's independent-review caution.
 
 | Cases | Strongest braided exclusion recorded here |
 | --- | --- |
-| `R6_4_155`, `R6_8_1660` | No general braided categorification |
-| `R8_3_928`, `R8_3_941`, `R8_3_1154` | No general braided categorification, and no braided Morita representative |
+| `R6_4_155` (unitarily realized) | No braided Morita representative |
+| `R6_8_1660` (unitarily realized) | No general braided categorification |
+| `R8_3_928`, `R8_3_1154`, and `R8_3_941` (the last unitarily realized) | No general braided categorification, and no braided Morita representative |
 | `R9_2_137` | No general braided categorification; see the current center restrictions |
 | `R8_3_1768` (generally excluded) | No complex categorification, by pivotal conjugation parity |
 | `R8_3_982` (unitarily realized) | No general braided categorification, and no braided Morita representative |
@@ -168,10 +168,7 @@ rings is pointed, and each global FP dimension is irrational. The
 [minimal-image Morita criterion](../evidence/rank8_research_20261022/braided_morita/PROOF.md)
 therefore shows that a braided Morita representative would give a braiding
 on the source category itself. The preceding exclusions rule this out.
-This is a restriction on constructions through Morita equivalence; it does
-not exclude the three remaining rank-eight rings from general unbraided
-categorification, and it is consistent with the unitary realization of
-R8_3_982.
+The rank-eight cases R8_3_928 and R8_3_1154 remain open for unbraided categorification. R8_3_941 and R8_3_982 both have unitary realizations and satisfy the braided-Morita exclusion.
 
 ## Replay and maintenance
 

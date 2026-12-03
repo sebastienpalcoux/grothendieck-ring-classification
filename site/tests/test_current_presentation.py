@@ -15,7 +15,7 @@ class CurrentPresentationTests(unittest.TestCase):
     @staticmethod
     def rank6_inventory():
         return {
-            'rank6_edition': {'date': '2026-12-03', 'revision': '20261203b', 'models': 61},
+            'rank6_edition': {'date': '2026-12-04', 'revision': '20261204f', 'models': 61},
             'documents': [{'path': 'manuscripts/rank6.pdf',
                            'kind': 'mathematical_manuscript', 'pages': 612}],
             'document_counts': {'mathematical_manuscripts': 12, 'verification_guides': 3,
@@ -83,6 +83,9 @@ class CurrentPresentationTests(unittest.TestCase):
             self.assertIn('Current frontier: three unresolved rings.', home)
             self.assertIn('Rank six · unrestricted classification', review)
             self.assertIn('612-page merged manuscript', review)
+            self.assertIn('Research status · 4 December 2026 · edition 20261204f', review)
+            self.assertIn('id="edition-date">4 DEC 2026</span>', home)
+            self.assertIn('Research snapshot · 4 December 2026', home)
             self.assertIn('61 based rings', review)
             self.assertIn('25,421 rings: 25,362 exclusions and 59 realized rings', review)
             self.assertIn('Current classification · 3 open questions', review)

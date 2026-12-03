@@ -1,6 +1,6 @@
 # Grothendieck rings of complex fusion categories: rank 6
 
-This is the reproducibility package for the merged rank-six book, revision **20261203e**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
+This is the reproducibility package for the merged rank-six book, revision **20261204f**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
 
 [Current PDF](../../../manuscripts/rank6.pdf) · [Single-file TeX](../../../manuscripts/rank6.tex) · [Census](census/README.md) · [Code](code/README.md) · [Certification](certification/README.md)
 
@@ -46,4 +46,8 @@ See the [revision letter](certification/editions/20261203d/Revision_Letter.pdf),
 
 ## Revision e
 
-See the [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [chapter review](certification/round_e/MATHEMATICAL_REVIEW.md), [simple-dimension and subring check](certification/round_e/verify_incidence.py) and [release replay](certification/round_e/release/SUMMARY.json).
+See the [revision letter](certification/editions/20261203e/Revision_Letter.pdf), [chapter review](certification/round_e/MATHEMATICAL_REVIEW.md), [simple-dimension and subring check](certification/round_e/verify_incidence.py) and [release replay](certification/round_e/release/SUMMARY.json).
+
+## Revision f
+
+The [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [chapter review](certification/round_f/MATHEMATICAL_REVIEW.md) and [verification guide](certification/round_f/README.md) accompany the 583-page book. The [census coverage report](certification/round_f/coverage.json) accounts for all 25,362 exclusions.

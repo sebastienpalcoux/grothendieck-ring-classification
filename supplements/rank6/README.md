@@ -2,7 +2,7 @@
 
 [Current single-source book](../../manuscripts/rank6.pdf) · [TeX](../../manuscripts/rank6.tex) · [Reading guide](../../manuscripts/rank6/README.md) · [Merged replay package](merged/README.md)
 
-**3 December 2026 · 61 realized based rings, with no unresolved rank-six case.** The complete classification is unrestricted in multiplicity. The historical multiplicity-nine census contains **25,421 rings: 25,362 exclusions and 59 realizations**. The multiplicity-sixteen half-E6 extension and multiplicity-forty near-group ring C5+40 are outside that bounded census.
+**4 December 2026 · 61 realized based rings, with no unresolved rank-six case.** The complete classification is unrestricted in multiplicity. The historical multiplicity-nine census contains **25,421 rings: 25,362 exclusions and 59 realizations**. The multiplicity-sixteen half-E6 extension and multiplicity-forty near-group ring C5+40 are outside that bounded census.
 
 | Exact multiplicity | Census rings | General exclusions | Models | Open |
 |---:|---:|---:|---:|---:|

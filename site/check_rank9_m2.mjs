@@ -21,15 +21,15 @@ const modelIDs=catalogue.models.map(r=>r.id);assert.equal(new Set(modelIDs).size
 for(let i=1;i<catalogue.models.length;i++){const a=catalogue.models[i-1],b=catalogue.models[i];assert(a.rank<b.rank||(a.rank===b.rank&&a.multiplicity<=b.multiplicity));}
 assert.equal(state.data.catalogue_papers.find(r=>r.slug==='rank9-m2').sourcePath,'publications/rank9-m2/paper/rank9-m2.tex');
 assert.equal(state.data.current_publication_documents.date,read('current_publication_revision.json').date);
-assert.equal(state.data.current_publication_documents.date,'2026-12-03');
-assert.equal(state.data.latest_catalogue_publication.date,'2026-12-03');
+assert.equal(state.data.current_publication_documents.date,state.data.rank6_edition.date);
+assert.equal(state.data.latest_catalogue_publication.date,state.data.rank6_edition.date);
 assert.equal(state.data.latest_catalogue_publication.source_url,state.data.rank6_edition.source_url);
-assert.equal(state.data.publication_date,'2026-12-03');
+assert.equal(state.data.publication_date,state.data.rank6_edition.date);
 // The October classification summaries retain their source dates; merging
 // them again must not replace the later manuscript identity or its checksum.
 const publication=JSON.stringify(state.data.current_publication_documents);
 const stale={...catalogue,summaries:catalogue.summaries.map(s=>({...s,current_documents:{path:'data/prior.json',date:'2026-10-29',sha256:'stale'}}))};
 context.RingCatalogue.mergeAtlas(state,stale);
 assert.equal(JSON.stringify(state.data.current_publication_documents),publication);
-assert.equal(state.data.latest_catalogue_publication.date,'2026-12-03');
+assert.equal(state.data.latest_catalogue_publication.date,state.data.rank6_edition.date);
 console.log(`Shared catalogue PASS: ${catalogue.cases.length} case records, ${catalogue.models.length} models, 3 unresolved; rank9 M1/M2 merged and ordered, rank10 M1 complete, December publication identity preserved.`);

@@ -1,6 +1,6 @@
 # Research status and verification scope
 
-**Current classification · 3 December 2026, revision 20261203e.** The merged rank-six book gives 61 realized based rings without an initial pivotality or multiplicity assumption. The three remaining general categorification questions in the repository are R8_3_928, R8_3_1154 and R9_2_137.
+**Current classification · 4 December 2026, revision 20261204f.** The merged rank-six book gives 61 realized based rings without an initial pivotality or multiplicity assumption. The three remaining general categorification questions in the repository are R8_3_928, R8_3_1154 and R9_2_137.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
@@ -8,7 +8,7 @@ The project distinguishes proofs, their categorical premises, encoded necessary 
 
 ## Current evidence
 
-The [rank-six manuscript](../manuscripts/rank6.pdf) is a 591-page, 13-chapter
+The [rank-six manuscript](../manuscripts/rank6.pdf) is a 583-page, 13-chapter
 book with a [single self-contained TeX source](../manuscripts/rank6.tex).
 Its sphericality proof is independent of the completed classification and uses
 exact finite verification alongside categorical arguments. The sharp maximum
@@ -27,9 +27,7 @@ For C5+40, the finite tensor is reconstructed from printed orbit data. The
 verification covers the full Izumi coefficient system, including every cubic
 entry through an exact support reduction. Three split primes, all 64 algebra
 evaluations at each prime, and an integer coefficient-height bound establish
-the identities in characteristic zero. Izumi's sufficient reconstruction
-theorem supplies the category. This is an existence proof, not a classification
-of all associators.
+the identities in characteristic zero. A [separate implementation](../supplements/rank6/merged/certification/round_e/verify_exact_izumi_dense.py) computes all 6,553,600 external cubic entries at each of 256 evaluations over four split primes, including the charge-forbidden entries. Its [certificate](../supplements/rank6/merged/certification/round_e/dense_reconstruction.json) gives the coefficient-height bound and the prime product. Izumi’s reconstruction theorem then supplies the category.
 
 The package distinguishes fresh release replays from inherited census and
 exclusion receipts. The release driver's `all` option runs all named release

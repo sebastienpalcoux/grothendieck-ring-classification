@@ -1,8 +1,6 @@
 # Categorification status and implication diagrams
 
-The current frontier has six unresolved rings, listed below. This scope audit
-also retains supporting reductions for closed cases and the realized ring
-R8_3_982. R8_3_1768 is generally excluded by the
+The current frontier has three unresolved rings, listed below. The scope audit also gives the implications for cases that subsequently received categorical models or general exclusions. R8_3_1768 is generally excluded by the
 [current pivotal conjugation argument](../evidence/frontier/README.md). It reports established results in the linked research
 record; it is not a claim that every possible obstruction has been exhausted.
 
@@ -37,14 +35,10 @@ Every current unresolved ring has the following two consequences:
 
 | Cases | Same-category consequence | Additional existence reduction |
 | --- | --- | --- |
-| `R6_4_155`, `R6_8_1660` | General ⇒ spherical | Every categorification has a pseudo-unitary Galois conjugate |
-| `R8_3_928`, `R8_3_941`, `R8_3_1154` | General ⇒ spherical | Every categorification has a pseudo-unitary Galois conjugate |
+| `R8_3_928`, `R8_3_1154` | General ⇒ spherical | Every categorification has a pseudo-unitary Galois conjugate |
 | `R9_2_137` | General ⇒ spherical | A pseudo-unitary representative exists if a complex categorification exists |
 
-All six remain unresolved at every level in the unbraided hierarchy.
-Every one is excluded from general braided categorification. Each of the
-three unresolved rank-eight cases is also excluded from having a braided Morita
-representative. See [the separate braided audit](BRAIDED_CATEGORIFICATION.md).
+All three remain unresolved at every level in the unbraided hierarchy. All three are excluded from braided categorification, and the two rank-eight rings have no braided Morita representative. The [merged rank-six book](../manuscripts/rank6.pdf) gives unitary models of `R6_4_155`, `R6_8_1660` and `R8_3_941`. The individual records retain their sphericality and Galois implications. See the [braided audit](BRAIDED_CATEGORIFICATION.md).
 
 `R8_3_982` is now **unitarily realized** by the eight-object triality-zero
 component of the E21 exceptional fusion category associated with

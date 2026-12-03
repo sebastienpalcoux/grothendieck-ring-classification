@@ -2,14 +2,14 @@
 
 [Explore the public Atlas](https://sebastienpalcoux.github.io/grothendieck-ring-classification/) · [Theory and definitions](dist/theory.html) · [Current manuscripts](../manuscripts/README.md)
 
-**Complete census directory.** Every one of the **1,434,042** released census rings at ranks 3–12 has an individual record. The **3,462** existing detailed profiles remain available, including two rank-two realizations outside this finite census. [Coverage, exact basis maps, structural filters and deployment checks](FULL_CENSUS.md).
+**Complete census directory.** Every one of the **1,434,042** released census rings at ranks 3–12 has an individual record. The **3,464** detailed profiles comprise 3,460 census classes, two rank-two realizations and the two rank-six models above the census cutoff. [Coverage, exact basis maps, structural filters and deployment checks](FULL_CENSUS.md).
 
 > **AI-generated research · independent verification pending.** Automated checks and agent audits establish only their stated scope. Independent human verification and formalization remain pending.
 
 ## Browse the mathematics
 
 The current series classifies complex fusion-category rings without a
-pivotality assumption at ranks **2–5**. The rank-five paper proves
+pivotality assumption at ranks **2–6**. The [rank-six paper](../manuscripts/rank6.pdf) proves sphericality and classifies 61 based rings. Its half-E6 extension and C5+40 have multiplicities sixteen and forty. The rank-five paper proves
 sphericality and Galois pseudo-unitarity, identifies **17 based rings**, and
 gives the sharp bounds **μ ≤ 4** and **FPdim ≤ 48 + 24√3**.
 [Current paper](../manuscripts/rank5.pdf) · [Reading guide](../manuscripts/rank5/README.md) ·
@@ -25,20 +25,20 @@ The shared selectors cover integral, weakly integral, simple, perfect, pointed, 
 
 A case page presents its current categorical status, precise research scope, invariants and one fusion matrix at a time. Every tensor is downloadable as a Python list; the convention is `N[i][j][k] = [X_i X_j:X_k]`, with unit `X_0`. Model existence means at least one categorification, not a classification of associators.
 
-Six cases remain unresolved: R6_4_155, R6_8_1660, R8_3_928, R8_3_941, R8_3_1154 and R9_2_137. R8_3_1768 is generally excluded by pivotal conjugation parity and the complete necessary indicator system. The [current proof account](../evidence/frontier/README.md) states the inherited general-complex gate, exact replay and remaining categorical gaps. The latest continuation excludes three R928 center patterns and the positive TY branch of R137. R928’s surviving positive spherical center must have rank 40 and split as Sem⁻ ⊠ B, with B of rank 20 (or the conjugate orientation). [Anyon Atlas B20-02148](https://anyonatlas.org/data/B20-02148) supplies exact candidate modular data for B; uniqueness of the full data is unproved, and no category or required algebra is constructed. All 28 current finite checks passed. Necessary-condition witnesses are not models.
+Three cases remain unresolved: R8_3_928, R8_3_1154 and R9_2_137. The [rank-six book](../manuscripts/rank6.pdf) gives unitary models for R6_4_155, R6_8_1660 and R8_3_941. R8_3_1768 is generally excluded by pivotal conjugation parity and the complete necessary indicator system. The [earlier frontier account](../evidence/frontier/README.md) states the inherited general-complex gate, exact replay and remaining categorical gaps. The latest continuation excludes three R928 center patterns and the positive TY branch of R137. R928’s surviving positive spherical center must have rank 40 and split as Sem⁻ ⊠ B, with B of rank 20 (or the conjugate orientation). [Anyon Atlas B20-02148](https://anyonatlas.org/data/B20-02148) supplies exact candidate modular data for B; uniqueness of the full data is unproved, and no category or required algebra is constructed. All 28 finite checks in that frontier study passed. Necessary-condition witnesses are not models.
 
 The [“New” constructions catalogue](https://sebastienpalcoux.github.io/grothendieck-ring-classification/constructions.html) collects the project’s documented shortlist, ordered by rank, multiplicity and identifier. “New” means only that a specific construction has not, to our knowledge, been explicitly recorded in the literature; it does not claim novelty up to tensor equivalence or exoticness. Each entry credits its known ingredients and links to its construction proof and complete case record.
 
 ## Build and verify
 
-The [current proof and publication account](../evidence/frontier/README.md) gives the accepted source bindings and replay commands. After selecting that publication and generating its data, consolidate the reader presentation and version the local assets:
+The [current research status](../docs/RESEARCH_STATUS.md) and [verification guide](../docs/VERIFY.md) give the accepted source bindings and replay commands. After selecting that publication and generating its data, consolidate the reader presentation and version the local assets:
 
 ```bash
 python3 site/current_presentation.py
 python3 site/version_assets.py
 ```
 
-`current_presentation.py` is also called by `build_snapshot.py`. Run it after any retained historical synchronizer: it presents the current classification once and does not change accepted decisions. The canonical manuscripts, website copies, page counts and SHA-256 bindings are recorded in `data/current_publication_revision.json`. Current reproducibility materials are linked through `evidence/frontier/README.md` and the stable download `Fusion-Ring-Frontier-Proofs-and-Checks.zip`.
+`current_presentation.py` is also called by `build_snapshot.py`. Run it after any retained historical synchronizer: it presents the current classification once and does not change accepted decisions. The canonical manuscripts, website copies, page counts and SHA-256 bindings are recorded in `data/current_publication_revision.json`. The current [rank-six replay](../supplements/rank6/merged/README.md) accompanies the merged book. The stable download `Fusion-Ring-Frontier-Proofs-and-Checks.zip` preserves the earlier frontier checks.
 
 `dist/data/constructions.json` curates the construction examples. After updating it or the linked catalogue records, run `python3 site/build_constructions.py` from the repository root. The `--check` mode checks accepted model status, tensor-bound property flags, proof-source paths and the generated HTML. All entries remain readable without JavaScript; the shared filters are an enhancement.
 

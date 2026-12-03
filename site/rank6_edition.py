@@ -16,8 +16,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'site/dist'
 ARCHIVE = 'data/manuscript_editions/2026-12-03'
 BASE = '15beb1bf74e8299faa4e173536c512c715ae1623'
-DATE = '2026-12-03'
-REVISION = '20261203e'
+DECISION_DATE = '2026-12-03'
+DATE = '2026-12-04'
+REVISION = '20261204f'
+EDITION_ARCHIVE = Path('data/manuscript_editions') / DATE
+RECEIPT = EDITION_ARCHIVE / 'status_receipt.json'
 PACKAGE = 'supplements/rank6/merged'
 MODEL_SOURCE = PACKAGE + '/census/rank6_models.json'
 REMAINING = ['R8_3_928', 'R8_3_1154', 'R9_2_137']
@@ -68,8 +71,11 @@ def active(repo=ROOT):
     return path.is_file() and read(path).get('revision') == REVISION
 
 def _baseline():
-    path = ROOT / ARCHIVE / 'baseline.json'
-    return read(path) if path.is_file() else {'schema': 'rank6-edition-baseline/v1', 'commit': BASE, 'files': {}}
+    base = read(ROOT / ARCHIVE / 'baseline.json')
+    additions = ROOT / EDITION_ARCHIVE / 'additional_predecessors.json'
+    if additions.is_file():
+        base['files'].update(read(additions)['files'])
+    return base
 
 def _ignored_predecessors():
     """Only released payload outputs may be absent from the pinned Git tree."""
@@ -102,7 +108,7 @@ def archive(path):
         content=b''.join(chunks)
         if item['encoding']=='gzip':content=gzip.decompress(content)
         need(len(content)==item['bytes'] and hashlib.sha256(content).hexdigest()==item['sha256'],'Pinned payload output: '+path)
-    stored = ARCHIVE + '/prior/' + path
+    stored = (EDITION_ARCHIVE / 'prior' / path).as_posix()
     compressed = len(content) > 1_000_000
     if compressed: stored += '.gz'
     target = ROOT / stored; target.parent.mkdir(parents=True, exist_ok=True)
@@ -110,7 +116,10 @@ def archive(path):
     entry = {'prior_path': stored, 'before_sha256': hashlib.sha256(content).hexdigest(),
              'before_bytes': len(content), 'compressed': compressed,
              'base_git_blob': hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest() if tracked else None}
-    base['files'][path] = entry; write(ROOT / ARCHIVE / 'baseline.json', base)
+    extra = ROOT / EDITION_ARCHIVE / 'additional_predecessors.json'
+    additions = read(extra) if extra.is_file() else {'schema': 'rank6-additional-predecessors/v1', 'commit': BASE, 'files': {}}
+    additions['files'][path] = entry
+    write(extra, additions)
     return entry
 
 def predecessor_bytes(path):
@@ -169,7 +178,7 @@ def source(label):
 def accepted_overlay():
     out = {'schema': 'rank6-merged-publication/v1', 'date': DATE, 'revision': REVISION,
            'title': 'Grothendieck rings of complex fusion categories: rank 6',
-           'base_commit': BASE, 'code_commit': BASE, 'manuscript': 'manuscripts/rank6.pdf',
+           'decision_date': DECISION_DATE, 'base_commit': BASE, 'code_commit': BASE, 'manuscript': 'manuscripts/rank6.pdf',
            'source': 'manuscripts/rank6.tex', 'source_url': URL+'manuscripts/rank6.tex', 'verification': PACKAGE + '/README.md',
            'hexagon_status': 'working edition; published 2611.01078 unchanged',
            'classification_scope': 'unrestricted', 'models': 61,
@@ -221,6 +230,8 @@ def profiles():
                             'registry_tensor_sha256':tensor_digest(model_by_id[rid]['N'])}
         realized['records'].append(row)
         resolved['cases'].append({**deepcopy(row),'existence':{'general':'realized','unitary':'realized'}})
+    resolved['scope']='Decided case histories. Each record gives the accepted exclusion or categorical realization.'
+    opened['scope']='Unresolved cases at ranks two through eight. Higher-rank cases are published in their rank-specific datasets.'
     opened['cases']=[r for r in opened['cases'] if r['id'] not in TRANSITIONS]
     for rid in NEW_IDS:
         item = model_by_id['C5+40'] if rid=='C5+40' else next(r for r in models if r.get('atlas_id') is None)
@@ -304,17 +315,17 @@ def counts(edition):
         if row['rank']==8:row.update(positive=94,unresolved=2)
     atlas['rank6_release']['historical']=True
     atlas['rank6_release']['current_successor']='data/rank6_merged_revision.json'
-    atlas['frontier_continuation'].update(date=DATE,current_unresolved_total=3,new_models=3,remaining_ids=REMAINING,accepted='data/rank6_merged_revision.json')
+    atlas['frontier_continuation'].update(date=DECISION_DATE,current_unresolved_total=3,new_models=3,remaining_ids=REMAINING,accepted='data/rank6_merged_revision.json')
     restrictions=atlas['frontier_continuation'].get('current_restrictions',{})
-    restrictions.update(historical_replay_date=restrictions.get('date'),date=DATE,remaining_ids=REMAINING,
+    restrictions.update(historical_replay_date=restrictions.get('date'),date=DECISION_DATE,remaining_ids=REMAINING,
                         successor_decisions='data/rank6_merged_revision.json',new_models=3)
-    atlas['rank8_m3_update'].update(date=DATE,positive=17,unitarily_realized=17,excluded=3508,unresolved=2,remaining_ids=REMAINING[:2],current_rank6_successor='data/rank6_merged_revision.json')
+    atlas['rank8_m3_update'].update(date=DECISION_DATE,positive=17,unitarily_realized=17,excluded=3508,unresolved=2,remaining_ids=REMAINING[:2],current_rank6_successor='data/rank6_merged_revision.json')
     attempts=predecessor('site/dist/data/rank8_m3_attempts.json')
-    attempts.update(date=DATE,rows=[r for r in attempts['rows'] if r['id'] in REMAINING])
+    attempts.update(date=DECISION_DATE,rows=[r for r in attempts['rows'] if r['id'] in REMAINING])
     write(DIST/'data/rank8_m3_attempts.json',attempts)
     atlas['rank8_m3_update']['attempts'].update(cases=2,sha256=digest(DIST/'data/rank8_m3_attempts.json'))
     metadata=predecessor('site/dist/data/rank8_m3_update.json')
-    metadata.update(date=DATE,realized=17,unitarily_realized=17,unresolved=2,remaining_ids=REMAINING[:2],
+    metadata.update(date=DECISION_DATE,realized=17,unitarily_realized=17,unresolved=2,remaining_ids=REMAINING[:2],
                     accepted_successor='data/rank6_merged_revision.json',
                     ledger_scope='Historical accepted ledger; current statuses additionally apply the three explicit December model transitions.',
                     attempts=atlas['rank8_m3_update']['attempts'])
@@ -353,7 +364,8 @@ def properties():
 def rebind_reader_sources():
     """Bind mutable reader downloads while retaining every tensor coefficient."""
     paths=('data/remaining_cases.py','data/current_remaining_cases.py',
-           'data/current_document_revision.json','data/current_publication_revision.json')
+           'data/current_document_revision.json','data/current_publication_revision.json',
+           'site/BRAIDED_CATEGORIFICATION.md','site/CATEGORIFICATION_SCOPE.md')
     bindings={path:digest(ROOT/path) for path in paths}
     def visit(value):
         if isinstance(value,dict):
@@ -370,7 +382,7 @@ def rebind_reader_sources():
         path=DIST/'data'/name;value=read(path);visit(value);write(path,value)
 
 def constructions():
-    data=predecessor('site/dist/data/constructions.json');data['updated']=DATE
+    data=predecessor('site/dist/data/constructions.json');data['updated']=DECISION_DATE
     for rid in MODEL_LABELS:
         data['entries'].append({'id':rid,'rank':8 if rid=='R8_3_941' else 6,
             'multiplicity':{'R6_4_155':4,'R6_8_1660':8,'R8_3_941':3,'Half-E6-m16':16,'C5+40':40}[rid],
@@ -466,7 +478,7 @@ def refresh_receipt():
     changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
     for path in changed:
         if path.startswith(('site/','tools/','docs/','data/')) or path in ('README.md','manuscripts/README.md','manuscripts/hexagon/README.md','supplements/rank6/README.md'):
-            if not path.startswith(ARCHIVE+'/'):archive(path)
+            if not path.startswith('data/manuscript_editions/'):archive(path)
     base=_baseline();files={}
     for path,item in base['files'].items():
         if (ROOT/path).is_file():files[path]={**item,'after_sha256':digest(ROOT/path),'after_bytes':(ROOT/path).stat().st_size}
@@ -478,7 +490,7 @@ def refresh_receipt():
     # and validated in the predecessor view; underlying ledgers remain frozen.
     immutable.pop('data/classification_status.json',None)
     immutable['data/counts.json']=hashlib.sha256(subprocess.check_output(['git','show',BASE+':data/counts.json'],cwd=ROOT)).hexdigest()
-    write(ROOT/ARCHIVE/'status_receipt.json',{'schema':'rank6-current-publication-receipt/v1','base_commit':BASE,'date':DATE,'revision':REVISION,'files':files,'immutable_decisions':immutable},False)
+    write(ROOT/RECEIPT,{'schema':'rank6-current-publication-receipt/v1','base_commit':BASE,'date':DATE,'revision':REVISION,'files':files,'immutable_decisions':immutable},False)
 
 def publication_documents(repo=ROOT):
     """Return the authenticated current editorial sources for the reader guides.
@@ -489,7 +501,7 @@ def publication_documents(repo=ROOT):
     """
     need(Path(repo).resolve()==ROOT and active(repo),'Current edition repository identity')
     check(exact=False,legacy=True)
-    receipt=read(ROOT/ARCHIVE/'status_receipt.json')
+    receipt=read(ROOT/RECEIPT)
     for path in PUBLICATION_DOCUMENTS:
         item=receipt['files'].get(path)
         need(item is not None and digest(ROOT/path)==item['after_sha256'],'Current publication document: '+path)
@@ -505,7 +517,7 @@ def predecessor_view():
     for directory,dirs,files in os.walk(ROOT):
         rel=Path(directory).relative_to(ROOT)
         dirs[:]=[d for d in dirs if d not in ('.git','.cache','node_modules','__pycache__')
-                 and not str(rel/d).startswith(ARCHIVE) and str(rel/d)!='site/dist/data/full-census']
+                 and rel/d not in (Path(ARCHIVE),EDITION_ARCHIVE) and str(rel/d)!='site/dist/data/full-census']
         for name in files:
             path=(rel/name).as_posix();dest=shadow/path;dest.parent.mkdir(parents=True,exist_ok=True)
             if path=='data/rank6_merged_revision.json':continue
@@ -529,7 +541,7 @@ def predecessor_view():
 
 def matches(relative,expected,repo=ROOT):
     if Path(repo).resolve()!=ROOT or not active(repo):return False
-    receipt=read(ROOT/ARCHIVE/'status_receipt.json');entry=receipt['files'].get(relative)
+    receipt=read(ROOT/RECEIPT);entry=receipt['files'].get(relative)
     if not entry or digest(ROOT/relative)!=entry['after_sha256']:return False
     if not all(digest(ROOT/p)==h for p,h in receipt['immutable_decisions'].items()):return False
     if expected==entry['before_sha256']:return True
@@ -545,7 +557,7 @@ def matches(relative,expected,repo=ROOT):
 
 def check(exact=False,legacy=True):
     edition=read(ROOT/'data/rank6_merged_revision.json');need(edition['revision']==REVISION,'Edition revision')
-    receipt=read(ROOT/ARCHIVE/'status_receipt.json')
+    receipt=read(ROOT/RECEIPT)
     for path,item in receipt['files'].items():
         predecessor_bytes(path);need(digest(ROOT/path)==item['after_sha256'],'Current reader identity: '+path)
     for path,sha in receipt['immutable_decisions'].items():need(digest(ROOT/path)==sha,'Immutable evidence: '+path)

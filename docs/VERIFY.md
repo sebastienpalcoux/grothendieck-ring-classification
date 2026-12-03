@@ -2,7 +2,7 @@
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
-## Merged rank-six classification (3 December 2026)
+## Merged rank-six classification (4 December 2026)
 
 The current [book](../manuscripts/rank6.pdf) proves sphericality and an
 unrestricted 61-ring classification. It retains the full mathematical text and
@@ -31,7 +31,7 @@ before selecting a suite. `all` means all named release suites; it does not
 regenerate the raw multiplicity-nine census or rerun every historical
 exclusion. The exact C5+40 replay regenerates the tensor, checks the linear
 and Gram identities independently, and verifies the complete cubic system
-with deterministic characteristic-zero lifting. The model and overlay checks
+with deterministic characteristic-zero lifting. The [four-prime checker](../supplements/rank6/merged/certification/round_e/verify_exact_izumi_dense.py) independently evaluates every external cubic entry without using the charge-support reduction. Its [archived output](../supplements/rank6/merged/certification/round_e/dense_reconstruction.json) records all 256 evaluations. The model and overlay checks
 compare full tensors; categorical construction and completeness arguments
 remain mathematical obligations in the manuscript.
 

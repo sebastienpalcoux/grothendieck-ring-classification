@@ -1,0 +1,456 @@
+(0, 0) signed choices [(1, 1)] survivor (1, 1, 0, 1, 1)
+(0, 1) signed choices [(2, 1)] survivor (2, 1, 0, 2, 1)
+(1, 0) signed choices [(1, 1), (1, 2)] survivor (1, 1, 1, 1, 1)
+(1, 1) signed choices [(1, 1), (2, 1), (1, 2), (1, 4)] survivor (2, 1, 1, 2, 1)
+PASS golden_orbit_check.py (0.0 s)
+Conductor five: all 49 bounded E-values checked exactly.
+Exactly 10 signed profiles remain; each contains 2v or 3v.
+The height margin and constants excluding the 3v orbit are verified.
+The unbounded local-order exclusion is treated in the paper.
+PASS short_orbit_check.py (0.0 s)
+(10, (5, 5), 10, 10, (10, 10)) signed tables 0 ordinary multisets 1 matches 0
+(20, (12, 16), 5, 5, (40, 60)) signed tables 3 ordinary multisets 4 matches 2
+(((1, 0), (0, 1), (0, 1), (-3, 1), (1, 1), (1, -2)), ((1, 0), (0, 1), (0, 1), (1, 1), (1, 1), (1, 2)), ((1, 0), (0, 1), (0, 1), (1, 3), (1, 1), (3, 4)))
+(((1, 0), (1, -1), (1, -1), (-2, -1), (2, -1), (-1, 2)), ((1, 0), (0, 1), (0, 1), (1, 1), (1, 1), (1, 2)), ((1, 0), (0, 1), (0, 1), (1, 3), (1, 1), (3, 4)))
+(30, (5, 5), 6, 6, (30, 30)) signed tables 0 ordinary multisets 5 matches 0
+(40, (12, 16), 4, 5, (24, 32)) signed tables 1 ordinary multisets 2 matches 0
+(60, (30, 45), 4, 4, (60, 90)) signed tables 4 ordinary multisets 5 matches 0
+(60, (30, 45), 4, 4, (120, 180)) signed tables 4 ordinary multisets 16 matches 0
+(60, (30, 45), 4, 4, (300, 480)) signed tables 4 ordinary multisets 25 matches 2
+(((1, 0), (1, 0), (0, 4), (3, -2), (3, -2), (-4, 0)), ((1, 0), (1, 0), (1, 2), (1, 2), (1, 2), (2, 3)), ((1, 0), (1, 0), (4, 8), (1, 2), (1, 2), (8, 12)))
+(((1, 0), (1, 0), (1, 2), (1, 2), (4, -4), (-4, 0)), ((1, 0), (1, 0), (1, 2), (1, 2), (1, 2), (2, 3)), ((1, 0), (1, 0), (1, 2), (1, 2), (4, 8), (8, 12)))
+PASS golden_rational_two_check.py (1.4 s)
+No small index; one limiting tuple, excluded modulo seven.
+PASS twelve_three_twelve.py (0.3 s)
+20 [(3, 5)]
+20 [(3, 5)]
+60 []
+60 []
+60 []
+60 []
+PASS golden_witness_parity.py (1.9 s)
+9908 relative-index tuples; no bounded-mass candidates
+PASS silver_four_distinct_check.py (0.3 s)
+Eight short pairs and four dimension cases checked.
+The only residual orbit is 8 +/- 4*sqrt(2).
+PASS silver_small_check.py (0.1 s)
+228239 parameters; 9 small matches; 22 tail cases; 42 max period
+PASS folded_silver_check.py (6.9 s)
+4 8 3019 8
+4 18 3567 21
+4 25 30047 33
+4 32 3812 6
+4 36 4399 0
+4 49 3614 0
+4 50 3754 0
+7 7 6496 8
+PASS silver_large_pairs_check.py (6.3 s)
+81 + 135 quadratic comparisons; five candidates excluded modulo 23.
+PASS silver_short_profiles.py (0.0 s)
+Four small conductor-8/12 cases, the conductor-24/28 exclusions,
+the unique short conductor-5 pair, and all numerical gaps verified.
+PASS verify_quartic_bounds.py (0.1 s)
+(20, 56, 20, 1) biquadratic (31, 1, 0)
+(20, 80, 100, 25) biquadratic (7, 0, 0)
+(24, 90, 72, 9) biquadratic (68, 0, 0)
+(24, 170, 312, 1) biquadratic (21, 0, 0)
+(28, 166, 28, 1) cyclic (25, 0, 0)
+(28, 238, 588, 49) cyclic (24, 0, 0)
+(36, 270, 468, 9) biquadratic (260, 0, 0)
+PASS verify_quartic_half_ten.py (0.1 s)
+334538 parameters; 0 finite matches; [((0, 0, 1, 1, 6, 0), 12), ((0, 0, 1, 1, 24, -1), 24), ((0, 0, 1, 3, 24, 0), 24), ((1, 1, 1, 3, 24, 0), 144)]
+PASS folded_twelve_check.py (12.4 s)
+(8, 60, 120) 19 0 True 15567 3497 1048573
+(8, 21, 168) 19 0 True 9941 2563 1048575
+(8, 80) 19 0 True 30709 7351 1048575
+PASS quartic_more/ten_half_height.py (17.7 s)
+Five quartic polynomials; 30 exact exclusions; least scaled gap 564777048986661849
+PASS generic_quartic/verify_quartic_fields.py (5.7 s)
+fields 120
+canonical_primitive_tuples 17262
+integral 720
+totally_positive 149
+minimum_below_one 103
+dnumbers 10
+Ten golden biquadratic ratios; 20 certified exclusions. Least scaled margin 659215175656625683
+PASS generic_quartic/golden_biquadratic.py (1.8 s)
+Small intrinsic dimensions: [(0, 2, 20, 0, 1, 10, 4, 10), (1, 1, 6, 1, 1, 6, 6, 6), (1, 2, 20, 1, 1, 5, 4, 10)]
+(3, 15) tuples 102999 small 0 tail 0 maximum period 0
+(4, 4) tuples 85361 small 0 tail 16 maximum period 120
+(4, 5) tuples 115947 small 0 tail 6 maximum period 750
+(4, 9) tuples 181405 small 0 tail 0 maximum period 0
+(5, 5) tuples 146368 small 0 tail 0 maximum period 0
+PASS golden_two_pairs_check.py (34.9 s)
+Conductor 15: integral normal basis, Fourier lengths, and trace-dual denominator verified.
+PASS generic_quartic/c15_lattice.py (0.6 s)
+PASS: 662 biquadratic and 74 cyclic primitive ratios; 4 mixed certificates.
+PASS verify_quartic_silver_fields.py (24.1 s)
+(12, 8, 24) 320 0 True 1077 264 1048555
+PASS generic_quartic/short24/height.py (0.2 s)
+fields 1
+canonical_primitive_tuples 109919228
+integral 6996371
+totally_positive 2330108
+minimum_below_one 113710
+dnumbers 444
+443 exact linear exclusions and one finite shifted-moment exclusion.
+PASS generic_quartic/short24/verify.py (1.6 s)
+fields 1
+canonical_primitive_tuples 663686
+integral 42476
+totally_positive 13914
+minimum_below_one 2213
+dnumbers 143
+143 primitive ratios; 333 positive certificates; minimum gap 90641866021404424
+PASS generic_quartic/three_five.py (3.9 s)
+fields 1
+canonical_primitive_tuples 13143171
+integral 847409
+totally_positive 281827
+minimum_below_one 23031
+dnumbers 247
+Verified the Cauchy height bound and all 247 conductor-24 ratios through trace 188.
+PASS generic_quartic/general24/verify.py (1.2 s)
+Primitive ratios, positive q, simultaneous minima: [69, 13, 0]
+PASS field_checks/twentyfour/ordinary_silver.py (3.2 s)
+cyclic shift 1 denominator 100 boxes [125, 61, 1040570]
+cyclic shift 2 denominator 100 boxes [1379, 509, 1048500]
+PASS field_checks/sixteen/nonhalf_height.py (1.2 s)
+presentations 1
+canonical_tuples 77661
+integral 77661
+totally_positive 24780
+minimum_below_one 3673
+dnumbers 86
+ratios 86 unexcluded []
+PASS field_checks/sixteen/nonhalf_verify.py (1.1 s)
+presentations 1
+canonical_tuples 77661
+integral 77661
+totally_positive 24780
+minimum_below_one 3673
+dnumbers 86
+Conductor 16: 86 ratios, 20 positive weight vectors, none with q_0 least.
+PASS field_checks/sixteen/half_silver.py (0.8 s)
+adjacent short, denominator 1000 boxes [697, 254, 1047638]
+PASS field_checks/sixteen/short_height.py (0.6 s)
+fields 1
+canonical_primitive_tuples 3484333555
+integral 219473113
+totally_positive 73149426
+minimum_below_one 1524067
+dnumbers 1061
+All 1061 ratios excluded at orbit mass at least 71/100.
+PASS generic_quartic/short24/large_mass.py (24.9 s)
+1065 primitive ratios; 2 integral trace lattices; 990 strict rational separation certificates.
+PASS field_checks/forty/verify.py (6.5 s)
+681 positive cyclic separation certificates. Smallest integral margin 12321878837253666
+PASS generic_quartic/cyclic_five.py (42.4 s)
+presentations 1
+canonical_tuples 728860462
+integral 728860462
+totally_positive 232011994
+minimum_below_one 3682763
+dnumbers 915
+Verified both adjacent-weight bounds below 5/8.
+verified 965 candidate tests, 952 strict certificates; last ratio excluded by the codifferent
+PASS field_checks/sixteen/irr_verify.py (29.3 s)
+R 2048 [(0, 0, 16), (0, 2, 0), (2, 0, 0), (2, 2, 0)]
+T 8192 [(0, 0, 0), (0, 2, 16)]
+PASS field_checks/forty/quadratic40.py (3.6 s)
+(8, 12, 24) 3 1 {'z': [228125000, 331250000], 's': [138735071, 184713958], 'r': [0, 507303839], 'a': [0, 231418960], 'A': [277455352, 315209568], 'B': [3252217048, 3554138705], 'dyq': [688671875, 755937500], 'dyp': [-292968750, -144531250]}
+PASS field_checks/moments/moments24.py (0.9 s)
+(4, 0, 0, 0) 144 72 0 0
+(8, -2, 0, 0) 288 192 60 0
+(8, -1, 0, -1) 144 48 0 0
+(12, -3, -2, 1) 0 0 0 0
+(12, 0, -2, 0) 0 0 0 0
+(12, 0, 0, -2) 144 0 0 0
+(12, 2, -2, -2) 0 0 0 0
+(24, -6, 4, -4) 288 96 72 0
+PASS field_checks/moments/quartic24.py (0.2 s)
+Modulo 8: [0, 8, 0, 0, 0, 0, 0, 16]
+Modulo 11: [14, 0, 12, 12, 32, 14, 32, 0]
+PASS field_checks/moments/quartic24_two_primes.py (0.2 s)
+3 1 {'z': [228125000, 321875000], 's': [138884337, 182659825], 'r': [0, 3000000], 'a': [0, 269981546], 'A': [269582893, 309275159], 'B': [3324984000, 3535577314], 'dyq': [691406250, 755859375], 'dyp': [-308593750, -144531250]}
+7 3 {'z': [228125000, 232812500], 's': [54522534, 57911311], 'r': [0, 3000000], 'a': [0, 408266191], 'A': [388051443, 416100831], 'B': [7178144514, 7578352610], 'dyq': [890625000, 896484375], 'dyp': [-27343750, 11718750]}
+PASS field_checks/moments/moments16.py (0.6 s)
+(3, 1, 11, 5) (14, 11, 7, 10) 128 128 [16, 1856, 64, 0, 0]
+(3, 1, 11, 5) (12, 3, 6, 12) 128 128 [28, 3584, 160, 16, 0]
+(7, 3, 53, 17) (14, 11, 7, 10) 128 128 [12, 1392, 56, 0, 0]
+(7, 3, 53, 17) (12, 3, 6, 12) 128 128 [0, 0, 0, 0, 0]
+PASS field_checks/moments/quartic16.py (0.0 s)
+(8, 28, 56) 64 0 True 10075 2817 1048575
+(8, 44, 88) 64 4 True 1239 433 1048407
+(8, 13, 104) 64 4 True 1407 548 1048567
+(8, 17, 136) 64 4 True 885 331 1048359
+(12, 5, 60) 64 16 True 2431 997 1048411
+(12, 28, 21) 64 2 True 337 100 1046448
+(12, 40, 120) 64 2 True 103 20 1039935
+(12, 44, 33) 64 2 True 145 42 1048287
+(12, 13, 156) 64 2 True 133 28 1044295
+(8, 48) 64 4 True 14689 5529 1048573
+fields 9
+canonical_primitive_tuples 673368
+integral 43595
+totally_positive 14052
+minimum_below_one 3205
+dnumbers 185
+presentations 1
+canonical_tuples 4494
+integral 4494
+totally_positive 1406
+minimum_below_one 314
+dnumbers 11
+fields 5
+canonical_primitive_tuples 262914303
+integral 16480059
+totally_positive 5486891
+minimum_below_one 224709
+dnumbers 752
+(8, 28, 56) 11 2429 3 0
+(8, 44, 88) 2 1181 3 0
+(8, 13, 104) 0 0 0 0
+(8, 17, 136) 1 47 1 0
+(12, 5, 60) 10 1870 0 0
+(12, 28, 21) 4 1261 0 0
+(12, 40, 120) 6 1774 0 0
+(12, 44, 33) 1 416 0 0
+(12, 13, 156) 0 0 0 0
+(8, 48) 3 1765 0 0
+primitive ratio orbits excluded 752 minimum exact gap 73799736156295315200
+(8, 28, 56) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 12711 4463 262143
+(8, 28, 56) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 123 42 523780
+(8, 44, 88) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 1671 507 262142
+(8, 44, 88) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 77 19 516622
+(8, 13, 104) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 1429 484 262124
+(8, 13, 104) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 101 30 508049
+(8, 17, 136) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 657 182 262047
+(8, 17, 136) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 99 24 522926
+(8, 60, 120) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 291 53 261821
+(8, 60, 120) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 71 9 520059
+(8, 76, 152) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 61 0 0
+(8, 76, 152) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 55 6 505763
+(8, 21, 168) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 289 73 262101
+(8, 21, 168) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 59 13 495682
+(8, 92, 184) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 43 0 0
+(8, 92, 184) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 41 5 508679
+(8, 29, 232) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 79 0 0
+(8, 29, 232) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 45 11 518802
+(8, 33, 264) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 47 0 0
+(8, 33, 264) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 39 4 503805
+(8, 37, 296) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 41 0 0
+(8, 37, 296) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 35 4 512310
+(8, 41, 328) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 35 0 0
+(8, 41, 328) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 29 3 512854
+(8, 48) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 17239 6320 262143
+(8, 48) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 107 29 520982
+(8, 80) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 1145 364 262140
+(8, 80) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 39 7 519649
+(8, 112) 256 1/2 1/2 5/8 5/8 1/4 1/8 True 43 0 0
+(8, 112) 256 1/2 1/2 5/8 11/16 1/2 1/4 True 25 4 452452
+(8, 28, 56) 256 5/8 5/8 5/8 5/8 5/8 0 True 69 8 628971
+fields 12
+canonical_primitive_tuples 130937039
+integral 8233218
+totally_positive 2738791
+minimum_below_one 126426
+dnumbers 489
+presentations 3
+canonical_tuples 138627
+integral 138627
+totally_positive 43886
+minimum_below_one 5187
+dnumbers 67
+field counts {(8, 28, 56): 283, (8, 44, 88): 9, (8, 13, 104): 49, (8, 17, 136): 7, (8, 60, 120): 40, (8, 76, 152): 5, (8, 21, 168): 81, (8, 92, 184): 9, (8, 29, 232): 2, (8, 33, 264): 4, (8, 48): 29, (8, 80): 12, (8, 112): 26}
+primitive ratios excluded 556 minimum exact gap 540932146177607232985
+(5, 20) 128 11/20 11/20 11/20 11/20 11/20 None True 311 146 576511
+(5, 20) 128 3/5 3/5 3/5 3/5 3/5 None True 79 36 621376
+(5, 20) 128 1/2 1/2 1/2 1/2 1/2 1/2 True 2743 1284 524172
+(5, 20) 128 1/2 1/2 1/2 1/2 1/2 None True 3 0 0
+908 retained representatives
+cyclic conductor 20 {'high': 721, 'irr': 183, 'half': 24, 'gold': 108, 'eleven': 3, 'three': 12} total exact exclusions 1051
+(8, 5, 40) 76 1/2 1/2 1/2 1/2 1/2 1/2 True 19473 8109 524281
+(8, 5, 40) 48 1/2 1/2 1/2 1/2 1/2 1/2 True 46225 22306 524238
+(8, 5, 40) 300 23/36 23/36 23/36 23/36 23/36 None True 333 98 669602
+(8, 5, 40) 300 11/16 11/16 11/16 11/16 11/16 None True 137 32 716482
+(8, 5, 40) 300 5/8 5/8 11/16 11/16 1/2 None True 395 114 524116
+(8, 5, 40) 300 1/2 1/2 11/16 11/16 3/4 None True 63 15 785069
+fields 1
+canonical_primitive_tuples 1147908755
+integral 71995752
+totally_positive 23994346
+minimum_below_one 689309
+dnumbers 594
+rational trace cap 38 moment counts {(16, 62, 64, 1): (15, 0, 0), (32, 254, 368, 1): (197, 0, 0)}
+golden trace cap 24 moment counts {(14, 47, 26, 1): (15, 0, 0), (18, 43, 18, 1): (23, 1, 0)}
+exceptional moment pair (6,81), largest normalized weight > 0.85
+Q(sqrt2,sqrt5): exact Fourier separations 1394 irrational branch counts {(8, '1/2'): 75, (40, '3/4'): 75, (5, '2/3'): 75, (5, '143/200'): 553}
+PASS quartic_more/verify.py (74.7 s)
+denominator 50 nodes 3117 moment leaves 1029 largest upper 1048575 / 1048576
+PASS quartic24_nonhalf_height.py (0.3 s)
+primitive conjugacy classes 62 exact exclusions 62
+PASS quartic24_nonhalf_check.py (3.3 s)
+Exact least-unit sieve: [5, 8, 12, 13, 17, 21, 24, 28, 40, 44, 56, 60]
+After the inert-three argument: [5, 8, 12, 13, 21, 24, 28, 40, 60]
+PASS: all bounded-field comparisons.
+PASS quadratic_conductor_check.py (0.0 s)
+Quadratic units, trace ideals, projection bounds and residue obstructions verified.
+PASS quadratic_trace_bounds.py (0.0 s)
+K24 rational reduction: primitive ratios, complete mod5 cycles, and both exact margins verified.
+PASS quadratic_24_28_checks/quadratic_twenty_four_rational_audit.py (0.0 s)
+Full unit signature certificate: [7, 2, 1]
+power 0 vectors 278183 units 326 total_shapes 55
+power 1 vectors 105399 units 276 total_shapes 101
+power 2 vectors 39727 units 228 total_shapes 139
+Excluded E, t, P(q), s, P(p): ((0, 14, 14), Fraction(5, 14), Fraction(1, 28), Fraction(13, 14), Fraction(13, 28))
+Excluded E, t, P(q), s, P(p): ((-7, 14, 21), Fraction(3, 7), Fraction(3, 49), Fraction(6, 7), Fraction(9, 49))
+Excluded E, t, P(q), s, P(p): ((-15, 27, 33), Fraction(2, 3), Fraction(1, 9), Fraction(5, 3), Fraction(73, 63))
+Excluded E, t, P(q), s, P(p): ((-20, 36, 44), Fraction(1, 2), Fraction(1, 16), Fraction(5, 4), Fraction(73, 112))
+Excluded E, t, P(q), s, P(p): ((-25, 45, 55), Fraction(2, 5), Fraction(1, 25), Fraction(1, 1), Fraction(73, 175))
+Excluded E, t, P(q), s, P(p): ((-30, 54, 66), Fraction(1, 3), Fraction(1, 36), Fraction(5, 6), Fraction(73, 252))
+Excluded E, t, P(q), s, P(p): ((-112, 168, 210), Fraction(3, 7), Fraction(9, 196), Fraction(1, 1), Fraction(61, 196))
+PASS: seven E values in the first branch, all violating P(p)<=1/7.
+PASS: no E values in the reciprocal branch.
+PASS: the conductor-seven cubic double-orbit residual is empty.
+PASS odd_degree_checks/cubic_height_check.py (0.7 s)
+(5, 6, 1) (0, 0, 1)
+(6, 5, 1) (0, 1, 1)
+(7, 14, 7) (1, -1, 1)
+(10, 17, 1) (1, -3, 2)
+(10, 24, 8) (0, 0, 2)
+(12, 20, 8) (0, 2, 2)
+(13, 26, 1) (-1, 1, 3)
+(14, 21, 7) (-1, 2, 3)
+(14, 49, 7) (0, -1, 3)
+(15, 54, 27) (0, 0, 3)
+(17, 10, 1) (-2, 3, 4)
+(18, 45, 27) (0, 3, 3)
+(19, 83, 1) (1, -4, 4)
+(20, 68, 8) (2, -6, 4)
+(20, 96, 64) (0, 0, 4)
+PASS: exactly 15 nontrivial ratio orbits in the proved range.
+PASS odd_degree_checks/cubic_ratio_bound.py (0.2 s)
+PASS: 9 global positive-definite certificates.
+PASS: 3 middle-root exclusions.
+PASS: 3 positive-definite certificates cover the norm-7 ratio.
+Remaining ratio polynomials: x^3-5x^2+6x-1 and x^3-6x^2+5x-1.
+PASS: the remaining ratios force E<2000 and E<44, respectively.
+PASS odd_degree_checks/cubic_ratio_fourier.py (0.1 s)
+Integral trace Gram matrix: ((Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)))
+n=2 admissible rows and ordered frames: (24, 144)
+n=3 admissible rows and ordered frames: (20, 0)
+PASS: conductor-seven lattice identities and frame assertions.
+PASS odd_degree_checks/cubic_seven_lattice_check.py (0.0 s)
+Degree-five conductor bounds verified.
+Conductor 11: 1838 outer ratios, 78 d-numbers and two rational-axis profiles; both excluded.
+PASS odd_degree_checks/higher_degree_quintic.py (1.8 s)
+presentations 1
+canonical_tuples 219167057
+integral 219167057
+totally_positive 69764613
+minimum_below_one 1492312
+dnumbers 695
+unexcluded (460, 162, 106, 44, 418, 84, 1)
+Cyclic conductor 16: 695 primitive ratios and 698 strict certificates.
+PASS generic_quartic/sixteen.py (10.4 s)
+ordinary [(0, 0, 8), (1, 0, 8), (1, 0, 16), (1, 1, 0)]
+signed [(0, 0, 0), (0, 0, 16), (0, 1, 8)]
+PASS field_checks/forty/primitive9.py (28.2 s)
+Quartic exact bounds passed: a<88, b<1472, field conductor<=25007.
+Outside24 explicitly listed fields, Tr_K(alpha)<=437; generic bound38.
+Outer inventory: 729 biquadratic and 133 cyclic quartic fields.
+The field and height reductions do not assert categorical exclusion.
+Cyclic outer presentations 232
+biquadratic
+fields 710
+canonical_primitive_tuples 96433626
+integral 5999513
+totally_positive 1993426
+minimum_below_one 79178
+dnumbers 258
+
+Exact quartic dual certificates: 258 ; surviving ratios: 0
+
+cyclic
+presentations 232
+canonical_tuples 7581015
+integral 143958
+totally_positive 44455
+minimum_below_one 5105
+dnumbers 281
+
+Exact cyclic dual certificates 281 ; survivors 0
+
+PASS: 539 primitive presentations excluded; the remaining list consists of 24 fields.
+PASS quartic_rational_frontier/verify_rational_frontier.py (16.0 s)
+8 7 square power 0 vectors 37611 units 1300 ratios 250
+8 7 square power 1 vectors 5567 units 570 ratios 340
+8 7 square power 2 vectors 781 units 246 ratios 369
+8 7 exact dual certificates verified: 284 ; uncovered full-degree ratios: 0
+8 9 square power 0 vectors 22965 units 718 ratios 140
+8 9 square power 1 vectors 7725 units 510 ratios 225
+8 9 square power 2 vectors 2667 units 336 ratios 271
+8 9 exact dual certificates verified: 206 ; uncovered full-degree ratios: 0
+All 490 primitive ratios excluded exactly.
+PASS sextic_certificates/verify_sextic.py (3.0 s)
+1 visited 13777
+0 visited 3471
+-1 visited 2531
+-2 visited 2397
+-3 visited 2373
+-4 visited 2375
+-5 visited 2375
+-6 visited 2373
+PASS field_checks/moments/adjacent16.cpp (1.0 s)
+ratios 113412 max denominator 531953587200
+distinct trace divisors 192437
+tests/sum/shift 23270270 3311 2615
+conductor 24 minimum, moments, Fourier 3 1 0
+seeds [(1, 0, 0, 0), (2, 0, -1, 0), (2, -1, 0, 0), (4, -2, -1, 1)] ratios 38115 max denominator 1991477346560
+tested sum shift 5032847 1597 1031
+conductor 16 minimum, moments, Fourier 1 1 0
+PASS field_checks/half/verify.py (45.5 s)
+EXCLUDED; denominator=200; nodes=8312559; moment_leaves=3200466; greatest_leaf_upper=2097151/2097152; max_depth=64
+PASS sextic_height_bound.cpp (33.6 s)
+PASS sextic_conductor_sieve.py
+PASS proper_subfield_ratios.py
+PASS sextic13_descent.py
+PASS sextic_matrix_bound.py 8 13 --verify
+PASS positive_dnumber_squares.py 5 7 1037
+PASS positive_dnumber_squares.py 5 9 86
+PASS positive_dnumber_squares.py 8 13 160
+PASS sextic_lattice.py 8 19 73 --exact
+PASS sextic_lattice.py 5 13 40 --exact
+PASS sextic_lattice.py 40 7 33 --exact
+PASS sextic_lattice.py 8 31 32 --exact
+PASS sextic_lattice.py 5 19 28 --exact
+PASS sextic_lattice.py 8 37 28 --exact
+PASS sextic_lattice.py 13 7 26 --exact
+PASS sextic_lattice.py 8 43 25 --exact
+PASS sextic_lattice.py 40 9 25 --exact
+PASS sextic_lattice.py 37 7 25 --exact
+PASS sextic_lattice.py 17 7 25 --exact
+PASS sextic_lattice.py 61 7 25 --exact
+PASS sextic_lattice.py 29 7 25 --exact
+PASS sextic_lattice.py 41 7 25 --exact
+PASS sextic_lattice.py 53 7 25 --exact
+PASS sextic_lattice.py 65 7 25 --exact
+PASS sextic_lattice.py 5 31 21 --exact
+PASS sextic_lattice.py 13 9 21 --exact
+PASS sextic_lattice.py 5 37 20 --exact
+PASS sextic_lattice.py 104 13 19 --exact
+PASS sextic_lattice.py 5 43 19 --exact
+PASS sextic_lattice.py 17 9 18 --exact
+PASS sextic_lattice.py 29 9 18 --exact
+PASS sextic_lattice.py 17 13 15 --exact
+PASS sextic_lattice.py 65 13 14 --exact
+PASS sextic_trace_systems.py 13 7
+PASS sextic_trace_systems.py 5 13
+PASS sextic_trace_systems.py 29 7
+PASS sextic_trace_systems.py 5 9
+PASS sextic_polytope.py 5 7 --verify
+PASS sextic_polytope.py 8 13 --verify
+PASS: all 39 complementary fields. The separate height-200 proof treats the other two.
+PASS sextic_complement/verify_complement.py (181.8 s)
+All 57 checks passed.

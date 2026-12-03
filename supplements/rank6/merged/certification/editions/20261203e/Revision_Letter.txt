@@ -1,0 +1,83 @@
+Revision letter
+Grothendieck rings of complex fusion categories: rank 6
+Edition 20261203e                                                                  Revision of edition 20261203d
+The revised book has 591 pages, down from 595. The classification comprises 61 based
+                                                                                 √ rings. The near-group
+ring C5 + 40 uniquely attains the two global maxima, µ = 40 and D = 810 + 360 5, where D is the global
+Frobenius–Perron dimension.
+
+
+Corrections to the hypotheses of proofs
+The half-E6 parameter reduction previously attributed too much to the neutral-output pentagon. With that
+equation alone, square roots of the relevant matrix blocks exist for arbitrary nonzero phase scalars. In an
+actual realization the vacuum pivotal pairings give additional identities. Determinants from the exterior-output
+pentagon then select the ordered pair of phases. The theorem now specifies which hypotheses give the reduction
+to eighteen parameters. The explicit solutions satisfy the full system.
+For the Ising and rank-eight Morita partners we give the conditions needed to pass from an approximate
+multiplication to a rigid haploid algebra in one place. The proof checks the coevaluation normalization,
+propagates the associativity error to the centrality error and controls the limiting unit pairing. The Q-system and
+module-category conclusions cite Carpi–Gaudio–Giorgetti–Hillier, Definition 2.14, Theorem 3.2 and Corollary
+3.8. Both interval tests passed.
+The quadratic-extension finiteness theorem now distinguishes categorifiability of the base, which makes its
+dimension a d-number, from the d-number hypothesis on the proposed extension. In the three-four-row Morita
+argument the opposite signs belong to the character values. The revised proof first establishes positivity of the
+two radical coefficients. We also corrected the identification of the adjoint SU(2)5 ring in the premodular list.
+
+
+Proofs consolidated and references verified
+A lemma for an already spherical category of rank n gives a pseudo-unitary Galois conjugate when 2[Q(D) : Q] > n.
+The point requiring proof is that the spherical character field contains D. If E is the spherical global dimension,
+then E/D is the dimension of the central object attached to the Perron character by Ostrik’s Theorem 2.13.
+Its forgetful image has the same dimension. Thus both E and E/D belong to the character field. The proof
+of transport cites Lemma 2.6 of the rank-four Hexagon volume. The strict inequality and the hypothesis of
+sphericality are used explicitly.
+The degrees five and six now use the general order-index calculation and the common conductor table where
+applicable. The stronger positivity estimates needed in the sextic ideal argument are retained. The quadratic
+classification uses one real-row lemma to handle cyclic cubic character orbits at several discriminants, and
+brings the unrestricted three-four-row classification forward. This removes a field-specific proof only after its
+independent prerequisites have been established.
+
+
+
+
+                                                        1
+For the unbounded sextic argument, the single slope r = 2 in the existing two estimates suffices for fifteen of the
+sixteen conductor pairs. Integer squaring gives an upper bound at most 2.9832, against a lower bound greater
+than 2.998. Only (5, 7) remains for an additional ring at that stage of the proof. The later exclusion is retained.
+In cubic degree the independent packet and codegree-three results replace repeated exclusions in two overlapping
+finite windows.
+For the frames, the revised argument gives the quadratic equation and multiplicities for the diagonal intertwiner.
+It uses the order-three quaternionic Hadamard classification of Chterental–Ðoković, §4, p. 15 of the arXiv version,
+and keeps the row-labelling argument required here.
+
+
+Consequences and their exact checks
+A single theorem now treats integral simple dimensions, integral squares and rank-four subrings in the integral-
+simple class. The calculation inspects all 366 pairs of an ambient ring and a basis simple. For the twelve
+qualifying rings with a rank-four subring, full tensor comparison distinguishes the two cyclic pointed cases, five
+Klein pointed cases, four dihedral representation rings and one Fibonacci product. The single-generator and
+joint-generator counts at cutoffs 4, 5, 6 now appear side by side. Inspection of all 61 tensors gives exactly nine
+rings without a nontrivial proper subring, without assuming a bound on the smallest generator. All nine pairs of
+printed numerical values were checked by rational root isolation.
+The odd-ramification lemma now precedes its first application. Its proof uses the regular element and therefore
+applies to a noncommutative Grothendieck ring as well. The ribbon obstruction now gives its precise indicator
+formula, its twist data and a verifiable witness in each of ranks 18 and 26. The introduction now derives finiteness
+up to tensor equivalence directly after the classification.
+
+
+Verification and publication
+All 29 named release tasks passed, including all 57 sphericality checks. A separate implementation checked all
+25 · 86 external cubic entries of the C5 + 40 reconstruction at each of 256 split evaluations, without eliminating
+any entry using charge support. The four-prime product exceeds the independently computed coefficient bound.
+The checker also verifies the other coefficient equations. The finite-window cubic and quartic calculations were
+replayed through D = 106 . The source, exact outputs and replay scopes accompany the book.
+We checked the current 25,421-row census overlay, the 61 printed model rows and all 19 rank-labelled lattice
+diagrams. The historical raw census is an input to these tests. Independent verification of the entire classification
+remains open. On the classification website, the fixed-rank cards now state that multiplicity is unrestricted, and
+the public document manifest distinguishes the two open cases through rank eight from the three open cases
+across the published ranges.
+
+
+
+
+                                                         2

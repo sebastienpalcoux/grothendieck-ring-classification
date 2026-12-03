@@ -450,9 +450,11 @@
       node.append(el("p", "case-prose", ring.status === "excluded" ? "The accepted proof excludes complex fusion categorification." : unresolved ? "General existence remains unresolved; necessary-condition witnesses are not categorical constructions." : ring.status === "pseudo_unitarily_realized" ? "A complex and pseudo-unitary realization is recorded; unitarity remains unproved." : "A unitary categorical model is recorded by the cited construction."));
       node.append(el("p", "case-small-note", "The fusion tensor and derived invariants use this page’s supplied case basis. Research reports retain their cited source basis, which can differ. Consult the recorded source conventions and basis maps when comparing entries."));
       const allReports = ring.research || [];
-      const canonical = allReports.filter(report => report.source?.startsWith("evidence/frontier/") || report.title === "Current accepted case decision");
-      const reports = canonical.length ? canonical : allReports;
-      const reportDetails = (report) => lazyDetails(report.title || label(report.source || "Research report"), () => {
+      const activeReports = allReports.filter(report => !report.historical);
+      const canonical = activeReports.filter(report => report.source?.startsWith("evidence/frontier/") || report.title === "Current accepted case decision");
+      const reports = canonical.length ? canonical : activeReports;
+      const reportDetails = (report) => lazyDetails(report.historical && report.title === "Current proof and remaining gap"
+        ? "Proof and remaining gap at the earlier stage" : report.title || label(report.source || "Research report"), () => {
           const content = el("div", "case-report-content");
           if (report.url || report.source) content.append(sourceLink(report.packaged ? "Open packaged source files ↗" : "Read the source record ↗", report.source, report.url));
           if (report.packaged) content.append(el("p", "case-source-path", report.source), restorationNote(report));
@@ -461,7 +463,8 @@
         }, "case-report");
       if (reports.length) node.append(reportDetails(reports[0]));
       const current = reports.slice(1).filter((report) => !/^(historical|earlier)/i.test(report.title || ""));
-      const historical = reports.slice(1).filter((report) => /^(historical|earlier)/i.test(report.title || ""));
+      const historical = reports.slice(1).filter(report => /^(historical|earlier)/i.test(report.title || ""))
+        .concat(allReports.filter(report => report.historical));
       for (const [title, entries] of [["Supporting research reports", current], ["Earlier research stages", historical]]) {
         if (entries.length) node.append(lazyDetails(`${title} · ${entries.length}`, () => {
           const group = el("div", "case-report-group");

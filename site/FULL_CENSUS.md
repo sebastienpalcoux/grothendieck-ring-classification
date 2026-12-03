@@ -2,14 +2,12 @@
 
 The [case directory](https://sebastienpalcoux.github.io/grothendieck-ring-classification/records.html)
 provides a permanent record for all **1,434,042** released based-isomorphism
-classes at ranks 3–12. It preserves the **3,462** existing research profiles:
-3,460 identify census classes, and two are the separate rank-two realizations.
+classes at ranks 3–12. There are **3,464** detailed research profiles. Of these, 3,460 identify census classes. Two rank-two realizations and the rank-six models at multiplicities sixteen and forty have independent profile identifiers.
 There is no categorifiability filter on census membership.
 
 The source snapshot and all compressed and uncompressed tensor hashes are in
 [`census_sources.json`](census_sources.json). The mathematical classification
-snapshot is pinned separately. This change transports existing decisions; it
-introduces no new categorical models or exclusions.
+snapshot is pinned separately. Its accepted rank-six overlay identifies three new categorical realizations within the census and lists the two rank-six models outside its bounds.
 
 ## Identifiers, basis and classification
 
@@ -19,7 +17,7 @@ whole-rank file is also displayed. The original tensor basis is retained.
 
 Existing `R…` and `F_{…}` identifiers keep their previous meanings and URLs.
 They are research-catalogue identifiers, which must not be assigned to new
-census entries by assuming identical numbering. Every profile is connected to
+census entries by assuming identical numbering. Each of the 3,460 in-census profiles is connected to
 exactly one census class by a unit-fixing permutation `p` satisfying
 `source[i][j][k] == profile[p[i]][p[j]][p[k]]` for **all** coefficients.
 Both tensor hashes and the permutation are exported in `profile_bindings.json`.
@@ -34,11 +32,7 @@ classification and the rank manuscript; it does not invent a case-specific
 criterion or claim that its exclusion route was rerun during this build.
 
 Missing detailed documentation is distinct from an unresolved decision. The
-full census has 1,433,502 exclusions, 530 modeled classes and 10 unresolved
-classes. The 530 models retain their original scope: 528 have unitary models,
-one has the recorded non-pseudo-unitary model, and R12_1_623 has a pseudo-unitary
-model with unitarity unproved. The two rank-two realizations are outside these
-finite-census totals.
+full census has 1,433,506 exclusions, 533 modeled classes and three unresolved classes. Of the modeled classes, 531 have unitary realizations. R6_2_124 has a spherical realization and admits no pseudo-unitary realization. R12_1_623 has a pseudo-unitary realization whose unitarity remains open. The four outside-census profiles are counted separately.
 
 These identifiers are frozen to this source snapshot. A future larger census
 must preserve this registry and its basis maps or introduce an explicitly
@@ -81,8 +75,7 @@ nonintegrality of the global dimension. An undecided bound fails the build;
 it is never encoded as “No”.
 
 The native implementation was compared with the independent symbolic
-characteristic-polynomial/root-isolation implementation on **all 3,462 existing
-profiles**. Publication checks additionally compare deterministic samples
+characteristic-polynomial/root-isolation implementation on the **3,462 profiles in the original release**. The current publication check separately recomputes and verifies the exact property records of all 3,464 profiles. Publication checks additionally compare deterministic samples
 throughout every rank, including the large-multiplicity census regions.
 These checks establish their stated computational scope; independent human
 verification and formalization remain pending.

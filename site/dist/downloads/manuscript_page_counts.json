@@ -1,6 +1,6 @@
 {
   "schema": "manuscript-page-counts/v1",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "counting_rule": "Count each distinct current document once, including its references and appendices; exclude website/supplement copies, compatibility aliases and the superseded rank-four and rank-five papers listed in historical_documents.",
   "document_counts": {
     "mathematical_manuscripts": 7,
@@ -44,9 +44,9 @@
       "title": "Grothendieck rings of complex fusion categories: rank 6",
       "kind": "mathematical_manuscript",
       "path": "manuscripts/rank6.pdf",
-      "pages": 591,
-      "sha256": "168ce5bed0ac591368ca5ee2104605f58fcd791822efd7e081fe67062f3bcc51",
-      "bytes": 4408496
+      "pages": 583,
+      "sha256": "5d60da1f1843502adee898160e9e272a0e27a1c64f00a1c6d3ac18ee2ceb7fcd",
+      "bytes": 4359902
     },
     {
       "title": "Rank seven",
@@ -75,11 +75,11 @@
     }
   ],
   "totals": {
-    "mathematical_manuscript": 962,
+    "mathematical_manuscript": 954,
     "verification_guide": 0,
     "research_status_report": 12,
-    "mathematical_manuscripts_and_guides": 962,
-    "all_distinct_documents": 974
+    "mathematical_manuscripts_and_guides": 954,
+    "all_distinct_documents": 966
   },
   "classification_scope": {
     "rank2": "Unrestricted",
@@ -196,9 +196,10 @@
   },
   "rank6_edition": {
     "schema": "rank6-merged-publication/v1",
-    "date": "2026-12-03",
-    "revision": "20261203e",
+    "date": "2026-12-04",
+    "revision": "20261204f",
     "title": "Grothendieck rings of complex fusion categories: rank 6",
+    "decision_date": "2026-12-03",
     "base_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
     "code_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
     "manuscript": "manuscripts/rank6.pdf",
@@ -271,15 +272,15 @@
         "census_membership": "outside the historical multiplicity-nine census"
       }
     ],
-    "pages": 591,
+    "pages": 583,
     "canonical_documents": {
       "manuscripts/rank6.tex": {
-        "sha256": "a733922d278e2bf493cb0bceca6ec03780540821f2d093ef7b0cdeccf01dc69e",
-        "bytes": 2269758
+        "sha256": "fb218449b6ca314bba8e11f5ef573f1295ec28e3a7745624bb9eea3ed0951d5f",
+        "bytes": 2238585
       },
       "manuscripts/rank6.pdf": {
-        "sha256": "168ce5bed0ac591368ca5ee2104605f58fcd791822efd7e081fe67062f3bcc51",
-        "bytes": 4408496
+        "sha256": "5d60da1f1843502adee898160e9e272a0e27a1c64f00a1c6d3ac18ee2ceb7fcd",
+        "bytes": 4359902
       }
     }
   }

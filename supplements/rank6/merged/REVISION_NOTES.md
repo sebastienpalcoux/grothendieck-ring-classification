@@ -1,6 +1,16 @@
+# Revision 20261204f
+
+The revised book has 583 pages and 13 chapters. See the [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [mathematical review](certification/round_f/MATHEMATICAL_REVIEW.md), [census coverage](certification/round_f/coverage.json) and [release replay](certification/round_f/release/SUMMARY.json).
+
+One lemma now treats short signed dimension rows throughout the field analysis. The cubic and quartic projection estimates use the same trace-form identity. A single rank-four subring argument supplies both dimension bounds, and the wider sextic calculation subsumes the earlier six-row exclusion. The model constructions share the pentagon reduction where their hypotheses agree. The chapter review identifies the rank-two through rank-five Hexagon results used in these reductions.
+
+The tensor check compares all 25,421 stored classes up to unit-preserving relabelling and tests 32,945,616 associativity entries. Two independent obstruction tests account for 24,140 exclusions. Historical certificates supply the remaining 1,222, including eleven checked in their frozen multiplicity-nine source context. This covers every recorded exclusion. The generation of the original census was not repeated.
+
+---
+
 # Revision 20261203e
 
-The revised book has 591 pages. See the [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [chapter review](certification/round_e/MATHEMATICAL_REVIEW.md), [full four-prime reconstruction check](certification/round_e/dense_reconstruction.json) and [29-task release replay](certification/round_e/release/SUMMARY.json).
+The revised book has 591 pages. See the [revision letter](certification/editions/20261203e/Revision_Letter.pdf), [chapter review](certification/round_e/MATHEMATICAL_REVIEW.md), [full four-prime reconstruction check](certification/round_e/dense_reconstruction.json) and [29-task release replay](certification/round_e/release/SUMMARY.json).
 
 This edition corrects the hypotheses for the half-E6 parameter reduction, consolidates the Q-system estimates, removes repeated conductor and short-row calculations, and uses one slope for fifteen sextic exclusions. An exact census of simple dimensions and proper subcategories verifies the integral-simple and generating-object statements. The classification gives 61 realized Grothendieck rings.
 
