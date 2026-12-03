@@ -1,5 +1,7 @@
 # Arithmetic checks for spherical structures in rank six
 
+The complete sphericality proof is now incorporated in the [merged rank-six book](../../../manuscripts/rank6.pdf). Its current replay is also included in the [merged package](../merged/README.md). This directory preserves the published sphericality version and its original checks; Hexagon 2611.01078 is unchanged.
+
 These files reproduce the finite computations used in *Spherical structures on fusion categories of rank six*. Run the following commands from this directory.
 
 ```sh

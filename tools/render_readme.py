@@ -14,6 +14,19 @@ parser.add_argument('--identity',type=Path,default=ROOT/'data/rank6_release_iden
 parser.add_argument('--output',type=Path,default=ROOT/'README.md')
 parser.add_argument('--check',action='store_true')
 args=parser.parse_args()
+successor=ROOT/'data/rank6_merged_revision.json'
+if successor.is_file() and json.loads(successor.read_text()).get('revision')=='20261203b':
+    import sys,hashlib
+    receipt=json.loads((ROOT/'data/manuscript_editions/2026-12-03/status_receipt.json').read_text())
+    for name in ('README.md','docs/PROJECT_GUIDE.md'):
+        source=ROOT/name
+        if args.check and hashlib.sha256(source.read_bytes()).hexdigest()!=receipt['files'][name]['after_sha256']:
+            raise ValueError('Refresh the current edition identity for '+name)
+        target=args.output if name=='README.md' else args.output.parent/name
+        if not args.check and target.resolve()!=source.resolve():
+            target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(source.read_bytes())
+    print('Current merged-edition README and project guide retained'+(' and verified.' if args.check else '.'))
+    sys.exit(0)
 status=json.loads((ROOT/'data/classification_status.json').read_text())
 state={(x['rank'],x['multiplicity']):x for x in status['rows']}
 ranks=sorted({r for r,m in state if 2 <= r <= 8})

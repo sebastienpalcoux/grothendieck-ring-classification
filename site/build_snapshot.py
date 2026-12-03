@@ -47,6 +47,17 @@ def main():
     if args.classification_commit and (len(args.classification_commit) != 40 or any(c not in "0123456789abcdef" for c in args.classification_commit)):
         parser.error("--classification-commit requires a full 40-character commit SHA")
     repo = args.classification.resolve()
+    from rank6_edition import active as rank6_active, finalize, refresh_receipt
+    if rank6_active(repo):
+        if repo != HERE.parent:
+            raise ValueError('Build the current edition from its own repository checkout')
+        finalize()
+        from current_presentation import apply
+        from version_catalogue import main as version_catalogue
+        from version_assets import version_assets
+        apply(HERE);version_catalogue();version_assets();refresh_receipt()
+        print('Built the merged rank-six edition: 61 models, three open census cases.')
+        return
     sys.path.insert(0,str(repo/'tools'))
     from frontier import active as current_frontier_active
     if current_frontier_active(repo):

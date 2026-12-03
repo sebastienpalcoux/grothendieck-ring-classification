@@ -14,14 +14,18 @@ from build_full_census import (DIST, ROOT, FIELDS, STATUSES, PROFILE_BIT, compac
 
 
 def check(source_cache, full=False, property_samples=False):
+    from rank6_edition import active as rank6_active, NEW_IDS
+    current=rank6_active(ROOT)
+    outside=set(NEW_IDS) if current else set()
     root = DIST / 'data/full-census'
     manifest = json.loads((root / 'manifest.json').read_text())
     assert manifest['version'] == fingerprint(), 'Stale full census artifact'
     assert manifest['total'] == 1434042
-    assert manifest['detailed_profiles'] == 3462 and manifest['census_detailed_profiles'] == 3460
+    assert manifest['detailed_profiles'] == (3464 if current else 3462) and manifest['census_detailed_profiles'] == 3460
     assert manifest['rank_two_profiles'] == 2
-    assert manifest['counts'] == {'unitarily_realized': 528, 'excluded': 1433506,
-                                  'unresolved': 6, 'realized': 1, 'pseudo_unitarily_realized': 1}
+    assert manifest['counts'] == {'unitarily_realized': 531 if current else 528, 'excluded': 1433506,
+                                  'unresolved': 3 if current else 6, 'realized': 1, 'pseudo_unitarily_realized': 1}
+    assert manifest.get('additional_rank6_profiles',0)==len(outside)
     assert manifest['max_tensor_request_bytes'] <= 32768
     assert manifest['max_index_request_bytes'] <= 160000
     all_ranks = {r['rank']: r for r in manifest['ranks']}
@@ -106,11 +110,11 @@ def check(source_cache, full=False, property_samples=False):
         assert sorted(p) == list(range(n)) and p[0] == 0
         assert all(tensor[i][j][k] == profile['fusion_tensor'][p[i]][p[j]][p[k]]
                    for i in range(n) for j in range(n) for k in range(n))
-    assert binding_ids == {rid for rid, r in profiles.items() if r['rank'] >= 3}
+    assert binding_ids == {rid for rid, r in profiles.items() if r['rank'] >= 3 and rid not in outside}
     for rid, entry in metadata.items():
         payload = json.loads(verified(entry))
         assert payload['record'] == profiles[rid]
-        if entry['rank'] == 2:
+        if entry['rank'] == 2 or rid in outside:
             assert entry['census_id'] is None and payload['census'] is None
         else:
             assert payload['census']['census_id'] == entry['census_id']

@@ -6,6 +6,7 @@ import html
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote, urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "site/dist"
@@ -38,27 +39,36 @@ def render():
     flags = read_json(DIST / "data/ring_property_flags.json")["records"]
     entries = data["entries"]
     assert len({e["id"] for e in entries}) == len(entries), "Duplicate construction ID"
-    key = lambda e: tuple(map(int, re.fullmatch(r"R(\d+)_(\d+)_(\d+)", e["id"]).groups()))
+    def key(entry):
+        record = records[entry["id"]]
+        return (record["rank"], record["multiplicity"],
+                tuple(int(part) if part.isdigit() else part for part in re.split(r"(\d+)", entry["id"])))
     entries = sorted(entries, key=key)
     cards = []
     for entry in entries:
         identifier = entry["id"]
-        rank, multiplicity, _ = key(entry)
         record = records[identifier]
+        rank, multiplicity = record["rank"], record["multiplicity"]
         assert record["existence"] in ("unitary", "realized", "unitarily_realized", "pseudo-unitary"), identifier
-        assert (record["rank"], record["multiplicity"]) == (rank, multiplicity), identifier
+        assert entry.get("rank", rank) == rank and entry.get("multiplicity", multiplicity) == multiplicity, identifier
+        census_name = re.fullmatch(r"R(\d+)_(\d+)_(\d+)", identifier)
+        if census_name:
+            assert tuple(map(int, census_name.groups()[:2])) == (rank, multiplicity), identifier
         assert flags[identifier]["tensor_sha256"] == record["tensor_sha256"], identifier
         props = flags[identifier]["properties"]
         assert len(props) == 8 and all(type(v) is bool for v in props.values()), identifier
         source = (ROOT / entry["source"]).resolve()
         assert source.is_relative_to(ROOT) and source.is_file(), entry["source"]
         search = " ".join(entry[field] for field in ("title", "construction", "inputs"))
-        cards.append(f'''      <article class="construction-entry" id="{identifier}" data-id="{identifier}" data-rank="{rank}" data-multiplicity="{multiplicity}" data-search="{escape(search)}" data-properties="{escape(json.dumps(props, separators=(',', ':')))}" aria-labelledby="title-{identifier}">
-        <p class="construction-meta"><a href="#{identifier}" aria-label="Link to {identifier}">{identifier}</a><span>Rank {rank}</span><span>Multiplicity {multiplicity}</span></p>
-        <h2 id="title-{identifier}">{escape(entry['title'])}</h2>
+        identifier_html = escape(identifier)
+        case_url = "./case.html?" + urlencode({"rank": rank, "m": multiplicity, "id": identifier})
+        scope = f'\n        <p class="case-small-note">Census scope: {escape(record["census_membership"])}. No census identifier is assigned.</p>' if record.get("census_membership") else ""
+        cards.append(f'''      <article class="construction-entry" id="{identifier_html}" data-id="{identifier_html}" data-rank="{rank}" data-multiplicity="{multiplicity}" data-search="{escape(search)}" data-properties="{escape(json.dumps(props, separators=(',', ':')))}" aria-labelledby="title-{identifier_html}">
+        <p class="construction-meta"><a href="#{quote(identifier, safe='')}" aria-label="Link to {identifier_html}">{identifier_html}</a><span>Rank {rank}</span><span>Multiplicity {multiplicity}</span></p>
+        <h2 id="title-{identifier_html}">{escape(entry['title'])}</h2>
         <p class="construction-description">{escape(entry['construction'])}</p>
-        <p class="construction-inputs"><strong>Ingredients and context.</strong> {escape(entry['inputs'])}</p>
-        <div class="construction-links"><a href="./case.html?rank={rank}&amp;m={multiplicity}&amp;id={identifier}">Complete case record →</a><a href="{escape(GITHUB + entry['source'])}">{escape(entry['source_label'])} ↗</a></div>
+        <p class="construction-inputs"><strong>Ingredients and context.</strong> {escape(entry['inputs'])}</p>{scope}
+        <div class="construction-links"><a href="{escape(case_url)}">Complete case record →</a><a href="{escape(GITHUB + entry['source'])}">{escape(entry['source_label'])} ↗</a></div>
       </article>''')
     options = "".join(f'<option value="{r}">{r}</option>' for r in sorted({key(e)[0] for e in entries}))
     return f'''<!doctype html>
@@ -86,7 +96,7 @@ def render():
     <nav class="top-nav" aria-label="Main navigation"><a href="./index.html#atlas">Explore</a><a href="./records.html">Case records</a><a href="./constructions.html" class="nav-active" aria-current="page">New constructions</a><a href="./unresolved.html">Unresolved cases</a><a href="./index.html#papers">Papers</a><a href="./theory.html">Theory &amp; definitions</a></nav>
   </header>
   <main id="construction-main">
-    <section class="case-hero"><p class="eyebrow">RING ATLAS / CONSTRUCTIONS CATALOGUE</p><h1>“New” <em>constructions</em></h1><p class="case-hero-description">Specific constructions, their known ingredients, and the proofs that identify their census rings.</p></section>
+    <section class="case-hero"><p class="eyebrow">RING ATLAS / CONSTRUCTIONS CATALOGUE</p><h1>“New” <em>constructions</em></h1><p class="case-hero-description">Specific constructions, their known ingredients, and the proofs that identify their fusion rings.</p></section>
     <section class="case-content-section" aria-label="Documented construction examples">
       <aside class="construction-scope" aria-labelledby="meaning-of-new">
         <h2 id="meaning-of-new">What does “new” mean here?</h2>

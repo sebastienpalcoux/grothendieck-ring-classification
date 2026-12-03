@@ -2,12 +2,13 @@
 
 The merged book contains the mathematical reductions and proofs. This directory records the finite checks replayed during the merge, the exact new-model certificates, and the inherited census evidence. A passing program certifies its stated finite calculation; the surrounding theorem hypotheses and completeness arguments are in the manuscript.
 
-## Fresh checks
+## Checks from the merge round (revision a)
 
 | Check | Recorded result and scope |
 |---|---|
 | Sphericality | All 57 top-level checks passed, including the nested finite-field, unit, lattice and interval enumerations. |
 | Classification segment | All 18 selected cubic, quartic, subcategory and generator checks passed. |
+| Final degree-four and degree-six closure | Four additional checks passed: full unit bases, the quartic unit tube through `10^20`, and the quartic and sextic third-moment separations. |
 | Additional structural and arithmetic audit | The exact Klein, Ising/rank-eight, all-height and dimension-branch checks recorded in the audit reports passed. |
 | Half-E6 construction | Direct characteristic-zero neutral and exterior identities passed; the exterior block sizes are 30, 24, 24 and 46. |
 | Current model registry | All six registry/statistical checks passed for 61 rings and the related historical subsets. |
@@ -33,3 +34,7 @@ The merge round did **not** regenerate the raw 25,421-ring census or rerun every
 See [the code guide](../code/README.md) for exact commands and dependencies. The portable driver writes a complete input hash manifest, individual logs and `SUMMARY.json` to a new directory. It copies its inputs into a temporary workspace and refuses optimized Python.
 
 The release's manifests distinguish code/census identities, fresh-run inputs and the final manuscript identity. They do not turn the complete mathematical argument into a formal proof assistant certificate. Independent human verification remains pending, as disclosed in the manuscript.
+
+## Round b: completion and independent checks
+
+`round_b/` records revision b’s new scoped mathematical readings, fresh registry/census and C5+40 checks, the exact rank-eight bridge replay and the rebuilt document. Its reports state precisely what was inspected and what was inherited. The 20261203a document identities and package manifest are retained under `editions/20261203a/`. The earlier `editorial_audit/status_sync_report.md` records a prepared local checkout whose final integration was interrupted; it is not evidence that the earlier remote branch had already been advanced. Use the current completion records for the integrated edition.

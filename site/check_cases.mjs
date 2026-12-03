@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import {createHash,webcrypto} from "node:crypto";
 import {fileURLToPath} from "node:url";
 
 const dist=path.join(path.dirname(fileURLToPath(import.meta.url)),"dist");
@@ -72,13 +73,13 @@ assert.equal(caseSource.split(caseEnd).length,2,"Expected one case application e
 function casesFor(search) {
   const sandbox=context(search);vm.createContext(sandbox);
   vm.runInContext(caseSource.replace(caseEnd,
-    "  globalThis.testCases={parseFilters,scopeText,matchesFilters,caseURL,downloadLink,safeURL,categoryClosure,categoryExclusionText,categoryDiagram,braidedStatusText,renderBraidedStatus,renderCategorification,renderSources};\n})();"),sandbox);
+    "  globalThis.testCases={parseFilters,scopeText,matchesFilters,caseURL,downloadLink,safeURL,isProfileID,categoryClosure,categoryExclusionText,categoryDiagram,braidedStatusText,renderBraidedStatus,renderCategorification,renderSources};\n})();"),sandbox);
   sandbox.testCases.parseFilters();return sandbox.testCases;
 }
 const selections=[
-  ["",5],["?rank=8&m=3",3],["?rank=8&max_m=3",3],["?rank=6",2],
-  ["?rank=6&m=4",1],["?rank=6&m=8",1],["?rank=6&max_m=7",1],
-  ["?rank=6&max_m=9",2],["?rank=7&m=5",0],["?rank=8&m=2",0],
+  ["",2],["?rank=8&m=3",2],["?rank=8&max_m=3",2],["?rank=6",0],
+  ["?rank=6&m=4",0],["?rank=6&m=8",0],["?rank=6&max_m=7",0],
+  ["?rank=6&max_m=9",0],["?rank=7&m=5",0],["?rank=8&m=2",0],
 ];
 for(const [query,count] of selections) {
   const api=casesFor(query),rows=unresolved.filter(api.matchesFilters);
@@ -92,6 +93,11 @@ for(const [query,count] of selections) {
 for(const query of ["?rank=-1","?rank=0","?m=1.5","?max_m=NaN","?rank=9007199254740992","?m=3&max_m=3"])
   assert.throws(()=>casesFor(query),undefined,`Invalid filter accepted: ${query}`);
 const caseAPI=casesFor("");
+for(const id of ["Half-E6-m16","C5+40"]) {
+  assert(caseAPI.isProfileID(id),`Missing named profile route: ${id}`);
+  assert.equal(new URL(caseAPI.caseURL({id}),origin).searchParams.get("id"),id,"Identifiers must survive URL encoding");
+}
+for(const id of ["C5 40","C5+400","Half-E6-m160","<script>"]) assert(!caseAPI.isProfileID(id));
 for(const bad of ["javascript:alert(1)","data:text/html,test","file:///tmp/test"])assert.equal(caseAPI.safeURL(bad),null);
 for(const ring of unresolved.concat(realized,resolved)) {
   const link=caseAPI.downloadLink(ring),url=new URL(link.href,origin);
@@ -187,6 +193,8 @@ for(const ring of unresolved) {
   for(const diagram of ringDiagrams)assert.doesNotMatch(diagram.textContent,/braid/i,`Braiding entered the structure hierarchy: ${ring.id}`);
 }
 
+const constructedResolvedIDs=["R6_4_155","R6_8_1660","R8_3_941","R8_3_982"];
+assert.deepEqual(resolved.filter(r=>r.status==="unitarily_realized").map(r=>r.id).sort(),constructedResolvedIDs);
 for(const ring of resolved) {
   const view=caseAPI.renderCategorification(ring);
   assert.doesNotMatch(view.textContent,/General categorifiability remains unresolved/);
@@ -194,7 +202,7 @@ for(const ring of resolved) {
     assert.match(view.textContent,/No general categorification/);
     assert.equal(descendants(view).filter(node=>node.getAttribute("role")==="img").length,0,"Excluded cases do not need hypothetical-structure diagrams");
   } else {
-    assert.equal(ring.id,"R8_3_982");
+    assert(constructedResolvedIDs.includes(ring.id));
     assert.equal(ring.status,"unitarily_realized");
     assert.match(view.textContent,/Unitary categorification realized/);
     assert.match(view.textContent,/do not assert that every categorification is unitary/);
@@ -207,7 +215,7 @@ const appSource=read("app.js"),appEnd="\nstart();";
 assert.equal(appSource.split(appEnd).length,2,"Expected one atlas application entry point");
 const sandbox=context();vm.createContext(sandbox);
 vm.runInContext(appSource.replace(appEnd,
-  "\nglobalThis.testApp={state,element,unresolvedUrl,linkUnresolvedText,tensorDownload,renderDetail,renderScope,renderTheoreticalUpdate,renderRingProfile,renderPapers,renderFilters};"),sandbox);
+  "\nglobalThis.testApp={state,element,countRow,unresolvedUrl,linkUnresolvedText,tensorDownload,renderDetail,renderScope,renderTheoreticalUpdate,renderRingProfile,renderPapers,renderFilters};"),sandbox);
 const app=sandbox.testApp,doc=sandbox.document;
 app.state.data=atlas;
 app.state.models=realized;
@@ -241,14 +249,14 @@ assertLink(doc.querySelector("#research-update-title"),`${currentOpen} open case
 assertLink(doc.querySelector("#theoretical-update-heading"),`${currentOpen} open cases`,"");
 for(const selector of ["#research-update-summary","#theoretical-update-scope"])
   assertLink(doc.querySelector(selector),`${rank8Open} unresolved cases`,"?rank=8&m=3");
-assertLink(doc.querySelector("#research-update-summary"),"2 rank-six","?rank=6");
+assert(!links(doc.querySelector("#research-update-summary")).some(a=>new URL(a.href,origin).searchParams.get("rank")==="6"),"Completed rank six has no unresolved-count link");
 assertLink(doc.querySelector("#research-update-summary"),`${rank8Open} rank-eight`,"?rank=8");
 for(const ring of realized) {
   const link=app.tensorDownload(ring),url=new URL(link.href,origin);
   assert.equal(decodeURIComponent(url.pathname),`/grothendieck-ring-classification/downloads/fusion-tensors/${ring.id}.txt`);
   assert.equal(link.download,`${ring.id}.txt`);
 }
-console.log("Case navigation checked: filters, count links, 228 tensor routes, distinct structural/Galois-existence implications, and separate braided status.");
+console.log(`Case navigation checked: filters, count links, ${unresolved.length+resolved.length+realized.length} tensor routes, distinct structural/Galois-existence implications, and separate braided status.`);
 
 // A census-only extension must never enter categorification data or imply
 // zero models/exclusions. Use a synthetic future rank rather than a new claim.
@@ -328,10 +336,23 @@ const fetchCatalogue=async url=>({ok:true,json:async()=>structuredClone(payloads
 const catalogueContext=context();catalogueContext.document.querySelector=()=>null;catalogueContext.fetch=fetchCatalogue;
 vm.createContext(catalogueContext);vm.runInContext(read("catalogue.js"),catalogueContext);
 const catalogue=await catalogueContext.RingCatalogue.load();
-assert.equal(catalogue.models.length,532);
-assert.equal(catalogue.cases.length,3462);
-assert.equal(new Set(catalogue.cases.map(r=>r.id)).size,3462);
-assert.equal(catalogue.cases.filter(r=>r.status==="unresolved").length,6);
+assert.equal(catalogue.models.length,537);
+assert.equal(catalogue.cases.length,3464);
+assert.equal(new Set(catalogue.cases.map(r=>r.id)).size,3464);
+assert.equal(catalogue.cases.filter(r=>r.status==="unresolved").length,3);
+assert.deepEqual(Array.from(catalogue.cases.filter(r=>r.status==="unresolved"),r=>r.id).sort(),["R8_3_1154","R8_3_928","R9_2_137"]);
+assert.equal(catalogue.models.filter(r=>r.rank===6).length,61);
+for(const id of ["R6_4_155","R6_8_1660","R8_3_941","Half-E6-m16","C5+40"]) {
+  const ring=catalogue.cases.find(r=>r.id===id);
+  assert.equal(ring.status,"unitarily_realized",id);
+  assert(catalogue.models.some(r=>r.id===id),`Missing model: ${id}`);
+}
+for(const [id,m] of [["Half-E6-m16",16],["C5+40",40]]) {
+  const ring=catalogue.cases.find(r=>r.id===id);
+  assert.equal(ring.atlas_id,null,id);
+  assert.equal(ring.multiplicity,m,id);
+  assert.match(ring.census_membership,/outside.*multiplicity-nine census/);
+}
 for (const id of ["R9_2_1607","R9_2_1975","R9_2_1976"]) {
   const ring=catalogue.cases.find(r=>r.id===id);
   assert.equal(ring.status,"excluded");
@@ -362,7 +383,11 @@ catalogueContext.RingCatalogue.mergeAtlas(state,catalogue);
 for (const original of realized) {const {properties,...record}=state.models.find(r=>r.id===original.id);assert.equal(JSON.stringify(record),JSON.stringify(original));}
 assert.equal(state.data.rows.length,atlas.rows.length+5);
 assert.equal(state.data.scope.length,atlas.scope.length+4);
-assert.equal(new Set(state.models.map(r=>r.id)).size,532);
+assert.equal(new Set(state.models.map(r=>r.id)).size,537);
+assert.equal(state.data.current_publication_documents.date,"2026-12-03");
+assert.equal(state.data.latest_catalogue_publication.date,"2026-12-03");
+assert.equal(state.data.latest_catalogue_publication.source_url,atlas.rank6_edition.source_url);
+assert.equal(state.data.publication_date,"2026-12-03");
 for(const [rank,total,models,open] of [[9,142,40,1],[10,194,58,0],[11,182,27,0],[12,632,152,0]]) {
   assert.equal(state.data.rows.find(r=>r.rank===rank).rings,total);
   assert.equal(state.data.grothendieck_rows.find(r=>r.rank===rank).rings,models);
@@ -378,15 +403,30 @@ for(const ring of catalogue.cases) {
   if(ring.status==="excluded")assert.equal(back,`./records.html?rank=${ring.rank}&m=${ring.multiplicity}`);
   if(ring.status==="unitarily_realized")assert.equal(back,`./index.html?rank=${ring.rank}&m=${ring.multiplicity}#rings`);
 }
+// Exercise both actual route branches, including '+' query decoding. The two
+// added models are individual profiles and must never request a census record.
+for(const id of ["Half-E6-m16","C5+40"]) for(const useCensus of [false,true]) {
+  const route=context("?id="+encodeURIComponent(id));route.document.body={dataset:{casePage:"detail"}};
+  route.RingCatalogue={load:async()=>catalogue};
+  const ring=catalogue.cases.find(r=>r.id===id);let requested;
+  if(useCensus) route.RingCensus={parseID:()=>null,getProfile:async value=>{requested=value;return {record:ring,census:null};},getRecord:()=>{throw Error("Named profiles have no census record");}};
+  vm.createContext(route);vm.runInContext(caseSource.replace(caseEnd,"  globalThis.routeCase=init;\n})();"),route);
+  await route.routeCase();
+  assert.equal(route.document.querySelector("#case-title").textContent,id);
+  assert.match(route.document.querySelector("#case-detail").textContent,/outside the historical multiplicity-nine census/);
+  if(useCensus) assert.equal(requested,id);
+  assert(!descendants(route.document.querySelector("#case-detail")).some(n=>hasClass(n,"census-profile-note")));
+}
 doc.querySelectorAll=()=>[];
-for(const ring of catalogue.models.filter(row=>row.rank>=9)) {
+for(const ring of catalogue.models.filter(row=>row.rank>=9||["Half-E6-m16","C5+40"].includes(row.id))) {
   app.state.profile=ring;app.state.matrixIndex=1;
   for(const tab of ["tensor","characters","source"]) {
     app.state.profileTab=tab;app.renderRingProfile();assert(doc.querySelector("#ring-profile").textContent.length>0);
   }
-  assert(links(doc.querySelector("#ring-profile")).some(item=>item.href===ring.report_url));
+  assert(links(doc.querySelector("#ring-profile")).some(item=>item.href===(ring.report_url||ring.model_reference_url)));
+  if(["Half-E6-m16","C5+40"].includes(ring.id)) assert(links(doc.querySelector("#ring-profile")).some(item=>item.textContent==="Read the construction and its proof scope ↗"&&item.href===ring.model_reference_url));
 }
-for(const query of ["","?rank=2&m=1","?rank=10&status=unresolved","?rank=11","?rank=11&status=realized","?rank=11&status=excluded","?rank=11&status=unresolved","?rank=9&m=2&status=unresolved","?rank=99&status=invalid","?q=R10_1_189","?rank=12","?rank=12&status=realized","?rank=12&status=pseudo_unitarily_realized"]) {
+for(const query of ["","?rank=2&m=1","?rank=6&m=16","?rank=6&m=40","?q=C5%2B40","?q=Half-E6-m16","?rank=10&status=unresolved","?rank=11","?rank=11&status=realized","?rank=11&status=excluded","?rank=11&status=unresolved","?rank=9&m=2&status=unresolved","?rank=99&status=invalid","?q=R10_1_189","?rank=12","?rank=12&status=realized","?rank=12&status=pseudo_unitarily_realized"]) {
   const directory=context(query);directory.location.href=origin+"records.html"+query;directory.fetch=fetchCatalogue;
   directory.history={replaceState:(_,__,url)=>{directory.location.href=String(url);directory.location.search=url.search;}};
   vm.createContext(directory);vm.runInContext(read("properties.js"),directory);vm.runInContext(read("catalogue.js"),directory);
@@ -409,15 +449,36 @@ for(const name of ["index.html","case.html","unresolved.html","records.html"]) {
   const html=read(name);assert.match(html,/src="\.\/catalogue\.js/);assert.doesNotMatch(html,/rank11-current|rank9-10-current|href="\.\/rank11\.html"/);
 }
 for(const name of ["rank11.html","rank9-10.html"])assert.match(read(name),/src="\.\/redirect\.js/);
-console.log("Unified catalogue checked: 3462 ordered case pages, 532 models, 6 open cases; shared rank/status/multiplicity filters and complete pagination through rank 12.");
+console.log("Unified catalogue checked: 3464 ordered case pages, 537 models, 3 open cases; named outside-census routes, shared rank/status/multiplicity filters and complete pagination through rank 12.");
 
 app.state.data=state.data;app.state.models=state.models;
 app.state.censusMap=new Map(state.data.rows.map(r=>[`${r.rank}:${r.multiplicity}`,r]));
 app.state.positiveMap=new Map(state.data.grothendieck_rows.map(r=>[`${r.rank}:${r.multiplicity}`,r]));
 app.state.statusMap=new Map(state.data.classification_rows.map(r=>[`${r.rank}:${r.multiplicity}`,r]));
+for(const m of [16,40]) {
+  app.state.selected=app.countRow(6,m);
+  assert(app.state.selected?.outside_census);
+  assert(!app.state.censusMap.has(`6:${m}`));
+  app.renderDetail();
+  const detail=doc.querySelector("#cell-detail");
+  assert.match(detail.textContent,/Fusion rings in censusOutside the published census/);
+  assert.doesNotMatch(detail.textContent,/Fusion rings in census1/);
+  assert(links(detail).some(a=>a.href===`./records.html?rank=6&m=${m}&scope=profiles`));
+}
 app.renderFilters();assert.equal(doc.querySelector("#rank-filters").children.length,12);
 assert.equal(doc.querySelector("#rank-filters").children.at(-1).textContent,"12");
-app.renderPapers();const papers=doc.querySelector("#paper-grid").children;
+// The current static page replaces the legacy frontier table with a completed
+// classification section; dynamic manuscript rendering must leave it visible.
+const querySelector=doc.querySelector;
+doc.querySelector("#rank6-frontier").hidden=false;
+doc.querySelector=selector=>selector==="#rank6-frontier-rows"?null:querySelector(selector);
+app.renderPapers();
+doc.querySelector=querySelector;
+assert.equal(doc.querySelector("#rank6-frontier").hidden,false);
+const papers=doc.querySelector("#paper-grid").children;
+const rank6Paper=[...papers].find(p=>links(p).some(a=>a.href.endsWith("/blob/main/manuscripts/rank6.tex")));
+assert(rank6Paper);assert.match(rank6Paper.textContent,/Unrestricted classification · 61 rings · automatic sphericality/);
+assert.match(doc.querySelector("#rank6-release").textContent,/unrestricted classification of 61 based rings/);
 assert.equal(papers.length,11);assert.match(papers.at(-1).textContent,/11 \/ RANK 12/);
 assert(links(papers.at(-1)).some(a=>a.href.endsWith("/blob/main/publications/rank12/paper/rank12.tex")));
 assert([...papers].some(p=>links(p).some(a=>a.href.endsWith("/blob/main/publications/rank9-rank10/paper/rank9-rank10.tex"))));
@@ -435,3 +496,63 @@ for(const [name,rank] of [["rank11.html","11"],["rank9-10.html",""]]) {
   if(rank)assert.equal(destination.searchParams.get("rank"),rank);
 }
 console.log("Standard rank controls, ordered manuscript shelf and current mathematical PDFs, common count-to-case links and legacy URL redirects checked.");
+
+// A small verified transport fixture exercises the full-census directory UI
+// without loading its 1.4-million-ring binaries. Full population and basis-map
+// checks remain in tests/check_full_census.mjs and check_full_census.py.
+const censusSource=read("census.js");
+async function namedProfileDirectory(query) {
+  const test=context(query),files=new Map(),requests=[];
+  test.location.href=origin+"records.html"+query;
+  test.document.body={dataset:{}};
+  test.history={replaceState:(_,__,url)=>{test.location.href=String(url);test.location.search=url.search;}};
+  Object.assign(test,{TextEncoder,TextDecoder,crypto:webcrypto,setTimeout,clearTimeout});
+  test.fetch=async url=>{
+    const name=url.split("?")[0];requests.push(name);
+    assert(files.has(name),`Unexpected directory request: ${name}`);
+    const raw=files.get(name);
+    return {ok:true,json:async()=>JSON.parse(raw),arrayBuffer:async()=>raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength)};
+  };
+  const rank=test.document.querySelector("#record-rank"),allRanks=new TestNode("option");
+  rank.append(allRanks);rank.querySelector=selector=>selector==='option[value=""]'?allRanks:null;
+  vm.createContext(test);vm.runInContext(read("properties.js"),test);vm.runInContext(censusSource,test);
+  const api=test.RingCensus;
+  const pack=(name,payload)=>{
+    const raw=Buffer.from(JSON.stringify(payload));files.set("./data/full-census/"+name,raw);
+    return {path:name,bytes:raw.length,sha256:createHash("sha256").update(raw).digest("hex")};
+  };
+  const metadata={};
+  for(const id of ["Half-E6-m16","C5+40"]) {
+    const record=catalogue.cases.find(r=>r.id===id);
+    const entry=pack(id==="C5+40"?"profiles/near-group.bin":"profiles/half-e6.bin",{record,census:null});
+    const flags=api.fields.reduce((bits,key,i)=>bits|(record.properties[key]?1<<i:0),0)|(2<<8)|(1<<11);
+    metadata[id]={...entry,rank:6,multiplicity:record.multiplicity,name:record.name,status:record.status,flags,census_id:null,search:""};
+  }
+  const profiles=pack("profiles.bin",metadata);
+  const manifest={schema:"ring-atlas/full-census/v1",version:/const dataVersion = "([^"]+)"/.exec(censusSource)[1],total:1434042,
+    ranks:[{rank:6,bound:9}],bands:[{rank:6,multiplicity:1,count:1}],profiles};
+  files.set("./data/full-census/manifest.json",Buffer.from(JSON.stringify(manifest)));
+  test.document.body.dataset.censusDirectory="full";
+  await api.directory();
+  return {test,api,requests};
+}
+for(const [id,m] of [["Half-E6-m16",16],["C5+40",40]]) {
+  for(const query of [`?scope=profiles&rank=6&m=${m}`,`?q=${encodeURIComponent(id)}`,`?rank=6&m=${m}&q=${encodeURIComponent(id)}`]) {
+    const {test,api,requests}=await namedProfileDirectory(query);
+    const list=test.document.querySelector("#record-list");
+    assert.match(test.document.querySelector("#record-count").textContent,/^1 matching detailed profiles/);
+    assert.equal(list.children.length,1);
+    assert.match(list.textContent,/Outside the historical multiplicity-nine census/);
+    assert(!links(list).some(a=>a.textContent==="View census basis →"));
+    assert(!descendants(list).some(n=>n.tagName==="button"),"No census download is offered for an outside-census model");
+    const route=links(list).find(a=>a.textContent==="Open record →");
+    assert.equal(new URL(route.href,origin).searchParams.get("id"),id);
+    const payload=await api.getProfile(id);
+    assert.equal(payload.record.id,id);assert.equal(payload.census,null);
+    assert(requests.every(name=>name.startsWith("./data/full-census/")));
+  }
+  const {test}=await namedProfileDirectory(`?rank=6&m=${m}`);
+  assert.match(test.document.querySelector("#record-list").textContent,/outside the published coverage/);
+  assert.doesNotMatch(test.document.querySelector("#record-count").textContent,/^0 matching/);
+}
+console.log("Named full-census profiles checked: verified individual payloads, high-multiplicity profile/search filters, encoded plus links, no fabricated census bindings or counts.");

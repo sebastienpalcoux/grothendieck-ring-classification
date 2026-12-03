@@ -1,10 +1,32 @@
 # Current research frontier
 
-**Current classification: six unresolved cases.** R8_3_1768 is excluded over the complex numbers by pivotal conjugation parity, using the established existence and complete center-domain reductions. The current continuation adds branch exclusions and conditional constructions, including the exact identification of Anyon Atlas B20-02148. No additional categorification is claimed.
+**Current classification · 3 December 2026, revision 20261203b.** Rank six has an unrestricted classification of **61 realized based rings**. The repository's remaining general categorification questions are exactly **R8_3_928, R8_3_1154 and R9_2_137**.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
-[Current proofs and exact replay](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/frontier/README.md)
+[Merged rank-six manuscript](../manuscripts/rank6.pdf) · [Single source](../manuscripts/rank6.tex) · [Rank-six exact checks](../supplements/rank6/merged/README.md) · [Earlier frontier proofs](../evidence/frontier/README.md)
+
+## Completed constructions
+
+The merged book supplies unitary realizations for the former open rings
+R6_4_155 and R6_8_1660 and for the rank-eight Morita partner R8_3_941.
+The exact construction statements are identified by stable labels in the
+[canonical source](../manuscripts/rank6.tex):
+
+| Ring | Construction statement |
+|---|---|
+| R6_4_155 | `thm:r9-klein-realized` |
+| R6_8_1660 | `thm:r9-ising-bridge` |
+| R8_3_941 | `thm:r9-rank-eight-realization` |
+| Half-E6 extension, multiplicity 16 | `thm:r9-half-realized` |
+| C5+40, multiplicity 40 | `thm:r12-near40-realized` |
+
+The rank-six census through multiplicity nine now contains 25,362 exclusions,
+59 models and zero unresolved cases among the same 25,421 inputs. Its two
+additional models, at multiplicities 16 and 40, give the unrestricted total of
+61. Rank eight through multiplicity three has 4,404 exclusions, 94 unitary
+models and two unresolved cases. The earlier necessary-condition searches
+retain their historical scope; they do not supply the new existence proofs.
 
 ## General exclusion of R8_3_1768
 
@@ -12,31 +34,13 @@ Conjugation X tensor V tensor X* preserves the symmetry sign of a nondegenerate 
 
 [Full proof](../evidence/frontier/replay/new/r1768/PALINDROMIC_EXCLUSION.md)
 
-## Six unresolved cases
-
-### R6_4_155
-
-Every positive Morita dual has the same based ring. In the specified order-32 near-group construction route, the parent group must be C4 × C2³. Compatible pointed data exist, but the parent category and required algebra are unconstructed. General categorification remains unresolved.
-
-[Proof and precise gap](../evidence/frontier/replay/current/r155/CONTINUATION.md)
-
-### R6_8_1660
-
-A nonreal dimension-weighted third indicator excludes real forms and braided representatives in the positive Morita class. The center is prime, excluding smaller direct modular sources. The proposed algebra 1+X and its R941 Morita partner remain conditional.
-
-[Proof and precise gap](../evidence/frontier/replay/current/pair/REPORT.md)
+## Three unresolved cases
 
 ### R8_3_928
 
 Three of four necessary center patterns are excluded. For the positive spherical representative in the existence reduction, the surviving Drinfeld center must have rank 40 and split as Z(C) = Sem⁻ ⊠ B, with B of rank 20 (or the conjugate orientation). Sem⁻ is the rank-two opposite semion category. Anyon Atlas B20-02148, Galois orbit 20.167, supplies exact candidate modular data for B; uniqueness of the full data is unproved. Neither a category realizing B nor the required separable algebra is constructed. R928 remains unresolved.
 
 [Proof and precise gap](../evidence/frontier/replay/current/r928/REPORT.md)
-
-### R8_3_941
-
-The center of a positive representative is prime and obeys the direct modular-source obstruction. Its fermion centralizer is nonsplit and s-simple. The proposed R1660–R941 Morita equivalence still requires a category and a separable algebra 1+X.
-
-[Proof and precise gap](../evidence/frontier/replay/current/pair/REPORT.md)
 
 ### R8_3_1154
 

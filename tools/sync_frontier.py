@@ -6,12 +6,18 @@ import argparse,ast,csv,json,shutil,subprocess,sys
 from pypdf import PdfReader
 from frontier import ROOT,DATE,EVIDENCE,LEDGER,EXACT_LEDGER,REMAINING,R8_REMAINING,FINDINGS,read,write,sha,apply_profiles,publication_extension,restriction_metadata
 D=ROOT/'site/dist'
+def successor():
+ sys.path.insert(0,str(ROOT/'site'))
+ import rank6_edition
+ return rank6_edition if rank6_edition.active(ROOT) else None
 def info(p):
  p=Path(p);return {'sha256':sha(p),'bytes':p.stat().st_size}
 def csvcopy(path,rows):
  with path.open('w',newline='')as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
 def profiles():
+ current=successor()
+ if current:return current.finalize()
  # Preserve original frozen source data in the proof inputs, publish six tensors.
  module=ast.parse((ROOT/EVIDENCE/'replay/prior/data/current_remaining_cases.py').read_text())
  v={n.targets[0].id:ast.literal_eval(n.value)for n in module.body if isinstance(n,ast.Assign)}
@@ -64,6 +70,8 @@ def profiles():
  atlas['frontier_continuation']={'date':DATE,'current_unresolved_total':6,'new_general_exclusions':['R8_3_1768'],'new_models':0,'accepted':EVIDENCE+'/accepted.json'}
  write(D/'data/atlas.json',atlas,True);write(ROOT/'data/atlas.json',atlas,True)
 def documents():
+ current=successor()
+ if current:return current.finalize()
  # Replace old research-status reports in the current inventory.
  report='manuscripts/frontier/Fusion_Ring_Frontier.pdf'
  for p in (ROOT/'manuscripts').glob('prepublication-review-*'):
@@ -133,6 +141,12 @@ def documents():
  write(D/'data/atlas.json',atlas,True);write(ROOT/'data/atlas.json',atlas,True)
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--profiles-only',action='store_true');a=p.parse_args()
+ current=successor()
+ if current:
+  current.finalize()
+  from version_catalogue import main as version_catalogue
+  version_catalogue();current.refresh_receipt()
+  print('Current merged edition synchronized:61rank-six models,three unresolved cases.');return
  profiles()
  if not a.profiles_only:documents()
  # Every property-source update must invalidate the browser's shared catalogue.

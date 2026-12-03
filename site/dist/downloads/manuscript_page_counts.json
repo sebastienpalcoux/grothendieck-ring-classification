@@ -1,10 +1,10 @@
 {
   "schema": "manuscript-page-counts/v1",
-  "date": "2026-10-29",
+  "date": "2026-12-03",
   "counting_rule": "Count each distinct current document once, including its references and appendices; exclude website/supplement copies, compatibility aliases and the superseded rank-four and rank-five papers listed in historical_documents.",
   "document_counts": {
     "mathematical_manuscripts": 7,
-    "verification_guides": 1,
+    "verification_guides": 0,
     "research_status_reports": 1
   },
   "documents": [
@@ -37,16 +37,16 @@
       "kind": "mathematical_manuscript",
       "path": "manuscripts/rank5.pdf",
       "pages": 72,
-      "bytes": 866187,
-      "sha256": "8b380eba396292d9c8c06918f18644fb70d2a9db0d4e8dfdb99bc46aae81ba04"
+      "bytes": 873589,
+      "sha256": "87d91166606065d14eed93b9797327c4bb232933945be7022c1949c4c9a57885"
     },
     {
-      "title": "Rank six",
+      "title": "Grothendieck rings of complex fusion categories: rank 6",
       "kind": "mathematical_manuscript",
-      "path": "manuscripts/rank6/papers/manuscript.pdf",
-      "pages": 180,
-      "bytes": 1512393,
-      "sha256": "e8ef85f5af83b32f6d1ff463e0ff1b2ccb2e31955e18b8beaaa22a6f793c6fc7"
+      "path": "manuscripts/rank6.pdf",
+      "pages": 612,
+      "sha256": "097913c93e67877251a361fcd3ee7ca330b2ae45da15362676a9be12f6a00f70",
+      "bytes": 4528657
     },
     {
       "title": "Rank seven",
@@ -65,34 +65,28 @@
       "sha256": "27d1c3da8a43c15e3b826e5348c617257b4da03a986ff709c5286640bf66e167"
     },
     {
-      "title": "Rank-six verification guide",
-      "kind": "verification_guide",
-      "path": "manuscripts/rank6/papers/verification_guide.pdf",
-      "pages": 5,
-      "bytes": 243678,
-      "sha256": "2a4aec5efca75c1d0c980ea5b2f248ca1095005ca2ecc5d5ca072fbabe0be541"
-    },
-    {
-      "title": "Current categorification frontier",
+      "title": "Historical categorification frontier report",
       "kind": "research_status_report",
       "path": "manuscripts/frontier/Fusion_Ring_Frontier.pdf",
       "pages": 12,
       "bytes": 351380,
-      "sha256": "b245df81ecb775425cf623a349ad045866651585f4bd8d931c6960e1f483bfc3"
+      "sha256": "b245df81ecb775425cf623a349ad045866651585f4bd8d931c6960e1f483bfc3",
+      "status": "historical proof context; current status is stated in the merged rank-six edition"
     }
   ],
   "totals": {
-    "mathematical_manuscript": 551,
-    "verification_guide": 5,
+    "mathematical_manuscript": 983,
+    "verification_guide": 0,
     "research_status_report": 12,
-    "mathematical_manuscripts_and_guides": 556,
-    "all_distinct_documents": 568
+    "mathematical_manuscripts_and_guides": 983,
+    "all_distinct_documents": 995
   },
   "classification_scope": {
     "rank2": "Unrestricted",
     "rank3": "Unrestricted",
     "rank4": "Unrestricted complex classification: 15 Grothendieck rings; every categorification admits a spherical structure. The sharp bounds are FPdim ≤ 24+12√3 and multiplicity ≤ 6.",
-    "rank5": "Unrestricted complex classification: 17 Grothendieck rings, each with a unitary realization; every categorification admits a spherical structure and has a pseudo-unitary Galois conjugate."
+    "rank5": "Unrestricted complex classification: 17 Grothendieck rings, each with a unitary realization; every categorification admits a spherical structure and has a pseudo-unitary Galois conjugate.",
+    "rank6": "Unrestricted classification: 61 based rings. Every complex rank-six fusion category admits a spherical structure."
   },
   "caution": "AI-generated research; independent human verification and Lean formalization pending.",
   "historical_documents": [
@@ -145,6 +139,26 @@
       "sha256": "2eac44f0afe1096e111d9d5c7ac7b34d45a34f454402bc6549ab51d688283403",
       "status": "historical",
       "superseded_by": "manuscripts/rank5.pdf"
+    },
+    {
+      "title": "Rank six",
+      "kind": "mathematical_manuscript",
+      "path": "manuscripts/rank6/papers/manuscript.pdf",
+      "pages": 180,
+      "bytes": 1512393,
+      "sha256": "e8ef85f5af83b32f6d1ff463e0ff1b2ccb2e31955e18b8beaaa22a6f793c6fc7",
+      "status": "historical",
+      "superseded_by": "manuscripts/rank6.pdf"
+    },
+    {
+      "title": "Rank-six verification guide",
+      "kind": "verification_guide",
+      "path": "manuscripts/rank6/papers/verification_guide.pdf",
+      "pages": 5,
+      "bytes": 243678,
+      "sha256": "2a4aec5efca75c1d0c980ea5b2f248ca1095005ca2ecc5d5ca072fbabe0be541",
+      "status": "historical",
+      "superseded_by": "manuscripts/rank6.pdf"
     }
   ],
   "manuscript_edition": {
@@ -179,5 +193,94 @@
     "dimension_bound": "48+24√3",
     "hexagon_status": "prepared; not submitted",
     "historical_manuscript": "manuscripts/rank5/papers/manuscript.pdf"
+  },
+  "rank6_edition": {
+    "schema": "rank6-merged-publication/v1",
+    "date": "2026-12-03",
+    "revision": "20261203b",
+    "title": "Grothendieck rings of complex fusion categories: rank 6",
+    "base_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
+    "code_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
+    "manuscript": "manuscripts/rank6.pdf",
+    "source": "manuscripts/rank6.tex",
+    "source_url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/rank6.tex",
+    "verification": "supplements/rank6/merged/README.md",
+    "hexagon_status": "working edition; published 2611.01078 unchanged",
+    "classification_scope": "unrestricted",
+    "models": 61,
+    "maximum_multiplicity": 40,
+    "maximum_dimension": "810+360*sqrt(5)",
+    "non_pseudo_unitary_ring": "R6_2_124",
+    "remaining_ids": [
+      "R8_3_928",
+      "R8_3_1154",
+      "R9_2_137"
+    ],
+    "rank6_census": {
+      "rings": 25421,
+      "excluded": 25362,
+      "realized": 59,
+      "unresolved": 0
+    },
+    "rank8_census": {
+      "rings": 4500,
+      "excluded": 4404,
+      "realized": 94,
+      "unresolved": 2
+    },
+    "transitions": [
+      {
+        "id": "R6_4_155",
+        "before": "unresolved",
+        "after": "unitarily_realized",
+        "model": "Dual-pair Klein category R-prime(4)",
+        "theorem": "thm:r9-klein-realized"
+      },
+      {
+        "id": "R6_8_1660",
+        "before": "unresolved",
+        "after": "unitarily_realized",
+        "model": "Ising extension, Morita dual of the half-E6 extension",
+        "theorem": "thm:r9-ising-bridge"
+      },
+      {
+        "id": "R8_3_941",
+        "before": "unresolved",
+        "after": "unitarily_realized",
+        "model": "Rank-eight Morita dual of the half-E6 extension at 1+g*y",
+        "theorem": "thm:r9-rank-eight-realization"
+      }
+    ],
+    "additional_models": [
+      {
+        "id": "Half-E6-m16",
+        "atlas_id": null,
+        "rank": 6,
+        "multiplicity": 16,
+        "model": "Half-E6 extension of multiplicity sixteen",
+        "theorem": "thm:r9-half-realized",
+        "census_membership": "outside the historical multiplicity-nine census"
+      },
+      {
+        "id": "C5+40",
+        "atlas_id": null,
+        "rank": 6,
+        "multiplicity": 40,
+        "model": "Unitary near-group category C5+40",
+        "theorem": "thm:r12-near40-realized",
+        "census_membership": "outside the historical multiplicity-nine census"
+      }
+    ],
+    "pages": 612,
+    "canonical_documents": {
+      "manuscripts/rank6.tex": {
+        "sha256": "fa920c217960cf3efe4bea6bb5dbaa6470d8ef1b8e07eeb68b2f5fa282e90be7",
+        "bytes": 2342979
+      },
+      "manuscripts/rank6.pdf": {
+        "sha256": "097913c93e67877251a361fcd3ee7ca330b2ae45da15362676a9be12f6a00f70",
+        "bytes": 4528657
+      }
+    }
   }
 }

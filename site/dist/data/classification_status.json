@@ -82,7 +82,87 @@
         "spherically_realized_nonpseudounitary": 1,
         "unresolved": 2
       },
-      "current_bundle": "Rank6_Categorification_M9_Frontier_2026-10-01.zip"
+      "current_bundle": "Rank6_Categorification_M9_Frontier_2026-10-01.zip",
+      "classification_scope": "unrestricted",
+      "general_classified_through": "all",
+      "unrestricted_theorem": {
+        "schema": "rank6-merged-publication/v1",
+        "date": "2026-12-03",
+        "revision": "20261203b",
+        "title": "Grothendieck rings of complex fusion categories: rank 6",
+        "base_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
+        "code_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
+        "manuscript": "manuscripts/rank6.pdf",
+        "source": "manuscripts/rank6.tex",
+        "source_url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/rank6.tex",
+        "verification": "supplements/rank6/merged/README.md",
+        "hexagon_status": "working edition; published 2611.01078 unchanged",
+        "classification_scope": "unrestricted",
+        "models": 61,
+        "maximum_multiplicity": 40,
+        "maximum_dimension": "810+360*sqrt(5)",
+        "non_pseudo_unitary_ring": "R6_2_124",
+        "remaining_ids": [
+          "R8_3_928",
+          "R8_3_1154",
+          "R9_2_137"
+        ],
+        "rank6_census": {
+          "rings": 25421,
+          "excluded": 25362,
+          "realized": 59,
+          "unresolved": 0
+        },
+        "rank8_census": {
+          "rings": 4500,
+          "excluded": 4404,
+          "realized": 94,
+          "unresolved": 2
+        },
+        "transitions": [
+          {
+            "id": "R6_4_155",
+            "before": "unresolved",
+            "after": "unitarily_realized",
+            "model": "Dual-pair Klein category R-prime(4)",
+            "theorem": "thm:r9-klein-realized"
+          },
+          {
+            "id": "R6_8_1660",
+            "before": "unresolved",
+            "after": "unitarily_realized",
+            "model": "Ising extension, Morita dual of the half-E6 extension",
+            "theorem": "thm:r9-ising-bridge"
+          },
+          {
+            "id": "R8_3_941",
+            "before": "unresolved",
+            "after": "unitarily_realized",
+            "model": "Rank-eight Morita dual of the half-E6 extension at 1+g*y",
+            "theorem": "thm:r9-rank-eight-realization"
+          }
+        ],
+        "additional_models": [
+          {
+            "id": "Half-E6-m16",
+            "atlas_id": null,
+            "rank": 6,
+            "multiplicity": 16,
+            "model": "Half-E6 extension of multiplicity sixteen",
+            "theorem": "thm:r9-half-realized",
+            "census_membership": "outside the historical multiplicity-nine census"
+          },
+          {
+            "id": "C5+40",
+            "atlas_id": null,
+            "rank": 6,
+            "multiplicity": 40,
+            "model": "Unitary near-group category C5+40",
+            "theorem": "thm:r12-near40-realized",
+            "census_membership": "outside the historical multiplicity-nine census"
+          }
+        ]
+      }
     },
     "rank2": {
       "basis": "X²=1+nX, n>=0; complex realizations exactly n=0,1",
@@ -26171,12 +26251,12 @@
       "multiplicity": 4,
       "rings": 872,
       "excluded_general": 866,
-      "realized_unitary": 5,
+      "realized_unitary": 6,
       "realized_other_or_unspecified": 0,
       "realized_spherical_nonpseudounitary": 0,
-      "unresolved_general": 1,
+      "unresolved_general": 0,
       "unassessed": 0,
-      "classification_coverage": "partial_classification"
+      "classification_coverage": "complete_classification"
     },
     {
       "rank": 6,
@@ -26219,12 +26299,12 @@
       "multiplicity": 8,
       "rings": 6999,
       "excluded_general": 6998,
-      "realized_unitary": 0,
+      "realized_unitary": 1,
       "realized_other_or_unspecified": 0,
       "realized_spherical_nonpseudounitary": 0,
-      "unresolved_general": 1,
+      "unresolved_general": 0,
       "unassessed": 0,
-      "classification_coverage": "partial_classification"
+      "classification_coverage": "complete_classification"
     },
     {
       "rank": 6,
@@ -26327,12 +26407,91 @@
       "multiplicity": 3,
       "rings": 3527,
       "excluded_general": 3508,
-      "realized_unitary": 16,
+      "realized_unitary": 17,
       "realized_other_or_unspecified": 0,
       "realized_spherical_nonpseudounitary": 0,
-      "unresolved_general": 3,
+      "unresolved_general": 2,
       "unassessed": 0,
       "classification_coverage": "partial_classification"
     }
-  ]
+  ],
+  "date": "2026-12-03",
+  "rank6_edition": {
+    "schema": "rank6-merged-publication/v1",
+    "date": "2026-12-03",
+    "revision": "20261203b",
+    "title": "Grothendieck rings of complex fusion categories: rank 6",
+    "base_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
+    "code_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
+    "manuscript": "manuscripts/rank6.pdf",
+    "source": "manuscripts/rank6.tex",
+    "source_url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/rank6.tex",
+    "verification": "supplements/rank6/merged/README.md",
+    "hexagon_status": "working edition; published 2611.01078 unchanged",
+    "classification_scope": "unrestricted",
+    "models": 61,
+    "maximum_multiplicity": 40,
+    "maximum_dimension": "810+360*sqrt(5)",
+    "non_pseudo_unitary_ring": "R6_2_124",
+    "remaining_ids": [
+      "R8_3_928",
+      "R8_3_1154",
+      "R9_2_137"
+    ],
+    "rank6_census": {
+      "rings": 25421,
+      "excluded": 25362,
+      "realized": 59,
+      "unresolved": 0
+    },
+    "rank8_census": {
+      "rings": 4500,
+      "excluded": 4404,
+      "realized": 94,
+      "unresolved": 2
+    },
+    "transitions": [
+      {
+        "id": "R6_4_155",
+        "before": "unresolved",
+        "after": "unitarily_realized",
+        "model": "Dual-pair Klein category R-prime(4)",
+        "theorem": "thm:r9-klein-realized"
+      },
+      {
+        "id": "R6_8_1660",
+        "before": "unresolved",
+        "after": "unitarily_realized",
+        "model": "Ising extension, Morita dual of the half-E6 extension",
+        "theorem": "thm:r9-ising-bridge"
+      },
+      {
+        "id": "R8_3_941",
+        "before": "unresolved",
+        "after": "unitarily_realized",
+        "model": "Rank-eight Morita dual of the half-E6 extension at 1+g*y",
+        "theorem": "thm:r9-rank-eight-realization"
+      }
+    ],
+    "additional_models": [
+      {
+        "id": "Half-E6-m16",
+        "atlas_id": null,
+        "rank": 6,
+        "multiplicity": 16,
+        "model": "Half-E6 extension of multiplicity sixteen",
+        "theorem": "thm:r9-half-realized",
+        "census_membership": "outside the historical multiplicity-nine census"
+      },
+      {
+        "id": "C5+40",
+        "atlas_id": null,
+        "rank": 6,
+        "multiplicity": 40,
+        "model": "Unitary near-group category C5+40",
+        "theorem": "thm:r12-near40-realized",
+        "census_membership": "outside the historical multiplicity-nine census"
+      }
+    ]
+  }
 }

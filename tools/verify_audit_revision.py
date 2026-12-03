@@ -31,6 +31,11 @@ def documents():
  return True
 
 def main(metadata_only=False):
+ sys.path.insert(0,str(ROOT/'site'))
+ from rank6_edition import active as rank6_active, check as check_rank6
+ if rank6_active(ROOT):
+  result=check_rank6(exact=not metadata_only)
+  print(json.dumps(result,indent=2));return result
  from frontier import active as frontier_active
  if frontier_active(ROOT):
   from verify_frontier import main as current

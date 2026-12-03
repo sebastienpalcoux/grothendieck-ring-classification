@@ -1,8 +1,8 @@
 # Manuscripts
 
-**24 November 2026: revised ranks 2–5 series.** The four current papers are *Grothendieck rings of complex fusion categories: rank 2*, *rank 3*, *rank 4* and *rank 5*. They have 3, 10, 50 and 72 pages. All four classify based rings without assuming a pivotal structure and prove sphericality. Ranks two and three are computer-free; ranks four and five use exact computations. Rank five also proves Galois pseudo-unitarity and the sharp bounds μ ≤ 4 and FPdim ≤ 48 + 24√3. [Series submission sources and revision letters](hexagon/README.md) · [Rank-four verifier](../supplements/rank4/sphericality/README.md) · [Rank-five reading guide](rank5/README.md) · [Rank-five exact replay](../supplements/rank5/sharp/README.md).
+**3 December 2026: merged ranks 2–6 series.** The five current volumes have the common title *Grothendieck rings of complex fusion categories: rank N*. They have 3, 10, 50, 72 and 612 pages. All five classify based rings without assuming a pivotal structure and prove sphericality. Ranks two and three are computer-free; ranks four, five and six use exact computations. Rank six combines the complete sphericality proof, classification of 61 rings and explicit constructions in one source. [Series files](hexagon/README.md) · [Rank-six reading guide](rank6/README.md) · [Rank-six exact replay](../supplements/rank6/merged/README.md).
 
-**Current classification: six unresolved cases.** R8_3_1768 is excluded over the complex numbers by pivotal conjugation parity, using the established existence and complete center-domain reductions. The current continuation adds branch exclusions and conditional constructions, including the exact identification of Anyon Atlas B20-02148. No additional categorification is claimed.
+**Current frontier: three unresolved cases.** R6_4_155, R6_8_1660 and R8_3_941 have the unitary realizations constructed in the merged rank-six book. R8_3_928, R8_3_1154 and R9_2_137 remain unresolved. The older exclusion of R8_3_1768 and the subsequent restrictions on the remaining cases are preserved. The [current realization overlay](../data/rank6_merged_revision.json) records the changes.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
@@ -14,7 +14,7 @@ The following inventory lists the atlas manuscripts once, in rank order. Counts 
 | Rank three | [PDF](rank3.pdf) | [TeX](rank3.tex) | 10 |
 | Rank four | [PDF](rank4.pdf) | [TeX](rank4.tex) | 50 |
 | Rank five | [PDF](rank5.pdf) | [TeX](rank5.tex) | 72 |
-| Rank six | [PDF](rank6/papers/manuscript.pdf) | [TeX](rank6/papers/manuscript.tex) | 180 |
+| Rank six | [PDF](rank6.pdf) | [TeX](rank6.tex) | 612 |
 | Rank seven | [PDF](rank7/papers/manuscript.pdf) | [TeX](rank7/papers/manuscript.tex) | 83 |
 | Rank eight | [PDF](rank8/paper/rank8.pdf) | [TeX](rank8/paper/rank8.tex) | 153 |
 | Rank-nine and rank-ten multiplicity-one classification | [PDF](../publications/rank9-rank10/paper/rank9-rank10.pdf) | [TeX](../publications/rank9-rank10/paper/rank9-rank10.tex) | 35 |
@@ -22,15 +22,15 @@ The following inventory lists the atlas manuscripts once, in rank order. Counts 
 | Rank-eleven multiplicity-one classification | [PDF](../publications/rank11/paper/rank11.pdf) | [TeX](../publications/rank11/paper/rank11.tex) | 18 |
 | Rank twelve, multiplicity one | [PDF](../publications/rank12/paper/rank12.pdf) | [TeX](../publications/rank12/paper/rank12.tex) | 7 |
 
-**11 atlas classification manuscripts, 668 pages.** The revised ranks 2–5 series occupies 135 pages. Older rank-four articles and verification guides remain in the [historical papers directory](rank4/papers/README.md); they are not dependencies of the revised sphericality verifier. The earlier rank-five [19-page census paper](rank5/papers/manuscript.pdf) ([TeX](rank5/papers/manuscript.tex)) and [4-page verification guide](rank5/papers/verification_guide.pdf) ([TeX](rank5/papers/verification_guide.tex)) are also historical and excluded from the current-paper totals.
+**11 atlas classification manuscripts, 1,100 pages.** The revised ranks 2–5 series occupies 135 pages. Older rank-four articles and verification guides remain in the [historical papers directory](rank4/papers/README.md); they are not dependencies of the revised sphericality verifier. The earlier rank-five [19-page census paper](rank5/papers/manuscript.pdf) ([TeX](rank5/papers/manuscript.tex)) and [4-page verification guide](rank5/papers/verification_guide.pdf) ([TeX](rank5/papers/verification_guide.tex)) are also historical and excluded from the current-paper totals.
 
-[Current frontier report](frontier/Fusion_Ring_Frontier.pdf) · [Page inventory](../data/current_manuscript_page_counts.json) · [Publication manifest](../data/current_publication_revision.json)
+[Historical October frontier report](frontier/Fusion_Ring_Frontier.pdf) · [Page inventory](../data/current_manuscript_page_counts.json) · [Publication manifest](../data/current_publication_revision.json)
 
-## Spherical structures in rank six
+## Earlier rank-six versions
 
-[*Spherical structures on fusion categories of rank six*](rank6/sphericality/Sphericality_in_Rank_Six.pdf) proves that every complex fusion category of rank six admits a spherical structure. The theorem holds at every fusion multiplicity.
+The [published sphericality paper](rank6/sphericality/Sphericality_in_Rank_Six.pdf), its [source](rank6/sphericality/Sphericality_in_Rank_Six.tex), and [arithmetic checks](../supplements/rank6/sphericality/README.md) are retained. Its entire proof is incorporated in the merged book. **Hexagon [2611.01078](https://hexagonmath.org/2611.01078) has not been updated.**
 
-[Single-file TeX source](rank6/sphericality/Sphericality_in_Rank_Six.tex) · [Arithmetic checks and certificates](../supplements/rank6/sphericality/README.md)
+The [180-page bounded census manuscript](rank6/papers/manuscript.pdf) and its [verification guide](rank6/papers/verification_guide.pdf) are historical evidence; their former open-case counts are superseded by the merged classification. These earlier versions are excluded from the current-manuscript page total.
 
 ## Related pivotal rank-four paper
 
@@ -46,7 +46,7 @@ and 15 models**.
 
 ## Scope
 
-Ranks 2–5 have unrestricted classification claims. Ranks 6–8 use explicit census bounds 9, 5 and 3. Two rank-six and three rank-eight cases remain open. Rank nine through multiplicity two has 2,148 general exclusions, 76 unitary models and one unresolved case. Ranks 10–12 at multiplicity one have no unresolved cases; R12_1_623 has a complex/pseudo-unitary model with unitarity unproved.
+Ranks 2–6 have unrestricted classification claims. The rank-six historical census through multiplicity nine has 59 models and no open cases; the complete list adds models at multiplicities sixteen and forty. Ranks seven and eight use census bounds five and three. Two rank-eight cases remain open. Rank nine through multiplicity two has 2,148 general exclusions, 76 unitary models and one unresolved case. Ranks 10–12 at multiplicity one have no unresolved cases; R12_1_623 has a complex/pseudo-unitary model with unitarity unproved.
 
 [Current proofs and exact replay](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/frontier/README.md) · [All open cases](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html)
 

@@ -4,6 +4,10 @@ from frontier import ROOT,REMAINING,FINDINGS,EVIDENCE,read,finding_path
 BASE='https://sebastienpalcoux.github.io/grothendieck-ring-classification/'
 def render(name,repo=ROOT):
  repo=Path(repo)
+ successor=repo/'data/rank6_merged_revision.json'
+ if successor.is_file() and read(successor).get('revision')=='20261203b':
+  target=repo/name
+  if target.is_file():return target.read_text()
  notice='> **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.\n\n'
  current='**Current classification: six unresolved cases.** R8_3_1768 is excluded over the complex numbers by pivotal conjugation parity, using the established existence and complete center-domain reductions. The current continuation adds branch exclusions and conditional constructions, including the exact identification of Anyon Atlas B20-02148. No additional categorification is claimed.\n\n'
  proofs='[Current proofs and exact replay](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/frontier/README.md)'

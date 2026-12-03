@@ -2,7 +2,7 @@
 // Complete census directory. Tensor and band requests are bounded; old research
 // identifiers remain separate aliases with coefficient-verified basis maps.
 globalThis.RingCensus = (() => {
-  const dataVersion = "ef7f4e31e2b79368bf1b";
+  const dataVersion = "6546dca36c7354ae168f";
   const base = "./data/full-census/";
   const fields = ["integral", "weakly_integral", "simple", "perfect", "pointed", "commutative", "self_dual", "multiplicity_free"];
   const codes = {excluded: 1, unitarily_realized: 2, pseudo_unitarily_realized: 3, unresolved: 4, realized: 5};
@@ -234,15 +234,16 @@ globalThis.RingCensus = (() => {
         controls.previous.disabled = controls.next.disabled = true;
         root.setAttribute("aria-busy", "true"); controls.count.textContent = "Loading matching records…";
         try {
-          if (query.rank !== 2 && !selectedBands(manifest, query).length) {
-            const covered = query.rank && manifest.ranks.find(r => r.rank === query.rank);
-            throw new Error(covered ? `Rank ${covered.rank} is released through multiplicity ${covered.bound}. This requested band is outside the published coverage; it does not mean there are zero rings.` : "This rank or multiplicity is outside the published census coverage; it does not mean there are zero rings.");
-          }
           const exactCensusID = parseID(query.q);
           const searchProfiles = Boolean(query.q && !exactCensusID);
           const separateRankTwo = query.rank === 2;
+          const profileView = query.scope === "profiles" || separateRankTwo || searchProfiles;
+          if (!profileView && !selectedBands(manifest, query).length) {
+            const covered = query.rank && manifest.ranks.find(r => r.rank === query.rank);
+            throw new Error(covered ? `Rank ${covered.rank} is released through multiplicity ${covered.bound}. This requested band is outside the published coverage; it does not mean there are zero rings.` : "This rank or multiplicity is outside the published census coverage; it does not mean there are zero rings.");
+          }
           let result;
-          if (query.scope === "profiles" || separateRankTwo || searchProfiles) {
+          if (profileView) {
             const candidates = metadataRows(profileDirectory, query);
             const rows = candidates;
             if (exactCensusID) {
@@ -262,25 +263,26 @@ globalThis.RingCensus = (() => {
           const pages = Math.max(1, Math.ceil(result.total/24));
           if (query.page > pages) {query.page = pages; return render();}
           saveURL();
-          const profileView = query.scope === "profiles" || separateRankTwo || searchProfiles;
           controls.rank.querySelector('option[value=""]').textContent = profileView ? "All profile ranks · 2–12" : "All census ranks · 3–12";
           const population = profileView ? "matching detailed profiles" : "matching census rings";
           const start = result.total ? (query.page-1)*24+1 : 0;
           controls.count.textContent = `${result.total.toLocaleString("en-US")} ${population}${result.total ? ` · showing ${start.toLocaleString("en-US")}–${(start+result.records.length-1).toLocaleString("en-US")}` : ""}`;
           controls.note.textContent = separateRankTwo ? "These two rank-two realizations are outside the 1,434,042-ring census, which covers ranks 3–12. Rank two also has an unrestricted symbolic classification."
-            : searchProfiles ? "Text searches cover documented models, criteria and research identifiers, including the separate rank-two profiles. Enter an exact C identifier to find any census ring."
-            : query.scope === "profiles" ? "Detailed profiles add constructions, proofs and research history. The full census view includes every released ring, including exclusions without a detailed profile."
+            : searchProfiles ? "Text searches cover documented models, criteria and research identifiers, including rank-two profiles and the two rank-six models outside the historical multiplicity-nine census. Enter an exact C identifier to find any census ring."
+            : query.scope === "profiles" ? "Detailed profiles add constructions, proofs and research history, including two rank-two models and two rank-six models outside the census. The full census view includes every released census ring."
             : "Complete released census at the stated bounds. All eight property filters cover every ring. Detailed profiles provide additional mathematical explanations where available.";
           root.replaceChildren();
           for (const row of result.records) {
-            const censusID = row.id.startsWith("C") ? row.id : row.census_id;
-            const profile = row.id.startsWith("C") ? profileDirectory.byCensus.get(row.id) : row;
+            const isCensusRecord = Boolean(parseID(row.id));
+            const censusID = isCensusRecord ? row.id : row.census_id;
+            const profile = isCensusRecord ? profileDirectory.byCensus.get(row.id) : row;
             const item = text("article", "", "census-card");
             const heading = text("h2", "", "census-card-title");
             heading.append(anchor(row.id, `./case.html?id=${encodeURIComponent(row.id)}`), text("span", labels[row.status], "census-status"));
             item.append(heading, text("p", `Rank ${row.rank} · exact multiplicity ${row.multiplicity}`, "case-small-note"));
             if (profile && profile.name !== profile.id) item.append(text("p", profile.name, "census-model"));
             if (profileView && censusID) item.append(text("p", "Census record: " + censusID, "case-small-note"));
+            if (profileView && !censusID) item.append(text("p", row.rank === 6 ? "Outside the historical multiplicity-nine census; no census identifier." : "Outside the bounded census; no census identifier.", "case-small-note"));
             const actions = text("div", "", "case-actions");
             actions.append(anchor("Open record →", `./case.html?id=${encodeURIComponent(row.id)}`));
             if (!profileView && profile) actions.append(anchor("Detailed profile " + profile.id + " →", `./case.html?id=${encodeURIComponent(profile.id)}`));

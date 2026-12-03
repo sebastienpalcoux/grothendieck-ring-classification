@@ -333,7 +333,7 @@ def validate_tensor(tensor, rank, expected_sha):
 
 
 def write_literal(folder, ring_id, tensor, rank, expected_sha):
-    if not re.fullmatch(r"(?:R\d+_\d+_\d+|F_\{\d+,\d+\})", ring_id):
+    if ring_id not in ('Half-E6-m16', 'C5+40') and not re.fullmatch(r"(?:R\d+_\d+_\d+|F_\{\d+,\d+\})", ring_id):
         raise ValueError("Unsafe case identifier")
     validate_tensor(tensor, rank, expected_sha)
     # JSON containing only integer arrays is also a plain Python list literal.
@@ -345,6 +345,11 @@ def write_literal(folder, ring_id, tensor, rank, expected_sha):
 
 
 def build(repo):
+    from rank6_edition import active as rank6_active, finalize
+    if rank6_active(repo):
+        finalize()
+        print('Published three unresolved dossiers and the accepted rank-six models.')
+        return
     packaged_sources.cache_clear()
     dist = repo / "site/dist"
     folder = dist / "downloads/fusion-tensors"

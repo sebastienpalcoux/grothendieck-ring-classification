@@ -1,0 +1,127 @@
+{
+  "checks": [
+    {
+      "script": "verify_quartic_third.py",
+      "arguments": [],
+      "exit_code": 0,
+      "elapsed_seconds": 0.058,
+      "log": "verify_quartic_third.py.log"
+    },
+    {
+      "script": "verify_sextic_third.py",
+      "arguments": [],
+      "exit_code": 0,
+      "elapsed_seconds": 0.059,
+      "log": "verify_sextic_third.py.log"
+    },
+    {
+      "script": "verify_unit_tube.py",
+      "arguments": [
+        "--rank",
+        "4",
+        "--limit",
+        "20"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.646,
+      "log": "verify_unit_tube.py.log"
+    },
+    {
+      "script": "verify_full_units.py",
+      "arguments": [],
+      "exit_code": 0,
+      "elapsed_seconds": 1.487,
+      "log": "verify_full_units.py.log"
+    }
+  ],
+  "complete": true,
+  "passed": true,
+  "unit_tube_scope": "rank4, D<=10^20; exactly the manuscript window",
+  "source_reading": {
+    "file": "merge_round13/source/classification_round12.tex",
+    "lines": [
+      24625,
+      24964
+    ],
+    "sha256": "d1be4812d3152f09a26bc169117faae66adf6d15929bee346b52b063751eb489",
+    "result": "No mathematical correction identified"
+  },
+  "execution": {
+    "isolated_temporary_copy": true,
+    "assertions_enabled": true,
+    "repo_inputs_modified": false,
+    "scope": "Exactly four requested verifiers; unit tube scoped to quartic degree and decimal height20."
+  },
+  "observed_counts": {
+    "full_units_rank4": {
+      "trace_ball": 107,
+      "possible_unit_representatives": 6,
+      "centered_cell": [
+        "+1",
+        "-1"
+      ]
+    },
+    "full_units_rank6": {
+      "trace_ball": 34977,
+      "possible_unit_representatives": 70,
+      "centered_cell": [
+        "+1",
+        "-1"
+      ]
+    },
+    "quartic_unit_tube": {
+      "logarithmic_candidates": 97,
+      "integral_candidates": 23,
+      "inverse_unit_coefficient_survivors": [
+        {
+          "exponents": [
+            4,
+            -2,
+            2
+          ],
+          "dimension_ceiling": 344,
+          "inverse_moment": 6
+        },
+        {
+          "exponents": [
+            7,
+            -3,
+            3
+          ],
+          "dimension_ceiling": 4032,
+          "inverse_moment": 46
+        }
+      ]
+    },
+    "quartic_separation_rows_in_1e4_units": [
+      [
+        47767,
+        47117
+      ],
+      [
+        48250,
+        47833
+      ],
+      [
+        48681,
+        48413
+      ],
+      [
+        49058,
+        48878
+      ],
+      [
+        49379,
+        49269
+      ],
+      [
+        49745,
+        49644
+      ]
+    ],
+    "sextic_dual_lower_bounds": [
+      "2856553/15000000",
+      "2405627/30000000"
+    ]
+  }
+}

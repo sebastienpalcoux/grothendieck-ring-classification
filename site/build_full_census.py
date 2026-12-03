@@ -141,7 +141,8 @@ def load_profiles():
                 raise ValueError('Profile tensor identity: ' + r['id'])
             r['properties'] = properties[r['id']]['properties']
             profiles[r['id']] = r
-    if len(profiles) != 3462:
+    from rank6_edition import active as rank6_active
+    if len(profiles) != (3464 if rank6_active(ROOT) else 3462):
         raise ValueError('Review profile-coverage expectations before changing this snapshot')
     return profiles
 
@@ -223,7 +224,13 @@ def build(args):
     profiles = load_profiles()
     by_band = defaultdict(list)
     literal = defaultdict(list)
+    from rank6_edition import active as rank6_active, NEW_IDS
+    outside = set(NEW_IDS) if rank6_active(ROOT) else set()
     for rid, profile in profiles.items():
+        if rid in outside:
+            if not profile.get('outside_census') or profile.get('atlas_id') is not None:
+                raise ValueError('Additional model has a false census identity: '+rid)
+            continue
         if profile['rank'] >= 3:
             by_band[(profile['rank'], profile['multiplicity'])].append(rid)
             literal[(profile['rank'], tensor_bytes(profile['fusion_tensor']))].append(rid)
@@ -338,7 +345,7 @@ def build(args):
                          'Released census; validity and distinctness checked within the documented verification scope.')})
         print(f'Indexed rank {rank}: {entry["classes"]:,}; bounded tensor requests <= {CHUNK_BYTES:,} bytes', flush=True)
 
-    required = {rid for rid, r in profiles.items() if r['rank'] >= 3}
+    required = {rid for rid, r in profiles.items() if r['rank'] >= 3 and rid not in outside}
     if set(matched) != required:
         raise ValueError('Unmatched detailed profiles: ' + str(sorted(required-set(matched))))
     for rid, profile in profiles.items():
@@ -365,6 +372,7 @@ def build(args):
                 'date': config['census']['release_date'], 'total': config['census']['total_classes'],
                 'counts': dict(totals), 'detailed_profiles': len(profiles),
                 'census_detailed_profiles': len(matched), 'rank_two_profiles': 2,
+                'additional_rank6_profiles': len(outside),
                 'property_fields': list(FIELDS), 'status_codes': STATUSES,
                 'profile_bit': PROFILE_BIT, 'index_record_bytes': 6,
                 'census_repository': config['census_repository'], 'census_commit': config['census_commit'],
@@ -376,7 +384,7 @@ def build(args):
                 'profiles': profile_index_record, 'bindings': file_record(binding_file, staging),
                 'identifiers': 'C{rank}_{exact multiplicity}_{1-based index within that band in the pinned census export}. Existing R and F profile identifiers retain their original meaning and URLs. Census basis maps are verified coefficient by coefficient.',
                 'classification_scope': 'Published band classification transported by exact identification of every modeled and unresolved class. Other classes are excluded by that band classification; a case-specific criterion is shown only when documented.'}
-    if sum(totals.values()) != 1434042 or len(matched) != 3460 or totals['unresolved'] != 6:
+    if sum(totals.values()) != 1434042 or len(matched) != 3460 or totals['unresolved'] != (3 if outside else 6):
         raise ValueError('Review full-census coverage expectations before publication')
     manifest['generated_bytes'] = sum(p.stat().st_size for p in staging.rglob('*') if p.is_file())
     manifest['max_tensor_request_bytes'] = max_tensor_request

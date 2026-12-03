@@ -15,6 +15,8 @@ def main():
  sys.path.insert(0,str(ROOT/'tools'))
  from frontier_20261027 import active as latest_active, COUNTS, LEDGER
  latest=latest_active(ROOT)
+ from rank6_edition import active as rank6_active
+ current_count=3 if rank6_active(ROOT) else 6 if latest else 10
  p=read(DIST/'data/rank9_m2.json');summary=p['summary'];E=ROOT/summary['release'];ledger_path=ROOT/summary.get('ledger_path',summary['release']+'/ledger.json');ledger=read(ledger_path);models={r['id']:r for r in read(E/'models.json')};original=read(E/'tensors.json');rows=p['cases'];expected={f'R9_2_{i}'for i in range(1,2084)}
  need(len(rows)==2083 and{r['id']for r in rows}==expected,'Case coverage')
  need([r['id']for r in rows]==[r['id']for r in ledger],'Source case order')
@@ -40,7 +42,7 @@ def main():
  with zipfile.ZipFile(E/'replay.zip')as z:
   root='Rank9_M2_Theoretical_Continuation_20261023/';m=json.loads(z.read(root+'SHA256SUMS.json'));need(all(hashlib.sha256(z.read(root+n)).hexdigest()==h for n,h in m.items()),'Archived source hashes')
  need((DIST/'papers/rank9-m2.pdf').read_bytes()==(ROOT/'publications/rank9-m2/paper/rank9-m2.pdf').read_bytes(),'Canonical manuscript copy')
- revision=read(ROOT/'data/current_publication_revision.json');need(len(revision['remaining_ids'])==revision['current_unresolved_total']==(6 if latest else 10),'Project frontier')
+ revision=read(ROOT/'data/current_publication_revision.json');need(len(revision['remaining_ids'])==revision['current_unresolved_total']==current_count,'Project frontier')
  need(set(summary['remaining_ids'])=={r['id']for r in rows if r['status']=='unresolved'},'M2 frontier')
  receipt=read(DIST/'data/rank9_m2_build.json')
  for name,h in receipt['legacy_sha256'].items():need(publication_matches('site/dist/data/'+name,h),'Previous publication changed: '+name)
@@ -49,8 +51,8 @@ def main():
  pages=read(ROOT/'data/current_manuscript_page_counts.json');need(sum(d['pages']for d in pages['documents']if d['kind']=='mathematical_manuscript')==pages['totals']['mathematical_manuscript'],'Page inventory')
  front=(ROOT/'README.md').read_text();rank9=[line for line in front.splitlines()if line.startswith('| 9 |')]
  need(len(rank9)==1 and 'Through 2' in rank9[0] and ('2,148 excluded, 76 realized'if latest else'2,145 excluded, 76 realized') in rank9[0],'Single current rank-nine README row')
- need(('**6 open cases.**'if latest else'**10 open cases.**')in front,'Current README frontier')
- review=(DIST/'review.html').read_text();need(('Current classification · 6 open questions'if latest else'Current classification · 10 open questions')in review and 'rank-nine-m2'in review and 'rank-ten-m1'in review and 'rank-eleven-m1'in review,'Current review-page scope')
+ need(f'**{current_count} open cases.**'in front,'Current README frontier')
+ review=(DIST/'review.html').read_text();need(f'Current classification · {current_count} open questions'in review and 'rank-nine-m2'in review and 'rank-ten-m1'in review and 'rank-eleven-m1'in review,'Current review-page scope')
  need('./data/current_publication_revision.json'in review and './downloads/current_remaining_cases.py'in review,'Current review downloads')
  for name,x in revision['documents'].items():
   if name.startswith('publications/rank9-m2/'):need(sha(ROOT/name)==x['sha256'],'Manuscript source identity')

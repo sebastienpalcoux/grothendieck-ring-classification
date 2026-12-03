@@ -1,0 +1,178 @@
+{
+  "schema": "rank6-current-status-integration-checks/v1",
+  "date": "2026-12-03",
+  "revision": "20261203b",
+  "base_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
+  "status": "PASS_WITH_BROWSER_NOT_RUN",
+  "canonical_documents": {
+    "manuscripts/rank6.tex": {
+      "sha256": "fa920c217960cf3efe4bea6bb5dbaa6470d8ef1b8e07eeb68b2f5fa282e90be7",
+      "bytes": 2342979
+    },
+    "manuscripts/rank6.pdf": {
+      "sha256": "097913c93e67877251a361fcd3ee7ca330b2ae45da15362676a9be12f6a00f70",
+      "bytes": 4528657
+    }
+  },
+  "current_counts": {
+    "rank6_unrestricted_models": 61,
+    "rank6_bounded_models": 59,
+    "rank8_bounded_models": 94,
+    "profiles": 3464,
+    "census_profiles": 3460,
+    "catalogue_modeled_profiles": 537,
+    "remaining_ids": [
+      "R8_3_928",
+      "R8_3_1154",
+      "R9_2_137"
+    ],
+    "bounded_census_partition": {
+      "unitarily_realized": 531,
+      "excluded": 1433506,
+      "realized": 1,
+      "unresolved": 3,
+      "pseudo_unitarily_realized": 1
+    }
+  },
+  "tests": [
+    {
+      "command": "python tools/verify_current_publication.py",
+      "status": "PASS",
+      "scope": "All 3,464 exact property records and unchanged historical publication checks. Parent-run log: full_publication_validation.log."
+    },
+    {
+      "command": "python site/check_cases.py",
+      "status": "PASS",
+      "scope": "3,464 exact Python tensor downloads; complete categorification scopes; 224 lower-rank models; two lower-rank open cases and four retained realization histories."
+    },
+    {
+      "command": "python site/smoke_test.py",
+      "status": "PASS",
+      "scope": "Current edition plus unchanged historical smoke checks on authenticated predecessor inputs."
+    },
+    {
+      "command": "python site/check_rank9_10.py; python site/check_rank11.py; python site/check_rank12.py; python site/check_rank9_m2.py",
+      "status": "PASS",
+      "scope": "All higher-rank tensor and source identities, model maps, archive hashes and current scope."
+    },
+    {
+      "command": "python tools/restore_data.py --check",
+      "status": "PASS",
+      "scope": "All 103 payload records and every constituent part hash."
+    },
+    {
+      "command": "python site/build_full_census.py --boost-include /workspace/scratch/7e472b032e32/boost_headers/usr/include",
+      "status": "PASS",
+      "scope": "All 1,434,042 released census tensors; 3,460 exact basis maps; two new rank-six records with no census binding."
+    },
+    {
+      "command": "python site/check_full_census.py --full --property-samples",
+      "status": "PASS",
+      "scope": "Independent JSON-parser round trip of all 1,434,042 tensors; all basis maps; all file hashes; 150 independent SymPy property samples."
+    },
+    {
+      "command": "python tools/list_simple_multiplicity_one.py --check",
+      "status": "PASS",
+      "scope": "384 multiplicity-one model tensors; 16 simple rings; source hashes refreshed without changing mathematical results."
+    },
+    {
+      "command": "python tools/render_readme.py --check; python site/version_catalogue.py --check",
+      "status": "PASS"
+    },
+    {
+      "command": "python -m unittest discover -s site/tests -v",
+      "status": "PASS",
+      "tests": 8
+    },
+    {
+      "command": "Full successor regeneration, presentation, construction page and asset versions",
+      "status": "PASS",
+      "scope": "177 generated files are byte-identical; see rank6_generator_idempotence.json."
+    },
+    {
+      "command": "node site/tests/check_full_census.mjs",
+      "status": "PASS",
+      "scope": "Reported by frontend audit agent on the rebuilt real assets."
+    },
+    {
+      "command": "node site/check_full_census_browser.cjs",
+      "status": "NOT_RUN",
+      "reason": "Local Chromium wrapper points to missing /usr/lib/chromium/chromium; official Playwright chromium-headless-shell download failed with HTTP 403, Site Unavailable. Browser assertions and the CI gate are retained."
+    }
+  ],
+  "full_census_artifact": {
+    "version": "6546dca36c7354ae168f",
+    "total": 1434042,
+    "counts": {
+      "unitarily_realized": 531,
+      "excluded": 1433506,
+      "realized": 1,
+      "unresolved": 3,
+      "pseudo_unitarily_realized": 1
+    },
+    "detailed_profiles": 3464,
+    "census_detailed_profiles": 3460,
+    "rank_two_profiles": 2,
+    "additional_rank6_profiles": 2,
+    "generated_bytes": 45584962,
+    "max_tensor_request_bytes": 8323,
+    "max_index_request_bytes": 43284
+  },
+  "page_inventory": {
+    "mathematical_manuscript": 1100,
+    "verification_guide": 0,
+    "research_status_report": 12,
+    "mathematical_manuscripts_and_guides": 1100,
+    "all_distinct_documents": 1112
+  },
+  "generator_idempotence": {
+    "status": "PASS",
+    "files_compared": 177,
+    "changed": []
+  },
+  "inherited_document_repair": {
+    "schema": "inherited-document-context/v1",
+    "source_commit": "226c87266b988c324bac44ebd2b0cf2a383a348d",
+    "reason": "The November 25 byline commit changed three rank-five artifacts while retaining the November 24 manifest. Current artifacts are preserved; their current manifest identities are refreshed. Frozen validators use these exact originally bound bytes.",
+    "files": {
+      "manuscripts/rank5.tex": {
+        "path": "data/manuscript_editions/2026-12-03/document_context/manuscripts/rank5.tex",
+        "bytes": 281458,
+        "sha256": "2401f60813721435f0c362483fb6ed747ddb32171bc0761a161c9572e8d0dc53",
+        "current_at_base": {
+          "sha256": "3a4cb278f4cbe7d72e6719fc7b0f78c7ad9e979615ffac1305977b4d458ff353",
+          "bytes": 281520
+        }
+      },
+      "manuscripts/rank5.pdf": {
+        "path": "data/manuscript_editions/2026-12-03/document_context/manuscripts/rank5.pdf",
+        "bytes": 866187,
+        "sha256": "8b380eba396292d9c8c06918f18644fb70d2a9db0d4e8dfdb99bc46aae81ba04",
+        "current_at_base": {
+          "sha256": "87d91166606065d14eed93b9797327c4bb232933945be7022c1949c4c9a57885",
+          "bytes": 873589
+        }
+      },
+      "manuscripts/hexagon/hexagon-rank-5-source.zip": {
+        "path": "data/manuscript_editions/2026-12-03/document_context/manuscripts/hexagon/hexagon-rank-5-source.zip",
+        "bytes": 95659,
+        "sha256": "e9d86a85d6fba153537ab73cbd4a386301c3c69d7fcf8bb1f0004a23a48feea8",
+        "current_at_base": {
+          "sha256": "0f15d2e14caad6c532a385bbf6252b6c425e27a9a483ab41fdf911d9a7de01e2",
+          "bytes": 95686
+        }
+      }
+    }
+  },
+  "evidence_preservation": "All historical categorical ledgers, raw census data and inherited exact property certificates retain their original bytes; three accepted status changes are an explicit current projection.",
+  "limitations": [
+    "Publication checks do not independently establish categorical hypotheses.",
+    "Browser suite not run locally because the runtime is unavailable; GitHub Actions retains the required gate.",
+    "Generated full-census files are Pages build outputs, not committed sources."
+  ],
+  "final_raw_logs": [
+    "rank6_status_final_validation.log",
+    "rank6_payload_validation.log",
+    "full_publication_validation.log"
+  ]
+}

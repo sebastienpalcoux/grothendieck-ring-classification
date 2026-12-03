@@ -1,6 +1,6 @@
 # Grothendieck rings of complex fusion categories: rank 6
 
-This is the reproducibility package for the merged rank-six book, revision **20261203a**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
+This is the reproducibility package for the merged rank-six book, revision **20261203b**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
 
 [Current PDF](../../../manuscripts/rank6.pdf) · [Single-file TeX](../../../manuscripts/rank6.tex) · [Census](census/README.md) · [Code](code/README.md) · [Certification](certification/README.md)
 
@@ -31,3 +31,7 @@ The complete sphericality suite additionally needs a C++17 compiler with 128-bit
 All mathematical exposition, construction proofs and printed coefficient tables remain in the book. No part of either merged manuscript has been relocated to an appendix, companion paper or GitHub-only proof. The older census manuscript remains a precisely cited source for constructions already established there before the merge.
 
 The published Hexagon sphericality version is retained as a historical source. **This working edition has not been submitted to or updated on Hexagon.**
+
+## Completion and further checking
+
+Revision b completes the interrupted repository integration, corrects one displayed model-registry filename in the manuscript, and records a fresh independent replay of the model registry, full census correspondence, printed C5+40 certificate and complete C5+40 existence checks. A focused mathematical reading checks the classification's high-dimension completion arguments and the foundational sphericality reductions. Its exact coverage and limits are in `certification/round_b/`; the preceding round's evidence remains available.

@@ -513,6 +513,11 @@ def main():
     parser.add_argument("--classification", type=Path, required=True)
     args = parser.parse_args()
     repo = args.classification.resolve()
+    from rank6_edition import active as rank6_active, finalize
+    if rank6_active(repo):
+        finalize()
+        print('Published the accepted rank-six successor model catalogue.')
+        return
     records = from_catalogues(repo)
     ids = [r["id"] for r in records]
     if len(set(ids)) != len(ids):

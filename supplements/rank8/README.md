@@ -1,17 +1,14 @@
 # Rank-eight current supplement
 
-The [current audit correction](../../evidence/audit_20261024/accepted.json) binds
-the historical audit ledger; the current ledger is `output/research_20261024/ledger.json` by
-`python3 tools/restore_data.py`. Through multiplicity three: **4,403 general
-exclusions, 93 unitary models and four unresolved rings**. Exact multiplicity
-three: **3,507 exclusions, 16 models and four unresolved rings**.
-R8_3_436 is excluded generally by the independent replacement proof.
+**3 December 2026.** Through multiplicity three: **4,404 general exclusions, 94 unitary models and two unresolved rings**. At exact multiplicity three: **3,508 exclusions, 17 unitary models and two unresolved rings**. The merged rank-six book constructs a unitary model of R8_3_941; R8_3_928 and R8_3_1154 remain open. The earlier R8_3_1768 and R8_3_436 general exclusions are retained.
 
-[Correction and replay scope](../../evidence/audit_20261024/README.md) ·
-[Current manuscript](../../manuscripts/rank8/paper/rank8.pdf) ·
-[Open records](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html?rank=8)
+[Current realization overlay](../../data/rank6_merged_revision.json) · [Morita construction in the merged book](../../manuscripts/rank6.pdf) · [Exact reconstruction checks](../rank6/merged/README.md) · [Earlier rank-eight manuscript](../../manuscripts/rank8/paper/rank8.pdf) · [Current open records](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html?rank=8)
 
-<details><summary>Detailed method notes and historical replay receipts</summary>
+The older source-bound ledgers and receipts below describe their respective historical stages. Apply the current accepted overlay for today's classification. Independent human verification remains pending.
+
+<details><summary>Historical method notes, counts and replay receipts</summary>
+
+The following text and tables record the earlier verification stages. Their former open-case statements are superseded by the current summary above. Historical inputs and receipts remain unchanged.
 
 # Rank-8 Grothendieck rings through multiplicity 3
 

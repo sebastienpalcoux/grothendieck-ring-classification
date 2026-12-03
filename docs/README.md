@@ -1,0 +1,30 @@
+# Reader guides and historical records
+
+The current guides describe revision **20261203b**, dated 3 December 2026:
+
+| Guide | Purpose |
+|---|---|
+| [Project guide](PROJECT_GUIDE.md) | Current classification, scope and manuscript navigation. |
+| [Research status](RESEARCH_STATUS.md) | The three remaining general categorification questions and the completed constructions. |
+| [Verification](VERIFY.md) | Replay commands and the scope of each computation. |
+| [Verification review](PREPUBLICATION_REVIEW.md) | Mathematical dependencies, release checks and their limitations. |
+| [Provenance](PROVENANCE.md) | Current accepted overlays and the identities of preserved earlier ledgers. |
+| [Case inventory](CASE_INVENTORY.md) | Current decisions for the historical 38-case study. |
+| [Simple multiplicity-one rings](SIMPLE_MULTIPLICITY_ONE.md) | The unchanged 16-ring list through rank twelve. |
+
+The current rank-six work is the [merged book](../manuscripts/rank6.pdf), with
+[one TeX source](../manuscripts/rank6.tex). The older rank-six manuscripts and
+their proof records remain available as historical sources.
+
+The following files retain their dated historical contents:
+
+- [Correctness audit, 25 October 2026](CORRECTNESS_AUDIT.md).
+- [Legacy review source, 27 October 2026](prepublication_review_content.json).
+  Its older open-case counts describe that checkpoint; the current frontier
+  report workflow does not regenerate a report from this legacy JSON.
+- [Earlier category-candidate report](New_category_candidates_and_open_cases.pdf).
+
+Earlier counts and research gaps in those records are not current claims.
+The [research-status guide](RESEARCH_STATUS.md) supplies the accepted successor
+decisions. Independent human verification remains pending; exact computational
+checks establish only their stated scope.

@@ -1,6 +1,6 @@
 # Research status and verification scope
 
-**Current classification: six unresolved cases.** R8_3_1768 is excluded over the complex numbers by pivotal conjugation parity, using the established existence and complete center-domain reductions. The current continuation adds branch exclusions and conditional constructions, including the exact identification of Anyon Atlas B20-02148. No additional categorification is claimed.
+**Current classification · 3 December 2026, revision 20261203b.** The merged rank-six book gives 61 realized based rings without an initial pivotality or multiplicity assumption. The three remaining general categorification questions in the repository are R8_3_928, R8_3_1154 and R9_2_137.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
@@ -8,12 +8,56 @@ The project distinguishes proofs, their categorical premises, encoded necessary 
 
 ## Current evidence
 
-The pivotal conjugation lemma and R1768 application received two independent agent reviews. The six required rational separators were reconstructed and checked against every allowed column. The 28 current finite checks passed, including the exact Anyon Atlas comparison, nine certificates excluding the positive TY sign for R137, and an independent check of the surviving negative-sign rational witness. The separate twelve-check predecessor replay retains the R1768 exclusion and its immutable context.
+The [rank-six manuscript](../manuscripts/rank6.pdf) is a 612-page, 13-chapter
+book with a [single self-contained TeX source](../manuscripts/rank6.tex).
+Its sphericality proof is independent of the completed classification and uses
+exact finite verification alongside categorical arguments. The sharp maximum
+fusion coefficient 40 and maximum Frobenius–Perron dimension 810 + 360√5
+are consequences of the classification, not independent census cutoffs.
+
+The [verification package](../supplements/rank6/merged/README.md) contains the
+61-model registry, the unchanged bounded census, an accepted realization
+overlay, construction programs, and source-bound certification records.
+Within multiplicity nine the partition is 25,362 exclusions, 59 models and no
+unresolved case. The half-E6 extension at multiplicity 16 and C5+40 at
+multiplicity 40 lie outside that census. R6_2_124 has no pseudo-unitary
+categorification, so the theorem does not claim 61 unitary models.
+
+For C5+40, the finite tensor is reconstructed from printed orbit data. The
+verification covers the full Izumi coefficient system, including every cubic
+entry through an exact support reduction. Three split primes, all 64 algebra
+evaluations at each prime, and an integer coefficient-height bound establish
+the identities in characteristic zero. Izumi's sufficient reconstruction
+theorem supplies the category. This is an existence proof, not a classification
+of all associators.
+
+The package distinguishes fresh release replays from inherited census and
+exclusion receipts. The release driver's `all` option runs all named release
+suites; it does not regenerate the raw census or replay every historical
+exclusion. The finite checks do not replace the categorical reductions or
+their cited hypotheses. The merged edition has not replaced the published
+Hexagon sphericality paper.
+
+## Earlier frontier evidence
+
+The pivotal conjugation lemma and R1768 application received two independent
+agent reviews. The six required rational separators were reconstructed and
+checked against every allowed column. The recorded 28-check continuation
+includes the Anyon Atlas comparison, nine certificates excluding the positive
+TY sign for R137, and an independent check of the surviving negative-sign
+rational witness. The separate twelve-check predecessor replay retains the
+R1768 exclusion and its immutable context. These earlier receipts do not
+certify the later rank-six or R8_3_941 constructions.
 
 The earlier general-complex existence gates and categorical completeness of the center domains remain identified mathematical inputs. Their expensive earlier searches were not regenerated in this continuation. No unitarity-only classification is transferred to an arbitrary spherical category.
 
 ## Publication checks
 
-The current manifest binds manuscript sources, compiled PDFs, website mirrors and their exact hashes. Case profiles, band totals, the six-tensor download and the complete census index are checked for consistency. The fusion-ring census itself is unchanged: 1,434,042 based rings.
+The current manifest binds manuscript sources, compiled PDFs, website mirrors
+and their exact hashes. Case profiles, band totals, the three-tensor open-case
+download and the complete census index must agree with the accepted status
+overlay. The bounded fusion-ring census itself is unchanged: 1,434,042 based
+rings. A publication-identity check does not assert a fresh enumeration or a
+fresh replay of every proof archive.
 
-[Current proofs and exact replay](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/frontier/README.md) · [Replay commands](VERIFY.md) · [Current manifests](../data/current_publication_revision.json)
+[Current frontier and proofs](RESEARCH_STATUS.md) · [Replay commands](VERIFY.md) · [Current manifests](../data/current_publication_revision.json) · [Historical checkpoints](README.md)

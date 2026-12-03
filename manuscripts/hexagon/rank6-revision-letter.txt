@@ -1,0 +1,45 @@
+Revision letter — 20261203b
+Grothendieck rings of complex fusion categories: rank 6
+3 December 2026
+
+Completion of the interrupted merge
+
+The merged manuscript is entitled “Grothendieck rings of complex fusion categories: rank 6”, by Sébastien Palcoux. It contains 612 pages in 13 chapters and one self-contained TeX source. The sphericality proof, unrestricted classification, explicit constructions and printed coefficient tables remain in the main book. The 61-ring table, separate table of new realizations, expanded history, embedded bibliography and blue computational links are retained.
+
+The prior working package was recovered intact: all 674 entries of its manifest match. The computational GitHub commit existed, but the main branch had not advanced and the merged manuscript and current catalogue integration were unfinished. This revision completes that integration. Hexagon 2611.01078 remains unchanged; the source archive prepared on GitHub is for a later replacement after further review.
+
+Corrections retained from the merge round
+
+The complete sphericality proof is correctly described as computer-assisted, while remaining independent of the completed classification. The sharp dimension and multiplicity bounds are consequences of that classification, not an unsupported cutoff for a finite census. The qualitative even-exponent unit-equation argument remains explicitly ineffective.
+
+The four-invertible-object argument distinguishes the proper-field-extension and equal-field cases. The Morita field argument passes through the original rank-six category and its sphericalization. The construction statements assert existence of suitable realizations, rather than making an unjustified claim about every realization. The non-pseudo-unitary ring R6_2_124 remains explicit.
+
+The C5+40 reconstruction states all operator and bicharacter hypotheses, denominator nonvanishing and the conjugation involution. Its 64-dimensional rational algebra is not assumed to be a field. Local geometry statements retain their homogeneous, bilinear-pairing, real-form and branch hypotheses. Obsolete open-case wording is removed or marked historical.
+
+Repeated arguments are consolidated where justified, model references identify exact results, and standard separability steps use the cited published criterion. ENO and EGNO are identified as the principal general references; the introduction distinguishes the pre-AI low-rank literature, the earlier census and the ranks 2–5 series. Full details of these retained changes appear in REVISION_NOTES.md.
+
+Additional reading and manuscript change in revision b
+
+The displayed registry filename in Proposition 5.31 is corrected from rank6_models_round12.json to rank6_models.json, agreeing with the existing link target. The edition marker is updated to 20261203b. These are the only changes to the TeX in this completion round; no mathematical statement or proof is removed.
+
+The independent reading checks the degree-by-degree completion, the quartic and sextic arguments beyond their finite windows, the diagonal Klein all-height obstruction and the foundational sphericality reductions. All 193 distinct internal reference targets in Chapters 2–3 lie within those chapters. The 61 printed model-table entries match the registry exactly. No additional substantive mathematical defect was found in the portions inspected.
+
+A separate review compares the C5+40 criterion with Izumi’s original sufficient reconstruction theorem, including all conjugations and barred indices. It checks the rational algebra, exhaustive support reduction, denominator and coefficient bounds, and deterministic CRT lifting. The full existence replay succeeds.
+
+Repository and catalogue consistency
+
+The current rank-six census has 25,421 rings: 25,362 excluded, 59 realized and none unresolved. The half-E6 extension at multiplicity sixteen and C5+40 at multiplicity forty are displayed as two additional categorical models outside that census. There are 61 global rank-six models; this is not a claim of 61 unitary models.
+
+The accepted successor overlay records the new realizations of R6_4_155, R6_8_1660 and the rank-eight Morita partner R8_3_941. The remaining repository frontier consists of R8_3_928, R8_3_1154 and R9_2_137. Current guides, status summaries, catalogue entries, document identities and generators are synchronized; original census data, historical ledgers and frozen proof receipts are preserved.
+
+An inherited metadata inconsistency was also repaired: the November rank-five byline update had changed its TeX, PDF and source ZIP without refreshing their current file identities. The prior files are preserved in an authenticated predecessor view, and current metadata now binds the actual files; no rank-five content is changed in this round.
+
+The catalogue supports both new model identifiers and correctly encodes C5+40 links. Models outside the census are distinguished from its finite population. New publication metadata takes precedence when older rank-specific summaries are imported. Dedicated integration checks cover those routes, counts and identities.
+
+Verification and its limits
+
+Fresh checks pass for all six registry programs, the full census/model correspondence, the printed C5+40 certificate, every C5+40 existence equation through the exact reconstruction and CRT calculation, the quartic and sextic closing inequalities, and the rank-eight Morita bridge. The original full sphericality replay and historical exclusion campaign retain their documented provenance.
+
+A fresh three-pass pdfLaTeX build produces 612 pages, with no undefined reference or citation and no overfull box. All 888 labels are distinct. After normalizing the edition marker, only PDF page 189 changes text; only pages 1 and 189 change word placement. Both changed pages were rendered and visually inspected.
+
+This round does not re-enumerate the raw census, rerun every inherited exclusion or independently rederive every proof in the book. The reports specify the actual coverage of each check. GPT-6.2 Astra assisted with the research. Complete human verification remains pending, and the results should be treated with caution.

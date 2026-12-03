@@ -1,0 +1,89 @@
+{
+  "schema": "rank6-merged-publication/v1",
+  "date": "2026-12-03",
+  "revision": "20261203b",
+  "title": "Grothendieck rings of complex fusion categories: rank 6",
+  "base_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
+  "code_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
+  "manuscript": "manuscripts/rank6.pdf",
+  "source": "manuscripts/rank6.tex",
+  "source_url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/rank6.tex",
+  "verification": "supplements/rank6/merged/README.md",
+  "hexagon_status": "working edition; published 2611.01078 unchanged",
+  "classification_scope": "unrestricted",
+  "models": 61,
+  "maximum_multiplicity": 40,
+  "maximum_dimension": "810+360*sqrt(5)",
+  "non_pseudo_unitary_ring": "R6_2_124",
+  "remaining_ids": [
+    "R8_3_928",
+    "R8_3_1154",
+    "R9_2_137"
+  ],
+  "rank6_census": {
+    "rings": 25421,
+    "excluded": 25362,
+    "realized": 59,
+    "unresolved": 0
+  },
+  "rank8_census": {
+    "rings": 4500,
+    "excluded": 4404,
+    "realized": 94,
+    "unresolved": 2
+  },
+  "transitions": [
+    {
+      "id": "R6_4_155",
+      "before": "unresolved",
+      "after": "unitarily_realized",
+      "model": "Dual-pair Klein category R-prime(4)",
+      "theorem": "thm:r9-klein-realized"
+    },
+    {
+      "id": "R6_8_1660",
+      "before": "unresolved",
+      "after": "unitarily_realized",
+      "model": "Ising extension, Morita dual of the half-E6 extension",
+      "theorem": "thm:r9-ising-bridge"
+    },
+    {
+      "id": "R8_3_941",
+      "before": "unresolved",
+      "after": "unitarily_realized",
+      "model": "Rank-eight Morita dual of the half-E6 extension at 1+g*y",
+      "theorem": "thm:r9-rank-eight-realization"
+    }
+  ],
+  "additional_models": [
+    {
+      "id": "Half-E6-m16",
+      "atlas_id": null,
+      "rank": 6,
+      "multiplicity": 16,
+      "model": "Half-E6 extension of multiplicity sixteen",
+      "theorem": "thm:r9-half-realized",
+      "census_membership": "outside the historical multiplicity-nine census"
+    },
+    {
+      "id": "C5+40",
+      "atlas_id": null,
+      "rank": 6,
+      "multiplicity": 40,
+      "model": "Unitary near-group category C5+40",
+      "theorem": "thm:r12-near40-realized",
+      "census_membership": "outside the historical multiplicity-nine census"
+    }
+  ],
+  "pages": 612,
+  "canonical_documents": {
+    "manuscripts/rank6.tex": {
+      "sha256": "fa920c217960cf3efe4bea6bb5dbaa6470d8ef1b8e07eeb68b2f5fa282e90be7",
+      "bytes": 2342979
+    },
+    "manuscripts/rank6.pdf": {
+      "sha256": "097913c93e67877251a361fcd3ee7ca330b2ae45da15362676a9be12f6a00f70",
+      "bytes": 4528657
+    }
+  }
+}

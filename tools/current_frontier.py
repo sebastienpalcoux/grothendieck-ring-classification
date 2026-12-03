@@ -5,6 +5,9 @@ ROOT=Path(__file__).resolve().parents[1]
 def identifiers(repo=ROOT):
  from rank7_publication import remaining_ids
  repo=Path(repo)
+ successor=repo/'data/rank6_merged_revision.json'
+ if successor.is_file() and json.loads(successor.read_text()).get('revision')=='20261203b':
+  return list(json.loads(successor.read_text())['remaining_ids'])
  from frontier import active as current_active, REMAINING as current_ids
  if current_active(repo):return list(current_ids)
  ids=set(remaining_ids(repo))

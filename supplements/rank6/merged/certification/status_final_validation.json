@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "revision": "20261203b",
+  "remaining_ids": [
+    "R8_3_928",
+    "R8_3_1154",
+    "R9_2_137"
+  ],
+  "rank6_models": 61,
+  "rank8_models": 94,
+  "profiles": 3464,
+  "exact_properties": "all profiles",
+  "historical_validator": "unchanged predecessor checks passed",
+  "historical_census_recomputed": false,
+  "categorical_proofs_replayed": false,
+  "schema": "rank6-final-validation/v2",
+  "date": "2026-12-03",
+  "rank6_census": {
+    "rings": 25421,
+    "excluded": 25362,
+    "realized": 59,
+    "unresolved": 0
+  },
+  "raw_census_total": 1434042,
+  "canonical_documents_bound": true,
+  "canonical_documents": {
+    "manuscripts/rank6.tex": {
+      "sha256": "fa920c217960cf3efe4bea6bb5dbaa6470d8ef1b8e07eeb68b2f5fa282e90be7",
+      "bytes": 2342979
+    },
+    "manuscripts/rank6.pdf": {
+      "sha256": "097913c93e67877251a361fcd3ee7ca330b2ae45da15362676a9be12f6a00f70",
+      "bytes": 4528657
+    },
+    "manuscripts/hexagon/hexagon-rank-6-source.zip": {
+      "sha256": "f860289caa26d119be2b555e8022553746eff1d0a6535c90db08248ab35ad0f7",
+      "bytes": 779475
+    }
+  },
+  "local_browser_gate": {
+    "status": "not_run",
+    "reason": "Chromium binary unavailable; official installer returned HTTP 403 before browser tests could execute."
+  }
+}

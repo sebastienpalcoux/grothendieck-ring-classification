@@ -2,7 +2,7 @@
 // One catalogue for every rank; source-bound research payloads remain intact.
 globalThis.RingCatalogue = (() => {
   const sources = ["rank9_rank10_m1.json", "rank11_m1.json", "rank9_m2.json", "rank12_m1.json"];
-  const dataVersion = "75b6355bb3696036c2b1";
+  const dataVersion = "65d4ef67d4a900faf58a";
   let pending;
   async function fetchJSON(name) {
     const response = await fetch(`./data/${name}?v=${dataVersion}`);
@@ -25,6 +25,8 @@ globalThis.RingCatalogue = (() => {
     });
   }
   function mergeAtlas(state, catalogue) {
+    if (state.data.current_documents?.date > (state.data.current_publication_documents?.date || ""))
+      state.data.current_publication_documents = state.data.current_documents;
     const put = (rows, value) => {
       const index = rows.findIndex(r => r.rank === value.rank && r.multiplicity === value.multiplicity);
       if (index < 0) rows.push(value); else rows[index] = value;
@@ -47,14 +49,14 @@ globalThis.RingCatalogue = (() => {
         const index = state.data.scope.findIndex(r=>r.rank===rank);
         if (index<0) state.data.scope.push(entry); else state.data.scope[index]=entry;
       }
-      if (summary.current_documents) state.data.current_publication_documents = summary.current_documents;
+      if (summary.current_documents?.date > (state.data.current_publication_documents?.date || state.data.current_documents?.date || ""))
+        state.data.current_publication_documents = summary.current_documents;
     }
     state.models = catalogue.models;
     state.data.catalogue_records = catalogue.cases;
-    state.data.latest_catalogue_publication = [...catalogue.summaries].sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
-    if (state.data.theoretical_retry?.date >= state.data.latest_catalogue_publication.date)
-      state.data.latest_catalogue_publication = state.data.theoretical_retry;
-    state.data.publication_date = [state.data.snapshot, ...catalogue.summaries.map(s => s.date)].sort().at(-1);
+    const publications = [...catalogue.summaries, state.data.latest_catalogue_publication, state.data.theoretical_retry, state.data.rank6_edition].filter(item => item?.date);
+    state.data.latest_catalogue_publication = publications.sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+    state.data.publication_date = [state.data.snapshot, state.data.publication_date, state.data.current_publication_documents?.date, ...publications.map(s => s.date)].filter(Boolean).sort().at(-1);
     state.data.catalogue_papers = catalogue.summaries.map(s => {
       const ranks = Object.keys(s.counts).map(Number).sort((a,b)=>a-b), c=s.totals, m=s.multiplicity || 1;
       const stem = `rank${ranks.join("-rank")}`;

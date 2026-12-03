@@ -28,7 +28,7 @@ const server = http.createServer((req, res) => {
 const report = {layout: [], interactions: [], requests: []};
 let browser;
 async function ready(page) {
-  await page.waitForFunction(() => (/^[\d,]+ matching /.test(document.querySelector('#record-count')?.textContent || '') && document.querySelector('#record-list')?.getAttribute('aria-busy') === 'false') || document.querySelector('#case-title')?.textContent.match(/^([CR]\d+_\d+_\d+|F_\{\d+,\d+\})$/));
+  await page.waitForFunction(() => (/^[\d,]+ matching /.test(document.querySelector('#record-count')?.textContent || '') && document.querySelector('#record-list')?.getAttribute('aria-busy') === 'false') || document.querySelector('#case-title')?.textContent.match(/^([CR]\d+_\d+_\d+|F_\{\d+,\d+\}|Half-E6-m16|C5\+40)$/));
 }
 async function noOverflow(page, width, route) {
   const value = await page.evaluate(() => ({width: innerWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth}));
@@ -44,7 +44,7 @@ async function noOverflow(page, width, route) {
     const page = await context.newPage(), errors = [], requests = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('response', r => {if (r.url().startsWith(base)) requests.push(r.url().slice(base.length));});
-    for (const route of ['/records.html', '/case.html?id=C3_1000_1', '/case.html?id=R12_1_623', '/case.html?id=F_%7B1%2C10%7D']) {
+    for (const route of ['/records.html', '/case.html?id=C3_1000_1', '/case.html?id=R12_1_623', '/case.html?id=F_%7B1%2C10%7D', '/case.html?id=Half-E6-m16', '/case.html?id=C5%2B40']) {
       await page.goto(base+route, {waitUntil: 'networkidle'});await ready(page);
       await noOverflow(page, width, route);
       assert(!requests.some(p => /^\/data\/(rank9_m2|rank12_m1|realized_rings|resolved_cases|unresolved_cases)\.json/.test(p)), 'Single-record views must not request full legacy tensor catalogues');
@@ -58,8 +58,27 @@ async function noOverflow(page, width, route) {
         assert.match(await page.locator('#case-detail').innerText(), /[Uu]nitarity remains unproved/);
         assert.match(await page.locator('.census-profile-note').innerText(), /C12_1_/);
       }
+      if (route.includes('Half-E6-m16') || route.includes('C5%2B40')) {
+        const id = new URL(base+route).searchParams.get('id');
+        assert.equal(await page.locator('#case-title').innerText(),id);
+        assert.match(await page.locator('#case-detail').innerText(),/outside the historical multiplicity-nine census/);
+        assert.equal(await page.locator('.census-profile-note').count(),0);
+        const href=await page.getByRole('link',{name:'Download fusion tensor · Python .txt ↓',exact:true}).first().getAttribute('href');
+        assert(new URL(href,base).pathname.endsWith(encodeURIComponent(id)+'.txt'));
+      }
     }
     if (width === 390) {
+      for (const [id,m] of [['Half-E6-m16',16],['C5+40',40]]) {
+        await page.goto(base+`/records.html?scope=profiles&rank=6&m=${m}`,{waitUntil:'networkidle'});await ready(page);
+        assert.match(await page.locator('#record-count').innerText(),/^1 matching detailed profiles/);
+        assert.equal(await page.locator('.census-card-title a').innerText(),id);
+        assert.match(await page.locator('.census-card').innerText(),/Outside the historical multiplicity-nine census/);
+        assert.equal(await page.getByRole('link',{name:'View census basis →',exact:true}).count(),0);
+        assert.equal(await page.getByRole('button',{name:'Fusion tensor .txt ↓',exact:true}).count(),0);
+        await page.getByRole('link',{name:'Open record →',exact:true}).click();await ready(page);
+        assert.equal(await page.locator('#case-title').innerText(),id);
+      }
+      report.interactions.push('named rank-six models: high-multiplicity profile filters, encoded plus route, no fabricated census binding');
       await page.goto(base+'/records.html', {waitUntil: 'networkidle'});await ready(page);
       const first = await page.locator('.census-card-title a').first().innerText();
       await page.locator('#record-next').click();

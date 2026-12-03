@@ -13,6 +13,22 @@ TRUSTED_PROOF_BUNDLE_URL = "https://sebastienpalcoux.github.io/grothendieck-ring
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--proof-bundle", type=Path, help="Verify this local copy of the externally hosted proof ZIP")
 args = parser.parse_args()
+from rank6_edition import active as rank6_active, check as check_rank6, predecessor_view
+if rank6_active(Path(__file__).resolve().parents[1]):
+    import subprocess,sys
+    report=check_rank6(legacy=True)
+    from check_cases import check_site
+    cases=check_site()
+    prior=predecessor_view()
+    command=[sys.executable,str(prior/'site/smoke_test.py')]
+    prior_atlas=json.loads((prior/'site/dist/data/atlas.json').read_text())
+    if prior_atlas.get('theoretical_update',{}).get('archive',{}).get('url'):
+        bundle=args.proof_bundle or prior/'site/dist/downloads/review-update-2026-10-17.zip'
+        if bundle.is_file():command+=['--proof-bundle',str(bundle)]
+    print('Checking the preserved predecessor with its unchanged publication rules.',flush=True)
+    subprocess.run(command,cwd=prior,check=True)
+    print('Current merged edition smoke check:',json.dumps({'publication':report,'cases':cases}))
+    sys.exit(0)
 proof_temporary_directory = None
 
 root = Path(__file__).resolve().parent / "dist"

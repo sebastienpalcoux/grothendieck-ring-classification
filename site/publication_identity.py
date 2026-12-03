@@ -10,6 +10,8 @@ ROOT=Path(__file__).resolve().parents[1]
 def matches(relative,expected):
  path=ROOT/relative;actual=hashlib.sha256(path.read_bytes()).hexdigest()
  if actual==expected:return True
+ from rank6_edition import matches as rank6_matches
+ if rank6_matches(relative,expected,ROOT):return True
  from rank5_edition_identity import matches as rank5_matches
  if rank5_matches(relative,expected,ROOT):return True
  from manuscript_edition_identity import matches as edition_matches

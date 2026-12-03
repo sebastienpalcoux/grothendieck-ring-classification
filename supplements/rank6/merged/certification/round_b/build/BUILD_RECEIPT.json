@@ -1,0 +1,37 @@
+{
+  "source": "/workspace/scratch/7e472b032e32/rank6_work/rank6.tex",
+  "source_sha256": "fa920c217960cf3efe4bea6bb5dbaa6470d8ef1b8e07eeb68b2f5fa282e90be7",
+  "output": "/workspace/scratch/7e472b032e32/audit_new/pdflatex_build/rank6.pdf",
+  "pdf_sha256": "097913c93e67877251a361fcd3ee7ca330b2ae45da15362676a9be12f6a00f70",
+  "bytes": 4528657,
+  "pages": 612,
+  "engine": "pdfTeX-1.40.26",
+  "passes": 3,
+  "pass_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "overfull_boxes": 0,
+  "underfull_boxes": 6,
+  "undefined_reference_or_citation": false,
+  "rerun_required": false,
+  "old_pages": 612,
+  "pages_with_text_changes_beyond_revision_label": [
+    189
+  ],
+  "pages_with_word_position_or_text_changes_beyond_revision_label": [
+    1,
+    189
+  ],
+  "note": "The local format was generated from existing installed TeX inputs using searchable TEXMF paths; existing ls-R links were missing. No system files were changed. Font map came from the already-cached Tectonic bundle. Shell escape remained disabled.",
+  "visual_inspection": {
+    "pages": [
+      1,
+      189
+    ],
+    "result": "Both changed pages were rendered and visually inspected at readable size. No clipping, overlap, collision, or margin overflow was observed. The title and author/disclaimer/date/revision block are aligned. The corrected filename in Proposition 5.31 wraps cleanly within the text block.",
+    "scope": "Other pages retain original text and word coordinates (to 0.001 pt) after normalizing the revision label; this comparison is layout validation, not a new proof audit."
+  },
+  "text_difference_explanation": "On PDF page 189, Proposition 5.31 changes rank6_models_round12.json to the actual rank6_models.json filename; line wrapping changes only within the same paragraph."
+}

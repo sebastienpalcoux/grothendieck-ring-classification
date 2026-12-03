@@ -29,10 +29,10 @@ const last = await api.censusPage(manifest, empty, lastOffset);
 assert.equal(last.records.length, manifest.total-lastOffset);
 assert.equal(last.records.at(-1).rank, 12);
 const models = await api.censusPage(manifest, {...empty, status: "realized"}, 0);
-assert.equal(models.total, 530, "Rank-two realizations are separate from the finite census");
+assert.equal(models.total, 533, "Two rank-two and two high-multiplicity rank-six realizations are separate from the finite census");
 const unresolved = await api.censusPage(manifest, {...empty, status: "unresolved"}, 0);
-assert.equal(unresolved.total, 6);
-assert.equal(new Set(unresolved.records.map(r => r.id)).size, 6);
+assert.equal(unresolved.total, 3);
+assert.equal(new Set(unresolved.records.map(r => r.id)).size, 3);
 const rankFour = await api.censusPage(manifest, {...empty, rank: 4}, 0);
 assert.equal(rankFour.total, 889530);
 const propertyQueries = [
@@ -68,9 +68,28 @@ assert.equal(api.parseID("C4_1_9007199254740993"), null);
 for (const bad of ["?rank=0", "?rank=-3", "?m=1.1", "?page=NaN"])
   assert.throws(() => api.readQuery(new URLSearchParams(bad)));
 const profiles = await api.profiles();
-assert.equal(Object.keys(profiles.byID).length, 3462);
+assert.equal(Object.keys(profiles.byID).length, 3464);
 assert.equal(profiles.byCensus.size, 3460);
 assert.equal(profiles.byID.R2_1_1.census_id, null);
+assert.deepEqual(Object.keys(profiles.byID).filter(id=>profiles.byID[id].census_id===null).sort(),["C5+40","Half-E6-m16","R2_1_1","R2_1_2"]);
+for(const [id,m] of [["Half-E6-m16",16],["C5+40",40]]) {
+  assert.equal(api.parseID(id),null,"A named model is not a census identifier");
+  const payload=await api.getProfile(id);
+  assert.equal(payload.record.id,id);assert.equal(payload.record.atlas_id,null);
+  assert.equal(payload.record.status,"unitarily_realized");
+  assert.equal(payload.record.multiplicity,m);assert.equal(payload.census,null);
+  assert.match(payload.record.census_membership,/outside.*multiplicity-nine census/);
+  const search=api.metadataRows(profiles,{...empty,q:id,rank:6,m,scope:"profiles"});
+  assert.deepEqual(Array.from(search,r=>r.id),[id]);
+  assert(!manifest.bands.some(b=>b.rank===6&&b.multiplicity===m));
+}
+for(const id of ["R6_4_155","R6_8_1660","R8_3_941"]) {
+  const payload=await api.getProfile(id);
+  assert.equal(payload.record.status,"unitarily_realized");
+  assert(payload.census.census_id.startsWith("C"));
+  const record=await api.getRecord(payload.census.census_id);
+  assert.equal(record.status,"unitarily_realized");assert.equal(record.profile.id,id);
+}
 const r623 = await api.getProfile("R12_1_623");
 assert.equal(r623.record.status, "pseudo_unitarily_realized");
 assert.equal(r623.record.categorification_scope.level_status.unitary, "unresolved");

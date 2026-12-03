@@ -9,12 +9,12 @@ const paperEntries = [
   {rank:3, title:"Grothendieck rings of complex fusion categories: rank 3", subtitle:"Direct five-ring classification and sphericality", type:"MANUSCRIPT", slug:"rank3", sourcePath:"manuscripts/rank3.tex", sourceRef:"main"},
   {rank:4, title:"Grothendieck rings of complex fusion categories: rank 4", subtitle:"Unrestricted classification · 15 rings · automatic sphericality", type:"CLASSIFICATION", slug:"rank4", sourcePath:"manuscripts/rank4.tex", sourceRef:"main"},
   {rank:5, title:"Grothendieck rings of complex fusion categories: rank 5", subtitle:"Unrestricted classification · 17 rings · sphericality and Galois pseudo-unitarity", type:"CLASSIFICATION", slug:"rank5", sourcePath:"manuscripts/rank5.tex", sourceRef:"main"},
-  {rank:6, title:"Rank-six fusion rings: categorification criteria and models through multiplicity nine", subtitle:"Categorification through multiplicity nine", type:"CLASSIFICATION", slug:"rank6"},
+  {rank:6, title:"Grothendieck rings of complex fusion categories: rank 6", subtitle:"Unrestricted classification · 61 rings · automatic sphericality", type:"CLASSIFICATION", slug:"rank6", sourcePath:"manuscripts/rank6.tex", sourceRef:"main"},
 ];
 function paperSourcePath(rank,extension="pdf") {
   const cataloguePaper=state.data?.catalogue_papers?.find(p=>p.ranks.includes(rank));
   if (cataloguePaper) return cataloguePaper.sourcePath.replace(/\.tex$/,`.${extension}`);
-  if (rank<=5) return `manuscripts/rank${rank}.${extension}`;
+  if (rank<=6) return `manuscripts/rank${rank}.${extension}`;
   if (rank===7) return `manuscripts/rank7/papers/manuscript.${extension}`;
   if (rank===8) return `manuscripts/rank8/paper/rank8.${extension}`;
   return `manuscripts/rank${rank}/papers/${rank===4?"companion":"manuscript"}.${extension}`;
@@ -66,6 +66,10 @@ function censusRows(data=state.data) {
 function visibleCountRows(data=state.data) {
   return state.mode==="grothendieck" ? data.grothendieck_rows : censusRows(data);
 }
+function countRow(rank, multiplicity) {
+  const key=`${rank}:${multiplicity}`;
+  return state.censusMap?.get(key) || (state.mode==="grothendieck" ? state.positiveMap?.get(key) : null);
+}
 async function loadFusionCounts() {
   if (state.fusionRequest) return state.fusionRequest;
   state.fusionRequest=(async()=>{
@@ -102,6 +106,7 @@ function normalizeCountSelection() {
   const ranks=ranges(state.data).ranks;
   if (state.rank!=="all" && !ranks.includes(state.rank)) state.rank="all";
   if (state.selected && !ranks.includes(state.selected.rank)) state.selected=null;
+  if (state.selected) state.selected=countRow(state.selected.rank,state.selected.multiplicity)||null;
 }
 function rankRows(data) {
   const map = new Map();
@@ -129,7 +134,7 @@ function renderFilters() {
           (state.range==="all" || row.multiplicity<=Number(state.range)));
         const first=censusRows().find((row)=>row.rank===rank &&
           (state.range==="all" || row.multiplicity<=Number(state.range)));
-        state.selected=state.censusMap.get(`${rank}:${preferred?.multiplicity??first?.multiplicity}`)||null;
+        state.selected=countRow(rank,preferred?.multiplicity??first?.multiplicity)||null;
       }
       renderFilters();
       renderTable();
@@ -157,7 +162,7 @@ function buildCountRow(m,visibleRanks,rows,maxima) {
       const intensity = Math.log1p(row.rings) / Math.log1p(maxima[rank]);
       button.style.setProperty("--fill", `${Math.round(8 + intensity*24)}%`);
       button.addEventListener("click", () => {
-        state.selected = state.censusMap.get(`${rank}:${m}`) || row;
+        state.selected = countRow(rank,m) || row;
         const locationUrl=new URL(window.location.href);
         locationUrl.searchParams.set("rank",String(rank));
         locationUrl.searchParams.set("m",String(m));
@@ -289,10 +294,11 @@ function renderDetail() {
     state.positiveMap.has(`${row.rank}:${row.multiplicity}`) || scope?.kind==="unrestricted");
   const realized=state.positiveMap.get(`${row.rank}:${row.multiplicity}`)?.rings||0;
   const lowerBound=state.positiveMap.get(`${row.rank}:${row.multiplicity}`)?.is_lower_bound;
+  const outsideCensus=Boolean(row.outside_census);
   panel.append(element("div","detail-number",state.mode==="fusion"?fmt.format(row.rings):`${lowerBound?"≥ ":""}${fmt.format(realized)}`));
   panel.append(element("p","detail-label",state.mode==="fusion"?"censused fusion rings":`reported ${realized===1?"realized Grothendieck ring":"realized Grothendieck rings"}`));
   panel.append(element("div","detail-rule"));
-  appendDetailRow(panel,"Fusion rings in census",fmt.format(row.rings));
+  appendDetailRow(panel,"Fusion rings in census",outsideCensus?"Outside the published census":fmt.format(row.rings));
   if (status) {
     const coverage={"complete_classification":"Complete","partial_classification":"Partial","census_only":"Census only"}[status.classification_coverage]||"Unspecified";
     appendDetailRow(panel,"Classification",coverage);
@@ -315,7 +321,9 @@ function renderDetail() {
   else if (scope?.kind==="provisional") appendDetailRow(panel,"Classification","Revision in progress");
   else appendDetailRow(panel,"Classification","Categorification not assessed");
   if (row.tensor_download) appendDetailLink(panel,"Data",row.tensor_download,"Download census tensors (.gz) ↓");
-  if (typeof row.source==="string" && /^https?:\/\//.test(row.source))
+  if (outsideCensus && state.data.rank6_edition?.source_url)
+    appendDetailLink(panel,"Source",state.data.rank6_edition.source_url,"Unrestricted rank-six classification ↗");
+  else if (typeof row.source==="string" && /^https?:\/\//.test(row.source))
     appendDetailLink(panel,"Source",row.source,"Exact count table ↗");
   else appendDetailRow(panel,"Source",String(row.source||"Census repository"));
   if (row.verification) {
@@ -331,6 +339,7 @@ function renderDetail() {
   else if (status?.classification_coverage==="complete_classification")
     note="Each ring in this band is realized or excluded by the stated criteria.";
   if (!assessed) note="Categorification has not been assessed for this census band. No model or exclusion count is asserted.";
+  if (outsideCensus) note="This model is part of the unrestricted rank-six classification and lies outside the historical multiplicity-nine census. The realized count does not give a total number of fusion rings in this band.";
   panel.append(element("p","detail-note",note));
   if (realized) renderTrend(panel,row);
   if (realized) {
@@ -338,7 +347,7 @@ function renderDetail() {
     browse.href="#rings";panel.append(browse);
   }
   const records=element("a","detail-link","Browse recorded cases →");
-  records.href=`./records.html?rank=${row.rank}&m=${row.multiplicity}`;
+  records.href=`./records.html?rank=${row.rank}&m=${row.multiplicity}${outsideCensus?"&scope=profiles":""}`;
   panel.append(records);
   const link=element("a","detail-link","Open census source ↗");
   link.href=state.data.source_repository;
@@ -398,12 +407,13 @@ function renderTheoreticalUpdate() {
     if (m3?.unresolved) linkUnresolvedText(container,`${m3.unresolved} unresolved cases`,{rank:8,m:3});
     for (const [rank,count] of Object.entries(currentRemaining)) if (count) linkUnresolvedText(container,`${count} ${rankNames[rank] || `rank-${rank}`}`,{rank});
   }
-  const base = `${state.data.classification_repository}/blob/main/evidence/frontier/README.md`;
+  const edition=state.data.rank6_edition;
+  const base = `${state.data.classification_repository}/blob/main/${edition ? "supplements/rank6/merged/README.md" : "evidence/frontier/README.md"}`;
   $("#latest-research-source").href = base;
-  $("#latest-research-source").textContent = "Current proofs and remaining cases ↗";
+  $("#latest-research-source").textContent = edition ? "Current rank-six proofs and exact checks ↗" : "Current proofs and remaining cases ↗";
   const actions = $("#theoretical-update-actions");
   actions.replaceChildren();
-  const archive = element("a", "", "Current proofs and exact checks · ZIP ↓");
+  const archive = element("a", "", edition ? "Historical frontier proofs and checks · ZIP ↓" : "Current proofs and exact checks · ZIP ↓");
   archive.href = "./downloads/Fusion-Ring-Frontier-Proofs-and-Checks.zip"; archive.download = "";
   const remaining = element("a", "", "Current open tensors · Python ↓");
   remaining.href = "./downloads/current_remaining_cases.py"; remaining.download = "";
@@ -433,22 +443,30 @@ function renderPapers() {
     $("#edition-date").textContent = date.toLocaleDateString("en-GB", {...dateOptions,month:"short"}).toUpperCase();
     $("#snapshot-date").textContent = `Research snapshot · ${date.toLocaleDateString("en-GB", dateOptions)}`;
     const frontierRows = $("#rank6-frontier-rows");
-    frontierRows.replaceChildren();
-    for (const record of release.research_cases || []) {
-      const row = element("tr");
-      const name = element("th");
-      const caseLink=element("a","unresolved-count-link",record.id);
-      caseLink.href=`./case.html?id=${encodeURIComponent(record.id)}`;name.append(caseLink);
-      name.scope = "row";
-      const currentProfile = state.data.catalogue_records?.find(r => r.id === record.id);
-      row.append(name, element("td", "", currentProfile?.summary || record.public_summary));
-      frontierRows.append(row);
+    if (frontierRows) {
+      frontierRows.replaceChildren();
+      for (const record of state.data.rank6_edition ? [] : release.research_cases || []) {
+        const row = element("tr");
+        const name = element("th");
+        const caseLink=element("a","unresolved-count-link",record.id);
+        caseLink.href=`./case.html?id=${encodeURIComponent(record.id)}`;name.append(caseLink);
+        name.scope = "row";
+        const currentProfile = state.data.catalogue_records?.find(r => r.id === record.id);
+        row.append(name, element("td", "", currentProfile?.summary || record.public_summary));
+        frontierRows.append(row);
+      }
+      $("#rank6-frontier").hidden = !frontierRows.children.length;
     }
-    $("#rank6-frontier").hidden = !frontierRows.children.length;
     const summary = $("#rank6-release");
-    summary.replaceChildren(element("strong", "", `Rank six, multiplicity at most ${release.analyzed_through}. `));
-    summary.append(document.createTextNode(`${fmt.format(release.excluded)} excluded, ${release.realized} realized, ${release.unresolved} unresolved. ${release.research_summary || ""} `));
-    if (release.unresolved) linkUnresolvedText(summary,`${release.unresolved} unresolved`,{rank:6,max_m:release.analyzed_through});
+    const edition=state.data.rank6_edition;
+    if (edition) {
+      summary.replaceChildren(element("strong", "", `Rank six: unrestricted classification of ${edition.models} based rings. `));
+      summary.append(document.createTextNode(`Every complex rank-six fusion category admits a spherical structure. The sharp maximum multiplicity is ${edition.maximum_multiplicity}. The historical census through multiplicity nine contains ${edition.rank6_census.realized} realized rings and ${fmt.format(edition.rank6_census.excluded)} exclusions; the two further models have multiplicities 16 and 40. `));
+    } else {
+      summary.replaceChildren(element("strong", "", `Rank six, multiplicity at most ${release.analyzed_through}. `));
+      summary.append(document.createTextNode(`${fmt.format(release.excluded)} excluded, ${release.realized} realized, ${release.unresolved} unresolved. ${release.research_summary || ""} `));
+    }
+    if (!edition && release.unresolved) linkUnresolvedText(summary,`${release.unresolved} unresolved`,{rank:6,max_m:release.analyzed_through});
     if (state.data.theoretical_update) {
       const archive=element("a", "", "Historical proof and verification archive");
       archive.href=state.data.theoretical_update.archive.url || `./${state.data.theoretical_update.archive.path}`;archive.download="";summary.append(archive);
@@ -460,16 +478,17 @@ function renderPapers() {
       summary.append(document.createTextNode(" · "),checksums);
     }
     const verification=element("a", "", "Verification instructions");
-    verification.href=`${state.data.classification_repository}/blob/${state.data.classification_commit || "main"}/docs/VERIFY.md`;
+    verification.href=`${state.data.classification_repository}/blob/${edition ? "main" : state.data.classification_commit || "main"}/docs/VERIFY.md`;
     summary.append(document.createTextNode(" · "),verification);
   }
   const grid=$("#paper-grid");
   grid.replaceChildren();
   const entries=[...paperEntries];
   const r6=state.data.scope.find((x)=>x.rank===6);
-  if (r6) entries.find((entry)=>entry.rank===6).subtitle=r6.unresolved
-    ? `Complete to ${r6.through}; ${r6.unresolved} cases remain through ${r6.analyzed_through}`
-    : `Complete through multiplicity ${r6.analyzed_through}`;
+  if (r6) entries.find((entry)=>entry.rank===6).subtitle=r6.kind==="unrestricted"
+    ? `Unrestricted classification · ${r6.positive} rings · automatic sphericality`
+    : r6.unresolved ? `Complete to ${r6.through}; ${r6.unresolved} cases remain through ${r6.analyzed_through}`
+      : `Complete through multiplicity ${r6.analyzed_through}`;
   const r7=state.data.scope.find((x)=>x.rank===7);
   const r8=state.data.scope.find((x)=>x.rank===8);
   if (r7)
@@ -495,7 +514,7 @@ function renderPapers() {
     manuscript.dataset.localPaper=paper.slug;
     if (paper.sourcePath) manuscript.dataset.readingSource=paper.sourcePath.replace(/\.tex$/, ".pdf");
     manuscript.dataset.readingRef=paper.sourceRef || state.data.classification_commit || "main";
-    const source=element("a","",paper.rank===5?"Current LaTeX source ↗":"Source & checks ↗");
+    const source=element("a","",[5,6].includes(paper.rank)?"Current LaTeX source ↗":"Source & checks ↗");
     source.href=`${state.data.classification_repository}/blob/${paper.sourceRef || state.data.classification_commit || "main"}/${paper.sourcePath || paperSourcePath(paper.rank,"tex")}`;
     source.target="_blank";source.rel="noopener";
     actions.append(manuscript);
@@ -526,8 +545,13 @@ function renderPapers() {
       for (const link of [reading,checks,historical]) {link.target="_blank";link.rel="noopener";}
       actions.append(reading,checks,archive,historical);
     }
+    if (paper.rank===6) {
+      const checks=element("a","","Merged proof and replay package ↗");
+      checks.href=`${state.data.classification_repository}/blob/main/supplements/rank6/merged/README.md`;
+      checks.target="_blank";checks.rel="noopener";actions.append(checks);
+    }
     if (paper.rank===5 || paper.rank===6) {
-      const guide=element("a","",paper.rank===5?"Historical verification guide ↗":"Verification guide ↗");
+      const guide=element("a","","Historical verification guide ↗");
       guide.href=`./papers/rank${paper.rank}_guide.pdf`;
       actions.append(guide);
     }
@@ -695,8 +719,10 @@ function renderRingProfile() {
       panel.append(link("Open the model's cited source ↗",ring.model_reference_url));
     for (const note of ring.construction_notes||[])
       panel.append(element("p","profile-note",note));
-    if (ring.construction_proof_file)
-      panel.append(link("Read the construction and its proof scope ↗",`${state.data.classification_repository}/blob/${state.data.classification_commit || "main"}/${ring.construction_proof_file}`));
+    if (ring.construction_proof_file) {
+      const proofURL=ring.construction_proof_url || (ring.model_reference_url?.endsWith(ring.construction_proof_file) ? ring.model_reference_url : `${state.data.classification_repository}/blob/${state.data.classification_commit || "main"}/${ring.construction_proof_file}`);
+      panel.append(link("Read the construction and its proof scope ↗",proofURL));
+    }
     panel.append(element("p","profile-note",`Source entry: ${ring.source_location}. Catalogue tensors were checked for unit, duality and associativity; existence is cited from the model source, not inferred from ring axioms.`));
     if (ring.basis_permutation_model_to_census)
       panel.append(profileFact("Model basis → census basis",ring.basis_permutation_model_to_census.join(", ")));
@@ -717,7 +743,7 @@ function renderRingProfile() {
   }
 }
 function openRing(ring) {
-  state.selected=state.censusMap.get(`${ring.rank}:${ring.multiplicity}`)||state.selected;
+  state.selected=countRow(ring.rank,ring.multiplicity)||state.selected;
   renderTable();renderDetail();
   state.profile=ring;state.profileTab="tensor";state.matrixIndex=1;
   renderRingProfile();
@@ -798,7 +824,7 @@ function initControls() {
       renderTable();
     }
     if (state.rank!=="all") {
-      const row=state.censusMap.get(`${state.rank}:${m}`);
+      const row=countRow(state.rank,m);
       if (row) {state.selected=row;renderDetail();renderCatalogue()}
     }
     const index=state.virtual.bands.indexOf(m);
@@ -847,7 +873,7 @@ async function start() {
     const linkedModel=requestedRing?state.models.find((r)=>r.id===requestedRing):null;
     const requestedRank=Number(params.get("rank"))||linkedModel?.rank||0;
     const requestedM=Number(params.get("m"))||linkedModel?.multiplicity||0;
-    state.selected=state.censusMap.get(`${requestedRank}:${requestedM}`)
+    state.selected=countRow(requestedRank,requestedM)
       || state.data.rows.find((r)=>r.rank===4 && r.multiplicity===1)
       || state.data.rows[0];
     if (requestedRank && ranges(state.data).ranks.includes(requestedRank))state.rank=requestedRank;

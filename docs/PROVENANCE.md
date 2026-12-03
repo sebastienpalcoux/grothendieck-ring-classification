@@ -1,10 +1,13 @@
 # Provenance and boundaries
 
 <!-- current-frontier -->
-**Current classification · 29 October 2026.** R8_3_1768 is excluded over the complex numbers by pivotal conjugation parity, using the established existence and center-domain reductions. **Six cases remain unresolved:** two at rank six, three at rank eight and one at rank nine. No additional model is claimed. [Current proofs and exact checks](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/frontier/README.md).
+**Current classification · 3 December 2026, revision 20261203b.** Rank six has exactly 61 realized based rings. R6_4_155, R6_8_1660 and R8_3_941 now have unitary realizations. **Three general categorification questions remain:** R8_3_928, R8_3_1154 and R9_2_137. [Current frontier and proofs](RESEARCH_STATUS.md).
 <!-- /current-frontier -->
 
-The rank-eight multiplicity-three continuation addresses all 3,527 supplied exact-multiplicity-three rings: 3,508 general exclusions, 16 models and 3 unresolved cases. Every recorded model admits a unitary realization. The three remaining rank-eight rings retain unresolved status for general complex categorification. R8_3_436 has an independent general exclusion.
+The accepted rank-eight exact-multiplicity-three partition now has 3,508
+general exclusions, 17 unitary models and two unresolved cases among the
+unchanged 3,527 inputs. The added model R8_3_941 is a Morita dual constructed
+in the merged rank-six book. R8_3_436 retains its independent general exclusion.
 
 The rank-seven multiplicity-five continuation addresses all 5,805 supplied exact-multiplicity-five rings: 5,804 general exclusions, 1 realization and 0 unresolved cases. The classification of the supplied census is complete through multiplicity 5. The new realization R7_5_5678 is Rep(AGL(1,7)).
 
@@ -27,9 +30,9 @@ certificate. Classification decisions are separate from census completeness.
 | 3 | Export through 1,000 | Unrestricted five-ring theorem. |
 | 4 | Unrestricted | Exactly 15 models; every categorification is spherical; multiplicity at most 6. |
 | 5 | Through 20 (historical census) | Unrestricted: 17 based rings, each with a unitary realization; sphericality and Galois pseudo-unitarity. Sharp bounds μ ≤ 4 and FPdim ≤ 48 + 24√3. |
-| 6 | Through 9 | Complete through 3 and exact bands 1, 2, 3, 5, 6, 7, 9; two open cases. |
+| 6 | Through 9 (historical census) | Unrestricted: exactly 61 realized based rings and sphericality for every complex rank-six fusion category. The census contains 59 models; two further models have multiplicities 16 and 40. |
 | 7 | Through 5 | Through multiplicity 5: 9,976 exclusions, 30 models and 0 unresolved; complete through 5. |
-| 8 | Through 2 | Complete: 77 models and 896 exclusions. |
+| 8 | Through 3 | 4,404 exclusions, 94 unitary models and two unresolved cases. |
 
 The current [rank-five paper](../manuscripts/rank5.pdf) and
 [sharp replay](../supplements/rank5/sharp/README.md) use eighteen structural
@@ -38,14 +41,43 @@ checks and a 269-ring census, reduced by the sharp dimension bound to
 ledger below remains a separate historical computation with 40,999 inputs
 and 40,982 exclusions; its hashes and source identities are unchanged.
 
-The [historical 38-case continuation](../docs/RESEARCH_STATUS.md) records **36 decisions among 38 cases**: 29 proposed general exclusions and 7 unitary constructions. Within that historical 38-case study, two questions remain open: `R6_4_155` and `R6_8_1660`. The historical residual program before the rank-eight M3 extensions records 140 decisions (120 exclusions and 20 constructions), all subject to independent mathematical verification.
+The [historical 38-case continuation](CASE_INVENTORY.md) originally recorded
+36 decisions: 29 proposed general exclusions and seven unitary constructions.
+The new unitary models for R6_4_155 and R6_8_1660 complete that sample with
+38 decisions. The older residual program before the rank-eight M3 extensions
+recorded 140 decisions (120 exclusions and 20 constructions); that dated
+inventory is preserved.
+
+The current [rank-six source](../manuscripts/rank6.tex) and
+[612-page PDF](../manuscripts/rank6.pdf) combine the full sphericality and
+classification arguments. The sharp bounds μ ≤ 40 and
+FPdim ≤ 810 + 360√5 are consequences of the classification. The
+[accepted successor overlay](../data/rank6_merged_revision.json) records the
+three new in-census realizations and binds the canonical manuscript and model
+data. The half-E6 extension at multiplicity 16 and C5+40 at multiplicity 40
+are outside the original rank-six census; neither receives an invented
+multiplicity-nine identifier. The [code and certification package](../supplements/rank6/merged/README.md)
+preserves the distinction between fresh release checks and inherited
+enumeration or exclusion receipts. Hexagon 2611.01078 remains unchanged.
+
+Across the unchanged 1,434,042-class bounded census, the current accepted
+partition is 1,433,506 exclusions, 531 unitary models, one other realized
+ring, one pseudo-unitary model with unitarity unproved, and three unresolved
+cases. The two out-of-census rank-six models are additional to these totals.
 
 The [current document manifest](../data/current_document_revision.json) binds
 the manuscript sources, PDFs and web copies. The
 [classification status](../data/classification_status.json) binds the decision
 ledgers and records every exact-multiplicity partition.
 
-## Ledger identity
+## Preserved ledger identities
+
+These hashes and partitions identify the preserved earlier ledgers. They do
+not incorporate the December realization overlay: the current rank-six
+partition is 25,362 exclusions, 59 models and zero unresolved cases; the
+current rank-eight partition is 4,404 exclusions, 94 models and two unresolved
+cases. Keeping the original bytes permits the older certificates to replay
+in their original contexts.
 
 | Rank | Ledger SHA-256 | Records | Partition |
 |---:|---|---:|---|
@@ -55,8 +87,10 @@ ledgers and records every exact-multiplicity partition.
 | 7 | `577d5796f92966900def5aaa934f95a4508461967937c4c6d7f7aaab4826e279` | 10,006 | 9,976 excluded; 30 realized; 0 open |
 | 8 | `df7d3c8c89fc6ea610db95e31094bf42e9a076c213b6a550606dd334184a5ced` | 4,500 | 4,404 excluded; 93 realized; 3 open |
 
-Rank-six realizations comprise 56 unitary models and one spherical model whose
-ring has no pseudo-unitary categorification. The rank-four certificate contains
+The preserved rank-six ledger had 56 unitary models and one spherical model
+whose ring has no pseudo-unitary categorification. The current bounded
+classification has 58 unitary models and the same non-pseudo-unitary exception.
+The rank-four certificate contains
 one header and 889,530 decision records. Missing classification coverage is
 recorded as `unassessed`, never inferred to be an exclusion.
 
@@ -70,8 +104,9 @@ identifies an unavailable source ledger and is not a claim to possess those byte
 The rank-six source archive `Rank6_Categorification_M9_Frontier_2026-10-01.zip` has SHA-256
 `6f57efc66646f75b5ca307b6cc6660d17972f1453910d92c109b6002ba313cdc` and 780 files.
 Its source-bound certificates and replay receipts are identifiable independently
-of the current manuscript manifest. The [current research download](https://sebastienpalcoux.github.io/grothendieck-ring-classification/downloads/review-update-2026-10-17.zip)
-collects the integrated manuscripts and supporting evidence.
+of the current manuscript manifest. The [historical 17 October research download](https://sebastienpalcoux.github.io/grothendieck-ring-classification/downloads/review-update-2026-10-17.zip)
+collects the manuscripts and supporting evidence of that release. Current
+rank-six files are linked above.
 
 The rank-four compressed certificate is 75,825,461 bytes with SHA-256
 `969a2a5a84b794a3da1d9cd3978f92324d631760f503f5d208011923a723920f`;
@@ -102,7 +137,12 @@ and tensor identifications used by the positive constructions.
 
 The rank-seven M5 extension is pinned separately to census commit `4e81914a6772ccd5aa2a2b5fe1b6e2cd06e2d700`. Its 5,805 new exact-multiplicity-five tensors and agreement with the earlier 4,201 tensors passed independent computational checks; exhaustive enumeration completeness relies on the supplied producer completion record. The optimized enumeration itself was not independently rerun.
 
-## Rank-eight multiplicity-three continuation
+## Historical rank-eight multiplicity-three continuation
+
+The remaining sections record dated proof stages and their replay scopes.
+Counts and open-case statements in these historical descriptions refer to
+those stages; the current accepted successor is stated at the top of this
+page and in [RESEARCH_STATUS.md](RESEARCH_STATUS.md).
 
 The rank-eight multiplicity-three continuation addresses all 3,527 supplied exact-multiplicity-three rings: 3,508 general exclusions, 16 models and 3 unresolved cases. Every recorded model admits a unitary realization. The three remaining rank-eight rings retain unresolved status for general complex categorification. R8_3_436 has an independent general exclusion.
 
@@ -117,7 +157,7 @@ Metadata-only mode checks source identity and reconciliation with both full rece
 
 ## Further rank-eight frontier investigation
 
-The historical frontier stage recorded 25 further general exclusions among the original 34 unresolved M3 cases. Subsequent construction and research stages leave 3 current questions. The original M3 ledger, proof inputs and full receipts are unchanged. The current ledger is `evidence/frontier/rank8_ledger.json`.
+The historical frontier stage recorded 25 further general exclusions among the original 34 unresolved M3 cases. The later October construction and research stages left three rank-eight questions. The original M3 ledger, proof inputs and full receipts are unchanged. Their successor October ledger is `evidence/frontier/rank8_ledger.json`; the December overlay additionally realizes R8_3_941.
 
 Canonical normal and optimized frontier replays each passed all 108 checks. These receipts cover the historical frontier stage. Fresh replay after extraction from the publication archive is deferred.
 

@@ -1,3 +1,40 @@
+# Completion and further review - revision 20261203b
+
+This round completes the interrupted repository integration of the merged rank-six book. The manuscript remains 612 pages in 13 chapters, with one self-contained TeX source. The title, author byline, AI disclosure, all mathematical statements and proofs, all 61 model-table rows and all printed coefficient tables are retained. Hexagon 2611.01078 has not been updated.
+
+## Manuscript correction and independent reading
+
+The displayed filename in Proposition 5.31 now agrees with its actual target, `rank6_models.json`. The revision marker is changed to 20261203b. No additional substantive mathematical correction was found in the portions independently inspected during this round.
+
+The focused reading checks the unrestricted degree-by-degree classification route, the quartic and sextic completion above their finite windows, the diagonal Klein all-height obstruction, and the foundations of the sphericality reduction. All 193 distinct internal reference targets in Chapters 2-3 remain in those two chapters. The proof does not use the final sharp bounds as an unsupported census cutoff. The 61 printed model-table entries agree exactly with the registry.
+
+A separate review checks the C5+40 reconstruction against Izumi's original sufficient conditions, including conjugations and barred indices, the rational 64-dimensional algebra, the full cubic support reduction and the deterministic CRT bound. Its fresh existence replay passes all four stages; the classification recount is checked separately.
+
+## Fresh verification and document checks
+
+- All six model-registry checks pass.
+- The complete census correspondence checks all 25,421 rows, seven inherited payload identities and all 59 current census models. The unrestricted registry has 61 models.
+- The printed C5+40 certificate and the complete exact existence replay pass. All 64 evaluations at each of the three primes are checked; the CRT bound lifts every residual to characteristic zero.
+- The exact quartic and sextic final separation programs pass; the rank-eight Morita bridge's directed interval check also passes.
+- The original archive's 674 manifest entries all match. The final TeX has 888 distinct labels, no missing internal reference, no external TeX input and no appendix.
+- A fresh three-pass pdfLaTeX build gives 612 pages, no undefined reference or citation, and zero overfull boxes. After normalizing the revision label, only PDF page 189 changes text; only pages 1 and 189 change word placement. Both were visually inspected.
+
+These checks do not re-enumerate the original census, rerun every inherited exclusion or independently rederive every proof in the book. The earlier full sphericality replay and historical exclusion campaigns retain their stated provenance. Complete human verification remains pending.
+
+## Repository integration
+
+The interrupted round had created the computational commit `15beb1bf74e8299faa4e173536c512c715ae1623`, but had not advanced `main` or added the final merged manuscript. This round supplies the canonical manuscript and prepared future-submission archive, updates the current reader and verification guides, and applies an explicit successor overlay to the catalogue. Frozen census inputs, historical ledgers and original receipts remain unchanged.
+
+The current rank-six census counts are 25,362 excluded + 59 realized + 0 unresolved. The multiplicity-sixteen half-E6 extension and C5+40 are displayed as models outside the multiplicity-nine census. The additional rank-eight Morita model R8_3_941 leaves three repository frontier cases: R8_3_928, R8_3_1154 and R9_2_137.
+
+The catalogue recognizes both extra model identifiers and correctly encodes the plus sign in C5+40 links. Current publication metadata takes precedence over older imported rank summaries. Detailed integration checks are recorded in `certification/round_b/`.
+
+An inherited metadata inconsistency was also repaired: the November rank-five byline update had changed its TeX, PDF and source ZIP without refreshing their current file identities. The prior files are preserved in an authenticated predecessor view, and current metadata now binds the actual files; no rank-five content is changed in this round.
+
+The earlier local synchronization report describes the previous prepared checkout. The current completion records and the repository’s `data/manuscript_editions/2026-12-03/status_receipt.json` identify the integrated files and preserve their predecessor hashes. The published Git commit identifies the final branch update.
+
+---
+
 # Merge and correction round 20261203a
 
 ## Edition
@@ -15,6 +52,7 @@ All mathematical exposition, reconstruction criteria and printed coefficient tab
 5. **Current counts and completed constructions.** Tables and prose now consistently use 61 global models, 59 models within multiplicity nine, 24 non-self-dual rings and 37 self-dual rings. The rank-three subcategory count is 610 inspected triples in 27 ambient rings. Statements that the Klein, quartic Ising or C5+40 models remain unconstructed have been removed or marked historical.
 6. **Construction quantifiers.** The Ising bridge asserts the existence of a suitable unitary realization and algebra. It does not assert that every realization has that algebra. The no-pseudo-unitary exception `R6_2_124` remains explicit.
 7. **C5+40 reconstruction.** The bicharacter and operator hypotheses, nonzero Gaussian denominators and conjugation involution in the rational algebra are stated explicitly. The rank-64 algebra is not assumed to be a field. The closing braid/cap claims retain their unitary and branch hypotheses.
+8. **Local geometry hypotheses.** The affine witness is explicitly restricted to homogeneous Izumi tensors. The algebraic frame argument uses the bilinear trace pairing, and the real-form antiunitary is identified. Obsolete open-problem prose is removed while preserving the still-open exhaustive classification of relative endpoint choices.
 
 ## Simplification and references
 

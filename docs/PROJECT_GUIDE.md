@@ -1,18 +1,42 @@
 # Project guide
 
-**Current classification: six unresolved cases.** R8_3_1768 is excluded over the complex numbers by pivotal conjugation parity, using the established existence and complete center-domain reductions. The current continuation adds branch exclusions and conditional constructions, including the exact identification of Anyon Atlas B20-02148. No additional categorification is claimed.
+**Current classification · 3 December 2026, revision 20261203b.** The merged rank-six theorem gives exactly **61 based Grothendieck rings**, each with a categorical model. The two former rank-six open cases and their rank-eight Morita partner R8_3_941 have unitary realizations. The repository's three remaining general categorification questions are R8_3_928, R8_3_1154 and R9_2_137.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
 ## Read the project
 
-- [Current ranks 2–5 series](../manuscripts/README.md) gives four unrestricted classifications without an initial pivotality assumption.
+- [Current ranks 2–6 series](../manuscripts/README.md) gives unrestricted classifications without an initial pivotality assumption.
+- [Merged rank-six book](../manuscripts/rank6.pdf), [single TeX source](../manuscripts/rank6.tex) and [verification package](../supplements/rank6/merged/README.md) provide the current rank-six result.
 - [Rank-five paper](../manuscripts/rank5.pdf), [reading guide](../manuscripts/rank5/README.md) and [exact replay](../supplements/rank5/sharp/README.md) provide the current rank-five route.
 - [Public Atlas](https://sebastienpalcoux.github.io/grothendieck-ring-classification/) presents the current classification and case records.
 - [Manuscripts](../manuscripts/README.md) gives one current paper per rank or stated band.
 - [Theory and definitions](https://sebastienpalcoux.github.io/grothendieck-ring-classification/theory.html) introduces fusion rings, fusion categories and the structural filters.
 - [Current research frontier](RESEARCH_STATUS.md) states exactly what remains open.
 - [Verification](VERIFY.md) provides reproducible commands and their limits.
+
+## Rank-six classification (3 December 2026)
+
+The current book, *Grothendieck rings of complex fusion categories: rank 6*,
+combines the sphericality proof and the unrestricted classification in one
+self-contained TeX source, with 13 chapters and 612 PDF pages. It proves that
+every complex rank-six fusion category admits a spherical structure and that
+exactly 61 based rings occur. This counts rings, not inequivalent associators.
+
+The unchanged multiplicity-nine census contains 25,421 rings: 25,362 exclusions,
+59 realizations and no unresolved case. Of those 59 rings, 58 have a unitary
+model; R6_2_124 has a spherical model and no pseudo-unitary categorification.
+Two additional unitary models, the half-E6 extension at multiplicity 16 and
+C5+40 at multiplicity 40, lie outside that census. Their inclusion gives the
+unrestricted 61-ring list.
+
+The sharp bounds μ ≤ 40 and FPdim ≤ 810 + 360√5 follow from the completed
+classification. They are not an independent bound justifying a finite census
+cutoff. The full sphericality argument uses exact finite verification as well
+as categorical reductions. [Verification scope](PREPUBLICATION_REVIEW.md)
+distinguishes those obligations. The published
+[Hexagon record 2611.01078](https://hexagonmath.org/2611.01078) is unchanged;
+this merged edition remains a working revision.
 
 ## Rank-five classification (24 November 2026)
 
@@ -43,7 +67,12 @@ A model must be categorically constructed and matched to the full tensor by an e
 
 ## Current data
 
-[All-rank classification totals](../data/classification_summary_all_ranks.csv) · [Current publication manifest](../data/current_publication_revision.json) · [Six open tensors](../data/current_remaining_cases.py) · [Current proofs and exact replay](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/frontier/README.md)
+[All-rank classification totals](../data/classification_summary_all_ranks.csv) · [Current publication manifest](../data/current_publication_revision.json) · [Three open tensors](../data/current_remaining_cases.py) · [Current frontier and proofs](RESEARCH_STATUS.md)
+
+The bounded all-rank census has 1,434,042 classes: 1,433,506 exclusions,
+531 unitary models, one other realized ring, one pseudo-unitary model with
+unitarity unproved, and three unresolved cases. The two rank-six models beyond
+multiplicity nine are additional to these bounded-census totals.
 
 ## Construction catalogue
 

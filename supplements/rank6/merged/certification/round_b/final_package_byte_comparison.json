@@ -1,0 +1,85 @@
+{
+  "commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
+  "comparisons": {
+    "package": {
+      "code": {
+        "pinned_files": 520,
+        "local_files": 520,
+        "identical_pinned_files": 520,
+        "changed_files": [],
+        "missing_files": [],
+        "extra_files": [],
+        "byte_identical_file_tree": true,
+        "pinned_tree_sha256": "903e65d13dec7a8d1d5d2f586890d464c6f20c12d47902af69d75d8a66ecb1c6",
+        "local_tree_sha256": "903e65d13dec7a8d1d5d2f586890d464c6f20c12d47902af69d75d8a66ecb1c6",
+        "tree_digest_convention": "SHA-256 of sorted relative_path + NUL + file_SHA256 + LF entries"
+      },
+      "census": {
+        "pinned_files": 23,
+        "local_files": 23,
+        "identical_pinned_files": 23,
+        "changed_files": [],
+        "missing_files": [],
+        "extra_files": [],
+        "byte_identical_file_tree": true,
+        "pinned_tree_sha256": "a175b4eeb17047c60cd323852275526f4caa347c0aa2ec0079f1dd4548ad7fe6",
+        "local_tree_sha256": "a175b4eeb17047c60cd323852275526f4caa347c0aa2ec0079f1dd4548ad7fe6",
+        "tree_digest_convention": "SHA-256 of sorted relative_path + NUL + file_SHA256 + LF entries"
+      }
+    },
+    "repository": {
+      "code": {
+        "pinned_files": 520,
+        "local_files": 520,
+        "identical_pinned_files": 520,
+        "changed_files": [],
+        "missing_files": [],
+        "extra_files": [],
+        "byte_identical_file_tree": true,
+        "pinned_tree_sha256": "903e65d13dec7a8d1d5d2f586890d464c6f20c12d47902af69d75d8a66ecb1c6",
+        "local_tree_sha256": "903e65d13dec7a8d1d5d2f586890d464c6f20c12d47902af69d75d8a66ecb1c6",
+        "tree_digest_convention": "SHA-256 of sorted relative_path + NUL + file_SHA256 + LF entries"
+      },
+      "census": {
+        "pinned_files": 23,
+        "local_files": 23,
+        "identical_pinned_files": 23,
+        "changed_files": [],
+        "missing_files": [],
+        "extra_files": [],
+        "byte_identical_file_tree": true,
+        "pinned_tree_sha256": "a175b4eeb17047c60cd323852275526f4caa347c0aa2ec0079f1dd4548ad7fe6",
+        "local_tree_sha256": "a175b4eeb17047c60cd323852275526f4caa347c0aa2ec0079f1dd4548ad7fe6",
+        "tree_digest_convention": "SHA-256 of sorted relative_path + NUL + file_SHA256 + LF entries"
+      }
+    }
+  },
+  "tex": {
+    "original_sha256": "9e8c2348c2770981ff7b2342354bfbc0b5f0d31b9a3cf74b6b768c814b064ce8",
+    "package_sha256": "fa920c217960cf3efe4bea6bb5dbaa6470d8ef1b8e07eeb68b2f5fa282e90be7",
+    "repository_sha256": "fa920c217960cf3efe4bea6bb5dbaa6470d8ef1b8e07eeb68b2f5fa282e90be7",
+    "package_matches_repository": true,
+    "matches_only_authorized_replacements": true,
+    "original_revision_marker_occurrences": 1,
+    "original_registry_filename_occurrences": 1,
+    "unified_diff": [
+      "--- recovered/20261203a/rank6.tex\n",
+      "+++ rank6_work/rank6.tex\n",
+      "@@ -39,5 +39,5 @@\n",
+      " {\\large December 3, 2026\\par}",
+      " \\vspace{.15in}",
+      "-{\\small Merged working manuscript --- revision 20261203a\\par}",
+      "+{\\small Merged working manuscript --- revision 20261203b\\par}",
+      " \\vspace{.15in}",
+      " {\\small 2020 Mathematics Subject Classification: 18M20, 16T05, 11R18\\par}",
+      "@@ -11720,5 +11720,5 @@\n",
+      " ",
+      " \\begin{proposition}\\label{prop:lowerbound}",
+      "-Of the $57$ rings originally modeled in the census through multiplicity nine \\cite{palatlas}, precisely $32$ belong to the three sectors classified above. The remaining $25$ all have commutative multiplication, nonintegral global Frobenius--Perron dimension, and trivial universal grading. All $61$ realized multiplication tensors are recorded in \\ghfile{supplements/rank6/merged/census/rank6_models.json}{rank6_models_round12.json}. All $61$ tensors and their pairwise distinctions are verified in \\ghfile{supplements/rank6/merged/code/classification/verify_model_table.py}{classification/verify_model_table.py}; the new near-group tensor and the updated dimension-field counts are checked in \\ghfile{supplements/rank6/merged/census/Round_12_Classification_Counts.json}{Round_12_Classification_Counts.json} and its generating script.",
+      "+Of the $57$ rings originally modeled in the census through multiplicity nine \\cite{palatlas}, precisely $32$ belong to the three sectors classified above. The remaining $25$ all have commutative multiplication, nonintegral global Frobenius--Perron dimension, and trivial universal grading. All $61$ realized multiplication tensors are recorded in \\ghfile{supplements/rank6/merged/census/rank6_models.json}{rank6_models.json}. All $61$ tensors and their pairwise distinctions are verified in \\ghfile{supplements/rank6/merged/code/classification/verify_model_table.py}{classification/verify_model_table.py}; the new near-group tensor and the updated dimension-field counts are checked in \\ghfile{supplements/rank6/merged/census/Round_12_Classification_Counts.json}{Round_12_Classification_Counts.json} and its generating script.",
+      " \\end{proposition}",
+      " \\begin{proof}"
+    ]
+  },
+  "status": "PASS"
+}

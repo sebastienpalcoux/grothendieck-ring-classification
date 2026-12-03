@@ -1,0 +1,96 @@
+
+1. Regenerate all mode positions from the 136 printed representatives
+{
+  "passed": true,
+  "arithmetic": "exact fractions in a 16-element quotient basis; no numerical input",
+  "representatives": {
+    "A": 100,
+    "S1": 18,
+    "S5": 18
+  },
+  "nonzero_entries": {
+    "A": 392,
+    "S1": 396,
+    "S5": 396
+  },
+  "orbit_size_multisets": {
+    "A": {
+      "2": 4,
+      "4": 96
+    },
+    "S1": {
+      "6": 2,
+      "24": 16
+    },
+    "S5": {
+      "6": 2,
+      "24": 16
+    }
+  },
+  "full_expanded_data_compared": true
+}
+
+2. Reconstruct the complete tensor by exact rational arithmetic
+Exact full tensor constructed: 598 distinct values; 2216 nonzero entries.
+Exported exact_izumi_tensor.json.
+
+3. Independently verify every linear and Gram identity
+All linear and conjugation equations8.15--8.17,8.20--8.23 passed exactly.
+Both64x64 Gram identities passed exactly for g= 0
+Both64x64 Gram identities passed exactly for g= 1
+Both64x64 Gram identities passed exactly for g= 2
+Both64x64 Gram identities passed exactly for g= 3
+Both64x64 Gram identities passed exactly for g= 4
+{
+  "passed": true,
+  "source": "exact_izumi_tensor.json",
+  "exact_arithmetic": "Python arbitrary-precision integers; all64 basis coefficients checked",
+  "coefficient_denominator": 480,
+  "monomial_product_denominator": 7200,
+  "scalar_denominator": 80,
+  "counts": {
+    "8.15": 20480,
+    "8.21": 20480,
+    "8.22": 20480,
+    "8.23": 20480,
+    "8.16": 64,
+    "8.17": 64,
+    "8.20": "vacuous: all chi_r are trivial",
+    "8.18": 20480,
+    "8.19": 20480
+  },
+  "seconds": 1.4205453260001377
+}
+
+4. Verify the complete system and deterministic CRT lifting bound
+Exact tensor {"tensor_sha256": "4eeaa8521ab19f8d88b4372ab6153272103ea8cba18799a1e508383ec091ac0b", "denominator": 480, "values": 598, "nonzero_entries": 2216, "weighted_b_norm": "303/8", "clearing_multiplier": 6370099200000, "coefficient_height_bound": 31176634951618560000, "support_quadruples": 456, "external_cubic_indices": 29128, "total_cubic_entries_per_evaluation": 6553600, "evaluated_cubic_entries_per_evaluation": 728200, "arithmetic": "Exact signed64-bit integer operations, with reduction before each product.", "crt_product": 1, "passed": false}
+prime 4192561 evaluations 8 /64 seconds 2.23
+prime 4192561 evaluations 16 /64 seconds 4.23
+prime 4192561 evaluations 24 /64 seconds 6.15
+prime 4192561 evaluations 32 /64 seconds 8.18
+prime 4192561 evaluations 40 /64 seconds 10.35
+prime 4192561 evaluations 48 /64 seconds 12.39
+prime 4192561 evaluations 56 /64 seconds 14.45
+prime 4192561 evaluations 64 /64 seconds 16.43
+Completed prime 4192561 CRT product 4192561 required > 62353269903237120000
+prime 4192021 evaluations 8 /64 seconds 18.41
+prime 4192021 evaluations 16 /64 seconds 20.36
+prime 4192021 evaluations 24 /64 seconds 22.29
+prime 4192021 evaluations 32 /64 seconds 24.16
+prime 4192021 evaluations 40 /64 seconds 26.03
+prime 4192021 evaluations 48 /64 seconds 27.93
+prime 4192021 evaluations 56 /64 seconds 29.8
+prime 4192021 evaluations 64 /64 seconds 31.72
+Completed prime 4192021 CRT product 17575303755781 required > 62353269903237120000
+prime 4190161 evaluations 8 /64 seconds 33.67
+prime 4190161 evaluations 16 /64 seconds 35.77
+prime 4190161 evaluations 24 /64 seconds 37.96
+prime 4190161 evaluations 32 /64 seconds 40.39
+prime 4190161 evaluations 40 /64 seconds 42.67
+prime 4190161 evaluations 48 /64 seconds 44.93
+prime 4190161 evaluations 56 /64 seconds 47.08
+prime 4190161 evaluations 64 /64 seconds 49.22
+Completed prime 4190161 CRT product 73643352360627070741 required > 62353269903237120000
+Every equation8.15--8.24 vanishes exactly in the specified radical algebra.
+
+PASS: all 4 stages completed in 63.7 seconds.

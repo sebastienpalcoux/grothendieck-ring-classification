@@ -324,9 +324,15 @@ def check_site(root=None, repository=None):
     require(read_json(repository / "data/classification_status.json")["inputs"]["rank8"]["file"] == current_ledger, "Classification summary does not use current accepted rank-eight ledger")
     ledger = {r['id']:r for r in read_json(repository / current_ledger)}
     realized_by_id = {r['id']:r for r in realized}
+    from rank6_edition import active as rank6_active, TRANSITIONS, predecessor
+    current=rank6_active(repository)
+    accepted={r['id']:r for r in predecessor('site/dist/data/unresolved_cases.json')['cases']} if current else {}
     for record in resolved:
         identifier = record['id']
-        require(identifier in ledger and record['status'] == ledger[identifier]['status'] and record['tensor_sha256'] == ledger[identifier]['tensor_sha256'], 'Resolved dossier differs from accepted ledger: '+identifier)
+        if current and identifier in TRANSITIONS:
+            require(identifier in accepted and record['status']=='unitarily_realized' and record['fusion_tensor']==accepted[identifier]['fusion_tensor'] and record['tensor_sha256']==accepted[identifier]['tensor_sha256'],'Accepted successor model identity: '+identifier)
+        else:
+            require(identifier in ledger and record['status'] == ledger[identifier]['status'] and record['tensor_sha256'] == ledger[identifier]['tensor_sha256'], 'Resolved dossier differs from accepted ledger: '+identifier)
         require(identifier not in ids, 'Resolved case still listed as open: '+identifier)
         if identifier in excluded_scopes:
             require(record['status']=='excluded' and identifier not in realized_by_id, 'Excluded dossier appears in realized catalogue: '+identifier)

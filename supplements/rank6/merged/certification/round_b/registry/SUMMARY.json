@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "complete": true,
+  "requested_suites": [
+    "registry"
+  ],
+  "expanded_suites": [
+    "registry"
+  ],
+  "suite_scopes": {
+    "registry": "Six exact registry/statistical checks for the completed 61-ring release and its historical census subsets."
+  },
+  "fresh_raw_census_enumeration": false,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "packages": {
+    "numpy": "2.3.5",
+    "sympy": "1.14.0"
+  },
+  "task_count": 6,
+  "tasks": [
+    {
+      "id": "verify_rank_three_models",
+      "script": "classification/verify_rank_three_models.py",
+      "arguments": [],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.039,
+      "log": "logs/verify_rank_three_models.log"
+    },
+    {
+      "id": "verify_model_table",
+      "script": "classification/verify_model_table.py",
+      "arguments": [],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.886,
+      "log": "logs/verify_model_table.log"
+    },
+    {
+      "id": "verify_integral_simples",
+      "script": "classification/verify_integral_simples.py",
+      "arguments": [],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.957,
+      "log": "logs/verify_integral_simples.log"
+    },
+    {
+      "id": "verify_two_selfdual",
+      "script": "classification/verify_two_selfdual.py",
+      "arguments": [],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.415,
+      "log": "logs/verify_two_selfdual.log"
+    },
+    {
+      "id": "verify_dimension_counts",
+      "script": "classification/verify_dimension_counts.py",
+      "arguments": [],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.492,
+      "log": "logs/verify_dimension_counts.log"
+    },
+    {
+      "id": "verify_self_dual_quadratic",
+      "script": "classification/verify_self_dual_quadratic.py",
+      "arguments": [],
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.368,
+      "log": "logs/verify_self_dual_quadratic.log"
+    }
+  ],
+  "elapsed_seconds": 1.804
+}

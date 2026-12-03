@@ -1,10 +1,14 @@
 # Historical 38-case study and current proof references
 
 <!-- current-frontier -->
-**Current classification · 29 October 2026.** R8_3_1768 is excluded over the complex numbers by pivotal conjugation parity, using the established existence and center-domain reductions. **Six cases remain unresolved:** two at rank six, three at rank eight and one at rank nine. No additional model is claimed. [Current proofs and exact checks](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/frontier/README.md).
+**Current classification · 3 December 2026, revision 20261203b.** The merged rank-six book gives exactly 61 realized based rings. The former open cases R6_4_155, R6_8_1660 and R8_3_941 have unitary models. **Three cases remain unresolved:** R8_3_928, R8_3_1154 and R9_2_137. [Current frontier and proofs](RESEARCH_STATUS.md).
 <!-- /current-frontier -->
 
-The rank-eight multiplicity-three continuation addresses all 3,527 supplied exact-multiplicity-three rings: 3,508 general exclusions, 16 models and 3 unresolved cases. Every recorded model admits a unitary realization. The three remaining rank-eight rings retain unresolved status for general complex categorification. R8_3_436 has an independent general exclusion.
+At rank eight, the current exact-multiplicity-three partition of the same 3,527
+supplied rings is 3,508 general exclusions, 17 unitary models and two unresolved
+cases. The new model is R8_3_941, constructed as a Morita dual in the merged
+rank-six book. The remaining rank-eight questions are R8_3_928 and R8_3_1154.
+R8_3_436 retains its independent general exclusion.
 
 The rank-seven multiplicity-five continuation addresses all 5,805 supplied exact-multiplicity-five rings: 5,804 general exclusions, 1 realization and 0 unresolved cases. The classification of the supplied census is complete through multiplicity 5. The new realization R7_5_5678 is Rep(AGL(1,7)).
 
@@ -13,9 +17,11 @@ The rank-seven multiplicity-five continuation addresses all 5,805 supplied exact
 > independently verified by human experts or formalized in Lean. Automated
 > checks establish only their stated computational scope.
 
-**36 accepted decisions: 29 proposed general exclusions and seven unitary
-constructions. Two general questions remain open.** This inventory covers
-these 38 cases; it is not a count of every ring in the full census.
+**38 accepted decisions: 29 proposed general exclusions and nine unitary
+constructions. No question remains open within this historical 38-case
+sample.** The earlier checkpoint recorded 36 decisions and two open cases;
+the two rank-six constructions complete the sample. This is not a count of
+every ring in the full census.
 
 A general exclusion concerns arbitrary complex fusion categories, without an
 initial pivotality, sphericality or unitarity assumption. A unitary construction
@@ -23,18 +29,18 @@ establishes at least one realization, not uniqueness or unitarity of every
 realization. Necessary-condition witnesses do not settle a general question.
 All accepted arguments remain subject to independent mathematical verification.
 
-Read the [rank-six manuscript](../manuscripts/rank6/papers/manuscript.pdf),
+Read the [merged rank-six manuscript](../manuscripts/rank6.pdf),
 [rank-seven manuscript](../manuscripts/rank7/papers/manuscript.pdf) and
 [rank-eight manuscript](../manuscripts/rank8/paper/rank8.pdf).
 The source links below identify the current integrated proof or open-case
 section; the stable LaTeX label locates the exact statement in that source.
 
-## Two open cases within the historical study
+## The two formerly open rank-six cases
 
-| Case | Current status and remaining task | Current proof and manuscript |
+| Case | Current status | Current proof and manuscript |
 |---|---|---|
-| `R6_4_155` | **Open.** Every positive Morita dual has the same based ring. In the specified order-32 near-group construction route, the parent group must be C4 × C2³. Compatible pointed data exist, but the parent category and required algebra are unconstructed. General categorification remains unresolved. | [Current proof](../evidence/frontier/replay/current/r155/CONTINUATION.md) · [Manuscript](../manuscripts/rank6/papers/chapters/pairing_morita_20261027.tex) |
-| `R6_8_1660` | **Open.** A nonreal dimension-weighted third indicator excludes real forms and braided representatives in the positive Morita class. The center is prime, excluding smaller direct modular sources. The proposed algebra 1+X and its R941 Morita partner remain conditional. | [Current proof](../evidence/frontier/replay/current/pair/REPORT.md) · [Manuscript](../manuscripts/rank6/papers/chapters/pairing_morita_20261027.tex) |
+| `R6_4_155` | **Unitarily realized.** The Klein extension construction supplies the model. | [Canonical source](../manuscripts/rank6.tex), `thm:r9-klein-realized` · [Earlier necessary-condition investigation](../evidence/frontier/replay/current/r155/CONTINUATION.md) |
+| `R6_8_1660` | **Unitarily realized.** The separable-algebra bridge gives a realization Morita equivalent to the quartic half-E6 extension. The same Morita class contains the constructed rank-eight model R8_3_941. | [Canonical source](../manuscripts/rank6.tex), `thm:r9-ising-bridge` and `thm:r9-rank-eight-realization` · [Earlier conditional investigation](../evidence/frontier/replay/current/pair/REPORT.md) |
 
 ## Rank 7: accepted decisions
 
@@ -84,13 +90,16 @@ section; the stable LaTeX label locates the exact statement in that source.
 
 ## Classification boundary of the historical study
 
-The following boundary describes the 17 October study; current M5 and M3 extensions are stated above.
+The following boundary describes the 17 October study; it is retained as
+historical provenance. The current rank-six theorem and higher-rank status are
+stated above.
 Through multiplicity nine, rank six has 25,362 exclusions, 57 realizations and
 two open cases. Rank seven is complete through multiplicity four with 4,172
 exclusions and 29 models. Rank eight is complete through multiplicity two:
 896 exclusions and 77 models, with no open case.
 
-Run the current aggregate replay from the repository root:
+To validate the current publication and request the preserved historical
+certificate chain, run from the repository root:
 
 ```bash
 python3 tools/restore_data.py

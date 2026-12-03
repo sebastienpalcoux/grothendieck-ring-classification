@@ -4,6 +4,7 @@
   const repository = "https://github.com/sebastienpalcoux/grothendieck-ring-classification";
   const params = new URLSearchParams(location.search);
   const filters = new URLSearchParams();
+  const isProfileID = id => /^(R\d+_\d+_\d+|F_\{\d+,\d+\}|Half-E6-m16|C5\+40)$/.test(id || "");
   const el = (tag, className = "", text = "") => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -559,6 +560,7 @@
     } else { back.href = `./index.html?rank=${ring.rank}&m=${ring.multiplicity}#rings`; back.textContent = "← Back to realized rings"; }
     $("#case-actions").replaceChildren(downloadLink(ring), recordDownload(ring));
     const root = $("#case-detail"); root.replaceChildren();
+    if (ring.census_membership) root.append(el("p", "case-small-note", `Census scope: ${ring.census_membership}. This model has no census identifier.`));
     const notice = el("div", "case-notice");
     notice.append(el("p", "", "These records belong to the project’s current research claims. Independent human verification and Lean formalization are pending."), link("Research status and verification ↗", "./review.html")); root.append(notice);
     const nav = el("nav", "case-section-nav"); nav.setAttribute("aria-label", "Case sections");
@@ -657,7 +659,7 @@
         }
         const id = params.get("id");
         if (RingCensus.parseID(id)) {renderCensusCase(await RingCensus.getRecord(id)); return;}
-        if (!id || !/^(R\d+_\d+_\d+|F_\{\d+,\d+\})$/.test(id)) {renderError("Choose a valid census or research identifier from the case directory."); return;}
+        if (!isProfileID(id)) {renderError("Choose a valid census or research identifier from the case directory."); return;}
         const payload = await RingCensus.getProfile(id);
         renderCase(payload.record, ["unresolved", "excluded"].includes(payload.record.status));
         attachCensusBinding(payload.census); return;
@@ -666,7 +668,7 @@
       const unresolved = {cases: catalogue.cases.filter(r => r.status === "unresolved")};
       if (document.body.dataset.casePage === "list") { renderList(unresolved); return; }
       const id = params.get("id");
-      if (!id || !/^(R\d+_\d+_\d+|F_\{\d+,\d+\})$/.test(id)) { renderError("Choose a valid case identifier from the directory, such as R8_3_982."); return; }
+      if (!isProfileID(id)) { renderError("Choose a valid case identifier from the directory, such as R8_3_982."); return; }
       const ring = catalogue.cases.find(record => record.id === id);
       if (ring) { renderCase(ring, ["unresolved", "excluded"].includes(ring.status)); return; }
       renderError(`${id} has no individual case record in this catalogue.`);

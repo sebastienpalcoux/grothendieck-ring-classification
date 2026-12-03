@@ -57,6 +57,8 @@ function fixture(url = 'https://example.org/atlas/constructions.html', brokenPro
     ['R8_3_2', 8, 3, 'tensor extension', false],
     ['R10_1_2', 10, 1, 'tensor product', true],
     ['R8_12_1', 8, 12, 'higher multiplicity extension', true],
+    ['C5+40', 6, 40, 'cyclic near-group category', false],
+    ['Half-E6-m16', 6, 16, 'half-E6 extension', false],
   ];
   const entries = rows.map(([id, rank, m, search, integral]) => Object.assign(new Element('article'), {
     id, className: 'construction-entry',
@@ -92,19 +94,19 @@ function fixture(url = 'https://example.org/atlas/constructions.html', brokenPro
 }
 
 const normal = fixture();
-assert.deepEqual(normal.visible(), ['R6_4_3', 'R8_2_1', 'R8_2_11', 'R8_3_2', 'R8_12_1', 'R10_1_2'],
+assert.deepEqual(normal.visible(), ['R6_4_3', 'Half-E6-m16', 'C5+40', 'R8_2_1', 'R8_2_11', 'R8_3_2', 'R8_12_1', 'R10_1_2'],
   'Rank, multiplicity and identifiers must be sorted numerically');
-assert.equal(normal.get('construction-count').textContent, 'Showing 6 of 6 examples');
+assert.equal(normal.get('construction-count').textContent, 'Showing 8 of 8 examples');
 assert(normal.get('construction-reset').disabled);
 normal.get('construction-search').input('FERMION');
 assert.deepEqual(normal.visible(), ['R6_4_3']);
 assert.equal(new URL(normal.location.href).searchParams.get('q'), 'FERMION');
 normal.get('construction-rank').input('8');
 assert.deepEqual(normal.visible(), []);
-assert.equal(normal.get('construction-count').textContent, 'Showing 0 of 6 examples');
+assert.equal(normal.get('construction-count').textContent, 'Showing 0 of 8 examples');
 assert.equal(normal.get('construction-empty').hidden, false);
 normal.get('construction-reset').events.click();
-assert.equal(normal.visible().length, 6);
+assert.equal(normal.visible().length, 8);
 assert.equal(normal.location.search, '');
 assert(normal.get('construction-search').focused);
 normal.get('construction-m').input('2');
@@ -115,7 +117,7 @@ assert.equal(new URL(normal.location.href).searchParams.get('p_integral'), 'yes'
 normal.get('construction-reset').events.click();
 assert.equal(normal.property('integral').value, '');
 assert.equal(normal.location.search, '');
-assert.equal(normal.visible().length, 6);
+assert.equal(normal.visible().length, 8);
 
 const shared = fixture('https://example.org/atlas/constructions.html?rank=8&m=2&q=orbifold&p_integral=no&p_simple=no');
 assert.deepEqual(shared.visible(), ['R8_2_11'], 'URL filters combine on initial load');
@@ -127,7 +129,7 @@ assert.deepEqual(shared.visible(), ['R10_1_2'], 'Browser navigation restores con
 assert.equal(shared.get('construction-rank').value, '10');
 
 const linked = fixture('https://example.org/atlas/constructions.html?rank=6&p_integral=yes#R8_2_11');
-assert.equal(linked.visible().length, 6, 'A linked entry clears conflicting filters');
+assert.equal(linked.visible().length, 8, 'A linked entry clears conflicting filters');
 assert.equal(linked.location.search, '');
 assert.equal(linked.location.hash, '#R8_2_11');
 assert(linked.entries.find(entry => entry.id === 'R8_2_11').scrolled);
@@ -135,19 +137,49 @@ linked.get('construction-rank').input('6');
 assert.equal(linked.location.hash, '', 'Changing filters removes a now-unrelated entry fragment');
 linked.navigate(linked.location.href + '#R10_1_2');
 linked.events.hashchange();
-assert.equal(linked.visible().length, 6);
+assert.equal(linked.visible().length, 8);
 assert(linked.entries.find(entry => entry.id === 'R10_1_2').scrolled);
 
 const fallback = fixture('https://example.org/atlas/constructions.html?rank=6', true);
-assert.equal(fallback.visible().length, 6, 'Failed enhancement must leave every static entry readable');
+assert.equal(fallback.visible().length, 8, 'Failed enhancement must leave every static entry readable');
 assert.equal(fallback.get('construction-empty').hidden, true);
 assert.equal(fallback.get('construction-property-filters').hidden, true);
 assert.equal(fallback.get('construction-count').textContent,
-  '6 examples. All entries are displayed; filtering is unavailable.');
+  '8 examples. All entries are displayed; filtering is unavailable.');
 for (const control of ['construction-search', 'construction-rank', 'construction-m', 'construction-reset']) {
   assert(fallback.get(control).disabled, 'Unavailable filter controls must be disabled');
 }
 assert.equal(fallback.errors.length, 1);
 assert.equal(normal.errors.length + shared.errors.length + linked.errors.length, 0);
 
-console.log('Construction catalogue PASS: numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');
+const plus = fixture('https://example.org/atlas/constructions.html?rank=6&m=40&q=C5%2B40');
+assert.deepEqual(plus.visible(), ['C5+40']);
+assert.equal(new URL(plus.location.href).searchParams.get('q'), 'C5+40');
+plus.navigate('https://example.org/atlas/constructions.html?rank=8#C5%2B40');
+plus.events.popstate();
+assert.equal(plus.visible().length, 8);
+assert(plus.entries.find(entry => entry.id === 'C5+40').scrolled, 'Encoded plus fragments reveal the named construction');
+assert.equal(plus.errors.length, 0);
+
+// Check the generated static links as well as the filter enhancement: an
+// unescaped '+' in a query would silently select the wrong identifier.
+const html = fs.readFileSync(path.join(site, 'dist/constructions.html'), 'utf8');
+const entries = [...html.matchAll(/<article class="construction-entry" id="([^"]+)"[\s\S]*?<\/article>/g)];
+const shortlist = JSON.parse(fs.readFileSync(path.join(site, 'dist/data/constructions.json'), 'utf8'));
+assert.equal(entries.length, 41);
+assert.deepEqual(entries.map(match=>match[1]).sort(), shortlist.entries.map(entry=>entry.id).sort());
+for (const entry of entries) {
+  const href = /href="(\.\/case\.html\?[^"]+)"/.exec(entry[0])?.[1];
+  assert(href, `Missing complete case link: ${entry[1]}`);
+  const url = new URL(href.replaceAll('&amp;', '&'), 'https://example.org/atlas/');
+  assert.equal(url.searchParams.get('id'), entry[1]);
+  assert.equal(url.searchParams.get('rank'), /data-rank="(\d+)"/.exec(entry[0])[1]);
+  assert.equal(url.searchParams.get('m'), /data-multiplicity="(\d+)"/.exec(entry[0])[1]);
+  if (['Half-E6-m16','C5+40'].includes(entry[1])) {
+    assert.match(entry[0], /outside the historical multiplicity-nine census/);
+    assert.match(entry[0], /No census identifier is assigned/);
+  }
+}
+assert.match(entries.find(entry=>entry[1]==='C5+40')[0], /id=C5%2B40/);
+
+console.log('Construction catalogue PASS: 41 static model links, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');

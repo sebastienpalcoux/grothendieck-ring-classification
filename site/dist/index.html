@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="./styles.css?v=71b7d617aa5b">
   <script src="./reading.js?v=b4008b26e052" defer></script>
   <script src="./properties.js?v=5c1751fb0801" defer></script>
-  <script src="./catalogue.js?v=5d0aee6c190e" defer></script>
-  <script src="./app.js?v=edc94eabac66" defer></script>
+  <script src="./catalogue.js?v=9c76a1822eb9" defer></script>
+  <script src="./app.js?v=565a2576307f" defer></script>
   <link rel="stylesheet" href="./responsive.css?v=185b6fcb0e04">
   <script src="./responsive.js?v=845cf00dd2f7" defer></script>
 </head>
@@ -45,7 +45,7 @@
         <div>
           <h1 id="page-title">Low-rank<br><em>Grothendieck rings</em></h1>
           <p class="intro-subtitle">Classification, constructions, and open problems.</p>
-          <p class="intro-text">Classification results through rank 12, unrestricted in fusion multiplicity for ranks 2–5, with explicit census bounds in higher ranks.</p>
+          <p class="intro-text">Classification results through rank 12, unrestricted in fusion multiplicity for ranks 2–6, with explicit census bounds in higher ranks.</p>
           <p class="intro-resource"><a href="./constructions.html">“New” constructions catalogue →</a> Specific constructions not, to our knowledge, explicitly recorded in the literature; no claim of novelty up to tensor equivalence or of exoticness.</p>
           <p class="intro-resource">Supporting resource: <a href="https://github.com/sebastienpalcoux/fusion-ring-census">Fusion-ring census <span aria-hidden="true">↗</span></a></p>
           <div class="intro-actions">
@@ -145,7 +145,7 @@
       </div>
       <details class="reading-panel count-conventions"><summary>How to read the counts</summary>
       <p class="scope-note" id="fusion-census-status" hidden></p>
-<p class="scope-note" id="frontier-update"><strong>Current frontier: six unresolved rings.</strong> Three R928 center patterns and the positive TY branch for R137 are excluded. R928’s surviving positive spherical center must have rank 40: Sem⁻ ⊠ B, with B of rank 20 (or the conjugate orientation). Anyon Atlas B20-02148 supplies candidate data for B; full-data uniqueness is unproved. <a href="./review.html#rank-eight-m3">Center decomposition and remaining questions →</a></p>
+<p class="scope-note" id="frontier-update"><strong>Current frontier: three unresolved rings.</strong> R8_3_928, R8_3_1154 and R9_2_137 remain open. The merged rank-six manuscript completes its unrestricted classification of 61 based rings and also realizes R8_3_941. <a href="./review.html#current-frontier">Current results and remaining questions →</a></p>
 <p class="scope-note">Grothendieck counts mean <strong>ring types reported as realized</strong>, subject to the <a href="#research-notice">research caution above</a>. A ≥ sign marks a lower bound in a band containing unresolved fusion rings; the eventual total could be larger. The Grothendieck view omits rows containing only zeros. Fusion view includes the separate census bands, including those without categorification results; the <a href="https://github.com/sebastienpalcoux/fusion-ring-census" target="_blank" rel="noopener">full fusion-ring census table ↗</a> covers more bands.</p>
       </details>
     </section>
@@ -215,11 +215,11 @@
 
       <details class="reading-panel paper-reading-notes" id="research-and-verification">
         <summary>Research updates, verification and reading notes</summary>
-      <div class="paper-review-note"><p><strong>A concise introduction to the project.</strong> The Hexagon overview introduces the classification programme and constructions catalogue. The rank manuscripts and current research report give the latest results.</p><a href="https://hexagonmath.org/2610.00300" target="_blank" rel="noopener">Hexagon · 2610.00300 ↗</a> · <a href="./papers/announcement.pdf" target="_blank" rel="noopener">Research announcement · PDF ↗</a></div>
+      <div class="paper-review-note"><p><strong>A concise introduction to the project.</strong> The Hexagon overview introduces the classification programme and constructions catalogue. The rank manuscripts and current research-status page give the latest results.</p><a href="https://hexagonmath.org/2610.00300" target="_blank" rel="noopener">Hexagon · 2610.00300 ↗</a> · <a href="./papers/announcement.pdf" target="_blank" rel="noopener">Research announcement · PDF ↗</a></div>
       <div class="paper-review-note"><p><strong>Current manuscripts and verification materials.</strong> Each PDF presents the project’s current arguments, classification scope and remaining questions. Read the verification notes for the precise coverage of automated checks.</p><div class="paper-current-links"><a href="./downloads/Fusion-Ring-Frontier-Proofs-and-Checks.zip" download>Current proofs and exact replay · ZIP ↓</a><br><a href="./review.html">Research status &amp; verification <span aria-hidden="true">↗</span></a></div></div>
-      <p class="scope-note" id="current-manuscript-page-summary">11 mathematical manuscripts: 668 pages; with 1 verification guides: 673; with the current research-status report: 685. Each distinct current document is counted once. <a href="./downloads/current_manuscript_page_counts.json" download>Current page inventory and checksums ↓</a></p>
+      <p class="scope-note" id="current-manuscript-page-summary">11 mathematical manuscripts: 1100 pages; with 0 verification guides: 1100; including the preserved historical frontier report: 1112. Each listed document is counted once. <a href="./downloads/current_manuscript_page_counts.json" download>Current page inventory and checksums ↓</a></p>
       
-      <p class="scope-note">Every <a href="./records.html">individual case record</a> includes a fusion tensor download. The <a href="./downloads/current_remaining_cases.py" download>six open fusion tensors · Python ↓</a> use their original source bases and checksums.</p>
+      <p class="scope-note">Every <a href="./records.html">individual case record</a> includes a fusion tensor download. The <a href="./downloads/current_remaining_cases.py" download>three open fusion tensors · Python ↓</a> use their original source bases and checksums.</p>
       <details id="theoretical-update" class="frontier-panel theoretical-update" hidden>
         <summary id="theoretical-update-heading">17 October 2026 · research status</summary>
         <p id="theoretical-update-scope"></p>
@@ -228,12 +228,7 @@
         <p id="theoretical-update-checksum" class="download-checksum"></p>
       </details>
       <p id="rank6-release" class="scope-note"></p>
-      <details id="rank6-frontier" class="frontier-panel">
-        <summary>Current rank-six frontier</summary>
-        <p>Two rank-six categorification cases remain unresolved. The summaries below distinguish necessary structural constraints from a category construction or a general exclusion. Consult the source arguments and the verification notes for the precise scope of the current evidence.</p>
-        <div class="profile-table-scroll"><table class="profile-table frontier-table"><thead><tr><th scope="col">Fusion ring</th><th scope="col">Research progress</th></tr></thead><tbody id="rank6-frontier-rows"></tbody></table></div>
-        <a href="./data/rank6_research_coverage.json" download>Download the current frontier summary ↓</a>
-      </details>
+      <details id="rank6-frontier" class="frontier-panel"><summary>Rank six · complete classification</summary><p>The merged manuscript classifies <strong>61 based rings</strong> without a multiplicity restriction and proves that every complex rank-six fusion category admits a spherical structure. The historical census through multiplicity nine contains 25,362 exclusions and 59 realized rings, with no unresolved case. Two further unitary models have multiplicities sixteen and forty and lie outside that census.</p><p><a href="./papers/rank6.pdf">Current merged rank-six paper · PDF</a> · <a href="./review.html#rank-six">Classification, constructions and verification scope →</a></p></details>
       </details>
 
     </section>
@@ -245,7 +240,7 @@
       <div class="source-grid">
         <div class="source-item"><span class="source-index">A /</span><div><h3>Fusion-ring census</h3><p>Based-ring counts and canonical multiplication data. <span id="source-commit"></span></p><a href="https://github.com/sebastienpalcoux/fusion-ring-census" target="_blank" rel="noopener">Open census repository <span aria-hidden="true">↗</span></a></div></div>
         <div class="source-item"><span class="source-index">B /</span><div><h3>Classification research</h3><p>Manuscripts, model catalogues, exclusion certificates, and verification instructions.</p><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification" target="_blank" rel="noopener">Open classification repository <span aria-hidden="true">↗</span></a><a id="latest-research-source" href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/evidence/unresolved_retry_20261024" target="_blank" rel="noopener">24 October 2026 proofs and remaining cases <span aria-hidden="true">↗</span></a></div></div>
-        <div class="source-item"><span class="source-index">C /</span><div><h3>Download the data</h3><p>Browse all 1,434,042 released census rings at ranks 3–12, each with an individual tensor download, or download the source datasets below.</p><a href="./data/realized_rings.json" download>Ranks 2–8 · realized rings JSON <span aria-hidden="true">↓</span></a><a href="./data/rank9_rank10_m1.json" download>Ranks 9–10 · all 336 records JSON <span aria-hidden="true">↓</span></a><a href="./data/rank9_m2.json" download>Rank 9 · multiplicity two · all 2,083 records JSON <span aria-hidden="true">↓</span></a><a href="./data/rank11_m1.json" download>Rank 11 · all 182 records JSON <span aria-hidden="true">↓</span></a><a href="./data/rank12_m1.json" download>Rank 12 · all 632 records JSON <span aria-hidden="true">↓</span></a><a href="./records.html">Complete census · individual records <span aria-hidden="true">→</span></a><a href="./data/grothendieck_counts.csv" download>Ranks 2–8 · Grothendieck counts CSV <span aria-hidden="true">↓</span></a><a href="./data/counts.csv" download>Ranks 2–8 · fusion counts CSV <span aria-hidden="true">↓</span></a><a href="./data/classification_status.json" download>Ranks 2–8 · status JSON <span aria-hidden="true">↓</span></a><a href="./downloads/current_remaining_cases.py" download>All 6 open rings · Python tensors <span aria-hidden="true">↓</span></a><a href="./data/rank6_unresolved_tensors.json" download>Rank-six residual tensors JSON <span aria-hidden="true">↓</span></a><a href="./data/rank6_release_summary.json" download>Rank-six release summary <span aria-hidden="true">↓</span></a></div></div>
+        <div class="source-item"><span class="source-index">C /</span><div><h3>Download the data</h3><p>Browse all 1,434,042 released census rings at ranks 3–12, each with an individual tensor download, or download the source datasets below.</p><a href="./data/realized_rings.json" download>Ranks 2–8 · realized rings JSON <span aria-hidden="true">↓</span></a><a href="./data/rank9_rank10_m1.json" download>Ranks 9–10 · all 336 records JSON <span aria-hidden="true">↓</span></a><a href="./data/rank9_m2.json" download>Rank 9 · multiplicity two · all 2,083 records JSON <span aria-hidden="true">↓</span></a><a href="./data/rank11_m1.json" download>Rank 11 · all 182 records JSON <span aria-hidden="true">↓</span></a><a href="./data/rank12_m1.json" download>Rank 12 · all 632 records JSON <span aria-hidden="true">↓</span></a><a href="./records.html">Complete census · individual records <span aria-hidden="true">→</span></a><a href="./data/grothendieck_counts.csv" download>Ranks 2–8 · Grothendieck counts CSV <span aria-hidden="true">↓</span></a><a href="./data/counts.csv" download>Ranks 2–8 · fusion counts CSV <span aria-hidden="true">↓</span></a><a href="./data/classification_status.json" download>Ranks 2–8 · status JSON <span aria-hidden="true">↓</span></a><a href="./downloads/current_remaining_cases.py" download>All 3 open rings · Python tensors <span aria-hidden="true">↓</span></a><a href="./data/rank6_unresolved_tensors.json" download>Historical rank-six residual tensors JSON <span aria-hidden="true">↓</span></a><a href="./data/rank6_release_summary.json" download>Rank-six release summary <span aria-hidden="true">↓</span></a></div></div>
       </div>
     </section>
   </main>
