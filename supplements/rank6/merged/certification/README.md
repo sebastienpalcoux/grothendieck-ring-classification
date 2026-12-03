@@ -1,0 +1,35 @@
+# Certification and the scope of this revision's checks
+
+The merged book contains the mathematical reductions and proofs. This directory records the finite checks replayed during the merge, the exact new-model certificates, and the inherited census evidence. A passing program certifies its stated finite calculation; the surrounding theorem hypotheses and completeness arguments are in the manuscript.
+
+## Fresh checks
+
+| Check | Recorded result and scope |
+|---|---|
+| Sphericality | All 57 top-level checks passed, including the nested finite-field, unit, lattice and interval enumerations. |
+| Classification segment | All 18 selected cubic, quartic, subcategory and generator checks passed. |
+| Additional structural and arithmetic audit | The exact Klein, Ising/rank-eight, all-height and dimension-branch checks recorded in the audit reports passed. |
+| Half-E6 construction | Direct characteristic-zero neutral and exterior identities passed; the exterior block sizes are 30, 24, 24 and 46. |
+| Current model registry | All six registry/statistical checks passed for 61 rings and the related historical subsets. |
+| C5+40 reconstruction | All five stages passed: fresh orbit/tensor regeneration, linear and Gram identities, the complete deterministic CRT verification, and the classification recount. |
+| Printed C5+40 certificate | All 136 printed orbit representatives match the exact constructor; the support counts, denominator 480, weighted norm 303/8 and three-prime lifting inequality were independently checked. |
+| Full census correspondence | All seven inherited payload identities and all 59 census model tensors matched exactly; the current census has 59 realizations and no unresolved cases. |
+| Book assembly | Every labeled source result is retained; equation, proof-environment and explicit-reference checks are recorded in the editorial audit. |
+
+The fresh C5+40 check covers all 6,553,600 cubic index choices: charge conservation makes 5,825,400 identically zero, and 728,200 are evaluated at every required finite-field embedding. The coefficient bound lifts the residuals to characteristic zero. This is a complete deterministic verification, not random testing at selected primes.
+
+`fresh/` contains the copied audit logs and summaries. `c5_40/` retains a separate fresh complete C5+40 run. `geometry/` records the exact sixteen critical-rank operators from the cap-saturation calculation. `census_overlay_verification.json` and `printed_c5_certificate_audit.json` give the two independent release consistency checks.
+
+## Inherited evidence
+
+`inherited/` holds the original decision ledger and four exclusion-certificate collections, compressed without changing their decompressed content. The original rank-six tensor archive and JSON census are in `../census/`. Every packaged and original hash is listed in `inherited_source_manifest.json`, with source commit `7905e073e5b01ba6dbe6d772fe9e8eed349d3746`.
+
+The inherited ledger has 57 original realizations and two formerly unresolved cases. Apply `../census/current_realization_overlay.json` for the current result. Historical status keys and receipts are deliberately retained for reproducibility; they are not the current classification statement.
+
+The merge round did **not** regenerate the raw 25,421-ring census or rerun every historical exclusion. Their completeness and exclusion evidence retain the source-bound provenance described in the original census and the repository's October replay campaign. The new overlay check validates the complete import and all current model correspondences.
+
+## Replay and manifests
+
+See [the code guide](../code/README.md) for exact commands and dependencies. The portable driver writes a complete input hash manifest, individual logs and `SUMMARY.json` to a new directory. It copies its inputs into a temporary workspace and refuses optimized Python.
+
+The release's manifests distinguish code/census identities, fresh-run inputs and the final manuscript identity. They do not turn the complete mathematical argument into a formal proof assistant certificate. Independent human verification remains pending, as disclosed in the manuscript.

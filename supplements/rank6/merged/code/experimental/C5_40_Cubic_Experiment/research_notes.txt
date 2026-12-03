@@ -1,0 +1,200 @@
+C5+40: contracted cubic equations and the scope of the numerical tests
+====================================================================
+
+This is a research note, not a categorification or nonexistence proof.
+All numerical ranks and optimization outputs below remain numerical.
+
+Conventions
+-----------
+q=exp(2*pi*i/5), d=20+9*sqrt(5), bar(r)=r xor 1, eps_r=(-1)^r.
+The four quaternionic pairs are I_j={2j,2j+1}, j=0,1,2,3.
+Izumi's c_r is exp(pi*i/3) on r<4 and exp(-pi*i/3) on r>=4.
+It equals minus kap_r in root_braid_affine.py.
+
+The source is Masaki Izumi, A Cuntz algebra approach to the classification
+of near-group categories, arXiv:1512.04288v2, Theorem 8.7, page 67.
+The local PDF is izumi.pdf. The rendered source page izumi-p67.png retains
+all overbars, including index involutions which text extraction drops.
+
+Exact transcription of the cubic equation (8.24), with chi_r=1:
+
+c_r eps_r sum_{g,q0,s,t} eps_t conjugate(c_t b^{v,w}_{q0,s}(g))
+    b^{bar(r),u}_{bar(t),s}(g+h) b^{p,x}_{q0,t}(g+k)
+ = eps_u eps_w q^(-hk) sum_y b^{p,y}_{v,r}(k)
+    b^{x,bar(w)}_{y,bar(u)}(h)
+   - c_u eps_{bar(p)} eps_v/(d sqrt(5))
+       delta_{r,u} delta_{w,bar(v)} delta_{x,bar(p)}.
+
+The overbar on the first cubic factor is complex conjugation. Bars on
+indices are the fixed-point-free involution. They are different operations.
+
+1. A redundant linear contraction
+--------------------------------
+Set k=0, p=v, x=w, and sum v,w. Equation (8.18) collapses the first and
+third cubic factors. Equation (8.16) collapses the first RHS factor.
+The resulting exact necessary identity is
+
+ c_r eps_r sum_{g,t} eps_t conjugate(c_t)
+    (8/5-delta_{g,0}/d) b^{bar(r),u}_{bar(t),t}(g+h)
+ + eps_u/d sum_w eps_w b^{w,bar(w)}_{r,bar(u)}(h)
+ = 8 c_u/(d sqrt(5)) delta_{r,u}.
+
+cubic_contraction.py constructs its 320 complex rows. Numerically all
+are already in the enlarged affine row space of rank 426. The residual
+at the affine minimum-norm point is 3.53e-14 and the largest singular
+value of the purported new component is 2.31e-14.
+
+2. Type-weighted partial traces
+------------------------------
+For j in {0,1,2,3}, define
+
+P_j(g;t,s) = sum_{r in I_j} b^{r,t}_{r,s}(g).
+
+The enlarged affine system obtained from unitary cap saturation fixes
+all these values numerically, for all g, j, t, s. They are diagonal and
+constant on each quaternionic pair in t. At g=0 the values are
+
+P_j(0) = alpha I - (1/sqrt(5)) Pi_{j xor 1},
+alpha=1-2/sqrt(5),
+
+where Pi_i is projection onto I_i. The complete numerical arrays are in
+partial_type_trace_all_data.npz. Their variation on the affine nullspace
+has largest singular value 8.7e-15. This numerical verification is not a
+substitute for an exact proof of the saturation and the displayed values.
+The contractions in the next section are algebraically exact conditional
+on these partial-trace identities.
+
+3. A quadratic consequence of the genuine cubic pentagon
+--------------------------------------------------------
+Define matrices with rows (v,w), columns (p,x):
+
+ S_i(k)_{vw,px} = sum_{g,q0,t in I_i}
+      conjugate(b^{v,w}_{q0,t}(g)) b^{p,x}_{q0,t}(g+k),
+
+ G_j(k)_{vw,px} = eps_w eps_x sum_{r in I_j,y}
+      b^{p,y}_{v,r}(k) conjugate(b^{bar(x),y}_{bar(w),r}(k)).
+
+Let J_{v,w}=eps_w delta_{v,bar(w)} and Q=vec(J) vec(J)^T.
+Put u=r in (8.24), multiply by 1/c_r, sum r in I_j, and sum h.
+Equation (8.15) evaluates the h Fourier sum; (8.21) converts the
+remaining reversed factor to a conjugate. The result is
+
+ sum_i (alpha-delta_{i,j xor 1}/sqrt(5)) S_i(k)
+       - G_j(k) + (2/d) Q = 0.                         (C)
+
+At k=0 each S_i(0) is positive semidefinite, so this also gives partial
+transpose bounds on the reshuffled Gram matrices G_j(0).
+
+Implementation: moment_cubic_contracted.py. Five direct numerical
+comparisons against the full original cubic contraction agree within
+1.9e-16. The analytic gradient agrees with finite differences within
+1.4e-15 in the tested direction.
+
+The Q8^4-invariant four-atom moment ensemble was optimized with the
+ordinary Gram equations and (C). Its final residuals were:
+  Gram Frobenius norm:                     3.17248e-6
+  sum of squared contracted residuals:     7.34043e-11
+  largest contracted 64x64 block norm:     2.13482e-6
+  total squared objective:                 8.34690e-11
+Data: moment_cubic_contracted_candidate.npz.
+
+These are expectation constraints on an ensemble of affine tensors.
+NO individual tensor in that ensemble is asserted to satisfy the Gram
+or pentagon equations. This is numerical evidence of non-exclusion by
+this relaxation, not a category and not an exact feasibility certificate.
+
+4. All Fourier-weighted type contractions
+----------------------------------------
+Write p_{ji}(g) for the diagonal value of P_j(g) on I_i. Define
+
+ S_i(k,l) = sum_{g,q0,t in I_i} q^(lg)
+      conjugate(b^{v,w}_{q0,t}(g)) b^{p,x}_{q0,t}(g+k),
+
+ G_j(k,l) = eps_w eps_x sum_{r in I_j,y}
+      b^{p,y}_{v,r}(k) conjugate(b^{bar(x),y}_{bar(w),r}(k+l)).
+
+Weight the h summation above by q^(-lh). Then
+
+ q^(2l^2) sum_i p_{ji}(-l) S_i(k,l)
+       - G_j(k,l) + (2/d) delta_{l,0} Q = 0.            (CF)
+
+cubic_contraction_full_fourier.py directly checks five random entries
+against the original cubic contraction, with discrepancies below 2.1e-16.
+The previous ensemble, without a new optimization, gives total squared
+Q8-twirled residual 3.75020e-7 for the 100 matrix equations (CF).
+The norm by l=0,1,2,3,4 is approximately
+8.57e-6, 3.248e-4, 2.863e-4, 2.863e-4, 3.248e-4.
+Again this is an exploratory relaxation, not an exact solution.
+
+5. Genuine uncontracted cubic subset
+-----------------------------------
+cubic_subset.py retains all internal indices q0,s,t in {0,...,7}, but
+restricts the six free indices r,u,v,w,p,x to one common pair I_j.
+This is 4*25*64=6400 original complex equations. No internal sum is
+truncated. The subset is genuinely stronger than the contracted tests.
+
+Under Sp(1) gauge changes on I_j, each 64-entry block is an 8x8 operator
+on (C^2)^tensor3. Its invariant part is the five-dimensional Schur-Weyl
+commutant: spin 3/2 once, and spin 1/2 with multiplicity two. The file
+contains an explicit Clebsch-Gordan projector for that averaging.
+
+The previous near-feasible degree-two ensemble has squared invariant
+cubic residual 0.2740124, so it is not near-feasible for this cubic subset.
+The best saved actual Gram candidate begins with Gram squared residual
+0.7990253 and cubic squared residual 1.3310876. A subsequent search acts
+on an actual tensor (not an ensemble); after400 L-BFGS iterations it reached total squared residual1.3319721205,
+split as Gram0.9713303022 and cubic0.3606418183. The largest tested
+cubic entry has modulus0.03409832. The checkpoint is
+actual_cubic_subset_candidate.npz. This is not close to a solution.
+The actual-tensor gradient was checked by finite differences with error
+9.1e-12. Positive local minima are not nonexistence certificates.
+
+6. Invariant means versus invariant tensors
+-------------------------------------------
+Averaging the full Q8^4-invariant 58-column linear space by the binary
+tetrahedral group on each pair gives the full Sp(1)^4-invariant linear
+space. Numerically its dimension is 42, not 50. The cap equations have
+rank 39 there, leaving three affine parameters. sp1_invariants.py and
+sp1_affine_data.npz reproduce this reduction.
+
+The three-parameter ACTUAL invariant ansatz fails the Gram search:
+five starts return the same squared Gram residual 9.2428004185995.
+This local search is not a global polynomial certificate. Moreover an
+actual Sp(1)^4-invariant Izumi solution would have a continuous gauge
+stabilizer. Izumi Theorem 13.3 identifies the gauge stabilizer modulo
+{+I,-I} with a subgroup of tensor automorphisms. The usual rigidity
+finiteness of tensor automorphisms therefore rules out that complete
+invariant ansatz. Averaged tensors are not subject to this conclusion.
+
+Reproduction environment
+------------------------
+Python 3, numpy, scipy. Set OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1
+for the timings and stable performance used here. Scripts refer to the
+sibling affine-data files generated earlier in research_theory. None of
+these notes or optimizations settles arbitrary complex categorifications.
+
+7. Final leading-cubic cancellation probe
+----------------------------------------
+In the 500 complex Schur-Weyl coordinates, the leading cubic map on
+homogeneous affine-null tensors has observed real rank 28: seven per
+quaternionic type. This was measured using 800 independent random tensors.
+The smallest nonzero singular value is 0.6320 and the next is 6.7e-15.
+The 972 candidate left-kernel directions validate on 100 further random
+tensors with total residual 7.9e-15. This is numerical evidence locating
+identities, not exact symbolic proof.
+
+The lower-degree conditions are nontrivial: their constant term has norm
+0.37494, and their values vary on affine tensors. Nevertheless the saved
+contracted-cubic moment ensemble satisfies them to norm 2.43e-5, while its
+full invariant cubic residual has norm 0.52346. Thus the substantial
+remaining failure lies in the 28 genuinely cubic directions; the test
+found no evident new quadratic contradiction. No further optimization
+was undertaken. Script: cubic_cancellation_test.py.
+
+Portable reproduction
+---------------------
+portable_cubic contains a standalone actual-tensor reproducer, the
+cancellation probe, a sparse homogeneous basis, and stripped numerical
+input data. It needs no files outside its own directory. It reproduces
+the initial and final actual-tensor residuals and the gradient check.
+Only numpy and scipy are required. The portable data are about 6 MB.

@@ -1,0 +1,1538 @@
+{
+  "title": "Grothendieck rings of complex fusion categories: rank 6",
+  "classification_sections_preserved": 39,
+  "sphericality_sections_preserved": 14,
+  "original_labels_preserved": 872,
+  "final_labels": 888,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Introduction",
+      "label": "chap:introduction"
+    },
+    {
+      "number": 2,
+      "title": "Preliminaries and central induction",
+      "label": "chap:preliminaries"
+    },
+    {
+      "number": 3,
+      "title": "Spherical structures in rank six",
+      "label": "chap:sphericality"
+    },
+    {
+      "number": 4,
+      "title": "Structural and arithmetic bounds",
+      "label": "chap:bounds"
+    },
+    {
+      "number": 5,
+      "title": "Census, classification and standard models",
+      "label": "chap:census"
+    },
+    {
+      "number": 6,
+      "title": "Quadratic extensions and four invertible objects",
+      "label": "chap:extensions"
+    },
+    {
+      "number": 7,
+      "title": "Near-group rings and their centers",
+      "label": "chap:near-group"
+    },
+    {
+      "number": 8,
+      "title": "Classification in quadratic dimension fields",
+      "label": "chap:quadratic"
+    },
+    {
+      "number": 9,
+      "title": "Exact dimension windows",
+      "label": "chap:windows"
+    },
+    {
+      "number": 10,
+      "title": "Completion in higher-degree fields",
+      "label": "chap:higher-degree"
+    },
+    {
+      "number": 11,
+      "title": "Bounds, subcategories and tensor generators",
+      "label": "chap:consequences"
+    },
+    {
+      "number": 12,
+      "title": "Frames and local near-group geometry",
+      "label": "chap:frames"
+    },
+    {
+      "number": 13,
+      "title": "Construction of the remaining models",
+      "label": "chap:construction"
+    }
+  ],
+  "patches_applied": [
+    {
+      "file": "bounds_patches.json",
+      "reason": "Restore missing TeX command backslash in the central reciprocal norm identity.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Restore missing TeX command backslash in the projected Gram target.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Restore missing TeX command backslash in the mixed modular moment identity.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Update obsolete realized-model count after R''(4), both quartic rings, and C5+40 are realized; the listed field discriminants are unchanged.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "The table explicitly counts realized quadratic rings through D=1650. Add the now realized C5+40: golden field count is ten, not nine.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "The same table omitted the realized dual-pair ring R'(4). Field-discriminant-eight count is two. Together with the golden correction this makes the total27.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Remove genuinely obsolete proof text referring to a removed detailed proof of prop:r5-13-new-prefix and undefined G,A,d4,e,z0,y,l,n. Replace by the existing stronger uniform theorem; checked dependency is noncircular.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Primary source math/0110257 has one Remark with numbered items; item2 explicitly allows the unbraided palindromic tensor case used here.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "The two formerly undecided census entries are now realized. Their former status is immaterial to the determinant obstruction; retain the precise59-tensor test.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Simplify obsolete discovery-era status in the D\u2264600 proof without changing the tested tensor list.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Name the two quartic extensions explicitly after removing discovery-era enumeration; the old third/second antecedents no longer apply.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Update possible versus realized after the formerly unresolved census models have constructions.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Full classification and Round12 exact census counts give61\u221224=37 self-dual rings. Replace obsolete finiteness-only frontier wording by the exact consequence.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Use the completed classification and exact full-census duality count instead of the now weaker higher-degree finiteness argument.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Remove duplicate punctuation from the golden escaped-prefix ledger.",
+      "matches": 1
+    },
+    {
+      "file": "bounds_patches.json",
+      "reason": "Make the census identifier an unambiguous appositive, so the exactly-three classification cannot be misread as listing four rings.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Clarify scope: a unitary classification is not automatically applicable merely from a positive spherical structure; the manuscript supplies its own dimension-block exclusion.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Make the irreducibility/Galois-normalization argument explicitly conditional on the quadratic field case. Split cases occur, for example Fibonacci times Rep(S3); the later S-unit argument includes them without this normalization.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Update the theorem to the proved realization while retaining its sharp exclusion statement.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Remove obsolete open status now contradicted by the later categorical construction.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Repair a missing TeX command backslash in the relative-center multiplication law.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "The immediately preceding sentence already states the proved realization.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Remove obsolete candidate language for a categorified ring.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "State the universal property directly for the already realized ring.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Replace a historical unresolved-case heading with the mathematical identification.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Remove an explicit obsolete claim that existence remains open. Keep the independent modular-data certificate and distinguish it from the later categorical existence theorem.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Connect the boundary classification to both completed constructions.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Update the status of the constructed half-E6 extension.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Replace an obsolete unresolved claim by a precise roadmap to the complete exclusion.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Remove a genuine repetition of the positive-character and dimension-field-generation proof already established in the general quadratic-extension theorem; retain the sharper cubic conductor argument.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Repair a missing TeX command backslash in the cubic relative-center trace formula.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Supply the missing dominance justification before applying the list of dominant central-source images to an individual nonpointed affine factor.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "State the existential conclusion actually proved by the explicit chosen WZW/Lagrangian realization, without suggesting a claim about every unitary realization.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Replace a general paper citation with the exact primary theorem: every semisimple Hopf algebra of dimension below 36 is group-theoretical.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Consolidate the duplicated fusion-simplicity calculation while preserving the explicit coefficients in their dedicated section.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Remove obsolete open-ended construction language while retaining the independent bookkeeping result.",
+      "matches": 1
+    },
+    {
+      "file": "structural_patches.json",
+      "reason": "Remove a verbatim repetition of all rank-twelve multiplication rules. The rules remain in the manuscript at their construction, and the independent complete-positivity proof is retained.",
+      "matches": 1
+    },
+    {
+      "file": "classification_segment_patches.json",
+      "reason": "Update the exhaustive model-registry check to the complete 61-ring classification. This patch assumes that the merged rank6_models.json includes C5+40; the supplied dynamic-count verifier was tested on that completed registry.",
+      "matches": 1
+    },
+    {
+      "file": "classification_segment_patches.json",
+      "reason": "Correct the cross-reference description: thm:r8-cubic-four-profiles is a theorem, not a corollary.",
+      "matches": 1
+    },
+    {
+      "file": "classification_segment_patches.json",
+      "reason": "Both previously provisional quartic tensors have now been realized; retain the valid cutoff statement while removing obsolete candidate status.",
+      "matches": 1
+    },
+    {
+      "file": "classification_segment_patches.json",
+      "reason": "Replace obsolete provisional status by the established realization of the two quartic extensions.",
+      "matches": 1
+    },
+    {
+      "file": "classification_segment_patches.json",
+      "reason": "Clarify that 57 refers to the original census used for this finite lattice argument, not the total number of realized rank-six rings; the proof separately handles the four additional tensors.",
+      "matches": 1
+    },
+    {
+      "file": "classification_segment_patches.json",
+      "reason": "Replace the duplicated separability-diagonal contraction by the exact established rigid-haploid-algebra theorem. The manuscript already proves connectedness, associativity and nondegeneracy of the unit projection, which are precisely Definition 2.14 and Theorem 3.2 of Carpi\u2013Gaudio\u2013Giorgetti\u2013Hillier. Theorem 3.2 and Corollary 3.8 were verified in the primary publisher text at DOI 10.1007/s00220-023-04722-9. The new construction, error bounds, coordinate table and stable-algebra lemma remain in full.",
+      "matches": 1
+    },
+    {
+      "file": "classification_segment_patches.json",
+      "reason": "Use the same exact rigid-haploid-algebra theorem for the rank-eight construction, unifying its separability step with the preceding Ising construction.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Distinguish a source constructing an input category from the source proving the actual rank-six construction and census identification; identify the pinned historical version.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Fermionic zesting and its full tensor identification are Proposition 6.2.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "The rank-six category of all modules is Proposition 6.10; CRT supplies the conformal embedding.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Proposition 6.3 includes the fermionic zesting of the E6 module category and identifies R6_2_14.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Theorem 6.8 constructs equal-phase fermionic products; Corollary 6.9 identifies the (2,2) case as R6_2_40.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Proposition 6.6 constructs free central-boson quotients; its application in section 6.4.3 identifies Ising times P6.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Grossman--Snyder section 6.6 supplies the Izumi parent; Proposition 6.4 identifies its commutative rank-six even part.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "The exact G2 level-three Weyl/Verlinde reconstruction and census identification is Proposition 6.14.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Izumi supplies the near-group category and inversion action; Proposition 6.11 constructs its equivariantization and Corollary 6.12 identifies the tensor.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Theorem 6.21 constructs and identifies the neutral component; CRT section 3.5 supplies its conformal embedding.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Theorem 6.21 proves the neutral-component construction and tensor identification from the CKMP branching input.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "The sign-twisted swap equivariantization is Theorem 6.18.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "The mixed diagonal-fermion quotient is Proposition 6.17.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Theorem 6.21 proves the neutral-component construction and identification from CRT section 3.6.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "GNN supplies relative-center theory, while Proposition 6.19 and Corollary 6.20 prove this rank-six TT3 instance.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "DPW Example 2.1 includes PSU(3,2); Proposition 6.13 and its explicit Q8 application give the exact semidirect-product constructor and tensor identification.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Retain the original Tambara--Yamagami construction and add the exact rank-six model entry.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "LPR rank-six entry 8 has dimensions 3 alpha5 + 6 and explicitly gives Vec(C3) times PSU(2)3.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Grossman--Snyder Theorem 1.4 explicitly constructs H3 and states its six-object fusion ring.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "LPR rank-six entry 15 is SU(2)5, whose based ring is the displayed product Vec(C2) times P5.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "LPR rank-six entry 12 is the Fibonacci--Ising tensor product, dimension 14.472...",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Checked directly in Meng--Yu v2: Corollary 5.8 is the de-equivariantization with Grothendieck ring R-prime(2).",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Ostrik Theorem 1.1(v) gives the half-E6 factor; Meng--Yu Proposition 3.2 identifies the tensor-product quadratic family.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "CLS explicitly solves all pentagons for the Rep(H8) extension in section 7.1 and prints the eight solutions in Tables 3 and 4.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "DPW Theorem 4.12 is the explicit twisted S4 group-theoretical existence result, more precise than citing the full classification paper.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "The ADE source gives the module construction; frozen Proposition 6.3 specifies and identifies the exact census tensor.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Identify the two exact source results supplying the Fibonacci and half-E6 factors.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "The ADE source gives the D6 module construction; Proposition 6.3 identifies its full rank-six tensor.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "The ADE source gives the D10 local-module construction; Proposition 6.3 identifies its full rank-six tensor.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_classification_patches.json",
+      "reason": "Meng--Yu Proposition 5.1 includes (4,6); its immediately preceding construction identifies the category C_{4,8,4}.",
+      "matches": 1
+    },
+    {
+      "file": "c5_construction_patches.json",
+      "reason": "Explicitly check the nondegeneracy, commutativity, unitarity and antiunitarity hypotheses of Izumi's Lemma 7.4 rather than leaving these immediate checks implicit.",
+      "matches": 1
+    },
+    {
+      "file": "c5_construction_patches.json",
+      "reason": "Make the divisions in the explicit Gaussian mode formula visibly well-defined, and record the exact values used by the rational constructor.",
+      "matches": 1
+    },
+    {
+      "file": "c5_construction_patches.json",
+      "reason": "Explain explicitly why the starred/conjugated Izumi equations are polynomial identities in the same rational algebra and hence covered by characteristic-zero CRT lifting.",
+      "matches": 1
+    },
+    {
+      "file": "c5_construction_patches.json",
+      "reason": "Some cap and frame restrictions are proved only for the balanced unitary branch; preserve those hypotheses in the closing summary instead of suggesting necessity for every complex categorification.",
+      "matches": 1
+    },
+    {
+      "file": "root_patches.json",
+      "reason": "Display the full-center forgetful object to avoid a crowded inline formula.",
+      "matches": 1
+    },
+    {
+      "file": "root_patches.json",
+      "reason": "Break the square-class explanation into clear sentences and remove line overflow.",
+      "matches": 1
+    },
+    {
+      "file": "spherical_patches.json",
+      "reason": "Replace an opaque row-pairing sentence by the direct local trace calculation. This proves the stated divisibility using only the already established local block and equal valuations.",
+      "matches": 1
+    },
+    {
+      "file": "spherical_patches.json",
+      "reason": "Make the Morita endgame field inclusion explicit. The proposition is applied to the original rank-six category and its sphericalization, not to the rank-twelve Morita dual, avoiding an apparent circular use of rank-six results.",
+      "matches": 1
+    },
+    {
+      "file": "spherical_patches.json",
+      "reason": "State the actual proof scope. The published theorem uses indispensable finite gates; only its categorical reductions are computer-free. Parent may incorporate this sentence into the rewritten book introduction rather than retain the source introduction verbatim.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_roadmap_patches.json",
+      "reason": "LPR distinguishes 39 rank-six based fusion rings from 21 categorifiable Grothendieck rings; the old wording can conflate those counts.",
+      "matches": 1
+    },
+    {
+      "file": "history_model_roadmap_patches.json",
+      "reason": "The rank-series table counts based rings; distinguish that statement from Ostrik's stronger classification of tensor equivalence classes.",
+      "matches": 1
+    }
+  ],
+  "bibliography_entries": 113,
+  "github_file_links": [
+    {
+      "display": "classification/window270/",
+      "path": "supplements/rank6/merged/code/classification/window270"
+    },
+    {
+      "display": "classification/verify_dimension_counts.py",
+      "path": "supplements/rank6/merged/code/classification/verify_dimension_counts.py"
+    },
+    {
+      "display": "classification/window303/",
+      "path": "supplements/rank6/merged/code/classification/window303"
+    },
+    {
+      "display": "classification/verify_dimension_counts.py",
+      "path": "supplements/rank6/merged/code/classification/verify_dimension_counts.py"
+    },
+    {
+      "display": "classification/sextic_fields.py",
+      "path": "supplements/rank6/merged/code/classification/sextic_fields.py"
+    },
+    {
+      "display": "classification/sextic_odd.py",
+      "path": "supplements/rank6/merged/code/classification/sextic_odd.py"
+    },
+    {
+      "display": "classification/sextic_even.py",
+      "path": "supplements/rank6/merged/code/classification/sextic_even.py"
+    },
+    {
+      "display": "classification/fieldsolve_counts.txt",
+      "path": "supplements/rank6/merged/code/classification/fieldsolve_counts.txt"
+    },
+    {
+      "display": "classification/fieldsolve_large.py",
+      "path": "supplements/rank6/merged/code/classification/fieldsolve_large.py"
+    },
+    {
+      "display": "classification/fieldsolve_audit.py",
+      "path": "supplements/rank6/merged/code/classification/fieldsolve_audit.py"
+    },
+    {
+      "display": "classification/odd_quadratic.py",
+      "path": "supplements/rank6/merged/code/classification/odd_quadratic.py"
+    },
+    {
+      "display": "classification/odd_cubic/verify.py",
+      "path": "supplements/rank6/merged/code/classification/odd_cubic/verify.py"
+    },
+    {
+      "display": "classification/verify_odd_cubic_EH.py",
+      "path": "supplements/rank6/merged/code/classification/verify_odd_cubic_EH.py"
+    },
+    {
+      "display": "classification/verify_odd_quartic_window.py",
+      "path": "supplements/rank6/merged/code/classification/verify_odd_quartic_window.py"
+    },
+    {
+      "display": "classification/verify_odd_quartic_tensor.py",
+      "path": "supplements/rank6/merged/code/classification/verify_odd_quartic_tensor.py"
+    },
+    {
+      "display": "rank6_models_round12.json",
+      "path": "supplements/rank6/merged/census/rank6_models.json"
+    },
+    {
+      "display": "classification/verify_model_table.py",
+      "path": "supplements/rank6/merged/code/classification/verify_model_table.py"
+    },
+    {
+      "display": "Round_12_Classification_Counts.json",
+      "path": "supplements/rank6/merged/census/Round_12_Classification_Counts.json"
+    },
+    {
+      "display": "rank6_atlas_crosswalk.json",
+      "path": "supplements/rank6/merged/census/rank6_atlas_crosswalk.json"
+    },
+    {
+      "display": "verify_rank6_atlas.py",
+      "path": "supplements/rank6/merged/code/verify_rank6_atlas.py"
+    },
+    {
+      "display": "classification/verify_ising_center_rank.py",
+      "path": "supplements/rank6/merged/code/classification/verify_ising_center_rank.py"
+    },
+    {
+      "display": "classification/verify_ising_rank37_exclusion.py",
+      "path": "supplements/rank6/merged/code/classification/verify_ising_rank37_exclusion.py"
+    },
+    {
+      "display": "classification/verify_ising_rank40_twists.py",
+      "path": "supplements/rank6/merged/code/classification/verify_ising_rank40_twists.py"
+    },
+    {
+      "display": "classification/ising_center_40.json",
+      "path": "supplements/rank6/merged/code/classification/ising_center_40.json"
+    },
+    {
+      "display": "classification/verify_ising_modular_data.py",
+      "path": "supplements/rank6/merged/code/classification/verify_ising_modular_data.py"
+    },
+    {
+      "display": "classification/verify_ising_relative_indicators.py",
+      "path": "supplements/rank6/merged/code/classification/verify_ising_relative_indicators.py"
+    },
+    {
+      "display": "classification/verify_ising_modular_uniqueness.py",
+      "path": "supplements/rank6/merged/code/classification/verify_ising_modular_uniqueness.py"
+    },
+    {
+      "display": "classification/verify_ising_boundary.py",
+      "path": "supplements/rank6/merged/code/classification/verify_ising_boundary.py"
+    },
+    {
+      "display": "classification/verify_klein_orbit.py",
+      "path": "supplements/rank6/merged/code/classification/verify_klein_orbit.py"
+    },
+    {
+      "display": "classification/verify_klein_algebra.py",
+      "path": "supplements/rank6/merged/code/classification/verify_klein_algebra.py"
+    },
+    {
+      "display": "classification/verify_klein_four_morita.py",
+      "path": "supplements/rank6/merged/code/classification/verify_klein_four_morita.py"
+    },
+    {
+      "display": "classification/verify_klein_cubic_braids.py",
+      "path": "supplements/rank6/merged/code/classification/verify_klein_cubic_braids.py"
+    },
+    {
+      "display": "classification/verify_klein_fermion_coupling.py",
+      "path": "supplements/rank6/merged/code/classification/verify_klein_fermion_coupling.py"
+    },
+    {
+      "display": "classification/verify_klein_algebra.py",
+      "path": "supplements/rank6/merged/code/classification/verify_klein_algebra.py"
+    },
+    {
+      "display": "classification/verify_klein_neargroup_32.py",
+      "path": "supplements/rank6/merged/code/classification/verify_klein_neargroup_32.py"
+    },
+    {
+      "display": "classification/r8_verify_klein_indicators.py",
+      "path": "supplements/rank6/merged/code/classification/r8_verify_klein_indicators.py"
+    },
+    {
+      "display": "classification/r8_verify_klein_symmetries.py",
+      "path": "supplements/rank6/merged/code/classification/r8_verify_klein_symmetries.py"
+    },
+    {
+      "display": "classification/r8_verify_klein_symmetries.py",
+      "path": "supplements/rank6/merged/code/classification/r8_verify_klein_symmetries.py"
+    },
+    {
+      "display": "classification/r9_verify_ising_split_indicators.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_ising_split_indicators.py"
+    },
+    {
+      "display": "classification/r9_verify_klein_link.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_klein_link.py"
+    },
+    {
+      "display": "classification/fixed_moments/verify_additional.py",
+      "path": "supplements/rank6/merged/code/classification/fixed_moments/verify_additional.py"
+    },
+    {
+      "display": "classification/fixed_moments/extra_rays.json",
+      "path": "supplements/rank6/merged/code/classification/fixed_moments/extra_rays.json"
+    },
+    {
+      "display": "classification/fixed_uniform/verify.py",
+      "path": "supplements/rank6/merged/code/classification/fixed_uniform/verify.py"
+    },
+    {
+      "display": "classification/verify_near_braid.py",
+      "path": "supplements/rank6/merged/code/classification/verify_near_braid.py"
+    },
+    {
+      "display": "classification/verify_near_cubic_algebra.py",
+      "path": "supplements/rank6/merged/code/classification/verify_near_cubic_algebra.py"
+    },
+    {
+      "display": "classification/verify_near_three_channels.py",
+      "path": "supplements/rank6/merged/code/classification/verify_near_three_channels.py"
+    },
+    {
+      "display": "classification/verify_near_charged.py",
+      "path": "supplements/rank6/merged/code/classification/verify_near_charged.py"
+    },
+    {
+      "display": "classification/verify_near_izumi.py",
+      "path": "supplements/rank6/merged/code/classification/verify_near_izumi.py"
+    },
+    {
+      "display": "classification/r10_near_punctured_torus.py",
+      "path": "supplements/rank6/merged/code/classification/r10_near_punctured_torus.py"
+    },
+    {
+      "display": "classification/r10_near_torus_rigidity.py",
+      "path": "supplements/rank6/merged/code/classification/r10_near_torus_rigidity.py"
+    },
+    {
+      "display": "classification/r10_near_torus_positivity.py",
+      "path": "supplements/rank6/merged/code/classification/r10_near_torus_positivity.py"
+    },
+    {
+      "display": "classification/r10_near_trivalent_quotient.py",
+      "path": "supplements/rank6/merged/code/classification/r10_near_trivalent_quotient.py"
+    },
+    {
+      "display": "classification/r10_verify_near_balance_ranks.py",
+      "path": "supplements/rank6/merged/code/classification/r10_verify_near_balance_ranks.py"
+    },
+    {
+      "display": "classification/r10_models_braid5_exact.py",
+      "path": "supplements/rank6/merged/code/classification/r10_models_braid5_exact.py"
+    },
+    {
+      "display": "classification/verify_golden_three.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_three.py"
+    },
+    {
+      "display": "classification/verify_two_pairs.py",
+      "path": "supplements/rank6/merged/code/classification/verify_two_pairs.py"
+    },
+    {
+      "display": "classification/verify_silver_two_pairs.py",
+      "path": "supplements/rank6/merged/code/classification/verify_silver_two_pairs.py"
+    },
+    {
+      "display": "classification/verify_silver_two_pairs.py",
+      "path": "supplements/rank6/merged/code/classification/verify_silver_two_pairs.py"
+    },
+    {
+      "display": "classification/verify_silver_balanced.py",
+      "path": "supplements/rank6/merged/code/classification/verify_silver_balanced.py"
+    },
+    {
+      "display": "classification/verify_silver_exception.py",
+      "path": "supplements/rank6/merged/code/classification/verify_silver_exception.py"
+    },
+    {
+      "display": "classification/verify_silver_b2.py",
+      "path": "supplements/rank6/merged/code/classification/verify_silver_b2.py"
+    },
+    {
+      "display": "classification/verify_silver_odd.py",
+      "path": "supplements/rank6/merged/code/classification/verify_silver_odd.py"
+    },
+    {
+      "display": "classification/verify_silver_odd.py",
+      "path": "supplements/rank6/merged/code/classification/verify_silver_odd.py"
+    },
+    {
+      "display": "classification/verify_quadratic_lowmass.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_lowmass.py"
+    },
+    {
+      "display": "classification/verify_round_bounds.py",
+      "path": "supplements/rank6/merged/code/classification/verify_round_bounds.py"
+    },
+    {
+      "display": "classification/verify_large_quadratic.py",
+      "path": "supplements/rank6/merged/code/classification/verify_large_quadratic.py"
+    },
+    {
+      "display": "classification/verify_quadratic_tenth.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_tenth.py"
+    },
+    {
+      "display": "classification/verify_quadratic_145.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_145.py"
+    },
+    {
+      "display": "classification/verify_quadratic_120.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_120.py"
+    },
+    {
+      "display": "classification/verify_quadratic_109.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_109.py"
+    },
+    {
+      "display": "classification/verify_quadratic_105_short.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_105_short.py"
+    },
+    {
+      "display": "classification/verify_field_list.py",
+      "path": "supplements/rank6/merged/code/classification/verify_field_list.py"
+    },
+    {
+      "display": "classification/verify_quadratic_77.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_77.py"
+    },
+    {
+      "display": "classification/verify_quadratic_73_77.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_73_77.py"
+    },
+    {
+      "display": "classification/verify_quadratic_57_69.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_57_69.py"
+    },
+    {
+      "display": "classification/verify_quadratic_61.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_61.py"
+    },
+    {
+      "display": "classification/verify_quadratic_53_56_bounded.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_53_56_bounded.py"
+    },
+    {
+      "display": "classification/verify_quadratic_41_44.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_41_44.py"
+    },
+    {
+      "display": "classification/verify_quadratic_q3.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_q3.py"
+    },
+    {
+      "display": "classification/quadratic_window/verify.py",
+      "path": "supplements/rank6/merged/code/classification/quadratic_window/verify.py"
+    },
+    {
+      "display": "classification/verify_quadratic_37_40.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_37_40.py"
+    },
+    {
+      "display": "classification/verify_quadratic_33_short.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_33_short.py"
+    },
+    {
+      "display": "classification/verify_quadratic_28.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_28.py"
+    },
+    {
+      "display": "classification/verify_field_list.py",
+      "path": "supplements/rank6/merged/code/classification/verify_field_list.py"
+    },
+    {
+      "display": "classification/verify_quadratic_29.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_29.py"
+    },
+    {
+      "display": "classification/verify_two_three_global.py",
+      "path": "supplements/rank6/merged/code/classification/verify_two_three_global.py"
+    },
+    {
+      "display": "classification/verify_quadratic_73_77.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_73_77.py"
+    },
+    {
+      "display": "classification/verify_quadratic_24.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_24.py"
+    },
+    {
+      "display": "classification/verify_quadratic_21.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_21.py"
+    },
+    {
+      "display": "classification/verify_quadratic_17.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_17.py"
+    },
+    {
+      "display": "classification/verify_quadratic_73_77.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_73_77.py"
+    },
+    {
+      "display": "classification/verify_quadratic_13_4680.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_13_4680.py"
+    },
+    {
+      "display": "classification/verify_quadratic_13.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_13.py"
+    },
+    {
+      "display": "classification/verify_quadratic_unit_orbits.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_unit_orbits.py"
+    },
+    {
+      "display": "classification/verify_quadratic_12_pair.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_12_pair.py"
+    },
+    {
+      "display": "classification/verify_quadratic_12.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_12.py"
+    },
+    {
+      "display": "classification/verify_quadratic_8_pair.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_8_pair.py"
+    },
+    {
+      "display": "classification/verify_quadratic_8.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_8.py"
+    },
+    {
+      "display": "classification/verify_cubic_600.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_600.py"
+    },
+    {
+      "display": "classification/verify_quartic_600.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_600.py"
+    },
+    {
+      "display": "classification/verify_quartic_600_pairs.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_600_pairs.py"
+    },
+    {
+      "display": "classification/verify_quartic_384.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_384.py"
+    },
+    {
+      "display": "classification/verify_quartic_576.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_576.py"
+    },
+    {
+      "display": "classification/verify_half_e6_imaginary.py",
+      "path": "supplements/rank6/merged/code/classification/verify_half_e6_imaginary.py"
+    },
+    {
+      "display": "classification/verify_half_center.py",
+      "path": "supplements/rank6/merged/code/classification/verify_half_center.py"
+    },
+    {
+      "display": "classification/verify_half_center_absolute.py",
+      "path": "supplements/rank6/merged/code/classification/verify_half_center_absolute.py"
+    },
+    {
+      "display": "classification/verify_half_group16.py",
+      "path": "supplements/rank6/merged/code/classification/verify_half_group16.py"
+    },
+    {
+      "display": "classification/verify_half_super.py",
+      "path": "supplements/rank6/merged/code/classification/verify_half_super.py"
+    },
+    {
+      "display": "classification/verify_half_two_summands.py",
+      "path": "supplements/rank6/merged/code/classification/verify_half_two_summands.py"
+    },
+    {
+      "display": "classification/verify_half_two_summands.py",
+      "path": "supplements/rank6/merged/code/classification/verify_half_two_summands.py"
+    },
+    {
+      "display": "classification/verify_half_galois_orbit.py",
+      "path": "supplements/rank6/merged/code/classification/verify_half_galois_orbit.py"
+    },
+    {
+      "display": "classification/verify_quartic_morita.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_morita.py"
+    },
+    {
+      "display": "classification/verify_quartic_parent.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_parent.py"
+    },
+    {
+      "display": "classification/verify_quartic_spin.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_spin.py"
+    },
+    {
+      "display": "classification/verify_round_bounds.py",
+      "path": "supplements/rank6/merged/code/classification/verify_round_bounds.py"
+    },
+    {
+      "display": "classification/verify_cubic_gap_frames.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_gap_frames.py"
+    },
+    {
+      "display": "classification/verify_cubic_gap.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_gap.py"
+    },
+    {
+      "display": "classification/verify_quartic_gap.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_gap.py"
+    },
+    {
+      "display": "classification/verify_quartic_gap_frames.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_gap_frames.py"
+    },
+    {
+      "display": "classification/verify_cubic2324_obstruction.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic2324_obstruction.py"
+    },
+    {
+      "display": "classification/verify_degree_3500.py",
+      "path": "supplements/rank6/merged/code/classification/verify_degree_3500.py"
+    },
+    {
+      "display": "classification/verify_cubic_2324_frames.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_2324_frames.py"
+    },
+    {
+      "display": "classification/verify_quartic_2880.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_2880.py"
+    },
+    {
+      "display": "classification/verify_quartic_1920_frames.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_1920_frames.py"
+    },
+    {
+      "display": "classification/verify_quartic_1920.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_1920.py"
+    },
+    {
+      "display": "classification/verify_rational_dimension.py",
+      "path": "supplements/rank6/merged/code/classification/verify_rational_dimension.py"
+    },
+    {
+      "display": "classification/verify_golden_spherical.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_spherical.py"
+    },
+    {
+      "display": "classification/verify_golden_common.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_common.py"
+    },
+    {
+      "display": "classification/verify_cubic_positive.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_positive.py"
+    },
+    {
+      "display": "classification/verify_spherical_orbits.py",
+      "path": "supplements/rank6/merged/code/classification/verify_spherical_orbits.py"
+    },
+    {
+      "display": "classification/quadratic_window/verify_upper.py",
+      "path": "supplements/rank6/merged/code/classification/quadratic_window/verify_upper.py"
+    },
+    {
+      "display": "classification/verify_golden_common_heights.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_common_heights.py"
+    },
+    {
+      "display": "classification/verify_golden_common_finite.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_common_finite.py"
+    },
+    {
+      "display": "classification/verify_golden_distinct.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_distinct.py"
+    },
+    {
+      "display": "classification/verify_golden_fives.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_fives.py"
+    },
+    {
+      "display": "classification/verify_golden_fives.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_fives.py"
+    },
+    {
+      "display": "classification/verify_golden_large_square.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_large_square.py"
+    },
+    {
+      "display": "classification/verify_golden_profiles.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_profiles.py"
+    },
+    {
+      "display": "classification/verify_golden_remaining.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_remaining.py"
+    },
+    {
+      "display": "classification/verify_golden_three_fives.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_three_fives.py"
+    },
+    {
+      "display": "classification/verify_golden_prefix_ledger.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_prefix_ledger.py"
+    },
+    {
+      "display": "classification/verify_golden_448_complete.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_448_complete.py"
+    },
+    {
+      "display": "classification/verify_golden_455_endpoints.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_455_endpoints.py"
+    },
+    {
+      "display": "classification/verify_golden_four_bounded.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_four_bounded.py"
+    },
+    {
+      "display": "classification/verify_golden_four_five_small.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_four_five_small.py"
+    },
+    {
+      "display": "classification/verify_golden_458_large.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_458_large.py"
+    },
+    {
+      "display": "classification/verify_golden_458_endpoints.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_458_endpoints.py"
+    },
+    {
+      "display": "classification/verify_golden_four_profiles.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_four_profiles.py"
+    },
+    {
+      "display": "classification/verify_golden_5588.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_5588.py"
+    },
+    {
+      "display": "classification/verify_golden_four_endpoints.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_four_endpoints.py"
+    },
+    {
+      "display": "classification/verify_golden_bounded_profiles.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_bounded_profiles.py"
+    },
+    {
+      "display": "classification/verify_golden_bounded_profiles.py",
+      "path": "supplements/rank6/merged/code/classification/verify_golden_bounded_profiles.py"
+    },
+    {
+      "display": "Round_12_Classification_Counts.json",
+      "path": "supplements/rank6/merged/census/Round_12_Classification_Counts.json"
+    },
+    {
+      "display": "classification/verify_three_pairs.py",
+      "path": "supplements/rank6/merged/code/classification/verify_three_pairs.py"
+    },
+    {
+      "display": "classification/degree_window/verify.py",
+      "path": "supplements/rank6/merged/code/classification/degree_window/verify.py"
+    },
+    {
+      "display": "classification/degree_window/verify_wide.py",
+      "path": "supplements/rank6/merged/code/classification/degree_window/verify_wide.py"
+    },
+    {
+      "display": "classification/verify_two_selfdual.py",
+      "path": "supplements/rank6/merged/code/classification/verify_two_selfdual.py"
+    },
+    {
+      "display": "classification/verify_quotient_rank.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quotient_rank.py"
+    },
+    {
+      "display": "classification/verify_cubic_double_harmonic.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_double_harmonic.py"
+    },
+    {
+      "display": "classification/verify_sextic_harmonics.py",
+      "path": "supplements/rank6/merged/code/classification/verify_sextic_harmonics.py"
+    },
+    {
+      "display": "classification/verify_sextic_three_fields.py",
+      "path": "supplements/rank6/merged/code/classification/verify_sextic_three_fields.py"
+    },
+    {
+      "display": "classification/verify_hecke_vertices.py",
+      "path": "supplements/rank6/merged/code/classification/verify_hecke_vertices.py"
+    },
+    {
+      "display": "classification/verify_hecke_variance.cpp",
+      "path": "supplements/rank6/merged/code/classification/verify_hecke_variance.cpp"
+    },
+    {
+      "display": "classification/verify_cubic_rational_factors.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_rational_factors.py"
+    },
+    {
+      "display": "classification/verify_codegree_three.py",
+      "path": "supplements/rank6/merged/code/classification/verify_codegree_three.py"
+    },
+    {
+      "display": "classification/verify_cubic_three_fields.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_three_fields.py"
+    },
+    {
+      "display": "classification/verify_cubic_three_fields.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_three_fields.py"
+    },
+    {
+      "display": "classification/verify_cubic_profiles.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_profiles.py"
+    },
+    {
+      "display": "classification/verify_cubic_thirteen.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_thirteen.py"
+    },
+    {
+      "display": "classification/verify_cubic_rotation.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_rotation.py"
+    },
+    {
+      "display": "classification/verify_cubic_thirteen_complete.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_thirteen_complete.py"
+    },
+    {
+      "display": "classification/verify_cubic_nine_complete.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_nine_complete.py"
+    },
+    {
+      "display": "classification/verify_cubic_seven_complete.py",
+      "path": "supplements/rank6/merged/code/classification/verify_cubic_seven_complete.py"
+    },
+    {
+      "display": "classification/cubic_seven_separators.json",
+      "path": "supplements/rank6/merged/code/classification/cubic_seven_separators.json"
+    },
+    {
+      "display": "classification/verify_quartic_conductors.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_conductors.py"
+    },
+    {
+      "display": "classification/verify_quartic_harmonics.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_harmonics.py"
+    },
+    {
+      "display": "classification/verify_quartic_harmonics.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_harmonics.py"
+    },
+    {
+      "display": "classification/verify_quartic_split.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_split.py"
+    },
+    {
+      "display": "classification/verify_quartic_eight_window.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_eight_window.py"
+    },
+    {
+      "display": "classification/verify_quartic_unequal.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_unequal.py"
+    },
+    {
+      "display": "classification/verify_quartic_equal.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_equal.py"
+    },
+    {
+      "display": "classification/verify_quartic_variance.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_variance.py"
+    },
+    {
+      "display": "classification/verify_full_units.py",
+      "path": "supplements/rank6/merged/code/classification/verify_full_units.py"
+    },
+    {
+      "display": "classification/verify_unit_tube.py",
+      "path": "supplements/rank6/merged/code/classification/verify_unit_tube.py"
+    },
+    {
+      "display": "classification/verify_quartic_third.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_third.py"
+    },
+    {
+      "display": "classification/verify_sextic_third.py",
+      "path": "supplements/rank6/merged/code/classification/verify_sextic_third.py"
+    },
+    {
+      "display": "classification/verify_round_bounds.py",
+      "path": "supplements/rank6/merged/code/classification/verify_round_bounds.py"
+    },
+    {
+      "display": "classification/verify_round_bounds.py",
+      "path": "supplements/rank6/merged/code/classification/verify_round_bounds.py"
+    },
+    {
+      "display": "classification/verify_round_bounds.py",
+      "path": "supplements/rank6/merged/code/classification/verify_round_bounds.py"
+    },
+    {
+      "display": "classification/verify_quadratic_final_bounds.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quadratic_final_bounds.py"
+    },
+    {
+      "display": "Round_12_Classification_Counts.json",
+      "path": "supplements/rank6/merged/census/Round_12_Classification_Counts.json"
+    },
+    {
+      "display": "classification/verify_self_dual_quadratic.py",
+      "path": "supplements/rank6/merged/code/classification/verify_self_dual_quadratic.py"
+    },
+    {
+      "display": "Round_12_Classification_Counts.json",
+      "path": "supplements/rank6/merged/census/Round_12_Classification_Counts.json"
+    },
+    {
+      "display": "classification/verify_rank_three_models.py",
+      "path": "supplements/rank6/merged/code/classification/verify_rank_three_models.py"
+    },
+    {
+      "display": "classification/verify_rank_three_subcategories.py",
+      "path": "supplements/rank6/merged/code/classification/verify_rank_three_subcategories.py"
+    },
+    {
+      "display": "classification/verify_rank_three_models.py",
+      "path": "supplements/rank6/merged/code/classification/verify_rank_three_models.py"
+    },
+    {
+      "display": "classification/verify_integral_simples.py",
+      "path": "supplements/rank6/merged/code/classification/verify_integral_simples.py"
+    },
+    {
+      "display": "classification/verify_generator_gap.py",
+      "path": "supplements/rank6/merged/code/classification/verify_generator_gap.py"
+    },
+    {
+      "display": "classification/verify_generator_gap.py",
+      "path": "supplements/rank6/merged/code/classification/verify_generator_gap.py"
+    },
+    {
+      "display": "classification/klein_rank26_reconstruction.json",
+      "path": "supplements/rank6/merged/code/classification/klein_rank26_reconstruction.json"
+    },
+    {
+      "display": "classification/verify_subcategory_lattices.py",
+      "path": "supplements/rank6/merged/code/classification/verify_subcategory_lattices.py"
+    },
+    {
+      "display": "classification/r9_verify_klein_exact_field.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_klein_exact_field.py"
+    },
+    {
+      "display": "classification/r9_verify_klein_base.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_klein_base.py"
+    },
+    {
+      "display": "classification/r9_verify_klein_crt.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_klein_crt.py"
+    },
+    {
+      "display": "classification/r9_verify_quartic_pentagon.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_quartic_pentagon.py"
+    },
+    {
+      "display": "classification/r9_verify_half_realization.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_half_realization.py"
+    },
+    {
+      "display": "classification/r9_half_associators.json",
+      "path": "supplements/rank6/merged/code/classification/r9_half_associators.json"
+    },
+    {
+      "display": "classification/r9_verify_half_direct.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_half_direct.py"
+    },
+    {
+      "display": "classification/r9_verify_half_realization.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_half_realization.py"
+    },
+    {
+      "display": "classification/verify_quartic_morita_modules.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_morita_modules.py"
+    },
+    {
+      "display": "classification/verify_quartic_morita_modules.py",
+      "path": "supplements/rank6/merged/code/classification/verify_quartic_morita_modules.py"
+    },
+    {
+      "display": "classification/r9_verify_quartic_partner.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_quartic_partner.py"
+    },
+    {
+      "display": "classification/r9_bridge_constants.py",
+      "path": "supplements/rank6/merged/code/classification/r9_bridge_constants.py"
+    },
+    {
+      "display": "classification/r9_verify_ising_bridge.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_ising_bridge.py"
+    },
+    {
+      "display": "classification/r9_verify_ising_bridge.py",
+      "path": "supplements/rank6/merged/code/classification/r9_verify_ising_bridge.py"
+    },
+    {
+      "display": "integral_census.json",
+      "path": "supplements/rank6/merged/census/integral_census.json"
+    },
+    {
+      "display": "verify_integral_census.py",
+      "path": "supplements/rank6/merged/code/verify_integral_census.py"
+    },
+    {
+      "display": "verify_free_involution.py",
+      "path": "supplements/rank6/merged/code/verify_free_involution.py"
+    },
+    {
+      "display": "verify_ising_all_heights.py",
+      "path": "supplements/rank6/merged/code/verify_ising_all_heights.py"
+    },
+    {
+      "display": "verify_ising_catalogue.py",
+      "path": "supplements/rank6/merged/code/verify_ising_catalogue.py"
+    },
+    {
+      "display": "verify_cubic_complete.py",
+      "path": "supplements/rank6/merged/code/verify_cubic_complete.py"
+    },
+    {
+      "display": "verify_four_fixed_fields.py",
+      "path": "supplements/rank6/merged/code/verify_four_fixed_fields.py"
+    },
+    {
+      "display": "verify_near40.py",
+      "path": "supplements/rank6/merged/code/verify_near40.py"
+    },
+    {
+      "display": "r11_near_generalized_rotations.py",
+      "path": "supplements/rank6/merged/code/classification/r11_near_generalized_rotations.py"
+    },
+    {
+      "display": "r11_pointed_rotations.py",
+      "path": "supplements/rank6/merged/code/classification/r11_pointed_rotations.py"
+    },
+    {
+      "display": "r11_six_point_dimensions.py",
+      "path": "supplements/rank6/merged/code/classification/r11_six_point_dimensions.py"
+    },
+    {
+      "display": "r11_verify_cap_moments.py",
+      "path": "supplements/rank6/merged/code/classification/r11_verify_cap_moments.py"
+    },
+    {
+      "display": "r11_ty_primary3.py",
+      "path": "supplements/rank6/merged/code/classification/r11_ty_primary3.py"
+    },
+    {
+      "display": "forbidden_channel_frames.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/frames/forbidden_channel_frames.py"
+    },
+    {
+      "display": "exact_real_v_frame_classification.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/frames/exact_real_v_frame_classification.py"
+    },
+    {
+      "display": "verify_icosahedral_quartics.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/symmetry/verify_icosahedral_quartics.py"
+    },
+    {
+      "display": "exact_charged_pencil.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/frames/exact_charged_pencil.py"
+    },
+    {
+      "display": "shared_fine_frame_model.py",
+      "path": "supplements/rank6/merged/code/c5_40/diagnostics/shared_fine_frame_model.py"
+    },
+    {
+      "display": "verify_shared_partition_scalar.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/frames/verify_shared_partition_scalar.py"
+    },
+    {
+      "display": "exact_mixed_cap_system.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/frames/exact_mixed_cap_system.py"
+    },
+    {
+      "display": "exact_mixed_endpoint_coefficient.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/frames/exact_mixed_endpoint_coefficient.py"
+    },
+    {
+      "display": "exact_endpoint_interference.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/frames/exact_endpoint_interference.py"
+    },
+    {
+      "display": "exact_qutrit_caps.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/frames/exact_qutrit_caps.py"
+    },
+    {
+      "display": "exact_affine_certificate.json",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/affine_caps/exact_affine_certificate.json"
+    },
+    {
+      "display": "verify_affine_caps.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/affine_caps/verify_affine_caps.py"
+    },
+    {
+      "display": "verify_harmonic_caps.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/cubic_structure/verify_harmonic_caps.py"
+    },
+    {
+      "display": "exact_cubic_targets.json",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/cubic_targets/exact_cubic_targets.json"
+    },
+    {
+      "display": "verify_cubic_target_certificate.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/cubic_targets/verify_cubic_target_certificate.py"
+    },
+    {
+      "display": "exact_negative_crossing.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/further_checks/exact_negative_crossing.py"
+    },
+    {
+      "display": "verify_cp_word_traces.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/further_checks/verify_cp_word_traces.py"
+    },
+    {
+      "display": "exact_real_six_three_planes.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/local_cap_completion/exact_real_six_three_planes.py"
+    },
+    {
+      "display": "exact_v8_anisotropy.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/further_checks/exact_v8_anisotropy.py"
+    },
+    {
+      "display": "verify_exact_cap_completion.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/local_cap_completion/verify_exact_cap_completion.py"
+    },
+    {
+      "display": "exact_cap_completion_model.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/local_cap_completion/exact_cap_completion_model.py"
+    },
+    {
+      "display": "exact_cap_spin32_cp.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/local_cap_completion/exact_cap_spin32_cp.py"
+    },
+    {
+      "display": "exact_cp_saturation_operators.py",
+      "path": "supplements/rank6/merged/code/c5_40/supplementary_geometry/local_cap_completion/exact_cp_saturation_operators.py"
+    },
+    {
+      "display": "exact_izumi_g0.json",
+      "path": "supplements/rank6/merged/code/c5_40/exact_construction/exact_izumi_g0.json"
+    },
+    {
+      "display": "exact_izumi_mode_indices.json",
+      "path": "supplements/rank6/merged/code/c5_40/exact_construction/exact_izumi_mode_indices.json"
+    },
+    {
+      "display": "exact_izumi_orbits.py",
+      "path": "supplements/rank6/merged/code/c5_40/exact_construction/exact_izumi_orbits.py"
+    },
+    {
+      "display": "exact_izumi_tensor.py",
+      "path": "supplements/rank6/merged/code/c5_40/exact_construction/exact_izumi_tensor.py"
+    },
+    {
+      "display": "exact_izumi_tensor.json",
+      "path": "supplements/rank6/merged/code/c5_40/exact_construction/exact_izumi_tensor.json"
+    },
+    {
+      "display": "exact_izumi_orbits.py",
+      "path": "supplements/rank6/merged/code/c5_40/exact_construction/exact_izumi_orbits.py"
+    },
+    {
+      "display": "verify_exact_izumi_crt.py",
+      "path": "supplements/rank6/merged/code/c5_40/exact_construction/verify_exact_izumi_crt.py"
+    }
+  ],
+  "single_self_contained_tex": true,
+  "sha256": "4ca41ad1b321bbc1ce6fd752534df9eff186c35d93e1e00521a3e883cf80d640"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "old": "Pairing the row difference with its dual gives $g+h$ by orthogonality.",
+    "new": "The identity of this local factor has integral coefficient trace,\nso $1/g+1/h\\in\\mathbb Z_p$. Since $v_p(g)=v_p(h)=v$, this is\nequivalent to $p^{2v}\\mid g+h$.",
+    "reason": "Replace an opaque row-pairing sentence by the direct local trace calculation. This proves the stated divisibility using only the already established local block and equal valuations."
+  },
+  {
+    "old": "Since $\\dim Y_i=\\dim_{\\mathcal S}FY_i$, the dimension-character\nfield in Proposition~\\ref{prop:quadratic-full-character} contains\n$E/\\dim Y_i$.",
+    "new": "Each $FY_i$ is an object of the original sphericalization\n$\\mathcal S$. Its simple spherical dimensions belong to $K$ by\nProposition~\\ref{prop:quadratic-full-character}, so\n$\\dim Y_i=\\dim_{\\mathcal S}(FY_i)\\in K$. Since\n$a=E/\\dim Y_1$ and $b=E/\\dim Y_2$, both new codegrees lie in $K$.",
+    "reason": "Make the Morita endgame field inclusion explicit. The proposition is applied to the original rank-six category and its sphericalization, not to the rank-twelve Morita dual, avoiding an apparent circular use of rank-six results."
+  },
+  {
+    "old": "\\emph{Finite calculations.} Each computation links to its code or\ncertificate.",
+    "new": "\\emph{Finite calculations.} The proof of sphericality is\ncomputer-assisted: the categorical reductions below are combined with\nfinite exact arithmetic and outward-rounded interval certificates.\nEach computation links to its code or certificate.",
+    "reason": "State the actual proof scope. The published theorem uses indispensable finite gates; only its categorical reductions are computer-free. Parent may incorporate this sentence into the rewritten book introduction rather than retain the source introduction verbatim."
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "registry": "grothendieck-ring-classification/supplements/rank6/merged/code/rank6_models.json",
+  "registry_sha256": "86749801188b0462ef3e9499d4283e078d9848a967c82c4b08d90d93241b8525",
+  "records": 61,
+  "checks": [
+    {
+      "script": "classification/verify_model_table.py",
+      "exit_code": 0,
+      "sha256": "0dc8ee67433c9644646af25512c91931dd8af4846c840024a821de2efd5b6c04",
+      "log": "merge_round13/audit/staged_verify_model_table.log",
+      "output": "All 61 distinct based rings and displayed dimensions verified, including 24 with a non-self-dual simple.\nRealized counts by global dimension degree: [(1, 21), (2, 27), (3, 4), (4, 7), (6, 2)]\n"
+    },
+    {
+      "script": "classification/verify_rank_three_models.py",
+      "exit_code": 0,
+      "sha256": "512e864f05aeeeb50c5090ccecd8ab189a1249ece9836c6e76444c215959cac7",
+      "log": "merge_round13/audit/staged_verify_rank_three_models.log",
+      "output": "All 610 triples tested. Exactly 27 distinct ambient rings.\n"
+    },
+    {
+      "script": "classification/verify_integral_simples.py",
+      "exit_code": 0,
+      "sha256": "22fcd544c0030db42a7e7d5b02797c53b3d455e21096d8ad7ddceadf67e85612",
+      "log": "merge_round13/audit/staged_verify_integral_simples.log",
+      "output": "16 integral-simple rings; 27 realized rational-power rings; 12 with a rank-four subcategory.\nRadical squares: [1, 2, 4, 5, 8, 9, 16, 25, 36, 49, 64]\n"
+    },
+    {
+      "script": "classification/verify_two_selfdual.py",
+      "exit_code": 0,
+      "sha256": "0e2ed3c1555590571f0fea59f3f85595c0bfc0d358a930d1e82c6845776b793f",
+      "log": "merge_round13/audit/staged_verify_two_selfdual.log",
+      "output": "Two oriented Gram forms, five original census entries, and six realized two-self-dual rings including C5+40.\nSix fixed-action rings and six rings with cyclic group of four invertibles.\n"
+    },
+    {
+      "script": "classification/verify_dimension_counts.py",
+      "exit_code": 0,
+      "sha256": "1224ce09acb3151e9c53de14c319fa9a7797ad3ee56617e024000785ce999fb1",
+      "log": "merge_round13/audit/staged_verify_dimension_counts.log",
+      "output": "215 54 1 R6_6_345\n270 55 1 R6_6_1764\n303 55 1 R6_6_1764\n"
+    },
+    {
+      "script": "classification/verify_self_dual_quadratic.py",
+      "exit_code": 0,
+      "sha256": "28eb6f3bd72c1b3036d5d43c525b12d38dac804a81f108f1a6a24c22bc0342d7",
+      "log": "merge_round13/audit/staged_verify_self_dual_quadratic.log",
+      "output": "10 rational and 16 quadratic self-dual rings; quadratic maxima attained by R6_6_1764.\n"
+    }
+  ],
+  "all_passed": true
+}

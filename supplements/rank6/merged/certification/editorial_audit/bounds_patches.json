@@ -1,0 +1,82 @@
+[
+  {
+    "old": " n=qq'=(\\tau^2-\\delta^2/c)/4,quad",
+    "new": " n=qq'=(\\tau^2-\\delta^2/c)/4,\\quad",
+    "reason": "Restore missing TeX command backslash in the central reciprocal norm identity."
+  },
+  {
+    "old": "      -2(e_0)_i(e_0)_l,qquad i,l\\in J.",
+    "new": "      -2(e_0)_i(e_0)_l,\\qquad i,l\\in J.",
+    "reason": "Restore missing TeX command backslash in the projected Gram target."
+  },
+  {
+    "old": "      \\sum_Z \\theta_Z\\delta_Z S_{H_i,Z}=0,qquad",
+    "new": "      \\sum_Z \\theta_Z\\delta_Z S_{H_i,Z}=0,\\qquad",
+    "reason": "Restore missing TeX command backslash in the mixed modular moment identity."
+  },
+  {
+    "old": "Among the $57$ modeled tensors precisely the discriminants",
+    "new": "Among the $61$ realized tensors precisely the discriminants",
+    "reason": "Update obsolete realized-model count after R''(4), both quartic rings, and C5+40 are realized; the listed field discriminants are unchanged."
+  },
+  {
+    "old": "5 & $\\mathrm{Fib}\\boxtimes\\mathrm{Vec}_{C_3}$ & \\texttt{R6\\_1\\_11} & 9\\\\",
+    "new": "5 & $\\mathrm{Fib}\\boxtimes\\mathrm{Vec}_{C_3}$ & \\texttt{R6\\_1\\_11} & 10\\\\",
+    "reason": "The table explicitly counts realized quadratic rings through D=1650. Add the now realized C5+40: golden field count is ten, not nine."
+  },
+  {
+    "old": "8 & Diagonal-fermion quotient of $\\mathrm{Ising}\\boxtimes\\mathrm{PSU}(2)_6$ & \\texttt{R6\\_2\\_94} & 1\\\\",
+    "new": "8 & Diagonal-fermion quotient of $\\mathrm{Ising}\\boxtimes\\mathrm{PSU}(2)_6$ & \\texttt{R6\\_2\\_94} & 2\\\\",
+    "reason": "The same table omitted the realized dual-pair ring R'(4). Field-discriminant-eight count is two. Together with the golden correction this makes the total27."
+  },
+  {
+    "old": "At discriminant $12$ the $(3,3,b,N)$ escape with $N>b$ is also\nclosed, apart from the bounded $(3,3,5,15)$. The nonmultiples of\nthree follow from Proposition~\\ref{prop:r5-two-three-rigid} and the\ncoprime twist test. Among the remaining $b\\le23$, the general\nfour-cycle calculation in Proposition~\\ref{prop:r5-13-new-prefix}\ndisposes of $6,9,12,18$. For $b=21$ its equation\n$3z^2+v^2+w^2=18$ forces $z=0$ and $|v|=|w|=3$. Thus its rational\nrow has residue distinct from both three-rows, whose $z$-coordinates\nare $\\pm1$. The resulting three distinct local factors each need\nanother branch; only the $N$-axis and the ramified quadratic branch\nare left.\n\nAt $b=15$ use the notation and the two-row matrix test of\nProposition~\\ref{prop:r5-13-new-prefix}. As there, $G\\equiv A$\nand $d_4=-e(1+z_0 y)$ prevents reduction of the ramified dimension\ncharacter to $A$. If $3\\mid N$ the formula for its squared norm again\nforces $H\\equiv B$, and $3F(A)$ puts the trace vector $P$ in the\nspan of $A,B$ modulo three. Since $P$ reduces to twice a character,\nlinear independence of distinct characters forces $P\\equiv2B$.\nThe same two-row matrix contradiction applies. If $3\\nmid N$, the\n$N$-axis splits off: hence $B$ must coincide with the dimension\nresidue, and $P\\equiv2B$ again. The two entries denoted $l,n$ in\nthat matrix test vanish by coprimality. Its same two congruences\nand three positive semidefiniteness conditions leave only a matrix\nwith $l=1$, a contradiction.\n\n\n",
+    "new": "At discriminant $12$, every remaining two-three profile above the\nquadratic window is excluded uniformly. Indeed\nTheorem~\\ref{thm:r5-quadratic-positive} supplies the positive Galois\nnormalization for $D>1650$, and\nProposition~\\ref{prop:r5-two-three-global} excludes the four-cycle\ncase; the triangle case has already been classified by its three\ninvertibles. This applies to all last denominators, including\ncoincident endpoints. The positivity argument depends on the earlier\nquadratic window and the two-pair classification, not on the present\none-pair discriminant-twelve analysis.\n\n\n",
+    "reason": "Remove genuinely obsolete proof text referring to a removed detailed proof of prop:r5-13-new-prefix and undefined G,A,d4,e,z0,y,l,n. Replace by the existing stronger uniform theorem; checked dependency is noncircular."
+  },
+  {
+    "old": "\\cite[Remark~2]{FRSparity}",
+    "new": "\\cite[Remark, item~2]{FRSparity}",
+    "reason": "Primary source math/0110257 has one Remark with numbered items; item2 explicitly allows the unbraided palindromic tensor case used here."
+  },
+  {
+    "old": "In the census through multiplicity nine, none of the $57$ modeled and two undecided tensors has the specified $m=540$ Perron polynomial.",
+    "new": "In the census through multiplicity nine, none of the $59$ retained tensors has the specified $m=540$ Perron polynomial.",
+    "reason": "The two formerly undecided census entries are now realized. Their former status is immaterial to the determinant obstruction; retain the precise59-tensor test."
+  },
+  {
+    "old": "Comparing the $57$ census models and the three additional tensors gives the maximum claimed. The comparison with the two originally unmodeled census entries is in",
+    "new": "Comparing the $59$ realized census rings and the half-$E_6$ extension gives the maximum claimed. The exact comparison of the census entries is in",
+    "reason": "Simplify obsolete discovery-era status in the D≤600 proof without changing the tested tensor list."
+  },
+  {
+    "old": "\\nolinkurl{classification/verify_round_bounds.py}; the third has the same dimension as the second.",
+    "new": "\\nolinkurl{classification/verify_round_bounds.py}; the two quartic extensions have the same global dimension.",
+    "reason": "Name the two quartic extensions explicitly after removing discovery-era enumeration; the old third/second antecedents no longer apply."
+  },
+  {
+    "old": "The multiplicity-nine census of \\cite{palatlas} leaves $59$ possible based rings.",
+    "new": "The multiplicity-nine census of \\cite{palatlas} leaves $59$ realized based rings.",
+    "reason": "Update possible versus realized after the formerly unresolved census models have constructions."
+  },
+  {
+    "old": "Only finitely many based Grothendieck rings of complex rank-six fusion categories have all simples self-dual. When $[\\mathbb Q(D):\\mathbb Q]\\le2$, there are exactly $26$ such rings.",
+    "new": "Exactly $37$ based Grothendieck rings of complex rank-six fusion categories have all simples self-dual. When $[\\mathbb Q(D):\\mathbb Q]\\le2$, there are exactly $26$ such rings.",
+    "reason": "Full classification and Round12 exact census counts give61−24=37 self-dual rings. Replace obsolete finiteness-only frontier wording by the exact consequence."
+  },
+  {
+    "old": "The complete calculation is in \\nolinkurl{classification/verify_self_dual_quadratic.py}. In higher degrees use Theorems~\\ref{thm:global-degree-finiteness} and~\\ref{thm:class-sextic-finite} and the exclusion of degree five.",
+    "new": "The quadratic calculation is in \\nolinkurl{classification/verify_self_dual_quadratic.py}. The full count follows by applying the same duality test to all $61$ tensors: $24$ have at least one non-self-dual simple and the remaining $37$ are self-dual, as recorded in \\nolinkurl{Round_12_Classification_Counts.json}.",
+    "reason": "Use the completed classification and exact full-census duality count instead of the now weaker higher-degree finiteness argument."
+  },
+  {
+    "old": " &(4,5,b,N),\\quad b\\in\\{5,8,9\\},.",
+    "new": " &(4,5,b,N),\\quad b\\in\\{5,8,9\\}.",
+    "reason": "Remove duplicate punctuation from the golden escaped-prefix ledger."
+  },
+  {
+    "old": "Exactly three rings occur: the dual even part of Izumi's $3^{C_4}$ subfactor, \\texttt{R6\\_2\\_98}, and the near-group rings $C_5+5$ and $C_5+40$.",
+    "new": "Exactly three rings occur: the dual even part of Izumi's $3^{C_4}$ subfactor (\\texttt{R6\\_2\\_98}), and the near-group rings $C_5+5$ and $C_5+40$.",
+    "reason": "Make the census identifier an unambiguous appositive, so the exactly-three classification cannot be misread as listing four rings."
+  }
+]

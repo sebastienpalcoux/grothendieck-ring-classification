@@ -1,0 +1,80 @@
+[
+  {
+    "path": "classification/verify_rank_three_models.py",
+    "old": "\"\"\"Compare every rank-three fusion subring across all sixty modeled tensors.\"\"\"",
+    "new": "\"\"\"Compare every rank-three fusion subring across the complete model registry.\"\"\"",
+    "reason": "Avoid a frozen 60-model count after C5+40 is added."
+  },
+  {
+    "path": "classification/verify_rank_three_models.py",
+    "old": "    print('All 600 triples tested. Exactly 27 distinct ambient rings.')",
+    "new": "    print(f'All {10 * len(models)} triples tested. Exactly 27 distinct ambient rings.')",
+    "reason": "Report the actual number of tested model subsets; there are ten three-element unit-containing subsets per rank-six model."
+  },
+  {
+    "path": "classification/verify_integral_simples.py",
+    "old": "open_is = records[\"R6_8_1660\"]\nassert {d for d in open_is[\"squares\"] if d}=={1,2}\nassert open_is[\"mu\"]==8\nd_is = 144+96*sqrt(2)+80*sqrt(3)+56*sqrt(6)\n_, a, b, p = open_is[\"D\"]\nassert p.eval(d_is).expand()==0 and a<d_is<b and d_is>168",
+    "new": "ising_extension = records[\"R6_8_1660\"]\nassert {d for d in ising_extension[\"squares\"] if d}=={1,2}\nassert ising_extension[\"mu\"]==8\nd_is = 144+96*sqrt(2)+80*sqrt(3)+56*sqrt(6)\n_, a, b, p = ising_extension[\"D\"]\nassert p.eval(d_is).expand()==0 and a<d_is<b and d_is>168\n# The frozen census registry retains its original status partitions.\n# The Ising extension is realized by the construction in the manuscript.\ncomplete_radical = dict(radical, R6_8_1660=ising_extension)\nassert len(complete_radical)==27\nassert max(r[\"mu\"] for r in complete_radical.values())==8\nassert all(k==\"R6_8_1660\" or r[\"D\"][2]<a\n           for k,r in complete_radical.items())",
+    "reason": "Promote the separately verified Ising tensor to the established final rational-power classification and check the final count and sharp bounds without changing the frozen original census partitions."
+  },
+  {
+    "path": "classification/verify_integral_simples.py",
+    "old": "print(\"16 integral-simple rings; 26 realized rational-power rings, with only the Ising case open; 12 with a rank-four subcategory.\")",
+    "new": "print(\"16 integral-simple rings; 27 realized rational-power rings; 12 with a rank-four subcategory.\")",
+    "reason": "Remove the obsolete assertion that the realized Ising extension remains open."
+  },
+  {
+    "path": "classification/verify_model_table.py",
+    "old": "assert hi<600 and mu<=16",
+    "new": "assert hi<1650 and mu<=40",
+    "reason": "Verify the completed 61-ring model registry including C5+40; retain the 57-row original census as a separate historical dataset."
+  },
+  {
+    "path": "classification/verify_model_table.py",
+    "old": "assert len(keys)==60 and nonselfdual==23",
+    "new": "assert len(keys)==61 and nonselfdual==24",
+    "reason": "Verify the completed 61-ring model registry including C5+40; retain the 57-row original census as a separate historical dataset."
+  },
+  {
+    "path": "classification/verify_model_table.py",
+    "old": "assert counts=={1:21,2:26,3:4,4:7,6:2}",
+    "new": "assert counts=={1:21,2:27,3:4,4:7,6:2}",
+    "reason": "Verify the completed 61-ring model registry including C5+40; retain the 57-row original census as a separate historical dataset."
+  },
+  {
+    "path": "classification/verify_model_table.py",
+    "old": "assert multiplicities=={1:21,2:22,3:3,4:6,5:1,6:3,7:2,8:1,16:1}",
+    "new": "assert multiplicities=={1:21,2:22,3:3,4:6,5:1,6:3,7:2,8:1,16:1,40:1}",
+    "reason": "Verify the completed 61-ring model registry including C5+40; retain the 57-row original census as a separate historical dataset."
+  },
+  {
+    "path": "classification/verify_model_table.py",
+    "old": "print('All 60 distinct based rings and displayed dimensions verified, including 23 with a non-self-dual simple.')",
+    "new": "print('All 61 distinct based rings and displayed dimensions verified, including 24 with a non-self-dual simple.')",
+    "reason": "Verify the completed 61-ring model registry including C5+40; retain the 57-row original census as a separate historical dataset."
+  },
+  {
+    "path": "classification/verify_two_selfdual.py",
+    "old": "\"\"\"Check the finite Gram forms and the five two-self-dual census entries.\"\"\"",
+    "new": "\"\"\"Check finite Gram forms, the original five census entries, and all six realized two-self-dual rings.\"\"\"",
+    "reason": "Distinguish the frozen five-row census subset from the completed six-ring theorem including C5+40."
+  },
+  {
+    "path": "classification/verify_two_selfdual.py",
+    "old": "print('Two oriented Gram forms and five realized entries.')",
+    "new": "models=json.loads((Path(__file__).resolve().parents[1]/'rank6_models.json').read_text())['rings']\ncomplete_two={r['atlas_id'] for r in models\n              if sum(bool(r['N'][i][i][0]) for i in range(6))==2}\nassert complete_two=={\n    'R6_1_1','R6_1_6','R6_1_7','R6_1_11','R6_5_17','C5+40'}\nassert max(r['maximum_multiplicity'] for r in models\n           if r['atlas_id'] in complete_two)==40\nprint('Two oriented Gram forms, five original census entries, and six realized two-self-dual rings including C5+40.')",
+    "reason": "Extend the statistical check to the current 61-model registry, preserving all existing historical census assertions."
+  },
+  {
+    "path": "classification/verify_dimension_counts.py",
+    "old": "\"\"\"Compare the Perron roots of the Casimir on the 57 models and both open tensors.\"\"\"",
+    "new": "\"\"\"Compare Casimir Perron roots on the 57 original models and both later-realized atlas tensors.\"\"\"",
+    "reason": "The atlas status partitions are historical; neither extra tensor remains open."
+  },
+  {
+    "path": "classification/verify_model_table.py",
+    "old": "        assert hi<1650 and mu<=40\n        key=canonical(tensor)",
+    "new": "        assert hi<1650 and mu<=40\n        if r['atlas_id']=='C5+40':\n            variable=pol.gens[0]\n            assert pol.as_expr()==((variable-5)**4*(variable**2-1620*variable+8100)).expand()\n            assert lo>600 and mu==40\n        else:\n            assert hi<600 and mu<=16\n        key=canonical(tensor)",
+    "reason": "Verify the exact C5+40 Casimir polynomial and preserve the stronger bounds on the other sixty rings; this certifies the unique dimension/multiplicity maximum rather than merely enlarging the allowed range."
+  }
+]

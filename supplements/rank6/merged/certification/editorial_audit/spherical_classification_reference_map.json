@@ -1,0 +1,11 @@
+{
+  "numbered_replacements": {
+    "\\cite[Theorem~1.1]{pal6}": "Theorem~\\ref{sph:thm:universal}",
+    "\\cite[Lemma~2.1]{pal6}": "Lemma~\\ref{sph:lem:central-witness}",
+    "\\cite[Theorem~3.1]{pal6}": "Theorem~\\ref{sph:thm:odd-degree-descent}",
+    "\\cite[Lemma~2.8]{pal6}": "Lemma~\\ref{sph:lem:odd-field-equality}",
+    "\\cite[Lemmas~2.1 and~2.8]{pal6}": "(Lemmas~\\ref{sph:lem:central-witness} and~\\ref{sph:lem:odd-field-equality})"
+  },
+  "unnumbered_citations": "Replace unnumbered proof dependencies on pal6 by the internal sphericality theorem sph:thm:universal. Retain pal6 only as historical provenance if desired. Check grammar around each replacement.",
+  "shared_preliminaries": "Spherical source Section 2 is suitable for the shared preliminary chapter. Retain its proofs. Later classification references to its lemmas become the internal references above."
+}

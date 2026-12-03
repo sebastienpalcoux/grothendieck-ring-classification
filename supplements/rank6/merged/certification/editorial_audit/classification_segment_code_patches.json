@@ -1,0 +1,26 @@
+[
+  {
+    "path": "classification/verify_rank_three_models.py",
+    "old": "\"\"\"Compare every rank-three fusion subring across all sixty modeled tensors.\"\"\"",
+    "new": "\"\"\"Compare every rank-three fusion subring across the complete model registry.\"\"\"",
+    "reason": "Avoid a frozen 60-model count after C5+40 is added."
+  },
+  {
+    "path": "classification/verify_rank_three_models.py",
+    "old": "    print('All 600 triples tested. Exactly 27 distinct ambient rings.')",
+    "new": "    print(f'All {10 * len(models)} triples tested. Exactly 27 distinct ambient rings.')",
+    "reason": "Report the actual number of tested model subsets; there are ten three-element unit-containing subsets per rank-six model."
+  },
+  {
+    "path": "classification/verify_integral_simples.py",
+    "old": "open_is = records[\"R6_8_1660\"]\nassert {d for d in open_is[\"squares\"] if d}=={1,2}\nassert open_is[\"mu\"]==8\nd_is = 144+96*sqrt(2)+80*sqrt(3)+56*sqrt(6)\n_, a, b, p = open_is[\"D\"]\nassert p.eval(d_is).expand()==0 and a<d_is<b and d_is>168",
+    "new": "ising_extension = records[\"R6_8_1660\"]\nassert {d for d in ising_extension[\"squares\"] if d}=={1,2}\nassert ising_extension[\"mu\"]==8\nd_is = 144+96*sqrt(2)+80*sqrt(3)+56*sqrt(6)\n_, a, b, p = ising_extension[\"D\"]\nassert p.eval(d_is).expand()==0 and a<d_is<b and d_is>168\n# The frozen census registry retains its original status partitions.\n# The Ising extension is realized by the construction in the manuscript.\ncomplete_radical = dict(radical, R6_8_1660=ising_extension)\nassert len(complete_radical)==27\nassert max(r[\"mu\"] for r in complete_radical.values())==8\nassert all(k==\"R6_8_1660\" or r[\"D\"][2]<a\n           for k,r in complete_radical.items())",
+    "reason": "Promote the separately verified Ising tensor to the established final rational-power classification and check the final count and sharp bounds without changing the frozen original census partitions."
+  },
+  {
+    "path": "classification/verify_integral_simples.py",
+    "old": "print(\"16 integral-simple rings; 26 realized rational-power rings, with only the Ising case open; 12 with a rank-four subcategory.\")",
+    "new": "print(\"16 integral-simple rings; 27 realized rational-power rings; 12 with a rank-four subcategory.\")",
+    "reason": "Remove the obsolete assertion that the realized Ising extension remains open."
+  }
+]

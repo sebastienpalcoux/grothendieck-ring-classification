@@ -1,0 +1,107 @@
+[
+  {
+    "old": "The Galois reduction above supplies the positive spherical structure needed for the ring argument in our setting.",
+    "new": "The following dimension-block argument proves the multiplicity exclusion in the positive spherical setting.",
+    "reason": "Clarify scope: a unitary classification is not automatically applicable merely from a positive spherical structure; the manuscript supplies its own dimension-block exclusion."
+  },
+  {
+    "old": "The spherical dimension character has nonzero values on both \\(u,v\\).\nIts restriction to the subcategory is a simultaneous eigencharacter",
+    "new": "For the conductor estimate assume \\(K\\ne F\\); the case \\(K=F\\)\nalready has fixed field. The spherical dimension character has nonzero\nvalues on both \\(u,v\\). Its restriction to the subcategory is a simultaneous eigencharacter",
+    "reason": "Make the irreducibility/Galois-normalization argument explicitly conditional on the quadratic field case. Split cases occur, for example Fibonacci times Rep(S3); the later S-unit argument includes them without this normalization."
+  },
+  {
+    "old": "In the conductor-twenty-four row only $k=1$ remains possible.\nEvery categorification there has Frobenius--Schur exponent $48$.",
+    "new": "In the conductor-twenty-four row only $k=1$ occurs, realized in\nTheorem~\\ref{thm:r9-ising-bridge}. Every categorification there has\nFrobenius--Schur exponent $48$.",
+    "reason": "Update the theorem to the proved realization while retaining its sharp exclusion statement."
+  },
+  {
+    "old": "precisely the realized table $\\mathrm{R6\\_4\\_91}$ and the open\ntable $\\mathrm{R6\\_8\\_1660}$ in the respective fields.",
+    "new": "precisely the table $\\mathrm{R6\\_4\\_91}$ and the table\n$\\mathrm{R6\\_8\\_1660}$ in the respective fields. The former has the\nmodel stated above, and the latter is realized in\nTheorem~\\ref{thm:r9-ising-bridge}.",
+    "reason": "Remove obsolete open status now contradicted by the later categorical construction."
+  },
+  {
+    "old": "t^2=\\kappa+Pt,qquad",
+    "new": "t^2=\\kappa+Pt,\\qquad",
+    "reason": "Repair a missing TeX command backslash in the relative-center multiplication law."
+  },
+  {
+    "old": "Every spherical categorification of this candidate has Frobenius--Schur exponent $48$.",
+    "new": "Every spherical categorification of this ring has Frobenius--Schur exponent $48$.",
+    "reason": "The immediately preceding sentence already states the proved realization."
+  },
+  {
+    "old": "the displayed conductor-twenty-four candidate are the two remaining rows",
+    "new": "the displayed conductor-twenty-four ring are the two remaining rows",
+    "reason": "Remove obsolete candidate language for a categorified ring."
+  },
+  {
+    "old": "Suppose the remaining ring $\\mathrm{R6\\_8\\_1660}$ has a spherical categorification $\\mathcal C$.",
+    "new": "Let $\\mathcal C$ be a spherical categorification of the ring $\\mathrm{R6\\_8\\_1660}$.",
+    "reason": "State the universal property directly for the already realized ring."
+  },
+  {
+    "old": "\\subsection{A conductor-$48$ modular datum for the remaining Ising ring}",
+    "new": "\\subsection{A conductor-$48$ modular datum for the multiplicity-eight Ising ring}",
+    "reason": "Replace a historical unresolved-case heading with the mathematical identification."
+  },
+  {
+    "old": "The datum gives a concrete target for a categorical construction. Such a construction still requires a tensor category and a Lagrangian algebra realizing the displayed vacuum vector. The existence of a nonnegative ring map and a rank-one modular invariant alone leaves these questions open.",
+    "new": "The modular identities and branching vector above are necessary categorical data. Theorem~\\ref{thm:r9-ising-bridge} supplies a unitary realization through the Morita partner constructed in Theorem~\\ref{thm:r9-half-realized}. Its center realizes this datum by Theorem~\\ref{thm:ising-genus-one-unique}, and its canonical Lagrangian algebra realizes the displayed vacuum vector.",
+    "reason": "Remove an explicit obsolete claim that existence remains open. Keep the independent modular-data certificate and distinguish it from the later categorical existence theorem."
+  },
+  {
+    "old": "The rank-$40$ datum gives a second rank-six arithmetic candidate with the same global dimension and larger multiplication coefficients.",
+    "new": "The rank-$40$ datum gives a second rank-six ring with the same global dimension and larger multiplication coefficients. Theorem~\\ref{thm:r9-half-realized} realizes this ring, and Theorem~\\ref{thm:r9-ising-bridge} relates the two realizations by Morita equivalence.",
+    "reason": "Connect the boundary classification to both completed constructions."
+  },
+  {
+    "old": "The multiplicity-$16$ candidate lies beyond",
+    "new": "The multiplicity-$16$ ring lies beyond",
+    "reason": "Update the status of the constructed half-E6 extension."
+  },
+  {
+    "old": "parameters, both realized by Deligne products. The propositions\nleave the general nonconstant parameter unresolved.",
+    "new": "parameters, both realized by Deligne products. The nonconstant\nparameters are excluded in Theorem~\\ref{thm:cubic-complete}; the\nfollowing two results isolate the field and conductor restrictions\nused in that proof.",
+    "reason": "Replace an obsolete unresolved claim by a precise roadmap to the complete exclusion."
+  },
+  {
+    "old": "Suppose $P$ is nonconstant and $L=K(\\sqrt{k})$ is sextic with $k$\na positive squarefree integer. The dimension character embeds\n$R_P\\otimes\\Q$ in $L$, since it surjects onto a six-dimensional\nfield. Thus every scalar character is conjugate to the dimension\ncharacter. In particular, transporting a spherical realization\nalong a field automorphism gives a spherical category whose\ncategorical dimensions equal the positive dimensions. Set\n$D=D_A(1+u^2)$ in this realization, where $u=\\FPdim(x)>1$.\n\nThe number $D$ generates $L$. Indeed every Galois conjugate of a\nsimple dimension $d_i$ has absolute value at most $d_i$, by the\nspectral radius bound on its fusion matrix. All conjugates here\nare real. Thus $\\sigma(D)=D$ forces $|\\sigma(d_i)|=d_i$ for every\n$i$. The two other conjugates of $y$ have absolute value strictly\nsmaller than $y$, so $\\sigma$ fixes $K$. The nontrivial element\n$\\tau$ of $\\operatorname{Gal}(L/K)$ sends $u$ to $-u^{-1}$,\nwhich has smaller absolute value. This proves the claim.\n\n",
+    "new": "Suppose $P$ is nonconstant and $L=K(\\sqrt{k})$ is sextic with $k$\na positive squarefree integer. As checked in\nTheorem~\\ref{thm:cubic-fixed-field}, the base ring satisfies the\nhypotheses of Theorem~\\ref{thm:fieldbase}. Its proof shows that the\nsix characters form one Galois orbit and that $\\Q(D)=L$, where\n$D=D_A(1+u^2)$ and $u=\\FPdim(x)>1$. We may therefore work in the\npositive spherical Galois realization.\n\n",
+    "reason": "Remove a genuine repetition of the positive-character and dimension-field-generation proof already established in the general quadratic-extension theorem; retain the sharper cubic conductor argument."
+  },
+  {
+    "old": "q_Z+h(q_Z)=d_b/D_A,qquad",
+    "new": "q_Z+h(q_Z)=d_b/D_A,\\qquad",
+    "reason": "Repair a missing TeX command backslash in the cubic relative-center trace formula."
+  },
+  {
+    "old": "A nonpointed factor embeds braidedly into the center. Each possible nonpointed nondegenerate image in Proposition~\\ref{prop:r8-klein-central-sources} contains",
+    "new": "A nonpointed factor embeds braidedly into the center. A central simple whose forgetful image is pointed is invertible, by Proposition~\\ref{prop:klein-central-types}. Thus the image of the factor contains an exterior simple of the target, which generates the target, and the induced central functor is dominant. Each possible nonpointed nondegenerate image in Proposition~\\ref{prop:r8-klein-central-sources} contains",
+    "reason": "Supply the missing dominance justification before applying the list of dominant central-source images to an individual nonpointed affine factor."
+  },
+  {
+    "old": "A unitary realization of the quartic half-$E_6$ ring admits a connected\nseparable algebra on $A=1\\oplus y\\oplus\\rho y$.",
+    "new": "There exists a unitary realization of the quartic half-$E_6$ ring\nadmitting a connected separable algebra on $A=1\\oplus y\\oplus\\rho y$.",
+    "reason": "State the existential conclusion actually proved by the explicit chosen WZW/Lagrangian realization, without suggesting a claim about every unitary realization."
+  },
+  {
+    "old": "Natale's theorem implies that $\\mathcal B$ is group-theoretical \\cite{nataleSmall}.",
+    "new": "Natale's theorem implies that $\\mathcal B$ is group-theoretical \\cite[Theorem~6.3]{nataleSmall}.",
+    "reason": "Replace a general paper citation with the exact primary theorem: every semisimple Hopf algebra of dimension below 36 is group-theoretical."
+  },
+  {
+    "old": "Every nonunit simple $V$ of $\\mathcal D$ generates $\\mathcal D$\nalready in $V^4$. Indeed $V^2$ contains an edge simple, and the\nsquare of either edge contains all eighteen labels, by\nProposition~\\ref{prop:near40data}.",
+    "new": "Every nonunit simple $V$ of $\\mathcal D$ generates $\\mathcal D$\nalready in $V^4$, by the explicit tensor calculation in\nSection~\\ref{subsec:r11-simple}.",
+    "reason": "Consolidate the duplicated fusion-simplicity calculation while preserving the explicit coefficients in their dedicated section."
+  },
+  {
+    "old": "These sizes sum to $429$.  They are necessary fusion bookkeeping,\nwithout any assertion that compatible associators exist.",
+    "new": "These sizes sum to $429$. They record the fusion bookkeeping for\nthese recoupling blocks; the compatible associator is constructed in\nTheorem~\\ref{thm:r12-near40-realized}.",
+    "reason": "Remove obsolete open-ended construction language while retaining the independent bookkeeping result."
+  },
+  {
+    "old": "Let $R_{12}$ be the forced Tambara--Yamagami extension ring from\nRound~10, with distinguished basis\n$\\mathcal B_{12}=\\{g^i,x,s,t_i:i\\in\\mathbb Z/5\\}$.\nBesides the original near-group rules, its products are\n\\[\n\\begin{gathered}\ng^js=sg^j=s,\\quad s^2=\\sum_i g^i,\\quad\n g^jt_i=t_i g^{-j}=t_{i+j},\\\\\nsx=xs=\\sum_i t_i,\\quad st_i=t_is=x,\\quad\n t_it_j=g^{i-j}+8x,\\quad xt_i=t_ix=s+8\\sum_jt_j.\n\\end{gathered}\n\\]\n",
+    "new": "Let $R_{12}$ be the Tambara--Yamagami extension ring of\nProposition~\\ref{prop:r5-near-ty-extension}, with distinguished basis\n$\\mathcal B_{12}=\\{g^i,x,s,t_i:i\\in\\mathbb Z/5\\}$ and the\nmultiplication given there.\n",
+    "reason": "Remove a verbatim repetition of all rank-twelve multiplication rules. The rules remain in the manuscript at their construction, and the independent complete-positivity proof is retained."
+  }
+]

@@ -1,0 +1,115 @@
+
+python verify_near40.py
+Verified rank 18, S^2 = (ST)^3 = I, and all nonnegative integral fusion coefficients.
+Verified the forgetful ring homomorphism to R(C5,40).
+Matched B18-02829, its six restriction rows and its five local branching rows.
+The proposed Lagrangian branching vector is fixed by S and T.
+Checked 8370 cyclic-rotation eigenvalue multiplicities of rank 18.
+Checked 2790 cyclic-rotation eigenvalue multiplicities of rank 6.
+
+python verify_near_three_channels.py
+Verified rank 18, S^2 = (ST)^3 = I, and all nonnegative integral fusion coefficients.
+Verified the forgetful ring homomorphism to R(C5,40).
+Matched B18-02829, its six restriction rows and its five local branching rows.
+The proposed Lagrangian branching vector is fixed by S and T.
+Checked 8370 cyclic-rotation eigenvalue multiplicities of rank 18.
+Checked 2790 cyclic-rotation eigenvalue multiplicities of rank 6.
+Verified all 18 three-strand decompositions, positive invariant forms, the cubic rotation trace 3, and all 25 adjacent-projector trace identities.
+
+python forbidden_channel_frames.py
+Exact 15-channel half-twist and all forbidden fusion coefficients verified.
+Both cubic families: rational first-moment rank4; all traces=4/3.
+target, output, scalar compression, cross operator: [(6, 1, '2/3', '2/45'), (6, 2, '2/3', '2/45'), (6, 3, '2/3', '2/45'), (6, 5, '4/9', '4/81'), (12, 1, '2/3', '2/45'), (12, 2, '2/3', '2/45'), (12, 3, '2/3', '2/45'), (12, 5, '4/9', '4/81')]
+Frame angles: B/E large1/10, small2/5; V large1/4, small4/25.
+These are necessary channel identities, not a categorification certificate.
+
+python exact_charged_pencil.py
+Building exact charged pencil -10
+  charge 0
+  charge 1
+  charge 2
+  charge 3
+  charge 4
+  checking trace orientation
+Exact family -10 : rank2 pencil, latitude±1/sqrt5, opposite root orientation verified.
+Building exact charged pencil 10
+  charge 0
+  charge 1
+  charge 2
+  charge 3
+  charge 4
+  checking trace orientation
+Exact family 10 : rank2 pencil, latitude±1/sqrt5, opposite root orientation verified.
+The quaternionic Fourier3 model therefore realizes all five shared-frame conditions.
+This certificate does not assert compatibility between the two cubic families.
+
+python verify_shared_partition_scalar.py
+{
+  "passed": true,
+  "unwanted_branch_h_squared": "(-8+4sqrt(5))/3",
+  "charge_zero_required_value": "1",
+  "unwanted_branch_value": "(5+2sqrt(5))/3",
+  "scope": "Exact scalar contradiction for one shared-frame sign branch."
+}
+
+python exact_mixed_cap_system.py
+Exact rich/poor spectral projections and canonical latitude involution verified.
+Squared coefficient of the complete partition-weighted sum K = (9+4 sqrt(5))/9 > 0.
+The exact mixed-cap sum of squares therefore forces sin(2 theta_c)=0.
+Exact B/E spectral Gram matrices descended to Q(zeta30).
+Exact real rank:6; augmented rank:6; one free mixed parameter.
+h_E+ = h_E- = 2/9 - (1+sqrt5)/6 * (h_B-2/9).
+V00 = 2/9 + (5+2sqrt5)/27 * (h_B-2/9).
+V11 = 5/18 + (5-sqrt5)/27 * (h_B-2/9).
+The imaginary cross variable is zero; the real cross variable vanishes when h_B=2/9.
+
+python exact_mixed_endpoint_coefficient.py
+Exact rich/poor spectral projections and canonical latitude involution verified.
+Squared coefficient of the complete partition-weighted sum K = (9+4 sqrt(5))/9 > 0.
+The exact mixed-cap sum of squares therefore forces sin(2 theta_c)=0.
+
+python exact_endpoint_interference.py
+Exact rich/poor spectral projections and canonical latitude involution verified.
+Squared coefficient of the complete partition-weighted sum K = (9+4 sqrt(5))/9 > 0.
+The exact mixed-cap sum of squares therefore forces sin(2 theta_c)=0.
+Both independent endpoint quadrants have path norm sum1.
+Every nonzero charge reverses the normalized interference product exactly.
+Therefore all endpoint mixed overlaps satisfy h_k-2/9=-(h_0-2/9).
+
+python exact_qutrit_caps.py
+tau = 4/9 + -1/9 sqrt(5)
+off_diagonal_Gram = 14/243 + -5/243 sqrt(5)
+diagonal_Gram = 56/243 + -23/243 sqrt(5)
+centered_radius_squared = 35/243 + -5/81 sqrt(5)
+positive_definiteness_gap = -49/81 + 22/81 sqrt(5)
+All six centered R_j form a nonzero regular five-simplex in Sym_0(R^3).
+tau^2 > 6 radius^2: every R_j is strictly positive definite.
+
+python exact_qutrit_caps.py Q
+tau = 4/9 + -1/9 sqrt(5)
+off_diagonal_Gram = 14/243 + -5/243 sqrt(5)
+diagonal_Gram = 56/243 + -23/243 sqrt(5)
+centered_radius_squared = 35/243 + -5/81 sqrt(5)
+positive_definiteness_gap = -49/81 + 22/81 sqrt(5)
+All six centered R_j form a nonzero regular five-simplex in Sym_0(R^3).
+tau^2 > 6 radius^2: every R_j is strictly positive definite.
+
+python exact_real_six_three_planes.py
+Exact rank10/rank8 Naimark pair over Q(sqrt(5)) verified.
+Dimension 8 five-projector traces: -39/2048 + 45*sqrt(5)/2048 -45*sqrt(5)/2048 - 39/2048
+Dimension 10 five-projector traces: 39/6250 - 9*sqrt(5)/1250 39/6250 + 9*sqrt(5)/1250
+An odd label permutation changes an orthogonal-congruence invariant.
+
+python exact_real_v_frame_classification.py
+The two tetrahedron chiralities with edge sign -1 give exact rank10/rank8 projection pairs.
+Edge sign +1 has triangle trace 1293/512 instead of -3/8 and is excluded.
+Ordered five-projector traces: -39/2048 + 45*sqrt(5)/2048 -45*sqrt(5)/2048 - 39/2048
+Both ordered classes match the canonical model up to odd relabelling; there is one unordered class.
+
+python exact_cap_local_cubic.py
+Exact local four-space verified over Q(sqrt(5)).
+det = s^3 - (4/9)s(x^2+y^2+z^2) + (16/3)xyz.
+The projective cubic is smooth, hence irreducible over C.
+It is not left/right GL3-equivalent to scalar-plus-skew matrices.
+
+All 13 exact certificate stages passed in 120.6 seconds.

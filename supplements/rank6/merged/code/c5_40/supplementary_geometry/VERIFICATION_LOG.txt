@@ -1,0 +1,207 @@
+
+frames: python run_all.py
+Running python verify_near40.py
+Running python verify_near_three_channels.py
+Running python forbidden_channel_frames.py
+Running python exact_charged_pencil.py
+Running python verify_shared_partition_scalar.py
+Running python exact_mixed_cap_system.py
+Running python exact_mixed_endpoint_coefficient.py
+Running python exact_endpoint_interference.py
+Running python exact_qutrit_caps.py
+Running python exact_qutrit_caps.py Q
+Running python exact_real_six_three_planes.py
+Running python exact_real_v_frame_classification.py
+Running python exact_cap_local_cubic.py
+All 13 exact certificate stages passed in 120.6 seconds.
+
+affine_caps: python verify_affine_caps.py
+Real coefficient and field-conjugation checks exact.
+mean entries 840 elapsed 32.65582251548767
+normality exact 34.20367956161499
+partialtraces exact
+100vectorcap equations exact 38.70564579963684
+fivevertextraces exact 46.40659165382385
+Sp1^4 invariance exact 48.29222369194031
+allfive4x4capGrams exact 48.825419425964355
+Exact all-cap saturation functional: value4−8/d.
+Allfour crossedtrace radicals exact.
+VERIFIED: affine mean, fullcapGram saturation certificate, andcrossedtraces. 50.98596549034119
+
+cubic_structure: python exact_null_caps.py
+Linear phases: [368, 336, 368] partial-trace rank: 28 real affine dimension: 1780
+exact cap-zero orbit counts [288, 230, 288] real dimension 1382
+
+cubic_structure: python verify_harmonic_caps.py
+Linear phases: [368, 336, 368] partial-trace rank: 28 real affine dimension: 1780
+exact cap-zero orbit counts [288, 230, 288] real dimension 1382
+EXACT ROTATED CAP IDENTITIES PASS
+representation dimensions by partition {(4,): 40, (3, 1): 192, (2, 2): 270, (2, 1, 1): 720, (1, 1, 1, 1): 160}
+EXACT QUADRATIC KERNEL ANNIHILATES Sym^3 ON BOTH SIDES
+
+cubic_structure: python exact_cubic_patterns.py
+Linear phases: [368, 336, 368] partial-trace rank: 28 real affine dimension: 1780
+type 0 raw terms 1414416 monomials 114519 seconds 1.7350957420003397
+type 0 nonzero monomials 94076 unique patterns 860 seconds 2.179577352999331
+type 1 raw terms 1414416 monomials 114519 seconds 1.3671056879993557
+type 1 nonzero monomials 94044 unique patterns 1010 seconds 1.802655853000033
+type 2 raw terms 1414416 monomials 114519 seconds 1.2294764359994588
+type 2 nonzero monomials 94140 unique patterns 1020 seconds 1.633934210998632
+type 3 raw terms 1414416 monomials 114519 seconds 1.2383519039995008
+type 3 nonzero monomials 94044 unique patterns 1006 seconds 1.6607293029992434
+all unique patterns 1188
+
+cubic_structure: python verify_exact_seven.py
+group correlations seconds 0.7106405399990763
+precomputed 1188 patterns; max numerator 75000 seconds 1.1085060999994312
+certified contraction absolute-sum bound 2700000
+ALL EXACT COEFFICIENT IDENTITIES PASS 1188 seconds 1.1487068879996514
+type 0 exact rank>=7 mod 1801 zeta= 1272 witness pattern/pivot [(0, 0), (11, 1), (31, 2), (53, 3), (79, 4), (105, 7), (201, 8)]
+type 1 exact rank>=7 mod 1801 zeta= 1272 witness pattern/pivot [(0, 0), (11, 1), (31, 2), (57, 3), (91, 4), (125, 7), (245, 8)]
+type 2 exact rank>=7 mod 1801 zeta= 1272 witness pattern/pivot [(0, 0), (14, 1), (48, 2), (76, 3), (107, 4), (138, 7), (259, 8)]
+type 3 exact rank>=7 mod 1801 zeta= 1272 witness pattern/pivot [(0, 0), (14, 1), (48, 2), (74, 3), (103, 4), (132, 7), (245, 8)]
+EXACT REAL DIMENSION SEVEN FOR EACH TYPE
+type 0 exclusive-pattern rank 7 witness [(0, 0), (11, 1), (31, 2), (51, 3), (75, 4), (99, 7), (187, 8)]
+type 1 exclusive-pattern rank 7 witness [(0, 0), (11, 1), (31, 2), (53, 3), (83, 4), (113, 7), (217, 8)]
+type 2 exclusive-pattern rank 7 witness [(0, 0), (14, 1), (48, 2), (72, 3), (99, 4), (126, 7), (231, 8)]
+type 3 exclusive-pattern rank 7 witness [(0, 0), (14, 1), (48, 2), (72, 3), (99, 4), (126, 7), (231, 8)]
+EXACT COMBINED REAL DIMENSION TWENTY EIGHT
+
+cubic_targets: python verify_cubic_target_certificate.py
+PASS: all28 target identities, reality, S3 orbits, compact radicals, and zero-frequency sum are exact.
+Scope: targets derived from the certified affine mean; no categorification or pentagon solution is asserted.
+
+symmetry: python verify_icosahedral_quartics.py
+{
+  "group_order": 120,
+  "exact_products_checked": 14400,
+  "defining_characters_irreducible_and_inequivalent": true,
+  "complete_irreducible_character_degrees": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    6
+  ],
+  "complete_character_orthogonality_exact": true,
+  "quartic_invariant_dimensions_a_equals_0_through_4": [
+    2,
+    0,
+    1,
+    0,
+    2
+  ],
+  "mixed_invariant_dimensions_through_degree_four": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      4,
+      2
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      1,
+      3,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      1,
+      0
+    ],
+    [
+      4,
+      0,
+      2
+    ]
+  ],
+  "continuous_Sp1_or_Sp1_times_Sp1_dimensions": [
+    2,
+    0,
+    1,
+    0,
+    2
+  ],
+  "scope": "Supports solvability of the tensor automorphism group in the balanced gauge; does not exclude all categorifications."
+}
+
+further_checks: python verify_frame_triangle_spectra.py
+Scalar triangle characteristic polynomial: verified symbolically.
+Proper complement is invertible and has two simple roots: verified.
+Improper triangle characteristic polynomial is a square: verified.
+Complementarity forces cos(theta)=11/16 and trace(O)=3/8.
+Quaternion edge branch: epsilon=-1 only; both initial chiralities remain.
+
+further_checks: python exact_v8_anisotropy.py
+Exact nonzero anisotropy spectrum: 3/16 x8, 9/8 x17, 15/8 x5.
+Kernel on Sym(R8) has dimension6 and equals the span of the six projections.
+Uniform-overlap rank3 projection: anisotropy >=45/128.
+Unnormalized V18 compression version: anisotropy >=10/729.
+
+further_checks: python verify_cp_word_traces.py
+PASS: all CP-word trace tests are strictly positive, by exact short-word checks and a uniform bound for every length>=4.
+PASS: the exact uniform positive-word cone bound excludes isolation of a diagonal scalar corner.
+
+further_checks: python exact_negative_crossing.py
+Verified all linear monomial symmetries and the exact Gaussian R eigenvector.
+Integer tensor: squared norm24, twisted crossing−16.
+Therefore I2/||b||^4=−1/36 exactly; at ||b||=8, I2=−1024/9.
+
+All 12 stages passed in 194.6 seconds.

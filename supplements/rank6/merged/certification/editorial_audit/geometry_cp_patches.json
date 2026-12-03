@@ -1,0 +1,42 @@
+[
+  {
+    "old": "There is an exactly specified $\\operatorname{Sp}(1)^4$-invariant tensor\n$b^\\circ$ satisfying all the original affine cap equations such that,",
+    "new": "There is an exactly specified $\\operatorname{Sp}(1)^4$-invariant tensor\n$b^\\circ$ in the homogeneous Izumi tensor space satisfying all the original\naffine cap equations such that,",
+    "reason": "State explicitly the homogeneous linear-symmetry space in which the exact affine certificate is constructed."
+  },
+  {
+    "old": "Moreover every tensor $b$ satisfying those affine equations obeys the\nsingle real affine identity",
+    "new": "Moreover every homogeneous Izumi tensor $b$ satisfying those affine cap\nequations obeys the single real affine identity",
+    "reason": "The row witness is proved on the homogeneous Izumi affine space; it does not establish a claim for arbitrary tensors without the homogeneous linear relations."
+  },
+  {
+    "old": "an arbitrary affine tensor under this finite group preserves both its\nequations and its functional value.  The row identity therefore proves\n\\eqref{eq:r12-all-cap-functional} on the full affine tensor space,\nnot merely on invariant tensors.",
+    "new": "an arbitrary homogeneous Izumi tensor satisfying the affine cap equations\nunder this finite group preserves both its equations and its functional\nvalue.  The row identity therefore proves\n\\eqref{eq:r12-all-cap-functional} on the full homogeneous affine solution\nspace, not merely on its invariant tensors.",
+    "reason": "Match the averaging argument to its actual domain, the homogeneous tensor space used to construct the58-dimensional invariant space."
+  },
+  {
+    "old": "The proof fixes the affine part of every possible solution and removes\nthe numerical uncertainty from the earlier cap-saturation calculation.\nIt leaves the Gram and pentagon equations on $W$ to be solved or\ncontradicted.  It is therefore a reduction of the categorification\nproblem, not a resolution of it.",
+    "new": "The proof fixes the affine part of every balanced unitary solution and\nreduces the remaining Gram and pentagon equations to $W$.  The exact\nconstruction in Theorem~\\ref{thm:r12-near40-realized} supplies a solution\nto the full system; the saturation theorem describes constraints that\nevery solution in this branch must satisfy.",
+    "reason": "Remove genuinely obsolete open-problem language while retaining the distinction between a necessary reduction and the later full construction."
+  },
+  {
+    "old": "This subsection concerns the balanced \\emph{unitary} Izumi branch.  It\nspecifies a necessary subsystem of the pentagon equations; it does not\nassert that the subsystem, or the full pentagon system, has a solution.",
+    "new": "This subsection concerns the balanced \\emph{unitary} Izumi branch.  It\nspecifies a necessary subsystem of the pentagon equations, satisfied in\nparticular by the exact construction of\nTheorem~\\ref{thm:r12-near40-realized}.",
+    "reason": "Update the obsolete existence disclaimer without promoting the necessary cubic subsystem to a sufficient construction criterion."
+  },
+  {
+    "old": "These are necessary quartic identities.  A contradiction would require\nan additional bound valid under the full Gram and cap equations.\nIn particular, the exact linear Izumi symmetries alone do not imply\n$I_2\\geq0$; the separate twisted-crossing calculation gives an explicit\ncounterexample.  Thus the displayed targets are not, by themselves,\na nonexistence proof.",
+    "new": "These necessary quartic identities apply in particular to the exact\nconstruction of Theorem~\\ref{thm:r12-near40-realized}.  The linear Izumi\nsymmetries alone do not imply $I_2\\geq0$, as the twisted-crossing\ncalculation below shows.  A bound on this crossing for actual solutions\nmust therefore also use the Gram or affine cap equations.",
+    "reason": "Replace obsolete language about seeking a nonexistence contradiction by the lasting distinction between linear-symmetry constraints and full-solution identities."
+  },
+  {
+    "old": "This optional reformulation concerns actual tensors satisfying the\nbalanced unitary Izumi equations.",
+    "new": "This reformulation concerns actual tensors satisfying the\nbalanced unitary Izumi equations.",
+    "reason": "Remove a residual optional-work label from retained main-chapter mathematical exposition."
+  },
+  {
+    "old": "A contradiction would require further cap equations to impose an upper\nbound below this value; no such implication is assumed here.",
+    "new": "The estimate quantifies the failure of simultaneous mixed isoclinicity\nunder the stated uniform-trace hypothesis.",
+    "reason": "Remove an obsolete hypothetical nonexistence direction; the quantitative anisotropy theorem and its precise mixed-trace hypothesis remain intact."
+  }
+]

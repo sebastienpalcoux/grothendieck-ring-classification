@@ -1,0 +1,37 @@
+[
+  {
+    "old": "The verifier \\nolinkurl{classification/verify_rank_three_models.py} checks all $600$ three-element subsets containing the unit in the $60$ model tables other than $C_5+40$. The new near-group ring has no rank-three subring.",
+    "new": "The verifier \\nolinkurl{classification/verify_rank_three_models.py} checks all $610$ three-element subsets containing the unit in the $61$ model tables. The near-group ring $C_5+40$ has no rank-three subring.",
+    "reason": "Update the exhaustive model-registry check to the complete 61-ring classification. This patch assumes that the merged rank6_models.json includes C5+40; the supplied dynamic-count verifier was tested on that completed registry."
+  },
+  {
+    "old": "in the basis used in that corollary its\ndiagonal is",
+    "new": "in the basis used in that theorem its\ndiagonal is",
+    "reason": "Correct the cross-reference description: thm:r8-cubic-four-profiles is a theorem, not a corollary."
+  },
+  {
+    "old": "All three cutoffs exclude both atlas candidates.",
+    "new": "All three cutoffs exclude both quartic extensions.",
+    "reason": "Both previously provisional quartic tensors have now been realized; retain the valid cutoff statement while removing obsolete candidate status."
+  },
+  {
+    "old": "The only further quartic candidates in that window have\ncomplementary codegrees $4,4$.",
+    "new": "The two quartic extensions in that window have\ncomplementary codegrees $4,4$.",
+    "reason": "Replace obsolete provisional status by the established realization of the two quartic extensions."
+  },
+  {
+    "old": "For each of the $57$ realized tensors,\nrecord the covering relations among the resulting subsets.",
+    "new": "For each of the $57$ realized tensors in the original census,\nrecord the covering relations among the resulting subsets.",
+    "reason": "Clarify that 57 refers to the original census used for this finite lattice argument, not the total number of realized rank-six rings; the proof separately handles the four additional tensors."
+  },
+  {
+    "old": "The limit unit projection\nis a nondegenerate symmetric invariant form on the resulting\nassociative algebra. Its Frobenius coproduct divided by $\\dim A$\nsplits multiplication, as in Proposition~\\ref{prop:r9-half-partner-cubics}.\nThe algebra is connected. Equivalently, separability follows directly from the contraction in Lemma~\\ref{lem:r9-stable-algebra}. For the exact product, rescale its approximate diagonal $e$ so that $me=u$; connectedness makes this a scalar rescaling. Its centrality error is then less than $0.003$. Take the bimodule $V=\\ker(m:A^2\\to A)$, with outer actions of norm at most $32$. On a Hochschild one-cocycle $f:A\\to V$ put $hf=\\sum x\\cdot f(y)$ using this diagonal. Expanding the cocycle rule gives $\\|\\delta hf-f\\|\\le32(0.003)\\|f\\|$. Thus $\\delta h$ is invertible on the space of cocycles. Since $me=u$, the centrality defect $\\delta e$ is a $V$-valued cocycle. Choose $v:1\\to V$ with $\\delta v=\\delta e$; then $e-v$ is an exact separability diagonal. The resulting module category admits a unitary structure by \\cite[Corollary~3.8]{r9CGGH}, so its Morita dual also has a unitary model.",
+    "new": "The limit unit projection\nis a nondegenerate symmetric invariant form on the resulting\nassociative algebra. The algebra is connected, so it is rigid in the\nsense of \\cite[Definition~2.14]{r9CGGH}. By\n\\cite[Theorem~3.2]{r9CGGH} it is equivalent to a haploid Q-system;\nin particular, it is separable. Its module category admits a unitary\nstructure by \\cite[Corollary~3.8]{r9CGGH}, and its Morita dual\ntherefore has a unitary model.",
+    "reason": "Replace the duplicated separability-diagonal contraction by the exact established rigid-haploid-algebra theorem. The manuscript already proves connectedness, associativity and nondegeneracy of the unit projection, which are precisely Definition 2.14 and Theorem 3.2 of Carpi\u2013Gaudio\u2013Giorgetti\u2013Hillier. Theorem 3.2 and Corollary 3.8 were verified in the primary publisher text at DOI 10.1007/s00220-023-04722-9. The new construction, error bounds, coordinate table and stable-algebra lemma remain in full."
+  },
+  {
+    "old": "nondegenerately to the unit, so its algebra is separable as in\nProposition~\\ref{prop:r9-half-partner-cubics}.",
+    "new": "nondegenerately to the unit. The resulting connected rigid algebra\nis therefore separable by \\cite[Theorem~3.2]{r9CGGH}.",
+    "reason": "Use the same exact rigid-haploid-algebra theorem for the rank-eight construction, unifying its separability step with the preceding Ising construction."
+  }
+]

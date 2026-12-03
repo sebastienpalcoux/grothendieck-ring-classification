@@ -1,0 +1,42 @@
+Audit of the small Galois global-dimension route
+
+This route does not presently exclude C5+40.
+
+Let D+=810+360sqrt(5), D-=810-360sqrt(5). Their product is8100; D-=5.015528100075709. The formal codegrees are 5 with multiplicity4, D+, D-. The quotient D-/5=162-72sqrt(5)=1.003105620015142 is the dimension of a connected etale algebra corresponding to the pointed subcategory, not the global dimension of a known fusion category.
+
+
+Verified applicable results
+
+1. Victor Ostrik, *Remarks on global dimensions of fusion categories*, arXiv:1804.08761, Theorem3.1.1, Theorem4.2.1 and Lemma4.2.2:
+   https://arxiv.org/html/1804.08761v1
+   The spherical pseudo-unitary inequality holds without pseudo-unitarity. Here
+   sum_f 1/f^2 = 809/4050,
+   while the stronger bound using the largest conjugate is
+   (1+1/D+)/2 = 11/20-sqrt(5)/45.
+   Their difference is 2837/8100-sqrt(5)/45>0.
+   The formal-codegree lower bound sqrt(12/7) is also satisfied by all six codegrees.
+   The rank comparison concerns the largest Galois conjugate, not D-: the largest conjugate exceeds rank6.
+
+2. Andrew Schopieray, *The dimension block of a spherical fusion category*, arXiv:2609.35287, Theorem5.1 and Theorem7.1:
+   https://arxiv.org/html/2609.35287v1
+   The current small-global-dimension classification is below sqrt(5), so does not cover D-. For Q(sqrt(5)), e=1, the nontrivial reciprocal-orbit Fourier coefficient is
+   1/D- - 1/D+ = 4sqrt(5)/45.
+   Its conductor-weighted square is 5*(4sqrt(5)/45)^2=16/81<1. Thus the dimension-block theorem passes strictly. The trivial coefficient is1/5.
+
+3. Zhiqiang Yu, *Pre-modular fusion categories of small global dimensions*, arXiv:2001.00785v2, Theorem3.1:
+   https://arxiv.org/html/2001.00785v2
+   A global-dimension quotient by a fusion subcategory is an algebraic integer. Our quotient has minimal polynomial t^2-324t+324, so satisfies this requirement. The classification in that paper concerns INTEGER global dimensions<=10; it does not classify every real global dimension below10.
+
+
+Why a generic relative gap fails
+
+The Galois conjugate of the even part of the 2D2 subfactor is spherical, has two invertibles, and has global dimension20-8sqrt(5); see Schopieray Proposition7.5 and Table2 above. Dividing by its pointed subcategory gives10-4sqrt(5)=1.055728..., below4/3 and below the Yang-Lee global-dimension minimum. Therefore the absolute global-dimension gap does not extend unchanged to quotients by pointed subcategories.
+
+The ratio D-/5 is even smaller, but none of the verified results above bounds it away from1 by a universal constant appropriate to fixed-point near-group fusion rules. Applying the global-dimension theorem to this ratio would be invalid.
+
+
+Other arithmetic checks
+
+D+/D-=phi^12=161+72sqrt(5) is a totally positive unit. The corresponding central simple B has this dimension. Totally positive unit dimensions do not by themselves imply invertibility: in Fib boxtimes Fib^rev, the simple tau boxtimes tau is a twist-one noninvertible object of dimensionphi^2, whose Galois conjugate isphi^-2>0. Thus this unit phenomenon cannot alone exclude B.
+
+No general quaternionic twist-one tensor-generator obstruction was located in the primary literature searched. No such obstruction is claimed here.

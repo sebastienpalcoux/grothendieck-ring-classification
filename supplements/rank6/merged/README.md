@@ -1,0 +1,33 @@
+# Grothendieck rings of complex fusion categories: rank 6
+
+This is the reproducibility package for the merged rank-six book, revision **20261203a**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
+
+[Current PDF](../../../manuscripts/rank6.pdf) · [Single-file TeX](../../../manuscripts/rank6.tex) · [Census](census/README.md) · [Code](code/README.md) · [Certification](certification/README.md)
+
+## Scope
+
+The original multiplicity-nine census has **25,421** based rings. Its current classification has **25,362 exclusions, 59 realized rings and no unresolved cases**. The two formerly unresolved tensors, `R6_4_155` and `R6_8_1660`, now have explicit unitary constructions. The multiplicity-sixteen half-E6 extension and the multiplicity-forty near-group ring are the two further models outside that census.
+
+The sharp global dimension bound is `810 + 360*sqrt(5)`, and the sharp maximum fusion coefficient is `40`. These bounds follow from the unrestricted classification; a bounded census alone does not establish them. The complete sphericality proof is computer-assisted. Its categorical reductions are theoretical, and its finite arithmetic and interval gates are supplied here.
+
+The ring `R6_2_124` admits a spherical categorification and no pseudo-unitary categorification. Thus the statement that all 61 rings have models is not a claim that all 61 have unitary models. A realization never asserts uniqueness of associators.
+
+## Replay
+
+From this directory, install NumPy and SymPy, then run:
+
+```sh
+python -m pip install numpy sympy
+python code/verify_release.py --output certification/new-core-replay
+python code/verify_census_overlay.py --output certification/new-census-check.json
+```
+
+The complete sphericality suite additionally needs a C++17 compiler with 128-bit integers. The [code guide](code/README.md) lists the named release suites and their precise scopes. `--suite all` runs all listed release suites, including the 57-check sphericality driver; it is not a fresh enumeration of all raw census inputs or a replay of every historical exclusion program.
+
+## Provenance and manuscript scope
+
+`census/current_realization_overlay.json` records the two new census realizations. The original census, decision ledger and exclusion certificates remain intact; their source and packaged hashes appear in `certification/inherited_source_manifest.json`. The current registry and all 59 census tensor identifications are checked separately.
+
+All mathematical exposition, construction proofs and printed coefficient tables remain in the book. No part of either merged manuscript has been relocated to an appendix, companion paper or GitHub-only proof. The older census manuscript remains a precisely cited source for constructions already established there before the merge.
+
+The published Hexagon sphericality version is retained as a historical source. **This working edition has not been submitted to or updated on Hexagon.**

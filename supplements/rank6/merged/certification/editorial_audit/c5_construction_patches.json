@@ -1,0 +1,22 @@
+[
+  {
+    "old": "These data satisfy every condition of Izumi's Lemma~7.4:\n\\begin{gather*}",
+    "new": "The bicharacter $\\beta$ is symmetric and nondegenerate, since $q$ has\norder five.  The operators $A(g)$ and $C$ are commuting unitaries, and\n$J$ is antiunitary in the displayed orthonormal basis.  These data\nsatisfy the remaining conditions of Izumi's Lemma~7.4:\n\\begin{gather*}",
+    "reason": "Explicitly check the nondegeneracy, commutativity, unitarity and antiunitarity hypotheses of Izumi's Lemma 7.4 rather than leaving these immediate checks implicit."
+  },
+  {
+    "old": " f_\\lambda^+(g)\n =\\frac13\\left(\\delta_{g,0}+\n \\frac{\\lambda^{-1}q^{-2g^2}-\\lambda^{-2}}r\\right).\n\\]\n\nThe three finite tables",
+    "new": " f_\\lambda^+(g)\n =\\frac13\\left(\\delta_{g,0}+\n \\frac{\\lambda^{-1}q^{-2g^2}-\\lambda^{-2}}r\\right).\n\\]\nIn particular\n\\[\n f_\\xi^+(0)=f_{\\xi^{-1}}^+(0)=\\frac{1+1/r}{3},\n \\qquad f_{-1}^+(0)=\\frac{1-2/r}{3}.\n\\]\nAll three denominators in the mode construction below are therefore\nnonzero.\n\nThe three finite tables",
+    "reason": "Make the divisions in the explicit Gaussian mode formula visibly well-defined, and record the exact values used by the rational constructor."
+  },
+  {
+    "old": "At the intended complex embedding all five real generators are positive\nand $i$ has positive imaginary part.  In this algebra put",
+    "new": "At the intended complex embedding all five real generators are positive\nand $i$ has positive imaginary part.  Conjugation in $\\mathcal A$ fixes\n$r,s,h,t,x$ and sends $i$ to $-i$.  It preserves all six defining\nrelations and agrees with complex conjugation at this embedding.\nConsequently the equations involving conjugated coefficients also\ndefine residuals in $\\mathcal A$.  In this algebra put",
+    "reason": "Explain explicitly why the starred/conjugated Izumi equations are polynomial identities in the same rational algebra and hence covered by characteristic-zero CRT lifting."
+  },
+  {
+    "old": "The earlier modular, indicator, braid and cap calculations remain\nnecessary restrictions on realizations and agree with the construction.",
+    "new": "The earlier modular and indicator restrictions, and the braid and cap\nrestrictions under their stated unitary and branch hypotheses, agree\nwith the construction.",
+    "reason": "Some cap and frame restrictions are proved only for the balanced unitary branch; preserve those hypotheses in the closing summary instead of suggesting necessity for every complex categorification."
+  }
+]
