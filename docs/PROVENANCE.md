@@ -1,7 +1,7 @@
 # Provenance and boundaries
 
 <!-- current-frontier -->
-**Current classification · 4 December 2026, revision 20261204f.** Rank six has exactly 61 realized based rings. R6_4_155, R6_8_1660 and R8_3_941 now have unitary realizations. **Three general categorification questions remain:** R8_3_928, R8_3_1154 and R9_2_137. [Current frontier and proofs](RESEARCH_STATUS.md).
+**Current classification · 4 December 2026, revision 20261204g.** Rank six has exactly 61 realized based rings. R6_4_155, R6_8_1660 and R8_3_941 now have unitary realizations. **Three general categorification questions remain:** R8_3_928, R8_3_1154 and R9_2_137. [Current frontier and proofs](RESEARCH_STATUS.md).
 <!-- /current-frontier -->
 
 The accepted rank-eight exact-multiplicity-three partition now has 3,508

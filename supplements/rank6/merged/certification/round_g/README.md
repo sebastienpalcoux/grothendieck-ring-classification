@@ -1,0 +1,7 @@
+# Theorem 1.1 in edition 20261204g
+
+Theorem 1.1 classifies the Grothendieck rings of rank-six fusion categories over the complex numbers up to based isomorphism. Table 1.3 gives the full list. The four new categorifications in Table 1.2 realize the dual-pair Klein ring, the quartic Ising extension, the half-E₆ extension and the near-group ring on the cyclic group of order five with multiplicity 40.
+
+The proof of Theorem 1.1 counts the rings by the degree of the global Frobenius–Perron dimension. The six counts are 21, 27, 4, 7, 0 and 2. Corollary 1.2 uses Theorem 13.24 directly for the near-group fusion rule. Table 1.1 now cites Theorem 3.1 for sphericality as well as Theorem 1.1 for classification. The history of the 57 earlier models is next to Table 1.2.
+
+The [verification record](verification.json) identifies the four constructions and the PDF destinations checked in this edition. The model-table and degree verifiers reproduced all 61 distinct rings and the stated counts from their fusion tensors. The [document audit](../FINAL_DOCUMENT_AUDIT.json) covers the final PDF. The [edition-f chapter review](../round_f/MATHEMATICAL_REVIEW.md) and [coverage report](../round_f/coverage.json) document the mathematical and computational review of the underlying classification. The edition-f revision letter is in the [previous edition’s records](../editions/20261204f/Revision_Letter.pdf).

@@ -1,6 +1,6 @@
 # Grothendieck rings of complex fusion categories: rank 6
 
-Sébastien Palcoux — working edition **20261204f**, 4 December 2026.
+Sébastien Palcoux — working edition **20261204g**, 4 December 2026.
 
 [Complete book: PDF](../rank6.pdf) · [Single-file TeX](../rank6.tex) · [Census, code and certification](../../supplements/rank6/merged/README.md) · [Revision notes](../../supplements/rank6/merged/REVISION_NOTES.md)
 
@@ -10,9 +10,11 @@ All mathematical exposition, construction proofs, reconstruction criteria and pr
 
 The bounded multiplicity-nine census contains 25,421 rings: **25,362 excluded, 59 realized and none unresolved**. The half-E6 extension at multiplicity sixteen and C5+40 at multiplicity forty are additional models outside that census. R6_2_124 has no pseudo-unitary categorification; the complete list is therefore not a list of 61 unitary rings. The Morita construction also realizes R8_3_941.
 
+Theorem 1.1 identifies the 61 Grothendieck rings in Table 1.3 up to based-ring isomorphism. Table 1.2 gives their four new categorifications. Of the 59 realized rings in the multiplicity-nine census, 57 already had known models. The dual-pair Klein ring and the quartic Ising extension resolve the census tensors R6_4_155 and R6_8_1660. The half-E₆ extension and the near-group ring C₅+40 have multiplicities 16 and 40.
+
 ## Verification
 
-[Revision-f letter](../hexagon/rank6-revision-letter.pdf) · [Chapter-by-chapter review and verification scope](../../supplements/rank6/merged/certification/round_f/MATHEMATICAL_REVIEW.md)
+[Revision-g letter](../hexagon/rank6-revision-letter.pdf) · [Edition-g document checks](../../supplements/rank6/merged/certification/round_g/README.md) · [Edition-f chapter review and verification scope](../../supplements/rank6/merged/certification/round_f/MATHEMATICAL_REVIEW.md)
 
 Use the [merged replay guide](../../supplements/rank6/merged/code/README.md). Named release suites distinguish the 57-check sphericality replay, selected classification calculations, model-registry checks and the complete exact C5+40 construction. A successful scoped replay does not replace the surrounding mathematical arguments or re-enumerate every historical census input.
 

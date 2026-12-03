@@ -1,6 +1,6 @@
 # Reader guides and historical records
 
-The current guides describe revision **20261204f**, dated 4 December 2026:
+The current guides describe revision **20261204g**, dated 4 December 2026:
 
 | Guide | Purpose |
 |---|---|

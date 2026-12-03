@@ -1,6 +1,14 @@
+# Revision 20261204g
+
+Theorem 1.1 identifies the 61 Grothendieck rings in Table 1.3 up to based-ring isomorphism. Table 1.2 gives their four new categorifications. Of the 59 realized rings in the multiplicity-nine census, 57 already had known models. The dual-pair Klein ring and the quartic Ising extension resolve the census tensors R6_4_155 and R6_8_1660. The half-E₆ extension and the near-group ring C₅+40 have multiplicities 16 and 40.
+
+The book has 583 pages. The [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf) and [focused verification](certification/round_g/README.md) document the changes. The [edition-f evidence](certification/round_f/README.md) supplies the census, model and reconstruction checks.
+
+---
+
 # Revision 20261204f
 
-The revised book has 583 pages and 13 chapters. See the [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [mathematical review](certification/round_f/MATHEMATICAL_REVIEW.md), [census coverage](certification/round_f/coverage.json) and [release replay](certification/round_f/release/SUMMARY.json).
+The revised book has 583 pages and 13 chapters. See the [revision letter](certification/editions/20261204f/Revision_Letter.pdf), [mathematical review](certification/round_f/MATHEMATICAL_REVIEW.md), [census coverage](certification/round_f/coverage.json) and [release replay](certification/round_f/release/SUMMARY.json).
 
 One lemma now treats short signed dimension rows throughout the field analysis. The cubic and quartic projection estimates use the same trace-form identity. A single rank-four subring argument supplies both dimension bounds, and the wider sextic calculation subsumes the earlier six-row exclusion. The model constructions share the pentagon reduction where their hypotheses agree. The chapter review identifies the rank-two through rank-five Hexagon results used in these reductions.
 

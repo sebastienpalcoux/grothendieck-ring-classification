@@ -1,6 +1,6 @@
 # Project guide
 
-**Current classification · 4 December 2026, revision 20261204f.** The merged rank-six theorem gives exactly **61 based Grothendieck rings**, each with a categorical model. The two former rank-six open cases and their rank-eight Morita partner R8_3_941 have unitary realizations. The repository's three remaining general categorification questions are R8_3_928, R8_3_1154 and R9_2_137.
+**Current classification · 4 December 2026, revision 20261204g.** The merged rank-six theorem gives exactly **61 based Grothendieck rings**, each with a categorical model. The two former rank-six open cases and their rank-eight Morita partner R8_3_941 have unitary realizations. The repository's three remaining general categorification questions are R8_3_928, R8_3_1154 and R9_2_137.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 

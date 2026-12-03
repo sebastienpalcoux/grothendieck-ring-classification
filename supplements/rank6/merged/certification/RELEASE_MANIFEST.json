@@ -1,7 +1,7 @@
 {
   "schema": "rank6-complete-package-manifest/v1",
   "title": "Grothendieck rings of complex fusion categories: rank 6",
-  "revision": "20261204f",
+  "revision": "20261204g",
   "date": "2026-12-04",
   "code_commit": "15beb1bf74e8299faa4e173536c512c715ae1623",
   "hexagon_status": "prepared_only_not_submitted",
@@ -11,20 +11,20 @@
   "scope": "Every archive member except this manifest; paths relative to the portable archive root. Canonical repository document paths are recorded separately in MANUSCRIPT_IDENTITY.json.",
   "files": {
     "README.md": {
-      "sha256": "4bd1fcee4dfa850b80470ec9886391ce7cd05c0d72c636662ef93219ef5200f5",
-      "bytes": 5936
+      "sha256": "ac4621eff9e266c2d4b2e32c7cb5616640dcb1d0cf92b2c720f6e00e85e3d0d3",
+      "bytes": 6532
     },
     "REVISION_NOTES.md": {
-      "sha256": "b9c76f3ae4907d5ecd7d6ec22e1e70739637f87a544707669543dd95e5a2c871",
-      "bytes": 13932
+      "sha256": "378e527a4f9279f83ffdc8e813f90b219fad8d0b0ddb4b567c5cac39b24e88f5",
+      "bytes": 14679
     },
     "Revision_Letter.pdf": {
-      "sha256": "4518640412cd0895c5d0ba25e3cc0224f6b3a2b4e8eb38eae037914c6d5eed15",
-      "bytes": 173230
+      "sha256": "f1d3ac22afb97610f0ed15f69c5a94f960f4e12063407cde18ba42e88a431ef9",
+      "bytes": 108435
     },
     "Revision_Letter.txt": {
-      "sha256": "9422ebfdf459be51ce2b28e3b97749d3577d2204add8e43449048e423ba9994a",
-      "bytes": 7154
+      "sha256": "96989123ca7f202800e17e792db50497f438425cadfc62a790c95cb0ee6b59fd",
+      "bytes": 1807
     },
     "census/C5_40_Fusion_Rules.json": {
       "sha256": "7b87ddc2419e8094bce1b0ab83ceab4780d72358d8040dad706d676ba4be337b",
@@ -123,16 +123,16 @@
       "bytes": 100953
     },
     "certification/FINAL_DOCUMENT_AUDIT.json": {
-      "sha256": "22aca2fcc577bfb7c77bc47cd45ddfdb3a065851cef63899eba8363247190878",
-      "bytes": 1452
+      "sha256": "7b3fc138fd4ac1f4833df4acc7a0bbea6170e5a5543944c6116b1cbe5643d009",
+      "bytes": 1492
     },
     "certification/MANUSCRIPT_IDENTITY.json": {
-      "sha256": "7b085ac6a9e99f2b7a1b11956f3ecacd01129e736d0bcec72f7fe3e73b540c57",
+      "sha256": "d60cacc5c76dbd612ea312659b3f6cccdc7574ad6e377806892cd0946d767415",
       "bytes": 1022
     },
     "certification/README.md": {
-      "sha256": "97a1700b70ecb2a73d80f5a42442a377359fd6fa97cc37c1584783dc3925631b",
-      "bytes": 6704
+      "sha256": "3b504357414c5b88a8f053db4fb12831d7450bab69da1af489c9ae4114a5d874",
+      "bytes": 7124
     },
     "certification/c5_40/SUMMARY.json": {
       "sha256": "aaaa9943cd954f14dd24f975014ae9469a496680950eacc6a9c0401289a68b67",
@@ -261,6 +261,30 @@
     "certification/editions/20261203e/status_final_validation.json": {
       "sha256": "997ad052c581c664d3059243490e8c67a75cab18344f900782ea3275a9e2600c",
       "bytes": 1304
+    },
+    "certification/editions/20261204f/FINAL_DOCUMENT_AUDIT.json": {
+      "sha256": "22aca2fcc577bfb7c77bc47cd45ddfdb3a065851cef63899eba8363247190878",
+      "bytes": 1452
+    },
+    "certification/editions/20261204f/MANUSCRIPT_IDENTITY.json": {
+      "sha256": "7b085ac6a9e99f2b7a1b11956f3ecacd01129e736d0bcec72f7fe3e73b540c57",
+      "bytes": 1022
+    },
+    "certification/editions/20261204f/RELEASE_MANIFEST.json": {
+      "sha256": "e5d2c5b2dd916d61794a9a799d9b435af457467b46902bb44841d5112e8ef599",
+      "bytes": 188600
+    },
+    "certification/editions/20261204f/Revision_Letter.pdf": {
+      "sha256": "4518640412cd0895c5d0ba25e3cc0224f6b3a2b4e8eb38eae037914c6d5eed15",
+      "bytes": 173230
+    },
+    "certification/editions/20261204f/Revision_Letter.txt": {
+      "sha256": "9422ebfdf459be51ce2b28e3b97749d3577d2204add8e43449048e423ba9994a",
+      "bytes": 7154
+    },
+    "certification/editions/20261204f/status_final_validation.json": {
+      "sha256": "a2864a4ebd50e188f50d03673f2839caf5ebdb652892e7ea00a3a95277ccb5a3",
+      "bytes": 1580
     },
     "certification/editorial_audit/api_publication_rebinding.json": {
       "sha256": "12193e4f2aaf0a35f5c6ed35db868ffa0fddf9a991130f7eddc8ca29839b4748",
@@ -2214,9 +2238,17 @@
       "sha256": "92febfe6a22afa3be8f635cf9ccd8b8e6cb8f0db40867d9e7d6b0ccf3adb01d0",
       "bytes": 2358
     },
+    "certification/round_g/README.md": {
+      "sha256": "bc2b6aaede90722e64cf142107a9252b7ed5b6553239239ad1adf8d59c1224e7",
+      "bytes": 1408
+    },
+    "certification/round_g/verification.json": {
+      "sha256": "e78194ffe7d44be5e2249dcdec846c177b8a654729f7140da8fa3b94dd2764fd",
+      "bytes": 1535
+    },
     "certification/status_final_validation.json": {
-      "sha256": "a2864a4ebd50e188f50d03673f2839caf5ebdb652892e7ea00a3a95277ccb5a3",
-      "bytes": 1580
+      "sha256": "641365b43ea8fab5c2b87d9e728adfa48ebf02323b97b262a82ba46232ed2086",
+      "bytes": 1931
     },
     "code/README.md": {
       "sha256": "c20c0fa30452d5046cc62e6d5884a246be3490e1218fe49b3b1667292222d760",
@@ -4299,12 +4331,12 @@
       "bytes": 9974
     },
     "rank6.pdf": {
-      "sha256": "5d60da1f1843502adee898160e9e272a0e27a1c64f00a1c6d3ac18ee2ceb7fcd",
-      "bytes": 4359902
+      "sha256": "550240c8d09e8308b23a9075ba6b171be973dd9c5dca09fe0cd959333ef56d33",
+      "bytes": 4359780
     },
     "rank6.tex": {
-      "sha256": "fb218449b6ca314bba8e11f5ef573f1295ec28e3a7745624bb9eea3ed0951d5f",
-      "bytes": 2238585
+      "sha256": "06158203cc115b49c5caa01a1216229750abc7c80169e58a67e5dc22d84aed1c",
+      "bytes": 2238537
     }
   }
 }

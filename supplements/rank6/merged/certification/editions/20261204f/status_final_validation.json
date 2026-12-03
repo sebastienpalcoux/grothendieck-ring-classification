@@ -1,0 +1,53 @@
+{
+  "schema": "rank6-review-validation/v3",
+  "date": "2026-12-04",
+  "revision": "20261204f",
+  "status": "PASS",
+  "rank6_models": 61,
+  "rank6_census": {
+    "rings": 25421,
+    "excluded": 25362,
+    "realized": 59,
+    "unresolved": 0
+  },
+  "remaining_ids": [
+    "R8_3_928",
+    "R8_3_1154",
+    "R9_2_137"
+  ],
+  "historical_census_recomputed": false,
+  "release_tasks_passed": 29,
+  "sphericality_checks_passed": 57,
+  "model_table_rows_verified": 61,
+  "rank_labelled_lattice_types": 19,
+  "canonical_documents_bound": true,
+  "canonical_documents": {
+    "manuscripts/rank6.tex": {
+      "sha256": "fb218449b6ca314bba8e11f5ef573f1295ec28e3a7745624bb9eea3ed0951d5f",
+      "bytes": 2238585
+    },
+    "manuscripts/rank6.pdf": {
+      "sha256": "5d60da1f1843502adee898160e9e272a0e27a1c64f00a1c6d3ac18ee2ceb7fcd",
+      "bytes": 4359902
+    },
+    "manuscripts/hexagon/hexagon-rank-6-source.zip": {
+      "sha256": "4d397902f279de2541ae803d8b0b9bc80e52219b8432a918c9346558f3b6e157",
+      "bytes": 744109
+    }
+  },
+  "report": "round_f/MATHEMATICAL_REVIEW.md",
+  "rank_three_triples": 610,
+  "odd_exponent_rings": 11,
+  "integral_simple_rings": 16,
+  "integral_square_rings": 27,
+  "no_proper_nontrivial_subring": 9,
+  "dense_izumi_evaluations": 256,
+  "dense_izumi_cubic_entries": 1677721600,
+  "pages": 583,
+  "census_coverage": "round_f/coverage.json",
+  "census_associativity_entries": 32945616,
+  "independent_two_test_exclusions": 24140,
+  "historical_certificates_replayed": 1211,
+  "immutable_certificates_replayed": 11,
+  "excluded_cases_accounted_for": 25362
+}

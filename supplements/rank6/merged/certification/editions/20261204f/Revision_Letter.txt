@@ -1,0 +1,100 @@
+Revision letter
+Grothendieck rings of complex fusion categories: rank 6
+Edition 20261204f                                                         Revision of edition 20261203e
+The revised book has 583 pages, down from 591. The classification gives 61 Grothendieck rings up to
+based isomorphism. The near-group ring C5 + 40 uniquely attains
+                                                            √     the largest fusion multiplicity, 40,
+and the largest global Frobenius–Perron dimension, 810 + 360 5.
+
+
+Four corrections to the proofs
+
+The half-E6 right module. On the negative plane the signed diagonal and exchange involutions
+can occur in either order. The previous enumeration also fixed a sign in the third action without
+justification. The new enumeration allows both signs. In the notation of the proof, K, −KJ, J give the
+three right actions on each surviving component type. Opposite multiplication is essential here. All 64
+products agree with the rank-eight structure tensor. The Ising and rank-eight module categories retain
+their separate interval existence certificates.
+The seven- and eleven-row exclusions. The two dimension rows of the eleven-row frames are
+quadratic irrational. Reality of every row suffices to deduce self-duality. The revised proof treats both
+exclusions with one split-prime transposition argument. Equation (21) and the second part of the
+Remark of Fuchs–Runkel–Schweigert give the parity condition for the palindromes in question without
+assuming a braiding. Direct calculation recovers all twenty odd structure constants in the four frames.
+The sextic
+      √      third-indicator bound. In the remaining large-dimension case the inequality dX >
+0.0043 D > 43 applies to the five nonunit simples. To isolate any one of them in the preceding
+sum-of-dimensions estimate, subtract the unit contribution and bound the other four dimensions by
+Cauchy–Schwarz. This is enough for the indicator contradiction. The 2-adic square-image calculation
+needed for that argument now precedes it. The later exclusion of the hypothetical ring makes its
+separate Jordan-form and multiplicity estimates redundant.
+The rank of the Ising center. Rank 37 survives the intermediate Gram test. Both branches of the
+exact associativity obstruction exclude it, leaving rank 40. The book now points to the two branch
+certificates at that step. All 64,000 entries in the rank-40 Verlinde check were replayed.
+
+
+Proofs and references
+
+The ordinary and signed character rows now share the short-codegree reductions at 2, 3, 4, 6. The
+signed proof uses the positive dimensions in the sphericalization. In the rank-five Hexagon paper,
+Lemma 13.1 gives the projected trace form, Lemma 13.2 the rational local branch, and the proof of
+Lemma 13.3 the row-difference argument. The revision verifies the hypotheses at each use. For a cyclic
+cubic orbit of integral codegree 4 ≤ f ≤ 12 and conductor c, the trace form gives c2 | f 3 , leaving only
+(c, f ) = (7, 7), (9, 9). This replaces four separate exclusions. The references to the rank-two Fibonacci
+based ring, the integral subrings in ranks three and four, and Galois transport now specify Theorem 1.1
+of the rank-two volume, Theorem 1.1 and Table 1 of the rank-three volume, and Table 1 and Lemma
+2.6 of the rank-four volume, respectively.
+
+
+
+
+                                                    1
+The classification of the 27 quadratic rings in eight dimension fields now precedes the higher-degree
+windows. Those windows use the earlier degree-specific odd-exponent theorems. The global odd-
+exponent list is consequently a result of the classification. One table gives the complete duality count.
+All six simples are self-dual in 37 rings, exactly four in 18 rings, and exactly two in six rings.
+The power traces in the independently constructed C5 + 40 category give rotation eigenspace dimensions
+by Ng–Schauenburg, Lemma 2.7 and Proposition 2.8(ii). The separate estimates still prove strict
+positivity from power three and divisibility by four at odd powers. The punctured-torus decomposition
+and the unitary realization supply its invariant positive forms. In the Klein and half-E6 constructions, a
+common reduction leaves the four exterior pentagon inputs. The six Klein pentagons and all 124 half-E6
+exterior columns were checked over the exact fields. The checks concern the exhibited associators.
+
+
+Extent of verification
+
+Sextic dimensions. For the even-norm window D ≤ 108 , an independent implementation enumerated
+all 81,451,541 vectors in the 131 lattice data sets. Twelve attained the required norm. They form two
+orbits of six, both excluded by the faithful Fourier bound. The larger calculation contains all six data
+sets from the former D ≤ 1500 proof. The unrestricted reduction to sixteen conductor pairs remains
+necessary. In the two realized sextic rings, the dimension orders are maximal and the norms equal the
+field discriminants. Their categorical Morita duals retain the same respective based rings.
+The census through multiplicity nine. The comparison with the original archive covered all
+25,421 multiplication tensors, all unit-preserving basis relabellings, and all 32,945,616 associativity
+entries. The regular-Casimir d-number obstruction excludes 23,811 candidates. A proper subring
+lacking a smaller-rank categorification excludes 2,512. Exactly 2,183 meet both obstructions, giving
+24,140 distinct exclusions. A second implementation used Newton traces, companion matrices and
+independently labelled lower-rank tensors to recover the same 24,140 case IDs. For the remaining 1,222
+exclusions, all 1,211 original case-specific workers and all eleven multiplicity-nine completion checks
+passed. The 59 realized census rings and two models above multiplicity nine account for all 61. The
+original generation of the census input list was inherited.
+Construction and release checks. All 29 named tasks passed, including 57 sphericality checks. The
+four-prime checker evaluated all 1,677,721,600 external cubic entries of the C5 + 40 reconstruction over
+256 split evaluations. An independent evaluation of the explicit characteristic-zero tensor also recovered
+the 60 Hermitian matrices and 100 cubic trace targets used in the frame chapter. Independent model
+checks recovered the counts and sharp bounds from all 61 tensors. The release checks verified 320
+repository links. Independent human review of the complete classification remains pending.
+
+
+Classification website
+
+The case pages for R6_4_155, R6_8_1660 and R8_3_941 now display the accepted constructions first
+and retain the earlier open analyses as case histories. The guides distinguish the 3,460 census profiles
+from four additional profiles. They give the current bounded census totals of 1,434,042 records, of which
+533 are realized, three unresolved and 1,433,506 excluded. The rank-ten guide identifies the unitary
+model for R10_1_189. The Atlas and series index point to the current editions. Chapter-by-chapter
+changes, exact references and replay records accompany the edition-f certification sources.
+
+
+
+
+                                                    2

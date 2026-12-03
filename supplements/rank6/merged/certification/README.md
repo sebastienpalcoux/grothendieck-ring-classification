@@ -54,3 +54,7 @@ See the [chapter review](round_e/MATHEMATICAL_REVIEW.md), [release replay](round
 ## Round f
 
 The [verification guide](round_f/README.md) and [chapter review](round_f/MATHEMATICAL_REVIEW.md) describe the exact checks and their scope. The [census coverage](round_f/coverage.json) combines the new tests with the remaining historical certificates. The [29-task release](round_f/release/SUMMARY.json) and [dense four-prime reconstruction](round_f/dense.json) were repeated. The [edition-e documents](editions/20261203e/) preserve the earlier identities, audit, manifest and revision letter.
+
+## Round g
+
+The [edition-g review](round_g/README.md) and [document checks](round_g/verification.json) cover Theorem 1.1 and Table 1.2. Edition f supplies the [chapter review](round_f/MATHEMATICAL_REVIEW.md), [census coverage](round_f/coverage.json) and [29-task release replay](round_f/release/SUMMARY.json). Its [archived final audit](editions/20261204f/FINAL_DOCUMENT_AUDIT.json) identifies the edition-f documents.

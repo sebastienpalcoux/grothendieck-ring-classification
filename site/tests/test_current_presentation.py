@@ -87,6 +87,8 @@ class CurrentPresentationTests(unittest.TestCase):
             self.assertIn('id="edition-date">4 DEC 2026</span>', home)
             self.assertIn('Research snapshot · 4 December 2026', home)
             self.assertIn('61 based rings', review)
+            self.assertIn('href="./papers/rank6.pdf#nameddest=theorem.1.1">Theorem 1.1</a>', review)
+            self.assertIn('href="./papers/rank6.pdf#nameddest=table.1.2">Table 1.2</a>', review)
             self.assertIn('25,421 rings: 25,362 exclusions and 59 realized rings', review)
             self.assertIn('Current classification · 3 open questions', review)
             self.assertIn('4,404 general exclusions, 94 unitary models and 2 unresolved cases', review)

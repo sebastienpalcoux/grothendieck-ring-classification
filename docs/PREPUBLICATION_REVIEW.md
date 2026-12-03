@@ -1,6 +1,6 @@
 # Research status and verification scope
 
-**Current classification · 4 December 2026, revision 20261204f.** The merged rank-six book gives 61 realized based rings without an initial pivotality or multiplicity assumption. The three remaining general categorification questions in the repository are R8_3_928, R8_3_1154 and R9_2_137.
+**Current classification · 4 December 2026, revision 20261204g.** The merged rank-six book gives 61 realized based rings without an initial pivotality or multiplicity assumption. The three remaining general categorification questions in the repository are R8_3_928, R8_3_1154 and R9_2_137.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 

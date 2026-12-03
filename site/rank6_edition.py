@@ -18,9 +18,9 @@ ARCHIVE = 'data/manuscript_editions/2026-12-03'
 BASE = '15beb1bf74e8299faa4e173536c512c715ae1623'
 DECISION_DATE = '2026-12-03'
 DATE = '2026-12-04'
-REVISION = '20261204f'
+REVISION = '20261204g'
 EDITION_ARCHIVE = Path('data/manuscript_editions') / DATE
-RECEIPT = EDITION_ARCHIVE / 'status_receipt.json'
+RECEIPT = EDITION_ARCHIVE / REVISION / 'status_receipt.json'
 PACKAGE = 'supplements/rank6/merged'
 MODEL_SOURCE = PACKAGE + '/census/rank6_models.json'
 REMAINING = ['R8_3_928', 'R8_3_1154', 'R9_2_137']
@@ -178,7 +178,7 @@ def source(label):
 def accepted_overlay():
     out = {'schema': 'rank6-merged-publication/v1', 'date': DATE, 'revision': REVISION,
            'title': 'Grothendieck rings of complex fusion categories: rank 6',
-           'decision_date': DECISION_DATE, 'base_commit': BASE, 'code_commit': BASE, 'manuscript': 'manuscripts/rank6.pdf',
+           'publication_receipt': RECEIPT.as_posix(), 'decision_date': DECISION_DATE, 'base_commit': BASE, 'code_commit': BASE, 'manuscript': 'manuscripts/rank6.pdf',
            'source': 'manuscripts/rank6.tex', 'source_url': URL+'manuscripts/rank6.tex', 'verification': PACKAGE + '/README.md',
            'hexagon_status': 'working edition; published 2611.01078 unchanged',
            'classification_scope': 'unrestricted', 'models': 61,

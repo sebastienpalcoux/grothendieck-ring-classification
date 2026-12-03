@@ -1,6 +1,6 @@
 # Grothendieck rings of complex fusion categories: rank 6
 
-This is the reproducibility package for the merged rank-six book, revision **20261204f**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
+This is the reproducibility package for the merged rank-six book, revision **20261204g**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
 
 [Current PDF](../../../manuscripts/rank6.pdf) · [Single-file TeX](../../../manuscripts/rank6.tex) · [Census](census/README.md) · [Code](code/README.md) · [Certification](certification/README.md)
 
@@ -50,4 +50,10 @@ See the [revision letter](certification/editions/20261203e/Revision_Letter.pdf),
 
 ## Revision f
 
-The [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [chapter review](certification/round_f/MATHEMATICAL_REVIEW.md) and [verification guide](certification/round_f/README.md) accompany the 583-page book. The [census coverage report](certification/round_f/coverage.json) accounts for all 25,362 exclusions.
+The [revision letter](certification/editions/20261204f/Revision_Letter.pdf), [chapter review](certification/round_f/MATHEMATICAL_REVIEW.md) and [verification guide](certification/round_f/README.md) accompany the 583-page book. The [census coverage report](certification/round_f/coverage.json) accounts for all 25,362 exclusions.
+
+## Revision g
+
+Theorem 1.1 identifies the 61 Grothendieck rings in Table 1.3 up to based-ring isomorphism. Table 1.2 gives their four new categorifications. Of the 59 realized rings in the multiplicity-nine census, 57 already had known models. The dual-pair Klein ring and the quartic Ising extension resolve the census tensors R6_4_155 and R6_8_1660. The half-E₆ extension and the near-group ring C₅+40 have multiplicities 16 and 40.
+
+See the [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf) and [focused verification](certification/round_g/README.md).

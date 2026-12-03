@@ -14,7 +14,7 @@ Each submission ZIP contains one `main.tex`, with its bibliography included. The
 
 ## Rank-six working replacement
 
-Working edition **20261204f** is available in the repository. [Reading guide](../rank6/README.md) · [complete census, code and certificates](../../supplements/rank6/merged/README.md) · [revision notes](../../supplements/rank6/merged/REVISION_NOTES.md) · [source identities](rank6-source-identities.json). [Revision letter (PDF)](rank6-revision-letter.pdf) · [editable text](rank6-revision-letter.txt).
+Working edition **20261204g** is available in the repository. [Reading guide](../rank6/README.md) · [complete census, code and certificates](../../supplements/rank6/merged/README.md) · [revision notes](../../supplements/rank6/merged/REVISION_NOTES.md) · [source identities](rank6-source-identities.json). [Revision letter (PDF)](rank6-revision-letter.pdf) · [editable text](rank6-revision-letter.txt).
 
 The prepared source ZIP contains one `main.tex` with the bibliography embedded. The existing Hexagon sphericality record remains unchanged; this archive is for a future replacement after further review.
 

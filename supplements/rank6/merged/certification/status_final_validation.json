@@ -1,7 +1,7 @@
 {
   "schema": "rank6-review-validation/v3",
   "date": "2026-12-04",
-  "revision": "20261204f",
+  "revision": "20261204g",
   "status": "PASS",
   "rank6_models": 61,
   "rank6_census": {
@@ -23,19 +23,19 @@
   "canonical_documents_bound": true,
   "canonical_documents": {
     "manuscripts/rank6.tex": {
-      "sha256": "fb218449b6ca314bba8e11f5ef573f1295ec28e3a7745624bb9eea3ed0951d5f",
-      "bytes": 2238585
+      "sha256": "06158203cc115b49c5caa01a1216229750abc7c80169e58a67e5dc22d84aed1c",
+      "bytes": 2238537
     },
     "manuscripts/rank6.pdf": {
-      "sha256": "5d60da1f1843502adee898160e9e272a0e27a1c64f00a1c6d3ac18ee2ceb7fcd",
-      "bytes": 4359902
+      "sha256": "550240c8d09e8308b23a9075ba6b171be973dd9c5dca09fe0cd959333ef56d33",
+      "bytes": 4359780
     },
     "manuscripts/hexagon/hexagon-rank-6-source.zip": {
-      "sha256": "4d397902f279de2541ae803d8b0b9bc80e52219b8432a918c9346558f3b6e157",
-      "bytes": 744109
+      "sha256": "9b0761ec37f3dd9d2240fdb8995c7adbc6758b959eeb7803136299dde3479e12",
+      "bytes": 744102
     }
   },
-  "report": "round_f/MATHEMATICAL_REVIEW.md",
+  "report": "round_g/README.md",
   "rank_three_triples": 610,
   "odd_exponent_rings": 11,
   "integral_simple_rings": 16,
@@ -49,5 +49,9 @@
   "independent_two_test_exclusions": 24140,
   "historical_certificates_replayed": 1211,
   "immutable_certificates_replayed": 11,
-  "excluded_cases_accounted_for": 25362
+  "excluded_cases_accounted_for": 25362,
+  "verification": "round_g/verification.json",
+  "mathematical_review": "round_f/MATHEMATICAL_REVIEW.md",
+  "replay_evidence_revision": "20261204f",
+  "scope": "Edition-g verification covers Theorem 1.1, the four realization entries in Table 1.2, and the final documents. The census, model and construction counts and replays below are inherited from edition f."
 }

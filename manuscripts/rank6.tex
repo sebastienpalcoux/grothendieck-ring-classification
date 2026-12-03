@@ -38,7 +38,7 @@ Complete human verification is pending, and the results should be treated with c
 \vfill
 {\large December 4, 2026\par}
 \vspace{.15in}
-{\small Merged working manuscript --- revision 20261204f\par}
+{\small Merged working manuscript --- revision 20261204g\par}
 \vspace{.15in}
 {\small 2020 Mathematics Subject Classification: 18M20, 16T05, 11R18\par}
 \end{titlepage}
@@ -70,25 +70,36 @@ central induction or Frobenius--Schur indicators. The classification
 itself concerns the underlying based rings.
 
 Write $D=\FPdim(\mathcal C)$ and let $\mu$ be the largest fusion
-coefficient. The census through $\mu=9$ contains $25\,421$ based rings.
-Of its $59$ survivors, $57$ had known models in~\cite{palatlas}.
-The four constructions in Table~\ref{tab:new-rank-six} realize the
-other two and two rings of larger multiplicity.
+coefficient.
 
 \begin{theorem}\label{thm:r10-list}
-Table~\ref{tab:models-rank-six} gives exactly one representative and a categorical model for each of the $61$ based isomorphism classes of Grothendieck rings of complex rank-six fusion categories. The unitary near-group model $C_5+40$ has invertibles $C_5$ and one further simple $x$, with
-\[
-   gx=xg=x\quad(g\in C_5),\qquad x^2=\sum_{g\in C_5}g+40x .
-\]
+Up to isomorphism of based rings, the Grothendieck rings of rank-six
+fusion categories over $\mathbb C$ are precisely the $61$ rings listed
+in Table~\ref{tab:models-rank-six}. The categorifications of the four
+rings in Table~\ref{tab:new-rank-six} are new.
 \end{theorem}
 \begin{proof}
-The conjugates of the Frobenius--Perron character give distinct one-dimensional representations, so $[\mathbb Q(D):\mathbb Q]\le6$. Rational $D$ is integral, and Corollary~\ref{cor:weakly-integral-count} gives the $21$ rings of degree one. Theorem~\ref{thm:r5-quadratic-classification-frontier}, using the construction in Theorem~\ref{thm:r12-near40-realized}, gives all $27$ rings of quadratic degree. Use Corollary~\ref{cor:r9-complete-cubic} for degree three and Theorems~\ref{thm:r10-quartic-complete} and~\ref{thm:r10-sextic-complete} for degrees four and six. Degree five is excluded in Section~\ref{sec:class-quintic}. Table~\ref{tab:models-rank-six} gives the categorical models, and Proposition~\ref{prop:lowerbound} gives the comparison of the multiplication tensors.
+The Galois conjugates of the Frobenius--Perron character give distinct
+one-dimensional representations, so $[\mathbb Q(D):\mathbb Q]\le 6$.
+Rational $D$ is integral. Corollary~\ref{cor:weakly-integral-count}
+therefore gives $21$ rings in degree one. There are $27$ in degree two
+by Theorem~\ref{thm:r5-quadratic-classification-frontier}, $4$ in degree
+three by Corollary~\ref{cor:r9-complete-cubic}, and $7$ in degree four
+by Theorem~\ref{thm:r10-quartic-complete}. Section~\ref{sec:class-quintic}
+excludes degree five, and Theorem~\ref{thm:r10-sextic-complete} gives
+$2$ rings in degree six. These counts sum to $61$.
+Table~\ref{tab:models-rank-six} gives a categorification of each ring,
+with the four new constructions identified in Table~\ref{tab:new-rank-six}.
+The tensor comparison in the proof of Proposition~\ref{prop:lowerbound}
+shows that no two of the $61$ rings are isomorphic as based rings.
 \end{proof}
 \begin{corollary}\label{cor:r10-full-window}
 Every rank-six category satisfies $D\le810+360\sqrt5$ and $\mu\le40$, and both bounds are attained. Equality in either bound occurs precisely for the based ring $C_5+40$. Among the other $60$ rings, the sharp bounds are $D\le\lambda$ and $\mu\le16$, where $\lambda=570.2468188\ldots$ is the largest real root of $x^3-585x^2+8450x-21125$. The extended Haagerup ring attains this smaller dimension bound and the half-$E_6$ extension attains this smaller multiplicity bound.
 \end{corollary}
 \begin{proof}
-The near-group relation gives $d(x)=20+9\sqrt5$ and $D=5+d(x)^2$, and Theorem~\ref{thm:r12-near40-realized} realizes the ring. For the other $60$ rings the maxima are those of Corollary~\ref{cor:r4-window600}.
+For the noninvertible simple $x$ of the near-group category in
+Theorem~\ref{thm:r12-near40-realized}, the fusion rule gives
+$d(x)^2=5+40d(x)$. Hence $d(x)=20+9\sqrt5$ and $D=5+d(x)^2$. For the other $60$ rings the maxima are those of Corollary~\ref{cor:r4-window600}.
 \end{proof}
 
 \begin{corollary}\label{cor:r3-unbounded-quadratic}
@@ -178,16 +189,17 @@ $2$ & $2$ & \cite[Theorem~1.1]{RankTwoSeries}; computer-free recovery of Ostrik'
 $3$ & $5$ & \cite[Theorem~1.1]{RankThreeSeries}; computer-free sphericality and fusion-ring classification.\\
 $4$ & $15$ & \cite[Theorem~1.1]{rankfour}; computer-assisted sphericality, followed by~\cite{dpp}.\\
 $5$ & $17$ & \cite[Theorems A and B]{Class6Rank5}; descent and classification with exact finite certificates.\\
-$6$ & $61$ & Theorem~\ref{thm:r10-list}; sphericality, classification and constructions with exact finite certificates.\\
+$6$ & $61$ & Theorems~\ref{sph:thm:universal} and~\ref{thm:r10-list}; sphericality and classification, with the new constructions in Table~\ref{tab:new-rank-six}.\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{New realizations and the structure of the proof}
-Table~\ref{tab:new-rank-six} separates a new realization from the prior
-appearance of its fusion rules. In particular, the two census tensors
-in its first two rows and the near-group rule in its last row were
-known candidates before their categorifications were constructed.
+The census through $\mu=9$ contains $25\,421$ based rings. Of its $59$
+survivors, $57$ already had categorical models in~\cite{palatlas}.
+The first two rows of Table~\ref{tab:new-rank-six} realize the other two.
+The last two rows give models beyond the census bound. The near-group
+rule in the last row was already known as a candidate.
 No uniqueness of associators is asserted. Write
 $D_Q=144+96\sqrt2+80\sqrt3+56\sqrt6$.
 
