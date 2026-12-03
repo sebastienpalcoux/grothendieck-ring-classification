@@ -49,6 +49,7 @@ def main():
     odd = set()
     data = []
     dimensions = {}
+    casimir_polynomials = {}
     for model in models:
         name = model["atlas_id"] or model["model_tex"]
         tensor = model["N"]
@@ -65,6 +66,7 @@ def main():
         poly = Poly(casimir.charpoly(T).as_expr(), T)
         (lo, hi), _ = poly.intervals(eps=Rational(1, 10**12))[-1]
         dimensions[name] = (lo, hi, mu)
+        casimir_polynomials[name] = poly
         subrings = []
         for pair in combinations(range(1, 6), 2):
             kind = read_subring(tensor, pair, prototypes)
@@ -89,8 +91,16 @@ def main():
     for group, winner, maxmu in [(union, half, 16), (groups["half-E6"], half, 16),
                                   (groups["Rep(S3)"], "R6_3_141", 3), (odd, "R6_7_2274", 7)]:
         lo, hi, mu = dimensions[winner]
-        assert all(dimensions[m][1] <= hi for m in group)
-        assert all(dimensions[m][1] < lo or dimensions[m][:2] == (lo, hi) for m in group)
+        for m in group:
+            mlo, mhi, _ = dimensions[m]
+            if mhi < lo or m == winner:
+                continue
+            assert (mlo, mhi) == (lo, hi)
+            common = casimir_polynomials[winner].gcd(casimir_polynomials[m])
+            if lo == hi:
+                assert common.eval(lo) == 0
+            else:
+                assert common.count_roots(lo, hi) == 1
         assert mu == maxmu == max(dimensions[m][2] for m in group)
     assert dimensions["R6_3_141"][:2] == (60, 60)
     print(json.dumps({"model_count": len(models), "triples_checked": 610, "rank_three_counts": counts,
