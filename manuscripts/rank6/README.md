@@ -1,10 +1,10 @@
 # Grothendieck rings of complex fusion categories: rank 6
 
-Sébastien Palcoux — working edition **20261203c**, 3 December 2026.
+Sébastien Palcoux — working edition **20261203d**, 3 December 2026.
 
 [Complete book: PDF](../rank6.pdf) · [Single-file TeX](../rank6.tex) · [Census, code and certification](../../supplements/rank6/merged/README.md) · [Revision notes](../../supplements/rank6/merged/REVISION_NOTES.md)
 
-The 600-page, 13-chapter book combines the complete sphericality proof and unrestricted classification. It lists **61 realized based rings**, with sharp bounds **μ ≤ 40** and **FPdim ≤ 810 + 360√5**. The unitary near-group ring **C5+40** uniquely attains both bounds. Sphericality is proved independently of the completed classification. The proofs include exact finite computations.
+The 595-page, 13-chapter book combines the complete sphericality proof and unrestricted classification. It lists **61 realized based rings**, with sharp bounds **μ ≤ 40** and **FPdim ≤ 810 + 360√5**. The unitary near-group ring **C5+40** uniquely attains both bounds. Sphericality is proved independently of the completed classification. The proofs include exact finite computations.
 
 All mathematical exposition, construction proofs, reconstruction criteria and printed coefficient tables are in the single manuscript. The four stages are sphericality, structural and arithmetic bounds, classification and model identification, and explicit construction of the remaining models. The bibliography is embedded; no external TeX, bibliography or image file is needed to compile the book.
 
@@ -12,7 +12,7 @@ The bounded multiplicity-nine census contains 25,421 rings: **25,362 excluded, 5
 
 ## Verification
 
-[Revision-c letter](../hexagon/rank6-revision-letter.pdf) · [Chapter-by-chapter review and verification scope](../../supplements/rank6/merged/certification/round_c/MATHEMATICAL_REVIEW.md)
+[Revision-d letter](../hexagon/rank6-revision-letter.pdf) · [Chapter-by-chapter review and verification scope](../../supplements/rank6/merged/certification/round_d/MATHEMATICAL_REVIEW.md)
 
 Use the [merged replay guide](../../supplements/rank6/merged/code/README.md). Named release suites distinguish the 57-check sphericality replay, selected classification calculations, model-registry checks and the complete exact C5+40 construction. A successful scoped replay does not replace the surrounding mathematical arguments or re-enumerate every historical census input.
 

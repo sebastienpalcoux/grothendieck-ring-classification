@@ -1,7 +1,7 @@
 # Historical 38-case study and current proof references
 
 <!-- current-frontier -->
-**Current classification · 3 December 2026, revision 20261203c.** The merged rank-six book gives exactly 61 realized based rings. The former open cases R6_4_155, R6_8_1660 and R8_3_941 have unitary models. **Three cases remain unresolved:** R8_3_928, R8_3_1154 and R9_2_137. [Current frontier and proofs](RESEARCH_STATUS.md).
+**Current classification · 3 December 2026, revision 20261203d.** The merged rank-six book gives exactly 61 realized based rings. The former open cases R6_4_155, R6_8_1660 and R8_3_941 have unitary models. **Three cases remain unresolved:** R8_3_928, R8_3_1154 and R9_2_137. [Current frontier and proofs](RESEARCH_STATUS.md).
 <!-- /current-frontier -->
 
 At rank eight, the current exact-multiplicity-three partition of the same 3,527

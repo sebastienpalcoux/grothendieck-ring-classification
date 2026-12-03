@@ -1,3 +1,11 @@
+# Revision 20261203d
+
+The revised book has 595 pages. The [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [chapter review](certification/round_d/MATHEMATICAL_REVIEW.md), [tensor verifier](certification/round_d/verify_rank_three_and_exponent.py) and [29-task replay](certification/round_d/release/SUMMARY.json) document this round.
+
+The proofs now use one codegree-four argument, one low-dimensional enumeration, a uniform short-row exclusion for several quadratic fields, and one rank-three subcategory count. The chapter review records the corrected integrality, sign, counting and reference details and the independence of the retained arguments. There are 61 realized based rings. The published Hexagon sphericality paper remains at its existing version.
+
+---
+
 # Revision 20261203c
 
 The manuscript has 600 pages and 13 chapters. [Mathematical review by chapter](certification/round_c/MATHEMATICAL_REVIEW.md) · [Exact release replay](certification/round_c/release/SUMMARY.json) · [Complete-registry verification](certification/round_c/verify_consequences.py)

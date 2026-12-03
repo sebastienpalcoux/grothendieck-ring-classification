@@ -38,7 +38,7 @@ Complete human verification is pending, and the results should be treated with c
 \vfill
 {\large December 3, 2026\par}
 \vspace{.15in}
-{\small Merged working manuscript --- revision 20261203c\par}
+{\small Merged working manuscript --- revision 20261203d\par}
 \vspace{.15in}
 {\small 2020 Mathematics Subject Classification: 18M20, 16T05, 11R18\par}
 \end{titlepage}
@@ -72,20 +72,14 @@ Theorem~\ref{sph:thm:universal}. We choose such a structure when using
 central induction or Frobenius--Schur indicators. The classification
 itself concerns the underlying based rings.
 
-Let $D=\FPdim(\mathcal C)$ and let $\mu$ denote the largest fusion
-coefficient. Table~\ref{tab:models-rank-six} lists $61$ realized
-based rings and gives a categorical model for each. The
-multiplicity-nine census in \cite{palatlas} originally provided models
-for $57$ of its $59$ surviving rings. Theorem~\ref{thm:r9-klein-realized}
-realizes its dual-pair Klein ring $R'(4)$, of dimension $72+48\sqrt2$
-and multiplicity four. We also realize its Ising extension and a
-multiplicity-sixteen half-$E_6$ extension beyond the census.
-Theorem~\ref{thm:r12-near40-realized} constructs the remaining near-group
-ring $C_5+40$ by exact algebraic coefficients and a deterministic
-verification of every equation in Izumi's reconstruction theorem.
+Write $D=\FPdim(\mathcal C)$ and let $\mu$ be the largest fusion
+coefficient. The multiplicity-nine census in \cite{palatlas} supplied
+categorical models for $57$ of its $59$ surviving rings. The four
+constructions in Table~\ref{tab:new-rank-six} realize the two remaining
+census tensors and two rings of larger multiplicity.
 
 \begin{theorem}\label{thm:r10-list}
-The $61$ rings of Table~\ref{tab:models-rank-six} are precisely the Grothendieck rings of complex rank-six fusion categories, up to based isomorphism, and every one is realized. The unitary near-group model $C_5+40$ has invertibles $C_5$ and one further simple $x$, with
+Table~\ref{tab:models-rank-six} gives exactly one representative and a categorical model for each of the $61$ based isomorphism classes of Grothendieck rings of complex rank-six fusion categories. The unitary near-group model $C_5+40$ has invertibles $C_5$ and one further simple $x$, with
 \[
    gx=xg=x\quad(g\in C_5),\qquad x^2=\sum_{g\in C_5}g+40x .
 \]
@@ -138,8 +132,7 @@ and Snyder~\cite{BMPS}, and its fusion categories were subsequently
 analyzed by Grossman, Morrison, Penneys, Peters and Snyder
 \cite{ehcat}. In particular the rank-six even part $\mathcal{EH}_1$
 has global dimension $570.2468188\ldots$~\cite[\S2.1]{ehcat}.
-It remains the unique dimension maximum among the sixty rings other
-than the newly realized $C_5+40$ ring. Schopieray's
+Schopieray's
 $\mathcal C(B_2,9,q)_{\rm ad}$ supplies an essential qualification:
 its rank-six fusion rules admit no pseudo-unitary categorification
 \cite[Example~1 and Theorem~1]{nonpseudo}. Thus sphericality must not
@@ -166,8 +159,7 @@ the unrestricted results in Table~\ref{tab:rank-series}. The titles of
 all five volumes have the common form \emph{Grothendieck rings of
 complex fusion categories: rank $r$}. The rank-four volume combines
 its sphericality theorem with the pivotal classification of Dong,
-Palcoux and Plessis~\cite{dpp}; it does not claim that the latter
-classification was newly proved in that volume. The rank-five volume
+Palcoux and Plessis~\cite{dpp}. The rank-five volume
 combines descent, arithmetic bounds, classification and models in one
 manuscript. The present volume follows that organization at rank six.
 It incorporates the entire sphericality argument previously published
@@ -185,7 +177,7 @@ $2$ & $2$ & \cite[Theorem~1.1]{RankTwoSeries}; computer-free recovery of Ostrik'
 $3$ & $5$ & \cite[Theorem~1.1]{RankThreeSeries}; computer-free sphericality and fusion-ring classification.\\
 $4$ & $15$ & \cite[Theorem~1.1]{rankfour}; computer-assisted sphericality, followed by~\cite{dpp}.\\
 $5$ & $17$ & \cite[Theorems A and B]{Class6Rank5}; descent and classification with exact finite certificates.\\
-$6$ & $61$ & This book; sphericality, classification and constructions with exact finite certificates.\\
+$6$ & $61$ & Theorem~\ref{thm:r10-list}; sphericality, classification and constructions with exact finite certificates.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -233,8 +225,7 @@ independently of the sixty-one-ring classification. Its categorical
 reductions and many arithmetic arguments are theoretical. The complete
 proof as presently written is \emph{computer-assisted}: finite unit
 and lattice enumerations, rational separating functionals and outward
-interval bounds close several branches. In particular this merged
-version does not claim a computer-free sphericality theorem.
+interval bounds close several branches.
 \item \emph{Structural and arithmetic bounds.}
 Chapter~\ref{chap:bounds} proves multiplicity--dimension estimates,
 excludes degree five, controls full degree and proves qualitative
@@ -444,7 +435,7 @@ We write $D=\FPdim(\mathcal C)$ for the sum of the squares of the simple Frobeni
 Let $\mathcal S$ be the sphericalization of $\mathcal C$, with central sign object $\varepsilon$.
 The two lifts of a simple $X$ have opposite spherical dimensions. Choose
 the lift $\widetilde X$ with positive dimension $x_X$. Its square is
-the squared norm of $X$~\cite[Theorem~2.3 and Remark~3.1]{eno}. With
+the squared norm of $X$~\cite[Theorem~2.3, Remark~3.1 and Proposition~5.14]{eno}. With
 $d_X=\operatorname{FPdim}(X)$ we have $x_X\le d_X$,
 $E=\dim(\mathcal C)=\sum_X x_X^2$ and $D=\sum_X d_X^2$. In the quotients
 \[
@@ -716,22 +707,17 @@ character fields both equal $K=\mathbb Q(D)$.
 \end{lemma}
 \begin{proof}
 For the ordinary field this is the dimensional grading of Gannon and
-Schopieray~\cite[\S1.2, (13)]{GSFields}. For the signed field, which
-contains $K$ by Lemma~\ref{sph:lem:central-witness}, let $\sigma$ fix $D$.
-The label $B$ of $\sigma\circ\dim_{\mathcal S}$ forgets to $\mathbf1$,
-so its half-braiding is a monoidal automorphism $\gamma$ of the
-identity. On the central sign $J$ its normalized $S$-row is
-\[
-  \gamma_\varepsilon\dim\varepsilon
-  =S_{B,J}/S_{B,\mathbf1}=\sigma(\dim\varepsilon).
-\]
-The first equality takes the trace of the double braiding, and the
-second is the induction character formula. Hence $\gamma_\varepsilon=1$,
-so the scalars on the two lifts of each simple agree. They define a
-grading character of $\mathcal C$. Triviality of the universal grading
-gives $\gamma=1$, hence $B=\mathbf1$. Injectivity of the labeling
-in~\cite[Theorem~2.13]{ostrik3} gives
-$\sigma\circ\dim_{\mathcal S}=\dim_{\mathcal S}$.
+Schopieray~\cite[\S1.2, (13)]{GSFields}. For the signed field use the
+central-unit argument in \cite[proof of Proposition~3.2]{Class6Rank5}.
+Indeed if $\sigma$ fixes $D$, Lemma~\ref{sph:lem:central-witness} gives
+$F A_{\sigma\circ\dim_{\mathcal S}}=\mathbf1$. Its half-braiding is a
+monoidal automorphism $\gamma$ of the identity on $\mathcal S$, with
+$\gamma_\varepsilon=\sigma(\dim\varepsilon)/\dim\varepsilon=1$ by
+the induction character formula at $J$. It therefore descends to
+$\mathcal C$, where the trivial universal grading forces it to be the
+identity. Injectivity in \cite[Theorem~2.13]{ostrik3} shows that
+$\sigma$ fixes the signed dimension character. The reverse field
+inclusion follows from Lemma~\ref{sph:lem:central-witness}.
 \end{proof}
 
 \begin{lemma}[A spherical section from a character]\label{sph:lem:section-signs}
@@ -1081,18 +1067,19 @@ is pseudo-unitary. The same conclusion holds for $T_{\mathbb Q}=K\times K$
 if $(1,-1)\in T$.
 \end{lemma}
 \begin{proof}
-Put $h_\sigma=\operatorname{Tr}(q\sigma(\alpha))$, so $h_1=s$.
-For rational complementary codegrees Corollary~\ref{sph:cor:galois-columns}
-gives $s\le t$ and $h_\sigma\ge s$.
+With rational complementary codegrees this is the general cubic case of
+\cite[Theorem~5.2]{Class6Rank5}: both algebras are commutative and their
+dimension characters have the same totally real Galois field.
 
-For the second assertion write $g=(1,-1)$. The positive involution of
+For the second assertion put $h_\sigma=\operatorname{Tr}(q\sigma(\alpha))$
+and $g=(1,-1)$. The positive involution of
 $K^2$ is trivial. Thus $g$ has squared norm one and is a signed basis
 element distinct from $\pm1$. Its unit coefficient $2t-1$ vanishes.
 Moreover multiplication by $1+g$ doubles the first coordinate and
 kills the second. Applied to the integral translates of the Perron
 column in Corollary~\ref{sph:cor:galois-columns}, this shows
 $2h_\sigma\in\mathbb Z_{>0}$. Since the ordinary dimension orbit
-is proper, $0<s<1$, whence $s=1/2=t$ and again $h_\sigma\ge s$.
+is proper, $0<s<1$, whence $s=1/2=t$ and $h_\sigma\ge h_1=s$.
 
 If $E$ is rational, $\operatorname{Tr}(\alpha)=Es\le Et=3$.
 Total positivity and the integral norm force $\alpha=1$.
@@ -1920,6 +1907,27 @@ Schur orthogonality gives $\|a-a'\|^2=f+f'$.
 When both rows are orthogonal to the positive dimension row,
 their difference has at least two nonzero entries. For $\Delta<0$,
 complex conjugation acts by duality, so $b_{X^*}=-b_X$.
+\end{proof}
+
+\begin{lemma}[Two ordinary characters of codegree four]\label{sph:lem:ordinary-four-pair}
+Let $R$ be a commutative fusion ring of rank six. Suppose two distinct
+characters $a,b$ of formal codegree four are rational with the same
+support, or are conjugate over $\mathbb Q(i)$. There is a basis
+invertible $g$ that acts by two transpositions. Its negative
+characters are precisely $a,b$.
+\end{lemma}
+\begin{proof}
+Write $e_a,e_b$ for their primitive idempotents and put
+$g=1-2(e_a+e_b)$. By the row formula the coefficient of $X$ in
+$2(e_a+e_b)$ is $\overline{a(X)+b(X)}/2$. It is integral in the
+rational case because each row has four entries $\pm1$ and their
+supports coincide. In the Gaussian case it is the integral real
+part of $a(X)$. Since $g^*=g$ and $g^2=1$, its squared norm is one.
+Its unit coefficient is zero, so $g$ is a signed nonunit basis
+element. The Perron codegree is at least six, hence the Perron
+character takes value one on $g$ and its sign is positive.
+Multiplication by $g$ permutes the basis, with eigenvalue $-1$
+on exactly the two indicated characters.
 \end{proof}
 
 \begin{lemma}\label{sph:lem:fixed-quadratic-mass}
@@ -2918,7 +2926,7 @@ Their total mass exceeds $6/7$. This excludes a nonrational odd pair,
 which contributes at most $2/17$ and leaves at most $1/2$.
 If the two even characters form one quadratic orbit of codegree $g$,
 then $g\ge\operatorname{disc}(F)\ge5$. For $(a,b)\ne(3,3)$ the
-mass bound gives $2/g>6/7-10/21$, hence $g=4$, impossible. For
+mass bound gives $2/g>6/7-10/21=8/21$, impossible since $g$ is even and $g\ge6$. For
 $(a,b)=(3,3)$ it gives $g<21/2$, whereas the discriminant squareclass
 of $28\operatorname{disc}(F)$ forces $F=K$ and $g\ge28$.
 Therefore all four complementary rows are rational.
@@ -3071,9 +3079,8 @@ give an invertible.
 All simple objects are self-dual, since $T_{\mathbb Q}$ is totally real.
 By Lemma~\ref{sph:lem:real-four-six}, each ordinary four-row is rational.
 It reduces to the unique residue character with support of size four.
-Two such rows would give a nonunit invertible: for their idempotents
-$e_1,e_2$, the common support makes $1-2(e_1+e_2)$ integral.
-This element has norm one, zero unit coefficient and Perron value one.
+Two such rows would give a nonunit invertible by
+Lemma~\ref{sph:lem:ordinary-four-pair}.
 Thus among the ordinary characters of rational codegree at most one
 has codegree four; the rest have codegree at least six.
 
@@ -3649,10 +3656,9 @@ is rational.
 \begin{proof}
 Let $F$ be the field of a real row of codegree $h=4$ or $6$.
 It is totally real and abelian by cyclotomicity
-\cite[Theorem~8.51]{eno}. On its factor the coefficient-of-unit
-pairing is $\operatorname{Tr}_F(xy)/h$, so $h\mathfrak D_F^{-1}$
-pairs integrally with $R$. Perfectness puts it in
-$R\cap F\subseteq\mathcal O_F$. Hence
+\cite[Theorem~8.51]{eno}. The conductor inclusion
+$h\mathfrak D_F^{-1}\subseteq\mathcal O_F$ from
+Lemma~\ref{sph:lem:trace-order-conductor} gives
 \[
       v_p(\operatorname{disc} F)\le [F:\mathbb Q]v_p(h).
 \]
@@ -3672,14 +3678,10 @@ At three, wild inertia would give exponent at least two for at least
 two thirds of the characters. Thus the conductor divides twelve,
 and $F\subseteq\mathbb Q(\zeta_{12})^+=\mathbb Q(\sqrt3)$.
 
-In either quadratic alternative write $c=8$ or $12$ respectively.
-By row orthogonality, the squared distance between the two
-conjugate rows is $2h=c\sum_i b_i^2$, where $b_i$ are the integral
-coefficients of their differences in units of $\sqrt c$.
-Since $c=2h$, exactly one coordinate differs. This contradicts
-orthogonality of their difference to the positive Perron row.
-Indeed the orbit cannot contain that row: $D=h\le6$ would force
-every simple to be invertible, and the Perron row would be rational.
+In either quadratic alternative the discriminant is $2h$. Neither
+row can be the Perron row, since $D=h\le6$ would force the ring to
+be pointed and that row rational. Lemma~\ref{sph:lem:quadratic-row-difference}
+now gives $2h\ge 2\operatorname{disc}(F)=4h$.
 \end{proof}
 
 \begin{theorem}\label{sph:thm:twelve-3-12}
@@ -3809,7 +3811,7 @@ so $24\mid m$. Any order on an isolated $K$-axis has the form $A=\mathbb Z_2+2^v
 
 Transfer the factor ranks across $R/2R\simeq T/2T$.
 As in Lemma~\ref{sph:lem:r6-two-threes-dyadic}, the rank-one factor is
-the unique odd rational-codegree row, of norm $a\equiv3\bmod4$. All even-codegree rational rows of $R$ reduce to the unique residue character of the other local factor, the reduction of the eight-row of $T$. A norm-eight integral vector of length six with unit coordinate one has exactly four odd entries. Hence these rational ordinary codegrees are divisible by four. Two rational four-rows would have the same support. If $e_1,e_2$ are their primitive idempotents, $u=1-2(e_1+e_2)$ is integral by the row idempotent formulas and the common support. It satisfies $u^2=1$, has unit coefficient zero and ordinary FP value one. Since $\|u\|^2=1$, it is a basis element of FP dimension one, a contradiction. Thus there is at most one rational ordinary four-row.
+the unique odd rational-codegree row, of norm $a\equiv3\bmod4$. All even-codegree rational rows of $R$ reduce to the unique residue character of the other local factor, the reduction of the eight-row of $T$. A norm-eight integral vector of length six with unit coordinate one has exactly four odd entries. Hence these rational ordinary codegrees are divisible by four. Two rational four-rows would have the same support and give a nonunit invertible by Lemma~\ref{sph:lem:ordinary-four-pair}. Hence at most one such row occurs.
 
 \emph{The ordinary spectrum.}
 If an ordinary complementary pair had irrational codegrees of mass $z$, one would have $z\ge5/12-s>0$ and squared gap at least $z^2/3$ as before. By \eqref{sph:eq:twelve-312-mixed} and \eqref{sph:eq:38-gaps},
@@ -3937,10 +3939,9 @@ The parity isomorphism identifies the two residue characters and
 the ranks of their local factors in the ordinary and signed orders.
 Every integral ordinary row therefore has four odd entries. An orbit of odd rational codegree is an isolated maximal
 unramified factor by Lemma~\ref{sph:lem:trace-order-conductor}. Its residue fields are all $\mathbb F_2$, so it would
-have a local factor of rank one. Finally two rational four-rows
-with equal support give a nonunit invertible by
-$1-2(e_1+e_2)$, as in Theorem~\ref{sph:thm:twelve-3-8}. There are only
-two residue characters, hence only two possible supports.
+have a local factor of rank one. By Lemma~\ref{sph:lem:ordinary-four-pair}, two rational four-rows with the
+same support would give a nonunit invertible. The two residue characters
+allow at most two supports.
 \end{proof}
 
 \begin{theorem}\label{sph:thm:four-four-distinct}
@@ -4199,15 +4200,12 @@ Any nonreal ordinary row has imaginary quadratic character field $F$: there is o
 $h=|\operatorname{disc}(F)|b^2$, $b\in\mathbb Z_{>0}$, by
 orthogonality to its conjugate, since $X,Y$ are the unique
 dual pair. Hence it cannot have codegree six. At codegree four
-its field is Gaussian and its row has exactly one nonunit real
-entry, equal to $-1$ on an invertible by orthogonality to FP.
-This forces $g$ to be an actual invertible by the preceding
-discussion.
+its field is Gaussian, so Lemma~\ref{sph:lem:ordinary-four-pair}
+gives a nonunit ordinary invertible.
 
 In the absence of a nonunit invertible there are therefore at
-least two integral ordinary four-rows. They have different
-supports, since the usual idempotent $1-2(e_1+e_2)$ from two
-four-rows with equal support would be a nonunit invertible.
+least two integral ordinary four-rows with different supports,
+again by Lemma~\ref{sph:lem:ordinary-four-pair}.
 Their distinct supports exhaust the possible dyadic residue
 rows, so all integral ordinary rows have norm divisible by
 four, and there are at most two ordinary four-rows. The remaining
@@ -4359,12 +4357,9 @@ test gives $d=8$, $N(D)$ square and $s=1/8$.
 Each rational codegree-four row has four entries $\pm1$, including
 the unit. By orthogonality the two-element zero sets of two such
 rows coincide or are disjoint. There are three such sets on five
-nonunit coordinates, so two coincide. Their sum has support the
-unit and a nonunit $g$, with coefficients $2,-2$ by orthogonality
-to the Perron row. Thus $\operatorname{FPdim}(g)=1$ and
-$1-g$ is twice the sum of the two primitive idempotents. Hence $g$
-is an involution with a two-dimensional minus-eigenspace. Consequently $g$ swaps $1,g$ and $X,gX$ for
-one additional simple $X$, and fixes the other two. The same is true
+nonunit coordinates, so two coincide. By Lemma~\ref{sph:lem:ordinary-four-pair}
+the corresponding involution $g$ swaps $1,g$ and $X,gX$ for one
+additional simple $X$, and fixes the other two. The same is true
 on the positive signed basis. The two signed characters with $g=-1$
 therefore form a full $K$-orbit and have rows
 $(1,-1,q,-q,0,0)$. On the two-dimensional space with basis
@@ -5470,11 +5465,10 @@ With $c_0=288/289$ the mixed bound gives
 Suppose now that the signed involution is not an actual invertible.
 All ordinary rational codegrees are even and at least four as before. At two, the signed short factor cannot be isolated (in the rational case its two branches share a common reduction): on the projection its regular discriminant valuation is two, whereas its isolated perfect-trace value would be four. The two $K$-branches are ramified. Thus the only possible dyadic local ranks are six or four and two, and all residue fields are $\mathbb F_2$. The ordinary order has the same local ranks and residue fields by reduction modulo two.
 
-Two irrational ordinary complementary pairs contribute at least $(1-s)^2/2$. With just one such pair the two smaller rational denominators cannot be $(4,4)$ or $(4,6)$. A nonrational pair of codegree four is Gaussian, forcing an actual invertible by its real part, while two rational four-rows with common support do so by their idempotents. In the other cases the two rational rows have distinct reductions (norm four and norm six cannot be congruent modulo four). Each ramified quadratic branch then has to join one of them, since neither rational axis splits off at two. This would give dyadic ranks three and three. Therefore the irrational pair has mass at least $5/8-s$ and contributes at least $(5/8-s)^2$. Both alternatives contradict the mixed bound: the minima over real $s$ of $c_0((499/1000)^2+2s^2)+(1-s)^2/2$ and $c_0((499/1000)^2+2s^2)+(5/8-s)^2$ both exceed $1/2$.
+Two irrational ordinary complementary pairs contribute at least $(1-s)^2/2$. With just one such pair the two smaller rational denominators cannot be $(4,4)$ or $(4,6)$. A nonrational pair of codegree four is Gaussian. Either this pair or two rational four-rows with common support would give an ordinary invertible by Lemma~\ref{sph:lem:ordinary-four-pair}. In the other cases the two rational rows have distinct reductions (norm four and norm six cannot be congruent modulo four). Each ramified quadratic branch then has to join one of them, since neither rational axis splits off at two. This would give dyadic ranks three and three. Therefore the irrational pair has mass at least $5/8-s$ and contributes at least $(5/8-s)^2$. Both alternatives contradict the mixed bound: the minima over real $s$ of $c_0((499/1000)^2+2s^2)+(1-s)^2/2$ and $c_0((499/1000)^2+2s^2)+(5/8-s)^2$ both exceed $1/2$.
 
 Suppose all four ordinary complementary codegrees are rational. By Lemma~\ref{sph:lem:real-four-six}, every real four-row or six-row
-is integral. A nonreal four-row forces a nonunit invertible as
-above. A nonreal six-row would give $6=|\operatorname{disc}(F)|b^2$
+is integral. A nonreal four-row likewise gives an invertible by Lemma~\ref{sph:lem:ordinary-four-pair}. A nonreal six-row would give $6=|\operatorname{disc}(F)|b^2$
 for its imaginary quadratic character field, since there is only
 one dual pair of simples. No such discriminant exists.
 
@@ -7305,11 +7299,8 @@ dimension orbits then have reciprocal mass $1/2$.
 Neither rational branch splits off at two, since its unit coefficient
 would be $1/4$, and their union cannot split off either, since its
 coefficient would be $1/2$. Thus the two rows agree modulo two.
-Each has four entries $\pm1$. By orthogonality their sum is supported
-at $1,g$ with entries $2,\pm2$. Orthogonality to the Perron row
-gives $d_g=1$ and the entry $-2$. Multiplication by $g$ has eigenvalues
-$1$ four times and $-1$ twice, so $g$ is an involution with two
-transpositions. Its positive lift has the same permutation and is $1$
+Lemma~\ref{sph:lem:ordinary-four-pair} gives the asserted involution.
+Its positive lift has the same permutation and is one
 on the quartic orbit. The two conjugate characters take the same sign
 on $g$, necessarily $-1$ by the zero unit coefficient. Their rows
 therefore vanish at the two fixed points and alternate on each
@@ -7973,7 +7964,7 @@ Lemma~\ref{sph:lem:quartic-short-pairs} leaves only the ordinary codegrees
 $8\pm4\sqrt2$ at reciprocal mass greater than $3/8$.
 Their projection equality contradicts $v\ne0$.
 
-With two rational ordinary four-rows there is an actual invertible with two transpositions, by the proof of Lemma~\ref{sph:thm:cyclic16-irrational-finite}. Hence $s=t=1/2$ and $f=2+2y^2$ for $y\in\mathbb Z[\sqrt2]$ with $yy'=-1$. Outside the short pair, $N\ge800$ and $v^2\ge49/200$. Thus $|P_2|\le1/\sqrt{200}$. Under the assumed collapse, $p_2-p_0\ge (s-|P_2|)/2-2e>21/100$, and $|Q_1|\ge(t-4e)/\sqrt2$. These bounds violate $4|Q_1|+16|P_1|^2\le2$. This proves the claim for every nonshort pair and gives $\operatorname{Tr}_K(x)\le1000$.
+With two rational ordinary four-rows there is an actual invertible with two transpositions, by Lemma~\ref{sph:lem:quartic-four-rows}. Hence $s=t=1/2$ and $f=2+2y^2$ for $y\in\mathbb Z[\sqrt2]$ with $yy'=-1$. Outside the short pair, $N\ge800$ and $v^2\ge49/200$. Thus $|P_2|\le1/\sqrt{200}$. Under the assumed collapse, $p_2-p_0\ge (s-|P_2|)/2-2e>21/100$, and $|Q_1|\ge(t-4e)/\sqrt2$. These bounds violate $4|Q_1|+16|P_1|^2\le2$. This proves the claim for every nonshort pair and gives $\operatorname{Tr}_K(x)\le1000$.
 
 For the short pair, Lemma~\ref{sph:prop:quartic-twenty-four-fold} gives
 $s=t=1/2$, Gram dominance, positive integral mixed moments and odd
@@ -9708,17 +9699,23 @@ For $d>m+2$ use $D>d^2+d+H_d+4$ directly.
 \end{proof}
 
 
-\begin{theorem}\label{thm:window-270}
-Through $D\le270$ there are $56$ realized based rings. The sharp maximum fusion coefficient in this range is seven. The interval
-$215<D\le270$ contains only $K_0(\mathcal{AH}_1)$.
-It has $D=136+32\sqrt{17}$.
+\begin{theorem}\label{thm:window-270}\label{thm:window-303}
+Among rank-six complex fusion categories there are $55$ distinct based rings
+with $D\le215$ and $56$ with $D\le303$. The sharp maximum fusion coefficient
+throughout $D\le303$ is seven, already attained at $D=72$.
+The only ring with $215<D\le303$ is $K_0(\mathcal{AH}_1)$, with
+$D=136+32\sqrt{17}<270$.
 \end{theorem}
 \begin{proof}
-Suppose $m=\mu\ge10$. The five-invertible, weakly integral,
-noncommutative and faithfully graded classifications allow us to assume
-that the ring is commutative with trivial universal grading, irrational
-$D$, and at most four invertibles. The relative bound
-$D>m^2+3m+20$ gives $m\le14$. At most two dimensions can reach ten.
+Suppose $D\le303$ and $m=\mu\ge10$. With five invertibles the Pell
+restriction in Theorem~\ref{thm:fivepell} gives $m\ge40$ and $D>m^2$.
+The weakly integral, noncommutative and faithfully graded lists
+(Corollary~\ref{cor:weakly-integral-count} and
+Theorems~\ref{thm:noncomm-complete},~\ref{thm:graded-all}) contain
+no such ring. Thus the ring is commutative with trivial universal grading,
+irrational $D$, and at most four invertibles. The relative bound
+$D>m^2+3m+20$ gives $m\le15$. Three dimensions at least ten would force equality in
+$D\ge3\cdot10^2+3=303$, hence integrality.
 
 The commutative symmetric trilinear form $t_{ijk}=[1](ijk)$ has a
 coefficient at least ten. All three labels there have dimension at
@@ -9760,12 +9757,12 @@ In a dual-pair case $dA_{ij}\le u_i u_j$ by counting $X^*$ in $ij$.
 The block $A$ cannot vanish in the first case by the corank-one theorem.
 In the second case $A=0$ would violate $(B^2)_{44}=(B^2)_{55}$,
 since then the left side is $s_4^2$ and the right side is
-$k^2+\sum_i s_i^2$. All entries are integers between zero and $14$.
+$k^2+\sum_i s_i^2$. All entries are integers between zero and $15$.
 
 Enumerate the integer parts of the six dimensions under $v^{\mathsf t}v
-\le270$, with $u_1\le\cdots\le u_4$.
+\le303$, with $u_1\le\cdots\le u_4$.
 If the only prescribed large label is $5$, one can further impose
-$\lfloor d\rfloor^2+\lfloor d\rfloor+8\le270$: with a unique
+$\lfloor d\rfloor^2+\lfloor d\rfloor+8\le303$: with a unique
 dimension at least ten the bound $P\ge d+8$ follows from the existence
 of a small product containing $X$, as in
 Theorem~\ref{thm:relative-multiplicity}; with two such dimensions
@@ -9774,119 +9771,11 @@ the entries of $A$ and the dimension equations bound the entries of $s$.
 Refine the intervals $24$ times using the same two equations, rounding
 outwards on the grid $\frac1{128}\mathbb Z$. Keep connected matrices
 and identify permutations of labels $1,\ldots,4$ fixing $0,5$.
-The four cases, in order $B_{55},B_{45}$ for self-dual and $B_{44},B_{55}$
-for dual-pair labels, give $21276,950,0,0$ matrices, respectively.
-The two nonempty lists are disjoint.
+The four cases, in order $B_{55},B_{45}$ for a self-dual generator and
+$B_{44},B_{55}$ for a dual pair, give $213699,10175,0,0$ matrices.
+The two dual-pair cases are empty. It remains to test whether a matrix
+from either of the first two cases can be $N_X$ for a self-dual generator.
 
-For each matrix, the largest root $d$ of its characteristic polynomial
-is simple and $d>\rho(A)$ by connectedness. Thus $u=d(dI-A)^{-1}s$.
-The code tests cyclotomicity of $d$ by excluding nonabelian splitting
-fields, integrality of the entries of $u$, and the $d$-number property
-of $D=d^2+u^{\mathsf t}u$. A rational Perron root gives an integral
-category. The files in \ghdir{supplements/rank6/merged/code/classification/window270}{classification/window270/} carry out
-the enumeration and all the exact polynomial tests. Thirteen matrices
-survive, one with $D$ the larger root of $D^2-290D+2900$, above $270$.
-The twelve others have the following eight multisets. Write
-$h(p,q)$ for the positive root of $z^2=pz+q$.
-\[
-\begin{array}{c|l}
-\text{matrices}&\text{simple dimensions, with repeats indicated by exponents}\\\hline
-1&1^{4},\,h(10,2)^2\\
-3&1^2,2^2,\,h(10,5)^2\\
-3&1^2,3^2,\,h(10,10)^2\\
-1&1^3,\,h(4,6)^2,\,2h(4,6)+3\\
-1&1^2,\,h(3,2)^3,\,3h(3,2)+2\\
-1&1^2,a,b^2,ab,\quad a=h(2,2),\ b=h(5,1)\\
-1&1,2,a,2a,b,ab,\quad a=h(2,1),\ b=h(5,5)\\
-1&1^2,a,b^2,ab,\quad a=h(4,2),\ b=h(3,1).
-\end{array}
-\]
-In the first row $YY^*$ has two invertibles, so the four invertibles
-act transitively on the two outside labels $Y,Z$, with stabilizer $H$
-of order two. The large products are translates of $YY^*$.
-If $Y^*=Z$, self-duality gives five copies of each large label in
-$YY^*$, precluding multiplicity ten throughout. Otherwise both labels
-are self-dual. Taking $Z=gY$ gives $Z^2=g^2Y^2=Y^2$ because
-$g^2\in H$ fixes $Y$. Multiplicity ten gives the common square
-$\sum_{h\in H}h+10V$ for a single outside label $V$. Then $H,V$
-form a rank-three near-group subcategory of multiplicity ten, excluded
-by the rank-three classification.
-In the fifth row write $b=h(3,2)$ and $X$ for the simple of dimension
-$b^2=2+3b$. All diagonal entries of $N_X$ at the three $b$-labels
-are zero in the surviving matrix. Thus $UU^*$ omits $X$ at every
-$b$-label $U$, and comparison of the constant coefficient in
-$\dim(UU^*)=2+3b$ forces both invertibles to occur. The involution
-fixes all three $b$-labels and $X$, whose dimension is unique.
-Theorem~\ref{thm:twofixed} then forces integrality.
-The fourth row has three invertibles. The third is impossible by taking the product
-of a dimension-three simple with its dual. Its dimension nine is
-less than the next dimension $h(10,10)$. Its invertible part has
-dimension one or two, leaving a dimension not divisible by three.
-In the seventh row the dimension-two simple is unique, hence
-self-dual, and has no decomposition of its square after removing
-the unit: the remainder has dimension three and the only nontrivial
-dimensions at most three are $2$ and $1+\sqrt2$. There is just one
-invertible. In the sixth and eighth rows $1,a,b,ab$ are rationally
-independent, since the two quadratic fields have different
-discriminants. Comparison of these coefficients and nonnegativity
-give a rank-four subcategory on $1,g$ and the two $b$-objects in
-row six, and a rank-three subcategory on $1,g$ and the $a$-object
-in row eight. The pivotal rank-four list has no simple of dimension
-$(5+\sqrt{29})/2$ in a category with that multiset~\cite{dpp}.
-The rank-three list excludes $a^2=1+g+4a$~\cite{ostrik3}.
-
-In the second row write $y=h(10,5)$, and let $Y,Z$ be the two objects
-of dimension $y$. The four integral simples span a subcategory
-$\mathcal A$ with the ring of $\operatorname{Rep}(D_{10})$.
-In each product of two large objects, the integral part has dimension
-five and the two outside multiplicities sum to ten. If the nonidentity
-invertible $g$ fixed $Y$, then $YY^*$ would have exactly two
-invertible constituents, leaving an odd dimension for the contribution
-from dimension-two simples. Thus $g$ interchanges $Y,Z$.
-All three products $Y^2,YZ,Z^2$ are translates of $YY^*$.
-If $Y^*=Z$, the self-dual product $YY^*$ has equal outside
-multiplicities, both five, which translates preserve. This contradicts
-$m\ge10$. Thus $Y,Z$ are self-dual and $Y^2$ contains ten copies
-of just one of $Y,Z$.
-
-The spherical structure on $\mathcal A$ is its positive one:
-$\mathcal A$ is integral, hence pseudo-unitary, and its adjoint
-subcategory equals $\mathcal A$, as one sees in the dihedral ring.
-In particular $g$ has spherical dimension one. The common spherical
-dimension of $Y,Z$ is therefore a root of $t^2=5+10t$, so every
-spherical dimension belongs to $\mathbb Q(\sqrt{30})$. The
-two-dimensional ideal $g=-1$ consists of the antisymmetric directions
-for the two free pairs $1,g$ and $Y,Z$. Both dimension-two simples
-are fixed by $g$. In this ideal the equation of $Y^2$ gives the two
-characters $Y\mapsto t$, $Z\mapsto-t$, where $t^2=1\pm10t$ (the
-same sign for both roots). Their formal codegrees $2+2t^2$ are
-irrational in $\mathbb Q(\sqrt{26})$. This contradicts central
-induction, since the spherical dimension of the constituent of
-codegree $f$ is $\dim(\mathcal C)/f$, and its restriction has spherical
-dimension in $\mathbb Q(\sqrt{30})$.
-
-All high-multiplicity possibilities have now been excluded.
-The exact comparison of the $57$ models and two then-unmodeled tensors in~\cite{palatlas} gives $55$ rings through $215$, including the dual-pair Klein ring realized in Theorem~\ref{thm:r9-klein-realized}. The maximum coefficient seven is attained already at dimension $72$. The script \ghfile{supplements/rank6/merged/code/classification/verify_dimension_counts.py}{classification/verify_dimension_counts.py} compares the largest eigenvalues of the Casimir $\sum_i N_iN_i^{\mathsf t}$ using rational root isolation. The multiplicity-nine catalogue has exactly one entry between $215$
-and $270$, namely the Asaeda--Haagerup ring. Its dimension polynomial is
-$D^2-272D+1088$.
-\end{proof}
-
-
-\begin{theorem}\label{thm:window-303}
-Every rank-six complex fusion category of Frobenius--Perron dimension
-at most $303$ has one of the $56$ realized based rings of Theorem~\ref{thm:window-270}. The sharp maximum fusion multiplicity is seven. There is no such category in $136+32\sqrt{17}<D\le303$.
-\end{theorem}
-\begin{proof}
-Suppose $270<D\le303$ and $m\ge10$. The relative multiplicity bound
-gives $m\le15$. Three dimensions at least ten would already use $300$.
-The three others each contribute at least one, so equality throughout
-would be necessary, giving an integral ring. Thus the four matrix
-cases and their completeness proof in Theorem~\ref{thm:window-270}
-apply without modification. In order, their counts are
-$213699,10175,0,0$. In particular all the retained matrices are
-ordinary multiplication matrices of self-dual generators.
-
-One further necessary test sharply shortens the field calculation.
 Let $B=N_X$, with labels as above. On expanding $X^r$ in the simple
 basis, for each pair $i,j$ one obtains
 \[
@@ -9902,55 +9791,95 @@ whether subtracting a bounded combination of the second pair from the
 target reaches the list. Testing $1\le i\le4$ and $i\le j\le5$
 leaves $113$ matrices. Of these, $64$ fail the rationality or abelian
 field test, $28$ fail the $d$-number test and two are weakly integral.
-Of the $19$ left, nine have $D\le270$ and two have $D>303$.
-The eight remaining matrices have the following four possibilities.
-All counts, polynomial identities and comparisons are reproduced in
+For the field tests, connectedness gives $d>\rho(A)$ and the remaining
+Perron coordinates are $u=d(dI-A)^{-1}s$. The tests use these exact
+coordinates and $D=d^2+u^{\mathsf t}u$. Of the $19$ retained matrices,
+two have $D>303$. Write $h(p,q)$ for the positive root of $z^2=pz+q$.
+The other $17$ matrices have the following data, where exponents on
+entries indicate repeats. The projection, product test, field tests and
+Sturm comparisons are in
 \ghdir{supplements/rank6/merged/code/classification/window303}{classification/window303/}.
+The exact profile check is supplied as \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/00bcb7ba5f64f17cd4a1933961ee281dcd33c995/supplements/rank6/merged/certification/round_d/bounded_profiles.py}{\nolinkurl{bounded_profiles.py}}.
+\[
+\begin{array}{r|l}
+\text{matrices}&\text{simple dimensions or minimal polynomials}\\\hline
+1,5 & 1^4,y^2,\quad y=h(p,2),\quad p=10,12\ \text{respectively}\\
+2,2 & 1^2,j^2,y^2,\quad j=2,3,\quad y=h(10,1+j^2)\\
+1 & 1^3,h(4,6)^2,2h(4,6)+3\\
+1 & 1^2,b^3,3b+2,\quad b=h(3,2)\\
+1,1,1 & 1^2,a,b^2,ab,\quad (a,b)=(h(2,2),h(5,1)),\\
+&\qquad (h(4,2),h(3,1)),\ (h(6,2),h(2,1))\\
+1 & 1,s,s,s^2,s^2,s^3,\quad s=1+\sqrt2\\
+1 & d^4-130d^2+13=0,\quad D^2-286D+676=0 .
+\end{array}
+\]
+With four invertibles, $YY^*$ has pointed part of dimension two. Thus
+$Y,Z$ form a single orbit with stabilizer $H$ of order two. Every product
+of two outside simples is a pointed translate of $YY^*$. If $Y^*=Z$,
+duality forces $p/2$ copies of each outside label in this product, contrary
+to $m\ge10$. Otherwise $Z=gY$ with $g^2\in H$, so $Z^2=Y^2$ and their
+common square is $\sum_{h\in H}h+nY+(p-n)Z$. Interchange labels so that
+$n\ge10$. If $n=p$, then $H,Y$ generate a forbidden rank-three near-group
+subcategory~\cite[Theorem~1.1]{ostrik3}. Otherwise $p=12$ and $n=10,11$.
+The pointed character of kernel $H$ extends by $Y\mapsto t$, $Z\mapsto-t$
+for either root of $t^2=2+(2n-12)t$. Its codegree $4+2t^2$ generates
+$\mathbb Q(\sqrt2)$ or $\mathbb Q(\sqrt3)$, respectively. But every
+ordinary codegree belongs to $\mathbb Q(D)=\mathbb Q(\sqrt{38})$ by
+Lemma~\ref{sph:lem:central-witness}.
 
-\begin{enumerate}
-\item One dimension vector is $1,s,s,s^2,s^2,s^3$ with
-$s=1+\sqrt2$. For an $s$-object $A$, a product of two $s$-objects has
+For $j=3$ the square with the dual of a dimension-three simple has
+dimension nine, less than $h(10,10)$. Removing its one or two invertibles
+leaves a dimension indivisible by three. For $j=2$, denote the two large
+simples by $Y,Z$ and the nontrivial invertible by $g$. Comparing rational
+and irrational parts in an outside product gives integral part of dimension
+five and total outside multiplicity ten. The parity of five shows that
+$YY^*$ contains just one invertible, so $gY=Z$. Likewise, if $g$ moved
+a dimension-two simple $U$, the integral product $UU^*$ would contain
+one invertible and have odd remaining dimension three. Hence $g$ fixes
+both dimension-two simples. If $Y^*=Z$, all outside multiplicities in
+$YY^*$ and its translates would be five. Thus $Y,Z$ are self-dual,
+and $Y^2$ contains ten copies of one outside label. The ideal $g=-1$
+is spanned by the differences of the pairs $1,g$ and $Y,Z$. Its two
+characters take $Y$ to the roots of $t^2=1\pm10t$, with the same sign.
+Their codegrees $2+2t^2$ generate $\mathbb Q(\sqrt{26})$, whereas
+$\mathbb Q(D)=\mathbb Q(\sqrt{30})$.
+
+The three-invertible row is excluded by Theorem~\ref{thm:class6-three-invertibles}.
+In the row $b=h(3,2)$ let $X$ have dimension $3b+2$. The surviving
+matrix $N_X$ has zero diagonal at all three $b$-labels. Their products
+with their duals therefore omit $X$, and comparison of constants in
+$b^2=2+3b$ forces both invertibles to occur in each. The nonidentity
+invertible fixes all four noninvertibles, contrary to
+Theorem~\ref{thm:twofixed} in this nonintegral ring.
+
+In each row $1^2,a,b^2,ab$ the two quadratic fields are distinct, so
+$1,a,b,ab$ are rationally independent. In the first case the two
+$b$-objects and the invertibles form a rank-four subcategory by comparing
+coefficients in $b^2=1+5b$. Its dimension $2+2b^2>52$ exceeds the
+sharp pivotal rank-four bound $24+12\sqrt3$~\cite[Corollary~5.4]{dpp}. In the other two cases the unique
+$a$-object and the invertibles form a rank-three subcategory with
+$A^2=1+g+kA$, where $k=4,6$, excluded by~\cite[Theorem~1.1]{ostrik3}.
+
+In the $s=1+\sqrt2$ row, a product of two $s$-objects has
 dimension $s^2=1+2s$. It is therefore either a single $s^2$-object
-or the unit plus two $s$-objects. In particular $AA^*$ has the
+or the unit plus two $s$-objects. For an $s$-object $A$, $AA^*$ has the
 latter form. If $B$ is an $s$-object in $AA^*$, reciprocity gives
 $[BA:A]>0$. Thus $BA$ has the second form and contains the unit,
 forcing $B=A^*$. Hence $AA^*=1+2A^*$. Its self-duality gives
 $A=A^*$, producing the forbidden rank-two fusion subcategory
-$A^2=1+2A$.
+$A^2=1+2A$. Finally the quartic generator in the last row cannot lie in
+$\mathbb Q(D)$, contradicting the dimensional grading for a category
+with trivial universal grading~\cite[\S1.2, (13)]{GSFields}.
 
-\item One matrix gives the minimal polynomials
-$z^4-130z^2+13$ for $d_X$ and $z^2-286z+676$ for $D$.
-Under trivial universal grading all simple Frobenius--Perron dimensions
-belong to $\mathbb Q(D)$ by the dimensional grading
-\cite[\S1.2, (13)]{GSFields}, which excludes this quartic $d_X$.
-
-\item One dimension vector is $1,1,a,b,b,ab$, where
-$a^2=2+6a$ and $b^2=1+2b$. Here $a=3+\sqrt{11}$ and
-$b=1+\sqrt2$, so $1,a,b,ab$ are independent. The $a$-object and
-the two invertibles form a rank-three fusion subcategory with
-$A^2=1+g+6A$, excluded by the rank-three classification.
-
-\item Five matrices have dimensions $1,1,1,1,y,y$ with $y^2=2+12y$.
-As in the first row of Theorem~\ref{thm:window-270}, the group of
-invertibles acts transitively on $Y,Z$, with stabilizer $H$ of order
-two. Duality interchanging $Y,Z$ would force six copies of each
-in $YY^*$, and in every translate, contradicting $m\ge10$.
-Thus $Y,Z$ are self-dual with common square
-$\sum_{h\in H}h+nY+(12-n)Z$. Interchange the labels to arrange
-$n\ge10$. For $n=12$ one obtains a forbidden rank-three near-group
-subcategory. For $n=10,11$, use the character of the pointed group
-with kernel $H$, extended to $Y\mapsto t$, $Z\mapsto-t$.
-The remaining equation is $t^2=2+(2n-12)t$. Both choices of its root
-give linear characters, with formal codegrees $4+2t^2$. They generate
-$\mathbb Q(\sqrt2)$ when $n=10$ and $\mathbb Q(\sqrt3)$
-when $n=11$. The formal codegrees of the ordinary ring belong to
-$\mathbb Q(D)$ by the simultaneous induction column
-(Lemma~\ref{sph:lem:central-witness}). Here
-$\mathbb Q(D)=\mathbb Q(\sqrt{38})$, excluding both possibilities.
-\end{enumerate}
-Combining these exclusions with the multiplicity-nine catalogue proves the result. For an exact comparison with $303$, \ghfile{supplements/rank6/merged/code/classification/verify_dimension_counts.py}{classification/verify_dimension_counts.py} isolates the largest root of the Casimir polynomial for every table. Only the Asaeda--Haagerup ring occurs for $215<D\le303$, and a realized table attains multiplicity seven.
+It remains to count among the multiplicity-nine census survivors.
+The script \ghfile{supplements/rank6/merged/code/classification/verify_dimension_counts.py}{classification/verify_dimension_counts.py}
+isolates the largest root of the Casimir $\sum_i N_iN_i^{\mathsf t}$ for
+the $57$ original models and the two subsequently realized tensors
+of~\cite[rank-six companion, Theorem~1.2]{palatlas}. It gives $55$ rings through $215$, including the
+dual-pair Klein ring of Theorem~\ref{thm:r9-klein-realized}. Only the
+Asaeda--Haagerup ring lies in $215<D\le303$, with dimension polynomial
+$D^2-272D+1088$.
 \end{proof}
-
 
 
 \section{Exclusion of degree five}\label{sec:class-quintic}
@@ -10024,6 +9953,36 @@ Therefore $\sum_i t_i^2\le20$, which at the prescribed sum forces every $t_i=2$.
 \section{A bound in full degree}\label{sec:class-six-full}
 Suppose $D=\operatorname{FPdim}(\mathcal C)$ generates a sextic field $K$. The ordinary algebra is a field, so its spherical dimension character is Galois conjugate to the positive one. The dimension character embeds the based ring $R$ as an order in $K$. All simples are self-dual, the field is totally real and cyclic, and $N(D)=\Delta h^2$, where $h=[\mathcal O_K:R]$ and $\Delta=\operatorname{disc}(K)$. Write $a,b,c$ for the quadratic, cubic and faithful character conductors, with $c=\operatorname{lcm}(a,b)$. Put $p_g=1/g(D)$. One has $\sum p_g=1$. The five nontrivial Fourier coefficients of this distribution are bounded by $1/\sqrt c,1/\sqrt b,1/\sqrt a,1/\sqrt b,1/\sqrt c$ in cyclic order. This follows from the twist-fixed modular averaging estimate exactly as in Theorem~\ref{thm:class-quintic}, using the six vacuum-orbit labels in $Z(\mathcal C)$.
 
+\begin{lemma}\label{lem:degree-index-kill}
+Let $R$ be a commutative fusion ring whose Perron character $\lambda$ takes
+values in a number field $K$, and write $D$ for its formal codegree.
+Partition the other complex characters into blocks $B$. For each block
+choose a nonempty finite family of classes $L\in R\otimes\mathcal O_K$
+such that $\rho(L)=0$ for $\rho\in B$ and $\lambda(L)\ne0$. If $I_B$
+is the ideal of $\mathcal O_K$ generated by these $\lambda(L)$, then
+\begin{equation}\label{eq:degree-index-gcd}
+             N_{K/\mathbb Q}(D)\le\prod_B N(I_B).
+\end{equation}
+For a sequence with fixed $K$ and $D\to\infty$, a factor $I_B$ containing
+$u-1,v-1$ has $\log N(I_B)=o(\log D)$ if $u,v\in\mathcal O_K^\times$
+have heights $O(\log D)$ and their archimedean log-absolute-value vectors,
+divided by $\log D$, converge to linearly independent vectors.
+\end{lemma}
+\begin{proof}
+Fix a prime of $\mathcal O_K$. In each block take a class whose Perron
+value realizes the least valuation. The product vanishes at every
+character other than $\lambda$. Its coefficient of the based unit,
+computed by character inversion, is $\prod_B\lambda(L_B)/D$ and belongs
+to $\mathcal O_K$. This gives the required valuation inequality at every
+prime, and hence the norm inequality. For the second assertion apply
+Corvaja--Zannier~\cite[Proposition~2]{CorvajaZannier} with $S$ the
+archimedean places. For each fixed error parameter its exceptional
+one-dimensional subgroups satisfy finitely many relations $u^p=v^q$.
+The independent limits exclude each such relation eventually. The
+nonarchimedean part of the estimate bounds $\log N((u-1,v-1))$ up to
+the fixed factor $[K:\mathbb Q]$, and $I_B$ contains this ideal.
+\end{proof}
+
 \begin{theorem}\label{thm:class-sextic-finite}
 Up to tensor equivalence, only finitely many complex spherical fusion categories of rank six have global Frobenius--Perron dimension of degree six.
 \end{theorem}
@@ -10040,11 +9999,12 @@ The possible conductor pairs form a finite list, as calculated below from $|\wid
 
 For $i\in G$, the unit $u_i=D/i(D)$ belongs to $R$ by central induction. For each $g\ne1$, choose $i,j$ so that $(1-g)(e_1-e_i)$ and $(1-g)(e_1-e_j)$ are linearly independent in the rational regular representation. Such a pair exists because the $e_1-e_i$ span the augmentation space and $1-g$ acts there with rank $6-6/\operatorname{ord}(g)\ge3$. The units $u_i/g(u_i)$ and $u_j/g(u_j)$ are multiplicatively independent for all sufficiently large $D$: with the logarithmic coordinates indexed by inverse embeddings their vectors, divided by $\log D$, converge to the two independent vectors just displayed.
 
-In $R\otimes\mathcal O_K$, subtract the scalar $g(u_i)$ from the integral class $u_i$ to kill its $g$-coordinate. For each $g\ne1$ choose either of the two units just specified, and multiply the five resulting factors. The coefficient of the based unit, evaluated by character inversion, proves that $D$ divides the product of their five identity coordinates in $\mathcal O_K$. At each prime choose the smaller valuation in each pair. This gives
-\[
- (N_{K/\mathbb Q}D)\ \le\ \prod_{g\ne1} N\big((u_i/g(u_i)-1,\ u_j/g(u_j)-1)\big),
-\]
-where $i,j$ are chosen for $g$ and $N$ on the right denotes absolute ideal norm. By the $S$-unit greatest-common-divisor estimate of Corvaja and Zannier~\cite[Proposition~2]{CorvajaZannier}, the logarithm of each factor is $o(\log D)$. Both units lie in a fixed number field and have height $O(\log D)$. The exceptional subgroups in that estimate satisfy $u^p=v^q$ for some integers $p,q$ not both zero. The nonarchimedean contribution is the logarithm of the ideal norm, with the usual field-degree normalization. Thus the estimate applies to the two independent units above. This contradicts $N(D)\ge D$. Bounded $D$ bounds all structure constants, and Ocneanu rigidity gives the assertion.
+Lemma~\ref{lem:degree-index-kill} applies to the five undesired
+embeddings $g$. For each use the two classes $u_i-g(u_i)$ and
+$u_j-g(u_j)$. Their Perron values differ from $u_i/g(u_i)-1$ and
+$u_j/g(u_j)-1$ by units. The five ideal norms therefore have logarithms
+$o(\log D)$, contradicting \eqref{eq:degree-index-gcd} since $N(D)\ge D$.
+Bounded $D$ bounds all structure constants, and Ocneanu rigidity gives the assertion.
 \end{proof}
 
 \paragraph{The possible conductor pairs.} Let $a,b,c$ be the conductors of the quadratic, cubic and faithful
@@ -10536,13 +10496,11 @@ For $i\in G$ the ordinary quotient of the integral Galois translate in Corollary
        \rho(U_i)=f_\rho/i(f_\rho).
 \end{equation}
 
-Suppose for a fixed field $K$ that there is a sequence with $D\to\infty$. For each undesired character $\rho\ne\lambda$, choose an integral class $L_\rho\in R\otimes\mathcal O_K$ with $\rho(L_\rho)=0$ and $\lambda(L_\rho)\ne0$. The unit coefficient of their product, computed by character inversion, is $\prod_{\rho\ne\lambda}\lambda(L_\rho)/D\in\mathcal O_K$. If several choices of $L_\rho$ are allowed, choose independently one with smallest valuation at each prime. Consequently
-\begin{equation}\label{eq:degree-index-gcd}
- N(D)\le\prod_{\rho\ne\lambda}N\big((\lambda(L):L\text{ is an allowed choice for }\rho)\big).
-\end{equation}
-Here all norms of ideals are absolute. We generally take $L=U-\rho(U)$, with $U$ a product of the units \eqref{eq:all-ratio-units} and their inverses. When $\rho(U)$ is a unit, its contribution is the ideal generated by $\lambda(U)/\rho(U)-1$ for the allowed choices. A single class may kill several characters simultaneously; in that case one factor suffices for all of them.
-
-The unit gcd theorem of Corvaja--Zannier \cite[Proposition~2]{CorvajaZannier} gives $\log N((u-1,v-1))=o(\log D)$ for units $u,v$ in fixed $K$ of heights $O(\log D)$ whose vectors of archimedean log absolute values, divided by $\log D$, have linearly independent limits. Indeed for each fixed error parameter the exceptional algebraic subgroups satisfy fixed multiplicative relations. Even allowing finitely many translates, the limiting log vectors exclude every fixed relation $u^a v^b=c$ with $(a,b)\ne(0,0)$. All units used below have the required height bound, since every conjugate codegree lies between one and $D$.
+Apply Lemma~\ref{lem:degree-index-kill} with $L=U-\rho(U)$, where $U$
+is a product of the units in \eqref{eq:all-ratio-units} and their inverses.
+Here $\rho(U)$ is a unit of $K$, so $\lambda(L)$ differs from
+$\lambda(U)/\rho(U)-1$ by a unit. All the ratios used below have height
+$O(\log D)$ because every conjugate codegree lies between one and $D$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:global-degree-finiteness}]
 Let $p_g=1/g(D)$, $s=\sum_g p_g$. Projecting from the spherical-character orbit to the $\lambda$-orbit by Lemma~\ref{sph:lem:mass-fourier-verification} with $r=1$ gives, for every nontrivial character $\chi$ of $G$,
@@ -10918,7 +10876,7 @@ In each column the subring is spanned by the first basis elements up to the leng
 The integral complex fusion categories of rank six and squarefree dimension have precisely the two based rings $\Z[C_6]$ and $\Z[S_3]$.
 \end{proposition}
 \begin{proof}
-By Corollary~\ref{cor:integral-bound} and the $58$-ring census, the possible squarefree dimensions are $6,30,114,210,462$. Dimension six forces pointedness. The dimension-$30$ candidates (11),(12) contain a simple of dimension five or three, excluded by Proposition~5.7 of the rank-six companion to~\cite{palatlas}. In the remaining cases weak group-theoreticity and \cite[Proposition~9.1]{enoWGT} give a group-theoretical category. In a presentation $\mathcal C(G,\omega,H,\psi)$ the dimension is $|G|$. The identity double coset gives a subcategory equivalent to $\operatorname{Rep}(H)$. For $x\notin H$, a simple above $HxH$ has dimension $[H:L]\dim(\pi)$, where $L=H\cap xHx^{-1}$ and $\pi$ is an irreducible projective representation of $L$ \cite[\S6.1]{abdp}. In particular each dimension is at most $|H|$, with equality only when $L=1$, since $\dim(\pi)^2\le |L|$.
+By Corollary~\ref{cor:integral-bound} and the $58$-ring census, the possible squarefree dimensions are $6,30,114,210,462$. Dimension six forces pointedness. The dimension-$30$ candidates (11),(12) contain a simple of dimension five or three, excluded by~\cite[rank-six companion, Theorem~5.11(a)]{palatlas}. In the remaining cases weak group-theoreticity and \cite[Proposition~9.1]{enoWGT} give a group-theoretical category. In a presentation $\mathcal C(G,\omega,H,\psi)$ the dimension is $|G|$. The identity double coset gives a subcategory equivalent to $\operatorname{Rep}(H)$. For $x\notin H$, a simple above $HxH$ has dimension $[H:L]\dim(\pi)$, where $L=H\cap xHx^{-1}$ and $\pi$ is an irreducible projective representation of $L$ \cite[\S6.1]{abdp}. In particular each dimension is at most $|H|$, with equality only when $L=1$, since $\dim(\pi)^2\le |L|$.
 
 If $H=G$, the number of invertibles equals $|G/G'|$. The sign of the regular permutation representation gives a quotient of order two for every group of even squarefree order: an involution acts by an odd number of transpositions. This excludes the type with three invertibles. The remaining types have two invertibles and a simple of dimension at least six. By the classical structure theorem for groups of squarefree order their derived subgroup is cyclic. An abelian subgroup of index two forces every irreducible degree to be at most two.
 
@@ -10932,9 +10890,13 @@ Suppose $H$ is proper. For each candidate the following table lists the only pos
 38&462&(1,1,1,3,3,21)&21&22
 \end{array}
 \]
-Every simple outside $\operatorname{Rep}(H)$ has dimension $|H|$. It follows that $L=1$ for every nontrivial double coset. The Frobenius kernel theorem gives $G=N\rtimes H$ with $H$ acting freely on $N\setminus\{1\}$. When $|H|=6,14,10$, the character degrees of $H$ in the indicated subring show that $H$ is nonabelian, hence dihedral of order twice an odd prime. It has more than one involution, whereas every involution in a Frobenius complement acts on the kernel by inversion. Indeed, for a fixed-point-free involution $u$ of $N$ the map $x\mapsto x^{-1}u(x)$ is bijective and $u$ inverts its image, so there can be at most one such element of the faithfully acting complement.
-
-In the remaining case $|N|=22$. Its set of involutions has size one or eleven, neither divisible by three. This contradicts the free action of a subgroup of order three in $H$.
+Every simple outside $\operatorname{Rep}(H)$ has dimension $|H|$. It follows that $L=1$ for every nontrivial double coset. The Frobenius kernel theorem gives $G=N\rtimes H$ with $H$ acting freely on $N\setminus\{1\}$. For $|N|=15,21,22$ its largest Sylow subgroup is unique, of order
+$5,7,11$, respectively. Its nonidentity elements form an $H$-stable
+set of size $4,6,10$. These sizes are not divisible by the respective
+orders $14,10,21$ of the freely acting complement. For $|N|=19$,
+faithfulness would embed $H$ into the cyclic group
+$\operatorname{Aut}(C_{19})$, whereas the dimension-two simple in
+$\operatorname{Rep}(H)$ forces $H$ to be nonabelian.
 \end{proof}
 
 \subsection{The three candidates in dimension eighty-four}
@@ -11030,7 +10992,16 @@ For (13) the largest square contains every basis element; $\mathcal C$ is solvab
 In dimension $60$ the only integral rank-six rings are (16) and (18). Every realization of either is Morita equivalent to $\mathrm{Vec}_{A_5}^{\omega}$ for some $3$-cocycle $\omega$.
 \end{lemma}
 \begin{proof}
-The five tables (15)--(19) all have full adjoint subring, two invertibles, and a simple of dimension greater than four. Lemma~5.8 of the rank-six companion to~\cite{palatlas} therefore gives the required Morita equivalence. Write a realization as $\mathcal C(A_5,\omega,H,\psi)$. Its subcategory $\operatorname{Rep}(H)$ and the bound $\max_X d_X\le |H|$ determine $H$: the possible proper nontrivial subring dimensions are $2,10$ for (15)--(17) and $2,6$ for (18),(19), while $H=A_5$ would give rank five. Thus $H=D_{2q}$ with $q=5$ or $3$, respectively. Corollary~5.10 of the same companion makes every dimension-$q$ simple self-dual, excluding (17) and (19).
+Tables (15)--(19) all have full adjoint subring, two invertibles and a
+simple of dimension greater than four. Their realizations are therefore
+Morita equivalent to $\mathrm{Vec}_{A_5}^\omega$ by~\cite[rank-six
+companion, Lemma~5.8]{palatlas}. The proper nontrivial subring dimensions
+are $2,10$ for (15)--(17) and $2,6$ for (18),(19). Tables (17) and (19)
+have a non-self-dual simple of dimension five and three, respectively,
+so~\cite[rank-six companion, Theorem~5.11(b)]{palatlas} excludes both.
+In a presentation $\mathcal C(A_5,\omega,H,\psi)$ of (15), the
+subcategory $\operatorname{Rep}(H)$ and $\max_X d_X\le |H|$ force
+$|H|=10$, since $H=A_5$ would give rank five. Thus $H=D_{10}$.
 
 For (15), a dimension-five simple lies outside $\operatorname{Rep}(D_{10})$. Its stabilizer $K$ satisfies $[H:K]\dim\pi=5$ and $(\dim\pi)^2\le |K|$, so $|K|=2$. The sign character of $H$ restricts nontrivially to $K$ and exchanges the two lifts of this double coset. In (15) it fixes a dimension-five simple, a contradiction. The untwisted group-theoretical categories for the two subgroups realize (16) and (18), respectively.
 \end{proof}
@@ -13932,8 +13903,8 @@ $\dim(\mathcal C)/2=4+8d$. The neutral component is a connected
 $1\oplus23\oplus25$ by Theorem~\ref{thm:klein-155-etalgebra}.
 In the nonneutral component only $18,19,24$ have the required twist
 $-i$, with $18^*=19$ of dimension $1+2d$ and $24$ of dimension
-$2+4d$. Thus their multiplicities are $t,t,2-t$. The $(1,0)$
-coordinate of $SL-L$ equals $(t-1)/2$ by the displayed modular
+$2+4d$. Thus their multiplicities are $t,t,2-t$. The coordinate of $SL-L$ at the unit of $\mathcal P$
+tensored with the fermion of $\mathcal B$ (label $0$) equals $(t-1)/2$ by the displayed modular
 matrix in the public reconstruction, giving $t=1$.
 There are consequently six distinct constituents, each once. In particular
 every canonical Lagrangian of a Morita dual has squared Hom norm six,
@@ -13949,48 +13920,17 @@ Both categories have dimension $\dim\mathcal C$, so it is an
 equivalence. The free-module argument for $A_2$ in
 Theorem~\ref{thm:klein-155-etalgebra} identifies its ring as $R'(4)$.
 
-By \cite[Example~19]{FSNat}, the full center of an indecomposable
-$\mathcal C$-module category $\mathcal M$ has forgetful object
-\[
-  \bigoplus_{m\in\operatorname{Irr}\mathcal M}
-  \underline{\operatorname{End}}(m).
-\]
-Since its underlying central object is the same as that for the
-regular module category, comparing the unit multiplicities gives
-$\operatorname{rk}\mathcal M=6$. Write $N_X$ for the action matrix.
-The $G$-stabilizer of any simple module object has cohomologically
-trivial restricted pointed associator, since it acts on a singleton.
-The pointed indicators of $g,gh$ are negative, so the only possible
-stabilizers are $1,\langle h\rangle$. On the $G$-invariant subspace
-$N_X=N_Y$ and $N_X^2=2I+8N_X$. The induced nonnegative orbit matrix
-is irreducible by indecomposability. Its Perron eigenvalue $d$ is
-simple and its rational characteristic polynomial gives equal
-multiplicity to both conjugates. There are exactly two orbits, hence
-their sizes are two and four.
-
-On each orbit collapse the $h$-orbits and order the two resulting
-classes by the action of $g$. Each matrix entry for $X$ is constant
-on the resulting fibers, of sizes one and two respectively. Each
-diagonal orbit block is constant since $N_X^t=N_Y=gN_X$ and
-$gN_X=N_Xg$. The two off-diagonal blocks have values $(p,q)$
-on matching and opposite classes in one direction, and $(q,p)$
-in the other. The $G$-invariant matrix therefore has diagonal
-$2a,4c$ and off-diagonal entries $2(p+q),p+q$. Trace and determinant
-give $a+2c=4$ and $(p+q)^2=1+4ac$.
-On the $h$-invariant subspace where $g$ acts as $-1$, the ring
-relation gives $N_X^2=-2I$; the two off-diagonal entries here are
-$2(p-q),-(p-q)$. Hence $|p-q|=1$. This determines the action
-up to interchanging the two classes on one orbit.
-
-For the regular module, the free $G$-orbit has diagonal zero.
-The regular algebra $1\oplus h$ exists since the pointed associator
-on $\langle h\rangle$ is trivial. In its module category the regular
-module and its $g$-translate form the two-element orbit and have
-diagonal zero by free-module adjunction. Finally, the internal end of
-a simple in the four-element orbit is $1\oplus cX\oplus cY$ by
+For the based module actions apply the general argument of
+Theorem~\ref{thm:r5-klein-morita-rigidity}, whose proof uses only the
+pointed indicators and the defining ring relations in the dual-pair case.
+It gives orbits of sizes two and four and $a+2c=4$, $ac=z(z+1)$.
+The three solutions $(a,c)=(4,0),(2,1),(0,2)$ give distinct actions.
+The regular module and the modules for $1\oplus h$ realize the endpoints.
+A simple in the free orbit has internal end $1\oplus cX\oplus cY$ by
 Frobenius reciprocity. Conversely the regular module over a connected
-separable algebra on $1\oplus X\oplus Y$ has this internal end,
-hence has trivial stabilizer and $c=1$.
+separable algebra on $1\oplus X\oplus Y$ has this internal end. It is
+simple since the algebra is connected, and hence lies in the free orbit
+with $c=1$.
 \end{proof}
 \begin{theorem}\label{thm:klein-four-sixteen}
 Let $K$ be the rank-sixteen based subring on the eight fermion pairs
@@ -14197,8 +14137,9 @@ By Theorem~\ref{thm:klein-four-morita} every dual $\mathcal D$ is itself a reali
 
 \subsection{The obstruction at all higher Pell levels}
 \begin{theorem}\label{thm:r6-klein-semion}
-Suppose a transitive diagonal Klein ring at a positive odd Pell level
-$M\ge4$ has a spherical realization, with $M^2+2=2c^2$.
+Suppose a transitive diagonal Klein ring at a Pell parameter $M\ge4$
+of Proposition~\ref{prop:klein-only-diagonals} has a spherical realization.
+Write $M^2+2=2c^2$ with $c>0$.
 If an invertible $g$ interchanging $X,Y$ has a central lift, then
 \[
                     4Mc\le 5c^2+4c+1 .
@@ -16484,7 +16425,7 @@ $M_t=\sum_{\eta_j=t}m_j^2$ and
 \[
             f_t=M_t^{-1/2}\sum_{\eta_j=t}m_j e_j .
 \]
-Proposition~\ref{prop:five30} and the reality of $S_1$ give
+Proposition~\ref{prop:five30} and $\operatorname{Im} S_1=(M_\omega-M_{\bar\omega})\operatorname{Im}\omega=0$ give
 $(M_1,M_{-1},M_\omega,M_{\bar\omega})=(1,81,24,24)$.
 In particular $f_1$ is a single basis vector.
 
@@ -16670,7 +16611,7 @@ Let $\mathcal C$ be a realization of $R(C_5,40)$. Every fusion category
 categorically Morita equivalent to $\mathcal C$ has the same Grothendieck
 ring. Every indecomposable $\mathcal C$-module category has rank six. The $C_5$-action
 on its simples has a singleton and a free orbit. Ordering them in
-that order, the action of $x$ is constant on the four orbit blocks,
+that order, the six-by-six matrix of the action of $x$ is constant on the four orbit blocks,
 with values
 \[
         \begin{pmatrix}a&b\\ b&c\end{pmatrix},
@@ -16728,12 +16669,12 @@ That matrix is irreducible by indecomposability, and its rational
 characteristic polynomial has the two conjugate roots of
 $t^2-40t-5$ with equal multiplicities. The Perron root is simple,
 so there are two orbits. Their sizes must be one and five.
-The trace and determinant on their span give
+On the ordered basis of orbit sums the matrix is $\left(\begin{smallmatrix}a&5b\\ b&5c\end{smallmatrix}\right)$. Its trace and determinant give
 $a+5c=40$ and $b^2=1+ac$.
 
 In a pseudo-unitary category every indecomposable module category
 has a module trace, and the internal end of a simple is a symmetric
-Frobenius algebra \cite{SchaumannTrace}. In particular every simple
+Frobenius algebra \cite[Proposition~5.8 and Theorem~6.6]{SchaumannTrace}. In particular every simple
 of second indicator $-1$ occurs in that end with even multiplicity:
 the pivotal transpose of its nondegenerate symmetric pairing gives
 an alternating pairing on the corresponding multiplicity space.
@@ -17060,19 +17001,14 @@ invariance of $t$; together with commutativity this is braid invariance,
 as the twist of $V$ is trivial.
 Set $L=p\otimes1-1\otimes p$ and
 $Q(m)=m(m\otimes1)-m(1\otimes m)$, with associators understood.
-Contraction with the copairing gives $L\ne0$ since $\dim V>1$.
+Contraction with the copairing gives $L\ne0$. Indeed the given pivotal structure differs from the positive one by a monoidal automorphism whose scalar on the self-dual $V$ is $\pm1$, so $|\dim V|=\FPdim V>1$.
 Associativity is equivalent to $Q(m)=-sL$. In particular $m\ne0$,
 and the unit-preserving scalings of $V$ act freely on the solutions.
 The isomorphism classes are precisely the points $[m]$ of
 $\mathbb P^{d-1}$ satisfying $Q(m)\bmod\mathbb C L=0$ and $Q(m)\ne0$.
-Indeed the scalar $s$ is then forced. The unit projection gives a
-nondegenerate symmetric Frobenius pairing and the multiplication composed
-with its Frobenius coproduct is $(1+\dim V)1_{1\oplus V}$, proving separability.
+The scalar $s$ is then forced. The unit projection $\varepsilon$ supplies the nondegenerate symmetric Frobenius pairing on $A=1\oplus V$. The composite of its coproduct with multiplication is an $A$-module endomorphism of $A$, hence a scalar by connectedness. Evaluating it between the unit and $\varepsilon$ closes the pairing against its inverse and gives $\dim A=1+\dim V\ne0$. Dividing the coproduct by this scalar proves separability.
 
-This open part of the intersection of quadrics is finite by module-category
-rigidity \cite[Corollary~2.35]{eno}: a connected separable algebra is the
-internal end of its simple regular module. Hence every point of the open part
-is isolated in the projective intersection. The projective B\'ezout inequality
+To apply module-category rigidity, note that the rank of the category of right $A$-modules is bounded uniformly in the multiplication. Every simple module occurs in some free module $X\otimes A$ with $X$ simple. By adjunction its rank is therefore at most $\sum_X\dim\operatorname{End}_A(X\otimes A)=\sum_X[X\otimes A:X]$, which depends only on the object $A$. At each rank there are finitely many module categories up to equivalence by \cite[Corollary~2.35]{eno}. Each algebra here is the internal end of its simple regular module, so there are finitely many isomorphism classes. Hence each point of the open part is isolated in the projective intersection. The projective B\'ezout inequality
 bounds the number of its isolated points by $2^{d-1}$, even in the presence
 of other, positive-dimensional components. Explicitly, take $d-1$ successive
 generic linear combinations of the quadrics, intersecting properly on every
@@ -19525,9 +19461,6 @@ are computed by Galois averages and certified by a Parseval variance
 identity.  Equality of complete trace tuples justifies reuse of
 repeated computations.
 
-For the inputs in the proposition---nonunit rank-eighteen simples
-and the near-group simple $x$---the proposition and the finite base
-cases exclude negative generalized Fourier coefficients at any power.
 
 \begin{proposition}\label{prop:r11-pointed-rotations}
 Every invertible input in the near-group datum, with every simple
@@ -19800,7 +19733,7 @@ In the commutative trivially graded rank-six case with quadratic dimension field
 \]
 \end{proposition}
 \begin{proof}
-For clarity, the spherical simple-dimension field is exactly $K=\mathbb Q(D)$. It contains $D$ because the spherical dimension of the Perron induction constituent is $E/D$, with $E$ the spherical global dimension. Conversely a cyclotomic automorphism fixing $D$ sends the vacuum to an induction label with underlying Frobenius--Perron dimension $D/\sigma(D)=1$, by \eqref{eq:all-ratio-units}. It contains the tensor unit, and trivial universal grading gives only one central lift of the unit. Thus the automorphism fixes the spherical character. All ordinary codegrees belong to $K$ by induction.
+Put $K=\mathbb Q(D)$. Trivial universal grading identifies the spherical simple-dimension field with $K$ by Lemma~\ref{sph:lem:odd-field-equality}. Central induction then places every ordinary formal codegree in $K$ by Lemma~\ref{sph:lem:central-witness}.
 
 For an irrational pair $f,f'$ put $q=1/f+1/f'$ and $t=f/f'+f'/f$. The vacuum-difference vector for the quadratic character, projected after $S$ onto the six induction coordinates, yields $\sum(1/f-1/f')^2\le1/c$, summed over the $m$ pairs with multiplicity. The $d$-number property gives $t\in\mathbb Z$ and $t^2-4=cv^2$ for a nonzero integer $v$. Since $(1/f-1/f')^2=q^2(t-2)/(t+2)$, writing $s=\sum q$ gives
 \[
@@ -19820,7 +19753,7 @@ In the four-cycle write the cyclic labels as $0,A,Y,C$; the two exterior labels 
 \]
 For a character whose codegree occurs only once these are integers, and its codegree is $3+3u^2+v^2+w^2$. At codegree four this forces $u=0$ and a single exterior value $\pm1$. Orthogonality with the Perron character gives an exterior dimension three. In the tuple with five and eight the codegree-five character gives $u=0$, $v,w=\pm1$. The codegree-eight row $(u',v',w')$ must have $vv'+ww'=-3$ by orthogonality. Thus $u'=0$ and, interchanging the exterior labels, $(v',w')=(-v,-2w)$. Orthogonality with the two Perron row expansions gives $v d_V+w d_W=-3$ and $-v d_V-2w d_W=-3$, hence exterior dimensions nine and six.
 
-The integral-dimensional simples form a fusion subcategory by Perron domination and the dimension equations. The three dimensions $d_Y-1,d_Y,d_Y+1$ are either all integral or all irrational. In the latter case the integral subcategory has rank at most three. Its simple dimensions are at most two by the rank-two and rank-three lists \cite[Theorem~1.1]{RankTwoSeries}, \cite[Theorem~1.1]{RankThreeSeries}, excluding the exterior simple. In the former case its rank is at least five. It cannot have rank six, and Theorem~\ref{thm:six-corank-one} requires a pointed rank-five subcategory in irrational dimension. This also excludes the displayed exterior dimensions. Thus $s\ge1/60$. The inequality at the start now gives $c\le60^2+4\cdot60=3840$; the classified three-invertible cases satisfy this directly.
+The integral-dimensional simples form a fusion subcategory by Lemma~\ref{sph:lem:integral-regular}. The three dimensions $d_Y-1,d_Y,d_Y+1$ are either all integral or all irrational. In the latter case the integral subcategory has rank at most three. Its simple dimensions are at most two by the rank-two and rank-three lists \cite[Theorem~1.1]{RankTwoSeries}, \cite[Theorem~1.1]{RankThreeSeries}, excluding the exterior simple. In the former case its rank is at least five. It cannot have rank six, and Theorem~\ref{thm:six-corank-one} requires a pointed rank-five subcategory in irrational dimension. This also excludes the displayed exterior dimensions. Thus $s\ge1/60$. The inequality at the start now gives $c\le60^2+4\cdot60=3840$; the classified three-invertible cases satisfy this directly.
 \end{proof}
 
 
@@ -20502,7 +20435,7 @@ common support, their sum is $2(e_0-e_g)$ for a nontrivial
 invertible $g$. Indeed orthogonality between them forces exactly two
 positions of agreement, and orthogonality to the Perron row forces the
 opposite sign at the second. The same sum is obtained for a Gaussian
-pair by taking twice the real part. As in Theorem~\ref{thm:r4-33-fours},
+pair by taking twice the real part. As in Proposition~\ref{prop:r5-common-four-universal},
 $g$ has just two negative characters and hence fixes two simples.
 Their rank-one module actions trivialize the pointed associator and
 $\nu_2(g)=1$ in the positive structure. In either case
@@ -21828,53 +21761,50 @@ The restriction contains the unit once, hence is forced to be $(1,1,0,0,0,2)$. I
 \end{proof}
 
 
-\begin{lemma}\label{lem:r4-33-two-threes}
-The complementary prefix $(3,3,5)$ in the one-pair sector is
-impossible at discriminant $33$, at every last denominator $N$.
+\begin{lemma}\label{lem:r6d-positive-13}
+In the commutative, trivially graded rank-six one-pair sector with $D>1650$ and fundamental discriminant $c\ge13$, the spherical character belongs to the Perron pair.
 \end{lemma}
 \begin{proof}
-By the four-cycle or classified triangle argument we may assume the
-two three-rows are rational. The two remaining complementary
-codegrees are distinct singletons: the reciprocal sum forces
-$N>15/2$. Hence all four rows are rational and the spherical
-character belongs to the Perron pair. Write $K=\mathbb Q(\sqrt{33})$,
-$s=\operatorname{Tr}(1/D)=(2N-15)/(15N)$.
-If $3\nmid N$ the coprime two-three twist argument gives
-$s=1/3$, impossible. Otherwise apply the local partner argument of
-Proposition~\ref{prop:r4-inert-three-prefix} at three. The two
-three-rows have distinct residues, the five-axis splits off, and
-only the rational $N$-axis and the ramified quadratic branch remain
-to partner them. The congruence of the $N$-row with one three-row
-gives $9\mid N+3$, so $v_3(N)=1$.
+The spherical character field equals $K=\mathbb Q(D)$ by Lemma~\ref{sph:lem:odd-field-equality}. If its codegree $E$
+were rational, at least two complementary rows would have codegree $E$.
+The algebraic integrality of $E/D$ gives $E^2\ge DD'>1650$,
+so $E\ge41$. The other two complementary codegrees are at least three.
+Consequently
+\[
+ \frac13-\frac2{41}\le s=\frac1D+\frac1{D'}
+ \le\frac1{\sqrt{13}}+\frac2{1650},
+\]
+which is impossible. The spherical codegree must therefore belong
+to the unique irrational pair. Each member occurs once, so the
+corresponding character is a Galois conjugate of the Perron character.
+\end{proof}
 
-The least totally positive unit above one is $u=23+4\sqrt{33}$:
-check $T^2-4=33b^2$ for $1\le b\le8$. Write $D/D'=u^n$.
-The regular discriminant is $3^2\cdot5N\,N_{K/\mathbb Q}(D)$ and
-has the squareclass of $33$. Its three-adic valuation therefore
-makes $v_3(N_{K/\mathbb Q}(D))$ even.
-Since $D=(1+u^n)/s$, an odd $n$ would give $N(D)$ squareclass
-$N(1+u)=48$: the quotient $(1+u^n)/(1+u)$ becomes rational
-after division by $u^{(n-1)/2}$. Thus $n$ is even.
+\begin{proposition}\label{prop:r5-two-three-global}
+In the positive one-pair sector of rank six, two rational complementary character rows cannot both have formal codegree three. Consequently a complementary profile $(3,3,b,N)$ is contained in the previously classified three-invertible case.
+\end{proposition}
+\begin{proof}
+First suppose the two rows $A,B$ are rational. Let $P=d+d'$ be the trace vector of the dimension characters. Use the same letters for the induction labels associated with the complementary characters. On the six columns of $I(1)$ write the two scaled rows of the modular matrix as
+\[
+ v=(1,1,a,t,k,l),\quad w=(1,1,t,c,m,n),\quad a=1-t-k-l,\quad c=1-t-m-n .
+\]
+The last equations are the unit-coordinate restriction identities. On \emph{every} column $Z$ the entries $3S_{A,Z}$, $3S_{B,Z}$ are ordinary integers since they are evaluations of $[FZ]$ by rational characters. This applies also when the final complementary characters are conjugate. Let $W$ have rows $v,w$, and put $J=\left(\begin{smallmatrix}a&t\\t&c\end{smallmatrix}\right)$. Unitarity makes $9I-WW^{\mathsf T}$ positive semidefinite. By the real parts of the twist identities on the same two-dimensional space, the exterior twist-weighted Gram matrix $3J-WW^{\mathsf T}$ lies between $\pm(9I-WW^{\mathsf T})$ in the positive semidefinite ordering. Indeed each exterior Gram summand is a real rank-one positive semidefinite matrix, weighted by the real part of a unit-modulus twist, while all six induction twists are one.
 
-We now show $u^n\equiv-1$ at the inert prime five.
-If $5\nmid N$, all three rational axes other than the five-row
-split off over $\mathbb Z_5$. The nonintegral unit coefficient
-$1/5$ forces the five-row to share its residue with the quadratic
-branch. All Perron entries $(a_i+b_i\sqrt{33})/2$ reduce into
-$\mathbb F_5$, so $5\mid b_i$. Orthogonality to the conjugate row
-gives $\operatorname{Tr}D=33\sum b_i^2$, divisible by $25$.
-Here $v_5(s)=-1$; writing $e=v_5(D)=v_5(D')$ gives
-$v_5(\operatorname{Tr}D)=2e-1$, so $e\ge2$ and
-$v_5(1+u^n)=e-1>0$.
-If $5\mid N$, the rational five- and $N$-axes must share a residue,
-as distinct local factors containing them would each need a further
-partner while only one inert quadratic branch remains. Thus
-$25\mid N+5$ by row orthogonality. This makes $s$ integral at five,
-and induction gives $D/5\in\mathcal O_K$, so
-$1+u^n=sD\equiv0\pmod5$ also in this case.
-But the residue of $u$ has order six: its norm is one and its trace
-is $46\equiv1\pmod5$, so it satisfies $u^2-u+1=0$ and is not $-1$.
-The necessary $n\equiv3\pmod6$ contradicts its evenness.
+The resulting three two-by-two positive semidefinite tests on integers $t,k,l,m,n\in[-2,2]$ give seventeen patterns. In sixteen at least one of $v,w$, say $v$, satisfies
+\[
+ h=v\cdot v<9,\qquad 3a-h=-(9-h)/2,\qquad k,l\le1,\quad k+l\ge0 .
+\]
+This small integer check is given in \ghfile{supplements/rank6/merged/code/classification/verify_two_three_global.py}{classification/verify_two_three_global.py}. All exterior twists supported by the row have three-power order; their normalized rational mean is at least $-1/2$ with equality only at order three. Because their weights are squares of integers, equality in the displayed expression makes each supported exterior twist a primitive cube root. The real part of each such root is $-1/2$. The scalar product of the vacuum with the induction part of the row is
+\[
+ L=s+(a+t)/3+k/b+l/N.
+\]
+The exterior part contributes $-L$ by row orthogonality, so the real part of the mixed twist identity gives $1=3L/2$. With $s=1/3-1/b-1/N$ and $a+t=1-k-l$ this becomes
+\[
+                  (1-k)/b+(1-l)/N=-(k+l)/3.
+\]
+The left side is nonnegative and the right side nonpositive. Equality would require $k=l=1$ and $k+l=0$, impossible.
+
+The seventeenth pattern has $v=(1,1,1,0,0,0)$, $w=(1,1,0,1,0,0)$. In character inversion it gives $3F(A)=P+A$, $3F(B)=P+B$, hence $A\equiv B\pmod3$. Their squared distance is six by orthogonality, whereas divisibility of their difference by three requires a multiple of nine.
+For the consequence about arbitrary codegree-three rows, the triangle of Proposition~\ref{prop:r3-quadratic-conductor} gives three invertibles. A four-cycle has a diagonal one in three times the short-row projector. If the rows were conjugate, the squared absolute values at that position would have positive integral product and sum one, which is impossible. The four-cycle therefore gives the rational case just excluded.
 \end{proof}
 
 
@@ -21882,12 +21812,86 @@ The necessary $n\equiv3\pmod6$ contradicts its evenness.
 At discriminant $33$ the only possible complementary profile is $(3,4,4,N)$ for an integer $N$.
 \end{proposition}
 \begin{proof}
-Use the sole irrational pair and the unit $u=23+4\sqrt{33}$ of the preceding lemma. The trace $46$ gives $s\le2/11$ by the projection inequality. After removing the usual prefixes $(3,3,3),(3,3,4),(3,3,6)$, the prefix $(3,3,5)$ by Lemma~\ref{lem:r4-33-two-threes}, and the claimed exception $(3,4,4)$, every other proper partial reciprocal sum is strictly below $9/11$. The finite enumeration then has $237$ profiles and last denominator at most $115$. We may omit the two-threes coprime case by its twist obstruction and $(3,4,5,7)$ by Proposition~\ref{prop:r4-105-pell}.
+The finite window of Theorem~\ref{thm:r4-quadratic-window} contains no example at $33$. Above the window, Lemma~\ref{lem:r6d-positive-13} permits the positive normalization and Proposition~\ref{prop:r5-two-three-global} removes every two-three prefix, since the three-invertible list has no such field. The least totally positive unit above one is $u=23+4\sqrt{33}$, as follows by testing $T^2-4=33b^2$ for $1\le b\le8$. Its trace $46$ gives $s\le2/11$ by the projection inequality. Set aside $(3,4,4)$. The existing reciprocal enumeration covers the remaining profiles with a superset of $237$ tuples and largest denominator $115$. We may also omit $(3,4,5,7)$ by Proposition~\ref{prop:r4-105-pell}.
 
 The new triple-row possibility $(3,6,6,6)$ needs one further observation. If its three six-rows are one Galois orbit, their character field is cyclic cubic, and its discriminant is a square. All characters are real, so the involution fixes every basis element. Thus the regular trace discriminant has squareclass $33$ from the rational algebra, and squareclass $3\cdot6^3 N(D)$ from the Casimir and the coefficient-of-unit pairing. But $s=1/6$ gives $D=6(1+u^n)$. Its norm has squareclass one for even $n$ and the squareclass of $\operatorname{Tr}(u)+2=48$ for odd $n$. At eleven the two required regular discriminants have different valuation parity. In all remaining cases three equal codegrees can be enumerated as a singleton and pair, the pair allowed to split. The finite frame, residue and Pell tests leave no solution, as verified by \ghfile{supplements/rank6/merged/code/classification/verify_quadratic_33_short.py}{classification/verify_quadratic_33_short.py}.
 \end{proof}
 
 
+\begin{lemma}\label{lem:r5-unramified-three-row}
+In the positive one-pair sector, let $p$ be an odd prime unramified in
+$K$, and $A$ a rational row of codegree $p$. At least one distinct
+complementary induction column has $S_{A,j}\ne0$. In particular for
+$p=3$ such a column has codegree divisible by three.
+\end{lemma}
+\begin{proof}
+Otherwise $pF(A)=d+d'+(p-2)A$ by character inversion. At a prime over $p$, evaluate this vector congruence on a basis element and its square, or on any ring element $x$ and $x^2$ by linearity. The residues $u=d(x)$, $v=d'(x)$ and $w=A(x)$ satisfy $u+v=2w$ and $u^2+v^2=2w^2$. Since $p$ is odd, $(u-w)^2=0$, so $u=v=w$. Since $p$ is unramified, $p\mathcal O_K$ is radical.
+Thus $(d-A)\cdot(d'-A)=p$ would be divisible by $p^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:r6d-three-344}
+In the commutative, trivially graded rank-six sector with one quadratic Perron pair and complementary codegrees $(3,4,4,N)$, let $A,H$ be the induction labels of the $3,N$ rows. In a positive Galois normalization, $3S_{A,A}=1$ and $3S_{A,H}=0$. The row $3S_A$ has six nonzero exterior entries, each $\pm1$, and at most two have twist one. In particular, three ramifies in the dimension field.
+\end{lemma}
+\begin{proof}
+The reciprocal deficit is $s=1/6-1/N>0$, so $N>6$. The singleton rows are rational and the two four-rows are rational or Gaussian by the character-row calculation in Corollary~\ref{cor:r4-silver-four-first-unit}. The spherical character has the real quadratic dimension field by Lemma~\ref{sph:lem:odd-field-equality}, so it belongs to the Perron pair. Choose its positive conjugate.
+
+Each four-row has zero entry on $A$ by coprimality. Put $j=3S_{A,H}$ and $a=3S_{A,A}=1-j$, using character inversion at the unit. On the induction coordinates the scaled three-row has squared norm $h=2+j^2+a^2$. Its full squared norm is nine. The real part of its diagonal twist identity gives $3a\ge2h-9$, leaving $j=-1,0,1$. For $j=-1,1$ the exterior squared masses are respectively $2,6$, and the twist-weighted sums are $-1,-3$. Every supported twist has three-power order by Lemma~\ref{lem:rank6-local-triviality}. Its rational Galois mean is at least $-1/2$ and attains equality only at order three. Hence all supported exterior twists are primitive cube roots. Vacuum orthogonality and the real part of the mixed twist identity then give
+\[
+             s+a/3+j/N=2/3 .
+\]
+For $j=1$ the left side is $1/6$. For $j=-1$ the equality requires $N=12$, excluded by Theorem~\ref{thm:r4-exclude-3412}.
+
+Thus $j=0$. The exterior squared mass is six and its twisted sum is zero. A squared entry of four would outweigh all the others, so the six supported entries are signs. If $m$ of their twists equal one, rational averaging gives exactly $2m$ primitive cubic twists, whence $m\le2$. The $A$ row now vanishes on every other complementary induction label. Lemma~\ref{lem:r5-unramified-three-row} proves the ramification assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:r5-common-four-universal}
+In the commutative, trivially graded one-pair sector in rank six there is no complementary profile $(3,4,4,N)$ in which the rational four-rows have common support or the four-rows constitute a Gaussian pair. There is no restriction on the real quadratic dimension field or the size of $N$.
+\end{proposition}
+\begin{proof}
+Write $A,H$ for the $3,N$ rows and $B,C$ for the four-rows, also using these letters for the corresponding induction constituents. Use the positive normalization of Lemma~\ref{lem:r6d-three-344} and put $s=1/6-1/N$. The two four-rows sum to $2(1-g)$ in simple coordinates. For rational rows orthogonality gives exactly two positions of agreement, the unit and $g$, and their signs must be opposite by Perron orthogonality. For a Gaussian pair use twice its real part. Thus $g=1-2(e_B+e_C)$
+in terms of their character idempotents, so $g$ is an
+involutive invertible. Precisely the two four-rows take value
+$-1$ on $g$. The three-row is $1+g-M$ on its support;
+orthogonality gives $\dim M=2$ and the two four-rows vanish at
+$M$, whence $gM=M$. This trivializes the pointed associator, so
+$\nu_2(g)=1$ in the positive structure and every central label
+over $g$ has twist $\pm1$. The two signs each carry total
+$g$-weighted vacuum mass $1/2$.
+
+There are exactly two common labels of $I(1),I(g)$ counted with
+multiplicity by $[I(1),I(g)]=\operatorname{tr}N_g=2$. The
+three-label occurs over $g$ once: its two four-row entries vanish
+by coprimality and only those rows distinguish $1$ from $g$ in
+character inversion. Neither vacuum label lies over $g$, by the
+same inversion applied to their equal four-row values or by
+Galois from the unit. The second overlap cannot be a four-label,
+since $1/3+1/4>1/2$. Hence it is the $N$-label, with
+multiplicity one. The other positive-twist $g$-labels have
+total weighted mass $s>0$; all negative-twist labels are exterior
+and have mass $1/2$. The sum of the exterior squared
+$g$-multiplicities is $[I(g),I(g)]-2=4$, so there are four
+exterior $g$-labels of multiplicity one. A single label of
+multiplicity two cannot supply positive mass at both signs.
+
+There cannot be just one negative label $W$. Its normalized vacuum entry would be $q_W=\dim(W)/D=1/2$. Its three-row value vanishes by local triviality,
+since its twist is $-1$. Adding the $1,g$ coefficients of $FW$
+in character inversion then gives
+$1=2(q_W+q'_W)+2S_{H,W}$, hence $S_{H,W}=-1/2$.
+The two vacuum entries of its row are $1/2$ each. The two
+four-label entries sum to $-1/2$ and their ratios to $q_W$
+are rational or Gaussian algebraic integers. The remaining row
+norm is $1/4$, so exactly one further entry is nonzero, namely
+$-1/2$ on a four-label. The full row is real and supported on
+twist-one labels. The diagonal twist identity would give
+$1=(STS)_{W,W}=S_{W,W}=0$.
+
+Thus at most two exterior $g$-labels have twist one. Write $\epsilon_Z=3S_{A,Z}$ on the exterior support of the three-row.
+Orthogonality to the sum of the two four-rows gives
+\[
+         \sum_{Z\ {\rm exterior}}\epsilon_Z\,4(S_{B,Z}+S_{C,Z})=-4 .
+\]
+Indeed the vacuum pair contributes four in the scaled scalar product, and the other induction terms vanish. The row sum on an exterior label is $4(S_{B,Z}+S_{C,Z})=-2[FZ:g]$. Its overlap with $A$ can occur only at twist one, by coprime support (or by the twist signs above $g$). Thus two positive exterior $g$-labels occur, each with $\epsilon_Z=1$, and they exhaust the twist-one support of the exterior three-row. Their signed vacuum contribution is $s$. All four remaining nonzero exterior twists on the three-row have order three by its diagonal identity. Vacuum orthogonality together with the real part of the mixed vacuum twist identity therefore gives $s+1/3+s=2/3$, contrary to $s=1/6-1/N$.
+\end{proof}
 \begin{theorem}\label{thm:r4-33-fours}
 At quadratic discriminant $33$ the one-pair sector cannot have
 complementary codegrees $3,4,4,N$, for any $N>6$.
@@ -21895,7 +21899,7 @@ complementary codegrees $3,4,4,N$, for any $N>6$.
 \begin{proof}
 Put $K=\mathbb Q(\sqrt{33})$, $u=23+4\sqrt{33}$ and
 $\kappa=11/12=(46-2)/(46+2)$ as in
-Lemma~\ref{lem:r4-33-two-threes}.
+Proposition~\ref{prop:r4-33-bounded-prefix}.
 Write $s=\operatorname{Tr}(1/D)=1/6-1/N$ and $D/D'=u^n$.
 The singleton three- and $N$-rows are rational. The four-rows
 are rational or Gaussian as shown in
@@ -21978,92 +21982,12 @@ factor, requiring $1/4+1/N\in\mathbb Z_2$. This gives
 $v_2(N)=2$ and $N/4\equiv-1\pmod4$, impossible since
 $N=33b^2$.
 
-It remains to consider rational four-rows of common support or a
-Gaussian pair. In both cases their sum is $2(1-g)$ in the simple
-coordinates: the unit and the one other common-sign position must
-have opposite signs by orthogonality to the positive row. For the
-Gaussian pair use twice its real part. Thus $g=1-2(e_1+e_2)$
-in terms of the two character idempotents, so $g$ is an
-involutive invertible. Precisely the two four-rows take value
-$-1$ on $g$. The three-row is $1+g-M$ on its support;
-orthogonality gives $\dim M=2$ and the two four-rows vanish at
-$M$, whence $gM=M$. This trivializes the pointed associator, so
-$\nu_2(g)=1$ in the positive structure and every central label
-over $g$ has twist $\pm1$. The two signs each carry total
-$g$-weighted vacuum mass $1/2$.
-
-There are exactly two common labels of $I(1),I(g)$ counted with
-multiplicity by $[I(1),I(g)]=\operatorname{tr}N_g=2$. The
-three-label occurs over $g$ once: its two four-row entries vanish
-by coprimality and only those rows distinguish $1$ from $g$ in
-character inversion. Neither vacuum label lies over $g$, by the
-same inversion applied to their equal four-row values or by
-Galois from the unit. The second overlap cannot be a four-label,
-since $1/3+1/4>1/2$. Hence it is the $N$-label, with
-multiplicity one. The other positive-twist $g$-labels have
-total weighted mass $s>0$; all negative-twist labels are exterior
-and have mass $1/2$. The sum of the exterior squared
-$g$-multiplicities is $[I(g),I(g)]-2=4$, so there are four
-exterior $g$-labels of multiplicity one. A single label of
-multiplicity two cannot supply positive mass at both signs.
-
-On each such label the sum of the two four-row evaluations on
-$FW$ is $-2$, by subtracting its unit coefficient from its
-$g$ coefficient. Therefore whenever $q_W$ is rational its reciprocal
-is an even integer, by integrality of $S_{A,W}/q_W$ at the two
-four-labels. The $g$-multiplicity is Galois invariant with positive
-sign on this set, as follows by inversion using the integer
-coefficients $\rho(g)$. The two sign subsets are preserved.
-Any irrational conjugate pair there, of total mass $h$, uses
-at least $\kappa h^2$ of the twist-dividing-two budget $1/33$.
-The vacuum pair already uses $\kappa s^2$. Since $N\ge33$,
-\[
-        \kappa(s^2+1/16)>1/33,\qquad 2\kappa s^2>1/33 .
-\]
-Here and throughout these tests a Galois orbit with irrational $q$
-can be paired consecutively for any lift of quadratic conjugation:
-positive signs give alternating values, so the two-label
-contribution applies even if the permutation has larger order.
-At most three $g$-labels have negative twist. An irrational pair
-among them must have mass $h<1/4$. If alone it cannot supply
-the full $1/2$; if a third is present it gives a rational
-even-denominator reciprocal strictly between $1/4$ and $1/2$,
-also impossible.
-
-There cannot be just one negative label $W$. It would have
-$q_W=1/2$. Its three-row value vanishes by local triviality,
-since its twist is $-1$. Adding the $1,g$ coefficients of $FW$
-in character inversion then gives
-$1=2(q_W+q'_W)+2S_{A_N,W}$, hence $S_{A_N,W}=-1/2$.
-The two vacuum entries of its row are $1/2$ each. The two
-four-label entries sum to $-1/2$ and their ratios to $q_W$
-are rational or Gaussian algebraic integers. The remaining row
-norm is $1/4$, so exactly one further entry is nonzero, namely
-$-1/2$ on a four-label. The full row is real and supported on
-twist-one labels. The diagonal twist identity would give
-$1=(STS)_{W,W}=S_{W,W}=0$.
-
-There are thus at most two positive exterior labels. If they were
-an irrational pair their mass would be $s$, contradicting the
-second projection inequality above. Hence $s$ is one or two positive
-even-denominator reciprocals. This bounds $N$. For $N>200$ a single
-reciprocal is impossible as $1/8<s<1/6$. For two, let $a\le d$
-be their even denominators. Then $a=8,10,12$. Since their sum is
-strictly below $1/6$, the corresponding lower bounds on $d$ are
-$26,16,14$, giving respectively $N\le312,240,84$.
-The squareclass $N=33b^2$ with $3\nmid b$ now leaves only $33,132$.
-At $132$, $s=7/44$ is neither a single even reciprocal nor a sum
-of two: test the smaller denominators $8,10,12$. At $33$ the
-unique even pair for $s=3/22$ is $(8,88)$. But at each such
-positive exterior label the unit coefficient gives
-$1/2-2/a=\rho_3(FW)/3+\rho_N(FW)/N$. The two right denominators
-are odd, forcing $v_2(a)=2$, a contradiction. This completes the
-exclusion.
+The common-support and Gaussian cases are excluded by Proposition~\ref{prop:r5-common-four-universal}.
 \end{proof}
 
 
-\begin{proposition}\label{prop:r4-28-prefix}
-If the quadratic dimension field is $K=\mathbb Q(\sqrt7)$ of discriminant $28$, the four complementary codegrees have the form $(3,4,4,N)$, where $v_3(N)=1$ and $N=21b^2$ or $42b^2$. The two four-rows are rational with the same support or constitute a Gaussian pair.
+\begin{proposition}\label{prop:r4-28-prefix}\label{prop:r4-28-common}
+No rank-six complex spherical fusion category has quadratic dimension field of discriminant $28$.
 \end{proposition}
 \begin{proof}
 By the classified graded, noncommutative and multiple-pair sectors, only one Perron pair and four integral complementary codegrees can occur. Theorem~\ref{thm:r4-quadratic-window} allows us to suppose $D>1650$. Thus their reciprocal deficit $s$ satisfies
@@ -22072,89 +21996,9 @@ By the classified graded, noncommutative and multiple-pair sectors, only one Per
 \]
 In the denominator enumeration all prefixes $(3,3,b)$ with $3\nmid b$ can be removed by the same unramified-three and coprime twist arguments as at $37$. The exceptional prefixes $(3,3,3),(3,3,6)$ were removed previously. Set aside $(3,4,4)$. On the other prefixes the successive denominator bounds produce $116$ profiles with largest denominator $38$. Treat the possibility of a cubic orbit on the three six-rows at $(3,6,6,6)$ as in Proposition~\ref{prop:r4-33-bounded-prefix}: in this case the least totally positive unit is $u=8+3\sqrt7$ and $N(1+u)=18$. The squareclass of the regular trace discriminant would be $3\cdot6^3$ times either one or eighteen, incompatible with the squareclass of seven. For the other Galois patterns the frame and Pell tests leave just $(3,4,7,12)$, $Q=48$, $r=7/64$. Its value $s=4/21$ is too large.
 
-For $(3,4,4,N)$ the short character fields are rational or Gaussian, so the spherical character belongs to the Perron pair. Write $D/D'=u^n$. As in Theorem~\ref{thm:r4-33-fours}, the absolute discriminant of the regular trace pairing has squareclass $3N N_{K/\mathbb Q}(D)$ and also the squareclass of seven. The norm of $D=(1+u^n)/s$ has squareclass one for even $n$ and two for odd $n$. Thus $N=21b^2$ or $42b^2$ respectively; in particular $3\mid N$.
-
-Three splits in $K$. At three the four-row idempotents split off as a group, since their codegrees are units. If the $3$-row and the $N$-row have the same residue, their squared distance $N+3$ is divisible by nine, proving $v_3(N)=1$. If they have distinct residues, each rational axis requires a partner, since its idempotent has nonintegral unit coefficient. The only remaining partners are the two $K$-axes. In the two local identities the unit coefficients $1/3+1/D_i$ and $1/N+1/D_j$ are integral at three. Hence the respective valuations of $D_i,D_j$ equal $1,v_3(N)$, and these valuations agree by the $d$-number property.
-
-Finally suppose the rational four-rows have distinct supports. At two their residues differ, so each requires a partner. The three-row idempotent splits off and $K$ has only one local branch since two ramifies. If $N$ is odd its idempotent also splits off, leaving too few partners. If $N$ is even, the two distinct local factors must pair one four-row with the $N$-row and the other with the $K$-branch. In the first, $1/4+1/N$ must be integral at two. This requires $v_2(N)=2$ and $N/4\equiv3\pmod4$. The squareclass $42$ has odd two-adic valuation, and in the other squareclass valuation two gives $N/4\equiv21\equiv1\pmod4$. This excludes distinct supports. The bounded enumeration and the finite denominator tests used below are independently reproduced in \ghfile{supplements/rank6/merged/code/classification/verify_quadratic_28.py}{classification/verify_quadratic_28.py}.
+The remaining prefix $(3,4,4)$ is excluded by Lemma~\ref{lem:r6d-three-344}, since three is unramified at discriminant $28$. The bounded enumeration is reproduced in \ghfile{supplements/rank6/merged/code/classification/verify_quadratic_28.py}{classification/verify_quadratic_28.py}.
 \end{proof}
 
-
-\begin{proposition}\label{prop:r4-28-common}
-At discriminant $28$ there is no one-pair profile $(3,4,4,N)$
-whose four-rows have common support or form a Gaussian pair.
-\end{proposition}
-\begin{proof}
-Put $u=8+3\sqrt7$, the least totally positive unit above one in
-$\mathbb Q(\sqrt7)$, $D/D'=u^n$, and
-$s=\operatorname{Tr}(1/D)=1/6-1/N$. The arithmetic squareclass
-and local restrictions give $v_3(N)=1$, and
-$N=21b^2$ for $n$ even or $42b^2$ for $n$ odd.
-For completeness the regular trace discriminant, including the
-cancelling involution and Gaussian signs if needed, gives
-$3N\,N(D)$ of squareclass seven. The norm of $1+u^n$ is a square
-or has squareclass $18$ according as $n$ is even or odd.
-In particular $v_3(N)$ is odd. At three the four-axes split
-off, leaving the rational $3,N$ axes and the two split quadratic
-branches. Either the rational rows are congruent modulo three,
-giving $9\mid N+3$ by orthogonality, or each is paired with one
-quadratic branch. In the latter case the local identity coefficients
-$1/3+1/D_i$ and $1/N+1/D_j$ force
-$v_3(N)=v_3(D_j)=v_3(D_i)=1$ since $D$ is a $d$-number.
-
-Use the common-support argument of Theorem~\ref{thm:r4-33-fours}
-through its description of the four exterior $g$-labels: they
-all have multiplicity one, the positive-twist subset has total
-vacuum mass $s$ and the negative-twist subset has total vacuum
-mass $1/2$. The argument there excluding a single negative label
-does not use any discriminant bound. Indeed such a label has
-$q=1/2$ by mass alone, and its three-row evaluation vanishes.
-The sum of its unit and $g$ coordinates gives $S_{A_N,W}=-1/2$.
-Together with its two vacuum entries $1/2$ and its four-row entries
-summing to $-1/2$, integrality of the Gaussian or rational
-central character values exhausts its row norm on twist-one labels,
-contradicting the diagonal twist identity at $W$. Thus there are
-at most two positive exterior labels. Importantly this step makes
-no projection estimate on the negative-twist labels.
-
-For $N\ge84$ the two positive labels cannot form an irrational pair.
-Their mass would be $s$, giving with the vacuum pair a twist-one
-squared projection at least $2(7/9)s^2\ge2(7/9)(13/84)^2>1/28$.
-Here $7/9=(16-2)/(16+2)$ is the minimal squared gap-to-mass
-ratio for the field's nontrivial positive unit. The normalized
-entries on these labels are consequently even-denominator unit
-fractions, by the difference of their $g$ and unit coordinates
-as before. The elementary denominator bound of
-Theorem~\ref{thm:r4-33-fours} gives $N\le312$: for $N>200$ a
-single even reciprocal misses $s\in(1/8,1/6)$, and for two
-the smaller denominator is $8,10$ or $12$ with respective upper
-bounds $312,240,84$ on $N$. The squareclasses and $v_3(N)=1$
-leave precisely $21,42,84,168$.
-
-At $21$ one needs $D=(42/5)(1+u^n)$ with even $n$. Five is
-inert and $u$ has order six modulo five since its trace is
-$16\equiv1\pmod5$. Thus $1+u^n$ is not divisible by five.
-At $42$ we have $D=7(1+u^n)$ with odd $n$. In
-$\mathcal O_K=\mathbb Z[\sqrt7]$ one has $u\equiv-\sqrt7\pmod4$
-and $u^2\equiv-1\pmod4$, contradicting $D/4\in\mathcal O_K$
-from induction. At $84$, $D=(84/13)(1+u^n)$ with even $n$.
-Thirteen is inert and its residue norm-one group has order fourteen,
-in which an even power cannot equal $-1$.
-
-Finally at $168$ the $N$-row in the order $1,g,M,Z,X,gX$ is
-$(1,1,2,z,y,y)$, since it is orthogonal to the three-row $1+g-M$.
-Here $Z$ is the remaining $g$-fixed simple and $\{X,gX\}$ the
-free exterior orbit. Thus $z^2+2y^2=162$, giving $z$ even
-and $y$ odd. The primitive Perron direction has form
-$(0,0,0,p,q,q)$ with $(z/2)p+yq=0$. Primitivity implies $p$
-odd, so $Q=p^2+2q^2$ is odd. Now $s=9/56$, and the vacuum
-equation of Theorem~\ref{thm:r4-quadratic-tenth} reads
-\[
-               28w^2=(56k/9)^2+224/(9Q).
-\]
-The two-adic valuation on the right is exactly five, and the
-valuation on the left is even, a contradiction.
-\end{proof}
 
 
 \subsection{The eight quadratic global dimension fields}
@@ -22174,9 +22018,7 @@ Theorem~\ref{thm:r4-quadratic-37-40} leaves the eight displayed
 discriminants together with $28$ and $33$. At $33$,
 Proposition~\ref{prop:r4-33-bounded-prefix} forces the four complementary
 codegrees to be $3,4,4,N$, and Theorem~\ref{thm:r4-33-fours} excludes this
-for every $N$. At $28$, Proposition~\ref{prop:r4-28-prefix} leaves
-the same profile and determines the support alternatives for the two
-four-rows. Proposition~\ref{prop:r4-28-common} excludes both.
+for every $N$. Proposition~\ref{prop:r4-28-prefix} excludes $28$.
 
 For the converse, one realization for each field is given below. The last
 column counts the realized quadratic rings in the $D\le1650$ window
@@ -22217,75 +22059,32 @@ Theorem~\ref{thm:r4-quadratic-window} proves the claim through $D=1650$. The non
 
 The five-row indicator argument of Theorem~\ref{thm:r4-quadratic-41-44} excludes this frame. For clarity the least-unit gap ratio at $29$ is $\kappa=(27-2)/(27+2)=25/29$. The inequality $\kappa(2/5)^2/2>1/29$ rationalizes every five-power label with nonzero five-row evaluation and $|q+q'|\ge2/5$. The same six exterior signs, their masses $1/5,1/20$ (the latter as a Galois mean), and the four nontrivial fifth roots follow as there. The height equation is $29w^2=100k^2+4$, with $w<2k$ for $k\ge1$. The trace-zero correction is bounded by $10w(2\cdot29)/(4\cdot28)$, using the quadratic Gauss sum at $29$. This would give $\nu_2(v)>19k$, again contradicting $|\nu_2(v)|\le6$.
 
-It remains to analyze $(3,4,4,N)$. The two singleton characters are rational and the four-rows rational or Gaussian. Thus the spherical character is in the Perron pair and we take its positive conjugate. Write $D/D'=u^n$ with $n>0$; then $D=(1+u^n)/s$ and $s=1/6-1/N$. By the regular discriminant identity of Theorem~\ref{thm:r4-33-fours}, $3N N(D)$ has squareclass $29$. Since $N(D)$ has squareclass one for even $n$ and $29$ for odd $n$, we have $N=87b^2$ or $3b^2$, respectively. Three is inert. After splitting off the four-axes at three, the two rational axes of codegrees $3,N$ must share their residue, since they both need partners and there is only one remaining quadratic branch. Thus $9\mid N+3$ by character orthogonality. In particular $N=87b^2$, $3\nmid b$, and $n$ is even.
+The remaining profile $(3,4,4,N)$ is excluded by Lemma~\ref{lem:r6d-three-344}, since three is unramified at discriminant $29$.
+\end{proof}
 
-If the four-rows have common support or form a Gaussian pair, use the argument of Proposition~\ref{prop:r4-28-common}. There are at most two positive exterior labels over $g$, of total mass $s$. They cannot be an irrational pair because $2\kappa(1/6-1/87)^2>1/29$. Hence $s$ is one or two even-denominator unit fractions. The same denominator bound gives $N\le312$, so $N=87$. The value $9/58$ is neither an even reciprocal nor a sum of two, by checking the smaller denominators $8,10,12$.
-
-Suppose finally the rational four-rows $B,C$ have distinct supports. We use the same letters for character rows and their induction labels, write $A,H$ for the $3,N$ rows, and write $P=d+d'$ for the integral trace vector of the Perron character. All six characters are real. Two is inert. The four-axes have distinct residues and each needs a partner at two. The three-axis splits off; hence $N$ is even and the only possible further branches are the rational $N$-axis and the inert quadratic branch. Name the pairs $(B,H)$ and $(C,K)$. The unit coefficient of the first local identity is $1/4+1/N$, so $v_2(N)=2$ and $N/4\equiv3\pmod4$. Its other coefficients are $B_i/4+H_i/N$, giving
-\[
-                      H\equiv B\pmod4,\qquad N\ge348 .
-\]
-Reduction of every $d_i$ in the inert branch has the same residue as the rational $C_i$, so its finite-field trace is zero; thus $P\equiv0\pmod2$.
-
-Use normalized modular entries. Write $t=4S_{B,C}$, $k_B=4S_{B,H}$, $k_C=4S_{C,H}$ and $r_J=4S_{J,J}$ for $J=B,C$. These are integers. Both four-rows vanish on the three-label by coprimality, and on each vacuum label both scaled entries equal one. Character inversion at the unit gives $r_J+t+k_J=2$. Inverting at every coordinate of $FB$ and $FC$ and using $H\equiv B\pmod4$ gives, respectively,
+\begin{lemma}\label{lem:r6d-four-congruences}
+In the positive one-pair sector, let $A,B,C,H$ be rational complementary rows of codegrees $q,4,4,N$, respectively, with $q$ odd. Suppose $B,C$ have distinct supports, $H\equiv B\pmod4$ and $P=d+d'\equiv0\pmod2$. Then $4S_{B,C}$ is even and $4S_{C,H}\equiv2\pmod4$. If $q=3$, the configuration is impossible.
+\end{lemma}
+\begin{proof}
+Use normalized modular entries. Write $t=4S_{B,C}$, $k_B=4S_{B,H}$, $k_C=4S_{C,H}$ and $r_J=4S_{J,J}$ for $J=B,C$. These are integers. Both four-rows vanish on the $q$-label by coprimality, and on each vacuum label both scaled entries equal one. Character inversion at the unit gives $r_J+t+k_J=2$. Inverting at every coordinate of $FB$ and $FC$ and using $H\equiv B\pmod4$ gives, respectively,
 \[
   P+(2-t)B+tC\equiv0,\qquad
   P+(t+k_C)B+(2-t-k_C)C\equiv0\pmod4 .
 \]
 Reduction of the first equation modulo two gives $2\mid t$ since the supports differ. The difference of the two congruences then gives $k_C\equiv2\pmod4$.
 
-We now apply the diagonal twist inequalities to the rational rows $3S_A$ and $4S_C$. Write $j=3S_{A,H}$ and $a=3S_{A,A}=1-j$. On the six induction coordinates the scaled row $3S_A$ has squared norm $h=2+j^2+a^2$. The diagonal twist identity gives $3a\ge2h-9$, whence $j=-1,0,1$. For $j=-1$ the exterior squared mass and twisted squared mass are $2,-1$; for $j=1$ they are $6,-3$. All twists on the three-row have three-power order. The normalized rational mean of such a root is at least $-1/2$ with equality only at order three. Thus in both cases all exterior twists on the row have order three. Vacuum orthogonality together with the real part of the $(A,0)$ twist identity gives $s+a/3+j/N=2/3$. For $j=-1$ this requires $N=12$ and for $j=1$ its left side is $1/6$. Hence $j=0$.
-
-Now there are six nonzero exterior three-row entries $\epsilon_Z=\pm1$: their squared mass is six, their twisted sum is zero, and a squared weight four would exceed all the others combined. If $m$ of their twists equal one, precisely $2m$ have order three by rational trace, so $m\le2$. By coprimality their overlap with the $C$-row is supported on twist one. Orthogonality gives
+Now take $q=3$ and put $s=1/6-1/N$. Lemma~\ref{lem:r6d-three-344} gives $3S_{A,A}=1$, $3S_{A,H}=0$ and six exterior signs $\epsilon_Z$. Let $m\le2$ count the twist-one signs. By coprimality their overlap with the $C$-row has twist one. Orthogonality gives
 \[
                     \sum_{\theta_Z=1}\epsilon_Z(4S_{C,Z})=-2
 \]
 on these exterior labels. Thus $m\ge1$. If the exterior twist-one squared mass of $4S_C$ is at least four, then its twist-one squared norm is at least $2+k_C^2+r_C^2+4\ge10+r_C^2$. Its full squared norm is sixteen, so $4r_C\ge2(10+r_C^2)-16$ is impossible.
 
-We are left with $m=2$ and $4S_{C,Z}=-\epsilon_Z$ on both selected labels. Their signed vacuum sum $X=\sum\epsilon_Z q_Z$ is $1/3-s$, since the other four twists on the three-row are primitive cubes and the real part of its mixed vacuum twist identity gives $s+1/3+X=2/3$. The twist-one squared norm of $4S_C$ is now at least $2+k_C^2+t^2+r_C^2+2$. Combining the diagonal inequality with $2\mid t$, $k_C\equiv2\pmod4$ and $r_C+t+k_C=2$ forces $t=0$, $k_C=2$, $r_C=0$. Indeed $4r_C\ge2r_C^2+2t^2$, so the even $r_C$ equals zero or two, $t=0$, and $r_C=2$ would give $k_C=0$. Equality in the diagonal inequality puts all remaining nonzero entries of $4S_C$ at twist $-1$. The vacuum mass weighted by this row on twist-one coordinates must therefore be $1/2$, by orthogonality and the $(C,0)$ twist identity. Its actual value is $s+2/N-X=0$. This contradiction proves the theorem.
+We are left with $m=2$ and $4S_{C,Z}=-\epsilon_Z$ on both selected labels. Their signed vacuum sum $X=\sum\epsilon_Z q_Z$ is $1/3-s$, since the other four twists on the three-row are primitive cubes and the real part of its mixed vacuum twist identity gives $s+1/3+X=2/3$. The twist-one squared norm of $4S_C$ is now at least $2+k_C^2+t^2+r_C^2+2$. Combining the diagonal inequality with $2\mid t$, $k_C\equiv2\pmod4$ and $r_C+t+k_C=2$ forces $t=0$, $k_C=2$, $r_C=0$. Indeed $4r_C\ge2r_C^2+2t^2$, so the even $r_C$ equals zero or two, $t=0$, and $r_C=2$ would give $k_C=0$. Equality in the diagonal inequality puts all remaining nonzero entries of $4S_C$ at twist $-1$. The vacuum mass weighted by this row on twist-one coordinates must therefore be $1/2$, by orthogonality and the $(C,0)$ twist identity. Its actual value is $s+2/N-X=0$. This proves the last assertion.
 \end{proof}
 
 
-\begin{proposition}\label{prop:r5-common-four-universal}
-In the commutative, trivially graded one-pair sector in rank six there is no complementary profile $(3,4,4,N)$ in which the rational four-rows have common support or the four-rows constitute a Gaussian pair. There is no restriction on the real quadratic dimension field or the size of $N$.
-\end{proposition}
-\begin{proof}
-The reciprocal mass $s=1/D+1/D'=1/6-1/N$ is positive, so $N>6$. The spherical character belongs to the Perron pair and we take the positive conjugate. Write $A,H$ for the singleton characters of codegrees three and $N$, and $B,C$ for the four-rows, also denoting their induction constituents by these letters. In the common-support or Gaussian configuration the sum of the two ordinary four-rows is $2(1-g)$, with $g$ an invertible involution. Recall the common-support argument of Theorem~\ref{thm:r4-33-fours} and Proposition~\ref{prop:r4-28-common}: among the four exterior central labels over $g$ all have multiplicity one, at most two have positive twist, and these positive labels have total mass $s$. These assertions use no conductor bound. Specifically the overlap $I(1),I(g)$ consists of $A,H$, both once. The square-twist condition on $I(g)$ gives mass $1/2$ at either sign. The remaining square multiplicities sum to four, and a single negative label of mass $1/2$ contradicts its diagonal twist identity, as proved there.
-
-The two four-rows vanish on the three-label by coprimality. As in Theorem~\ref{thm:r5-29-unique}, put $j=3S_{A,H}$. The diagonal three-row inequality gives $j=-1,0,1$. The cases $j=\pm1$ have only primitive cubic twists outside the induction set wherever the three-row is nonzero. Its mixed vacuum twist identity then excludes $j=1$ and gives $N=12$ for $j=-1$, which is already excluded by Theorem~\ref{thm:r4-exclude-3412}. Thus $j=0$. The six nonzero exterior three-row entries are signs $\epsilon_Z=3S_{A,Z}$; at most two have twist one. Orthogonality to the sum of the two four-rows gives
-\[
-         \sum_{Z\ {\rm exterior}}\epsilon_Z\,4(S_{B,Z}+S_{C,Z})=-4 .
-\]
-Indeed the vacuum pair contributes four in the scaled scalar product, and the other induction terms vanish. The row sum on an exterior label is $4(S_{B,Z}+S_{C,Z})=-2[FZ:g]$. Its overlap with $A$ can occur only at twist one, by coprime support (or by the twist signs above $g$). Thus two positive exterior $g$-labels occur, each with $\epsilon_Z=1$, and they exhaust the twist-one support of the exterior three-row. Their signed vacuum contribution is $s$. All four remaining nonzero exterior twists on the three-row have order three by its diagonal identity. Vacuum orthogonality together with the real part of the mixed vacuum twist identity therefore gives $s+1/3+s=2/3$, contrary to $s=1/6-1/N$.
-\end{proof}
 
 
-\begin{proposition}\label{prop:r5-two-three-global}
-In the positive one-pair sector of rank six, two rational complementary character rows cannot both have formal codegree three. Consequently a complementary profile $(3,3,b,N)$ is contained in the previously classified three-invertible case.
-\end{proposition}
-\begin{proof}
-The triangle and four-cycle argument of Proposition~\ref{prop:r3-quadratic-conductor} gives either the stated invertible sector or two rational codegree-three rows $A,B$. Let $P=d+d'$ be the trace vector of the dimension characters. Use the same letters for the induction labels associated with the complementary characters. On the six columns of $I(1)$ write the two scaled rows of the modular matrix as
-\[
- v=(1,1,a,t,k,l),\quad w=(1,1,t,c,m,n),\quad a=1-t-k-l,\quad c=1-t-m-n .
-\]
-The last equations are the unit-coordinate restriction identities. On \emph{every} column $Z$ the entries $3S_{A,Z}$, $3S_{B,Z}$ are ordinary integers since they are evaluations of $[FZ]$ by rational characters. This applies also when the final complementary characters are conjugate. Let $W$ have rows $v,w$, and put $J=\left(\begin{smallmatrix}a&t\\t&c\end{smallmatrix}\right)$. Unitarity makes $9I-WW^{\mathsf T}$ positive semidefinite. By the real parts of the twist identities on the same two-dimensional space, the exterior twist-weighted Gram matrix $3J-WW^{\mathsf T}$ lies between $\pm(9I-WW^{\mathsf T})$ in the positive semidefinite ordering. Indeed each exterior Gram summand is a real rank-one positive semidefinite matrix, weighted by the real part of a unit-modulus twist, while all six induction twists are one.
-
-The resulting three two-by-two positive semidefinite tests on integers $t,k,l,m,n\in[-2,2]$ give seventeen patterns. In sixteen at least one of $v,w$, say $v$, satisfies
-\[
- h=v\cdot v<9,\qquad 3a-h=-(9-h)/2,\qquad k,l\le1,\quad k+l\ge0 .
-\]
-This small integer check is given in \ghfile{supplements/rank6/merged/code/classification/verify_two_three_global.py}{classification/verify_two_three_global.py}. All exterior twists supported by the row have three-power order; their normalized rational mean is at least $-1/2$ with equality only at order three. Because their weights are squares of integers, equality in the displayed expression makes each supported exterior twist a primitive cube root. The real part of each such root is $-1/2$. The scalar product of the vacuum with the induction part of the row is
-\[
- L=s+(a+t)/3+k/b+l/N.
-\]
-The exterior part contributes $-L$ by row orthogonality, so the real part of the mixed twist identity gives $1=3L/2$. With $s=1/3-1/b-1/N$ and $a+t=1-k-l$ this becomes
-\[
-                  (1-k)/b+(1-l)/N=-(k+l)/3.
-\]
-The left side is nonnegative and the right side nonpositive. Equality would require $k=l=1$ and $k+l=0$, impossible.
-
-The seventeenth pattern has $v=(1,1,1,0,0,0)$, $w=(1,1,0,1,0,0)$. In character inversion it gives $3F(A)=P+A$, $3F(B)=P+B$, hence $A\equiv B\pmod3$. Their squared distance is six by orthogonality, whereas divisibility of their difference by three requires a multiple of nine.
-\end{proof}
 
 
 \begin{proposition}\label{prop:r5-unramified-three-profiles}
@@ -22455,22 +22254,6 @@ by Theorem~\ref{thm:r5-positive-classification}.
 \end{proof}
 
 
-For the one-pair arguments below with $D>1650$ and discriminant
-$c\ge13$, the positive spherical normalization follows already from the
-reciprocal bound. Indeed the field of the spherical character contains
-$K=\mathbb Q(D)$ by central induction, as in
-Proposition~\ref{prop:r3-quadratic-conductor}. If its codegree $E$
-were rational, at least two complementary rows would have codegree $E$.
-The algebraic integrality of $E/D$ gives $E^2\ge DD'>1650$,
-so $E\ge41$. The other two complementary codegrees are at least three.
-Consequently
-\[
- \frac13-\frac2{41}\le s=\frac1D+\frac1{D'}
- \le\frac1{\sqrt{13}}+\frac2{1650},
-\]
-which is impossible. The spherical codegree must therefore belong
-to the unique irrational pair. Each member occurs once, so the
-corresponding character is a Galois conjugate of the Perron character.
 
 \begin{theorem}\label{thm:r5-24-complete}
 The rank-six spherical based rings with global dimension field $\mathbb Q(\sqrt6)$ are precisely \texttt{R6\_2\_4} and \texttt{R6\_2\_49}. Both have $D=24+8\sqrt6$ and largest multiplicity two.
@@ -22524,36 +22307,27 @@ For the second prefix $s=13/60-1/N$, $X=7/60+1/N$. At $N\ge160$ the projection f
 The Asaeda--Haagerup ring $\mathcal{AH}_1$ is the unique rank-six spherical based ring with $\mathbb Q(D)=\mathbb Q(\sqrt{17})$. Its global dimension is $136+32\sqrt{17}$ and its largest multiplicity is six.
 \end{theorem}
 \begin{proof}
-Again the known sectors and Theorem~\ref{thm:r4-quadratic-window} leave a single Perron pair with $D>1650$. Write $D/D'=u^n$, $u=33+8\sqrt{17}$, the least totally positive unit. Thus $N(D)$ has squareclass one or seventeen according as $n$ is even or odd. Here $s\le1/\sqrt{17}+2/D<244/1000$. For prefixes $(3,3,b)$ with $3\nmid b$, the unramified-three and coprime twist arguments apply. With equal complementary codegrees $b,b$ and $3\nmid b$ their reciprocal sum gives $b<23$, so their character cannot be spherical at this height since $b^2<N(D)$. The singleton nine-row after two threes is impossible by its sum-of-squares test in Theorem~\ref{thm:r5-21-unique}. As before $(3,3,3),(3,3,4),(3,3,6)$ are excluded.
+Again the known sectors and Theorem~\ref{thm:r4-quadratic-window} leave a single Perron pair with $D>1650$. Write $D/D'=u^n$, $u=33+8\sqrt{17}$, the least totally positive unit. Thus $N(D)$ has squareclass one or seventeen according as $n$ is even or odd. Here $s\le1/\sqrt{17}+2/D<244/1000$. Lemma~\ref{lem:r6d-positive-13} supplies positivity. Proposition~\ref{prop:r5-two-three-global} and Theorem~\ref{thm:r5-inert-single-three} remove every profile containing a three, since three is inert and the three-invertible list has no example at $17$.
 
-Set aside $(3,4,4)$ and $(3,4,5)$. The reciprocal enumeration gives $677$ bounded profiles including $(3,3,9,9)$. An efficient preliminary test compares the squareclass of $N(D)\prod f_i$ with the absolute discriminant of the rational character algebra. For a pair at codegree $f$ its absolute discriminant is one or divides $2f$, from the orthogonal paired-row formula. A cyclic cubic character field has square discriminant. The single cubic orbit at codegree six is impossible by Theorem~\ref{thm:r5-24-complete}; one at codegree seven occurs only in $(3,7,7,7)$, where the regular discriminant has odd three-adic valuation but the character algebra is unramified at three.
+The reciprocal enumeration retains a superset of $677$ bounded profiles, including $(3,3,9,9)$. An efficient preliminary test compares the squareclass of $N(D)\prod f_i$ with the absolute discriminant of the rational character algebra. For a pair at codegree $f$ its absolute discriminant is one or divides $2f$, from the orthogonal paired-row formula. A cyclic cubic character field has square discriminant. The single cubic orbit at codegree six is impossible by Theorem~\ref{thm:r5-24-complete}; one at codegree seven occurs only in $(3,7,7,7)$, where the regular discriminant has odd three-adic valuation but the character algebra is unramified at three.
 
 At $(5,5,5,5)$ let $P$ be the projection on the two Perron rows. Then $5P$ is integral: the complementary projector multiplied by five has Galois-invariant algebraic integral entries by row orthogonality. Here $s=P_{00}=1/5$, so $h=5Pe_0$ is integral, and $5P=hh^{\mathsf T}+5vv^{\mathsf T}/Q$ in the notation of Proposition~\ref{prop:r3-one-line}. Primitivity of $v$ gives $Q\mid5$, and the height equation is $17w^2=25k^2+20/Q$. At $Q=1$ this fails modulo $25$, at $Q=5$ modulo five. For all other profiles the complementary-frame and residue tests leave only $(4,4,4,17)$ with four invertibles and $Q=13$. Its distinct exterior dimensions force the classified fixed action. These finite assertions are checked by \ghfile{supplements/rank6/merged/code/classification/verify_quadratic_17.py}{classification/verify_quadratic_17.py}.
 
-For $(3,4,5,N)$ we may take $N>5$ since the coincident endpoint violates the lower mass bound. The regular discriminant gives $N=255b^2$ for even $n$ or $15b^2$ for odd $n$. Three is inert, so the rational $3,N$ rows must share their residue, giving $9\mid N+3$. Thus $3\nmid b$ and $N/3\equiv2\pmod3$, excluding $255/3=85\equiv1\pmod3$ in the even branch. But in the odd branch $s=(13b^2-4)/(60b^2)$ is integral at three. Central induction gives $D/3$ integral, hence $u^n\equiv-1\pmod3$. Since $u$ has trace $66\equiv0\pmod3$ and norm one, its reduction has order four, impossible for odd $n$.
-
-For $(3,4,4,N)$, the regular discriminant instead gives $N=51b^2$ for even $n$ or $3b^2$ for odd $n$. The same local test $9\mid N+3$ leaves only even $n$, $N=51b^2$, $3\nmid b$. Proposition~\ref{prop:r5-common-four-universal} handles common and Gaussian support. For distinct rational four-rows the two local branches of $K$ are split at two, and $u\equiv1\pmod{8\mathcal O_K}$. At odd $N$, the rational $3,N$ axes split off. Each four-row must join one of the quadratic branches, and the local unit coefficients $1/4+1/D_i$ are two-integral. This requires $D_i/4\equiv-1\pmod4$. In fact
-\[
-             D/4=\frac{3N}{N-6}\frac{1+u^n}{2}\equiv1\pmod4,
-\]
-since $N\equiv3\pmod4$, a contradiction.
-
-At even $N$, we have $4\mid N$ and $v_2(D_i)=v_2(N)+1\ge3$ at both places. The $N$-axis must join one of the two four-rows $B,C$: three distinct rational axes needing partners would require six branches and only five remain. The other four-row must join both quadratic branches, since a single one would require $v_2(D_i)=2$ from its local unit coefficient. Thus $(B,H)$ form one factor and the two quadratic branches share their residues with $C$. Exactly as in Theorem~\ref{thm:r5-29-unique}, $H\equiv B\pmod4$ and $P=d+d'\equiv0\pmod2$. Its two restriction congruences give $2\mid t$ and $k_C\equiv2\pmod4$. The subsequent short-row diagonal and mixed twist contradiction there uses only these congruences and $N>12$ and applies without change. This completes the proof.
 \end{proof}
 
 \subsection{The field of discriminant thirteen}
 
 \begin{proposition}\label{prop:r5-13-new-prefix}
-At discriminant $13$ in the one-pair sector, the profiles $(3,4,4,N)$ and $(3,4,7,N)$ do not occur. A profile $(3,3,b,N)$ with $N>b$, $b\le18$, does not occur either.
+At discriminant $13$ in the one-pair sector, the profiles $(3,4,4,N)$ and $(3,4,7,N)$ do not occur. No profile $(3,3,b,N)$ occurs in this sector.
 \end{proposition}
 \begin{proof}
 It suffices to take $D>1650$ by Theorem~\ref{thm:r4-quadratic-window} and the tensor of its unique known discriminant-$13$ entry. Here $K=\mathbb Q(\sqrt{13})$, $u=(11+3\sqrt{13})/2$ is the least positive norm-one unit greater than one, and $N(D)$ has squareclass one or thirteen according to the parity of $n$ in $D/D'=u^n$.
 
-At $(3,4,4,N)$ use Proposition~\ref{prop:r5-common-four-universal} for the common and Gaussian cases. For distinct rational four-rows the prime two is inert. As in Theorem~\ref{thm:r5-29-unique}, the two distinct residual four-axes need different partners, and consequently the $N$-axis joins $B$ and the inert branch joins $C$. The local identity on the first factor gives $H\equiv B\pmod4$ for the $N$-row, and the second gives $d+d'\equiv0\pmod2$. The mutual four-row congruence and the short-row twist argument there exclude this whenever $N\ne12$; that endpoint is Theorem~\ref{thm:r4-exclude-3412}.
+Lemma~\ref{lem:r6d-three-344} excludes $(3,4,4,N)$ since three is unramified at discriminant $13$.
 
 At $(3,4,7,7)$ all complementary character fields are unramified at three, while $3\cdot4\cdot7^2 N(D)$ has odd three-adic valuation. At $N>7$ the four characters are rational and the spherical character belongs to the Perron pair. The regular discriminant gives $N=273b^2$ in the even branch and $N=21b^2$ in the odd branch. At the inert prime seven the rational $7,N$ axes must have the same residue, since both need partners and the other short axes split off. Thus $49\mid N+7$. Since $273/7=39$ is a square modulo seven and $-1$ is not, only odd $n$ is possible. But $s=23/84-1/N$ is integral at seven since $N/7\equiv-1\pmod7$. Therefore $u^n\equiv-1\pmod7$ from $D/7$ integral. Modulo seven the trace of $u^2$ is $11^2-2\equiv0$, and $u$ has norm one, hence order eight. This contradicts odd $n$.
 
-For two threes the positive normalization is available by Theorem~\ref{thm:r5-quadratic-positive}. Proposition~\ref{prop:r5-two-three-global} settles all the remaining prefixes at once.
+For two threes the positive normalization is available by Lemma~\ref{lem:r6d-positive-13}. Proposition~\ref{prop:r5-two-three-global} settles all the remaining prefixes at once.
 \end{proof}
 
 
@@ -22650,25 +22424,12 @@ $\mathbf 1_{\mathrm{Stab}(X)}$ vanish; thus every invertible fixes
 $X$, and likewise $Y$. The four-fixed classification applies.
 \end{proof}
 
-\begin{lemma}\label{lem:r5-unramified-three-row}
-In the positive one-pair sector, let $p$ be an odd prime unramified in
-$K$, and $A$ a rational row of codegree $p$. At least one distinct
-complementary induction column has $S_{A,j}\ne0$. In particular for
-$p=3$ such a column has codegree divisible by three.
-\end{lemma}
-\begin{proof}
-Otherwise $pF(A)=d+d'+(p-2)A$ by character inversion. For every ring
-element $x$ the identity and multiplicativity, applied to $x$ and
-$x^2$, show that $d(x),d'(x)$ both reduce to $A(x)$ in every residue
-field above $p$. Since $p$ is unramified, $p\mathcal O_K$ is radical.
-Thus $(d-A)\cdot(d'-A)=p$ would be divisible by $p^2$.
-\end{proof}
 
 For $(3,4,6,N)$ at discriminant $13$ take $N>6$ and denote the
 $3,6,N$ columns by $A,B,H$. Set
 $(a,b,k)=3(S_{A,A},S_{A,B},S_{A,H})$. These integers sum to one.
 For $h=2+a^2+b^2+k^2$ the row norm and diagonal twist inequality
-give $h\le9$ and $3a\ge2h-9$. The preceding lemma excludes $b=k=0$.
+give $h\le9$ and $3a\ge2h-9$. Lemma~\ref{lem:r5-unramified-three-row} excludes $b=k=0$.
 The remaining triples are
 \[
  (2,0,-1),\ (1,1,-1),\ (2,-1,0),\ (0,1,0),\
@@ -23091,7 +22852,7 @@ D&\text{Atlas rings}\\\hline
 \begin{proof}
 The noncommutative and nontrivially graded lists and Theorems~\ref{thm:r3-two-quadratic-fields}, \ref{thm:r4-three-pairs} handle the sectors outside a single Perron pair. Theorem~\ref{thm:r4-quadratic-window} handles $D\le1650$. Assume $D>1650$ and take the positive spherical normalization by Theorem~\ref{thm:r5-positive-classification}. Then $1/15\le s=1/D+1/D'\le1/\sqrt{12}+2/D<29/100$. The positive unit ratios are powers of $2+\sqrt3$, and $N(D)$ has squareclass one or six.
 
-Two threes are excluded by Proposition~\ref{prop:r5-two-three-global}. For $(3,4,4,N)$ the common and Gaussian cases were excluded by Proposition~\ref{prop:r5-common-four-universal}. In the distinct support case the two four-rows have distinct reductions at two. Each must be joined by another branch. Since two ramifies and the three-axis splits off, one four-row $B$ pairs with the $N$-axis and the other $C$ with the unique quadratic branch. As in Theorem~\ref{thm:r5-29-unique}, the first local factor gives $H\equiv B\pmod4$ for the final row $H$, by its integral unit and simple coefficients. Moreover $P=d+d'$ has even entries because $\mathcal O_K=\mathbb Z[\sqrt3]$. The two congruences and the ensuing four-row twist contradiction in that theorem apply for $N\ne12$. Theorem~\ref{thm:r4-exclude-3412} excludes $N=12$.
+Two threes are excluded by Proposition~\ref{prop:r5-two-three-global}. For $(3,4,4,N)$ the common and Gaussian cases were excluded by Proposition~\ref{prop:r5-common-four-universal}. In the distinct support case the two four-rows have distinct reductions at two. Each must be joined by another branch. Since two ramifies and the three-axis splits off, one four-row $B$ pairs with the $N$-axis and the other $C$ with the unique quadratic branch. The first local factor gives $H\equiv B\pmod4$ for the final row $H$, by its integral unit and simple coefficients. Moreover $P=d+d'$ has even entries because $\mathcal O_K=\mathbb Z[\sqrt3]$. Lemma~\ref{lem:r6d-four-congruences} now excludes the configuration.
 
 The applications of Proposition~\ref{prop:r5-inert-prime-row} and Lemma~\ref{lem:r5-unramified-three-row} above dispose of $(3,4,5,N)$, $(3,4,6,N)$, $(3,4,7,N)$ and $(3,5,5,N)$ at distinct endpoints (with the ramified-three argument for the six-row). Proposition~\ref{prop:r5-12-three-fours} handles $(4,4,4,N)$. Include the endpoints $(3,4,6,6),(3,4,7,7),(3,5,5,5)$ in the bounded denominator calculation; the endpoint $(3,4,5,5)$ has insufficient $s$.
 
@@ -23293,7 +23054,7 @@ These are the two categorifiable based rings with this dimension field.
 \begin{proof}
 The complete noncommutative and graded lists, and Theorems~\ref{thm:r5-silver-three} and~\ref{thm:r4-three-pairs}, handle categories outside the commutative, trivially graded one-pair sector. The finite reconstruction through $D=1650$ leaves only the first two entries at this field; alternatively use Theorem~\ref{thm:r5-window-3500}. Assume $D>1650$ and take the positive spherical normalization by Theorem~\ref{thm:r5-positive-classification}. Write $u=3+2\sqrt2$ and $D/D'=u^n$. Then $N(D)$ has squareclass one or two, and $1/15\le s=1/D+1/D'\le1/\sqrt8+2/D<355/1000$.
 
-Two threes are excluded by Proposition~\ref{prop:r5-two-three-global}. With exactly one three, Proposition~\ref{prop:r5-unramified-three-profiles} leaves $63$ finite profiles, including all permitted coincident endpoints. With all codegrees at least four, set aside the prefixes $(4,4,4),(4,4,5),(4,4,6),(4,5,5)$. The three fours are classified by Proposition~\ref{prop:r5-12-three-fours}. At a singleton five or a conjugate quadratic pair of fives use Proposition~\ref{prop:r5-inert-prime-row}; five is inert. Two distinct rational five-rows cannot join each other or the inert dimension branch, as in the application of that proposition to $(3,5,5,N)$. Proposition~\ref{prop:r5-8-446} handles the six-row prefix. Include $(4,4,5,5),(4,4,6,6),(4,5,5,5)$ among the bounded endpoints. The reciprocal enumeration gives $664$ profiles with minimum at least four, for a total of $727$.
+Two threes are excluded by Proposition~\ref{prop:r5-two-three-global}. Corollary~\ref{cor:r5-silver-golden-three} excludes a single three. The finite sieve below retains $63$ such profiles as a superset. With all codegrees at least four, set aside the prefixes $(4,4,4),(4,4,5),(4,4,6),(4,5,5)$. The three fours are classified by Proposition~\ref{prop:r5-12-three-fours}. At a singleton five or a conjugate quadratic pair of fives use Proposition~\ref{prop:r5-inert-prime-row}; five is inert. Two distinct rational five-rows cannot join each other or the inert dimension branch, as in the application of that proposition to $(3,5,5,N)$. Proposition~\ref{prop:r5-8-446} handles the six-row prefix. Include $(4,4,5,5),(4,4,6,6),(4,5,5,5)$ among the bounded endpoints. The reciprocal enumeration gives $664$ profiles with minimum at least four, for a total of $727$.
 
 The equal quadruples of fives and sixes are excluded by Lemma~\ref{lem:r5-8-four-equal}. In the character-frame sieve a cyclic cubic orbit of common codegree four or five is impossible by cyclotomic inertia, and one of codegree six is excluded by the trace determinant in Theorem~\ref{thm:r5-24-complete}. At common codegree seven only $(4,7,7,7)$ passes the preliminary discriminant sieve, but its regular discriminant has odd seven-adic valuation, impossible for the quadratic field and a cyclic cubic field of square discriminant. At common codegree nine only $(3,9,9,9)$ occurs there, with the identical obstruction at three.
 
@@ -23376,7 +23137,7 @@ Their square roots belong to the same quadratic extension of $\mathbb Q(\sqrt L)
 
 Retain irreducible polynomials and scale by $m/A$ for $A<m\le\min(732,2A)$. Test integrality of all four coefficients and the two bounds on the maximum root. For the upper bound use nonnegativity of the coefficients after translation to the proposed upper bound; for the lower bound require the failure of this test. The two complementary codegrees have reciprocal sum $1-A/m$. If rational they are integers in $[3,600]$, with $D/f$ integral. Codegree two reduces to the classified integral cases as in Proposition~\ref{prop:r3-quadratic-conductor}. Otherwise they have trace $J\le1200$ and norm $N=J/(1-A/m)$, with $J^2/N$ integral by the $d$-number property, and $N^2\mid n$ by integrality of $D/f$ in $K$. Testing these conditions and $f\le600$ leaves $568$ normalized polynomials and $1687$ scaled polynomials.
 
-Order the roots increasingly and test each of the four regular abelian subgroups of $S_4$ together with each possible action on the two remaining codegrees. The forgetful classes $U_g$ in \eqref{eq:all-ratio-units} have unit multiplicity one and are self-dual, since all their eigenvalues are real. Hence the unit coefficient of any product of $U_g-1$ is a nonnegative integer. For a word $g_1,\ldots,g_j$ the contribution of the four Perron characters is
+Order the roots increasingly and test each of the four regular abelian subgroups of $S_4$ together with each possible action on the two remaining codegrees. Each $U_g$ in \eqref{eq:all-ratio-units} is the class of the forgetful image of an induction label. By adjunction the unit occurs once, so $U_g-1$ is the class of an object. Every product of these classes therefore has nonnegative integral unit coefficient. For a word $g_1,\ldots,g_j$ the contribution of the four Perron characters is
 \[
  \sum_i p_i\prod_{t=1}^j(D_i/D_{g_t(i)}-1).
 \]
@@ -23439,10 +23200,7 @@ each action. In strict tensor notation, write
 \[
  r(l\otimes1_g)=\eta\, l(1_g\otimes r):gYg\longrightarrow Y.
 \]
-If $\eta=1$, these actions make $Y$ an $A$-bimodule. Its
-Frobenius--Perron dimension in the category of $A$-bimodules would be
-$\operatorname{FPdim}(Y)/\operatorname{FPdim}(A)$, contrary to
-algebraic integrality. Hence $\eta\ne1$.
+If $\eta=1$, these actions make $Y$ an $A$-bimodule. By \cite[Exercise~7.16.9(i)]{EGNO}, its Frobenius--Perron dimension in the category of $A$-bimodules would be $\operatorname{FPdim}(Y)/\operatorname{FPdim}(A)$, contrary to algebraic integrality. Hence $\eta\ne1$.
 
 Insert the isomorphism $\iota=\mu^{-1}:\mathbf1\to gg$ between two
 copies of $Y$ and contract the two resulting pairs using $r$ and $l$.
@@ -23535,7 +23293,7 @@ $t^2$ in the integral basis. Lemma~\ref{lem:fixed-involution-rotation}
 gives the contradiction.
 \end{proof}
 
-\subsection{The biquadratic dimension of trace 576}
+\subsection{The biquadratic dimension of trace 576}\label{subsec:trace-576-reconstruction}
 
 For the quartic spectrum of trace $576$ with the complementary
 codegrees $4,4$, there are four based tensor completions. They are
@@ -23693,8 +23451,7 @@ For the restriction vector $n$ of $Z$ to $\mathcal E$ the induction
 Gram matrix $G=\sum_iN_iN_i^{\mathsf T}$ gives
 $n^{\mathsf T}G^{-1}n\le1$ and $n_i^2\le G_{ii}$;
 its diagonal is $(6,6,16,62,62,432)$. Use $n_0\le1$ and the
-twist restrictions of Section~\ref{sec:r4-window600} and its
-preceding trace-$576$ computation. Explicitly, in
+twist restrictions established in the trace-$576$ computation above. Explicitly, in
 $q=q_0+q_2\sqrt2+q_3\sqrt3+q_6\sqrt6$, equality in the
 second-indicator bound forces $q_2=0$ unless
 $q_0=q_3=q_6=0$. Nonzero $q_3,q_6$ force $\theta_Z^{12}=1$,
@@ -24832,7 +24589,7 @@ projector is a sum of algebraic integers divided by the rational
 codegrees, all divisors of $24$, and the complete diagonal is rational.
 Fixing $d_0=1$ and imposing positivity and Perron domination leaves
 two dimension multisets. The ordinary character-frame enumeration
-of Section~\ref{sec:r4-window600} then gives two based tensors for
+of Subsection~\ref{subsec:trace-576-reconstruction} then gives two based tensors for
 each. In the order $1,A,B,C,E,g$ their common features are
 \[
 \begin{array}{c|ccccc|c}
@@ -25077,13 +24834,9 @@ They have a common dimension vector
  1,\quad 2y,\quad 2y,\quad y,\quad 5+14t+6t^2,\quad 5+10t+4t^2,
  \qquad y=1+4t+2t^2 .
 \]
-In the self-dual table, choose either simple $X$ of dimension $2y$.
-We have $[X^3:\mathbf1]=1$, whereas the coprime third-indicator
-formula gives $\nu_3(X)=\operatorname{Tr}(2y(\sigma p-p))=4$:
-inverse three is $-2$ modulo seven, so $\sigma(t)=t^2-2$.
-The explicit reconstruction is in
+The full character-frame reconstruction is in
 \ghfile{supplements/rank6/merged/code/classification/verify_cubic_2324_frames.py}{classification/verify_cubic_2324_frames.py}.
-The other table is excluded by Proposition~\ref{prop:r5-cubic-2324-complex}.
+Proposition~\ref{prop:r5-cubic-2324-complex} excludes both dualities with the same two-moment obstruction.
 
 In quartic degree the remaining five polynomials, with alternating
 coefficient signs, are
@@ -25133,7 +24886,7 @@ $K=\mathbb Q(\sqrt2,\sqrt3)$ and
  D=480+336\sqrt2+272\sqrt3+192\sqrt6,\qquad
  48p=6-3\sqrt2-\sqrt3 .
 \]
-The quartic frame argument of Section~\ref{sec:r4-window600}
+The quartic frame argument of Subsection~\ref{subsec:trace-576-reconstruction}
 gives sixteen possible dimensions, in three multisets. The two
 codegree-four completions of each yield a real table and a table with
 a dual pair. Their maximum multiplicities in the three cases are
@@ -25199,63 +24952,53 @@ indecomposable component of $\mathcal C$ as a left $\mathcal B$-module,
 then $W_M/\FPdim(\mathcal B)$ is an algebraic integer, where
 $W_M=\sum_{Y\in M}d_Y^2$. In fact the quotient is the dimension of a
 connected algebra object contained in $X^*X$ for each simple $X\in M$.
-Here are details of the latter assertion. The connected separable
-internal end $A=\underline{\operatorname{End}}_{\mathcal B}(X)$ has
-dimension $d_X^2\FPdim(\mathcal B)/W_M$. Indeed the matrix on $M$
-of the normalized regular object of $\mathcal B$ is the orthogonal
-projection onto the line spanned by $(d_Y)_{Y\in M}$, and its $X,X$
-entry is $\FPdim(A)/\FPdim(\mathcal B)$. Regard $X$ as a left
-$A$-module by evaluation. Then $P=X^*\otimes_A X$ is a direct summand
-of $X^*X$ and is the right internal end of $X$ for the $\mathcal C$-action
-on left $A$-modules. It is connected since
-$\operatorname{End}_A X=\mathbb C$. The dimension formula for relative
-tensor product gives $\FPdim(P)=d_X^2/\FPdim(A)$. One can see the
-normalization directly: on pairs of a right and a left $A$-module
-the function $(U,V)\mapsto\FPdim(U\otimes_A V)$ is additive and
-a simultaneous positive dimension eigenfunctional on the two sides
-under tensoring with $\mathcal C$. Both module categories are
-indecomposable, so Perron uniqueness makes this a constant times
-$\FPdim(U)\FPdim(V)$. Evaluation on $U=V=A$ gives the constant
-$1/\FPdim(A)$. This proves the assertion.
+To see this, set
+$A=\underline{\operatorname{End}}_{\mathcal B}(X)$. Normalizing
+the dimensions of the module simples so that their squared sum is
+$\FPdim(\mathcal B)$ gives $\FPdim(A)=d_X^2\FPdim(\mathcal B)/W_M$
+by \cite[Exercise~7.16.8]{EGNO}. Regard $X$ as a left $A$-module
+by evaluation. Its right internal end $P=X^*\otimes_A X$ is a direct
+summand of $X^*X$ by separability, and is connected since
+$\operatorname{End}_A(X)=\mathbb C$. In the category of left
+$A$-modules the normalized dimension of $X$ is
+$d_X/\sqrt{\FPdim(A)}$ by \cite[Exercise~7.16.9(ii)]{EGNO}.
+Applying the same internal-end formula there gives
+$\FPdim(P)=d_X^2/\FPdim(A)=W_M/\FPdim(\mathcal B)$.
 
 \begin{proposition}\label{prop:r5-coset-three}
-Suppose the simple dimensions of a rank-six spherical category belong
-to a real quadratic field $K=\mathbb Q(D)$. In a one-pair
-$(3,4,4,N)$ profile with rational four-rows of common support or a
-Gaussian pair, the prime three ramifies in $K$. Write $x$ for the
-dimension on the exterior two-element orbit of the involution and $z$
-for the dimension of the other exterior simple. At field discriminant
-$12$ or $21$ one has $z\in3\mathcal O_K$ and $x\notin3\mathcal O_K$.
-At discriminant $24$ one has $x\in3\mathcal O_K$ and
-$z\notin3\mathcal O_K$.
+Let a commutative rank-six fusion ring have a spherical realization with
+simple dimensions in the real quadratic field $K=\mathbb Q(D)$.
+Suppose an integral rank-three fusion subcategory $\mathcal B$ has
+dimension six and its two exterior indecomposable components have
+dimensions $(x,x)$ and $(z)$ on their simples. Then three ramifies in
+$K$. At field discriminant $12$ or $21$ one has $z\in3\mathcal O_K$
+and $x\notin3\mathcal O_K$. At discriminant $24$ one has
+$x\in3\mathcal O_K$ and $z\notin3\mathcal O_K$.
 \end{proposition}
 \begin{proof}
-The common-support character argument of Theorem~\ref{thm:r4-33-fours}
-through the identification of the three-row uses only the short rows.
-It supplies an involution $g$ and a simple $M$ of dimension two fixed
-by $g$. The codegree-three character takes values $1,1,-1$ at
-$1,g,M$ and vanishes elsewhere. The remaining simples are $X,gX,Z$,
-with $gZ=Z$. The object $M$ is self-dual since it is the only negative
-entry of this real character. Evaluation on $M^2$ and rigidity
-give $M^2=1+g+M$. Evaluation on $XX^*$ and $ZZ^*$ gives
-$[MX:X]=1$ and $[MZ:Z]=2$. Thus $MX=X+gX$, $MZ=2Z$, and the
-subcategory on $1,g,M$ has two exterior components, of sizes two
-and one. The strong Lagrange theorem gives
-$x^2/3,z^2/6\in\mathcal O_K$. The two distinct dimension characters
-are orthogonal, hence
+The exterior sums of squares have factors $c_J=2,1$, both prime to
+three, whereas $v_3(\FPdim(\mathcal B))=1$. Thus
+Lemma~\ref{lem:r6-odd-ramification-cosets} rules out unramified three.
+Strong Lagrange gives $x^2/3,z^2/6\in\mathcal O_K$, and
+orthogonality of the two dimension characters gives
 \[
                     6+2N_{K/\mathbb Q}(x)+N_{K/\mathbb Q}(z)=0 .
 \]
-If three is unramified, $3\mathcal O_K$ is radical, so both $x,z$
-are divisible by three. The last equality is impossible modulo nine.
-For the remaining possibilities write $K=\mathbb Q(\sqrt m)$ with
-$m=3,21,6$. Locally at three write $w=a+b\sqrt m$, with
+For discriminants $12,21,24$ write $K=\mathbb Q(\sqrt m)$ with $m=3,21,6$, respectively. Locally at three write $w=a+b\sqrt m$, with
 $a,b\in\mathbb Z_{(3)}$. For $w=x,z$ one has $3\mid a$, so
 $N(w)/3\equiv-(m/3)b^2\pmod3$. Dividing the orthogonality equality
 by three gives $2\equiv(m/3)(2b_x^2+b_z^2)\pmod3$, which gives the
 asserted alternatives.
 \end{proof}
 
+For the $(3,4,4,N)$ profile with common rational support or a Gaussian
+pair, the short-row argument in the proof of
+Proposition~\ref{prop:r5-common-four-universal} gives an involution
+$g$, a fixed simple $M$ of dimension two, and three-row values
+$1,1,-1$ on $1,g,M$, zero elsewhere. The remaining simples are
+$X,gX,Z$ with $gZ=Z$. Evaluating the three-row on $M^2,XX^*,ZZ^*$
+and using rigidity gives $M^2=1+g+M$, $MX=X+gX$, and $MZ=2Z$.
+These are the two components of the proposition.
 In particular the two tensors at $D=1080+480\sqrt5$ with complementary
 codegrees $3,4,4,60$ are excluded directly. In simple-dimension order
 their exterior dimensions are $x=13+6\sqrt5$ twice and
@@ -26824,7 +26567,7 @@ By the proposition the four-rows $B,C$ have distinct rational supports. Write $A
 \]
 If $(B+C)\cdot\nu\le2$, the right side exceeds $37/100$. But the estimates in the proposition give $|v+s h\cdot\nu|<1/500$ and $v>-29/100$. Hence $B\cdot\nu=C\cdot\nu=2$.
 
-Pair $B$ with the $N$-axis at two and $C$ with the inert dimension branch. As in Theorem~\ref{thm:r5-29-unique}, the integral coefficients of the first local idempotent give $H\equiv B\pmod4$. The trace vector $d+d'$ is even because $d$ has the residue of $C$ at the inert prime. The eleven-row has zero cross entries with either four-row by coprimality. Put $t_0=4S_{B,C}$, $k=4S_{C,H}$ and $r=4S_{C,C}$. Applying character inversion modulo four to $4F(B)$ and $4F(C)$ gives the same two congruences as in that theorem: $t_0$ is even and $k\equiv2\pmod4$. On the induction coordinates the row $y_Z=4S_{C,Z}$ has squared norm $h_0=2+k^2+t_0^2+r^2$ and $t_0+r+k=2$. Since $h_0\le16$ and $4r\ge2h_0-16$, the only possibility is $k=2$, $t_0=r=0$. Indeed for $k=-2$ the last two entries would sum to four and the inequality forces $r\ge3$; then evenness gives $r\ge4$, impossible. For $k=2$ any nonzero even $r=-t_0$ gives the same contradiction.
+Pair $B$ with the $N$-axis at two and $C$ with the inert dimension branch. The unit coefficient of the first local idempotent gives $1/4+1/N\in\mathbb Z_2$, hence $N/4\equiv-1\pmod4$. Its other coefficients give $H\equiv B\pmod4$. The trace vector $d+d'$ is even because $d$ has the residue of $C$ at the inert prime. The eleven-row has zero cross entries with either four-row by coprimality. Put $t_0=4S_{B,C}$, $k=4S_{C,H}$ and $r=4S_{C,C}$. Applying character inversion modulo four to $4F(B)$ and $4F(C)$ gives the congruences of Lemma~\ref{lem:r6d-four-congruences}: $t_0$ is even and $k\equiv2\pmod4$. On the induction coordinates the row $y_Z=4S_{C,Z}$ has squared norm $h_0=2+k^2+t_0^2+r^2$ and $t_0+r+k=2$. Since $h_0\le16$ and $4r\ge2h_0-16$, the only possibility is $k=2$, $t_0=r=0$. Indeed for $k=-2$ the last two entries would sum to four and the inequality forces $r\ge3$; then evenness gives $r\ge4$, impossible. For $k=2$ any nonzero even $r=-t_0$ gives the same contradiction.
 
 Outside induction $y$ has squared mass ten and twisted squared sum $-6$. Every contributing twist has two-power order by Lemma~\ref{lem:rank6-local-triviality}. If $P,M$ are the exterior squared masses at twists $1,-1$, rational averaging gives $M=P+6$ and the remaining squared mass is $4-2P$. Write $x,y_-,z$ for the signed masses $\sum q_Z y_Z$ at twists one, minus one and primitive fourth roots respectively, including the induction coordinates. The first two indicators, averaged over the two-power cyclotomic field independently of $\mathbb Q(\sqrt5)$, give
 \[
@@ -28107,7 +27850,7 @@ The smaller unit trace is $a=u/p+v/u+p/v$. If $u\ge\sqrt p$, use $u-p\le1/\sqrt7
 \[
                    a\le 2+\sqrt H+H/\sqrt7<379000 .
 \]
-In the rational case $s\ge1/12$, since the largest allowable sum of three proper reciprocal codegrees strictly below one is $11/12$. Allowing both norm-divisibility orientations for two cubic orbits, the integral Gram and conjugate-unit tests leave no cubic packet of either type on $300000<D\le10^6$. An independent run without shortening the unit trace bound gave the same empty list, with $28725$ preliminary profiles and $179$ after the ordinary Gram tests.
+In the rational case the three complementary denominators are at least three. If their reciprocal sum is below one, the largest possible sum is $1/3+1/3+1/4=11/12$, so $s\ge1/12$. Allowing both norm-divisibility orientations for two cubic orbits, the integral Gram and conjugate-unit tests leave no cubic packet of either type on $300000<D\le10^6$. An independent run without shortening the unit trace bound gave the same empty list, with $28725$ preliminary profiles and $179$ after the ordinary Gram tests.
 
 There are five further quartic packets through $10^6$. The following table records their normalized polynomial $x^4-Ax^3+Bx^2-Cx+C$ and an integral strict upper bound $L$ on the faithful conductor obtained from its Fourier component.
 \[
@@ -28822,9 +28565,9 @@ five true ratios increases the bound by at most
 Consequently the non-Perron sum is less than $1.982$ and
 $d(\nu_2)^2/D>4.018$. If the five nonunit signs were mixed,
 Cauchy--Schwarz on the at most four terms of either sign
-would give $|d(\nu_2)|/\sqrt D\le2+10^{-4}$. Thus all five
-signs are equal. They cannot all be negative: by
-Corollary~\ref{cor:full-degree-binary} the image of squaring
+would give $|d(\nu_2)|/\sqrt D\le2+10^{-4}$. Thus all five signs are equal. An additional ring has even norm by
+Theorem~\ref{thm:class-sextic-odd}, so the dyadic conclusion applies.
+They cannot all be negative: by Corollary~\ref{cor:full-degree-binary} the image of squaring
 in $R/2R$ has dimension three, so some nonunit occurs with odd
 multiplicity in a simple square. All simples are self-dual, and
 the symmetric internal end pairing gives that constituent positive
@@ -28930,36 +28673,28 @@ order and its pairing are fixed, and the vectors of squared length one that are 
 Suppose the rank-six dimension $D$ generates a sextic field $K$ and
 has even norm. Let $(d,b)$ denote the quadratic and cubic conductors,
 let $R$ be the dimension order, and put $h=[\mathcal O_K:R]$.
-If $d=8$, then $h$ is odd and $v_2(N(D))=9$.
-If $d$ is odd, then $v_2(h)=3$, $v_2(N(D))=6$, and the image
-of $R$ in $\mathcal O_K/2\mathcal O_K$ is a field of order eight.
-In particular the order is maximal at two if $d=8$, and has
-conductor $2(\mathcal O_K\otimes\mathbb Z_2)$ at two otherwise.
+Then $(d,b)=(5,7)$, $v_2(h)=3$, $v_2(N(D))=6$, and the image
+of $R$ in $\mathcal O_K/2\mathcal O_K$ is the field of order eight.
+The conductor of the order at two is $2(\mathcal O_K\otimes\mathbb Z_2)$.
 \end{theorem}
 \begin{proof}
-By Theorem~\ref{thm:r6-sextic-seven-fields} there are seven
-pairs. The cubic conductors are $7,9,13$ and two is inert in each
-cubic subfield: its residue in the cubic quotient of the unit group
-has order three. Let $L/\mathbb Q_2$ be the unramified cubic field.
-Put $O=\mathcal O_K\otimes\mathbb Z_2$ and $A=R\otimes\mathbb Z_2$.
-We use $N(D)=d b^2\operatorname{lcm}(d,b)^2 h^2$ and the
-integrality of $\tau(x)=\operatorname{Tr}(x/D)$ on $A$.
-For every Galois element $g$ the unit $D/g(D)$ belongs to $A$ by
-central induction. When a finite residue field of $A$ is
-$\mathbb F_8$, Hensel's lemma embeds its unramified lift
-$\mathcal O_L$ in the corresponding complete local factor of $A$:
-lift a root of a monic cubic irreducible and separable modulo two.
-We write $N$ and $\operatorname{Tr}$ for the norm and trace of
-the dyadic algebra to $\mathbb Q_2$.
-
-First suppose $d=5$ or $13$. Two is inert in the quadratic field
-as well, and $O$ is unramified of degree six. Write
-$D=2^a/v$ with $v$ a unit. Then $a\ge1$,
-$v_2(h)=3a$, $\operatorname{Tr}(v)=2^a$, and $N(v)$ has squareclass
-$d$, so $N(v)\equiv1\pmod4$. The image $k$ of $A$ in
-$O/2O=\mathbb F_{64}$ is a proper subfield, since $h$ is even.
-Applying $D/g(D)=g(v)/v$ to a Frobenius generator gives
-$\bar v\in k$. If $k=\mathbb F_2$ or $\mathbb F_4$, the index
+The two known full-degree rings have norms $13^5$ and $5^3 7^4$,
+respectively, from the dimensions in the proof of
+Theorem~\ref{thm:class-sextic-odd}. The conductor bound of
+Theorem~\ref{thm:r9-sextic-last-field} therefore
+gives $(d,b)=(5,7)$. Two is inert in both subfields, of relatively
+prime degrees two and three. Thus $O=\mathcal O_K\otimes\mathbb Z_2$
+is the ring of integers of the unramified sextic field $K_2$.
+Let $L/\mathbb Q_2$ be its cubic subfield and put
+$A=R\otimes\mathbb Z_2$. Write $D=2^a/v$ with $v\in O^\times$.
+The discriminant identity $N(D)=5\cdot7^2\cdot35^2h^2$ gives
+$a\ge1$, $v_2(h)=3a$ and $N(v)\equiv1\pmod4$.
+Also $\operatorname{Tr}(v)=2^a$, since $\operatorname{Tr}(1/D)=1$.
+Here the norm and trace are from $K_2$ to $\mathbb Q_2$.
+The residue image $k$ of $A$ is a proper subfield of $\mathbb F_{64}$,
+as $h$ is even. For arithmetic Frobenius $g$, the based unit
+of \eqref{eq:all-ratio-units} shows that $g(v)/v=D/g(D)\in A$.
+Its residue is $\bar v^2/\bar v=\bar v$, so $\bar v\in k$. If $k=\mathbb F_2$ or $\mathbb F_4$, the index
 bound $3a\ge6-[k:\mathbb F_2]$ gives $a\ge2$.
 When $k=\mathbb F_4$, the zero residue trace of $v$ says
 $\operatorname{Tr}_{\mathbb F_4/\mathbb F_2}(\bar v)=0$,
@@ -28967,63 +28702,22 @@ since $[\mathbb F_{64}:\mathbb F_4]=3$. Thus $\bar v=1$ in both
 cases. Expanding the norm modulo four gives
 $N(v)\equiv1+\operatorname{Tr}(v-1)\equiv3\pmod4$.
 
-Consequently $k=\mathbb F_8$ and $A$ contains $\mathcal O_L$.
-Because the trace form of $\mathcal O_L$ is unimodular,
-integrality of $\tau$ on $\mathcal O_L$ yields
-$\operatorname{Tr}_{K_2/L}(v)\in2^a\mathcal O_L$, where
-$K_2=K\otimes\mathbb Q_2$. The relative trace on $O$ is onto in
-this unramified extension, and its kernel is $\sqrt d\,\mathcal O_L$.
-Hence $v\equiv u\sqrt d\pmod{2^a O}$ for a unit $u\in\mathcal O_L$.
+Consequently $k=\mathbb F_8$. Lifting a root of a separable
+irreducible cubic over $\mathbb F_2$ by Hensel's lemma in $A$
+gives $\mathcal O_L\subset A$.
+The coefficient of the unit is the integral functional
+$\tau(x)=\operatorname{Tr}(x/D)$ on $A$. Since the trace pairing
+of $\mathcal O_L$ is unimodular, its restriction there gives
+$\operatorname{Tr}_{K_2/L}(v)\in2^a\mathcal O_L$. The relative trace on $O$ is onto,
+and its kernel is $\sqrt5\,\mathcal O_L$.
+Hence $v\equiv u\sqrt5\pmod{2^a O}$ for a unit $u\in\mathcal O_L$.
 At $a\ge2$ its norm is then congruent modulo four to
-$-d^3N_{L/\mathbb Q_2}(u)^2\equiv3$, again impossible.
+$-5^3N_{L/\mathbb Q_2}(u)^2\equiv3$, again impossible.
 This proves $a=1$.
 
-For $d=17$ the quadratic field splits at two and
-$O=\mathcal O_L\times\mathcal O_L$. The $d$-number property makes
-the valuations of $D$ equal on both factors, so the same $a,v$,
-trace and norm identities hold. The image of $A$ in
-$\mathbb F_8\times\mathbb F_8$ is either a product of subfields
-or the graph of an isomorphism between two subfields. In the product
-case lift its two primitive idempotents to $A$. Each of the resulting
-orders has unimodular pairing $\operatorname{Tr}(xy/D_i)$,
-as an orthogonal summand of the unimodular pairing on $A$.
-The unramified discriminant formula therefore gives index
-of valuation $3a/2$ on each cubic factor. Both indices are positive,
-so both residue images are $\mathbb F_2$. The cubic Frobenius
-on each factor makes $\bar v=(1,1)$. Here $a$ is even, and the
-norm expansion gives the same contradiction modulo four. For a
-diagonal $\mathbb F_2$ the index bound gives $a\ge2$ and the
-same argument applies. In the remaining case, after identifying
-the factors by an automorphism, the lift of $\mathbb F_8$
-embeds diagonally. Integrality on this lift gives
-$v_1+v_2\in2^a\mathcal O_L$. For $a\ge2$ this would give
-$N(v)\equiv -N_{L/\mathbb Q_2}(v_1)^2\equiv3\pmod4$.
-Thus again $a=1$ and the residue image has order eight. At all
-three odd discriminants the local different is trivial, so the
-assertion on the conductor follows from Proposition~\ref{prop:full-degree-morita}.
-
-Finally suppose $d=8$, and put $\pi=\sqrt2$. Now
-$O=\mathcal O_L[\pi]$; the discriminant identity gives
-$v_\pi(D)=3+2a$, $v_2(h)=3a$, with $a\ge0$.
-Write $v=2^{a+1}\pi/D=A_0+B_0\pi$ with
-$A_0\in\mathcal O_L^\times$ and $B_0\in\mathcal O_L$.
-From $\operatorname{Tr}(1/D)=1$ one obtains
-$\operatorname{Tr}_{L/\mathbb Q_2}(B_0)=2^a$.
-The norm of $v$ has squareclass $-1$, since $N(\pi)=-8$ and
-$N(D)$ has squareclass $8$. In particular $N(v)\equiv7\pmod8$.
-The residue image of $A$ modulo $\pi$ is $\mathbb F_2$ or
-$\mathbb F_8$. In the first case a cubic Frobenius fixing $\pi$
-has $g(v)/v\in A$, so $\bar A_0=1$. If $a\ge1$, expansion of
-$N_{L/\mathbb Q_2}(A_0^2-2B_0^2)$ modulo four then gives
-\[
- N(v)\equiv1-2\operatorname{Tr}_{L/\mathbb Q_2}(B_0^2/A_0^2)
-        \equiv1\pmod4,
-\]
-because the finite field trace is invariant under squaring.
-In the second case $\mathcal O_L\subset A$; integrality of
-$\tau$ on this suborder gives $B_0\in2^a\mathcal O_L$.
-For $a\ge1$ the same norm is now a unit square modulo eight.
-Both conclusions contradict its squareclass, so $a=0$.
+It follows that $v_2(h)=3$ and $v_2(N(D))=6$. The different is
+trivial at two, so Proposition~\ref{prop:full-degree-morita}
+identifies the conductor with $DO=2O$.
 \end{proof}
 
 \begin{corollary}\label{cor:full-degree-proper}
@@ -29065,8 +28759,7 @@ $X$ such that $X^2=\mathbf1+2Y$ for an object $Y$. Modulo two,
 multiplication by $X$ has three unipotent Jordan blocks of size two.
 \end{corollary}
 \begin{proof}
-If $d=8$, reduction of $\mathcal O_L[\sqrt2]$ gives the stated
-algebra. If $d$ is odd, the conductor is $2O$, and the radical
+The conductor is $2O$, and the radical
 $I=2O/2A$ has dimension three and square zero. The unramified cubic
 suborder supplies the coefficient field $\mathbb F_8$, making $I$
 its one-dimensional module. This gives the same algebra.
@@ -29356,7 +29049,7 @@ has size four. Two different supports must meet in two places by
 orthogonality, so their complementary two-subsets are disjoint.
 Three different supports would require six nonunit positions.
 Thus there is either a common-support pair or a Gaussian pair.
-In both cases, as in Theorem~\ref{thm:r4-33-fours}, the two rows
+In both cases, by the common-support argument in the proof of Proposition~\ref{prop:r5-common-four-universal}, the two rows
 sum to $2(1-g)$ for an invertible involution $g$; precisely this
 pair takes value $-1$ on $g$. The trace of multiplication by $g$
 is two. Order the simples as $1,g,U,gU,X,Y$ with $X,Y$ fixed.
@@ -31876,6 +31569,23 @@ are realized by their quantum-group and product models.
 
 \chapter{Bounds, subcategories and tensor generators}\label{chap:consequences}
 \section{Sharp dimension and multiplicity bounds}\label{sec:r3-bounds}
+For a spherical fusion category with complexified Grothendieck algebra
+$\bigoplus_V\operatorname{End}(V)$, put
+\[
+       P_R=\prod_V f_V^{(\dim V)^2},
+\]
+where $f_V$ is the formal codegree of $V$. This is a positive rational
+integer: the factors are positive algebraic integers and Galois
+conjugation permutes the factors with their multiplicities. Its prime
+divisors are exactly the prime divisors of the Frobenius--Schur
+exponent. Indeed, in a common number field each $f_V$ divides the
+spherical global dimension $E$, since $E/f_V$ is the dimension of a
+simple object of the center \cite[Theorem~2.13]{ostrik3}. Conversely,
+$E=\sum_X\dim(X)\dim(X^*)$ is itself the formal codegree of the
+spherical dimension character. Thus $E$ and $P_R$ have the same prime
+ideal divisors, and categorical Cauchy gives the assertion
+\cite[Theorem~3.9]{RankFinite}.
+
 \begin{theorem}\label{thm:r3-odd-rank6}
 There are exactly eleven based Grothendieck rings of rank-six complex spherical fusion categories of odd Frobenius--Schur exponent. Among them the sharp bounds are
 \[
@@ -31903,7 +31613,18 @@ $[\Q(D):\Q]$& Model & Census entry &$\mu$& $D$ (approx.)\\\midrule
 \bottomrule
 \end{tabular}
 \end{center}
-All the weakly integral rank-six rings have even global dimension; their pseudo-unitary structure and categorical Cauchy exclude odd exponent. Theorem~\ref{thm:class-quintic} excludes quintic degree. The other rows follow from Theorems~\ref{thm:odd-inert-quadratic}, \ref{thm:odd-cubic-complete}, \ref{thm:r3-odd-quartic-complete} and \ref{thm:class-sextic-odd}. The exact maxima are obtained by comparing the largest root of the Casimir polynomial of each tensor and its structure constants. The verifier \ghfile{supplements/rank6/merged/code/classification/verify_round_bounds.py}{classification/verify_round_bounds.py} performs these comparisons.
+Weakly integral rank-six categories have even $D$, a formal codegree, so their exponent is even. Theorem~\ref{thm:class-quintic} excludes degree five. The degree-specific odd-exponent classifications (Theorems~\ref{thm:odd-inert-quadratic}, \ref{thm:odd-cubic-complete}, \ref{thm:r3-odd-quartic-complete} and \ref{thm:class-sextic-odd}) leave the displayed rings.
+
+For existence and the exact bounds one can read everything from their
+multiplication tensors. The regular Casimir $C=\sum_i N_i N_i^{\mathsf T}$
+acts on the $V$-block by $(\dim V)f_V$
+\cite[Lemma~2.6]{ostrikcode}. Hence $P_R=\det C$ in the commutative
+case and $P_R=\det C/16$ otherwise: the only noncommutative
+Wedderburn type in rank six is $\mathbb C^2\oplus M_2(\mathbb C)$.
+For each listed ring $P_R$ is odd, so every spherical realization has
+odd exponent. Isolating the largest root of the Casimir polynomial
+and taking the largest structure constant gives the stated maxima.
+See \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/00bcb7ba5f64f17cd4a1933961ee281dcd33c995/supplements/rank6/merged/certification/round_d/verify_rank_three_and_exponent.py}{the exact tensor verification} for the integer products and the exact comparisons.
 \end{proof}
 
 \begin{corollary}\label{cor:r3-rectangle}
@@ -31938,13 +31659,18 @@ lie below both maxima.
 \end{proof}
 
 \begin{theorem}\label{thm:r5-quadratic-classification-frontier}
-Let $\mathcal C$ be a spherical fusion category of exact rank six with quadratic global Frobenius--Perron dimension $D$.
-\begin{enumerate}
-\item In $\mathbb Q(\sqrt5)$ with exactly one irrational conjugate pair of formal codegrees, precisely four rings occur: $\mathrm{R6\_2\_34},\mathrm{R6\_2\_98},\mathrm{R6\_5\_17}$ and $C_5+40$. All are realized. The sharp bounds are $D\le810+360\sqrt5$ and $\mu\le40$, both attained by $C_5+40$.
-\item In the entire field $\mathbb Q(\sqrt5)$ there are exactly ten realized rings. The sharp bounds are $D\le810+360\sqrt5$ and $\mu\le40$, both attained by $C_5+40$.
-\item In all quadratic fields together, exactly eleven realized rings have no formal codegree four. The sharp bounds in this class are $D\le810+360\sqrt5$ and $\mu\le40$, both attained by $C_5+40$.
-\item In all quadratic fields together, exactly $27$ based rings occur and all are realized. The sharp maxima of $D$ and $\mu$ are $810+360\sqrt5$ and $40$, both attained by $C_5+40$.
-\end{enumerate}
+For rank-six complex fusion categories with quadratic $D$, the following counts are up to based isomorphism:
+\[
+\begin{array}{lr}
+\mathbb Q(D)=\mathbb Q(\sqrt5),\ \text{one irrational pair of formal codegrees}&4\\
+\mathbb Q(D)=\mathbb Q(\sqrt5)&10\\
+\text{no formal codegree equal to four}&11\\
+\text{all quadratic fields}&27 .
+\end{array}
+\]
+In the first row the rings are $\mathrm{R6\_2\_34},\mathrm{R6\_2\_98},\mathrm{R6\_5\_17}$ and $C_5+40$.
+Each of the four classes has sharp maxima $D=810+360\sqrt5$ and
+$\mu=40$, attained by $C_5+40$.
 \end{theorem}
 \begin{proof}
 The complete graded and noncommutative classifications, Theorems~\ref{thm:r5-golden-bounded-profiles} and~\ref{thm:r5-window-3500}, give the first assertion. Among the three census rings $\mathrm{R6\_2\_98}$ has the largest Perron root $40+16\sqrt5$ and $C_5+5$ has the largest coefficient, five. Theorem~\ref{thm:r12-near40-realized} adds $C_5+40$ and proves that the new maxima are attained.
@@ -31980,58 +31706,10 @@ The additional quadratic ring $C_5+40$ has non-self-dual simples and contributes
 \end{proof}
 
 
-\section{\texorpdfstring{Rank-six extensions of the half-$E_6$ ring}{Rank-six extensions of the half-E6 ring}}
-\begin{theorem}\label{thm:r6-half-height}
-Exactly nine rank-six Grothendieck rings contain the half-$E_6$ ring. The multiplicity-sixteen extension of Theorem~\ref{thm:r9-half-realized} attains the sharp bounds
-\[
- D\le144+96\sqrt2+80\sqrt3+56\sqrt6,\qquad \mu\le16.
-\]
-\end{theorem}
-\begin{proof}
-Every noninvertible simple of $C_5+40$ generates the entire ring, and $C_5$ has no subgroup of order three. Theorem~\ref{thm:r10-list} thus reduces the question to the other $60$ model tensors. Test for a pair $g,\rho$ satisfying $g^2=1$, $g\rho=\rho g=\rho$ and $\rho^2=1+g+2\rho$. In addition to the multiplicity-sixteen extension, precisely the following eight entries of Table~\ref{tab:models-rank-six} occur:
-\[
- (2,2),(2,14),(2,40),(2,53),(2,75),(2,97),(2,127),(4,322).
-\]
-Here $(m,j)$ denotes $\mathrm{R6\_}m\mathrm{\_}j$. The tensor comparison is reproduced in \ghfile{supplements/rank6/merged/code/classification/verify_rank_three_models.py}{classification/verify_rank_three_models.py}; the dimensions and maximum coefficients in the table give the bounds.
-\end{proof}
-
-
-
 \section{Rank-three subcategories in rank six}
-\begin{lemma}\label{lem:r6-odd-ramification-cosets}
-Suppose a fusion category has commutative Grothendieck ring, nonrational positive dimension character, and Galois simple-dimension field $K$. Let $\mathcal B$ be an integral fusion subcategory of dimension $b$. Suppose that on each exterior indecomposable $\mathcal B$-component $J$ the dimension vector is $t_J(a_i)_{i\in J}$ with $t_J\in K$ and $a_i$ positive rational integers. Write $c_J=\sum_{i\in J}a_i^2$. If a prime $p$ has odd ramification index in $K$, at least one exterior component satisfies $v_p(c_J)\equiv v_p(b)\pmod2$.
-\end{lemma}
-\begin{proof}
-Strong Lagrange gives $c_Jt_J^2/b\in\mathcal O_K$, and hence the same integrality for every conjugate of $t_J$. At a prime over $p$ of ramification index $e$ this bounds the valuation of each conjugate below by $\lceil e(v_p(b)-v_p(c_J))/2\rceil$. If all parities differed, every summand $c_Jt_J\sigma(t_J)$ would have valuation greater than $ev_p(b)$. Choose a Galois conjugate different from the dimension character. Character orthogonality reads $b+\sum_Jc_Jt_J\sigma(t_J)=0$, a contradiction.
-\end{proof}
-
-\begin{theorem}\label{thm:r6-s3-subcategory}
-Exactly six rank-six spherical Grothendieck rings contain the based ring of $\operatorname{Rep}(S_3)$. The sharp bounds are $D\le60$ and $\mu\le3$, both attained by $\mathrm{R6\_3\_141}$.
-\end{theorem}
-\begin{proof}
-Write $1,g,v$ for the subcategory basis, so $v^2=1+g+v$ and $gv=v$. The bounded classification gives the six entries
-\[
- (1,4),(1,21),(1,30),(1,32),(1,37),(3,141)
-\]
-in the indexing of Theorem~\ref{thm:r6-half-height}. The four additional tensors in that window have no such subcategory, directly from their products. Suppose $D>3500$. The noncommutative, graded and weakly integral classifications allow us to assume commutativity, trivial universal grading and irrational $D$. The simple dimensions then lie in $K=\mathbb Q(D)$.
-
-An involution fixing every simple other than $1,g$ gives an integral category by Theorem~\ref{thm:twofixed}. Thus on the exterior simples its permutation is $(12)$. On their span the symmetric matrix of $v$ has the form
-\[
- V=\begin{pmatrix}a&a&b\\a&a&b\\b&b&c\end{pmatrix}.
-\]
-The $(1,1)$ entry of $V^2=1+G+V$ gives $2a^2+b^2=1+a$. The nonnegative integral solutions compatible with the other entries are $(a,b,c)=(0,1,1)$ and $(1,0,2)$. In the first case the exterior dimensions are $t,t,2t$. If $y$ is one of the first two exterior simples, $yy^*$ has neutral part $1$, by rigidity and $[vy:y]=0$. Hence $t^2=1+mt$ with $m$ a nonnegative integer and $D=6(1+t^2)$ has degree at most two.
-
-In the second case write $x,x,z$ for the exterior dimensions. The common eigenspace of $G,V$ with eigenvalues $1,2$ has dimension three in the whole regular representation: one line on the subcategory and one on each exterior component. The distinct Galois conjugates of the Perron character belong to it, giving $[K:\mathbb Q]\le3$. If this degree were three, $K$ would be cyclic and the ramification index of three would be one or three. The two exterior components have $c_J=2,1$, whereas the subcategory dimension is six. This contradicts Lemma~\ref{lem:r6-odd-ramification-cosets} at three.
-
-Thus $D>3500$ would be quadratic, contrary to the sharp bound
-$D\le810+360\sqrt5$ in Theorem~\ref{thm:r5-quadratic-classification-frontier}. The finite tensor and dimension tests are recorded in \ghfile{supplements/rank6/merged/code/classification/verify_rank_three_subcategories.py}{classification/verify_rank_three_subcategories.py}.
-\end{proof}
-
-\begin{corollary}\label{cor:r6-rank-three-window}
-Exactly $27$ rank-six Grothendieck rings contain a rank-three fusion subcategory. The half-$E_6$ extension attains both the largest dimension $144+96\sqrt2+80\sqrt3+56\sqrt6$ and the largest multiplicity $16$ in this class.
-\end{corollary}
-\begin{proof}
-The pivotal rank-three classification \cite{ostrik3} gives five possible subrings. For a pointed rank-three subcategory, the pointed or three-invertible classification applies. Theorems~\ref{thm:ising-sector}, \ref{thm:cubic-complete}, \ref{thm:r6-s3-subcategory} and~\ref{thm:r6-half-height} cover the four other cases. The numbers of ambient rings are
+\begin{theorem}\label{cor:r6-rank-three-window}\label{thm:r6-half-height}\label{thm:r6-s3-subcategory}
+Exactly $27$ rank-six Grothendieck rings contain a rank-three fusion
+subring. The numbers of ambient based rings for each subring type are
 \[
 \begin{array}{c|ccccc}
  \text{subring}&\mathbb Z[C_3]&\text{Ising}&K_0(\operatorname{Rep}(S_3))&
@@ -32039,10 +31717,50 @@ The pivotal rank-three classification \cite{ostrik3} gives five possible subring
  \text{ambient rings}&4&8&6&9&2 .
 \end{array}
 \]
-Two rings, $\mathrm{R6\_2\_14}$ and $\mathrm{R6\_2\_75}$, occur in both the Ising and half-$E_6$ columns. All other entries are distinct. The verifier \ghfile{supplements/rank6/merged/code/classification/verify_rank_three_models.py}{classification/verify_rank_three_models.py} checks all $610$ three-element subsets containing the unit in the $61$ model tables. The near-group ring $C_5+40$ has no rank-three subring. The dimensions and maximum coefficients of the $27$ entries give the stated maxima.
+The multiplicity-sixteen half-$E_6$ extension of Theorem~\ref{thm:r9-half-realized}
+attains the sharp maxima $D=144+96\sqrt2+80\sqrt3+56\sqrt6$ and
+$\mu=16$ both in its column and among all $27$ rings. In the
+$K_0(\operatorname{Rep}(S_3))$ column the sharp maxima are $D=60$
+and $\mu=3$, both attained by $\mathrm{R6\_3\_141}$.
+\end{theorem}
+\begin{proof}
+The rank-three subrings are the five types of
+\cite[Theorem~1.1]{ostrik3} and \cite[Theorem~1.1]{RankThreeSeries}.
+By Theorem~\ref{thm:r10-list}, it suffices to test the ten triples
+containing the unit in each of $61$ tensors. Retain a triple if it
+is closed under duality and multiplication. For each retained triple,
+compare all structure constants with the five rank-three tables under
+both unit-preserving labellings. Write $(m,j)$ for $\mathrm{R6\_}m\mathrm{\_}j$.
+In addition to the multiplicity-sixteen extension, the half-$E_6$ column contains
+\[
+ (2,2),(2,14),(2,40),(2,53),(2,75),(2,97),(2,127),(4,322).
+\]
+The $K_0(\operatorname{Rep}(S_3))$ column consists of
+\[
+ (1,4),(1,21),(1,30),(1,32),(1,37),(3,141).
+\]
+Only $(2,14)$ and $(2,75)$ occur in two columns, in each case Ising
+and half-$E_6$. This gives $4+8+6+9+2-2=27$ ambient rings.
+Their largest Casimir roots and structure constants give the stated
+bounds. The triples, column overlaps and bounds are reproduced by
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/00bcb7ba5f64f17cd4a1933961ee281dcd33c995/supplements/rank6/merged/certification/round_d/verify_rank_three_and_exponent.py}{the exact tensor verification}.
 \end{proof}
 
+The following obstruction also applies before the ambient ring has
+been classified.
+\begin{lemma}\label{lem:r6-odd-ramification-cosets}
+Let $K$ be the field generated by the simple Frobenius--Perron dimensions of a fusion category with commutative Grothendieck ring. Suppose $K/\mathbb Q$ is Galois and nontrivial. Let $\mathcal B$ be an integral fusion subcategory of dimension $b$. Suppose that on each exterior indecomposable $\mathcal B$-component $J$ the dimension vector is $t_J(a_i)_{i\in J}$ with $t_J\in K$ and $a_i$ positive rational integers. Write $c_J=\sum_{i\in J}a_i^2$. If a prime $p$ has odd ramification index in $K$, at least one exterior component satisfies $v_p(c_J)\equiv v_p(b)\pmod2$.
+\end{lemma}
+\begin{proof}
+By strong Lagrange \cite[Proposition~5.12 in the arXiv version]{abdp}, $c_Jt_J^2/b\in\mathcal O_K$. Thus $c_J\sigma(t_J)^2/b\in\mathcal O_K$ for every $\sigma\in\operatorname{Gal}(K/\mathbb Q)$. At any prime over $p$, normalize the valuation by $v(p)=e$, the ramification index. Each $v(\sigma(t_J))$ is at least $\lceil e(v_p(b)-v_p(c_J))/2\rceil$. If all parities differed, every summand $c_Jt_J\sigma(t_J)$ would have valuation greater than $ev_p(b)$. Choose a Galois conjugate different from the dimension character. Character orthogonality reads $b+\sum_Jc_Jt_J\sigma(t_J)=0$, a contradiction.
+\end{proof}
 
+For example, suppose $\mathcal B$ has the fusion rules of
+$\operatorname{Rep}(S_3)$ and its two exterior components have
+dimension vectors $(x,x)$ and $(z)$. Then $c_J=2,1$ and $b=6$.
+At $p=3$ both parities differ from $v_3(6)$, so $3$ must have even
+ramification index whenever the lemma applies (compare Proposition~\ref{prop:r5-coset-three} for the quadratic refinements). In particular a
+cyclic cubic dimension field is impossible.
 
 \section{Integral simple dimensions at all heights}
 \begin{theorem}\label{thm:r6-integral-simple}
@@ -32603,19 +32321,19 @@ three-planes in $\mathbb R^{10}$ with parameter $4/25$.
 Without unitarity the theorem asserts the corresponding complex
 bilinear configurations, not a positive real form.
 
-The local frame symmetry has not been shown to lift to tensor
-autoequivalences.  The theorem also leaves the relative positions
-of the two cubic families and the remaining associativity equations
-undetermined.
+This determines each cubic family separately.
+Subsection~\ref{subsec:r12-shared-frame-model} constrains their relative
+position, and Theorem~\ref{cor:r12-all-complex-solvable-aut} excludes
+a tensor action inducing the full $A_6$ symmetry of either six-plane frame.
 
 
 % Round 12 source: braids/r12_real_v_frame_classification.tex
-\subsection{An elementary classification of the real and complex six-plane frame}
+\subsection{The complex six-plane frame and its real form}
 \label{subsec:r12-real-v-frame-classification}
 
-The frame in the $V$ output can be classified directly, even before a
-positive definite form is assumed.  No external classification of
-equi-isoclinic subspaces is needed for the reductions below.
+Et-Taoui and Rouyer classify sextuples of equi-isoclinic three-planes in
+$\mathbb R^8$ \cite[p.~491]{EtTaouiRouyer}. To apply their real result to
+the $V$ output we first exhibit a real form for each complex bilinear frame.
 
 \begin{theorem}[The real and complex $V$ frames]
 \label{thm:r12-real-v-frame-classification}
@@ -32781,7 +32499,7 @@ The preceding universal trace result therefore says
  \label{eq:r12-universal-triangle-trace}
 \end{equation}
 
-\paragraph{Only a tetrahedron chirality remains.}
+\paragraph{The complex frame has a real form.}
 Fix vertex $1$ and set $u_i=n_{1i}$ for $i=2,3,4,5$.  These four vectors
 form a regular tetrahedron.  The conditions at vertices $i$ and $j$
 force
@@ -32796,65 +32514,42 @@ Together with $n_{ij}^{\mathsf T}n_{ij}=1$, they give exactly two choices:
  \qquad \varepsilon_{ij}=\varepsilon_{ji}\in\{1,-1\}.
  \label{eq:r12-tetrahedral-edge-formula}
 \end{equation}
-The zero-sum relation at vertex $i$ is
-$\sum_{j\ne1,i}\varepsilon_{ij}(u_i\times u_j)=0$.
-The three cross products here span a plane and have just the one
-linear relation whose coefficients are all equal.  Hence all signs
-incident with $i$ agree.  Connectivity gives one common sign
-$\varepsilon$ for the six edges among $2,3,4,5$.
+Conjugate the chosen tetrahedron into $\mathbb R^3$. This can be done
+by a complex special orthogonal transformation, since composing any
+orientation-reversing choice with $-I$ gives another real tetrahedron.
+Formula~\eqref{eq:r12-tetrahedral-edge-formula} now makes every $n_{ij}$
+real, hence all blocks $R_{ij}$ are real. The resulting $G$ is a real
+symmetric projection. Its complement, scaled by $9/4$ and with the
+column signs restored, is a real positive semidefinite Gram matrix of
+rank eight. Factor it as $Y^{\mathsf T}Y$ over $\mathbb R$, with
+$YY^{\mathsf T}=9I/4$. For the original combined column matrix $X$ in
+this gauge, $T=(4/9)YX^{\mathsf T}$ satisfies $TX=Y$ and
+$TT^{\mathsf T}=I$. Thus the original sextuple is complex orthogonally
+congruent to a real one.
 
-This sign is fixed by the remaining triangle condition.  If
-$u\cdot v=-1/3$ and
-$n=(u-v+\varepsilon\sqrt{15}(u\times v))/4$, direct quaternion
-multiplication gives, writing $\operatorname{Sc}$ for the quaternionic
-scalar component,
+Recover the ordered count of the Euclidean classification in these
+coordinates. At each $i=2,3,4,5$ the zero-sum condition gives
+$\sum_{j\ne 1,i}\varepsilon_{ij}(u_i\times u_j)=0$. The three cross
+products span a plane and sum to zero, so their coefficients agree.
+The edges therefore share one sign. For $\varepsilon=1$, substitution
+in the quaternion formula for $R_{1i}R_{ij}R_{j1}$ gives trace
+$1293/512$, contradicting~\eqref{eq:r12-universal-triangle-trace}.
+With $\varepsilon=-1$ the four labelled tetrahedron vectors determine
+all blocks up to a special orthogonal transformation. This leaves at
+most two ordered classes, one per tetrahedron orientation. To distinguish
+them, use the rank-eight Naimark complement of the quaternionic
+symmetric-square model. In this model the traces of the five-projector
+products in cyclic orders $(0,1,2,3,4)$ and $(0,1,2,4,3)$ take the two
+values
 \[
- \operatorname{Sc}\bigl((a+Lu)(a+Ln)(a-Lv)\bigr)
-       =-\frac{a}{16}(11+27\varepsilon).
+ \frac{-39+45\sqrt5}{2048},\qquad \frac{-39-45\sqrt5}{2048}.
 \]
-For completeness, the three pairwise dot terms contribute
-$-aL^2$, while
-$(u\times n)\cdot v=-2\varepsilon\sqrt{15}/9$ contributes
-$-27\varepsilon a/16$; also $a^3-aL^2=-11a/16$.
-Equation~\eqref{eq:r12-universal-triangle-trace} requires the square of
-this scalar part to equal $a^2$.  The choice $\varepsilon=1$ would give
-the rotation trace $1293/512$, rather than $-3/8$.  Thus
-$\varepsilon=-1$.
-
-The ordered tetrahedron $(u_2,u_3,u_4,u_5)$ has two chiralities under
-$SO(3,\mathbb C)$.  These remain distinct under the permitted common $O(3,\mathbb C)$
-change of the column bases: conjugation of a rotation by $T\in O(3,\mathbb C)$
-acts on its axial vector as $(\det T)T$, which lies in $SO(3,\mathbb C)$.
-After the anchor gauge, any equivalence of ordered plane frames has
-exactly such a common conjugation.  Conversely, equal full Gram
-matrices determine ambient orthogonal congruence: if $X,Y$ are the
-combined column matrices, tightness gives
-$XX^{\mathsf T}=YY^{\mathsf T}=9I/4$, and
-$T=(4/9)YX^{\mathsf T}$ satisfies $TX=Y$ and $TT^{\mathsf T}=I$.  Therefore the two chiralities
-cannot be identified with labels fixed.  Transposing two of the four
-labels $2,3,4,5$ reverses the tetrahedron chirality.  Since the sign in
-\eqref{eq:r12-tetrahedral-edge-formula} is always $-1$, this transposition
-interchanges the two normal forms.  The action of $S_6$ on the two
-classes is therefore nontrivial; its kernel is $A_6$.  This proves the
-asserted even/odd relabelling rule.
-
-Both forms exist.  One can take
-\[
- \sqrt3\,u_2=(1,1,1),\quad \sqrt3\,u_3=(1,-1,-1),\quad
- \sqrt3\,u_4=(-1,1,-1),\quad \sqrt3\,u_5=(-1,-1,1),
-\]
-use~\eqref{eq:r12-tetrahedral-edge-formula} with $\varepsilon=-1$, and
-form the displayed matrix $G$ from the quaternion rotations.  Its
-entries lie in $\mathbb Q(\sqrt5)$, and direct block multiplication
-gives $G^2=G$, $G^{\mathsf T}=G$, and $\operatorname{Tr}G=10$.
-The rank-eight complement, normalized by $9/4$, is the Gram matrix of
-the required six planes.  Reflecting the displayed tetrahedron gives
-the other ordered form.  The exact script
-\ghfile{supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/frames/exact_real_v_frame_classification.py}{exact_real_v_frame_classification.py} checks these identities,
-the excluded sign, and the two ordered five-projector trace invariants.
-The pre-existing symmetric-square construction also satisfies these
-same projection identities, so it belongs to the unique class after
-relabelling.  This proves all the claims.
+These contractions are computed over $\mathbb Q(\sqrt5)$ in
+\ghfile{supplements/rank6/merged/code/c5_40/supplementary_geometry/certificates/frames/exact_real_v_frame_classification.py}{exact_real_v_frame_classification.py}.
+Trace is invariant under complex simultaneous conjugation, so transposing
+labels $3,4$ produces the other ordered class. The resulting nontrivial
+action of $S_6$ on two classes has kernel $A_6$, proving the relabelling
+rule and the unordered uniqueness.
 \end{proof}
 
 \begin{remark}[The frame symmetry is local]
@@ -32870,29 +32565,11 @@ autoequivalence group is asserted.
 
 
 % Round 12 source: modular/icosahedral_gauge_obstruction.tex
-\subsection{An obstruction to global icosahedral gauge symmetry}
+\subsection{Binary icosahedral invariants through degree four}
 \label{subsec:r12-icosahedral-gauge}
 
-The following calculation also applies to the associator of a complex
-realization in Subsection~\ref{subsec:r12-complex-solvable-aut}.
-
-Let $H=2.A_5$ be the binary icosahedral group, and let $V,V'$ be its
-two inequivalent faithful two-dimensional representations.  Both are
-quaternionic.  In the balanced gauge for $C_5+40$, write
-$K_0=W_1\oplus\cdots\oplus W_4$, where each $W_i$ is a quaternionic
-line, of complex dimension two.  The subgroup
-$\operatorname{Sp}(1)^4$ of the gauge group preserves these four lines
-and commutes with the fixed scalar and antiunitary data.
-
-\begin{proposition}\label{prop:r12-no-icosahedral-gauge}
-There is no solution of the full unitary Izumi equations for $C_5+40$
-whose tensors $B_g$ are fixed by a diagonal action of $H$ on $K_0$
-for which every $W_i$ is isomorphic to either $V$ or $V'$.
-Here the group fixes $g\in C_5$ and acts only on the four tensor indices
-of $B_g$.
-\end{proposition}
-
-\begin{proof}
+Let $H=2.A_5$ be the binary icosahedral group and $V,V'$ its two
+inequivalent faithful two-dimensional representations, both quaternionic.
 For $a+b\le4$, averaging the characters in the table gives
 \begin{equation}
  \dim(V^{\otimes a}\otimes(V')^{\otimes b})^H=C_aC_b,
@@ -32907,21 +32584,13 @@ Here $\phi=(1+\sqrt5)/2$.
 \chi_{V'}&2&-2&0&1&-1&1-\phi&\phi-1&-\phi&\phi
 \end{array}
 \]
-Let $L$ have one $\operatorname{Sp}(1)$ factor for each faithful type
-present, acting diagonally on the lines of that type. The invariant
+For a direct sum of copies of $V,V'$ and trivial representations,
+let $L$ have one $\operatorname{Sp}(1)$ factor per faithful type
+present, acting diagonally on its copies. The invariant
 dimensions for $L$ are also $C_aC_b$, by the tensor powers of its
 two-dimensional standard representation. Since $H\subseteq L$,
 the invariant spaces coincide. This includes dual factors, identified
-with their originals by the invariant alternating forms, and also
-allows trivial lines provided some line is faithful.
-
-Each $B_g\in\operatorname{Hom}(K_0,K_0^{\otimes2}\otimes K_0^*)$
-has four indices. Thus $H$-invariance implies $L$-invariance, and $L$
-also preserves $A,C,J$. By \cite[Theorem~13.3]{modelsIzumi} the
-stabilizer of the Izumi data modulo $\{\pm I\}$ embeds in
-$\operatorname{Aut}_{\otimes}(\mathcal C)$. Its subgroup coming from
-$L$ is infinite, contrary to \cite[Theorem~2.31]{eno}.
-\end{proof}
+with their originals by the invariant alternating forms, and trivial summands.
 
 \begin{lemma}\label{lem:r12-perfect-subdirect}
 Put $X=\operatorname{SL}_2(5)$.  Every perfect subdirect subgroup of
@@ -32958,11 +32627,8 @@ so it cannot occur.  The induction follows.
 \subsection{Solvable tensor automorphisms without a unitary structure}
 \label{subsec:r12-complex-solvable-aut}
 
-The preceding symmetry obstruction extends to positive spherical
-realizations.  The extension uses the stabilizer of the entire
-associator, rather than an algebraic converse to the unitary Izumi
-reconstruction theorem.  Thus no positivity of a Hermitian form is
-used below.
+To pass from the invariant calculation to complex fusion categories,
+we use the stabilizer of all associator blocks.
 
 \begin{lemma}[The full associator stabilizer]
 \label{lem:r12-full-associator-stabilizer}
@@ -33093,15 +32759,21 @@ If its action on $\mathcal K$ is also the identity, the gauge is the
 identity.  Thus this representation of $\Gamma$ is faithful.
 \end{proof}
 
-\begin{theorem}[Solvable tensor automorphisms in the positive complex branch]
-\label{thm:r12-positive-complex-solvable-aut}
-For every positive spherical realization $\mathcal C$ of $C_5+40$,
-the finite group $\operatorname{Aut}_{\otimes}(\mathcal C)$ is
-solvable.  In particular it has no subgroup isomorphic to $A_5$ or
-$A_6$.  No unitary structure is assumed.
+\begin{theorem}[Solvable tensor automorphisms of every complex realization]
+\label{thm:r12-positive-complex-solvable-aut}\label{cor:r12-all-complex-solvable-aut}
+For every complex fusion category $\mathcal C$ realizing $C_5+40$,
+the finite group $\operatorname{Aut}_{\otimes}(\mathcal C)$ is solvable.
 \end{theorem}
 
 \begin{proof}
+The simple Frobenius--Perron dimensions take just the values $1$ and
+$20+9\sqrt5$. Hence a Galois conjugate is pseudounitary
+\cite[Lemma~3.1]{nearSch}. Applying the field automorphism to tensor
+functors and tensor natural isomorphisms preserves composition, and
+applying its inverse recovers them. The tensor automorphism groups are
+therefore isomorphic. Work in this conjugate with its positive spherical
+structure.
+
 The action on invertible simple objects gives a homomorphism to
 $\operatorname{Aut}(C_5)\cong C_4$.  Its kernel $A$ fixes every
 simple object, since $x$ is the unique noninvertible simple.  It
@@ -33158,24 +32830,17 @@ $A$ in \eqref{eq:r12-associator-stabilizer-sequence}.  Thus $A$ is
 solvable, and its extension by a subgroup of $C_4$ is solvable.
 \end{proof}
 
-\begin{corollary}[All complex realizations]
-\label{cor:r12-all-complex-solvable-aut}
-For every complex fusion-category realization $\mathcal C$ of
-$C_5+40$, the group $\operatorname{Aut}_{\otimes}(\mathcal C)$ is
-solvable.
+\begin{corollary}[The unitary gauge obstruction]\label{prop:r12-no-icosahedral-gauge}
+In the balanced unitary Izumi data for $C_5+40$, write
+$K_0=\bigoplus_{i=1}^4 W_i$ as four quaternionic lines. No solution is
+fixed by a diagonal $H=2.A_5$ acting on the four indices of each $B_g$
+with every $W_i$ of type $V$ or $V'$ and with $g$ fixed.
 \end{corollary}
 \begin{proof}
-Choose a spherical structure by Theorem~\ref{sph:thm:universal}.
-Since $gx=x$ and $\dim(x)\ne0$, each invertible has dimension one.
-Thus $\dim(x)$ is a root of $X^2-40X-5$, whose two roots are Galois
-conjugate. Transporting to the root $20+9\sqrt5$ gives a positive
-spherical realization $\mathcal C^\sigma$.
-Applying $\sigma$ to the matrices of tensor functors and tensor
-natural isomorphisms transports the coherence equations and respects
-composition. Transport by $\sigma^{-1}$ gives the inverse. Hence
-$\operatorname{Aut}_{\otimes}(\mathcal C)\cong
-\operatorname{Aut}_{\otimes}(\mathcal C^\sigma)$, which is solvable by
-Theorem~\ref{thm:r12-positive-complex-solvable-aut}.
+Such a diagonal action commutes with $A,C,J$. By
+\cite[Theorem~13.3]{modelsIzumi} its image in the tensor automorphism
+group is $H/\{\pm I\}\cong A_5$, contradicting
+Theorem~\ref{cor:r12-all-complex-solvable-aut}.
 \end{proof}
 
 The finite character calculation in
@@ -35540,14 +35205,14 @@ The calculation is replayed by
 pentagon and both hexagons are checked separately by
 \ghfile{supplements/rank6/merged/code/classification/r9_verify_klein_base.py}{classification/r9_verify_klein_base.py}.
 An independent verification uses all $32$ embeddings at each of the primes
-$1000033,1000081,1000273$. Every edge coefficient is a sixteenth root of
-unity times $1$, $1/\sqrt2$ or $1/2$. Since every radicand denominator
-divides $144$, multiplying every edge entry by $24$ makes it an algebraic
-integer. The conjugate bound for each cleared identity is
-$69{,}547{,}327{,}488{,}000$, strictly smaller than the product of those
-primes. Vanishing modulo every prime over each split prime forces the
-norm of a nonzero residual to be at least the $32$nd power of the
-product, contradicting the conjugate bound. See
+$1000033,1000081,1000273$. Each edge entry is a sum of terms in which a
+sixteenth root of unity times $1$, $1/\sqrt2$ or $1/2$ multiplies a
+matrix coefficient or $1$. Every radicand denominator divides $144$,
+so scaling each entry by $24$ makes it integral. All conjugates of
+each cleared residual have modulus at most $69{,}547{,}327{,}488{,}000$,
+below the product $P$ of the primes. Vanishing at every split embedding
+makes the norm divisible by $P^{32}$, while its absolute value is
+smaller than $P^{32}$. See
 \ghfile{supplements/rank6/merged/code/classification/r9_verify_klein_crt.py}{classification/r9_verify_klein_crt.py}.
 
 Lemma~\ref{lem:r9-klein-model-transport} now supplies a rigid
@@ -35679,9 +35344,9 @@ reverse. Put $P=X_1\oplus W$ and $V=\mathbf1\oplus P^2$. The unknowns
 are $a\in\operatorname{Aut}_{\mathcal A}(P)$ and
 $B\in\operatorname{Aut}_{\mathcal A}(V)$. These comprise two scalars and
 six matrices of sizes $3,2,4,4,4,4$. They have to satisfy the two output
-components of the four-exterior pentagon below. In addition, the entries
-of $B$ and $B^{-1}$ from the distinguished unit summand of $V$ to
-itself must agree and be nonzero. Existence of such a solution is
+components of the four-exterior pentagon below. The entry of $B$ from
+the distinguished unit summand of $V$ to itself must be nonzero.
+Existence of such a solution is
 equivalent to categorifiability of this ring.
 \end{proposition}
 \begin{proof}
@@ -35747,9 +35412,12 @@ Conversely these formulas give a bilinear product and an associator on
 $\mathcal B_0\oplus\mathcal B_1$. The two stated equations are the
 remaining pentagon components. The cup and cap for the exterior
 generator use the distinguished unit channel of its square, which has
-multiplicity one. Their two snake scalars before rescaling are the
-distinguished entries of $B$ and $B^{-1}$. Their common nonzero value
-allows a rescaling giving both duality identities. The exterior
+multiplicity one. Their two snake scalars are the distinguished entries
+of $B$ and $B^{-1}$. In the monoidal category just constructed the
+scalar argument in Lemma~\ref{lem:r9-klein-model-transport} makes them
+equal: composing either snake with the nonzero cap gives the same
+morphism. Thus nonvanishing of the entry of $B$ permits a single
+rescaling giving both duality identities. The exterior
 generator and $\mathcal B$ generate, so the resulting semisimple tensor
 category is rigid. Its multiplication is the half-$E_6$ extension
 because $P$ forgets to $1+g+2\rho$. Conversely rigidity gives the
@@ -35980,8 +35648,8 @@ channel. A second replay in \ghfile{supplements/rank6/merged/code/classification
 uses nine completely split primes and a bound on the integral residuals.
 
 The distinguished entry of $B$ is positive real, with square
-$(2+\sqrt2+\sqrt3+\sqrt6)^{-2}$. By unitarity the inverse has
-the same entry. The snake condition now supplies rigidity, and
+$(2+\sqrt2+\sqrt3+\sqrt6)^{-2}$. Proposition~\ref{prop:r9-half-small-pentagon}
+therefore gives rigidity, and
 the unitary coefficient morphisms in the unitary half-$E_6$
 category supply a unitary associator. The based ring and global
 dimension follow as in Theorem~\ref{thm:ising-boundary-pair}.
@@ -36904,37 +36572,18 @@ $h,k\in\mathbb Z/5\mathbb Z$ and all six free multiplicity indices,
 Equation~\eqref{eq:r12-izumi-full-cubic} is the complete cubic equation,
 including all $25\cdot8^6=6{,}553{,}600$ choices of its free indices.
 
-\begin{proposition}[Sufficient exact certificate]
+\begin{proposition}[Izumi reconstruction criterion]
 \label{prop:r12-sufficient-certificate}
-If an algebraic array satisfies
-\eqref{eq:r12-izumi-815}--\eqref{eq:r12-izumi-full-cubic} at the specified
-complex values, then a unitary fusion category exists with simple
-objects $1,g,g^2,g^3,g^4,x$ and fusion rules
-\[
- g^5=1,\qquad gx=xg=x,\qquad
- x^2=1+g+g^2+g^3+g^4+40x.
-\]
-In particular the construction realizes $C_5+40$ as a complex fusion
-category, with $\operatorname{FPdim}(x)=20+9\sqrt5$ and global
-Frobenius--Perron dimension $810+360\sqrt5$.
+An array satisfying \eqref{eq:r12-izumi-815}--\eqref{eq:r12-izumi-full-cubic}
+at the specified complex values defines a unitary realization of $C_5+40$.
 \end{proposition}
 \begin{proof}
-Define the coefficient maps in Izumi's notation by
-\[
- B_g(e_u)=\sum_{r,s,t}b^{r,s}_{t,u}(g)
-                  T_0(e_r)T_0(e_s)T_0(e_t)^*.
-\]
-The specialized data have just been checked against Lemma~7.4.
-The displayed equations are precisely (8.15)--(8.24), with (8.20)
-vacuous, so Theorem~8.7 gives the operator equations (8.5)--(8.14).
-The sufficiency direction of Theorem~8.6 reconstructs a $C^*$ near-group
-category for $(G,m)=(C_5,40)$.  This supplies the associativity and
-rigidity, rather than merely a representation of a braid group.
-Its positive dimension solves $d^2=5+40d$, and summing the squares
-of the six simple dimensions gives $5+d^2=810+360\sqrt5$.
+Set $B_g(e_u)=\sum_{r,s,t} b^{r,s}_{t,u}(g)T_0(e_r)T_0(e_s)T_0(e_t)^*$.
+With the Lemma~7.4 data checked above, Theorem~8.7 identifies the
+displayed coefficient equations with Izumi's operator equations
+(8.5)--(8.14). Theorem~8.6 reconstructs the $C^*$ near-group category
+for $(G,m)=(C_5,40)$ \cite[Theorems~8.6--8.7]{modelsIzumi}.
 \end{proof}
-
-
 
 \section{The explicit coefficient tensor}
 
@@ -37072,7 +36721,7 @@ any prescribed nonzero sum is seven.  Hence the number of conserving
 quadruples is $8^2+8\cdot7^2=456$.
 
 For every additive character $\chi$ of $\mathbb F_3^2$, the diagonal
-matrix $U_\chi e_a=\chi(a_a)e_a$ preserves the tensor: its factor on an
+matrix $U_\chi e_r=\chi(a_r)e_r$ preserves the tensor. Its factor on an
 entry is $\chi(a_r+a_s-a_t-a_u)$.  Moreover $a_{\bar r}=-a_r$, so these
 matrices respect the quaternionic pairing and the prescribed scalar
 operators.  Thus the coefficient data have a diagonal
@@ -37288,7 +36937,7 @@ Let $p_1,\ldots,p_k$ be distinct primes not dividing the displayed
 denominators.  Suppose that for each prime every quadratic step splits
 with two distinct roots at every preceding choice, giving $64$ finite-field
 evaluations.  If every residual vanishes at all $64$ evaluations for
-each prime, and $\prod_jp_j>2H$, then every residual vanishes exactly
+each prime, and $\prod_jp_j>H$, then every residual vanishes exactly
 in $\mathcal A$.
 \end{proposition}
 \begin{proof}
@@ -37302,8 +36951,11 @@ coefficients, each divisible by $\prod_jp_j$ and of absolute value
 at most $H<\prod_jp_j$. Hence each coefficient is zero.
 \end{proof}
 
-The finite-field implementation performs integer multiplication and
-modular reduction between successive tensor factors.  It uses the
+At each evaluation the conjugate of a tensor entry is evaluated by
+negating the root of $i^2=-1$ while fixing the roots assigned to
+$r,s,h,t,x$. This implements complex conjugation at the specified
+complex embedding. The verifier uses integer multiplication and modular
+reduction between successive tensor factors.  It uses the
 charge formulas above to enumerate every potentially nonzero cubic
 entry; the complementary entries vanish identically by
 \eqref{eq:r12-construction-charge}.  Thus the check covers the entire
@@ -37363,7 +37015,9 @@ Frobenius--Perron dimension is $810+360\sqrt5$.
 \end{theorem}
 \begin{proof}
 Apply Proposition~\ref{prop:r12-sufficient-certificate} to the tensor
-verified in Proposition~\ref{prop:r12-izumi-system-verified}.
+verified in Proposition~\ref{prop:r12-izumi-system-verified}. The
+positive root of $d^2=5+40d$ is $20+9\sqrt5$, and summing the six simple
+dimension squares gives $5+d^2=810+360\sqrt5$.
 \end{proof}
 
 \section{Completion of the categorification classification}
@@ -37479,6 +37133,8 @@ On the structure of the Witt group of braided fusion categories,
 \bibitem{EIP} C. Edie-Michell, M. Izumi and D. Penneys, Classification of $\Z/2\Z$-quadratic unitary fusion categories, \emph{Quantum Topol.} \textbf{16} (2025), 493--568. \href{https://doi.org/10.4171/QT/201}{doi:10.4171/QT/201}.
 
 \bibitem{r4Edi} C. Edie-Michell, The Brauer--Picard groups of fusion categories coming from the $ADE$ subfactors, \emph{Int. J. Math.} \textbf{29} (2018), 1850036. \href{https://doi.org/10.1142/S0129167X18500362}{doi:10.1142/S0129167X18500362}. \href{https://arxiv.org/abs/1709.04721}{arXiv:1709.04721}.
+
+\bibitem{EtTaouiRouyer} B. Et-Taoui and J. Rouyer, On $p$-tuples of equi-isoclinic 3-spaces in the Euclidean space, \emph{Indag. Math.} (N.S.) \textbf{20} (2009), 491--525. \href{https://doi.org/10.1016/S0019-3577(09)80022-0}{doi:10.1016/S0019-3577(09)80022-0}.
 
 \bibitem{enohom} P. Etingof, D. Nikshych and V. Ostrik, Fusion categories and homotopy theory, \emph{Quantum Topol.} \textbf{1} (2010), 209--273.
 

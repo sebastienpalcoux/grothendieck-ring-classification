@@ -417,7 +417,8 @@ function renderTheoreticalUpdate() {
   archive.href = "./downloads/Fusion-Ring-Frontier-Proofs-and-Checks.zip"; archive.download = "";
   const remaining = element("a", "", "Current open tensors · Python ↓");
   remaining.href = "./downloads/current_remaining_cases.py"; remaining.download = "";
-  const source = element("a", "", "Proof notes and commands ↗"); source.href = base;
+  const source = element("a", "", edition ? "Evidence for the three remaining cases ↗" : "Proof notes and commands ↗");
+  source.href = edition ? `${state.data.classification_repository}/blob/main/docs/RESEARCH_STATUS.md` : base;
   const review = element("a", "", "Research status & verification ↗"); review.href = "./review.html";
   actions.append(archive, remaining, source, review);
   const rows = $("#theoretical-update-rows");

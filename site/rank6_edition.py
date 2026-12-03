@@ -17,7 +17,7 @@ DIST = ROOT / 'site/dist'
 ARCHIVE = 'data/manuscript_editions/2026-12-03'
 BASE = '15beb1bf74e8299faa4e173536c512c715ae1623'
 DATE = '2026-12-03'
-REVISION = '20261203c'
+REVISION = '20261203d'
 PACKAGE = 'supplements/rank6/merged'
 MODEL_SOURCE = PACKAGE + '/census/rank6_models.json'
 REMAINING = ['R8_3_928', 'R8_3_1154', 'R9_2_137']
@@ -588,6 +588,9 @@ def check(exact=False,legacy=True):
 def finalize():
     initialize();refresh_receipt();edition=accepted_overlay();profiles();counts(edition);constructions();documents(edition);rebind_reader_sources();properties()
     census_configuration();package_payloads()
+    # Bind the simple-ring audit to the refreshed catalogue before sealing its receipt.
+    subprocess.run([sys.executable, str(ROOT/'tools/list_simple_multiplicity_one.py'),
+                    '--write', '--check'], cwd=ROOT, check=True)
     refresh_receipt()
     return edition
 

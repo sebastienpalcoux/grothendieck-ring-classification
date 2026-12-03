@@ -1,6 +1,6 @@
 # Grothendieck rings of complex fusion categories: rank 6
 
-This is the reproducibility package for the merged rank-six book, revision **20261203c**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
+This is the reproducibility package for the merged rank-six book, revision **20261203d**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
 
 [Current PDF](../../../manuscripts/rank6.pdf) · [Single-file TeX](../../../manuscripts/rank6.tex) · [Census](census/README.md) · [Code](code/README.md) · [Certification](certification/README.md)
 
@@ -38,4 +38,8 @@ Revision b completes the interrupted repository integration, corrects one displa
 
 ## Revision c
 
-See the [revision-c letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [chapter review](certification/round_c/MATHEMATICAL_REVIEW.md) and [29-task replay](certification/round_c/release/SUMMARY.json). The [full-registry check](certification/round_c/verify_consequences.py) reproduces the generator and subcategory-lattice comparisons.
+See the [chapter review](certification/round_c/MATHEMATICAL_REVIEW.md) and [29-task replay](certification/round_c/release/SUMMARY.json). The [full-registry check](certification/round_c/verify_consequences.py) reproduces the generator and subcategory-lattice comparisons.
+
+## Revision d
+
+See the [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [chapter review](certification/round_d/MATHEMATICAL_REVIEW.md), [complete tensor check](certification/round_d/verify_rank_three_and_exponent.py) and [release replay](certification/round_d/release/SUMMARY.json).

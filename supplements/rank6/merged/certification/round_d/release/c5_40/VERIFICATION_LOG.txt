@@ -1,0 +1,130 @@
+
+1. Regenerate all mode positions from the 136 printed representatives
+{
+  "passed": true,
+  "arithmetic": "exact fractions in a 16-element quotient basis; no numerical input",
+  "representatives": {
+    "A": 100,
+    "S1": 18,
+    "S5": 18
+  },
+  "nonzero_entries": {
+    "A": 392,
+    "S1": 396,
+    "S5": 396
+  },
+  "orbit_size_multisets": {
+    "A": {
+      "2": 4,
+      "4": 96
+    },
+    "S1": {
+      "6": 2,
+      "24": 16
+    },
+    "S5": {
+      "6": 2,
+      "24": 16
+    }
+  },
+  "full_expanded_data_compared": true
+}
+
+2. Reconstruct the complete tensor by exact rational arithmetic
+Exact full tensor constructed: 598 distinct values; 2216 nonzero entries.
+Exported exact_izumi_tensor.json.
+
+3. Independently verify every linear and Gram identity
+All linear and conjugation equations8.15--8.17,8.20--8.23 passed exactly.
+Both64x64 Gram identities passed exactly for g= 0
+Both64x64 Gram identities passed exactly for g= 1
+Both64x64 Gram identities passed exactly for g= 2
+Both64x64 Gram identities passed exactly for g= 3
+Both64x64 Gram identities passed exactly for g= 4
+{
+  "passed": true,
+  "source": "exact_izumi_tensor.json",
+  "exact_arithmetic": "Python arbitrary-precision integers; all64 basis coefficients checked",
+  "coefficient_denominator": 480,
+  "monomial_product_denominator": 7200,
+  "scalar_denominator": 80,
+  "counts": {
+    "8.15": 20480,
+    "8.21": 20480,
+    "8.22": 20480,
+    "8.23": 20480,
+    "8.16": 64,
+    "8.17": 64,
+    "8.20": "vacuous: all chi_r are trivial",
+    "8.18": 20480,
+    "8.19": 20480
+  },
+  "seconds": 2.011544541001058
+}
+
+4. Verify the complete system and deterministic CRT lifting bound
+Exact tensor {"tensor_sha256": "4eeaa8521ab19f8d88b4372ab6153272103ea8cba18799a1e508383ec091ac0b", "denominator": 480, "values": 598, "nonzero_entries": 2216, "weighted_b_norm": "303/8", "clearing_multiplier": 6370099200000, "coefficient_height_bound": 31176634951618560000, "support_quadruples": 456, "external_cubic_indices": 29128, "total_cubic_entries_per_evaluation": 6553600, "evaluated_cubic_entries_per_evaluation": 728200, "arithmetic": "Exact signed64-bit integer operations, with reduction before each product.", "crt_product": 1, "passed": false}
+prime 4192561 evaluations 8 /64 seconds 2.43
+prime 4192561 evaluations 16 /64 seconds 4.64
+prime 4192561 evaluations 24 /64 seconds 7.15
+prime 4192561 evaluations 32 /64 seconds 9.29
+prime 4192561 evaluations 40 /64 seconds 11.39
+prime 4192561 evaluations 48 /64 seconds 13.78
+prime 4192561 evaluations 56 /64 seconds 15.96
+prime 4192561 evaluations 64 /64 seconds 18.05
+Completed prime 4192561 CRT product 4192561 required > 62353269903237120000
+prime 4192021 evaluations 8 /64 seconds 20.44
+prime 4192021 evaluations 16 /64 seconds 22.71
+prime 4192021 evaluations 24 /64 seconds 24.91
+prime 4192021 evaluations 32 /64 seconds 26.9
+prime 4192021 evaluations 40 /64 seconds 29.02
+prime 4192021 evaluations 48 /64 seconds 31.26
+prime 4192021 evaluations 56 /64 seconds 33.35
+prime 4192021 evaluations 64 /64 seconds 35.39
+Completed prime 4192021 CRT product 17575303755781 required > 62353269903237120000
+prime 4190161 evaluations 8 /64 seconds 37.39
+prime 4190161 evaluations 16 /64 seconds 39.35
+prime 4190161 evaluations 24 /64 seconds 41.33
+prime 4190161 evaluations 32 /64 seconds 43.41
+prime 4190161 evaluations 40 /64 seconds 45.81
+prime 4190161 evaluations 48 /64 seconds 48.23
+prime 4190161 evaluations 56 /64 seconds 50.8
+prime 4190161 evaluations 64 /64 seconds 53.49
+Completed prime 4190161 CRT product 73643352360627070741 required > 62353269903237120000
+Every equation8.15--8.24 vanishes exactly in the specified radical algebra.
+
+5. Recompute the affected 61-ring classification counts
+{
+  "passed": true,
+  "rings": 61,
+  "dimension_degree_counts": {
+    "1": 21,
+    "2": 27,
+    "3": 4,
+    "4": 7,
+    "6": 2
+  },
+  "sqrt5_field_count": 10,
+  "maximum_multiplicity_counts": {
+    "1": 21,
+    "2": 22,
+    "3": 3,
+    "4": 6,
+    "5": 1,
+    "6": 3,
+    "7": 2,
+    "8": 1,
+    "16": 1,
+    "40": 1
+  },
+  "nonselfdual_rings": 24,
+  "exactly_two_selfdual_rings": 6,
+  "unique_simple_generator_rings": 15,
+  "no_simple_generator_rings": 4,
+  "maximum_global_dimension": "810+360*sqrt(5)",
+  "maximum_fusion_coefficient": 40,
+  "dimension_maximizer": "C5+40",
+  "scope": "Exact consequences of the supplied multiplication data; the inherited classification proofs and the other categorical models are not re-proved here."
+}
+
+PASS: all 5 stages completed in 70.3 seconds.

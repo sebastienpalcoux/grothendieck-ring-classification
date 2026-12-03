@@ -1,7 +1,7 @@
 # Provenance and boundaries
 
 <!-- current-frontier -->
-**Current classification · 3 December 2026, revision 20261203c.** Rank six has exactly 61 realized based rings. R6_4_155, R6_8_1660 and R8_3_941 now have unitary realizations. **Three general categorification questions remain:** R8_3_928, R8_3_1154 and R9_2_137. [Current frontier and proofs](RESEARCH_STATUS.md).
+**Current classification · 3 December 2026, revision 20261203d.** Rank six has exactly 61 realized based rings. R6_4_155, R6_8_1660 and R8_3_941 now have unitary realizations. **Three general categorification questions remain:** R8_3_928, R8_3_1154 and R9_2_137. [Current frontier and proofs](RESEARCH_STATUS.md).
 <!-- /current-frontier -->
 
 The accepted rank-eight exact-multiplicity-three partition now has 3,508
@@ -49,7 +49,7 @@ recorded 140 decisions (120 exclusions and 20 constructions); that dated
 inventory is preserved.
 
 The current [rank-six source](../manuscripts/rank6.tex) and
-[600-page PDF](../manuscripts/rank6.pdf) combine the full sphericality and
+[595-page PDF](../manuscripts/rank6.pdf) combine the full sphericality and
 classification arguments. The sharp bounds μ ≤ 40 and
 FPdim ≤ 810 + 360√5 are consequences of the classification. The
 [accepted successor overlay](../data/rank6_merged_revision.json) records the

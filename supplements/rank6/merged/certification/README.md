@@ -42,3 +42,7 @@ The release's manifests distinguish code/census identities, fresh-run inputs and
 ## Round c
 
 See [the chapter-by-chapter review](round_c/MATHEMATICAL_REVIEW.md), [the release replay](round_c/release/SUMMARY.json), [the exact consequence verifier](round_c/verify_consequences.py) and [its output](round_c/consequences.json). The final source was checked against the printed near-group coefficients, the complete model table and the 19 labelled lattice diagrams. Document identities and the portable package manifest for edition b are preserved under `editions/20261203b/`.
+
+## Round d
+
+See the [chapter review](round_d/MATHEMATICAL_REVIEW.md), [release replay](round_d/release/SUMMARY.json), [rank-three and exponent verifier](round_d/verify_rank_three_and_exponent.py) and [output on all 61 tensors](round_d/rank_three_and_exponent.json). The edition-c document identities, audit and manifest are under `editions/20261203c/`.
