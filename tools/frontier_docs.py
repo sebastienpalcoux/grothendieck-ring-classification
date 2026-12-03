@@ -5,7 +5,7 @@ BASE='https://sebastienpalcoux.github.io/grothendieck-ring-classification/'
 def render(name,repo=ROOT):
  repo=Path(repo)
  successor=repo/'data/rank6_merged_revision.json'
- if successor.is_file() and read(successor).get('revision')=='20261203b':
+ if successor.is_file() and read(successor).get('schema')=='rank6-merged-publication/v1':
   target=repo/name
   if target.is_file():return target.read_text()
  notice='> **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.\n\n'

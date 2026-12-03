@@ -38,3 +38,7 @@ The release's manifests distinguish code/census identities, fresh-run inputs and
 ## Round b: completion and independent checks
 
 `round_b/` records revision b’s new scoped mathematical readings, fresh registry/census and C5+40 checks, the exact rank-eight bridge replay and the rebuilt document. Its reports state precisely what was inspected and what was inherited. The 20261203a document identities and package manifest are retained under `editions/20261203a/`. The earlier `editorial_audit/status_sync_report.md` records a prepared local checkout whose final integration was interrupted; it is not evidence that the earlier remote branch had already been advanced. Use the current completion records for the integrated edition.
+
+## Round c
+
+See [the chapter-by-chapter review](round_c/MATHEMATICAL_REVIEW.md), [the release replay](round_c/release/SUMMARY.json), [the exact consequence verifier](round_c/verify_consequences.py) and [its output](round_c/consequences.json). The final source was checked against the printed near-group coefficients, the complete model table and the 19 labelled lattice diagrams. Document identities and the portable package manifest for edition b are preserved under `editions/20261203b/`.

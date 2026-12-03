@@ -1,45 +1,78 @@
-Revision letter — 20261203b
+Revision letter
 Grothendieck rings of complex fusion categories: rank 6
-3 December 2026
+3 December 2026                                                                                  Edition 20261203c
 
-Completion of the interrupted merge
+This round revises edition 20261203b. The book goes from 612 to 600 pages in 13 chapters. Its classification
+still comprises 61 based rings, and the sharp bounds on fusion multiplicity and Frobenius–Perron dimension are
+unchanged.
 
-The merged manuscript is entitled “Grothendieck rings of complex fusion categories: rank 6”, by Sébastien Palcoux. It contains 612 pages in 13 chapters and one self-contained TeX source. The sphericality proof, unrestricted classification, explicit constructions and printed coefficient tables remain in the main book. The 61-ring table, separate table of new realizations, expanded history, embedded bibliography and blue computational links are retained.
 
-The prior working package was recovered intact: all 674 entries of its manifest match. The computational GitHub commit existed, but the main branch had not advanced and the merged manuscript and current catalogue integration were unfinished. This revision completes that integration. Hexagon 2611.01078 remains unchanged; the source archive prepared on GitHub is for a later replacement after further review.
+Foundations and sphericality
+The conductor-40 proof applied a quartic mass estimate stated for rational complementary codegrees to an
+irrational conjugate pair. The revised lemma proves the codegree-two obstruction without that hypothesis. At a
+prime above three of even residue degree, the rational and irrational cases now give the required mass bound
+separately. The same lemma covers conductors 16 and 24.
+We give the constituent form of the character saturation criterion once and use it in both quadratic applications.
+The Frobenius–Schur congruence now specifies the required constituent of induction of the unit. For modular
+projections we cite Lemma 4.1 and the proof of Proposition 4.3 of the rank-five Hexagon paper. The lower-rank
+sphericality inputs are Theorem 1.1 of each of the rank-two and rank-three volumes. Strong Lagrange replaces
+two singleton-component arguments.
 
-Corrections retained from the merge round
 
-The complete sphericality proof is correctly described as computer-assisted, while remaining independent of the completed classification. The sharp dimension and multiplicity bounds are consequences of that classification, not an unsupported cutoff for a finite census. The qualitative even-exponent unit-equation argument remains explicitly ineffective.
+Structural bounds and classification
+The conductor estimate for quadratic extensions now treats the two constant parameters explicitly. A single
+Frobenius reciprocity calculation gives the coefficient bound used in two places. For dimensions 30 and 60, we
+cite Proposition 5.7, Lemma 5.8 and Corollary 5.10 of the pinned rank-six census companion, retaining the
+sign-action test and the input for dimension 120. The realized models split 32 + 29 across the structural sectors
+and their complement.
+A common split-prime row calculation covers several discriminants. The general two-row exclusion also disposes
+of the apparent (3, 3, 5, 15) exception. We distinguish simple objects from arbitrary objects in the integral
+dimension obstruction. For spherical input the generalized indicator formula is Ng–Schauenburg, Corollary 5.6,
+equation (5.4). We correct the published numbering of the primary-criteria theorem. The bibliography also
+corrects titles and the appendix credit in the Hannah–Ros Camacho entry, adds publication details, and pins
+sources where theorem numbering depends on the version.
+In the golden one-pair branch, the integral complement of a single nonunit self-dual object has rank five. The
+corank-one result applies directly. In cubic degree three real Perron conjugates already rule out just two self-duals.
+These arguments remove the dependency on the later generator classification. We also combine the vacuum-row
+estimates and the shared third-indicator inequality in the quartic and sextic exclusions.
 
-The four-invertible-object argument distinguishes the proper-field-extension and equal-field cases. The Morita field argument passes through the original rank-six category and its sphericalization. The construction statements assert existence of suitable realizations, rather than making an unjustified claim about every realization. The non-pseudo-unitary ring R6_2_124 remains explicit.
 
-The C5+40 reconstruction states all operator and bicharacter hypotheses, denominator nonvanishing and the conjugation involution. Its 64-dimensional rational algebra is not assumed to be a field. Local geometry statements retain their homogeneous, bilinear-pairing, real-form and branch hypotheses. Obsolete open-case wording is removed or marked historical.
 
-Repeated arguments are consolidated where justified, model references identify exact results, and standard separability steps use the cited published criterion. ENO and EGNO are identified as the principal general references; the introduction distinguishes the pre-AI low-rank literature, the earlier census and the ranks 2–5 series. Full details of these retained changes appear in REVISION_NOTES.md.
 
-Additional reading and manuscript change in revision b
+                                                          1
+Tensor generators and subcategories
+For each of the 61 tensors, one test now enumerates the 32 basis subsets containing the unit. Closure under
+duality and multiplication gives the subcategory lattice and its maximal proper elements. A set of simples
+generates exactly when no such element contains it. Exact Perron-root comparisons give the individual and joint
+generator cutoffs. The manuscript retains the model identifiers, the nine possible dimensions of nongenerating
+simples, and all 19 rank-labelled lattice
+                                   √      diagrams. The inversion argument for C5 + 40 now cites the explicit
+exclusion at dimension 1620 + 720 5.
 
-The displayed registry filename in Proposition 5.31 is corrected from rank6_models_round12.json to rank6_models.json, agreeing with the existing link target. The edition marker is updated to 20261203b. These are the only changes to the TeX in this completion round; no mathematical statement or proof is removed.
 
-The independent reading checks the degree-by-degree completion, the quartic and sextic arguments beyond their finite windows, the diagonal Klein all-height obstruction and the foundational sphericality reductions. All 193 distinct internal reference targets in Chapters 2–3 lie within those chapters. The 61 printed model-table entries match the registry exactly. No additional substantive mathematical defect was found in the portions inspected.
+Frames, reconstruction and Morita equivalence
+One binary icosahedral character calculation handles both the unitary and complex arguments. The projection
+obstruction for completely positive words now concerns nonempty proper coordinate subsets, since the cone
+contains the identity. The near-group charge support and the rational coefficient algebra are each described in
+one place. All printed reconstruction tables are retained.
+The Morita bridge identifies the free-module functor and its braided lift to the center. A unit-pairing minor
+excludes a connected separable algebra on 1 ⊕ y; the square-zero multiplication shows why arbitrary algebra
+structures cannot be excluded. The zero-dimensional cubic-space argument requires a noninvertible summand.
+The rank-eight realization now specifies the half-E6 category chosen for the Ising bridge. The quartic Morita-orbit
+statement uses the realizations constructed in this volume.
 
-A separate review compares the C5+40 criterion with Izumi’s original sufficient reconstruction theorem, including all conjugations and barred indices. It checks the rational algebra, exhaustive support reduction, denominator and coefficient bounds, and deterministic CRT lifting. The full existence replay succeeds.
 
-Repository and catalogue consistency
+Verification
+All 29 top-level release tasks passed, including the 57 sphericality checks, the new constructions, and the selected
+classification computations. Independent checks matched the printed model dimensions and all 19 labelled lattice
+representatives, and verified the Klein and half-E6 coefficient tables against the exact inputs. The C5 + 40
+reconstruction passed all 64 evaluations at each of three primes. We also checked the 25,421 census rows against
+the current overlay.
+The PDF was rebuilt from the single TeX source. All internal references and citations resolve. The raw census
+and every historical exclusion were not regenerated. The computational replays supplement the mathematical
+review. Complete independent verification of the book remains pending.
 
-The current rank-six census has 25,421 rings: 25,362 excluded, 59 realized and none unresolved. The half-E6 extension at multiplicity sixteen and C5+40 at multiplicity forty are displayed as two additional categorical models outside that census. There are 61 global rank-six models; this is not a claim of 61 unitary models.
 
-The accepted successor overlay records the new realizations of R6_4_155, R6_8_1660 and the rank-eight Morita partner R8_3_941. The remaining repository frontier consists of R8_3_928, R8_3_1154 and R9_2_137. Current guides, status summaries, catalogue entries, document identities and generators are synchronized; original census data, historical ledgers and frozen proof receipts are preserved.
 
-An inherited metadata inconsistency was also repaired: the November rank-five byline update had changed its TeX, PDF and source ZIP without refreshing their current file identities. The prior files are preserved in an authenticated predecessor view, and current metadata now binds the actual files; no rank-five content is changed in this round.
 
-The catalogue supports both new model identifiers and correctly encodes C5+40 links. Models outside the census are distinguished from its finite population. New publication metadata takes precedence when older rank-specific summaries are imported. Dedicated integration checks cover those routes, counts and identities.
-
-Verification and its limits
-
-Fresh checks pass for all six registry programs, the full census/model correspondence, the printed C5+40 certificate, every C5+40 existence equation through the exact reconstruction and CRT calculation, the quartic and sextic closing inequalities, and the rank-eight Morita bridge. The original full sphericality replay and historical exclusion campaign retain their documented provenance.
-
-A fresh three-pass pdfLaTeX build produces 612 pages, with no undefined reference or citation and no overfull box. All 888 labels are distinct. After normalizing the edition marker, only PDF page 189 changes text; only pages 1 and 189 change word placement. Both changed pages were rendered and visually inspected.
-
-This round does not re-enumerate the raw census, rerun every inherited exclusion or independently rederive every proof in the book. The reports specify the actual coverage of each check. GPT-6.2 Astra assisted with the research. Complete human verification remains pending, and the results should be treated with caution.
+                                                         2

@@ -1,6 +1,6 @@
 # Grothendieck rings of complex fusion categories: rank 6
 
-This is the reproducibility package for the merged rank-six book, revision **20261203b**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
+This is the reproducibility package for the merged rank-six book, revision **20261203c**. The book incorporates the complete sphericality proof and the completed unrestricted classification in a single TeX source. It contains **61 realized based rings** and includes the exact unitary construction of **C5+40**.
 
 [Current PDF](../../../manuscripts/rank6.pdf) · [Single-file TeX](../../../manuscripts/rank6.tex) · [Census](census/README.md) · [Code](code/README.md) · [Certification](certification/README.md)
 
@@ -35,3 +35,7 @@ The published Hexagon sphericality version is retained as a historical source. *
 ## Completion and further checking
 
 Revision b completes the interrupted repository integration, corrects one displayed model-registry filename in the manuscript, and records a fresh independent replay of the model registry, full census correspondence, printed C5+40 certificate and complete C5+40 existence checks. A focused mathematical reading checks the classification's high-dimension completion arguments and the foundational sphericality reductions. Its exact coverage and limits are in `certification/round_b/`; the preceding round's evidence remains available.
+
+## Revision c
+
+See the [revision-c letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [chapter review](certification/round_c/MATHEMATICAL_REVIEW.md) and [29-task replay](certification/round_c/release/SUMMARY.json). The [full-registry check](certification/round_c/verify_consequences.py) reproduces the generator and subcategory-lattice comparisons.

@@ -17,7 +17,7 @@ DIST = ROOT / 'site/dist'
 ARCHIVE = 'data/manuscript_editions/2026-12-03'
 BASE = '15beb1bf74e8299faa4e173536c512c715ae1623'
 DATE = '2026-12-03'
-REVISION = '20261203b'
+REVISION = '20261203c'
 PACKAGE = 'supplements/rank6/merged'
 MODEL_SOURCE = PACKAGE + '/census/rank6_models.json'
 REMAINING = ['R8_3_928', 'R8_3_1154', 'R9_2_137']
@@ -441,14 +441,15 @@ def census_configuration():
 
 def package_payloads():
     """Publish new deterministic payload parts without replacing historical ones."""
-    manifest=predecessor('data/large_files_manifest.json')
+    # Extend the published chain so readers can upgrade an existing checkout.
+    manifest=read(ROOT/'data/large_files_manifest.json')
     for item in manifest['files']:
         target=ROOT/item['path']
         if not target.is_file() or digest(target)==item['sha256']:continue
         need(item['path'].startswith('site/dist/data/'),'Unexpected large source change: '+item['path'])
         raw=target.read_bytes();packed=gzip.compress(raw,mtime=0) if item['encoding']=='gzip' else raw
         name=item['path'].replace('/','__').replace('.','_')
-        folder=ROOT/'data/payloads'/('rank6_20261203b__'+name);folder.mkdir(parents=True,exist_ok=True)
+        folder=ROOT/'data/payloads'/('rank6_'+REVISION+'__'+name);folder.mkdir(parents=True,exist_ok=True)
         parts=[]
         for offset in range(0,len(packed),524288):
             path=folder/('part-%03d.bin'%(offset//524288+1));path.write_bytes(packed[offset:offset+524288])

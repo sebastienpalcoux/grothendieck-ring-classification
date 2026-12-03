@@ -1,3 +1,13 @@
+# Revision 20261203c
+
+The manuscript has 600 pages and 13 chapters. [Mathematical review by chapter](certification/round_c/MATHEMATICAL_REVIEW.md) · [Exact release replay](certification/round_c/release/SUMMARY.json) · [Complete-registry verification](certification/round_c/verify_consequences.py)
+
+This edition consolidates repeated projection, character, split-prime and indicator estimates. It repairs the quartic mass-estimate hypothesis, removes the later generator classification from two earlier arguments, corrects a spherical indicator citation, and states the separability and noninvertibility hypotheses needed in the Morita arguments. The full-registry subset test replaces several separate generator and subcategory enumerations. All 61 models, their explicit coefficients, and the sharp global bounds are retained. The public results for the bounded census and the higher-rank frontier are unchanged.
+
+The revision letter and the chapter review record the changes, tests, and verification limits. For this working edition Hexagon 2611.01078 remains at the previously published version.
+
+---
+
 # Completion and further review - revision 20261203b
 
 This round completes the interrupted repository integration of the merged rank-six book. The manuscript remains 612 pages in 13 chapters, with one self-contained TeX source. The title, author byline, AI disclosure, all mathematical statements and proofs, all 61 model-table rows and all printed coefficient tables are retained. Hexagon 2611.01078 has not been updated.

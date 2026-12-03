@@ -1,6 +1,6 @@
 # Current research frontier
 
-**Current classification · 3 December 2026, revision 20261203b.** Rank six has an unrestricted classification of **61 realized based rings**. The repository's remaining general categorification questions are exactly **R8_3_928, R8_3_1154 and R9_2_137**.
+**Current classification · 3 December 2026, revision 20261203c.** Rank six has an unrestricted classification of **61 realized based rings**. The repository's remaining general categorification questions are exactly **R8_3_928, R8_3_1154 and R9_2_137**.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
