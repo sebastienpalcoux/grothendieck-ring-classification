@@ -1,6 +1,6 @@
 # Project guide
 
-**Current classification · 3 December 2026, revision 20261203d.** The merged rank-six theorem gives exactly **61 based Grothendieck rings**, each with a categorical model. The two former rank-six open cases and their rank-eight Morita partner R8_3_941 have unitary realizations. The repository's three remaining general categorification questions are R8_3_928, R8_3_1154 and R9_2_137.
+**Current classification · 3 December 2026, revision 20261203e.** The merged rank-six theorem gives exactly **61 based Grothendieck rings**, each with a categorical model. The two former rank-six open cases and their rank-eight Morita partner R8_3_941 have unitary realizations. The repository's three remaining general categorification questions are R8_3_928, R8_3_1154 and R9_2_137.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
@@ -19,7 +19,7 @@
 
 The current book, *Grothendieck rings of complex fusion categories: rank 6*,
 combines the sphericality proof and the unrestricted classification in one
-self-contained TeX source, with 13 chapters and 595 PDF pages. It proves that
+self-contained TeX source, with 13 chapters and 591 PDF pages. It proves that
 every complex rank-six fusion category admits a spherical structure and that
 exactly 61 based rings occur. A [single computation](../supplements/rank6/merged/certification/round_c/verify_consequences.py) determines generators and fusion subcategory lattices directly from the 61 multiplication tables.
 

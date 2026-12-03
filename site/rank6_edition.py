@@ -17,7 +17,7 @@ DIST = ROOT / 'site/dist'
 ARCHIVE = 'data/manuscript_editions/2026-12-03'
 BASE = '15beb1bf74e8299faa4e173536c512c715ae1623'
 DATE = '2026-12-03'
-REVISION = '20261203d'
+REVISION = '20261203e'
 PACKAGE = 'supplements/rank6/merged'
 MODEL_SOURCE = PACKAGE + '/census/rank6_models.json'
 REMAINING = ['R8_3_928', 'R8_3_1154', 'R9_2_137']
@@ -390,7 +390,9 @@ def documents(edition):
     for name in ('current_document_revision.json','current_publication_revision.json'):
         data=predecessor('data/'+name);data['date']=DATE;data['rank6_edition']=edition
         data['remaining_ids']=REMAINING if 'publication' in name else REMAINING[:2]
-        data['current_unresolved_total']=3
+        if name=='current_document_revision.json':
+            data['remaining_ids_scope']='Ranks 2–8 in this document inventory. The current unresolved total includes all published ranks.'
+        data['current_unresolved_total']=len(REMAINING)
         # Keep exact historical document entries; the single new book is canonical.
         for p in (tex,pdf):data['documents'][p.relative_to(ROOT).as_posix()]=info(p)
         data['web_copies']['papers/rank6.pdf']='manuscripts/rank6.pdf'

@@ -362,7 +362,7 @@ function renderScope() {
     const unrestricted=record.kind==="unrestricted" || record.through===null;
     card.append(element("div","scope-index",`RANK ${record.rank} / COMPLEX`));
     card.append(element("div","scope-rank",`r = ${record.rank}`));
-    card.append(element("div","scope-limit",unrestricted?"UNRESTRICTED RANK":record.through>0?`COMPLETE THROUGH m ≤ ${record.through}`:"NO COMPLETE INITIAL BAND"));
+    card.append(element("div","scope-limit",unrestricted?"ALL MULTIPLICITIES":record.through>0?`COMPLETE THROUGH m ≤ ${record.through}`:"NO COMPLETE INITIAL BAND"));
     let summary;
     if (!unrestricted && record.rings!==null && record.positive!==null)
       summary=`${record.unresolved?"≥ ":""}${fmt.format(record.positive)} realized among ${fmt.format(record.rings)} analyzed fusion rings through m ≤ ${record.analyzed_through}. ${record.unresolved?`${fmt.format(record.unresolved)} unresolved.`:""}`;

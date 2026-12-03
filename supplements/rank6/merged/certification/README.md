@@ -46,3 +46,7 @@ See [the chapter-by-chapter review](round_c/MATHEMATICAL_REVIEW.md), [the releas
 ## Round d
 
 See the [chapter review](round_d/MATHEMATICAL_REVIEW.md), [release replay](round_d/release/SUMMARY.json), [rank-three and exponent verifier](round_d/verify_rank_three_and_exponent.py) and [output on all 61 tensors](round_d/rank_three_and_exponent.json). The edition-c document identities, audit and manifest are under `editions/20261203c/`.
+
+## Round e
+
+See the [chapter review](round_e/MATHEMATICAL_REVIEW.md), [release replay](round_e/release/SUMMARY.json), [simple-dimension verifier](round_e/verify_incidence.py) and [output on all 61 tensors](round_e/incidence.json). The edition-d document identities, audit and manifest are under `editions/20261203d/`.

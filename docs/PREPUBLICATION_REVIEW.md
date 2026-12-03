@@ -1,6 +1,6 @@
 # Research status and verification scope
 
-**Current classification · 3 December 2026, revision 20261203d.** The merged rank-six book gives 61 realized based rings without an initial pivotality or multiplicity assumption. The three remaining general categorification questions in the repository are R8_3_928, R8_3_1154 and R9_2_137.
+**Current classification · 3 December 2026, revision 20261203e.** The merged rank-six book gives 61 realized based rings without an initial pivotality or multiplicity assumption. The three remaining general categorification questions in the repository are R8_3_928, R8_3_1154 and R9_2_137.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
@@ -8,7 +8,7 @@ The project distinguishes proofs, their categorical premises, encoded necessary 
 
 ## Current evidence
 
-The [rank-six manuscript](../manuscripts/rank6.pdf) is a 595-page, 13-chapter
+The [rank-six manuscript](../manuscripts/rank6.pdf) is a 591-page, 13-chapter
 book with a [single self-contained TeX source](../manuscripts/rank6.tex).
 Its sphericality proof is independent of the completed classification and uses
 exact finite verification alongside categorical arguments. The sharp maximum

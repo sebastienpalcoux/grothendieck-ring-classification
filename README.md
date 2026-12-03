@@ -2,8 +2,8 @@
 
 ## Grothendieck rings of complex fusion categories: rank 6
 
-**3 December 2026 · merged working edition 20261203d.**
-The [595-page book](manuscripts/rank6.pdf) combines sphericality, the unrestricted classification of **61 based rings**, and the categorical constructions in one self-contained source. It includes the exact unitary construction of **C5+40**. The sharp bounds are **μ ≤ 40** and **FPdim ≤ 810 + 360√5**, obtained from the completed classification.
+**3 December 2026 · merged working edition 20261203e.**
+The [591-page book](manuscripts/rank6.pdf) combines sphericality, the unrestricted classification of **61 based rings**, and the categorical constructions in one self-contained source. It includes the exact unitary construction of **C5+40**. The sharp bounds are **μ ≤ 40** and **FPdim ≤ 810 + 360√5**, obtained from the completed classification.
 
 [Single-file TeX](manuscripts/rank6.tex) · [Reading guide](manuscripts/rank6/README.md) · [Census, code and certification](supplements/rank6/merged/README.md)
 
@@ -20,7 +20,7 @@ Five independently readable volumes classify the based rings without assuming a 
 | 3 | [PDF](manuscripts/rank3.pdf) | [TeX](manuscripts/rank3.tex) | 10 | Computer-free; 5 based rings |
 | 4 | [PDF](manuscripts/rank4.pdf) | [TeX](manuscripts/rank4.tex) | 50 | Computer-assisted spherical descent; 15 based rings |
 | 5 | [PDF](manuscripts/rank5.pdf) | [TeX](manuscripts/rank5.tex) | 72 | Sphericality and Galois pseudo-unitarity; 17 based rings |
-| 6 | [PDF](manuscripts/rank6.pdf) | [TeX](manuscripts/rank6.tex) | 595 | Computer-assisted sphericality and classification; 61 based rings |
+| 6 | [PDF](manuscripts/rank6.pdf) | [TeX](manuscripts/rank6.tex) | 591 | Computer-assisted sphericality and classification; 61 based rings |
 
 [Series submission sources and revision letters](manuscripts/hexagon/README.md) ·
 [Rank-four proof and exact replay](manuscripts/rank4/README.md).

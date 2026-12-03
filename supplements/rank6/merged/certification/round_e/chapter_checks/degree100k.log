@@ -1,0 +1,83 @@
+rational and cubic packets before Gram tests: 15063 10255
+Gram survivors 322 fields [(7, 122), (9, 154), (13, 23), (19, 8), (31, 2), (37, 5), (61, 1), (63, 5), (79, 2)]
+final [((8820, 76832, 153664), ((1573, 2834), -1), 7, [], [(196, 1568, 3136)]), ((9261, 55566, 83349), ((3030, 3141), -1), 9, [(7, 7, 21)], []), ((13860, 142884, 285768), ((1825, 5102), -1), 7, [], [(28, 196, 392)]), ((34992, 1057536, 2985984), ((1299, 11091), -1), 9, [(3, 4, 16)], [])]
+** ((3696, 36288, 112896), (7392, 145152, 903168, 1806336), [(4, 4)], None, 0, (False, False, False), 112896)
+** ((4680, 42840, 129600), (9360, 171360, 1036800, 2073600), None, (10, 20), 0, (False, True, True), 1600)
+** ((5440, 62720, 204800), (10880, 250880, 1638400, 3276800), [(4, 4)], None, 3, (False, False, False), 8)
+** ((6528, 81408, 294912), (13056, 325632, 2359296, 4718592), [(4, 4)], None, 3, (False, False, False), 8)
+** ((17250, 177750, 562500), (34500, 711000, 4500000, 9000000), None, (10, 20), 0, (False, True, True), 3600)
+** ((24480, 567360, 2073600), (48960, 2269440, 16588800, 33177600), [(4, 4)], None, 0, (False, False, False), 1600)
+** ((31552, 363392, 1183744), (63104, 1453568, 9469952, 18939904), [(4, 4)], None, 0, (False, False, False), 18496)
+** ((34800, 417600, 1440000), (69600, 1670400, 11520000, 23040000), [(4, 4)], None, 0, (False, False, False), 2304)
+** ((48960, 512640, 1658880), (97920, 2050560, 13271040, 26542080), [(4, 4)], None, 2, (False, False, False), 5)
+final Counter({'scaled': 73, 'alpha': 37}) 9 time 58.053566694259644
+[1708, 3836, 1372]
+[36, 80, 32]
+[2682, 6030, 2160]
+[2, 6, 8]
+D [-5616, 13248, 8640] B [[0, -4, 3], [2, 9, -6], [1, 6, -4]] Gram [[32, 16, 0], [16, 32, 0], [0, 0, 48]]
+cols 27
+frames 1
+m 7392 integer basis disc 112896 D [-566, -106, 142, 26] H integral True
+H [[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]] B [[11/4, -15/4, -3/2, -1], [51/44, -5/44, -1/11, 0], [-3/4, 3/4, 1/2, 0], [-7/44, 5/44, 1/11, 0]]
+cols 6
+frames 1
+char completions 2 rings [(-4, 60), (1, 60)]
+m 9360 integer basis disc 1600 D [-243, -67, 369, 101] H integral True
+H [[6, 0, 0, 0], [0, 6, 0, 0], [0, 0, 6, 0], [0, 0, 0, 6]] B [[0, 1/4, 1/4, -5/4], [7/12, 1/12, 3/4, -1/6], [1/2, 1/4, -3/4, 5/4], [1/12, 1/12, -1/4, 1/3]]
+cols 63
+frames 6
+char completions 12 rings []
+m 10880 integer basis disc 51200 D [-1120, -272, 384, 464/5] H integral True
+H [[4, 0, -2, 0], [0, 4, 2, 0], [-2, 2, 4, 2], [0, 0, 2, 4]] B [[1, -5, 0, -2], [0, -1, 0, -1], [0, 8/5, 1/5, 3/5], [0, 2/5, 0, 1/5]]
+cols 6
+frames 1
+char completions 2 rings [(-4, 82), (1, 82)]
+m 34500 integer basis disc 3600 D [-275, -65, 2225/2, 280] H integral True
+H [[10, 0, 0, 0], [0, 10, 0, 0], [0, 0, 5, 0], [0, 0, 0, 5]] B [[1/2, -1/2, -1/2, 0], [1, -1/4, 1, 0], [-3/4, 1/2, 5/4, -2], [-1/4, 1/8, 1/4, -1/2]]
+cols 132
+frames 12
+char completions 4 rings [(5, 74), (5, 74)]
+m 48960 integer basis disc 1600 D [-1284, -336, 1932, 528] H integral True
+H [[12, 0, 0, 0], [0, 12, 0, 0], [0, 0, 12, 0], [0, 0, 0, 12]] B [[-1/4, -5/4, 3/2, 0], [-2/3, -1/6, 11/12, -7/12], [-3/4, 5/4, -2, -1/2], [-1/6, 1/3, -7/12, -1/12]]
+cols 44
+frames 10
+char completions 16 rings [(-4, 80), (1, 80), (-4, 80), (1, 80), (-4, 136), (1, 136)]
+m 63104 integer basis disc 18496 D [-9912, -26912/15, 1352, 3664/15] H integral True
+H [[4, 0, 0, 0], [0, 8, 0, 0], [0, 0, 8, 0], [0, 0, 0, 4]] B [[-49/4, -4, 37/4, -25/4], [-137/60, -5/12, 28/15, -41/60], [7/4, 1/2, -5/4, 3/4], [19/60, 1/12, -7/30, 7/60]]
+cols 26
+frames 5
+char completions 8 rings [(-4, 70), (1, 70), (-4, 198), (1, 198), (-4, 74), (1, 74)]
+m 69600 integer basis disc 2304 D [-350, -130, 3550, 1130] H integral True
+H [[10, 0, 0, 0], [0, 10, 0, 0], [0, 0, 10, 0], [0, 0, 0, 10]] B [[-1/2, -1/2, -1/4, -1/4], [-1/2, 1, 7/4, 1/4], [3/2, 7/2, -7/4, -3/4], [1/2, 1, -3/4, -1/4]]
+cols 11
+frames 2
+char completions 4 rings [(-4, 208), (1, 208), (-4, 74), (1, 74)]
+Quartic subcategory, third-indicator and conductor checks verified.
+caps (3, 4, 54, 76)
+No integral absolute restriction survives for relative parity 0
+caps (3, 4, 54, 76)
+No integral absolute restriction survives for relative parity 1
+ellipsoid 22241
+central restrictions 324
+columns 2967
+Exact integer separator verified at trace 34500.
+case 48960 2 mu 80 sat {2} root order 720
+central 482 columns 3953 thirdzero [2]
+Exact integer separators verified for all 4 signatures.
+case 48960 3 mu 80 sat {2} root order 720
+central 482 columns 3953 thirdzero [2]
+Exact integer separators verified for all 16 signatures.
+case 69600 0 mu 208 sat {1, 3} root order 720
+central 317 columns 1422 thirdzero [2]
+Exact integer separators verified for all 4 signatures.
+case 69600 1 mu 208 sat {1, 3} root order 720
+central 317 columns 1422 thirdzero [2]
+Exact integer separators verified for all 16 signatures.
+case 69600 2 mu 74 sat {1, 3} root order 720
+central 360 columns 1385 thirdzero [1, 2]
+Exact integer separators verified for all 4 signatures.
+case 69600 3 mu 74 sat {1, 3} root order 720
+central 360 columns 1385 thirdzero [1, 2]
+Exact integer separators verified for all 16 signatures.
+All spectra in cubic and quartic degree with 3500 < D <= 100000 are excluded.

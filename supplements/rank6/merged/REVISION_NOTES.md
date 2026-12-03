@@ -1,6 +1,14 @@
+# Revision 20261203e
+
+The revised book has 591 pages. See the [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [chapter review](certification/round_e/MATHEMATICAL_REVIEW.md), [full four-prime reconstruction check](certification/round_e/dense_reconstruction.json) and [29-task release replay](certification/round_e/release/SUMMARY.json).
+
+This edition corrects the hypotheses for the half-E6 parameter reduction, consolidates the Q-system estimates, removes repeated conductor and short-row calculations, and uses one slope for fifteen sextic exclusions. An exact census of simple dimensions and proper subcategories verifies the integral-simple and generating-object statements. The classification gives 61 realized Grothendieck rings.
+
+---
+
 # Revision 20261203d
 
-The revised book has 595 pages. The [revision letter](../../../manuscripts/hexagon/rank6-revision-letter.pdf), [chapter review](certification/round_d/MATHEMATICAL_REVIEW.md), [tensor verifier](certification/round_d/verify_rank_three_and_exponent.py) and [29-task replay](certification/round_d/release/SUMMARY.json) document this round.
+The revised book has 595 pages. The [revision letter](certification/editions/20261203d/Revision_Letter.pdf), [chapter review](certification/round_d/MATHEMATICAL_REVIEW.md), [tensor verifier](certification/round_d/verify_rank_three_and_exponent.py) and [29-task replay](certification/round_d/release/SUMMARY.json) document this round.
 
 The proofs now use one codegree-four argument, one low-dimensional enumeration, a uniform short-row exclusion for several quadratic fields, and one rank-three subcategory count. The chapter review records the corrected integrality, sign, counting and reference details and the independence of the retained arguments. There are 61 realized based rings. The published Hexagon sphericality paper remains at its existing version.
 
