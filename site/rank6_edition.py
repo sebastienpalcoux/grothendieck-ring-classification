@@ -35,6 +35,10 @@ MODEL_LABELS = {
 PROFILE_FILES = ('realized_rings.json', 'unresolved_cases.json', 'resolved_cases.json',
                  'rank9_rank10_m1.json', 'rank11_m1.json', 'rank9_m2.json', 'rank12_m1.json')
 COUNT_FILES = ('classification_status.json', 'classification_summary_all_ranks.json', 'grothendieck_counts.json')
+PUBLICATION_DOCUMENTS = ('docs/CASE_INVENTORY.md','docs/RESEARCH_STATUS.md',
+    'docs/PREPUBLICATION_REVIEW.md','docs/PROVENANCE.md','docs/VERIFY.md',
+    'manuscripts/README.md','supplements/README.md','supplements/rank7/README.md',
+    'supplements/rank8/README.md','oeis/README.md','oeis/update_2026-10-02.txt')
 URL = 'https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/'
 
 def read(path):
@@ -67,6 +71,17 @@ def _baseline():
     path = ROOT / ARCHIVE / 'baseline.json'
     return read(path) if path.is_file() else {'schema': 'rank6-edition-baseline/v1', 'commit': BASE, 'files': {}}
 
+def _ignored_predecessors():
+    """Only released payload outputs may be absent from the pinned Git tree."""
+    entry=_baseline()['files'].get('data/large_files_manifest.json')
+    if entry:
+        raw=(ROOT/entry['prior_path']).read_bytes()
+        if entry['compressed']:raw=gzip.decompress(raw)
+        need(hashlib.sha256(raw).hexdigest()==entry['before_sha256'],'Pinned payload-manifest predecessor')
+    else:
+        raw=subprocess.check_output(['git','show',BASE+':data/large_files_manifest.json'],cwd=ROOT)
+    return {item['path']:item for item in json.loads(raw)['files']}
+
 def archive(path):
     """Capture the actual pinned predecessor, even after another editor's change."""
     path = str(path); base = _baseline()
@@ -76,10 +91,17 @@ def archive(path):
     tracked = raw.returncode == 0
     if tracked:
         content = raw.stdout
-    elif (ROOT / path).is_file():
-        content = (ROOT / path).read_bytes()
     else:
-        return None
+        item=_ignored_predecessors().get(path)
+        if item is None:return None
+        chunks=[]
+        for part in item['parts']:
+            content=(ROOT/part['path']).read_bytes()
+            need(len(content)==part['bytes'] and hashlib.sha256(content).hexdigest()==part['sha256'],'Pinned payload part: '+part['path'])
+            chunks.append(content)
+        content=b''.join(chunks)
+        if item['encoding']=='gzip':content=gzip.decompress(content)
+        need(len(content)==item['bytes'] and hashlib.sha256(content).hexdigest()==item['sha256'],'Pinned payload output: '+path)
     stored = ARCHIVE + '/prior/' + path
     compressed = len(content) > 1_000_000
     if compressed: stored += '.gz'
@@ -437,6 +459,7 @@ def package_payloads():
 
 def refresh_receipt():
     """Register changed reader surfaces while retaining authenticated predecessors."""
+    for path in PUBLICATION_DOCUMENTS:archive(path)
     changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
     for path in changed:
         if path.startswith(('site/','tools/','docs/','data/')) or path in ('README.md','manuscripts/README.md','manuscripts/hexagon/README.md','supplements/rank6/README.md'):
@@ -454,6 +477,21 @@ def refresh_receipt():
     immutable['data/counts.json']=hashlib.sha256(subprocess.check_output(['git','show',BASE+':data/counts.json'],cwd=ROOT)).hexdigest()
     write(ROOT/ARCHIVE/'status_receipt.json',{'schema':'rank6-current-publication-receipt/v1','base_commit':BASE,'date':DATE,'revision':REVISION,'files':files,'immutable_decisions':immutable},False)
 
+def publication_documents(repo=ROOT):
+    """Return the authenticated current editorial sources for the reader guides.
+
+    These guides are maintained as the edition's source documents. The frozen
+    renderer remains available in the legacy branch; its original mathematical
+    inputs and publication identities are still checked by the successor gate.
+    """
+    need(Path(repo).resolve()==ROOT and active(repo),'Current edition repository identity')
+    check(exact=False,legacy=True)
+    receipt=read(ROOT/ARCHIVE/'status_receipt.json')
+    for path in PUBLICATION_DOCUMENTS:
+        item=receipt['files'].get(path)
+        need(item is not None and digest(ROOT/path)==item['after_sha256'],'Current publication document: '+path)
+    return {path:(ROOT/path).read_text() for path in PUBLICATION_DOCUMENTS}
+
 _shadow_temp=None
 def predecessor_view():
     """A read-only view for unchanged historical validators, never a rewrite."""
@@ -468,6 +506,7 @@ def predecessor_view():
         for name in files:
             path=(rel/name).as_posix();dest=shadow/path;dest.parent.mkdir(parents=True,exist_ok=True)
             if path=='data/rank6_merged_revision.json':continue
+            if path in {'manuscripts/rank6.tex','manuscripts/rank6.pdf','manuscripts/hexagon/rank6-revision-letter.pdf'}:continue
             if path in {f'site/dist/downloads/fusion-tensors/{rid}.txt' for rid in NEW_IDS}:continue
             if path in base['files']:dest.write_bytes(predecessor_bytes(path))
             elif path.endswith('.py'):dest.write_bytes((ROOT/path).read_bytes())
@@ -537,7 +576,8 @@ def check(exact=False,legacy=True):
     need(sum(r['rings'] for r in status if r['rank']>=3)==1434042,'Raw bounded census unchanged')
     if legacy:
         prior=predecessor_view()
-        result=subprocess.run([sys.executable,str(prior/'tools/verify_frontier.py'),'--metadata-only','--repo',str(prior)],cwd=prior,capture_output=True,text=True)
+        command=[sys.executable]+(['-O'] if sys.flags.optimize else [])+[str(prior/'tools/verify_frontier.py'),'--metadata-only','--repo',str(prior)]
+        result=subprocess.run(command,cwd=prior,capture_output=True,text=True)
         need(result.returncode==0,'Unchanged historical validator failed:\n'+result.stdout+result.stderr)
     return {'status':'PASS','revision':REVISION,'remaining_ids':REMAINING,'rank6_models':61,'rank8_models':94,'profiles':3464,
             'exact_properties':'all profiles' if exact else 'two new profiles; inherited exact certificates preserved',

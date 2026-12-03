@@ -59,12 +59,27 @@ async function noOverflow(page, width, route) {
         assert.match(await page.locator('.census-profile-note').innerText(), /C12_1_/);
       }
       if (route.includes('Half-E6-m16') || route.includes('C5%2B40')) {
-        const id = new URL(base+route).searchParams.get('id');
+        const id = route.includes('Half-E6-m16') ? 'Half-E6-m16' : 'C5+40';
+        assert.equal(new URL(base+route).searchParams.get('id'),id,'Query identifiers must preserve a literal plus');
         assert.equal(await page.locator('#case-title').innerText(),id);
         assert.match(await page.locator('#case-detail').innerText(),/outside the historical multiplicity-nine census/);
         assert.equal(await page.locator('.census-profile-note').count(),0);
-        const href=await page.getByRole('link',{name:'Download fusion tensor · Python .txt ↓',exact:true}).first().getAttribute('href');
-        assert(new URL(href,base).pathname.endsWith(encodeURIComponent(id)+'.txt'));
+        const downloadLink=page.getByRole('link',{name:'Download fusion tensor · Python .txt ↓',exact:true}).first();
+        const href=await downloadLink.getAttribute('href');
+        // A plus is literal in a URL path, while query values require %2B.
+        assert.equal(decodeURIComponent(new URL(href,base).pathname),`${prefix}/downloads/fusion-tensors/${id}.txt`);
+        const pendingNamedDownload=page.waitForEvent('download');
+        await downloadLink.click();
+        const namedDownload=await pendingNamedDownload;
+        assert.equal(namedDownload.suggestedFilename(),id+'.txt');
+        const local=path.join(out,`named-${width}-${id}.txt`);
+        await namedDownload.saveAs(local);
+        const tensor=JSON.parse(fs.readFileSync(local,'utf8'));
+        assert.equal(tensor.length,6);
+        assert.equal(Math.max(...tensor.flat(2)),id==='Half-E6-m16'?16:40);
+        const checksum=crypto.createHash('sha256').update(JSON.stringify(tensor)).digest('hex');
+        assert.equal(await page.locator('.case-checksum').innerText(),checksum);
+        report.interactions.push(`${width}px: ${id} download filename, exact tensor and displayed checksum`);
       }
     }
     if (width === 390) {
@@ -76,6 +91,7 @@ async function noOverflow(page, width, route) {
         assert.equal(await page.getByRole('link',{name:'View census basis →',exact:true}).count(),0);
         assert.equal(await page.getByRole('button',{name:'Fusion tensor .txt ↓',exact:true}).count(),0);
         await page.getByRole('link',{name:'Open record →',exact:true}).click();await ready(page);
+        assert.equal(new URL(page.url()).searchParams.get('id'),id,'Generated profile links must round-trip query identifiers');
         assert.equal(await page.locator('#case-title').innerText(),id);
       }
       report.interactions.push('named rank-six models: high-multiplicity profile filters, encoded plus route, no fabricated census binding');

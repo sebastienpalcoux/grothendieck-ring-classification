@@ -10,6 +10,12 @@ from rank6_publication import (validate_identity,completion_files,require,FRONTI
 from publication_stages import load_stages
 
 ROOT=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0,str(ROOT/'site'))
+from rank6_edition import active as rank6_edition_active, check as check_rank6_edition
+if rank6_edition_active(ROOT):
+    print(json.dumps(check_rank6_edition(exact=False,legacy=True),indent=2))
+    raise SystemExit(0)
 from frontier import active as current_frontier_active
 if current_frontier_active(ROOT):
     from verify_frontier import main as current

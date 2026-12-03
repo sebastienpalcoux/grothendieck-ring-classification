@@ -841,6 +841,21 @@ def main():
     p.add_argument('--output-dir',type=Path)
     p.add_argument('--check',action='store_true')
     args=p.parse_args()
+    import sys
+    sys.path.insert(0,str(args.repo.resolve()/'site'))
+    from rank6_edition import active as rank6_edition_active, publication_documents
+    if rank6_edition_active(args.repo):
+        if args.identity is not None and args.identity.resolve()!=(args.repo/'data/rank6_release_identity.json').resolve():
+            p.error('The current edition uses its registered predecessor identity; use a historical checkout for another identity')
+        files=publication_documents(args.repo)
+        for name,content in files.items():
+            target=(args.output_dir or args.repo)/name
+            if args.check:
+                if not target.is_file() or target.read_text()!=content:raise ValueError('Current publication document differs: '+name)
+            elif target.resolve()!=(args.repo/name).resolve():
+                target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content)
+        print(('Checked' if args.check else 'Retained'),len(files),'authenticated current publication documents; predecessor validation passed')
+        return
     identity=json.loads((args.identity or args.repo/'data/rank6_release_identity.json').read_text())
     files=render(args.repo,identity)
     from audit_corrections_20261024 import active as audit_active
