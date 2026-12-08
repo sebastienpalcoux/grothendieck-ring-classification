@@ -392,10 +392,11 @@ for (const original of realized) {const {properties,...record}=state.models.find
 assert.equal(state.data.rows.length,atlas.rows.length+5);
 assert.equal(state.data.scope.length,atlas.scope.length+4);
 assert.equal(new Set(state.models.map(r=>r.id)).size,537);
-assert.equal(state.data.current_publication_documents.date,atlas.rank6_edition.date);
+const latestPublicationDate=[atlas.rank4_edition?.date,atlas.rank6_edition.date].filter(Boolean).sort().at(-1);
+assert.equal(state.data.current_publication_documents.date,latestPublicationDate);
 assert.equal(state.data.latest_catalogue_publication.date,atlas.rank6_edition.date);
 assert.equal(state.data.latest_catalogue_publication.source_url,atlas.rank6_edition.source_url);
-assert.equal(state.data.publication_date,atlas.rank6_edition.date);
+assert.equal(state.data.publication_date,latestPublicationDate);
 for(const [rank,total,models,open] of [[9,142,40,1],[10,194,58,0],[11,182,27,0],[12,632,152,0]]) {
   assert.equal(state.data.rows.find(r=>r.rank===rank).rings,total);
   assert.equal(state.data.grothendieck_rows.find(r=>r.rank===rank).rings,models);
