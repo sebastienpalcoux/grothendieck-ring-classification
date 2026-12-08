@@ -514,6 +514,8 @@ def publication_documents(repo=ROOT):
 _shadow_temp=None
 def predecessor_view():
     """A read-only view for unchanged historical validators, never a rewrite."""
+    from rank4_edition_identity import active as rank4_active, predecessor_module as rank4_predecessor
+    if rank4_active(ROOT):return rank4_predecessor(ROOT).predecessor_view()
     global _shadow_temp
     if _shadow_temp is not None:return Path(_shadow_temp.name)
     _shadow_temp=tempfile.TemporaryDirectory(prefix='rank6-predecessor-');atexit.register(_shadow_temp.cleanup)

@@ -6,7 +6,7 @@ The five manuscripts use the uniform title **Grothendieck rings of complex fusio
 |---|---:|---|---|---|---|
 | Grothendieck rings of complex fusion categories: rank 2 | 3 | [PDF](../rank2.pdf) | [TeX](../rank2.tex) | [ZIP](hexagon-rank-2-source.zip) | [2611.00641v1](https://hexagonmath.org/2611.00641v1) |
 | Grothendieck rings of complex fusion categories: rank 3 | 10 | [PDF](../rank3.pdf) | [TeX](../rank3.tex) | [ZIP](hexagon-rank-3-source.zip) | [2611.00642v1](https://hexagonmath.org/2611.00642v1) |
-| Grothendieck rings of complex fusion categories: rank 4 | 21 | [PDF](../rank4.pdf) | [TeX](../rank4.tex) | [ZIP](hexagon-rank-4-source.zip) | [2611.00645](https://hexagonmath.org/2611.00645) · submitted; processing/moderation pending |
+| Grothendieck rings of complex fusion categories: rank 4 | 21 | [PDF](../rank4.pdf) | [TeX](../rank4.tex) | [ZIP](hexagon-rank-4-source.zip) | [2611.00645](https://hexagonmath.org/2611.00645) · submitted; compiled successfully; awaiting moderation |
 | Grothendieck rings of complex fusion categories: rank 5 | 72 | [PDF](../rank5.pdf) | [TeX](../rank5.tex) | [ZIP](hexagon-rank-5-source.zip) | [2611.00986v2](https://hexagonmath.org/2611.00986v2) |
 | Grothendieck rings of complex fusion categories: rank 6 | 583 | [PDF](../rank6.pdf) | [TeX](../rank6.tex) | [Prepared ZIP](hexagon-rank-6-source.zip) | Working replacement for [2611.01078](https://hexagonmath.org/2611.01078); **not submitted** |
 

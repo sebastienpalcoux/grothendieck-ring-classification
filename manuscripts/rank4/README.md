@@ -8,7 +8,7 @@
 Revised 8 December 2026, by **Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis**.
 [Hexagon record](https://hexagonmath.org/2611.00645) · [Source identities](../hexagon/rank4-source-identities.json).
 
-Hexagon status: **submitted 2026-12-08; processing/moderation pending**.
+Hexagon status: **submitted 2026-12-08; compiled successfully; awaiting moderation**.
 
 ## Source and publication versions
 
