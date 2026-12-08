@@ -36,7 +36,7 @@ ALLOWED_FILES = frozenset({
     'site/dist/downloads/manuscript_page_counts.json',
     'site/dist/index.html', 'site/dist/papers/rank4.pdf',
     'site/rank4_edition_identity.py', 'site/rank6_edition.py', 'site/build_snapshot.py',
-    'site/check_cases.mjs',
+    'site/check_cases.mjs', 'site/check_rank9_m2.mjs',
 })
 IDENTICAL_COPIES = {
     'manuscripts/rank4.pdf': 'site/dist/papers/rank4.pdf',
