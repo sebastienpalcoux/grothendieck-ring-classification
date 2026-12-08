@@ -473,6 +473,8 @@ def package_payloads():
     write(ROOT/'data/large_files_manifest.json',manifest,False)
 
 def refresh_receipt():
+    from rank4_edition_identity import active as rank4_active
+    if rank4_active(ROOT):raise ValueError("The rank-four successor is active; the prior rank-six receipt is frozen.")
     """Register changed reader surfaces while retaining authenticated predecessors."""
     for path in PUBLICATION_DOCUMENTS:archive(path)
     changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
@@ -499,6 +501,8 @@ def publication_documents(repo=ROOT):
     renderer remains available in the legacy branch; its original mathematical
     inputs and publication identities are still checked by the successor gate.
     """
+    from rank4_edition_identity import active as rank4_active, publication_documents as rank4_documents
+    if rank4_active(repo):return rank4_documents(repo)
     need(Path(repo).resolve()==ROOT and active(repo),'Current edition repository identity')
     check(exact=False,legacy=True)
     receipt=read(ROOT/RECEIPT)
@@ -540,6 +544,8 @@ def predecessor_view():
     return shadow
 
 def matches(relative,expected,repo=ROOT):
+    from rank4_edition_identity import active as rank4_active, matches as rank4_matches
+    if rank4_active(repo):return rank4_matches(relative,expected,repo)
     if Path(repo).resolve()!=ROOT or not active(repo):return False
     receipt=read(ROOT/RECEIPT);entry=receipt['files'].get(relative)
     if not entry or digest(ROOT/relative)!=entry['after_sha256']:return False
@@ -556,6 +562,8 @@ def matches(relative,expected,repo=ROOT):
     return False
 
 def check(exact=False,legacy=True):
+    from rank4_edition_identity import active as rank4_active, check as rank4_check
+    if rank4_active(ROOT):return rank4_check(ROOT,exact=exact,legacy=legacy)
     edition=read(ROOT/'data/rank6_merged_revision.json');need(edition['revision']==REVISION,'Edition revision')
     receipt=read(ROOT/RECEIPT)
     for path,item in receipt['files'].items():
@@ -600,6 +608,8 @@ def check(exact=False,legacy=True):
             'historical_census_recomputed':False,'categorical_proofs_replayed':False}
 
 def finalize():
+    from rank4_edition_identity import active as rank4_active, check as rank4_check
+    if rank4_active(ROOT):return rank4_check(ROOT,exact=False,legacy=True)
     initialize();refresh_receipt();edition=accepted_overlay();profiles();counts(edition);constructions();documents(edition);rebind_reader_sources();properties()
     census_configuration();package_payloads()
     # Bind the simple-ring audit to the refreshed catalogue before sealing its receipt.

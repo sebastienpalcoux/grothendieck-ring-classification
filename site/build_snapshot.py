@@ -47,6 +47,12 @@ def main():
     if args.classification_commit and (len(args.classification_commit) != 40 or any(c not in "0123456789abcdef" for c in args.classification_commit)):
         parser.error("--classification-commit requires a full 40-character commit SHA")
     repo = args.classification.resolve()
+    from rank4_edition_identity import active as rank4_active, check as rank4_check
+    if rank4_active(repo):
+        if repo != HERE.parent:raise ValueError("Build the current edition from its own repository checkout")
+        rank4_check(repo,exact=False,legacy=True)
+        print("Verified the current rank-four publication snapshot; prior mathematical data and receipts are unchanged.")
+        return
     from rank6_edition import active as rank6_active, finalize, refresh_receipt
     if rank6_active(repo):
         if repo != HERE.parent:

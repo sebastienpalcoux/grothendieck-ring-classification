@@ -1,6 +1,6 @@
 {
   "schema": "manuscript-page-counts/v1",
-  "date": "2026-12-04",
+  "date": "2026-12-08",
   "counting_rule": "Count each distinct current document once, including its references and appendices; exclude website/supplement copies, compatibility aliases and the superseded rank-four and rank-five papers listed in historical_documents.",
   "document_counts": {
     "mathematical_manuscripts": 11,
@@ -25,12 +25,12 @@
       "sha256": "a38c8617bef8ed9941b03d3748a304333caa19607270495d4f7e9a19b00dbd55"
     },
     {
-      "title": "Rank four",
+      "title": "Grothendieck rings of complex fusion categories: rank 4",
       "kind": "mathematical_manuscript",
       "path": "manuscripts/rank4.pdf",
-      "pages": 50,
-      "sha256": "e08364df5db6ff6e5ac0efd67a65908b3eacface7defabdac02002782ed486d4",
-      "bytes": 739118
+      "pages": 21,
+      "sha256": "b5a0b2be81c1e82c58ff7875e8fc9e893da0077ca214bacf066d7b8e6a91a814",
+      "bytes": 599427
     },
     {
       "title": "Grothendieck rings of complex fusion categories: rank 5",
@@ -107,11 +107,11 @@
     }
   ],
   "totals": {
-    "mathematical_manuscript": 1071,
+    "mathematical_manuscript": 1042,
     "verification_guide": 0,
     "research_status_report": 12,
-    "mathematical_manuscripts_and_guides": 1071,
-    "all_distinct_documents": 1083
+    "mathematical_manuscripts_and_guides": 1042,
+    "all_distinct_documents": 1054
   },
   "classification_scope": {
     "rank2": "Unrestricted",
@@ -317,5 +317,47 @@
         "bytes": 4359780
       }
     }
+  },
+  "rank4_edition": {
+    "schema": "rank4-publication/v1",
+    "date": "2026-12-08",
+    "title": "Grothendieck rings of complex fusion categories: rank 4",
+    "authors": [
+      "Jingcheng Dong",
+      "Sébastien Palcoux",
+      "Arnaud Plessis"
+    ],
+    "pages": 21,
+    "hexagon_record": "https://hexagonmath.org/2611.00645",
+    "hexagon_status": "submitted 2026-12-08; processing/moderation pending",
+    "hexagon_submission_package_sha256": "5e8898247bcae389adf295947d50e21c50ab1beee96d4965897fe9c47075e70d",
+    "upstream": {
+      "repository": "sebastienpalcoux/fusion-categories-rank-four",
+      "commit": "6dd8503a438b5c8cfcc564afdfb8a9dc048400b7",
+      "path": "manuscript.tex",
+      "title": "Classifying Grothendieck rings of rank-four fusion categories",
+      "source_sha256": "0cbf55bb6fa26acf6bd78d28116ee6b503df6cc759890735791cc3c9268ecf1a"
+    },
+    "derivation": "The mathematical source is identical to the upstream journal source; only the two displayed/PDF title strings are replaced by the series title. Revision marking is disabled.",
+    "pdf_build": "Hexagon TeX Live 2025 pdflatex build; compiler layout may differ from the authoritative journal PDF.",
+    "verification": "https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7/supplementary/README.md",
+    "documents": {
+      "manuscripts/rank4.tex": {
+        "sha256": "8d505bf98bd163e3addeffacfcadff8fc904afa66426896ab6dfef14d8a032f3",
+        "bytes": 86639
+      },
+      "manuscripts/rank4.pdf": {
+        "sha256": "b5a0b2be81c1e82c58ff7875e8fc9e893da0077ca214bacf066d7b8e6a91a814",
+        "bytes": 599427
+      },
+      "manuscripts/hexagon/hexagon-rank-4-source.zip": {
+        "sha256": "b13fe840d6616ad14fd81d5e9a01b979ad83bc653f507bcf94d37319bc0948d7",
+        "bytes": 29219
+      }
+    },
+    "previous_hexagon_version": "https://hexagonmath.org/2611.00645v1",
+    "previous_series_commit": "4903bd632a2a8da466087553a00b09b64c59a485",
+    "historical_verification": "supplements/rank4/sphericality/README.md",
+    "publication_receipt": "data/manuscript_editions/2026-12-08/rank4/receipt.json"
   }
 }

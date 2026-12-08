@@ -63,16 +63,17 @@ replace the cited categorical constructions. See the
 [paper](../manuscripts/rank5.pdf) and
 [exact replay and optional checks](../supplements/rank5/sharp/README.md).
 
-## Revised ranks 2–4 series (19 November 2026)
+## Rank-four publication revision (8 December 2026)
 
-Ranks two and three have computer-free proofs. The rank-four paper has a compact local sphericality replay, followed mathematically by the cited pivotal classification. After cloning the repository:
+The current paper and supplement are maintained in the [dedicated rank-four repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four). Its [verification guide](https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7/supplementary/README.md) covers the sphericality arithmetic, complete 8,977-ring census, 8,962 exclusions and fifteen model identifications. From that repository's root:
 
 ```sh
-cd supplements/rank4/sphericality
-python3 verify.py --manuscript ../../../manuscripts/rank4.tex
+python3 supplementary/check.py
 ```
 
-Use Python 3.10 or later, SymPy and a C++17 compiler. This freshly regenerates the 1,692-ring ordinary census, checks the local descent to zero nonspherical candidates, verifies the analytic estimates, and checks all fifteen model tensors and the printed model table. See the [complete scope](../supplements/rank4/sphericality/README.md) and [paper](../manuscripts/rank4.pdf).
+The [series PDF](../manuscripts/rank4.pdf) and [TeX](../manuscripts/rank4.tex) have the same mathematical content and authors under the generic series title. [Pinned source and file identities](../manuscripts/hexagon/rank4-source-identities.json) document this relation.
+
+Ranks two and three retain their computer-free proofs. The [19 November rank-four sphericality verifier](../supplements/rank4/sphericality/README.md) and its 1,692-ring input census support [Hexagon v1](https://hexagonmath.org/2611.00645v1); they remain historical and are not the current rank-four replay.
 
 ## Earlier atlas and frontier verification
 

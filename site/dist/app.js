@@ -7,7 +7,7 @@ const state = { data: null, models: [], rank: "all", range: "20", mode: "grothen
 const paperEntries = [
   {rank:2, title:"Grothendieck rings of complex fusion categories: rank 2", subtitle:"Self-contained, unrestricted classification", type:"MANUSCRIPT", slug:"rank2", sourcePath:"manuscripts/rank2.tex", sourceRef:"main"},
   {rank:3, title:"Grothendieck rings of complex fusion categories: rank 3", subtitle:"Direct five-ring classification and sphericality", type:"MANUSCRIPT", slug:"rank3", sourcePath:"manuscripts/rank3.tex", sourceRef:"main"},
-  {rank:4, title:"Grothendieck rings of complex fusion categories: rank 4", subtitle:"Unrestricted classification · 15 rings · automatic sphericality", type:"CLASSIFICATION", slug:"rank4", sourcePath:"manuscripts/rank4.tex", sourceRef:"main"},
+  {rank:4, title:"Grothendieck rings of complex fusion categories: rank 4", subtitle:"Dong–Palcoux–Plessis · 15 rings · automatic sphericality", type:"CLASSIFICATION", slug:"rank4", sourcePath:"manuscripts/rank4.tex", sourceRef:"main"},
   {rank:5, title:"Grothendieck rings of complex fusion categories: rank 5", subtitle:"Unrestricted classification · 17 rings · sphericality and Galois pseudo-unitarity", type:"CLASSIFICATION", slug:"rank5", sourcePath:"manuscripts/rank5.tex", sourceRef:"main"},
   {rank:6, title:"Grothendieck rings of complex fusion categories: rank 6", subtitle:"Unrestricted classification · 61 rings · automatic sphericality", type:"CLASSIFICATION", slug:"rank6", sourcePath:"manuscripts/rank6.tex", sourceRef:"main"},
 ];
@@ -521,7 +521,7 @@ function renderPapers() {
     actions.append(manuscript);
     if (paper.rank===4) {
       const checks=element("a","","Verification package ↗");
-      checks.href=`${state.data.classification_repository}/tree/main/supplements/rank4/sphericality`;
+      checks.href="https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7/supplementary/README.md";
       checks.target="_blank";checks.rel="noopener";actions.append(checks);
       const companion=element("a","","Historical finite paper ↗");
       companion.href="./papers/rank4_finite.pdf";

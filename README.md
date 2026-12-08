@@ -18,13 +18,13 @@ Five independently readable volumes classify the based rings without assuming a 
 |---:|---|---|---:|---|
 | 2 | [PDF](manuscripts/rank2.pdf) | [TeX](manuscripts/rank2.tex) | 3 | Computer-free; 2 based rings |
 | 3 | [PDF](manuscripts/rank3.pdf) | [TeX](manuscripts/rank3.tex) | 10 | Computer-free; 5 based rings |
-| 4 | [PDF](manuscripts/rank4.pdf) | [TeX](manuscripts/rank4.tex) | 50 | Computer-assisted spherical descent; 15 based rings |
+| 4 | [PDF](manuscripts/rank4.pdf) | [TeX](manuscripts/rank4.tex) | 21 | Sphericality, dimension bound and complete census; 15 based rings |
 | 5 | [PDF](manuscripts/rank5.pdf) | [TeX](manuscripts/rank5.tex) | 72 | Sphericality and Galois pseudo-unitarity; 17 based rings |
 | 6 | [PDF](manuscripts/rank6.pdf) | [TeX](manuscripts/rank6.tex) | 583 | Computer-assisted sphericality and classification; 61 based rings |
 
 [Series submission sources and revision letters](manuscripts/hexagon/README.md) ·
 [Rank-four proof and exact replay](manuscripts/rank4/README.md).
-The rank-four paper proves sphericality before applying Dong–Palcoux–Plessis's pivotal classification. Its compact [verification package](supplements/rank4/sphericality/README.md) regenerates the 1,692-ring ordinary census and eliminates every remaining nonspherical candidate by local signed descent. Earlier rank-four computations remain available as historical evidence.
+The 8 December rank-four revision is by Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis. It proves sphericality, obtains the uniform bound FPdim < 3600 and classifies the complete census of 8,977 rings. The [dedicated rank-four repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four) maintains the mathematical source and [current verification package](https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7/supplementary/README.md); this repository preserves the series-title submission snapshot. Earlier rank-four papers and their verification data remain historical evidence.
 
 The rank-five paper proves the sharp bounds **μ ≤ 4** and
 **FPdim ≤ 48 + 24√3** and gives a unitary realization of every listed ring.

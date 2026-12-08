@@ -6,11 +6,15 @@ The five manuscripts use the uniform title **Grothendieck rings of complex fusio
 |---|---:|---|---|---|---|
 | Grothendieck rings of complex fusion categories: rank 2 | 3 | [PDF](../rank2.pdf) | [TeX](../rank2.tex) | [ZIP](hexagon-rank-2-source.zip) | [2611.00641v1](https://hexagonmath.org/2611.00641v1) |
 | Grothendieck rings of complex fusion categories: rank 3 | 10 | [PDF](../rank3.pdf) | [TeX](../rank3.tex) | [ZIP](hexagon-rank-3-source.zip) | [2611.00642v1](https://hexagonmath.org/2611.00642v1) |
-| Grothendieck rings of complex fusion categories: rank 4 | 50 | [PDF](../rank4.pdf) | [TeX](../rank4.tex) | [ZIP](hexagon-rank-4-source.zip) | [2611.00645v1](https://hexagonmath.org/2611.00645v1) |
+| Grothendieck rings of complex fusion categories: rank 4 | 21 | [PDF](../rank4.pdf) | [TeX](../rank4.tex) | [ZIP](hexagon-rank-4-source.zip) | [2611.00645](https://hexagonmath.org/2611.00645) · submitted; processing/moderation pending |
 | Grothendieck rings of complex fusion categories: rank 5 | 72 | [PDF](../rank5.pdf) | [TeX](../rank5.tex) | [ZIP](hexagon-rank-5-source.zip) | [2611.00986v2](https://hexagonmath.org/2611.00986v2) |
 | Grothendieck rings of complex fusion categories: rank 6 | 583 | [PDF](../rank6.pdf) | [TeX](../rank6.tex) | [Prepared ZIP](hexagon-rank-6-source.zip) | Working replacement for [2611.01078](https://hexagonmath.org/2611.01078); **not submitted** |
 
-Each submission ZIP contains one `main.tex`, with its bibliography included. The five manuscripts total **718 pages**. Ranks two and three are computer-free. Ranks four, five and six include exact finite checks supporting the structural arguments and classification; the manuscripts state the scope of those computations.
+Each submission ZIP contains one `main.tex`, with its bibliography included. The five manuscripts total **689 pages**. Ranks two and three are computer-free. Ranks four, five and six include exact finite checks supporting the structural arguments and classification; the manuscripts state the scope of those computations.
+
+## Rank-four publication files
+
+The 8 December revision is by **Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis**. It replaces the earlier rank-four content while retaining the series title. The [dedicated repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four) maintains the authoritative journal source and [current supplement](https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7/supplementary/README.md). These series files are a title-only publication snapshot, with the upstream commit and exact hashes recorded in [rank-four source identities](rank4-source-identities.json). [Reading guide](../rank4/README.md).
 
 ## Rank-six working replacement
 
@@ -31,7 +35,7 @@ The new title, expanded history, precise proof attributions and model-specific r
 ## Earlier series files
 
 - [19 November revision letter (PDF)](revision-letter.pdf) · [editable source](revision-letter.tex).
-- [Rank-four verification](../../supplements/rank4/sphericality/README.md) · [reading guide](../rank4/README.md).
+- [Rank-four v1 verification](../../supplements/rank4/sphericality/README.md) · [current reading guide](../rank4/README.md).
 - [19 November source identities](source-identities.json), preserved unchanged.
 
-The existing rank-four verifier input data and software license are retained.
+The earlier rank-four verifier, its input data, the 19 November identities and the software license are retained unchanged as historical evidence.

@@ -1,37 +1,35 @@
 # Grothendieck rings of complex fusion categories: rank 4
 
-**[Read the revised manuscript · 50 pages](../rank4.pdf)** ·
+**[Read the revised manuscript · 21 pages](../rank4.pdf)** ·
 [Standalone TeX source](../rank4.tex) ·
 [Hexagon source archive](../hexagon/hexagon-rank-4-source.zip) ·
-[Exact verification package](../../supplements/rank4/sphericality/README.md)
+[Current verification package](https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7/supplementary/README.md)
 
-Revised 19 November 2026, by Sébastien Palcoux. [Revision letter](../hexagon/revision-letter.pdf).
+Revised 8 December 2026, by **Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis**.
+[Hexagon record](https://hexagonmath.org/2611.00645) · [Source identities](../hexagon/rank4-source-identities.json).
 
-## The result and its dependencies
+Hexagon status: **submitted 2026-12-08; processing/moderation pending**.
 
-The paper treats arbitrary complex fusion categories of rank four, with no initial pivotality assumption or bound on fusion multiplicities. Every such category admits a spherical structure. Applying the pivotal classification of Dong, Palcoux and Plessis then gives exactly fifteen based rings, each with a unitary realization. The sharp bounds are global Frobenius–Perron dimension at most `24 + 12√3` and multiplicity at most `6`, with equality precisely for `NG(C₃,6)`.
+## Source and publication versions
 
-Sphericality is established before the pivotal classification is invoked. The six non-self-dual rings are also recovered directly by central induction and positive twist moments. A hypothetical nonspherical category must be self-dual and have quadratic or quartic Frobenius–Perron dimension below `1000`, with multiplicities at most `31`.
+The [dedicated rank-four repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four) is the authoritative source for the manuscript and supplementary code, data and certificates. Its journal title is *Classifying Grothendieck rings of rank-four fusion categories*. The files here are a generated publication snapshot with the series title above. Their abstract, introduction, mathematical content and authors are identical. The [pinned upstream revision](https://github.com/sebastienpalcoux/fusion-categories-rank-four/tree/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7) and title-only derivation are recorded in the source identities.
 
-## The finite calculation
+## Result and verification
 
-The ordinary census contains **1,692 rings**: 1,642 self-dual and 50 with a dual pair. Structural and arithmetic conditions leave 41 ordinary inputs to the local descent. They give 1,798 signed tuples and 623 distinct pairs of an ordinary ring and a signed Casimir polynomial. Joint norm divisibility leaves two pairs, both for the same ordinary ring. Their inverse-square codegree sums are `1` and `23/24`, both larger than the necessary bound `7/8`. No nonspherical candidate remains.
+The paper treats arbitrary rank-four complex fusion categories. It first proves sphericality and the existence of a pseudo-unitary model for their Grothendieck rings. Central induction and Frobenius–Schur indicators give the uniform bound FPdim < 3600. A complete census of **8,977 rings** then yields **8,962 exclusions and 15 model rings**, each with a unitary categorification. The sharp dimension bound is 24 + 12√3 and the maximum multiplicity is 6.
 
-The replay also checks the 14 short quadratic rows, 372 endpoint comparisons, both quartic estimates, and all fifteen model tensors and positive dimension characters. Its unpruned and small-box comparisons test enumeration coverage. The earlier global bank of 92,795 signed orbits and its full exclusion ledger are not inputs to this revised proof.
-
-From the repository root:
+Run the [common verifier](https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7/supplementary/check.py) from the root of the dedicated repository:
 
 ```sh
-cd supplements/rank4/sphericality
-python3 verify.py --manuscript ../../../manuscripts/rank4.tex
+python3 supplementary/check.py
 ```
 
-Requirements: Python 3.10 or later, SymPy, and a C++17 compiler. See the [verification README](../../supplements/rank4/sphericality/README.md) for the exact scope of each check. The mathematical arguments remain subject to independent human review; finite replay is not proof-assistant verification.
+The [verification guide](https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7/supplementary/README.md) gives dependencies, commands and the exact scope of the finite checks. Mathematical proofs and cited categorical constructions have their stated roles in the paper; the finite checks are not Lean certification.
 
-## Earlier papers and related work
+## Previous publication and historical evidence
 
-- [Earlier unrestricted and finite-range articles](papers/README.md), retained with their original sources and data.
-- [Earlier unrestricted verification](../../supplements/rank4/unrestricted/README.md).
-- [Finite census through multiplicity 128](../../supplements/rank4/PUBLIC_REPLAY.md).
-- Dong–Palcoux–Plessis, [pivotal classification](https://arxiv.org/abs/2609.33272) and its [dedicated repository](https://github.com/sebastienpalcoux/pivotal-fusion-categories-rank-four).
+- [Hexagon v1](https://hexagonmath.org/2611.00645v1): the 19 November 50-page paper by Sébastien Palcoux. Its [source](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/4903bd632a2a8da466087553a00b09b64c59a485/manuscripts/rank4.tex), [PDF](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/4903bd632a2a8da466087553a00b09b64c59a485/manuscripts/rank4.pdf), [source identities](../hexagon/source-identities.json) and [sphericality verifier](../../supplements/rank4/sphericality/README.md) are preserved.
+- [Earlier unrestricted and finite-range articles](papers/README.md), with their original sources and data.
+- [Earlier unrestricted verification](../../supplements/rank4/unrestricted/README.md) and [census through multiplicity 128](../../supplements/rank4/PUBLIC_REPLAY.md).
+- Dong–Palcoux–Plessis, [earlier pivotal classification](https://arxiv.org/abs/2609.33272).
 - [All manuscripts](../README.md).
