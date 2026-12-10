@@ -30,6 +30,8 @@
 \newcommand{\integralcommit}{14ecf6e059382ef126aa31c49fde9537005aa6e0}
 \newcommand{\integralcensus}{\integralrepo/blob/\integralcommit/IntegralPaper/Data/Noncommutative/InvestNCRank7DataOnly.txt}
 \newcommand{\tangarchive}{https://github.com/tqyqiqi1509/lusztig-fourier-conjecture/blob/502c80a29f1e227e5a0658cbeea8f6d1a2f5e70a/Lusztig_Fourier_Conjecture_Complete_Package.zip}
+\newcommand{\tangdatadir}{\classificationrepo/blob/5f131cc1831d0ddf78945c41de2656bd9bfef31d/\ranksevenpath/certificates/tang}
+\newcommand{\tangdimensiondata}{\tangdatadir/a3_dimensions_and_twists.json}
 \hypersetup{pdftitle={Noncommutative Grothendieck rings of complex fusion categories: rank 7},pdfauthor={Sébastien Palcoux}}
 \title{Noncommutative Grothendieck rings of\\ complex fusion categories: rank 7}
 \author{S\'ebastien Palcoux\\[.6em]
@@ -1585,14 +1587,14 @@ has the matrices in Appendix~\ref{app:rank29-matrix}, up to a simultaneous permu
 \end{theorem}
 
 \begin{proof}
-Tang's \href{\tangarchive}{tube data} for $\mathcal H$ give the dimensions and twists of its $29$ central simples \cite[Appendix~B.3]{Tang}, in \nolinkurl{computations/a3_exact_primitives_29.json} under \nolinkurl{source_package/fourier_s}. The following permutation $j\mapsto\pi(j)$ matches the dimension and twist of appendix label $j$ to those of Tang's zero-based tube label $\pi(j)$. In order $j=0,\ldots,28$ it is
+Tang's tube calculation for $\mathcal H$ gives the \href{\tangdimensiondata}{exact dimensions and twists} of its $29$ central simples \cite[Appendix~B.3]{Tang}. The following permutation $j\mapsto\pi(j)$ matches the dimension and twist of appendix label $j$ to those of Tang's zero-based tube label $\pi(j)$. In order $j=0,\ldots,28$ it is
 \[
 \begin{gathered}
  0,27,25,28,26,5,11,4,10,3,18,1,19,2,20,\\
  12,17,13,16,23,24,8,15,22,6,7,21,9,14 .
 \end{gathered}
 \]
-In this order the arrays \nolinkurl{dimension_coefficients} and \nolinkurl{twist_exponents_mod60} give $Dq_j$ and the exponent of $\theta_j$ in base $\xi$, respectively. For example, the first three dimensions are $1$, $161+72\sqrt5$ and $135+60\sqrt5$, all with twist one. The equality of these $29$ pairs is an exact comparison in $\Q(\xi)$. The unitary realization of $\mathcal H$ in \cite[Proposition~6.5]{HL} gives its center the positive spherical structure, so Theorem~\ref{cor:oddextension} proves the result.
+In this order the \href{\tangdimensiondata\#L4}{dimension coefficients} and \href{\tangdimensiondata\#L528}{twist exponents} give $Dq_j$ and the exponent of $\theta_j$ in base $\xi$, respectively. For example, the first three dimensions are $1$, $161+72\sqrt5$ and $135+60\sqrt5$, all with twist one. The equality of these $29$ pairs is an exact comparison in $\Q(\xi)$. The unitary realization of $\mathcal H$ in \cite[Proposition~6.5]{HL} gives its center the positive spherical structure, so Theorem~\ref{cor:oddextension} proves the result.
 \end{proof}
 
 There is also a comparison using Tang's printed rank-$74$ matrix $F$ for the center of $\mathcal H\rtimes C_2$, where $C_2$ exchanges the endpoints of $A_3$ \cite[Proposition~8.3, \S7.4 and Appendix~A]{Tang}. The matrix is real and $F^2=1$, so all its labels are self-dual. Label $9$ is the unit and $b=29$ is the only other invertible. Thus $1,b$ generate the canonical $\operatorname{Rep}(C_2)$. The extension is faithfully graded with neutral component $\mathcal H$, so \cite[Corollary~3.7]{GNN} identifies $\mathcal Z(\mathcal H)$ with the de-equivariantization of the centralizer of $b$.
@@ -1601,7 +1603,7 @@ In the centralizer, tensoring by $b$ has $17$ two-element orbits and fixes the s
 \begin{equation}\label{eq:orbitfourier}
  \sum_{x\in L_O} S_{xy}=|P| F_{O,P}.
 \end{equation}
-For the unit orbit $O_0=\{9,29\}$ this gives $q_y=|P|F_{O_0,P}$, and the local twist of $y$ is the common twist on $P$. This recovers the same pairs directly from the printed matrix. The \ranksevenfile{certificates/tang_comparison.py}{comparison program} verifies all $23^2$ \ranksevenfile{certificates/h4_orbits.json}{orbit sums}, and compares all $841$ entries of $60S$, twists and duals under $\pi$ with Tang's data in \href{\tangarchive}{the same archive}, file \nolinkurl{computations/a3_modular_exact_reconstruction.json}.
+For the unit orbit $O_0=\{9,29\}$ this gives $q_y=|P|F_{O_0,P}$, and the local twist of $y$ is the common twist on $P$. This recovers the same pairs directly from the printed matrix. The \ranksevenfile{certificates/tang_comparison.py}{comparison program} verifies all $23^2$ \ranksevenfile{certificates/h4_orbits.json}{orbit sums}, and matches all $841$ entries of $60S$, the twists and the duality permutation with \href{\tangdatadir/a3_modular_matrices.json}{Tang's exact modular data} under $\pi$.
 
 By \cite[Propositions~7.1--7.2]{HL}, every fusion subcategory of $\mathcal H$ is the standard parabolic category for a subset of the three Coxeter generators. Their ranks are the corresponding subgroup orders $1,2,4,6,24$, so the rank-seven even part of our subfactor cannot occur as a fusion subcategory of $\mathcal H$. Whether these two fusion categories are categorically
 Morita equivalent remains open here.
@@ -1764,12 +1766,14 @@ j&13&14&15&16&17&18&19&20&21&23&25&27\\ \hline
 \section*{Data availability}
 \addcontentsline{toc}{section}{Data availability}
 The \href{\classificationrepo/tree/main/\ranksevenpath}{manuscript and
-reproducibility package are on GitHub}. The data for this paper are pinned to
-a specific revision. They include the
+reproducibility package are on GitHub}. The links to the data and
+verification programs use fixed revisions. The data include the
 \ranksevenfile{certificates/fusion_rings.json}{three fusion tensors},
 \ranksevenfile{certificates/connection57.json}{the subfactor connection},
 \ranksevenfile{certificates/modular_datum.json}{the rank-$29$ modular datum}
 and \ranksevenfile{certificates/h4_orbits.json}{the Fourier orbit sums}.
+The \href{\tangdatadir/README.md}{rank-$29$ tube data from Tang} are extracted
+from his \href{\tangarchive}{original computational archive}.
 
 The \ranksevenfile{certificates/VERIFICATION.md}{verification record} lists the
 inputs and identities checked. Follow the
