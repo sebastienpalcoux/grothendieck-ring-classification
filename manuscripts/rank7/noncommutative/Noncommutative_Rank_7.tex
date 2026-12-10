@@ -20,6 +20,16 @@
 \renewcommand{\Vec}{\operatorname{Vec}}
 \setlength{\emergencystretch}{2em}\allowdisplaybreaks[2]
 \setcounter{tocdepth}{2}
+% Stable GitHub references for the exact inputs and verification programs.
+\newcommand{\classificationrepo}{https://github.com/sebastienpalcoux/grothendieck-ring-classification}
+\newcommand{\certificatecommit}{552cfaf78b7529f456b0158127eea942f0ec348c}
+\newcommand{\ranksevenpath}{manuscripts/rank7/noncommutative}
+\newcommand{\ranksevenfile}[2]{\href{\classificationrepo/blob/\certificatecommit/\ranksevenpath/#1}{#2}}
+\newcommand{\certfile}[1]{\ranksevenfile{certificates/#1}{\nolinkurl{#1}}}
+\newcommand{\integralrepo}{https://github.com/sebastienpalcoux/Fusion-Categories}
+\newcommand{\integralcommit}{14ecf6e059382ef126aa31c49fde9537005aa6e0}
+\newcommand{\integralcensus}{\integralrepo/blob/\integralcommit/IntegralPaper/Data/Noncommutative/InvestNCRank7DataOnly.txt}
+\newcommand{\tangarchive}{https://github.com/tqyqiqi1509/lusztig-fourier-conjecture/blob/502c80a29f1e227e5a0658cbeea8f6d1a2f5e70a/Lusztig_Fourier_Conjecture_Complete_Package.zip}
 \hypersetup{pdftitle={Noncommutative Grothendieck rings of complex fusion categories: rank 7},pdfauthor={Sébastien Palcoux}}
 \title{Noncommutative Grothendieck rings of\\ complex fusion categories: rank 7}
 \author{S\'ebastien Palcoux\\[.6em]
@@ -39,7 +49,7 @@ We classify the noncommutative Grothendieck rings of rank-seven complex fusion c
 \endgroup
 \clearpage
 \section{Introduction}
-We classify the fusion rules of complex fusion categories with seven simple objects and noncommutative Grothendieck ring. The two integral rings were classified by Alekseyev, Bruns, Dong and Palcoux \cite[Theorem~1.6 and Proposition~9.8]{ABDP}. We show that there is exactly one further ring and construct a unitary categorification of it. This extends the low-rank classification of \cite{R2,R3,R4,R5,R6} to the noncommutative case in rank seven.
+We classify the fusion rules of complex fusion categories with seven simple objects and noncommutative Grothendieck ring. The two integral rings come from the \href{\integralcensus}{integral census} of Alekseyev, Bruns, Dong and Palcoux \cite[Theorem~1.6 and Proposition~9.8]{ABDP}. We show that there is exactly one further ring and construct a unitary categorification of it. This extends the low-rank classification of \cite{R2,R3,R4,R5,R6} to the noncommutative case in rank seven.
 
 Write $X_0=1$ for the unit and $N_{ij}^k$ for the multiplicity of $X_k$ in $X_i\otimes X_j$. By a based-ring isomorphism we mean a unital ring isomorphism that sends the distinguished basis bijectively to the distinguished basis. Put $d_i=\FPdim(X_i)$ and $D=\sum_i d_i^2$.
 
@@ -68,7 +78,7 @@ gz=zg=z,\qquad gu_i=u_{i+1},\qquad u_i g=u_{i-1},\\
 u_i u_j=g^{i-j}+aU+z,\qquad zu_i=u_i z=U,\qquad z^2=A+2z .
 \end{gathered}
 \]
-In both tables $d_z=3$. In dimension $24$ one has $a=0$ and $d_{u_i}=2$. In dimension $60$ one has $a=1$ and $d_{u_i}=4$.
+In both \ranksevenfile{certificates/fusion_rings.json}{fusion tables} $d_z=3$. In dimension $24$ one has $a=0$ and $d_{u_i}=2$. In dimension $60$ one has $a=1$ and $d_{u_i}=4$.
 
 \smallskip\noindent\emph{The exceptional ring.}
 All seven dimensions can be read from the subfactor index $\iota=(7+3\sqrt5)/2$. For simples $X_0,\ldots,X_6$ in nondecreasing order of dimension, the Perron character $d$ and the rational character $\lambda$ are
@@ -701,7 +711,7 @@ Put $L=\operatorname{lcm}(b,f)$. Since $L/b,L/f$ are coprime, an integral linear
  N_K(D)\ge\max\{11c,hL^2\},\qquad
  s^2\le\frac1c+\frac4{\max\{11c,hL^2\}} .
 \]
-We now list the triples satisfying these necessary conditions. Take a positive quadratic fundamental discriminant $c<50$, and $3\le f\le22$ with squarefree part dividing $c$. It is enough to test $4\le b<15$, since already at $b=15$ we have $s\ge8/15>\sqrt{3/11}$, whereas $c\ge5$ and $cs^2\le15/11$ give $s\le\sqrt{3/11}$. For each $b$, substitute $s=1-1/f-2/b$ in the last displayed inequality. The table gives all twenty triples. An entry $(f,B)$ means that the values of $b$ for this $f$ are $4,\ldots,B$.
+We now list the triples satisfying these necessary conditions. Take a positive quadratic fundamental discriminant $c<50$, and $3\le f\le22$ with squarefree part dividing $c$. It is enough to test $4\le b<15$, since already at $b=15$ we have $s\ge8/15>\sqrt{3/11}$, whereas $c\ge5$ and $cs^2\le15/11$ give $s\le\sqrt{3/11}$. For each $b$, substitute $s=1-1/f-2/b$ in the last displayed inequality. The table gives all twenty triples, reproduced by the \ranksevenfile{certificates/verify.py\#L143}{exact enumeration}. An entry $(f,B)$ means that the values of $b$ for this $f$ are $4,\ldots,B$.
 \[
 \begin{array}{c|l@{\qquad}c|l}
  c&(f,B)& c&(f,B)\\ \hline
@@ -745,7 +755,7 @@ In fact $(x-x')/\sqrt c$ is a positive integer: each $(d_i-d'_i)/\sqrt c=w_i(x-x
 The simples with $w_i=0$ are precisely those of rational dimension. They span a fusion subcategory by \cite[Proposition~1.6 of the arXiv version]{GannonSchopieray}. Its global dimension is at most $a\cdot a=1/s\le6$, since $d_i=a_i$ there. By perfection each nonunit among these simples has integer dimension at least two, so their subcategory has rank at most two. An integral rank-two fusion category is pointed by the rank-two classification \cite[Theorem~1.1]{R2}. Thus all six nonunit coordinates of $w$ are strictly positive.
 
 \smallskip\noindent\emph{The finite character calculation.}
-The twenty parameter triples in Corollary~\ref{cor:perfectcodegreebounds} leave a search over three integer rows. For clarity we give the bounds and the integrality tests.
+The twenty parameter triples in Corollary~\ref{cor:perfectcodegreebounds} leave a search over three integer rows. The bounds and integrality tests below are implemented in \certfile{frames.py}.
 
 \emph{1. Character rows.} List dual-invariant integer rows $\lambda,t$ with $\lambda_0=1,t_0=2$, squared lengths $f,2b$ and dot product zero. Each entry of a row of squared length $n$ lies between $-\lfloor\sqrt n\rfloor$ and $\lfloor\sqrt n\rfloor$. It suffices to choose the four fixed nonunit entries and the common entry on the dual pair.
 
@@ -877,7 +887,7 @@ The residue table gives $k\ge2$, so $20k^2+1\le(9k/2)^2$ and $v\ge k/4$. By the 
 \[
              k/4\le v\le 5k/36+c_0,\qquad k\le9c_0\le7 .
 \]
-Of the four residue classes modulo $36$, this leaves only $k=2$ in the fourth row.
+Of the four \ranksevenfile{certificates/verify.py\#L217}{residue classes} modulo $36$, this leaves only $k=2$ in the fourth row.
 
 For $k=2$ the positive solution is $x=11/6+3\phi$. Substituting
 in $d=a+xw$ and ordering the simples by dimension gives
@@ -885,7 +895,7 @@ in $d=a+xw$ and ordering the simples by dimension gives
  (X_0,X_1,X_2,X_3,X_4,X_5,X_6)=(U_0,U_2,U_3,U_5,U_6,U_4,U_1).
 \]
 In this order the surviving scalar row and the two dimension rows are
-those in the statement. Theorem~\ref{thm:threechars} reconstructs the multiplication from these rows and the stated duality. Its two orientations give opposite rings, which are based-isomorphic by duality. Appendix~\ref{app:exceptional-fusion} gives the full multiplication in this ordering. The same coefficients are recorded in \texttt{candidate.json}. The companion verification checks nonnegative integrality, the unit, duality, Frobenius reciprocity and all $7^4$ associativity identities in $\Z$. It recovers the dimension row in $\Z[\phi]$ from the height equation, checks the scalar characters, and compares the matrix traces and their Gram matrix with the multiplication table.
+those in the statement. Theorem~\ref{thm:threechars} reconstructs the multiplication from these rows and the stated duality. Its two orientations give opposite rings, which are based-isomorphic by duality. Appendix~\ref{app:exceptional-fusion} gives the full multiplication in this ordering. The same coefficients are recorded in \certfile{candidate.json}. The \ranksevenfile{certificates/verify.py\#L93}{verification program} checks nonnegative integrality, the unit, duality, Frobenius reciprocity and all $7^4$ associativity identities in $\Z$. It recovers the dimension row in $\Z[\phi]$ from the height equation, checks the scalar characters, and compares the matrix traces and their Gram matrix with the multiplication table.
 \end{proof}
 
 
@@ -1006,7 +1016,7 @@ The rooted graph isomorphism in Figure~\ref{fig:exceptional-principal-pair}
 sends $x_i$ to $y_{\alpha(i)}$ and $m_j$ to $\bar m_{\beta(j)}$, where the permutations of the index sets are
 $\alpha=(1\ 2)(3\ 6\ 5\ 4)$ and $\beta=(2\ 5)$.
 Indeed $P_{ij}=Q_{\alpha(i),\beta(j)}$, and $\alpha(i^*)=\alpha(i)^*$.
-This isomorphism is unique. The four vertices at depth five have degrees
+The \ranksevenfile{certificates/principal_graph_pair.py\#L16}{rooted graph check} confirms that this isomorphism is unique. The four vertices at depth five have degrees
 $3,3,2,1$. Exactly one of the two degree-three vertices lies at distance
 two from the depth-seven vertex. The vertices at depth six are then
 distinguished by their odd neighbors. From top to bottom the principal
@@ -1109,7 +1119,7 @@ On each primary edge take the positive square root of its squared scale. On a re
 \begin{equation}\label{eq:nc7-oriented}
  Z,\qquad LZ/R,\qquad h/(LZ),\qquad h/(LZ).
 \end{equation}
-The inverse entry at transposed indices is the physical squared modulus ($h/L$ or $h/R$) divided by the corresponding entry in \eqref{eq:nc7-oriented}. Thus the crossings and their inverses are over $K$. The file \texttt{connection57.py} verifies the two weighted identities for $W$, reconstructs all twelve exterior amplitudes in the displayed order, and tests both matrix products in every rescaled block.
+The inverse entry at transposed indices is the physical squared modulus ($h/L$ or $h/R$) divided by the corresponding entry in \eqref{eq:nc7-oriented}. Thus the \ranksevenfile{certificates/connection57.json}{crossings and their inverses} are over $K$. The program \certfile{connection57.py} verifies the two weighted identities for $W$, reconstructs all twelve exterior amplitudes in the displayed order, and tests both matrix products in every rescaled block.
 \end{proof}
 
 \subsection{Four flat projections}
@@ -1158,10 +1168,12 @@ order. For each $(s,t)$ test the off-diagonal blocks for zero, store the diagona
 \end{array}
 \]
 Every off-block entry and every difference vanishes in $K$.
-These counts and equalities are reproducible by the two files in
-\texttt{path\_check/}: form each strip as five elementary crossings,
-use $\phi^2=\phi+1$, $i^2=-1$, and compare its four rational
-coordinates. A second implementation, \texttt{flat\_transport.py},
+The \ranksevenfile{certificates/path_check/flat_graph.py}{path generator}
+and \ranksevenfile{certificates/path_check/flat_exact.cpp}{exact checker}
+reproduce these counts and equalities. They form each strip as five
+elementary crossings, use $\phi^2=\phi+1$, $i^2=-1$, and compare the four
+rational coordinates.
+A second implementation, \certfile{flat_transport.py},
 restricts to images of the shortest-path idempotents at depths two,
 three and four before forming the fifth crossing. Its largest fiber
 has dimension $33$. The rescaling in Lemma~\ref{lem:nc7-connection} is diagonal on paths, so it preserves the diagonal root value in the unitary gauge. There $T^*$ has the same root value as $T$. Injectivity of evaluation gives $T^*=T$ and also $\prod_{j=0}^4(T-j)=0$. For $j=1,2,3,4$ the polynomial $\prod_{k\ne j}(T-k)/(j-k)$, with $0\le k\le4$, is the required orthogonal projection. Both implementations also run at the dual root, with the same full-path counts.
@@ -1203,7 +1215,7 @@ For $k=5$ only positions $2,3$ at $x_4$ occur. In the rescaled path basis, subst
 It has trace one and $H^2=H$. For $k=2$ only positions $1,4$ occur, at different terminals, giving $E_{11}+E_{44}$. Both off-diagonal entries of $H$ are nonzero, so $(1-E_{33})HE_{33}$ and $E_{33}H(1-E_{33})$ give nonzero multiples of $E_{23}$ and $E_{32}$. Their product is $(\sqrt5/9)E_{22}$, giving $E_{22}$ after division. Subtract it from $E_{22}+E_{44}$ to obtain $E_{44}$ and then from $E_{11}+E_{44}$ subtract $E_{44}$ to obtain $E_{11}$. The complement
 is the last scalar block. Thus the principal depth-six space is full.
 The dual space is full by rotation. At this depth both ambient spaces have dimension $177$.
-For each shading at depth six, \texttt{connection57.py}
+For each shading at depth six, \ranksevenfile{certificates/connection57.py\#L234}{the same connection program}
 enumerates the five new paths, computes all left and
 right branch inclusions on their blocks by strip products, and checks
 that each family consists of mutually orthogonal idempotents summing
@@ -1256,7 +1268,7 @@ and completes the proof of Theorem~\ref{thm:r8-realization}.
 
 For an independent check, the same flat-rank formula computes every right multiplication matrix directly from the cells. Start with the first edge of a shortest root path to $U$. Append one crossing and transport the projection at each subsequent endpoint by \eqref{eq:nc7-transport}. Restrict the next crossing to the image of this projection. Inductively the root image is exactly the chosen path prefix. For an exact restriction to the image of an idempotent $P_0=JI$ with $IJ=1$, multiply the original crossing by $I$ on the outgoing side and by $J$ on the incoming side. The fiber dimensions of the resulting crossing are $r_U(s,t)$.
 
-In each shading there is one nonunit even vertex at depth two, one at depth four and four at depth six. The depth-six vertex with two shortest paths gives the same ranks from either diagonal matrix unit. The file \texttt{flat\_transport.py} computes the six nonunit matrices and then, including the unit action, compares all $343$ entries per shading with Appendix~\ref{app:exceptional-fusion}. As a further check independent of the necessity theorem, \path{certificates/GRAPH_CHECK.md} derives the three characters and orientation from the incidence matrices.
+In each shading there is one nonunit even vertex at depth two, one at depth four and four at depth six. The depth-six vertex with two shortest paths gives the same ranks from either diagonal matrix unit. The \ranksevenfile{certificates/flat_transport.py}{transport program} computes the six nonunit matrices and then, including the unit action, compares all $343$ entries per shading with Appendix~\ref{app:exceptional-fusion}. As a further check independent of the necessity theorem, the \ranksevenfile{certificates/GRAPH_CHECK.md}{spectral calculation on GitHub} derives the three characters and orientation from the incidence matrices.
 
 \subsection{Other standard invariants at this index}
 The graph in Figure~\ref{fig:exceptional-principal-pair} has seven
@@ -1409,7 +1421,7 @@ The last equality requires at least four pairs, and ten roots allow at most five
 Equality in $4=|A_3-B_3|\le4$ forces $\alpha^3=1$ and $\beta^3=-1$ for every pair. The four cube roots consisting of the $\alpha$'s and the $-\beta$'s sum to $-2$ by the first moment. Adding two copies of $1$ gives a vanishing sum of six cube roots. By \cite[Theorem~3.3(1)]{LamLeung} this consists of two complete triples, so the original four roots are two copies each of $\omega$ and $\omega^2$. Their squares also sum to $-2$, giving $A_2+B_2=-2$. Together with $A_2-B_2=-2$ this gives $B_2=0$. Every possible $\beta^2$ has real part $-1/2$, so there are no $\beta$ pairs. The two individual roots sum to $C_1=A_1/2=-1$. Together with $1$ they form a minimal vanishing triple, hence they are $\omega,\omega^2$ by \cite[Theorem~4.8]{LamLeung}.
 \end{proof}
 
-There is also an independent finite check of the lemma in the categorical case. Since the center has dimension $D^2$ with $N_{\Q(\sqrt5)/\Q}(D)=3600$, the categorical Cauchy theorem \cite[Theorem~3.9]{Cauchy} restricts prime divisors of twist orders to $2,3,5$. If a primitive $m$-th root occurs, its square orbit has size $|((\Z/m)^\times)^2|\le10$. The square subgroups at the three primes then bound their exponents by $6,3,2$, respectively, so $m\mid43\,200$. The program \texttt{center\_types.py} sends $\zeta_{43\,200}$ to $23\in\mathbb F_{43\,201}$ and enumerates unions of square orbits of total size ten. The three moments leave precisely the multiset in Lemma~\ref{lem:ten-centertwists}.
+There is also an independent finite check of the lemma in the categorical case. Since the center has dimension $D^2$ with $N_{\Q(\sqrt5)/\Q}(D)=3600$, the categorical Cauchy theorem \cite[Theorem~3.9]{Cauchy} restricts prime divisors of twist orders to $2,3,5$. If a primitive $m$-th root occurs, its square orbit has size $|((\Z/m)^\times)^2|\le10$. The square subgroups at the three primes then bound their exponents by $6,3,2$, respectively, so $m\mid43\,200$. The program \certfile{center_types.py} sends $\zeta_{43\,200}$ to $23\in\mathbb F_{43\,201}$ and enumerates unions of square orbits of total size ten. The three moments leave precisely the multiset in Lemma~\ref{lem:ten-centertwists}.
 
 \begin{corollary}\label{cor:perfectcentersimple}
 Every nonunit simple object in the center of a categorification of the exceptional ring tensor-generates the center.
@@ -1462,7 +1474,7 @@ The restriction and twist table in Theorem~\ref{thm:perfectexceptionalcenter} gi
 Let $\mathcal M$ be a pseudo-unitary modular category, with twists $\theta_L$ for its positive spherical structure. If the multiset of pairs $(\FPdim L,\theta_L)$ is the same as for the exceptional center, then the normalized matrices $S,T$ of $\mathcal M$ are those of Appendix~\ref{app:rank29-matrix}, up to simultaneous relabeling.
 \end{theorem}
 \begin{proof}
-Let $S,T$ denote the explicit matrices in Appendix~\ref{app:rank29-matrix}, and let $\mathsf C$ be the charge-conjugation permutation listed there. We use the following identities for the table. The matrix $S$ is symmetric and unitary, $S^2=\mathsf C$, and $STS=T^{-1}ST^{-1}$. Its vacuum column $q=Se_0$ is given by the dimensions in Theorem~\ref{thm:perfectexceptionalcenter}, and $q'=Se_Q$ is its entrywise quadratic conjugate. These identities, and the vacuum congruence identities below, are finite identities in $\Q(\xi)$ checked by \texttt{modular\_datum.py}.
+Let $S,T$ denote the explicit matrices in Appendix~\ref{app:rank29-matrix}, and let $\mathsf C$ be the charge-conjugation permutation listed there. We use the following identities for the table. The matrix $S$ is symmetric and unitary, $S^2=\mathsf C$, and $STS=T^{-1}ST^{-1}$. Its vacuum column $q=Se_0$ is given by the dimensions in Theorem~\ref{thm:perfectexceptionalcenter}, and $q'=Se_Q$ is its entrywise quadratic conjugate. These identities, and the vacuum congruence identities below, are finite identities in $\Q(\xi)$ checked by \certfile{modular_datum.py}.
 
 Choose a labeling of $\mathcal M$ matching the given pairs. The tensor unit is the unique label of dimension one. The vacuum column of $\mathcal M$ equals the listed column $q$, since $q_j=d_j/(\sum_k d_k^2)^{1/2}$ for $d_j=\FPdim L_j$. Write $S'$ for the positive normalized matrix of $\mathcal M$, $\mathsf C'$ for its duality permutation, and $E_+,E_-$ for the eigenspaces of the displayed permutation $\mathsf C$. Its seventeen singletons and six pairs give dimensions $23$ and $6$. The multiplicative central charge $q_0^{-1}\sum_jq_j^2\theta_j$ is one, since Theorem~\ref{thm:r8-realization} supplies a unitary categorification and Theorem~\ref{thm:perfectexceptionalcenter} gives these dimensions and twists for its Drinfeld center. Thus $S',T$ give a linear modular representation of level $60=\mathrm{ord}(T)$ by \cite[(1.7) and Theorem~II(i)]{DLNG}. An automorphism negating $\sqrt5$ sends $q$ to $q'$. By signed Galois symmetry and the square-power rule for twists \cite[Theorem~II(ii)--(iii)]{DLNG}, the vacuum goes to a twist-one label. The positive coordinate $q'_0$ fixes the sign and identifies that label uniquely as $Q$. Thus $S'e_Q=q'$.
 
@@ -1520,7 +1532,7 @@ Thus $W$ contains $e_0,e_Q,e_B,e_Y$. The other three coordinates are $C,9,10$. O
 \[
  h=e_9+e_{10}-e_C ,
 \]
-since the two vacuum entries at $9,10$ sum to $q_C=1/5$. The vector $h$ is also orthogonal to all the generators of $W$. Thus $W=E_+\cap h^\perp$. For the printed matrix $Sh=h$. Indeed the entries at $C,9,10$ give $h^{\mathsf t}Sh=3=\|h\|^2$, and $S$ preserves the norm. Since $Th=h$, the space $W$ is invariant under both $S$ and $T$.
+since the two vacuum entries at $9,10$ sum to $q_C=1/5$. The vector $h$ is also orthogonal to all the generators of $W$. Thus $W=E_+\cap h^\perp$, as also checked by \ranksevenfile{certificates/even_rank.py\#L144}{reduction modulo $61$}. For the printed matrix $Sh=h$. Indeed the entries at $C,9,10$ give $h^{\mathsf t}Sh=3=\|h\|^2$, and $S$ preserves the norm. Since $Th=h$, the space $W$ is invariant under both $S$ and $T$.
 
 For $u,v\in U$ the symmetric bilinear form of either matrix on $W$ is determined by the known images on $U$. Indeed,
 \[
@@ -1557,7 +1569,7 @@ It remains to identify the basis on each plane. With fifth parts ordered $\zeta,
 After dividing each difference vector by $\sqrt2$, the two orthonormal $T_5$-eigenbases differ by diagonal phases. Since the matrix in each basis is symmetric and the off-diagonal entries are nonzero, their phase ratio is $\pm1$. Exchanging the labels in one dual pair effects that sign change and fixes $E_+$. In the appendix order $\zeta^{-1},\zeta$, subtracting the columns of the two members of each pair gives the printed block $\frac1{30}\left(\begin{smallmatrix}v&u\\u&-v\end{smallmatrix}\right)$ on each plane, with $u,v$ as in Appendix~\ref{app:rank29-matrix}. This is the displayed matrix in reverse order. Thus the allowed exchanges give a simultaneous relabeling.
 \end{proof}
 
-An independent consistency test of the resulting matrix works over $\mathbb Z[\xi]$ with $A=60S$. For every unit $n$ modulo $60$ it recovers the signed permutation directly from the rows of $\sigma_n(A)$, checks the induced $n^2$-power action on all twists, and verifies $ST^nS=T^{-a}SG_nT^{-a}$ on all $29$ basis vectors for $a=n^{-1}\bmod 60$. It also verifies $A^2=3600\mathsf C$, $ATA=60T^{-1}AT^{-1}$, the $4495$ unordered three-point dimensions
+The \ranksevenfile{certificates/modular_datum.py\#L179}{consistency test} of the resulting matrix works over $\mathbb Z[\xi]$ with $A=60S$. For every unit $n$ modulo $60$ it recovers the signed permutation directly from the rows of $\sigma_n(A)$, checks the induced $n^2$-power action on all twists, and verifies $ST^nS=T^{-a}SG_nT^{-a}$ on all $29$ basis vectors for $a=n^{-1}\bmod 60$. It also verifies $A^2=3600\mathsf C$, $ATA=60T^{-1}AT^{-1}$, the $4495$ unordered three-point dimensions
 $60^{-3}\sum_l A_{il}A_{jl}A_{kl}/q_l$, the balancing equation with $i^*$ in the first tensor factor, all $29$ second indicators, and the Vafa congruences for four-point spaces. The restriction multiplicities in Theorem~\ref{thm:perfectexceptionalcenter} preserve every resulting Verlinde product in the seven-dimensional target ring.
 
 For the fields of matrix entries, Appendix~\ref{app:rank29-matrix} gives a direct description. The matrix $S$ generates $\Q(\zeta_{20})$: its entries recover $i$, $\sqrt5$ and $\zeta_5-\zeta_5^{-1}$, and $\zeta_5+\zeta_5^{-1}=(\sqrt5-1)/2$. Conversely all the entries lie in that field. The twists contain primitive third, fourth and fifth roots, so $\Q(T)=\Q(S,T)=\Q(\zeta_{60})$.
@@ -1573,14 +1585,14 @@ has the matrices in Appendix~\ref{app:rank29-matrix}, up to a simultaneous permu
 \end{theorem}
 
 \begin{proof}
-Tang's tube calculation for $\mathcal H$ gives the dimensions and twists of its $29$ central simples in \cite[Appendix~B.3, computational supplement]{Tang}, file \path{computations/a3_exact_primitives_29.json} under \path{source_package/fourier_s}. The following permutation $j\mapsto\pi(j)$ matches the dimension and twist of appendix label $j$ to those of Tang's zero-based tube label $\pi(j)$. In order $j=0,\ldots,28$ it is
+Tang's \href{\tangarchive}{tube data} for $\mathcal H$ give the dimensions and twists of its $29$ central simples \cite[Appendix~B.3]{Tang}, in \nolinkurl{computations/a3_exact_primitives_29.json} under \nolinkurl{source_package/fourier_s}. The following permutation $j\mapsto\pi(j)$ matches the dimension and twist of appendix label $j$ to those of Tang's zero-based tube label $\pi(j)$. In order $j=0,\ldots,28$ it is
 \[
 \begin{gathered}
  0,27,25,28,26,5,11,4,10,3,18,1,19,2,20,\\
  12,17,13,16,23,24,8,15,22,6,7,21,9,14 .
 \end{gathered}
 \]
-In this order the arrays \path{dimension_coefficients} and \path{twist_exponents_mod60} give $Dq_j$ and the exponent of $\theta_j$ in base $\xi$, respectively. For example, the first three dimensions are $1$, $161+72\sqrt5$ and $135+60\sqrt5$, all with twist one. The equality of these $29$ pairs is an exact comparison in $\Q(\xi)$. The unitary realization of $\mathcal H$ in \cite[Proposition~6.5]{HL} gives its center the positive spherical structure, so Theorem~\ref{cor:oddextension} proves the result.
+In this order the arrays \nolinkurl{dimension_coefficients} and \nolinkurl{twist_exponents_mod60} give $Dq_j$ and the exponent of $\theta_j$ in base $\xi$, respectively. For example, the first three dimensions are $1$, $161+72\sqrt5$ and $135+60\sqrt5$, all with twist one. The equality of these $29$ pairs is an exact comparison in $\Q(\xi)$. The unitary realization of $\mathcal H$ in \cite[Proposition~6.5]{HL} gives its center the positive spherical structure, so Theorem~\ref{cor:oddextension} proves the result.
 \end{proof}
 
 There is also a comparison using Tang's printed rank-$74$ matrix $F$ for the center of $\mathcal H\rtimes C_2$, where $C_2$ exchanges the endpoints of $A_3$ \cite[Proposition~8.3, \S7.4 and Appendix~A]{Tang}. The matrix is real and $F^2=1$, so all its labels are self-dual. Label $9$ is the unit and $b=29$ is the only other invertible. Thus $1,b$ generate the canonical $\operatorname{Rep}(C_2)$. The extension is faithfully graded with neutral component $\mathcal H$, so \cite[Corollary~3.7]{GNN} identifies $\mathcal Z(\mathcal H)$ with the de-equivariantization of the centralizer of $b$.
@@ -1589,7 +1601,7 @@ In the centralizer, tensoring by $b$ has $17$ two-element orbits and fixes the s
 \begin{equation}\label{eq:orbitfourier}
  \sum_{x\in L_O} S_{xy}=|P| F_{O,P}.
 \end{equation}
-For the unit orbit $O_0=\{9,29\}$ this gives $q_y=|P|F_{O_0,P}$, and the local twist of $y$ is the common twist on $P$. This recovers the same pairs directly from the printed matrix. The certificates verify all $23^2$ orbit sums, and also compare the $841$ entries of $60S$, all twists and duals under $\pi$ with Tang's supplementary rank-$29$ matrix in \path{computations/a3_modular_exact_reconstruction.json}.
+For the unit orbit $O_0=\{9,29\}$ this gives $q_y=|P|F_{O_0,P}$, and the local twist of $y$ is the common twist on $P$. This recovers the same pairs directly from the printed matrix. The \ranksevenfile{certificates/tang_comparison.py}{comparison program} verifies all $23^2$ \ranksevenfile{certificates/h4_orbits.json}{orbit sums}, and compares all $841$ entries of $60S$, twists and duals under $\pi$ with Tang's data in \href{\tangarchive}{the same archive}, file \nolinkurl{computations/a3_modular_exact_reconstruction.json}.
 
 By \cite[Propositions~7.1--7.2]{HL}, every fusion subcategory of $\mathcal H$ is the standard parabolic category for a subset of the three Coxeter generators. Their ranks are the corresponding subgroup orders $1,2,4,6,24$, so the rank-seven even part of our subfactor cannot occur as a fusion subcategory of $\mathcal H$. Whether these two fusion categories are categorically
 Morita equivalent remains open here.
@@ -1680,7 +1692,7 @@ N_6=\begin{pmatrix}
 % END EXCEPTIONAL FUSION MATRICES
 Frobenius reciprocity gives $N_{i^*}=N_i^{\mathsf t}$ \cite[Proposition~3.1.6]{EGNO}. Here $N_4=N_3^{\mathsf t}$ and the other four displayed matrices are symmetric.
 
-Formula~\eqref{eq:terminal-fusion-products} recovers the matrices from the three scalar characters and the explicit two-dimensional representation.
+Formula~\eqref{eq:terminal-fusion-products} recovers the matrices from the three scalar characters and the explicit two-dimensional representation. The program \certfile{ring_tables.py} implements the recovery, and the \ranksevenfile{replay.py}{replay} compares every printed coefficient and dimension with the exact data.
 \clearpage
 % BEGIN GENERATED MODULAR TABLE
 \section{The modular matrices}\label{app:rank29-matrix}
@@ -1745,19 +1757,32 @@ j&13&14&15&16&17&18&19&20&21&23&25&27\\ \hline
 \]
 \endgroup
 % END GENERATED MODULAR TABLE
+\smallskip
+\noindent The tables are produced by \certfile{render_table.py} from the
+\ranksevenfile{certificates/modular_datum.json}{exact modular datum}.
 \clearpage
 \section*{Data availability}
 \addcontentsline{toc}{section}{Data availability}
-The accompanying archive contains the three fusion tensors, the subfactor
-connection, the complete rank-$29$ modular datum and the orbit sums used
-in the comparison with Tang. The verification record in
-\path{certificates/VERIFICATION.md} lists the inputs and the identities checked. Run \texttt{python3 replay.py} from the root of the archive. The option \texttt{--raw} also checks flat transport in the full path basis. Software requirements are in the README.
+The \href{\classificationrepo/tree/main/\ranksevenpath}{manuscript and
+reproducibility package are on GitHub}. The data for this paper are pinned to
+a specific revision. They include the
+\ranksevenfile{certificates/fusion_rings.json}{three fusion tensors},
+\ranksevenfile{certificates/connection57.json}{the subfactor connection},
+\ranksevenfile{certificates/modular_datum.json}{the rank-$29$ modular datum}
+and \ranksevenfile{certificates/h4_orbits.json}{the Fourier orbit sums}.
+
+The \ranksevenfile{certificates/VERIFICATION.md}{verification record} lists the
+inputs and identities checked. Follow the
+\ranksevenfile{README.md}{installation and replay instructions} and run
+\ranksevenfile{replay.py}{\texttt{python3 replay.py}} from the package
+directory. Add \ranksevenfile{certificates/path_check/README.md}{\texttt{--raw}}
+to check flat transport in the full path basis.
 
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
 \small
-\bibitem{ABDP} M.~A. Alekseyev, W. Bruns, J. Dong and S. Palcoux, Classifying integral Grothendieck rings up to rank 5 and beyond, \emph{Lett. Math. Phys.} 116 (2026), article 141. \href{https://doi.org/10.1007/s11005-026-02164-7}{DOI}, \href{https://arxiv.org/abs/2507.07023v2}{arXiv:2507.07023v2}, \href{https://arxiv.org/src/2507.07023v2/anc/appendices.pdf}{supplementary appendices}. Numbering follows v2.
+\bibitem{ABDP} M.~A. Alekseyev, W. Bruns, J. Dong and S. Palcoux, Classifying integral Grothendieck rings up to rank 5 and beyond, \emph{Lett. Math. Phys.} 116 (2026), article 141. \href{https://doi.org/10.1007/s11005-026-02164-7}{DOI}, \href{https://arxiv.org/abs/2507.07023v2}{arXiv:2507.07023v2}, \href{https://arxiv.org/src/2507.07023v2/anc/appendices.pdf}{supplementary appendices}, \href{\integralcensus}{rank-seven census tables} and \href{\integralrepo/tree/\integralcommit/IntegralPaper/Code}{code on GitHub}. Numbering follows v2.
 \bibitem{DLMF27} T.~M. Apostol, Functions of number theory, in \emph{NIST Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/27.10}{\S27.10, Periodic Number-Theoretic Functions}.
 \bibitem{AGPRigidity} T.~A. Azzouz, M. Ghosh and S. Palcoux, Local Ocneanu rigidity for separable algebra objects, \href{https://arxiv.org/abs/2609.10440v3}{arXiv:2609.10440v3} (2026).
 \bibitem{BantayTrace} P.~Bantay, On generalizations of Verlinde's formula, \emph{J. Geom. Phys.} 48 (2003), 44--51. \href{https://doi.org/10.1016/S0393-0440(03)00024-X}{DOI}, \href{https://arxiv.org/abs/hep-th/0007164}{arXiv:hep-th/0007164}.
@@ -1767,7 +1792,7 @@ in the comparison with Tang. The verification record in
 \bibitem{BurciuNatale} S.~Burciu and S.~Natale, Fusion rules of equivariantizations of fusion categories, \emph{J. Math. Phys.} 54 (2013), no.~1, 013511. \href{https://arxiv.org/abs/1206.6625}{arXiv:1206.6625}.
 \bibitem{Chabert} J.-L.~Chabert, What can we say about the P\'olya group of a bicyclic biquadratic number field?, \emph{Moroccan J. Algebra Geom. Appl.} 2 (2023), 70--82.
 \bibitem{DLNG} C.~Dong, X.~Lin and S.-H.~Ng, Congruence property in conformal field theory, \emph{Algebra Number Theory} 9 (2015), 2121--2166. \href{https://doi.org/10.2140/ant.2015.9.2121}{doi:10.2140/ant.2015.9.2121}.
-\bibitem{R4} J.~Dong, S.~Palcoux and A.~Plessis, Grothendieck rings of complex fusion categories: rank 4, \href{https://hexagonmath.org/2611.00645v2}{Hexagon 2611.00645v2} (2026).
+\bibitem{R4} J.~Dong, S.~Palcoux and A.~Plessis, Grothendieck rings of complex fusion categories: rank 4, \href{https://hexagonmath.org/2611.00645v2}{Hexagon 2611.00645v2} (2026). \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7/supplementary/README.md}{GitHub census and verification}.
 \bibitem{DongSchopieray} J.~Dong and A.~Schopieray, Near-integral fusion, \href{https://arxiv.org/abs/2407.15955v1}{arXiv:2407.15955v1} (2024).
 \bibitem{DGNOaction} V. Drinfeld, S. Gelaki, D. Nikshych and V. Ostrik, On braided fusion categories I, \emph{Selecta Math.} (N.S.) 16 (2010), 1--119, \href{https://arxiv.org/abs/0906.0620}{arXiv:0906.0620}.
 \bibitem{Eholzer} W.~Eholzer, On the classification of modular fusion algebras, \emph{Comm. Math. Phys.} 172 (1995), 623--659. \href{https://arxiv.org/abs/hep-th/9408160}{arXiv:hep-th/9408160}.
@@ -1799,14 +1824,14 @@ in the comparison with Tang. The verification record in
 \bibitem{Ostrik} V. Ostrik, Pivotal fusion categories of rank 3, with an appendix by D. Nikshych and V. Ostrik, \emph{Mosc. Math. J.} 15 (2015), 373--396.
 \bibitem{R2} S.~Palcoux, Grothendieck rings of complex fusion categories: rank 2, \href{https://hexagonmath.org/2611.00641v1}{Hexagon 2611.00641v1} (2026).
 \bibitem{R3} S.~Palcoux, Grothendieck rings of complex fusion categories: rank 3, \href{https://hexagonmath.org/2611.00642v1}{Hexagon 2611.00642v1} (2026).
-\bibitem{R5} S. Palcoux, Grothendieck rings of complex fusion categories: rank 5, \href{https://hexagonmath.org/2611.00986v2}{Hexagon 2611.00986v2} (2026).
-\bibitem{R6} S. Palcoux, Grothendieck rings of complex fusion categories: rank 6, \href{https://hexagonmath.org/2611.01078v2}{Hexagon 2611.01078v2} (2026).
+\bibitem{R5} S. Palcoux, Grothendieck rings of complex fusion categories: rank 5, \href{https://hexagonmath.org/2611.00986v2}{Hexagon 2611.00986v2} (2026). \href{\classificationrepo/blob/\certificatecommit/supplements/rank5/sharp/README.md}{GitHub census and verification}.
+\bibitem{R6} S. Palcoux, Grothendieck rings of complex fusion categories: rank 6, \href{https://hexagonmath.org/2611.01078v2}{Hexagon 2611.01078v2} (2026). \href{\classificationrepo/blob/\certificatecommit/supplements/rank6/merged/README.md}{GitHub census and verification}.
 \bibitem{Pazzis} C.~de Seguins Pazzis, The singular linear preservers of non-singular matrices, \emph{Linear Algebra Appl.} 433 (2010), 483--490. \href{https://doi.org/10.1016/j.laa.2010.03.021}{DOI}.
 \bibitem{PPJellyfish} D. Penneys and E. Peters, Calculating two-strand jellyfish relations, \emph{Pacific J. Math.} 277 (2015), 463--510. \href{https://doi.org/10.2140/pjm.2015.277.463}{DOI}.
 \bibitem{Schopieray} A. Schopieray, Categorification of integral group rings extended by one dimension, \emph{J. Lond. Math. Soc.} (2) 108 (2023), 1617--1641. \href{https://doi.org/10.1112/jlms.12789}{DOI}.
 \bibitem{Greedy} A.~Schopieray, Greedy fusion, \href{https://arxiv.org/abs/2607.13126v1}{arXiv:2607.13126v1} (2026).
 \bibitem{SerreReps} J.-P.~Serre, \emph{Linear Representations of Finite Groups}, Graduate Texts in Mathematics 42, Springer, 1977. \href{https://doi.org/10.1007/978-1-4684-9458-7}{DOI}.
-\bibitem{Tang} Q.~Tang, Lusztig's Fourier matrix conjecture for finite noncrystallographic Coxeter groups, \href{https://hexagonmath.org/2611.00362v1}{Hexagon 2611.00362v1} (2026).
+\bibitem{Tang} Q.~Tang, Lusztig's Fourier matrix conjecture for finite noncrystallographic Coxeter groups, \href{https://hexagonmath.org/2611.00362v1}{Hexagon 2611.00362v1} (2026). \href{\tangarchive}{GitHub computational archive}.
 \bibitem{Voight} J.~Voight, \emph{Quaternion Algebras}, Graduate Texts in Mathematics 288, Springer (2021). \href{https://doi.org/10.1007/978-3-030-56694-4}{DOI}.
 \bibitem{Washington} L.~C. Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Graduate Texts in Mathematics 83, Springer (1997). \href{https://doi.org/10.1007/978-1-4612-1934-7}{DOI}.
 \end{thebibliography}
