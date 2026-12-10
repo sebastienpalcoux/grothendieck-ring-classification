@@ -1,0 +1,1821 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,pict2e}
+\usepackage[margin=29mm,top=26mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{253F54}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\FPdim}{FPdim}\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Rep}{Rep}
+\renewcommand{\Vec}{\operatorname{Vec}}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\hypersetup{pdftitle={Noncommutative Grothendieck rings of complex fusion categories: rank 7},pdfauthor={Sébastien Palcoux}}
+\title{Noncommutative Grothendieck rings of\\ complex fusion categories: rank 7}
+\author{S\'ebastien Palcoux\\[.6em]
+  \parbox{.91\textwidth}{\centering\small\itshape
+    GPT-6.2 Astra assisted with the research and preparation of this manuscript.
+    Complete human verification is pending.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We classify the noncommutative Grothendieck rings of rank-seven complex fusion categories up to based-ring isomorphism. In addition to the two known integral rings of dimensions $24$ and $60$, there is a unique nonintegral ring. Its Frobenius--Perron dimension is $540+240\sqrt5$. We construct a finite-depth subfactor of index $(7+3\sqrt5)/2$ whose two even parts have this Grothendieck ring. Every categorification of the ring has a pseudo-unitary Galois conjugate. The Drinfeld center of any pseudo-unitary categorification has the same modular data as the center of the Fibonacci Hecke category of type $A_3$. This center has rank $29$ and twist order $60$. Its modular data are characterized among pseudo-unitary modular categories by the multiset of pairs $(\FPdim X,\theta_X)$ over its simple objects $X$.
+\end{abstract}
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\clearpage
+\section{Introduction}
+We classify the fusion rules of complex fusion categories with seven simple objects and noncommutative Grothendieck ring. The two integral rings were classified by Alekseyev, Bruns, Dong and Palcoux \cite[Theorem~1.6 and Proposition~9.8]{ABDP}. We show that there is exactly one further ring and construct a unitary categorification of it. This extends the low-rank classification of \cite{R2,R3,R4,R5,R6} to the noncommutative case in rank seven.
+
+Write $X_0=1$ for the unit and $N_{ij}^k$ for the multiplicity of $X_k$ in $X_i\otimes X_j$. By a based-ring isomorphism we mean a unital ring isomorphism that sends the distinguished basis bijectively to the distinguished basis. Put $d_i=\FPdim(X_i)$ and $D=\sum_i d_i^2$.
+
+\begin{theorem}\label{thm:main}
+Up to based-ring isomorphism, the noncommutative Grothendieck rings of complex fusion categories of rank seven are the following three. Here $G$ is the group of invertible simples and $m=\max_{i,j,k}N_{ij}^k$.
+\[
+\begin{array}{@{}lccc@{}}
+\toprule
+\text{Realization}&D&G&m\\
+\midrule
+\operatorname{Rep}(H)\text{ (Izumi--Kosaki)}&24&C_3&2\\
+\mathcal C(A_5,1,A_4,1)&60&C_3&2\\
+\text{principal even category of Theorem~\ref{thm:r8-realization}}
+       &540+240\sqrt5&1&19\\
+\bottomrule
+\end{array}
+\]
+Each ring admits a unitary realization. Every complex categorification of either integral ring is pseudo-unitary, and every complex categorification of the third has a pseudo-unitary Galois conjugate.
+\end{theorem}
+
+\smallskip\noindent\emph{The two integral rings.}
+In the first row $H$ is the Kac algebra of Izumi and Kosaki \cite[Theorem~14.40(VI)]{IK}. The second category consists of bimodules over $\C[A_4]$ in $\Vec_{A_5}$ with trivial cocycles. The two tables in \cite[Supplement, \S C.2(1),(3)]{ABDP} have the following common presentation. Write $G=\langle g\mid g^3=1\rangle$. Left multiplication by $g$ fixes $z$ and cycles $u_0,u_1,u_2$. All four noninvertible simples are self-dual. With indices modulo three, put $A=1+g+g^2$ and $U=u_0+u_1+u_2$. The rules are
+\[
+\begin{gathered}
+gz=zg=z,\qquad gu_i=u_{i+1},\qquad u_i g=u_{i-1},\\
+u_i u_j=g^{i-j}+aU+z,\qquad zu_i=u_i z=U,\qquad z^2=A+2z .
+\end{gathered}
+\]
+In both tables $d_z=3$. In dimension $24$ one has $a=0$ and $d_{u_i}=2$. In dimension $60$ one has $a=1$ and $d_{u_i}=4$.
+
+\smallskip\noindent\emph{The exceptional ring.}
+All seven dimensions can be read from the subfactor index $\iota=(7+3\sqrt5)/2$. For simples $X_0,\ldots,X_6$ in nondecreasing order of dimension, the Perron character $d$ and the rational character $\lambda$ are
+\[
+\begin{array}{c|rrrrrrr}
+i&0&1&2&3&4&5&6\\\midrule
+d_i&1&\iota-1&\iota-1&\iota&\iota&2\iota-1&4\iota\\
+\lambda_i&1&0&0&1&1&1&-1
+\end{array}
+\]
+The third linear character is the quadratic conjugate of $d$. The two smallest nonunit simples $X_1,X_2$ generate the ring. Their products in opposite orders are $X_1X_2=X_4+X_6$ and $X_2X_1=X_3+X_6$. Duality interchanges $X_3$ and $X_4$ and fixes the other five simples. Corollary~\ref{cor:exceptionalgenerators} gives the products by the generators. Appendix~\ref{app:exceptional-fusion} gives all six nonidentity fusion matrices, including the largest coefficient $N_{66}^6=19$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{thm:duals} gives three real linear characters and exactly one pair of distinct duals. Theorem~\ref{thm:threechars} then determines the multiplication up to reversal. It therefore suffices to find the possible character rows and to realize the resulting rings.
+
+For rational $D$, Proposition~\ref{prop:strictnc} gives the two integral rings. For irrational $D$, the same proposition gives trivial universal grading, and Section~\ref{sec:nontriv} excludes every nonidentity invertible. Theorem~\ref{thm:allncdescent} supplies a pseudo-unitary Galois conjugate, so central induction and Frobenius--Schur indicators apply with positive dimensions. They leave exactly one possible triple of character rows (Theorem~\ref{thm:perfectone}).
+
+Every categorification of an integral ring is pseudo-unitary by \cite[Proposition~8.24]{ENO}. The model of dimension $24$ is unitary because $H$ is a Kac algebra. The group-theoretical model of dimension $60$ is unitarizable by \cite[Theorem~5.20]{GHR}. For the remaining ring, Theorem~\ref{thm:r8-realization} constructs a flat connection and identifies the multiplication in its even parts. The three values of $D$ distinguish the rings, and their multiplication tables give the maxima in the last column.
+\end{proof}
+
+\smallskip\noindent\emph{The center.}
+For every complex categorification of the exceptional ring, the Drinfeld center has rank $29$, with seventeen self-dual simples and six pairs of distinct duals (Section~\ref{sec:centralrestrictions}). For a pseudo-unitary categorification, Theorem~\ref{thm:exceptionalmodularunique} gives the normalized matrices $S,T$ in Appendix~\ref{app:rank29-matrix}. The multiset of pairs $(\FPdim Z,\theta_Z)$ for its central simples already determines these matrices, up to simultaneous relabeling, among all pseudo-unitary modular categories (Theorem~\ref{cor:oddextension}). Let $\mathcal H$ be the rank-$24$ Fibonacci Hecke category of type $A_3$ \cite[Theorem~1.3(iv)]{HL}. Its center is obtained by condensing the canonical order-two boson in $\mathcal Z(\mathcal H\rtimes C_2)$ \cite[Corollary~3.7]{GNN}. Using Tang's modular data, Theorem~\ref{thm:heckecentermatch} identifies the matrices of $\mathcal Z(\mathcal H)$ with those of the exceptional center. Whether $\mathcal H$ and the rank-seven principal even category are Morita equivalent remains open.
+\section{The real algebra and its dimension characters}\label{sec:duality}
+Let $R=K_0(\cC)$ for a fusion category over $\C$, and write $R_k=R\otimes_\Z k$. We use $d_X$ and $D$ for the simple and global Frobenius--Perron dimensions, as in the introduction. The basis of $R$ consists of the isomorphism classes of simple objects. We call a finite-rank unital based ring with simple unit a \emph{fusion ring}, and one realized by a complex fusion category a \emph{Grothendieck ring}.
+
+Let $*$ denote duality and $\tau$ the coefficient of the unit. The simple basis is orthonormal for $\langle x,y\rangle=\tau(x^*y)$ on $R_\R$. The based-ring algebra $R_\C$ is semisimple. For an irreducible representation $V$ write $n_V=\dim V$ and normalize its formal codegree $f_V$ by
+\[
+   \tau=\sum_V f_V^{-1}\operatorname{Tr}_V,\qquad
+   \sum_V n_V/f_V=1 .
+\]
+These are the trace normalization and reciprocal identity of
+\cite[\S2.2]{OstrikD} and \cite[Proposition~2.10]{Ostrik}.
+The $f_V$ are totally positive algebraic integers, and $f_V/\sigma(f_V)$ is an algebraic unit for every Galois automorphism $\sigma$
+by \cite[Remark~2.12]{Ostrik} and \cite[Theorem~1.2 and Lemma~2.7]{OstrikD}.
+By \cite[Lemma~2.3 and Example~2.4]{OstrikD}, distinct real scalar characters fixed by duality are orthogonal and each has squared norm its codegree. This applies to every conjugate of $d$ because duality preserves $d$ \cite[Proposition~3.3.9]{EGNO}, and the real numbers $d_X$ lie in a common cyclotomic field \cite[Corollary~8.54]{ENO}, whose Galois group commutes with complex conjugation.
+
+\begin{proposition}\label{thm:duals}
+Let $R$ be a noncommutative Grothendieck ring of rank seven.
+There is precisely one pair $u,u^*$ of distinct dual basis elements, and
+\[
+        (R_\R,*)\simeq \R^3\oplus(M_2(\R),{}^{\mathsf T}).
+\]
+In particular the field generated by the $d_X$ has degree at most three.
+\end{proposition}
+\begin{proof}
+By \cite[Lemma~9.4]{ABDP}, $R_\C\simeq\C^3\oplus M_2(\C)$. All conjugates of $d$ occur among the three scalar characters, proving the degree bound.
+
+For integral $R$, the two Grothendieck rings in \cite[Theorem~1.6 and Proposition~9.8]{ABDP} each have exactly one dual pair. Otherwise two distinct conjugates $d,d'$ are real, and complex conjugation must also fix the third scalar character. To apply Herman's count, use the positive degree map $d$ and the rescaled basis $\{d_X X\}_X$. The coefficient of $1$ in $(d_X X)(d_X X^*)$ is $d_X^2=d(d_X X)$, as required by the standard normalization, and rescaling preserves duality. The three real scalar characters each contribute $1$ to the trace of duality, and the unique degree-two character is real-valued and contributes $2$ or $-2$ \cite[Lemma~2(i) and \S4, first paragraph]{Herman}. Thus there are either five self-dual basis elements or one. In the latter case orthogonality gives $1+2\sum_X d_X d'_X=0$, with one $X$ from each of the three dual pairs, which would make $-1/2$ an algebraic integer. Thus in both cases there are five self-dual elements. By \cite[Lemma~2(iii) and the final paragraph of \S2]{Herman} all the irreducibles are realizable over $\R$ and the matrix representation can be chosen to carry duality to transpose.
+\end{proof}
+
+\begin{proposition}\label{prop:strictnc}
+Let $R$ be a noncommutative Grothendieck ring of rank seven. If $D$ is rational, the only possibilities are
+the integral rings of dimensions $24$ and $60$. Each has three invertibles.
+If $D$ is irrational, the universal grading is trivial.
+\end{proposition}
+\begin{proof}
+Write $U$ for a group grading the category faithfully and $|X|\in U$ for the degree of a simple $X$. Each linear character $\xi$ of $U$ twists a scalar character
+$\sigma(d)$ to the scalar row $X\mapsto\xi(|X|)\sigma(d_X)$.
+For fixed $\sigma$ these rows are distinct, since every $d_X$ has
+nonzero conjugates and all components occur. The formal codegree of each twisted row is
+$\sigma(D)$, since the two factors $\xi(|X|)$ and $\xi(|X^*|)$ cancel. Choose one $\sigma$ for each distinct conjugate of $D$. Distinct codegrees give disjoint sets of rows, so
+\[
+       |U_{\rm ab}|\,[\Q(D):\Q]\le3.
+\]
+Faithfulness implies $|U|\le7$, and each nontrivial group of order
+at most seven has a nontrivial abelianization. This proves the
+irrational assertion.
+
+If $D$ is rational, it is an integer. Suppose some $d_X$ is
+irrational. The faithful dimension grading has nontrivial elementary
+abelian $2$-group by \cite[Theorem~3.10]{GN}. The same bound makes
+it $C_2$. The nontrivial sign acts on $R_\C$ with the integral
+neutral component as fixed algebra. On the three scalar factors this automorphism interchanges the Perron character with its sign twist and fixes the remaining character. Its trace on the scalar part is one. On $M_2(\C)$ it is conjugation by a matrix whose square is scalar \cite[Example~7.7.5]{Voight}. The action is either trivial, of trace four, or conjugate to conjugation by $\operatorname{diag}(1,-1)$, of trace zero. On the simple basis the same trace is the neutral rank minus the exterior rank. The two ranks thus sum to seven and differ by five or one, giving $(6,1)$ or $(4,3)$.
+
+At neutral rank six, the neutral ring $S$ has corank one. By \cite[\S3.1, (4)--(5) and Example~3.1]{DongSchopieray}, $R$ has the near-integral rules $R(S,\kappa)$ and $S$ is noncommutative. The grading gives $\kappa=0$ since the square of the exterior simple is neutral. By \cite[Theorem~1.6]{ABDP}, $S=\Z[S_3]$. This would be a Tambara--Yamagami category over $S_3$, whereas the group must be abelian \cite[Example~4.10.5]{EGNO}.
+At neutral rank four, the neutral component has Frobenius--Perron dimension $N=4,10$ or $12$ by
+\cite[Theorem~1.1]{ABDP}. The three exterior dimensions are
+$a\sqrt{s},b\sqrt{s},c\sqrt{s}$ with positive integers $a,b,c$
+and a common squarefree $s>1$. The two components have equal Frobenius--Perron dimension by \cite[Proposition~8.20]{ENO}, so $N=s(a^2+b^2+c^2)$. Since $s\ge2$, the sum of the three squares is at most six, hence is $3$ or $6$. Among these three choices of $N$, only $12=2(1+1+4)$ gives a squarefree $s>1$. The neutral category of dimension $12$ has type $(1,1,1,3)$. Its group of invertibles has order three, so its action on the two objects of dimension $\sqrt2$ is trivial. For either such object $X$, reciprocity would put all three invertibles in $XX^*$, of dimension two. The integral assertion now follows
+from \cite[Theorem~1.6]{ABDP}.
+\end{proof}
+
+\subsection{Reconstructing multiplication}
+Write $b_0=1,b_1,\ldots,b_6$ for the distinguished basis, $i\mapsto i^*$ for duality, and $\tau$ for the coefficient of $1$. We identify $b_i$ with the standard coordinate vectors of $\mathbb R^7$ using $\langle v,w\rangle=\tau(v^*w)$. Proposition~\ref{thm:duals} places the unique skew direction in the matrix factor.
+
+\begin{theorem}[Three-character reconstruction]\label{thm:threechars}
+Let $R$ be a noncommutative Grothendieck ring of rank seven. Its three labelled real linear characters and its duality involution determine the fusion table up to reversal of multiplication. In particular, they determine the based isomorphism class of $R$. Write $v_h=(\chi_h(b_i))_i$ and $f_h=\|v_h\|^2$. Put
+\[
+e=b_0-\sum_{h=1}^3v_h/f_h,\qquad
+t=1-\sum_{h=1}^3f_h^{-1},\qquad
+W=\langle v_1,v_2,v_3,e\rangle^\perp .
+\]
+Order the unique dual pair $u,u^*$ and set $r=(u-u^*)/\sqrt2$. Choose an orthonormal basis $p,q$ of the fixed plane in $W$. With subscripts denoting coordinates, put
+\[
+ M_i=\frac{e_i}{t}I+
+ \frac1{\sqrt t}\begin{pmatrix}p_i&q_i+r_i\\q_i-r_i&-p_i\end{pmatrix}.
+\]
+For each such choice the following formula gives the coefficients of one of the two multiplications. Interchanging $i$ and $j$ gives the other.
+\begin{equation}\label{eq:matrixreconstruction}
+ N_{ij}^{k}=\sum_{h=1}^3\frac{(v_h)_i(v_h)_j(v_h)_{k^*}}{f_h}
+         +\frac{t}{2}\operatorname{Tr}(M_iM_jM_{k^*}).
+\end{equation}
+Conversely, start with an involution on seven labels fixing the unit label and exchanging exactly one pair, and three mutually orthogonal real rows fixed by that involution, each with unit coordinate $1$, including a strictly positive row, and with $t>0$. The output defines a fusion ring exactly when all its entries are nonnegative integers.
+\end{theorem}
+
+\begin{proof}
+By \cite[Lemma~2.3]{OstrikD}, $v_h/f_h$ is the primitive idempotent for $\chi_h$. Thus $e$ is the identity of the matrix factor. Since $\tau(e)=\|e\|^2=t$, the trace on that factor is $(t/2)\operatorname{Tr}$.
+
+Next choose coordinates on the matrix factor. The identity $I$ has squared norm $t$. The matrices
+\[
+ H=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ L=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\]
+are orthogonal to $I$ and to one another, also of squared norm $t$. The first two span the symmetric traceless plane, and the last spans the skew line. Here the inner product on the matrix factor is $(t/2)\operatorname{Tr}(A^{\mathsf T}B)$. Sending $e,p,q,r$ to $I,H/\sqrt t,L/\sqrt t,J/\sqrt t$ gives the displayed matrix $M_i$ for each basis vector $b_i$ and $M_{i^*}=M_i^{\mathsf T}$.
+
+Compose this coordinate map with the inverse of a real $*$-algebra identification of the matrix factor. The resulting map $\Phi$ on $M_2(\R)$ fixes $I$, commutes with transpose and preserves the trace inner product. Pairing $A$ with $I$ and with $A^{\mathsf T}$ shows that $\Phi$ preserves $\operatorname{Tr}(A)$ and $\operatorname{Tr}(A^2)$, hence also $2\det A=\operatorname{Tr}(A)^2-\operatorname{Tr}(A^2)$. By \cite[Theorem~1(i)]{Pazzis}, $\Phi$ is $A\mapsto PAQ$ or $A\mapsto PA^{\mathsf T}Q$. Since $\Phi(I)=I$, $Q=P^{-1}$, giving respectively multiplication or its opposite. Replacing $q$ by $-q$ interchanges the two, since it composes the coordinate map with $A\mapsto HA^{\mathsf T}H$. Taking the trace of $b_i b_j b_{k^*}$ gives \eqref{eq:matrixreconstruction}. Duality $b_i\mapsto b_{i^*}$ identifies the table with its opposite.
+
+Conversely, the prescribed rows and involution give the same orthogonal decomposition of $\R^7$. The coordinate map to $\R^3\oplus M_2(\R)$ is an isometry for the trace pairing and intertwines the involutions. Since $e_0=t$ and $p_0=q_0=r_0=0$, it carries the unit label to $(1,1,1,I)$. Pull back the associative matrix and scalar multiplication. Its invariant trace gives $N_{ij}^0=\delta_{j,i^*}$ and both reciprocity identities $N_{ij}^k=N_{i^*k}^j=N_{kj^*}^{i}$. Nonnegative integral coefficients therefore give a fusion ring. The scalar factors recover the prescribed characters, and its strictly positive character is the Frobenius--Perron character by \cite[Proposition~3.3.6(3)]{EGNO}.
+\end{proof}
+\section{Sphericalization and the Perron field}\label{sec:sixdescentrational}
+
+\paragraph{The ordinary and signed quotients.}
+Let $\mathcal S$ be the sphericalization of $\cC$ with sign object $\varepsilon$. For each simple $X$, choose the lift $\widetilde X$ of positive spherical dimension $x_X$. These lifts contain the unit and respect duality. Their dimensions satisfy $x_X\le d_X$ and $E=\dim\cC=\sum_X x_X^2$ \cite[Theorem~2.3, Remark~3.1 and Proposition~5.14]{ENO}\cite[\S2.2]{R6}.
+
+For $L=K_0(\mathcal S)$ use the ordinary and signed quotients
+\[
+ R=L/([\varepsilon]-1)\simeq K_0(\cC),\qquad T=L/([\varepsilon]+1).
+\]
+By \cite[\S5.1(a)--(b)]{Ostrik} and \cite[\S\S2.2--2.2.1]{R6}, $b_X=[\widetilde X]$ gives an orthonormal basis in each quotient for its unit-coefficient pairing. The ordinary coefficients add the two lift multiplicities and the signed coefficients subtract them. Thus $R/2R\simeq T/2T$. The dimension characters $d$ and $x$ have quotient codegrees $D$ and $E$. On the corresponding summands of $L_\C$, cut out by $(1\pm[\varepsilon])/2$, the trace of $L$ is half the quotient trace, so a quotient codegree $f_V$ becomes $2f_V$ in $L$.
+
+\paragraph{Central induction.}
+Let $F:\mathcal Z(\mathcal S)\to\mathcal S$ be the forgetful functor and $I$ its right adjoint. For either quotient, an irreducible module $V$ of degree $n_V$ indexes a simple summand $A_V$ of $I(1)$ with multiplicity $n_V$. The class of a forgotten central object $FY$ is central. Write $\chi_V(FY)$ for the scalar by which it acts on $V$. We use the normalized modular matrix with its first index dualized, as in Section~\ref{sec:rank29-data}, and label $A_V$ by the character $Y\mapsto\chi_V(FY)$. With $S_{1,1}=1/(2E)$, central induction \cite[Example~2.9 and Theorems~2.5 and~2.13]{Ostrik} gives
+\begin{equation}\label{eq:ncinduction}
+  2f_V S_{A_V,Y}=\chi_V(FY),\qquad
+  \dim A_V=E/f_V,\qquad \theta_{A_V}=1.
+\end{equation}
+Later we also work directly in the center of a positive spherical realization of $\cC$. There the same formula uses $f_V$ in place of $2f_V$, $D/f_V$ in place of $E/f_V$, and $S_{1,1}=1/D$.
+
+Write $[A:X]$ for the multiplicity of $X$ in $A$. By \cite[\S2.2.1, immediately before Lemma~2.1]{R6}, $[FA_U:1]=n_U$ and $[FA_U:\varepsilon]=0$, so the unit coefficient of $FA_U$ in either quotient $B$ is $n_U$. Evaluating it by the trace decomposition and using symmetry of $S$ gives
+\[
+ n_U=\sum_{V\in\Irr(B_\C)}\frac{n_V}{f_V}\chi_V(FA_U)
+    =2\sum_{V\in\Irr(B_\C)}n_VS_{A_U,A_V}.
+\]
+
+The canonical central lift $J$ of $\varepsilon$ has dimension and twist $-1$. For each simple $Y$ in the center put $\kappa_Y=S_{J,Y}/S_{1,Y}\in\{1,-1\}$. Equation~\eqref{eq:ncinduction} gives $\kappa_{A_V}=\chi_V([\varepsilon])$, hence the labels of $R$ lie in the $+1$ sector and those of $T$ in the $-1$ sector. We call these sectors ordinary and signed, respectively. The vacuum lies in the signed sector. The invertible-row and balancing identities (cf.~\cite[proof of Proposition~4.3]{R5}) give
+\[
+ S_{JA,Y}=\kappa_Y S_{A,Y},\qquad
+ \theta_{JY}=\kappa_Y\theta_Y .
+\]
+The labels $A_V$ have positive spherical dimension and their translates by $J$ have negative dimension. For an induction label $A$, the rows of $A$ and $JA$ are therefore distinct. Unitarity of the normalized $S$-matrix \cite[Proposition~2.12]{ENO} makes their inner product $\sum_Y\kappa_Y|S_{A,Y}|^2$ zero. Each sector consequently carries half the squared norm of the row.
+
+\paragraph{Descent to a pseudo-unitary conjugate.}
+Suppose henceforth that $R$ is noncommutative of rank seven and that $D$ is irrational. The universal grading is trivial by Proposition~\ref{prop:strictnc}. The ordinary and signed dimension rows both generate $K=\Q(D)$, and every codegree of either quotient lies in $K$ \cite[Lemmas~2.1 and 2.9]{R6}. This field is real and abelian by cyclotomicity \cite[Corollary~8.54]{ENO}. The quotient $\alpha=E/D$ is the dimension of $A_d$ by \eqref{eq:ncinduction}. It is a totally positive algebraic integer, and $x_X\le d_X$ gives $\alpha\le1$ at the chosen embedding.
+
+\begin{lemma}\label{lem:quadraticrationaldescent}
+Suppose the ordinary and signed dimension characters generate the same
+field $K=\Q(D)$, of degree two or three, and every signed formal
+codegree outside the dimension-character orbit is rational. Then
+$\cC$ has a pseudo-unitary Galois conjugate.
+\end{lemma}
+\begin{proof}
+Choose a number-field model and transport it along an embedding maximizing the categorical global dimension $E$ \cite[Theorem~2.30 and the paragraph following]{ENO}. The based ring, and thus its Perron dimension $D$, is unchanged by transport. In the sphericalization, reselecting the lifts of positive dimension changes some signed basis vectors by a sign. The signed dimension character is transported to a conjugate, so its orbit and the rationality of the complementary codegrees are preserved. Write $q=1/E$, $\alpha=E/D$, $s=\Tr_{K/\Q}(1/D)$ and $t=\Tr_{K/\Q}(q)$. Both $q$ and $\alpha$ are least at the chosen embedding, the latter by \cite[Lemma~2.1, (2.2)]{R6}. The rationality hypothesis gives, for every $g\in\operatorname{Gal}(K/\Q)$,
+\[
+ s\le t,\qquad \Tr_{K/\Q}(q\,g(\alpha))\ge s=\Tr_{K/\Q}(q\alpha)
+\]
+by \cite[Corollary~2.3]{R6}, which includes higher-dimensional modules with trace weight $n_V/f_V$.
+
+The group is cyclic of prime order two or three. If $q$ and $\alpha$ were both irrational, their minima would both be strict. The cyclic rearrangement lemma \cite[Lemma~3.3]{R6} would then give a $g$ for which the displayed trace is strictly smaller than $s$. Thus either $E$ or $\alpha$ is rational. In the first case $s\le t$ gives $E=D$ by the trace argument immediately following \cite[Corollary~2.3]{R6}. In the second case $\alpha$ is a positive integer at most one, so again $E=D$. This is pseudo-unitarity.
+\end{proof}
+
+\paragraph{Excluding a cubic Perron field.}
+In degree three the Perron orbit would occupy all three ordinary scalar factors. We first descend to a positive spherical realization and then evaluate the unit coefficient of the remaining induction label.
+\begin{proposition}\label{prop:cubicmatrixnonspherical}
+The Perron character of a noncommutative rank-seven Grothendieck
+ring has degree at most two.
+\end{proposition}
+\begin{proof}
+Suppose the Perron field has degree three. Proposition~\ref{prop:strictnc} gives irrational $D$ and trivial universal grading. The ordinary and signed dimension characters therefore generate the same cyclic cubic field $K=\Q(D)$. In the signed quotient the three conjugate dimension characters account for three of the seven dimensions of $T_\C$.
+
+We check the rationality hypothesis of Lemma~\ref{lem:quadraticrationaldescent}. If $T_\C$ is noncommutative, its remaining simple module has degree two. It is unique, hence its codegree is Galois fixed. Otherwise the remaining four modules are linear characters. The linear extension of duality on $T_\C$ has trace five in the signed basis, since it fixes five labels and exchanges the remaining pair. In the primitive idempotent basis it permutes the characters by $\chi\mapsto\chi\circ *$, so precisely five characters are fixed; compare \cite[proof of Lemma~3.15]{R6}. These include the three dimension characters, since every conjugate of the signed dimension row is duality-invariant. On the four complementary characters the involution therefore has two fixed points and one two-element orbit. Its action is defined over $\Q$, so Galois conjugation preserves each of those two sets of size two. Thus each complementary character has at most two Galois conjugates. Its codegree has degree at most two and lies in the cubic field $K$, hence is rational.
+
+Pass to the resulting pseudo-unitary conjugate, with its positive spherical structure. Let $V$ be the unique ordinary module of degree two, and put $B=A_V$ in $\mathcal Z(\cC)$. Its codegree $f$ is Galois fixed and hence an integer. Central induction and adjunction give
+\[
+            d(FB)=D/f,\qquad [FB:1]=2.
+\]
+Evaluate the second identity by the ordinary trace. For a conjugate Perron character $g\circ d$ the contribution is $g(d(FB))/g(D)=1/f$, since $f$ is rational. The three scalar characters together contribute $3/f$. The remaining contribution is the trace of the scalar $\chi_V(FB)$ on the two-dimensional module, divided by $f$. Thus
+\[
+        2=\frac{3+2\chi_V(FB)}{f},\qquad
+        \chi_V(FB)=f-\tfrac32 .
+\]
+But $\chi_V(FB)$ is an eigenvalue of the integral multiplication matrix of $[FB]$, so it is an algebraic integer. This excludes cubic degree.
+\end{proof}
+
+\begin{corollary}\label{cor:threefield}
+For a nonintegral noncommutative Grothendieck ring of rank seven, the Perron field is quadratic. Its Perron row, its unique integral character row and duality determine its multiplication up to reversal.
+\end{corollary}
+\begin{proof}
+There are exactly two conjugate Perron rows by Proposition~\ref{prop:cubicmatrixnonspherical}. They occupy two of the three scalar factors. The third character is Galois fixed. Its values are rational algebraic integers, since they are eigenvalues of the integral fusion matrices. Theorem~\ref{thm:threechars} now applies to these three rows.
+\end{proof}
+
+\paragraph{Estimates in the remaining quadratic field.}
+Let $a'$ denote the nontrivial conjugate of $a\in K$ and put $c=\operatorname{disc}(K)$, the conductor of its quadratic character by \cite[Theorem~3.11]{Washington}. The estimates on $D$ used below are
+\begin{equation}\label{eq:ncfourier}
+ \left|\frac1D-\frac1{D'}\right|^2\le
+ \begin{cases}
+   \gcd(c,2)/c &\text{for any complex categorification},\\
+   1/c &\text{in a positive spherical realization}.
+ \end{cases}
+\end{equation}
+Apply \cite[Lemma~2.17, (2.3)--(2.4)]{R6} to the nontrivial quadratic character. Its Fourier coefficient on $1/D$ is $P=1/D-1/D'$, and that on $1/E$ is $Q=1/E-1/E'$. The ordinary and signed dimension pairs give $|P|^2\le\gcd(c,2)/c$ and $|Q|^2\le\gcd(c,4)/c$, respectively. In a positive spherical realization $E=D$ and hence $P=Q$. The final inequality of the same lemma then reads $y+y^2\le2$ for $y=\sqrt c\,|P|$, giving $|P|^2\le1/c$.
+
+\begin{lemma}\label{lem:projectedorder}
+Let $A=d(R)\subseteq\mathcal O_K$ and let $v_X\in\Z^2$ be the coordinates of $d_X$ in an integral basis of $A$. Then
+\[
+ \frac{N_K(D)}{\operatorname{disc}(A)}
+   =\sum_{X<Y}\det(v_X,v_Y)^2\ge6.
+\]
+Here the sum ranges over all unordered pairs of distinct simples. In particular $N_K(D)\ge6c$. If $f$ is the codegree of the integral scalar character, then $N_K(D)/(cf)$ is a rational square and the squarefree part of $f$ divides $c$.
+\end{lemma}
+\begin{proof}
+Let $V$ be the matrix with columns $v_X$. Multiplying $V$ by the matrix of the two real embeddings gives the two conjugate dimension rows. They are orthogonal and their squared norms are $D$ and $D'$. Taking the determinant of their Gram matrix gives $DD'=\operatorname{disc}(A)\det(VV^{\mathsf T})$. Cauchy--Binet expands the latter determinant as the displayed sum. To bound it, choose two independent columns. Each of the remaining five is nonzero, hence linearly independent of at least one of the chosen columns. This gives at least six nonzero integral determinants. Finally $\operatorname{disc}(A)=[\mathcal O_K:A]^2c$.
+
+For the squareclass, decompose $R_\Q$ as $K\oplus\Q\oplus H$. The conjugate Perron characters give the factor $K$, the integral scalar character gives $\Q$, and the remaining ideal $H$ has real form $M_2(\R)$. The factors are pairwise orthogonal for $\langle x,y\rangle=\tau(x^*y)$. Duality fixes $K$ and $\Q$ pointwise. The trace form of the real character orbit on $K$ has determinant squareclass $c/N_K(D)$ by \cite[Lemma~13.1]{R5}. On $\Q$ the determinant is $1/f$.
+
+The center of $H$ is $\Q$, since after scalar extension it is the center of $M_2(\R)$. Hence the four-dimensional simple $\Q$-algebra $H$ is a quaternion algebra by \cite[Corollary~7.1.2]{Voight}. Its reduced-trace pairing $\operatorname{trd}(xy)$ has determinant equal to a negative rational square \cite[Example~15.2.10]{Voight}. On $H$, duality has determinant $-1$, since its skew subspace is one-dimensional, and $\tau$ is a rational multiple of the reduced trace. Therefore $\tau(x^*y)$ has square determinant on $H$, since the scalar rescales the determinant by a fourth power. The full based trace form has determinant one in the simple basis, so $c/(fN_K(D))$ is a rational square. Multiplying by $(N_K(D)/c)^2$ gives the asserted square $N_K(D)/(cf)$.
+
+The ideal $(D)$ is Galois-invariant because $D/D'$ is a unit. Away from ramified primes an invariant ideal is extended from $\Q$ \cite[proof of Proposition~2.1]{Chabert}, so its norm has even valuation there. The squareclass identity therefore implies that the squarefree part of $f$ divides $c$.
+\end{proof}
+\section{Rings with nontrivial invertible objects}\label{sec:nontriv}
+Suppose that the rank-seven Grothendieck ring is noncommutative, and
+write $G$ for the group of invertible basis elements. If $|G|=5$
+or $7$, the group is cyclic and contains at least two dual pairs,
+contrary to Proposition~\ref{thm:duals}. For $|G|=6$ there is just one noninvertible, so this is a near-group ring. Proposition~\ref{prop:strictnc} excludes the integral case. In the nonintegral case the group of a categorifiable near-group ring is abelian \cite[Note~3.5]{Schopieray}, and its fusion rules are commutative.
+The remaining nontrivial orders are two, three and four.
+
+\begin{proposition}\label{prop:fourcomm}
+A rank-seven Grothendieck ring with four invertibles is commutative.
+\end{proposition}
+\begin{proof}
+Suppose the ring is noncommutative. On the three noninvertibles write $L_g,R_g$ for multiplication by $g$ on either side and $J$ for duality. The image of $G$ in $S_3$ under the left action has order dividing both four and six, so $L_{g^{-1}}=L_g$. Duality gives $R_g=J L_{g^{-1}}J$. If $L_g$ is a transposition, then $R_g$ is a transposition commuting with it by associativity. Two commuting transpositions on three letters coincide. If $L_g$ is the identity, so is $R_g$. Thus $L_g=R_g$ on the noninvertibles as well as on the abelian group $G$.
+
+It follows that $\C[G]$ lies in the complex center. It equals the center because both have dimension four by Proposition~\ref{thm:duals}. The idempotent $e=\frac14\sum_{g\in G}g$ is primitive in this center. Since the Perron character takes $e$ to one, the corresponding simple ideal affords a linear character and must be one-dimensional. Yet for any noninvertible $X$, both $e$ and $eX$ are nonzero in the ideal and have disjoint basis supports. This contradiction proves the claim.
+\end{proof}
+\subsection{Three invertibles}
+\begin{theorem}\label{thm:threeinv}
+Every noncommutative fusion ring of rank seven with one dual pair and exactly three invertibles has the following presentation. Write $G=\langle g\rangle=C_3$, $A=\sum_i g^i$, and $U=\sum_i u_i$, with indices in $\mathbb Z/3$. The four noninvertibles are self-dual. One of them, $z$, is fixed on both sides by $g$. The remaining products are
+\begin{align*}
+ g u_i=u_{i+1},\quad u_i g=u_{i-1},\qquad
+ u_i u_j&=g^{i-j}+aU+bz,\\
+ z u_i=u_i z=bU+dz,\qquad z^2&=A+dU+cz .
+\end{align*}
+This presentation gives a bijection between based isomorphism classes in this sector and nonnegative integer quadruples $(a,b,c,d)$ with $b>0$ satisfying
+\begin{equation}\label{eq:threeinv}
+ 1+3ad+bc=3b^2+d^2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The dual pair is $g,g^{-1}$, so all four noninvertibles are self-dual. On them duality identifies the right action of $g$ with its inverse left action. If $g$ fixed all four, it would be central, and every product of two noninvertibles would be invariant under left multiplication by $g$. Its three invertible coefficients would then be equal. All its other terms would be self-dual, so $XY=(XY)^*=YX$. This would make the ring commutative. The left action therefore has a three-cycle $u_0,u_1,u_2$ and one fixed point $z$. Taking duals gives the indicated right action. The product $zu_i$ contains no invertible, since $z$ and $u_i$ are in different $G$-orbits. It is therefore a sum of self-dual noninvertibles. Taking its dual gives $zu_i=u_i z$, so $z$ is central.
+
+From $u_0g=g^{-1}u_0$ we get $u_0^2 g=g u_0^2$. Its invertible part is $1$ by reciprocity and triviality of the stabilizer, and conjugation by $g$ cycles the $u_i$. This gives $u_0^2=1+aU+bz$ and hence all the $u_i u_j$. Reciprocity and the two $G$ actions now give the two products involving $z$. In $(u_i u_j)z=u_i(u_jz)$, the coefficient of $z$ yields \eqref{eq:threeinv}. If $b=0$ then $d(d-3a)=1$, forcing $d=1$, $a=0$ and $u_i^2=1$, contrary to the number of invertibles.
+
+Conversely the table has the stated unit, duality and Frobenius reciprocity. To check associativity, let $H$ be the commutative real algebra with basis $1,u,z$ and products
+\[
+ u^2=1+3au+bz,\qquad uz=3bu+dz,\qquad z^2=3+3du+cz.
+\]
+In the basis $1,u,z/\sqrt3$ these are Ostrik's rank-three multiplication rules (with $k=\sqrt3 b$, $l=d$, $m=3a$, $n=c/\sqrt3$). The polynomial associativity criterion $k^2+l^2=kn+lm+1$ in \cite[\S3.1, (7)--(8) and proof of Proposition~3.1]{Ostrik} applies over $\R$ and is exactly \eqref{eq:threeinv}.
+
+On the real plane $\C$ let $R(w)=\omega w$ and $J(w)=\bar w$, where $\omega=e^{2\pi i/3}$. The assignments
+\[
+ g^i\longmapsto(1,R^i),\qquad u_i\longmapsto(u,R^iJ),\qquad
+ z\longmapsto(z,0)
+\]
+preserve all the displayed products because $1+R+R^2=0$ and $JRJ=R^{-1}$. The images of $A,U,z$ span $H\oplus0$. The matrices $R^i,R^iJ$ span $M_2(\R)$ by the absolutely irreducible plane representation of the dihedral group of order six \cite[\S5.3]{SerreReps}. Thus the images span the seven-dimensional target, and the map is an isomorphism of vector spaces. This proves associativity of the entire table. Since $b>0$ and $z^2$ contains $A$, all four indicated objects are noninvertible. The parameters are read off from the unique fixed point and the orbit, so the quadruples account for the isomorphism classes without repetition.
+\end{proof}
+
+
+\begin{lemma}\label{lem:threepositive}
+In a nonintegral categorification of the preceding presentation,
+the Perron field is quadratic and there is a positive spherical
+Galois conjugate.
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:strictnc} gives irrational $D$ and trivial
+universal grading. Proposition~\ref{prop:cubicmatrixnonspherical}
+therefore gives a quadratic Perron field, which is also the signed dimension field by \cite[Lemma~2.9]{R6}.
+In the signed quotient, multiplication on the left and on the right
+by a lift of $g$ sends a lift of $u_0$ to signed basis elements
+above $u_1$ and $u_2$, respectively. They are distinct, so the
+signed quotient is noncommutative. Its complex
+Wedderburn degrees are $1,1,1,2$. The quadratic dimension orbit
+leaves one scalar character and one matrix representation, both
+Galois fixed. Their codegrees are rational, so
+Lemma~\ref{lem:quadraticrationaldescent} applies.
+\end{proof}
+
+\begin{lemma}\label{lem:three-inductions}
+In a nonintegral categorification of Theorem~\ref{thm:threeinv}, choose the positive spherical conjugate of Lemma~\ref{lem:threepositive}. Let $Q,C,B$ be the central induction labels for the conjugate Perron character, the rational scalar character $\lambda$ of codegree $f$, and the matrix representation $\pi$, respectively. Then
+\[
+ I(1)=1+Q+C+2B,\qquad I(g)=C+Y_0+Y_++Y_- .
+\]
+The three new labels have twists $1,\omega,\omega^2$ and dimensions $D/3-D/f,D/3,D/3$, respectively, where $\omega=e^{2\pi i/3}$. In particular $f-3$ is a positive divisor of nine.
+\end{lemma}
+\begin{proof}
+Use $F$ for the forgetful functor and $U=u_0+u_1+u_2$ for the orbit sum. Commuting with $g$ and then with $u_0$ shows that the restriction of every central simple has the form
+\[
+ FY=p_Y\,1+v_Y(g+g^2)+k_Y U+r_Y z .
+\]
+Indeed conjugation by $g$ cycles the $u_i$, and the two coefficients on $g,g^2$ must agree in order to commute with $u_0$. In particular $p_Y$ and $v_Y$ are the multiplicities in $I(1)$ and $I(g)$, respectively. In the matrix realization above the central idempotent for $\pi$ is $1-A/3$. Its unit coefficient $2/3$ equals $2/f_\pi$, giving $f_\pi=3$. On the matrix factor $g+g^2$ acts by $-1$ and $z,U$ act by zero. Ostrik's induction formula \cite[Example~2.9 and Theorem~2.13]{Ostrik} now gives the stated decomposition of $I(1)$ and $3S_{BY}=p_Y-v_Y$. The Perron dimension of $FB$ is $D/3$. Thus the conjugate Perron character gives $S_{QB}=(D/3)'/D'=1/3$, with primes denoting quadratic conjugation, and $p_Q=1$ gives $v_Q=0$.
+
+By the induction formula \cite[Proposition~5.4]{ENO}, the coefficient of $g$ in $FI(1)=\bigoplus_X X\otimes X^*$ counts the simples fixed by left multiplication by $g$. Its only fixed point is $z$. Since $v_1=v_Q=0$, expanding $I(1)$ gives $v_C+2v_B=1$, whence $v_C=1$ and $v_B=0$.
+
+By reciprocity, $\|I(g)\|^2=\sum_X[Xg:gX]=4$, since exactly the three invertibles and $z$ commute with $g$. The remaining multiplicities after $C$ must therefore have squared sum three, and hence are three ones. Since $g^3=1$, the cubes of the twists of all constituents of $I(g)$ agree by \cite[Proposition~3.8]{Schopieray}. The constituent $C$ also occurs in $I(1)$ and has twist one, so the common cube is one. The induced object $I(g)$ has dimension $D$ and first twist trace $D\nu_1(g)=0$ by \cite[Theorem~4.1]{NgS}. Since every real relation among $1,\omega,\omega^2$ is a multiple of $1+\omega+\omega^2=0$, each twist has total dimension $D/3$. The rational character is trivial on $C_3$, and orthogonality to the Perron row requires a nonzero entry away from the group. Hence $f>3$, and $C$ has dimension $D/f<D/3$. Each of the three twists therefore needs one new label of the stated dimension.
+
+For $q_Y=\dim Y/D$, modular divisibility \cite[Proposition~3.3]{ENO} makes $1/q_Y$ an algebraic integer, since the center has dimension $D^2$. At $Y_0$ the reciprocal is rational, so
+\[
+ \frac1{q_{Y_0}}=\frac{3f}{f-3}=3+\frac9{f-3}\in\Z .
+\]
+This proves the divisibility claim.
+\end{proof}
+
+\begin{theorem}\label{thm:threeinvcomplete}
+The only noncommutative rank-seven complex Grothendieck rings with
+three invertibles are the two integral rings of global dimensions
+$24$ and $60$. In the presentation of Theorem~\ref{thm:threeinv}
+they have $d=0$ and $a=0,1$, respectively.
+\end{theorem}
+\begin{proof}
+The integral rings are classified in \cite[Theorem~1.6]{ABDP}. Their multiplication tables \cite[Supplement, \S C.2(1),(3)]{ABDP} give $(a,b,c,d)=(0,1,2,0)$ and $(1,1,2,0)$ in dimensions $24$ and $60$, respectively.
+
+Suppose there is a nonintegral categorification. Choose the positive spherical conjugate of Lemma~\ref{lem:threepositive} and put $n_u=\lambda(u_i)$ and $n_z=\lambda(z)$. These are integers since the rational character takes algebraic integer values. Lemma~\ref{lem:three-inductions} and the codegree formula give
+\[
+ 3n_u^2+n_z^2=f-3\in\{1,3,9\}.
+\]
+The possible absolute pairs $(|n_u|,|n_z|)$ are $(0,1),(1,0),(0,3)$. Since $n_u n_z=3b n_u+d n_z$ and $b>0$, the middle pair is impossible and the other two force $d=0$.
+
+With $d=0$, \eqref{eq:threeinv} becomes $b(3b-c)=1$, so $b=1$ and $c=2$. The positive dimensions are $\FPdim z=3$ and $x=\FPdim u_i$ with $x^2=4+3ax$. Here $x$ is irrational by nonintegrality. The scalar character with
+$u_i\mapsto0$, $z\mapsto-1$ has codegree four. Its central induction
+label has dimension $D/4=6+(9a/4)x$, which by restriction belongs
+to $\Z+\Z x$. Since $x$ is irrational, $a=4\ell$, $\ell\ge1$. Put
+$x=6\ell+2\sqrt{9\ell^2+1}$ and $D=12+3x^2$, and write $h$ for
+the nontrivial automorphism of $K=\Q(x)$. The coefficient of $z$
+in $u_0u_0^*$ is one. The Fuchs--Runkel--Schweigert parity theorem \cite[second theorem, p.~L257, and Remark~(2), p.~L259]{FRSeven}, in the pivotal form of \cite[Theorem~3.4]{LPRprism}, therefore gives $\nu_2(z)=1$. The nontrivial invertibles are exchanged by duality.
+Thus the dimension of $\sum_X\nu_2(X)[X]$ is
+$w=4+e x$, where $e=\sum_i\nu_2(u_i)\le3$. Since $xh(x)=-4$,
+\[
+ s=\Tr(1/D)=1/12,\qquad \Tr(x/D)=0,\qquad \Tr(w/D)=1/3 .
+\]
+Write $9\ell^2+1=m v^2$ with $m$ squarefree and $v>0$, and let $c_K$ be the conductor of $K=\Q(\sqrt m)$. The positive integer $9\ell^2+1$ lies strictly between two consecutive squares, so $m>1$. Reduction modulo three gives $m\equiv1\pmod3$. Every odd prime divisor of $m$ divides $(3\ell)^2+1$, hence is one modulo four. Thus $m\ge10$: the only candidates below ten congruent to one modulo three would be $1,4,7$. Since every odd factor of $m$ is one modulo four, the quadratic conductor--discriminant formula \cite[Theorem~3.11]{Washington} gives $c_K=m$ for odd $m$ and $c_K=4m$ for even $m$.
+
+For the nontrivial quadratic character, the two vacuum Fourier components are $P=2/D-1/12$ and $V=2w/D-1/3$. Since $D=3x(x-h(x))$ and $x-h(x)=4v\sqrt m$, these simplify to
+\[
+ P=-\frac{\ell}{4v\sqrt m},\qquad
+ V=\frac{e-6\ell}{6v\sqrt m}.
+\]
+Apply the order-two vacuum Fourier bound of \cite[Lemma~10.6]{R6} to this quadratic Perron orbit. At odd conductor its parameter $r=0$ gives $-V\le1/\sqrt m$. At even conductor $r=2$ gives $-2P-V\le2/\sqrt{c_K}=1/\sqrt m$. Using $e\le3$, these give, respectively,
+\[
+ v\ge\ell-\tfrac12,\qquad v\ge(3\ell-1)/2 .
+\]
+In either case $v\ge\ell$ by integrality. Consequently $9\ell^2+1=mv^2\ge10\ell^2$, so $\ell=1$, $a=4$, and $x=6+2\sqrt{10}$.
+
+For $a=4$ we have $D=24+36x$, $x^2=4+12x$ and $D/D'=x^2/4=1+3x$. We use the first two indicator traces of $I(z)$. In the notation of Lemma~\ref{lem:three-inductions},
+\[
+ \dim(FY)=p_Y+2v_Y+3r_Y+3k_Y x .
+\]
+Since $1,x$ are independent over $\Q$, we can read $3r_Y$ by subtracting $p_Y+2v_Y$ from the constant term of $\dim(FY)$. This gives
+\[
+\begin{array}{c|rrrrrr}
+Y&1&Q&C&B&Y_0&Y_\pm\\\hline
+p_Y+2v_Y&1&1&3&2&2&2\\
+\dim(FY)&1&1+3x&D/4&D/3&D/12&D/3\\
+r_Y&0&0&1&2&0&2 .
+\end{array}
+\]
+By adjunction $r_Y$ is the multiplicity in $I(z)$. Its known summands $C,2B,2Y_+,2Y_-$ have total dimension $9D/4$. At either the first or second twist power their trace is $D/4+2D/3+(2D/3)(\omega+\omega^2)=D/4$. The full dimension of $I(z)$ is $3D$, and its first two twist traces are $0$ and $D$ since $\nu_1(z)=0$ and $\nu_2(z)=1$ \cite[Theorem~4.1]{NgS}. The remaining summands therefore have total dimension $3D/4$ and second trace $3D/4$. Positivity forces each remaining twist to be $1$ or $-1$. Their first trace is $-D/4$, so the remaining twist-one mass is $D/4=6+9x$.
+
+Every label with $p_Y>0$ or $v_Y>0$ occurs in $I(1)$ or $I(g)$ and has already been accounted for with its full multiplicity $r_Y$ in $I(z)$. Thus each remaining twist-one label has $p_Y=v_Y=0$ and $r_Y>0$. Comparing the constant and $x$ coefficients in
+\[
+ \sum_Y r_Y(3r_Y+3k_Yx)=6+9x
+\]
+gives $\sum_Y r_Y^2=2$ and $\sum_Y r_Yk_Y=3$. Thus there are two labels, each with $r_Y=1$, and their $k_Y$ sum to three.
+
+Both $k_Y$ are positive. In fact, if $k_Y=0$ then $FY=z$, so $F(Y\otimes Y^*)=z^2=1+g+g^2+2z$. Some central simple summand of $Y\otimes Y^*$ must contain $g$ on restriction. By Lemma~\ref{lem:three-inductions} it is one of $C,Y_0,Y_+,Y_-$. The dimension row of the table above gives their $k$-coefficients as $3,1,4,4$, respectively. Each therefore contains $u_0$ on restriction, whereas $z^2$ contains none. This proves the claim, so the two $k_Y$ are one and two. At either label the normalized dimension and its reciprocal norm are
+\[
+ q=\frac{3+3k_Yx}{D}=\frac18+\frac{2k_Y-3}{8\sqrt{10}},\qquad
+ N_K(1/q)=\frac{640}{10-(2k_Y-3)^2}=\frac{640}{9}.
+\]
+The nonintegral norm contradicts \cite[Proposition~3.3]{ENO}, excluding $a=4$. 
+\end{proof}
+\subsection{Exclusion of two invertibles in the noncommutative sector}
+\begin{theorem}\label{thm:twononcomm}
+A noncommutative rank-seven Grothendieck ring of a complex fusion
+category cannot have exactly two invertible basis elements.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:strictnc} disposes of rational $D$.
+For irrational $D$ the Perron field is quadratic by
+Proposition~\ref{prop:cubicmatrixnonspherical}.
+Proposition~\ref{thm:duals} gives $(R_\R,*)=\R^3\oplus(M_2(\R),{}^{\mathsf T})$ and a single dual pair. Write $1,g$ for the invertibles, $\lambda$
+for the third, rational scalar row, $f$ for its codegree and $b$ for
+the codegree of the real matrix representation $\pi$. The trace decomposition of Section~\ref{sec:duality} has weights $1/D,1/D',1/f,1/b$. The last two are reciprocals of integers, since $\lambda$ and $\pi$ are Galois fixed. A prime denotes quadratic conjugation.
+
+\smallskip\noindent\emph{A noncentral involution.}
+If $g$ is noncentral, then $\pi(g)=\operatorname{diag}(1,-1)$
+in an orthonormal basis. If $\lambda(g)=1$, left multiplication by
+$g$ has trace three in the regular representation and permutes the
+basis as $(1\ g)(u\ v)$. Right multiplication has the second
+transposition $(u^*\ v^*)$. Since these permutations commute, their
+second transpositions are equal or disjoint. Disjointness is impossible
+because duality interchanges just one pair. Equality would make $g$
+central, so $\lambda(g)=-1$. Left multiplication now has one fixed
+point $z$ and exchanges two pairs on the other four noninvertibles.
+Left and right multiplication commute, so the right action fixes the
+unique fixed point $z$ of the left action. Duality carries left fixed
+points to right fixed points, so $z=z^*$.
+Both actions restrict to fixed-point-free involutions on the remaining
+quartet. They differ since $g$ is not central, and thus their product
+also acts freely there. Choose a self-dual label $u$ in this quartet. The four elements are $u,gu,ug,gug$. Write $n=\lambda(u)\in\Z$.
+Since $gz=z$ and $\lambda(g)=-1$, we have $\lambda(z)=0$. The four orbit values are $n,-n,-n,n$, so $f=2+4n^2$. The idempotent $(1-g)/2$ vanishes in both Perron characters, has value one in $\lambda$, and has rank one in $\pi$. Its unit coefficient therefore gives $1/2=1/f+1/b$. Thus $n\ne0$ and
+$b=2+1/n^2$ is integral, forcing $n=\pm1$, $b=3$ and $f=6$.
+
+Let $e_\pm=(1\pm g)/2$, which project onto the two eigenspaces of $\pi(g)$ in the matrix block. Write $A_+,A_-$ for the two diagonal entries of the symmetric matrix $\pi(u)$ in this basis. The unit coefficient of $e_-u$ vanishes. Only $\lambda$ and the negative matrix eigenspace contribute, so $0=n/6+A_-/3$ and $A_-=-n/2$. The trace $A_++A_-$ is an integer since the unique degree-two character is Galois fixed and its values are algebraic integers. Hence $A_+\in\Z+\tfrac12$.
+
+Consider the self-adjoint compression $w=e_+u e_+$. Its four basis terms $u,gu,ug,gug$ have coefficient $1/4$, so $\tau(w)=0$ and $\tau(w^2)=1/4$. Its scalar entries are $x,x',0$ for $x=\FPdim u$, and the only matrix entry that can be nonzero is $A_+$. The trace identities for $1,w,w^2$ become
+\[
+ \Tr_K(1/D)=1/6,\qquad
+ \Tr_K(x/D)=-A_+/3,\qquad
+ \Tr_K(x^2/D)=1/4-A_+^2/3.
+\]
+The last trace is positive, so $A_+^2<3/4$. As $A_+$ is a half-integer, $A_+^2=1/4$ and $\Tr_K(x^2/D)=1/6$. Substituting the three traces gives $\Tr_K((x+2A_+)^2/D)=0$. Both real embeddings have positive reciprocal weight, so $x=-2A_+=\pm1$, impossible for a noninvertible simple.
+\smallskip\noindent\emph{A central involution.}
+Suppose now that $g$ is central. The possibility $\pi(g)=-I$ gives a
+negative regular permutation trace even if all scalar values are $1$.
+Thus $\pi(g)=I$. If $\lambda(g)=1$, every simple representation
+would send $g$ to the identity, contradicting faithfulness of the
+regular representation. Hence $\lambda(g)=-1$, and the regular
+trace of $g$ is five, so left multiplication fixes all five
+noninvertibles. It follows that $\lambda$ vanishes on all five
+and $f=2$.
+
+In the sphericalization $\mathcal S$ use the normalized modular matrix
+of its center and sign object $J$ as in Section~\ref{sec:sixdescentrational}.
+Write $V,V'$ for the two ordinary Perron induction labels, $C$ for
+the ordinary label of $\lambda$, and $B$ for that of $\pi$. Their
+multiplicities in $I(1)$ are $1,1,1,2$ and all have twist one.
+For a center simple $Y$ write $p_Y,m_Y$ for the total multiplicities
+in $FY$ of the two lifts of $1,g$, respectively. The rational row is
+\[
+ t_Y=4S_{C,Y}=\lambda([FY]_+)=p_Y-m_Y\in\Z.
+\]
+By symmetry of $S$ and \eqref{eq:ncinduction}, $t_V=2\FPdim(FC)/D>0$. At $V'$ the same formula gives the quadratic conjugate of $t_V$, which equals $t_V$ since $t_V\in\Z$. Since $p_V=p_{V'}=1$,
+$t_V=t_{V'}=1$ and $m_V=m_{V'}=0$. Also $\FPdim(FC)=D/2$.
+For the four ordinary induction labels $A$, the folded unit multiplicities $p_A$ are $1,1,1,2$, since $I(1)$ and $I(\varepsilon)$ have disjoint supports. The ordinary induction-row sum from Section~\ref{sec:sixdescentrational} at $C$ gives
+\[
+  2=\sum_A p_A(4S_{CA})=\sum_A p_A(p_A-m_A)=7-m_C-2m_B .
+\]
+Thus $m_C+2m_B=5$. In particular $m_C$ is odd.
+
+Let $W=\widetilde g\oplus(\varepsilon\otimes\widetilde g)$ in $\mathcal S$. Then $m_Y=\dim\operatorname{Hom}(FY,W)$. We compute the mass and the first twist moment over $g$ by the generalized indicator formula \cite[Definition~2.1 and Corollary~5.6, (5.4)]{NgCong}. For $A=V,JV$ and $n=0,1$ it gives
+\[
+ \sum_Y S_{A,Y}\,\theta_Y^n m_Y=\nu_{n,1}^{A}(W),
+\]
+a trace on $\operatorname{Hom}(FA,W^{\otimes n})$, with $W^{\otimes0}=1$. Indeed $S_{V,Y}=\FPdim(FY)/(2D)$ by \eqref{eq:ncinduction}, and $S_{JV,Y}=\kappa_Y S_{V,Y}$. Both rows are real. Unitarity and $S^2$ equal to charge conjugation therefore identify each row with that of its dual label, as required by our convention for $S$. For $A=JV$, the trace vanishes at $n=0$ because $JV$ is outside $I(1)$. At $n=1$ both traces vanish because $m_{JV}=m_V=0$, as tensoring with $\varepsilon$ interchanges the two lifts of $g$.
+
+The vanishing at $(JV,0)$ gives equal mass in the two sectors. The total mass is $\FPdim(FI(W))=(2D)\FPdim W=4D$ by \cite[Proposition~5.4]{ENO}. Adding the two vanishing traces at $n=1$ selects the ordinary sector, so
+\[
+ \sum_{\kappa_Y=1}m_Y\FPdim(FY)=2D,\qquad
+ \sum_{\kappa_Y=1}m_Y\FPdim(FY)\theta_Y=0 .
+\]
+By the triangle inequality, the mass at twist one is at most half the total, namely $D$. The ordinary twist-one labels $C,JC$ contribute $2m_C\FPdim(FC)=m_CD$, since folding gives $m_{JC}=m_C$. The mass bound forces $m_C\le1$. Since $m_C$ is odd, $m_C=1$, so $C,JC$ already use the entire mass at twist one. But $m_C+2m_B=5$ gives $m_B=2$. The ordinary label $B$ has twist one. It differs from $C$ as a constituent of $I(1)$ and from $JC$ because the support of $I(\varepsilon)$ is disjoint from that of $I(1)$. This contradiction finishes the proof.
+\end{proof}
+\section{Spherical descent without nonidentity invertibles}\label{sec:perfect}
+A fusion ring is called \emph{perfect} if its only invertible basis
+element is the unit. Proposition~\ref{prop:strictnc} rules out
+integral and strictly weakly integral perfect rings in the present
+noncommutative problem. We use $K=\Q(D)$, $c=\operatorname{disc}K$,
+and denote quadratic conjugation by a prime. The two estimates we will need
+are a lower bound on the norm $N_{K/\Q}(D)$ and an upper bound on
+$s=1/D+1/D'$.
+\begin{lemma}\label{lem:perfectnorm}
+Suppose a noncommutative perfect Grothendieck ring of rank seven has
+quadratic Perron field $K=\Q(D)$ with discriminant $c$. Write $f$ for
+the codegree of the rational scalar character. Then $N_K(D)\ge11c$,
+the squareclass of $N_K(D)$ is $cf$, and the squarefree part of $f$
+divides $c$.
+\end{lemma}
+\begin{proof}
+In an integral basis of the Perron image order $A$, let $v_i$ be the
+two coordinates of the simple dimension $d_i$. By Lemma~\ref{lem:projectedorder}, $N_K(D)/\operatorname{disc}(A)$
+is the sum of the squares of all two-column minors. Let $m$ be the
+number of rational simple dimensions, including the unit.
+If $m\ge2$, the other $m-1$ integral dimensions are at least two.
+For each of the $7-m$ irrational columns the minor with the unit is
+a nonzero integer, and the minors with the other rational columns
+are integer multiples of this minor by factors at least two.
+Their contribution is at least $(4m-3)(7-m)\ge21$ for $2\le m\le6$.
+
+
+If $m=1$, the unit gives six nonzero minors. The six nonunit columns
+cannot all be rational multiples of a single irrational dimension $x$:
+choose nonunit simples $U,V$ with $V\ne U^*$. Their product has
+no unit summand, so proportionality would give $x^2\in\Q x$.
+Thus some parallelism class has size $r$ with $1\le r\le5$. Its columns give $r(6-r)\ge5$ nonzero minors with columns outside the class. This gives
+$N_K(D)\ge11\operatorname{disc}(A)\ge11c$ in both cases.
+
+The squareclass of $N_K(D)$ and the divisibility of $c$ by the
+squarefree part of $f$ are the quadratic assertions of
+Lemma~\ref{lem:projectedorder}.
+\end{proof}
+\begin{proposition}\label{prop:perfectquadraticfields}
+Let $\cC$ be a complex fusion category with a noncommutative rank-seven Grothendieck ring, nonintegral global Frobenius--Perron dimension $D$, and no nonidentity invertible simple object. Put $c=\operatorname{disc}
+\Q(D)$. Let $\lambda$ be its rational scalar character and $\pi$ its
+irreducible two-dimensional representation, with codegrees $f$ and $b$, respectively. Then $f\ge3$, $b\ge4$, and
+\[
+ c\left(1-\frac1f-\frac2b\right)^2\le (c,2)+\frac4{11}.
+\]
+The signed quotient of its sphericalization is noncommutative, and $\cC$ admits a
+pseudo-unitary Galois conjugate.
+\end{proposition}
+\begin{proof}
+Propositions~\ref{prop:strictnc} and~\ref{prop:cubicmatrixnonspherical}
+and \cite[Lemma~2.9]{R6} identify both dimension character fields with
+$K=\Q(D)$, a real quadratic field. 
+
+\smallskip\noindent\emph{The two rational codegrees.}
+Both $f$ and $b$ are positive integers: their representations are Galois fixed and their formal codegrees are algebraic integers. The reciprocal trace identity $1/D+1/D'+1/f+2/b=1$ gives $f>1$ and $b>2$. A codegree of two would give a based subring $\Z[C_2]$ by \cite[Proposition~1, $n=1$]{Greedy}, contradicting perfection. Thus $f\ge3$.
+
+For a nonunit basis element $X$, let $M=\pi(X)$, $L=\operatorname{Tr}(MM^{\mathsf t})$, $T=\operatorname{Tr}M$ and $\epsilon=\mathbf1_{X\ne X^*}$. The skew part $(X-X^*)/2$ has based squared norm $\epsilon/2$ and vanishes in each scalar block. Since the matrix trace has weight $1/b$, the squared Frobenius norm of $(M-M^{\mathsf t})/2$ is $\epsilon b/2$. The scalar part $(T/2)I$ of $M$ has squared Frobenius norm $T^2/2$. The positive Perron contribution to $\tau(XX^*)=1$ gives $L<b$. Thus
+\begin{equation}\label{eq:nonunit-matrix-trace}
+       T^2+\epsilon b\le 2L<2b,\qquad
+       2\det M=T^2+\epsilon b-L .
+\end{equation}
+The determinant identity follows from $2\det M=T^2-\operatorname{Tr}(M^2)$ and $L-\operatorname{Tr}(M^2)=\epsilon b$. The quantities $T,L,\det M$ are rational integers, since $\pi$ is Galois fixed and the eigenvalues of an integral ring element are algebraic integers.
+
+Take $X=u$ in the nontrivial dual pair $u,u^*$. If $b=3$, the only possible $L$ is $2$, so $T$ is odd.
+Put weights $1/D,1/D',1/f$ on the three scalar characters $\chi$. Their sum is $1/3$. The identities $\tau(u)=0$ and $\tau(uu^*)=1$ give weighted sums $-T/3$ for $\chi(u)$ and $1/3$ for $\chi(u)^2$. Hence
+\[
+  \sum_{\chi} \frac{(\chi(u)+T)^2}{f_\chi}=\frac{1-T^2}{3}.
+\]
+The left side is nonnegative. Since $T$ is odd, we get $T=\pm1$ and all three values $\chi(u)=-T$. The positive Perron value would be $1$, contradicting perfection. Thus $b\ge4$.
+
+\smallskip\noindent\emph{Excluding a commutative signed quotient.}
+Assume for this step that the signed quotient is commutative. Its reduction
+modulo two agrees with that of the ordinary ring, so every coefficient
+of every ordinary commutator is even. Write $w=u-u^*$. Inside the matrix ideal of $R_{\mathbb R}$, let $P,Q$ be an orthonormal basis of the symmetric traceless plane. The scalar character rows are orthogonal to this plane. In the self-dual subspace use
+the orthonormal basis consisting of the fixed labels $i$ and
+$h=(u+u^*)/\sqrt2$. For fixed labels define
+$[i,j]=c_{ij}w$ and $[i,(u+u^*)/2]=c_i w$; these commutators of self-dual elements lie on the skew line. All edges involving the unit have coefficient zero. Then $c_{ij}\in2\Z$.
+Furthermore $c_i\in\Z$ because the coefficient of $u$ in $[i,u^*]$ is zero
+by cyclicity of $\tau$, and every coefficient of $[i,u]$ is even.
+The commutator of the two normalized symmetric traceless matrices in Theorem~\ref{thm:threechars} is $\pm\sqrt b\,\pi(w)$. Thus the exterior coordinates of $P\wedge Q$ are $c_{ij}/\sqrt b$ and $\sqrt2c_i/\sqrt b$, up to common sign. Consequently
+\[
+ b=\sum_{i<j}c_{ij}^2+2\sum_i c_i^2.
+\]
+In particular $b$ is even. Form a graph on the four fixed nonunit labels and the folded label $h$, putting an edge wherever $P\wedge Q$ has a nonzero coordinate. The alternating matrix of $P\wedge Q$ annihilates the Perron row, whose coordinates here are $(d_1,d_2,d_3,d_4,\sqrt2\,d_u)$, all positive. Every nonzero row therefore contains both signs. In particular each nonisolated vertex meets at least two edges. The graph must contain a fixed--fixed edge, since edges meeting $h$ alone would have leaves.
+
+There are at least three edges. A fixed--fixed edge contributes at
+least four to $b$, and each further edge contributes at least two. Hence
+$b\ge8$. Equality requires a single fixed--fixed edge $ij$ and the
+two edges $ih,jh$ to the folded vertex, with $|c_{ij}|=2$ and
+$|c_i|=|c_j|=1$.
+All nonzero exterior coordinates lie on $i,j,h$, so the plane spanned by $P,Q$ lies in this three-dimensional coordinate space. Indeed the two rows at $i,j$ in the matrix with columns $P,Q$ are independent, and every row outside $i,j,h$ has zero determinant with both. The three exterior magnitudes $2,\sqrt2,\sqrt2$ determine the absolute values of the normal coordinates on $i,j,h$ in the ratio $1:1:\sqrt2$. The restricted Perron row is a positive normal, so the normal line is spanned by $(1,1,\sqrt2)$. Unfolding $h$ and adjoining $w$ gives the full traceless matrix subspace, the orthogonal complement of $(1,1,1,1)$ in the quartet $i,j,u,u^*$. Thus the matrix character is constant, say $T_0$, on the quartet. The other two nonunit labels have scalar matrices $lI,mI$. Their eigenvalues $l,m$ are rational algebraic integers, since their traces are rational.
+The matrix character has squared norm $2b=16$, so
+\[
+  4+4T_0^2+4l^2+4m^2=16 .
+\]
+Each of $T_0,l,m$ must therefore be $1$ or $-1$. But the projection of $i$ onto the traceless subspace has squared norm $3/4$. Restoring the scalar part gives $\operatorname{Tr}\pi(i^2)=8(3/4)+T_0^2/2=13/2$, contrary to integrality. Thus in the commutative signed
+case $b$ is even and $b\ge10$.
+
+To obtain a contradiction, evaluate $s$ using the four trace weights:
+$s=\Tr_K(1/D)=1-1/f-2/b$.
+The ordinary Fourier bound \eqref{eq:ncfourier} and
+Lemma~\ref{lem:perfectnorm} give
+\[
+ s^2=(1/D-1/D')^2+4/N_K(D)
+       \le \frac{(c,2)+4/11}{c}.
+\]
+Since $c\ge5$ if odd and $c\ge8$ if even, the right side is at
+most $13/44$. In the commutative signed case, $f\ge4$ would give
+$s\ge 11/20>\sqrt{13/44}$. Hence $f=3$ and
+Lemma~\ref{lem:perfectnorm} forces $3\mid c$. The least positive
+quadratic discriminant divisible by three is $12$. Thus
+$s^2\le13/66$, whereas $s\ge1-1/3-2/10=7/15>\sqrt{13/66}$.
+This contradiction rules out a commutative signed quotient.
+
+\smallskip\noindent\emph{Spherical descent.}
+The signed quotient therefore has Wedderburn degrees $1,1,1,2$. Its
+quadratic dimension orbit occupies two scalar blocks. The remaining
+scalar block and the unique matrix block are Galois fixed and have
+rational codegrees. Lemma~\ref{lem:quadraticrationaldescent} gives
+the pseudo-unitary conjugate. The bound on $cs^2$ proved above used
+only the ordinary Fourier estimate and the norm of $D$, so it holds
+independently of the signed quotient.
+\end{proof}
+
+\begin{theorem}\label{thm:allncdescent}
+If a rank-seven complex fusion category has a noncommutative ring, it has a pseudo-unitary Galois conjugate, and hence a
+spherical structure. With a nonidentity invertible the only such rings
+are the Kac-algebra ring of dimension $24$ and the group-theoretical
+ring $K_0(\mathcal C(A_5,1,A_4,1))$ of dimension $60$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:strictnc} and pseudo-unitarity of
+weakly integral categories \cite[Proposition~8.24]{ENO} cover rational
+$D$. Section~\ref{sec:nontriv} exhausts all nontrivial invertible groups. Proposition~\ref{prop:perfectquadraticfields} treats every
+remaining case.
+\end{proof}
+
+\begin{corollary}\label{cor:perfectcodegreebounds}
+In the perfect noncommutative sector, the codegrees and the quadratic conductor satisfy
+\[
+ 3\le f\le20,\qquad 4\le b\le6,\qquad c\le33,\qquad
+ cs^2\le15/11,\qquad s=1-1/f-2/b .
+\]
+\end{corollary}
+\begin{proof}
+Pass to the pseudo-unitary conjugate. The positive spherical bound in
+\eqref{eq:ncfourier} and the norm bound of Lemma~\ref{lem:perfectnorm} give
+\[
+ s^2=(1/D-1/D')^2+4/N_K(D)\le 1/c+4/N_K(D)\le 15/(11c).
+\]
+Since $b\ge4$, we have $s\ge1/2-1/f\ge1/6$. Consequently $c\le(15/11)6^2<50$. For a bound on $f$, Ostrik's induction formula \cite[Theorem~2.13]{Ostrik} gives the central dimensions $D/f$ and $D/b$. The norm $N_K(D)/f^2$ of the first is a positive integer. As $c\ge5$, the two bounds on $s$ give
+\[
+ (1/2-1/f)^2\le 1/5+4/f^2,\qquad f^2-20f-60\le0.
+\]
+Thus $f\le 22$.
+
+Put $L=\operatorname{lcm}(b,f)$. Since $L/b,L/f$ are coprime, an integral linear combination of $D/b,D/f$ is $D/L$. Its positive integral norm has the squareclass of $cf$ by Lemma~\ref{lem:perfectnorm}. Writing $h$ for the squarefree part of $cf$, we get the two bounds
+\[
+ N_K(D)\ge\max\{11c,hL^2\},\qquad
+ s^2\le\frac1c+\frac4{\max\{11c,hL^2\}} .
+\]
+We now list the triples satisfying these necessary conditions. Take a positive quadratic fundamental discriminant $c<50$, and $3\le f\le22$ with squarefree part dividing $c$. It is enough to test $4\le b<15$, since already at $b=15$ we have $s\ge8/15>\sqrt{3/11}$, whereas $c\ge5$ and $cs^2\le15/11$ give $s\le\sqrt{3/11}$. For each $b$, substitute $s=1-1/f-2/b$ in the last displayed inequality. The table gives all twenty triples. An entry $(f,B)$ means that the values of $b$ for this $f$ are $4,\ldots,B$.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ c&(f,B)& c&(f,B)\\ \hline
+ 5&(4,6),(5,5),(9,4),(16,4),(20,4)& 13,17&(4,4)\\
+ 8&(4,5),(8,4)&21,24,33&(3,4)\\
+ 12&(3,6),(4,4)&&
+\end{array}
+\]
+The other fundamental discriminants in this range are $28,29,37,40,41,44$ and their rows are empty. The largest $b,f,c$ in the table are $6,20,33$, respectively.
+\end{proof}
+\section{The exceptional based ring}\label{sec:exceptionalring}
+
+Write $X_0=1$ and regard a character as its row of values on the simple basis, with the ordinary Euclidean dot product. We first determine the possible directions of the difference between the Perron row and its conjugate. An integer $k$ then determines the length of this difference, and the third Frobenius--Schur indicator bounds $k$.
+\begin{theorem}\label{thm:perfectone}
+Suppose that the Grothendieck ring of a complex rank-seven fusion category is noncommutative and has no nonidentity invertible. Then the simples can be labeled in nondecreasing Frobenius--Perron dimension so that the three scalar character rows are $d,d',\lambda$, where $\phi=(1+\sqrt5)/2$, the prime is quadratic conjugation and
+\[
+ \begin{aligned}
+ d&=(1,1+3\phi,1+3\phi,2+3\phi,2+3\phi,3+6\phi,8+12\phi),\\
+ \lambda&=(1,0,0,1,1,1,-1).
+ \end{aligned}
+\]
+Duality exchanges $X_3$ and $X_4$ and fixes the other five simples. These data determine the based ring up to isomorphism. Its global Perron dimension is $540+240\sqrt5$.
+\end{theorem}
+\begin{proof}
+\emph{The integral direction.}
+For the character enumeration use temporary labels $U_0=1,U_1,\ldots,U_6$, with $U_1,\ldots,U_4$ self-dual and $U_5^*=U_6$. Until the final relabeling, every row is indexed by the $U_i$. By Theorem~\ref{thm:allncdescent} we may pass to a positive spherical Galois conjugate. Put $D=d\cdot d$. For its Drinfeld center use the normalization $S_{00}=1/D$ and $T_{ZZ}=\theta_Z$. Let $F$ denote the forgetful functor and $I$ its right adjoint. For a simple fusion-algebra module $E$, denote its induction label by $A_E$. We use the ordinary central-induction formula of Section~\ref{sec:sixdescentrational}, including $[I(1):A_E]=\dim E$ and $S_{A_E,Y}/S_{A_E,0}$ for the scalar action of $[FY]$ on $E$ \cite[Example~2.9 and Theorems~2.5 and~2.13]{Ostrik}. Write $s=1/D+1/D'=1-1/f-2/b$ and $t_i=\operatorname{Tr}\pi(U_i)$ for the character of the two-dimensional module. 
+
+The induction labels $B=A_\pi$ and $C=A_\lambda$ have normalized vacuum entries $1/b$ and $1/f$. Let $Q=A_{d'}$ be the induction label of the conjugate dimension character. For every central simple $Y$, central induction gives $S_{QY}=d'(FY)/D'=(d(FY)/D)'=(S_{0Y})'$. In particular $S_{QB}=1/b$ and $S_{QC}=1/f$. It follows that $[FQ:1]=1$, $d(FQ)=D/D'$, $\pi(FQ)=I_2$ and $\lambda(FQ)=1$. Since $FQ$ contains the unit, $D/D'\ge1$; equality is impossible because $D$ generates the quadratic field. Thus $[FQ]-1$ is a nonzero nonnegative vector with zero unit coordinate and vanishes on both complementary blocks. The remaining two Wedderburn summands span the plane of $d,d'$. Write $[FQ]-1=k w$ with $w$ primitive and $k\ge1$. Thus $k$ is the gcd of the nonunit multiplicities in $FQ$, and $w_0=0$. Put $W=w\cdot w$.
+
+Let $P$ be the orthogonal projection onto the Perron plane and $a=Pe_0/s$. The two-row calculation in \cite[proof of Proposition~8.14, pp.~330--331]{R6} uses only $P_{ij}=d_i d_j/D+d'_i d'_j/D'$ and $w\in\operatorname{im}(P)\cap e_0^\perp$, so it applies also with our complementary matrix block. Here $Pe_0=e_0-\lambda/f-t/b$. The cited identities give
+\[
+ a_i=(\delta_{i0}-\lambda_i/f-t_i/b)/s,\quad a\perp w,\quad
+ d=a+xw,\quad d'=a+x'w,
+\]
+with $a\cdot a=1/s$, $xx'=-1/(sW)$ and $D/D'=-x/x'$. We orient $w$ by $FQ-1$, so $x=d\cdot w/W>0>x'$. On the other hand $d(FQ)=1+kWx=D/D'$, so multiplication by $x'$ gives $x+x'=k/s$. These sum and product formulas give
+\[
+ N(D)=W(x-x')^2/s=4/s^2+Wk^2/s^3.
+\]
+In fact $(x-x')/\sqrt c$ is a positive integer: each $(d_i-d'_i)/\sqrt c=w_i(x-x')/\sqrt c$ is an integer in a quadratic field of discriminant $c$, and the $w_i$ have gcd one. In particular the squareclass of $(x-x')^2$ is $c$. Thus the squareclass identity of Lemma~\ref{lem:projectedorder} gives $W/(sf)\in(\Q^\times)^2$.
+
+The simples with $w_i=0$ are precisely those of rational dimension. They span a fusion subcategory by \cite[Proposition~1.6 of the arXiv version]{GannonSchopieray}. Its global dimension is at most $a\cdot a=1/s\le6$, since $d_i=a_i$ there. By perfection each nonunit among these simples has integer dimension at least two, so their subcategory has rank at most two. An integral rank-two fusion category is pointed by the rank-two classification \cite[Theorem~1.1]{R2}. Thus all six nonunit coordinates of $w$ are strictly positive.
+
+\smallskip\noindent\emph{The finite character calculation.}
+The twenty parameter triples in Corollary~\ref{cor:perfectcodegreebounds} leave a search over three integer rows. For clarity we give the bounds and the integrality tests.
+
+\emph{1. Character rows.} List dual-invariant integer rows $\lambda,t$ with $\lambda_0=1,t_0=2$, squared lengths $f,2b$ and dot product zero. Each entry of a row of squared length $n$ lies between $-\lfloor\sqrt n\rfloor$ and $\lfloor\sqrt n\rfloor$. It suffices to choose the four fixed nonunit entries and the common entry on the dual pair.
+
+\emph{2. Positive direction.} Put $A=bf-b-2f=bfs$ and define the row $r=\sqrt{bA/W}\,w$. Its entries are rational, since $W/(sf)$ is a rational square. We have $r_0=0$, $r\cdot r=bA$, $r\cdot\lambda=r\cdot t=0$, and $r_i>0$ for $i>0$. To see that the entries are integers, put $G_{ij}=\operatorname{Tr}\pi(U_iU_j^*)$ and $L_i=G_{ii}$. The trace decomposition of $\delta_{ij}$ gives
+\[
+ G_{ij}=b\left(\delta_{ij}-\frac{\lambda_i\lambda_j}{f}-s a_i a_j-
+                          \frac{w_iw_j}{W}\right).
+\]
+For nonunit indices $a_i=-(b\lambda_i+ft_i)/A$. Substitution gives an integer quadratic form
+\[
+ \begin{split}
+ B_{ij}&=b(b-2)\lambda_i\lambda_j+
+              b(\lambda_i t_j+t_i\lambda_j)+ft_it_j,\\
+ A G_{ij}&=b A\delta_{ij}-B_{ij}-r_ir_j\qquad(i,j>0).
+ \end{split}
+\]
+Thus $r_i^2=A(b-L_i)-B_{ii}$ is integral, and so is its rational square root $r_i$. Each nonunit entry therefore lies in $1,\ldots,\lfloor\sqrt{bA}\rfloor$. After $r$ is found, dividing it by the gcd of its entries recovers the primitive vector $w$.
+
+\emph{3. Matrix traces.} For each candidate $r_i$ read $L_i$ from the last formula. Require $0\le L_i<b$ and
+\[
+ L_i\equiv t_i+\epsilon_i b\pmod2,\qquad 2L_i\ge t_i^2+\epsilon_i b,
+ \qquad\epsilon_i={\rm 1}_{i\in\{5,6\}} .
+\]
+These conditions are \eqref{eq:nonunit-matrix-trace} with $X=U_i$ and $\det M_i\in\Z$. Retain the rows with the specified norms, orthogonality and dual symmetry for which $A$ divides $B_{ij}+r_i r_j$ for all $i,j>0$. This last test is integrality of $G_{ij}$; entries involving the unit are already given by $G_{0j}=t_j$.
+
+Order the four triples $(\lambda_i,t_i,L_i)$ on the fixed nonunits lexicographically. When two triples agree, the diagonal Gram equation gives the same $r_i^2$, and positivity gives the same $r_i$. Swapping tied positions therefore leaves all three rows unchanged. The three nonempty cases and their numbers of frames are
+\[
+\begin{array}{c|rrr}
+ (b,f,c)&(4,5,5)&(4,8,8)&(4,20,5)\\\hline
+ \text{number of frames}&4&4&4\\
+ s&3/10&3/8&9/20\\
+ W&24&12&9
+\end{array}
+\]
+\smallskip\noindent\emph{Multiplicities in the square of $U_2$.}
+Only the coefficients of $U_1,U_2,U_4$ in $U_2^2$ are needed to test the heights.
+For $j=1,2,4$ write $n_j=[U_2^2:U_j]=\tau(U_2^2U_j)$, since these labels are self-dual. Put $M_i=\pi(U_i)$.
+Multiplying the Cayley--Hamilton identity $M_2^2=t_2M_2-\det(M_2)I$ by $M_j$ and taking the trace gives $t_2G_{2j}-\det(M_2)t_j$, with $\det(M_2)=(t_2^2-L_2)/2$.
+For the two Perron contributions use the weights $1/D,1/D'$.
+The two-row moment identities of \cite[proof of Proposition~8.14, p.~330]{R6} give the weighted sums of $1,x,x^2,x^3$ as $s,0,1/W,(x+x')/W=k/(sW)$, respectively. Expanding $d_2^2d_j$ and adding the rational scalar and matrix contributions gives
+\[
+ \begin{aligned}
+ n_j={}&s a_2^2a_j+\frac{2a_2w_2w_j+a_jw_2^2}{W}
+       +\frac{k w_2^2w_j}{sW}+\frac{\lambda_2^2\lambda_j}{f}\\
+     &+\frac{t_2G_{2j}-\tfrac12(t_2^2-L_2)t_j}{b}.
+ \end{aligned}
+\]
+In particular $n_j$ is an affine function of $k$ with rational coefficients and must be a nonnegative integer.
+
+The second and third columns can be excluded at every height. Whenever $w_i=w_j$, the $k$-terms in $n_i-n_j$ cancel. Substitution in the preceding coefficient formula gives
+\[
+\begin{array}{c|c|c}
+ (b,f,c)& \text{equal coordinates in each frame}&\text{coefficient difference}\\ \hline
+ (4,8,8)&w_1=w_4=2& |n_1-n_4|=1/2\\
+ (4,20,5)&w_2=w_j=1\quad(j=1\text{ or }4)& |n_2-n_j|=3/4 .
+\end{array}
+\]
+Each difference must be integral. For example, in the four $(4,8,8)$ frames the pairs of constant terms in $n_1,n_4$ are $(5/9,1/18)$, $(-1/18,4/9)$, $(-4/9,1/18)$ and $(-1/18,-5/9)$. In the $(4,20,5)$ frames there is a unique choice of $j\in\{1,4\}$ with $w_j=1$; the four differences $n_2-n_j$ are $-3/4,-3/4,3/4,3/4$. This excludes both columns.
+
+Only the first column remains. It has $s=3/10$, $W=24$ and $w_2=1$ in all four frames. Thus $n_2=5k/36+c_0$, with $c_0$ listed below. Since $5^{-1}\equiv29\pmod{36}$, the single condition $n_2\in\Z$ gives the displayed residue for $k$ in each row. The final entry of each listed vector occurs on both labels of the dual pair.
+\[
+\begin{array}{c|c|c|c|r|r}
+ &(\lambda_i)_{i=1}^5&(t_i)_{i=1}^5&(w_i)_{i=1}^5&k\bmod36&c_0\\\hline
+1&(-1,0,0,1,-1)&(0,-1,-1,0,1)&(2,1,1,4,1)&34&-13/18\\
+2&(-1,-1,-1,1,0)&(0,1,1,0,-1)&(2,1,1,4,1)&16&7/9\\
+3&(-1,1,1,1,0)&(0,-1,-1,0,1)&(4,1,1,2,1)&20&-7/9\\
+4&(-1,0,0,1,1)&(0,1,1,0,-1)&(4,1,1,2,1)&2&13/18 .
+\end{array}
+\]
+\smallskip\noindent\emph{The first and third twist moments.}
+Put $P_1=0$ for the vacuum label and $P_\sigma=Q$, where $\sigma$
+is the nonidentity automorphism of $K=\Q(\sqrt5)$. For
+$u=(e_0-e_Q)/\sqrt2$ set
+\[
+ p_Y=\tfrac12(S_{0Y}-S_{QY})^2,\qquad
+ L_n=\Re\langle u,ST^nS u\rangle=\sum_Yp_Y\Re(\theta_Y^n).
+\]
+The two Perron rows arise from the conjugates of the real dimension character over $K$. Applied to the nontrivial character of $\operatorname{Gal}(K/\Q)$, \cite[Lemma~10.4]{R6} makes the $p_Y$ rational probability weights. For $n=1,3$ the translation identity for $M_{g,h}(n)=(ST^nS)_{P_g,P_h}$ in the proof of that lemma gives
+\[
+ \Re M_{g,h}(n)\in K,\qquad
+ \sigma(\Re M_{g,h}(n))=\Re M_{\sigma g,h}(n)=\Re M_{g,\sigma h}(n).
+\]
+Indeed the generalized indicators in that identity belong to $\Q(\zeta_n)$, whose real subfield is $\Q$ for these two $n$. Contracting the two rows against $(1,-1)$ gives $\sigma(L_n)=-L_n$. We claim
+\begin{equation}\label{eq:nc7-first-third}
+                    |4L_1+L_3|\le 3/\sqrt5.
+\end{equation}
+
+Identify this character with the quadratic character $\chi$ modulo five. Apply the Galois
+projection $z\mapsto |G|^{-1}\sum_{g\in G}\chi(g)g(z)$ in a
+cyclotomic field containing all twists and $\zeta_5$, with Galois group $G$.
+It fixes $4L_1+L_3$. The primitive Gauss sum evaluation in \cite[proof of Lemma~10.5]{R6} gives zero on $4\Re\theta+\Re\theta^3$ unless the five-primary part has order five. For $\theta=\zeta_5^a\eta$, with $5\nmid a$ and $\eta$ of order prime to five, the Gauss sum formulas \cite[(27.10.10)--(27.10.11)]{DLMF27} give its absolute value as
+\[
+ \frac{\sqrt5}{4}\bigl|4r(\eta)-r(\eta^3)\bigr|,
+\]
+since $\chi(3)=-1$. Here $r$ denotes normalized rational trace. By the Ramanujan sum formula $r(\zeta_m)=\mu(m)/\varphi(m)$ for a primitive $m$th root \cite[(27.10.4)--(27.10.5)]{DLMF27}, the prime-to-three part of $\eta$ contributes a common factor of absolute value at most one. For its three-primary part $\rho$, the values of $4r(\rho)-r(\rho^3)$ at orders $1,3,9,3^e$ ($e\ge3$) are $3,-3,1/2,0$, respectively.
+
+The same Lemma~10.4 gives $\mu_5$-invariance after averaging over power automorphisms. The coset count in \cite[proof of Lemma~10.6]{R6}, at $p=5$ and conductor $5$, bounds the mass of twists of exact five-primary order five by $1-1/5=4/5$. This set is Galois stable, so its mass is preserved by power averaging. Since the projected summands vanish outside this set and have absolute value at most $3\sqrt5/4$ on it, we obtain \eqref{eq:nc7-first-third}.
+
+\smallskip\noindent\emph{Bounding the height.}
+For $E=B,C$ let $h=b,f$, respectively. Central induction identifies $hS_{EY}$ with the scalar by which $[FY]$ acts on the corresponding simple module. This scalar is an algebraic integer, as it occurs in the regular representation. It is rational since both modules are Galois fixed; in the matrix case it equals $\operatorname{Tr}\pi(FY)/2$. Thus the modular character $Y\mapsto hS_{EY}$ is integral, has codegree $h^2$, and labels a twist-one simple. Its primitive idempotent is rational and integral away from $h$, so \cite[Lemma~7.7]{R6} confines the row to twists supported at primes dividing $h$. The Galois calculation in \cite[proof of Proposition~8.71, pp.~377--378]{R6} therefore gives, at either vacuum conjugate,
+\begin{equation}\label{eq:coprime-rational-row}
+ (ST^nS)_{P,E}=1/h\qquad(P=0,Q,\ n\ge1,\ \gcd(n,h)=1).
+\end{equation}
+In particular $H=ST^3S$ has $H_{0E}=H_{QE}=1/h$, since $b=4$ and $f=5$.
+The multiplicity vector $e_0+e_Q+e_C+2e_B$ of $I(1)$ is fixed by
+$S$ and $T$ \cite[Theorem~2.5 and Proposition~2.8]{Ostrik}. Taking the vacuum coordinate of its
+image under $H$ gives $H_{00}+H_{0Q}=1-1/f-2/b=s$. The equality of
+the two translated real moment entries above gives
+$\Re H_{QQ}=\Re H_{00}$. Similarly the vacuum block of $STS$
+equals that of $S$. Consequently $L_1=2/D-s$ and $L_3=2\Re H_{00}-s$.
+
+In all four frames $w_2=1$ and $U_2$ is self-dual. Write $v=\Re\nu_3(U_2)$. The indicator formula \cite[Theorem~4.1]{NgS} with $n=3$ multiplies the restriction multiplicity
+\[
+ [FY:U_2]=d_2 S_{0Y}+d'_2 S_{QY}+\lambda_2 S_{CY}+t_2 S_{BY}
+\]
+by $S_{0Y}\theta_Y^3$ and sums over $Y$. Using $H_{0Q}=s-H_{00}$, the entries at $B,C$, and $sa_2+\lambda_2/f+t_2/b=0$, we get
+\[
+ v=(x-x')\Re H_{00}+sx'.
+\]
+The identities $D/D'=-x/x'$ and $s(x+x')=k$ now give
+\[
+ (x-x')L_1=-k,\qquad (x-x')L_3=2v-k .
+\]
+In this column $(x-x')^2=(100k^2+5)/9$ by the sum and product of $x,x'$. Multiplying \eqref{eq:nc7-first-third} by $x-x'$ therefore yields
+\[
+                  |2v-5k|\le\sqrt{20k^2+1}.
+\]
+The residue table gives $k\ge2$, so $20k^2+1\le(9k/2)^2$ and $v\ge k/4$. By the rotation formula \cite[Definition~3.3 and Theorem~5.1]{NgPiv}, $v\le\dim\operatorname{Hom}(1,U_2^{\otimes3})=n_2$, using self-duality. Hence
+\[
+             k/4\le v\le 5k/36+c_0,\qquad k\le9c_0\le7 .
+\]
+Of the four residue classes modulo $36$, this leaves only $k=2$ in the fourth row.
+
+For $k=2$ the positive solution is $x=11/6+3\phi$. Substituting
+in $d=a+xw$ and ordering the simples by dimension gives
+\[
+ (X_0,X_1,X_2,X_3,X_4,X_5,X_6)=(U_0,U_2,U_3,U_5,U_6,U_4,U_1).
+\]
+In this order the surviving scalar row and the two dimension rows are
+those in the statement. Theorem~\ref{thm:threechars} reconstructs the multiplication from these rows and the stated duality. Its two orientations give opposite rings, which are based-isomorphic by duality. Appendix~\ref{app:exceptional-fusion} gives the full multiplication in this ordering. The same coefficients are recorded in \texttt{candidate.json}. The companion verification checks nonnegative integrality, the unit, duality, Frobenius reciprocity and all $7^4$ associativity identities in $\Z$. It recovers the dimension row in $\Z[\phi]$ from the height equation, checks the scalar characters, and compares the matrix traces and their Gram matrix with the multiplication table.
+\end{proof}
+
+
+\begin{corollary}\label{cor:exceptionalgenerators}
+The exceptional ring is generated over $\mathbb Z$ by $X_1$ and $X_2$. Its multiplication is determined by the following products and the order-two based-ring automorphism $\sigma=(X_1\ X_2)(X_3\ X_4)$.
+\[
+\begin{array}{c|l}
+ Z & X_1 Z\\\hline
+ 1 & X_1\\
+ X_1&1+X_1+X_6\\
+ X_2&X_4+X_6\\
+ X_3&X_5+X_6\\
+ X_4&X_2+X_4+X_6\\
+ X_5&X_3+X_5+2X_6\\
+ X_6&X_1+X_2+X_3+X_4+2X_5+4X_6
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Use the character rows $d,d',\lambda$ of Theorem~\ref{thm:perfectone}. Set
+\[
+ A=\begin{pmatrix}0&1\\1&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&-1\\-1&1\end{pmatrix},\qquad
+ (M_0,\ldots,M_6)=(I_2,A,B,BA,AB,ABA,0).
+\]
+These matrices satisfy $M_{i^*}=M_i^{\mathsf t}$. With $K=\Q(\sqrt5)$,
+direct substitution gives
+\[
+ \Tr_{K/\Q}(d_i d_j/D)+\lambda_i\lambda_j/5+
+       \operatorname{tr}(M_i M_j^{\mathsf t})/4=\delta_{ij}.
+\]
+Since $M_0=I_2$, these coordinates preserve the unit, inner product and duality in the reconstruction of Theorem~\ref{thm:threechars}. For $h=k^*$, write
+$d_i d_j d_h=a+b\phi$. Since
+$\Tr_{K/\Q}((a+b\phi)/D)=(18a-11b)/60$, \eqref{eq:matrixreconstruction} gives
+\begin{equation}\label{eq:terminal-fusion-products}
+ 60N_{ij}^{k}=18a-11b+12\lambda_i\lambda_j\lambda_h
+                      +15\operatorname{tr}(M_iM_jM_h).
+\end{equation}
+For example, $M_1M_2=AB=M_4$, while $M_2M_1=BA=M_3$.
+The scalar coordinates of either product agree with those of $X_4+X_6$ and $X_3+X_6$. Thus $X_1X_2=X_4+X_6$ and $X_2X_1=X_3+X_6$. Taking $i=1$ in the formula gives the displayed multiplication table. Conjugation by
+$\operatorname{diag}(1,-1)$ exchanges $A$ and $B$ and sends each
+$M_i$ to $M_{\sigma(i)}$. Since $\sigma$ also fixes the three scalar
+rows, it preserves every structure constant in
+\eqref{eq:terminal-fusion-products}. Finally $X_1^2-1-X_1$,
+$X_1X_2-X_6$, $X_2X_1-X_6$ and $X_1X_3-X_6$ give
+$X_6,X_4,X_3,X_5$, respectively. This proves the generation claim.
+In particular $X_1X_2-X_2X_1=X_4-X_3$.
+\end{proof}
+\section{The subfactor construction}
+\label{sec:exceptional-realization}
+
+\begin{theorem}\label{thm:r8-realization}
+There is a finite-depth subfactor of index $\phi^4=(7+3\sqrt5)/2$
+whose two even parts both have the exceptional Grothendieck ring of
+Theorem~\ref{thm:perfectone}. Its principal and dual principal graphs are
+isomorphic. Figure~\ref{fig:exceptional-principal-pair} shows their common rooted graph.
+\end{theorem}
+
+\begin{figure}[!hb]
+\centering
+\setlength{\unitlength}{.0074\linewidth}
+\begin{picture}(74,34)(-2,-13)
+\linethickness{.65pt}
+\Line(0,0)(10,0)
+\Line(40,0)(30,0) \Line(40,0)(50,12) \Line(40,0)(50,4) \Line(40,0)(50,-4) \Line(40,0)(50,-12)
+\Line(20,0)(10,0) \Line(20,0)(30,0)
+\Line(60,16)(50,12)
+\Line(60,-8)(50,4) \Line(60,-8)(50,-4)
+\Line(60,0)(50,4)
+\Line(60,8)(50,12) \Line(60,8)(70,8)
+{\color{BrickRed}\linethickness{.85pt}
+\Line(0,0)(0,3)
+\Line(40,0)(40,3)
+\Line(20,0)(20,3)
+\Line(60,16)(60,19)
+\Line(60,-8)(60,-5)
+\cbezier(60,0)(63,2)(63,6)(60,8)
+}
+\put(0,0){\circle*{1.6}}
+\put(10,0){\circle*{1.6}}
+\put(20,0){\circle*{1.6}}
+\put(30,0){\circle*{1.6}}
+\put(40,0){\circle*{1.6}}
+\put(50,12){\circle*{1.6}}
+\put(50,4){\circle*{1.6}}
+\put(50,-4){\circle*{1.6}}
+\put(50,-12){\circle*{1.6}}
+\put(60,16){\circle*{1.6}}
+\put(60,8){\circle*{1.6}}
+\put(60,0){\circle*{1.6}}
+\put(60,-8){\circle*{1.6}}
+\put(70,8){\circle*{1.6}}
+\end{picture}
+\caption{The common principal and dual principal graph, rooted at the left.
+Ticks mark self-dual even vertices and the arc joins the even dual pair. In this common drawing, odd duality exchanges the top and third vertices at depth five and fixes all other odd positions.}
+\label{fig:exceptional-principal-pair}
+\end{figure}
+
+The factorization of right multiplication by $1+X_1$ suggests the principal graph. We construct a biunitary connection on the proposed graph pair. Its flat part gives a subfactor. To identify its principal graphs, we show that every rooted path matrix at depth five extends to a flat element and that the left and right inclusions generate the new blocks at depth six. The incidence matrices then identify $1+X_1$ as the canonical object and determine the labels of both even rings.
+
+\subsection{The four graphs and the connection}
+Write $x_i,y_i$ for the principal and dual even vertices and
+$m_j,\bar m_j$ for the respective odd vertices, with $0\le i,j\le6$.
+The following row supports specify the incidence matrices $P,Q$, with
+roots $x_0,y_0$. The lower-case labels index vertices of the connection. Each entry is a set of column indices.
+\[
+\begin{array}{c|ccccccc}
+i&0&1&2&3&4&5&6\\ \hline
+P_i&\{0\}&\{1,2,4,5,6\}&\{0,1\}&\{2\}&\{4,5\}&\{4\}&\{2,3\}\\
+Q_i&\{0\}&\{0,1\}&\{1,2,4,5,6\}&\{2,4\}&\{4\}&\{3,5\}&\{5\}
+\end{array}
+\]
+Write $i\mapsto i^*$ for $(5\ 6)$ on the principal even indices and
+$(4\ 5)$ on the dual even indices. Below we recover these involutions
+and $m_j^*=\bar m_j$ from the connection.
+
+The rooted graph isomorphism in Figure~\ref{fig:exceptional-principal-pair}
+sends $x_i$ to $y_{\alpha(i)}$ and $m_j$ to $\bar m_{\beta(j)}$, where the permutations of the index sets are
+$\alpha=(1\ 2)(3\ 6\ 5\ 4)$ and $\beta=(2\ 5)$.
+Indeed $P_{ij}=Q_{\alpha(i),\beta(j)}$, and $\alpha(i^*)=\alpha(i)^*$.
+This isomorphism is unique. The four vertices at depth five have degrees
+$3,3,2,1$. Exactly one of the two degree-three vertices lies at distance
+two from the depth-seven vertex. The vertices at depth six are then
+distinguished by their odd neighbors. From top to bottom the principal
+vertices at depth five are $m_2,m_4,m_5,m_6$. In the usual graph-pair
+convention, odd duality matches vertices in the two shadings
+\cite[Definition~2.4]{R8GraphOdometer}. Here $m_j^*=\bar m_j$, so after
+identifying the graphs by the rooted isomorphism, odd duality exchanges
+the top and third vertices at depth five and fixes every other odd
+vertex. Since $\beta=(2\ 5)$ is an involution, the rooted isomorphism
+and its inverse together give a shading exchange preserving the
+duality data of the graph pair.
+
+In the cell calculations $(i,j,k,l)$ denotes the face through
+$x_i,m_j,y_{k^*},\bar m_l$, in cyclic order. Thus $k$ is the dual
+of the displayed index of the negative even vertex. At this stage $*$
+denotes only the two specified permutations of indices. Such a face exists
+precisely when $P_{ij}Q_{kj}Q_{k^*l}P_{i^*l}=1$. We write $(x,m,y,n)$
+for these four cell indices below. In cell coordinates the horizontal incidence
+matrices are $P,Q_*$ and the vertical ones are $P_*,Q$, where the
+subscript $*$ permutes the even rows. Put $\delta=1+\phi$. Write
+$p_i,q_i$ for the Perron weights of $x_i,y_i$, respectively, with
+$p_0=q_0=1$. The even weights satisfy $p_i=p_{i^*}$ and $q_i=q_{i^*}$, so the weight of the cell corner indexed by $y$ is $q_y$ in either indexing convention. The next table orders the even vertices by weight. The identification of the
+even parts below will match column $j$ with $X_j$ in both shadings.
+\[
+\begin{array}{c|ccccccc}
+j&0&1&2&3&4&5&6\\\hline
+\text{principal vertex}&x_0&x_2&x_3&x_6&x_5&x_4&x_1\\
+\text{dual vertex}&y_0&y_1&y_6&y_5&y_4&y_3&y_2\\\midrule
+\text{weight}&1&1+3\phi&1+3\phi&2+3\phi&2+3\phi&3+6\phi&8+12\phi
+\end{array}
+\]
+The odd weight vector in incidence-column order is
+\[
+ z=(1+\phi,3+6\phi,4+7\phi,1+\phi,5+8\phi,4+7\phi,4+4\phi).
+\]
+Indeed $Pz=\delta p$, $Qz=\delta q$ and
+$P^{\mathsf t}p=Q^{\mathsf t}q=\delta z$.
+
+\begin{lemma}\label{lem:nc7-connection}
+The four-partite graph admits a biunitary connection nonzero on all
+$57$ squares. In rescaled path bases its crossing matrices and their
+inverses are defined over $K=\mathbb Q(\phi,i)$.
+\end{lemma}
+\begin{proof}
+Put $L=p_xq_y$ and $R=z_mz_n$ on each square. Define a real weight
+$h=h_{xmyn}$ by prescribing row and column sums. With $x,y$ fixed
+the matrix indexed by $m,n$ has every sum $L$; with $m,n$ fixed
+the matrix indexed by $x,y$ has every sum $R$. Starting with the singleton sums, whenever one entry in a sum is unknown, subtract the known entries from its prescribed total. This determines all $57$ values in $\mathbb Q(\phi)$. Each is positive, and substitution verifies every row and column sum, including those unused in the calculation. In unitary path bases the
+prescribed squared moduli at even and odd starts are $h/L$ and $h/R$,
+respectively.
+
+There are $41$ singleton blocks, twelve blocks of size two and one of size five, counting the two choices of opposite corners. We first construct the phases. For each face choose an amplitude $Z_{xmyn}\in K$ and use the phase $Z/|Z|$ at the even starts and its conjugate at the odd starts. Together with the prescribed moduli, these phases obey the quarter-turn convention of \cite[\S1.3, the renormalization axiom]{MPDesert}.
+
+The block of size five is at $(x,y)=(1,2)$. Order both axes by $1,2,4,5,6$, put $r=\phi^{-1}$ and $c=r^3/(3\sqrt5)$, and take its amplitude matrix to be
+\[
+ W=\begin{pmatrix}
+ 1&1&1&1&1\\ 1&A&B&C&H\\ 1&B&J&\bar B&C\\
+ 1&C&\bar B&\bar A&\bar H\\ 1&H&C&\bar H&C
+ \end{pmatrix},\quad
+ \begin{aligned}
+ A&=c(1+2ir^2), & B&=-c(r^3+2ir),\\
+ C&=-\sqrt5\,c, & H&=c(2+i),\qquad J=r^6 .
+ \end{aligned}
+\]
+Write $p_{mn}=h_{1m2n}/(p_1q_2)$ for the squared moduli of this block and $a_m=p_{m1}=p_{1m}$. The row-sum calculation gives
+\[
+ 16(a_1,a_2,a_4,a_5,a_6)=(r^8,3(3-\phi),3\phi,3(3-\phi),12r^3).
+\]
+Substitution in the two identities
+\[
+ |W_{mn}|^2=\frac{a_1 p_{mn}}{a_m a_n},\qquad
+ W\operatorname{diag}(a_m) W^*
+     =\operatorname{diag}(a_1/a_m)
+\]
+uses only $r^2=1-r$ and $\sqrt5=1+2r$. The first identity gives the physical matrix entries $W_{mn}\sqrt{a_m a_n/a_1}$. The second gives their orthonormality.
+
+Here is the full prescription outside this block. In the next table $E_{xy}$ denotes the block at the even corners $x,y$, and $O_{mn}$ the block at the odd corners $m,n$. The four digits specify the indices $xmyn$ of a face.
+\[
+\begin{array}{c|cccccc}
+\text{block}&E_{21}&E_{42}&O_{00}&O_{11}&O_{24}&O_{42}\\
+\text{face}&2010&4424&0000&1111&1234&1432\\\midrule
+\text{block}&O_{44}&E_{13}&O_{22}&O_{45}&O_{54}&O_{55}\\
+\text{face}&1434&1232&3222&1445&1554&1565
+\end{array}
+\]
+Set all other exterior amplitudes to one. Read the table from left to right, first the upper pair of rows and then the lower pair. In each block order both indices increasingly and name the positions $00,01,10,11$. The row and column sums give $h_{00}=h_{11}$ and $h_{01}=h_{10}$. Determine the one missing amplitude from
+\[
+      \frac{Z_{00}Z_{11}}{Z_{01}Z_{10}}=-\frac{h_{00}}{h_{01}} .
+\]
+For example, the other three amplitudes in $E_{21}$ are one, so $Z_{2010}=-h_{2010}/h_{2011}=-r^5/3$. At every step the three known amplitudes are nonzero. The negative cross ratio makes the two terms of the physical row inner product opposite in phase, and the equalities among the $h$'s give them the same modulus. This proves orthogonality in all twelve blocks, including those at odd corners where the phases are conjugated. All rows have norm one by the prescribed sums, also in the singleton blocks. This proves biunitarity.
+
+For flat transport it is convenient to remove the square roots from the crossings. For a face $f=(x,m,y,n)$ put $g_f=|Z_f|/\sqrt{h/L}$. Write $s_{ab}$ for the squared scale in the primary direction $a\to b$. The primary paths from $x$ to $y$ are $x\to m\to y$ and $x\to n\to y$. Their squared scale ratio must be $g_f^2$, so
+\[
+          s_{xm}s_{my}=g_f^2s_{xn}s_{ny},
+          \qquad g_f^2=Z_f\overline{Z_f}L/h .
+\]
+Take the breadth-first spanning tree rooted at $x_0$, ordering neighbors by their corner $x,m,y,n$ and then by their cell index. Set its $27$ squared scales to one. Repeatedly solve the lexicographically first face equation with one unknown edge. This determines the other $29$ scales in $\Q(\phi)$ by products and quotients of positive numbers. Substitution verifies every face equation.
+
+On each primary edge take the positive square root of its squared scale. On a reverse edge $u\to v$ use the reciprocal of the primary scale, multiplied by $\sqrt{w_u/w_v}$ on a horizontal edge and $\sqrt{w_v/w_u}$ on a vertical edge, where $w$ denotes the vertex weight. Each crossing is multiplied by the scale of its horizontal-then-vertical path divided by that of its vertical-then-horizontal path. At $x,y,m,n$ these multipliers are $g_f,(L/R)g_f,\sqrt{R/L}/g_f,\sqrt{R/L}/g_f$, respectively. Applying them to the physical entries gives
+\begin{equation}\label{eq:nc7-oriented}
+ Z,\qquad LZ/R,\qquad h/(LZ),\qquad h/(LZ).
+\end{equation}
+The inverse entry at transposed indices is the physical squared modulus ($h/L$ or $h/R$) divided by the corresponding entry in \eqref{eq:nc7-oriented}. Thus the crossings and their inverses are over $K$. The file \texttt{connection57.py} verifies the two weighted identities for $W$, reconstructs all twelve exterior amplitudes in the displayed order, and tests both matrix products in every rescaled block.
+\end{proof}
+
+\subsection{Four flat projections}
+For either even root $o$ write $B_n(o)=\bigoplus_t\operatorname{End}
+\mathbb C\mathcal P_n(o,t)$, where $\mathcal P_n(o,t)$ is the set
+of horizontal paths of length $n$ from $o$ to $t$.
+The horizontal graphs are finite and connected, with the positive Perron weights given above. By the flat-element construction \cite[\S2.4.3, following Theorem~2.13]{R8JMS}, the flat elements of Lemma~\ref{lem:nc7-connection} form an evaluable shaded planar $*$-subalgebra of the graph planar algebra. The graph planar algebra is unitary, and the squared Perron weights, normalized to sum to one on each shading, define a faithful spherical state \cite[Remark~3.73 and the preceding paragraph]{GMPPS}. On each flat zero-box space this state reads off the scalar, so it gives equal left and right closures and a positive trace on the flat part. Thus the flat part is a subfactor planar algebra by the evaluable-subalgebra criterion \cite[Theorem~2.5]{PPJellyfish}, and the reconstruction theorem \cite[\S5.4, Theorem~8]{GJS} realizes it by a subfactor of index $\delta^2$.
+
+Root evaluation of a flat family is an injective $*$-homomorphism in the unitary path basis. Indeed, if its value at the root is zero, \eqref{eq:nc7-transport} gives zero on every diagonal block at a vertical neighbor. Iteration gives zero throughout the connected vertical component. The two choices of component correspond to the two box shadings. To identify the principal graphs we show that the image at each root is all of $B_n(o)$.
+
+\begin{lemma}\label{lem:nc7-flat-four}
+The four shortest-path projections in $B_5(x_0)$ ending at $m_2,m_4,m_5,m_6$ extend to flat projections.
+\end{lemma}
+\begin{proof}
+Let $V(s)$ be the set of vertical neighbors of $s$. For any path length $n$
+let $F_{st}=K\mathcal P_n(s,t)$ be the vector space with that path basis. Sliding a vertical edge through
+the $n$ horizontal edges gives a matrix
+\[
+ D_{st}\colon\bigoplus_{v\in V(s)}F_{vt}
+         \longrightarrow\bigoplus_{u\in V(t)}F_{su},
+ \qquad E_{st}=D_{st}^{-1}.
+\]
+For two paths on the two sides of the strip the entry of $D_{st}$
+is zero if a connecting vertical edge is missing; otherwise it
+is the product of the $n$ oriented entries
+\eqref{eq:nc7-oriented}. The entry of $E_{st}$ is given by the
+transposed strip and its $n$ inverse entries.
+
+Take $n=5$. Give the four specified root paths distinct values $1,2,3,4$, in
+order, and give all other root paths value zero. A family of endomorphisms
+$T_{su}$ extending this diagonal root value is flat precisely when
+\begin{equation}\label{eq:nc7-transport}
+ E_{st}\Bigl(\bigoplus_{u\in V(t)}T_{su}\Bigr)D_{st}
+       =\bigoplus_{v\in V(s)}T_{vt} \qquad\text{for all }s,t .
+\end{equation}
+Here $s$ runs through the vertical component of the chosen root and $t$
+through the endpoints of the strips. The equation for a longer vertical
+path follows by composition. A change of horizontal path basis conjugates each block of $T$. The vertical edge spaces are one-dimensional, so their rescalings commute with the corresponding diagonal blocks and cancel in the transport equation.
+Evaluate \eqref{eq:nc7-transport} outward from the root in breadth-first
+order. For each $(s,t)$ test the off-diagonal blocks for zero, store the diagonal block at each $(v,t)$ on its first visit, and test equality on every later visit. These are all the block equations for flatness. At the principal root the full path calculation has the following sizes.
+\[
+\begin{array}{c|rrr}
+ &\text{vertical vertices}&\text{off-block entries}&
+  \text{consistency entries}\\\hline
+ n=5&14&110\,000&67\,401 .
+\end{array}
+\]
+Every off-block entry and every difference vanishes in $K$.
+These counts and equalities are reproducible by the two files in
+\texttt{path\_check/}: form each strip as five elementary crossings,
+use $\phi^2=\phi+1$, $i^2=-1$, and compare its four rational
+coordinates. A second implementation, \texttt{flat\_transport.py},
+restricts to images of the shortest-path idempotents at depths two,
+three and four before forming the fifth crossing. Its largest fiber
+has dimension $33$. The rescaling in Lemma~\ref{lem:nc7-connection} is diagonal on paths, so it preserves the diagonal root value in the unitary gauge. There $T^*$ has the same root value as $T$. Injectivity of evaluation gives $T^*=T$ and also $\prod_{j=0}^4(T-j)=0$. For $j=1,2,3,4$ the polynomial $\prod_{k\ne j}(T-k)/(j-k)$, with $0\le k\le4$, is the required orthogonal projection. Both implementations also run at the dual root, with the same full-path counts.
+\end{proof}
+
+\begin{proposition}\label{prop:nc7-full-flat}
+In both shadings, evaluation of the flat box space at the root is onto
+$B_n(o)$ for every $n$. In the displayed vertex labels the resulting
+principal and dual principal graphs have incidence matrices $P$ and $Q$.
+\end{proposition}
+\begin{proof}
+The two flat $n$-box spaces have the same dimension for $n\ge1$ by one-click rotation \cite[Notation~2.6]{PPJellyfish}. The rooted graph isomorphism gives $\dim B_n(x_0)=\dim B_n(y_0)$. By injectivity, fullness at the principal root therefore implies fullness at the dual root.
+
+At depths zero and one the identity spans $B_n(o)$. Suppose the preceding levels are full. The old summands in the Jones basic construction \cite[Definition~2.6]{BPStability} are the full matrix blocks at endpoints already reached in $n-2$ steps. To see their support in the rooted path basis, fix a length-$(n-2)$ path $\gamma$ to such an endpoint $t$. For neighbors $u,v$ of $t$, the Jones projection has nonzero entry $\sqrt{w_uw_v}/(\delta w_t)$ from the backtrack $\gamma v t$ to $\gamma u t$. Sandwiching it between matrix units of $B_{n-1}(o)$ with matching prefixes $\gamma u$ and $\gamma v$ gives a nonzero multiple of any prescribed matrix unit at $t$. The backtrack condition makes every other terminal block of this product zero. Up to depth four there is just one new vertex at each depth, reached by a unique path. The complement of the old blocks
+gives its projection. At depth five Lemma~\ref{lem:nc7-flat-four}
+supplies all four new blocks at $x_0$. Rotation now gives the full dual five-box space as well, including the projections used in the next paragraph.
+
+At depth six compress to the complement of the old blocks at $x_0$.
+In the following order the five remaining paths are specified by their
+last two vertices:
+\[
+ (m_2,x_3),\quad(m_4,x_4),\quad(m_5,x_4),\quad(m_4,x_5),\quad(m_2,x_6).
+\]
+Their algebra is $\mathbb C\oplus M_2(\mathbb C)\oplus\mathbb C\oplus
+\mathbb C$. In this order the right inclusions of $p_{m_5},p_{m_4}$
+are $E_{33}$ and $E_{22}+E_{44}$. To compute the left inclusion of a
+dual projection $p_{\bar m_k}$, remove the initial edge and compare
+the two paths
+\[
+ (m_0,x_2,m_1,x_1,m_j,x_i),\qquad
+ (y_0,\bar m_0,y_1,\bar m_1,y_2,\bar m_k).
+\]
+The six vertical edges in a strip join corresponding vertices of these two paths. The first five always exist; the last exists precisely when $P_{i^*k}=1$. For each allowed path $a$ let $d_a$ be the product of its five direct cells and $e_a$ the product of its five inverse cells. Since $y_0$ has a unique vertical neighbor and the source projection selects one dual path, the transported matrix has entry $e_a d_{a'}$ for terminal paths $a,a'$ in the same block, and zero between distinct terminal blocks.
+
+For $k=5$ only positions $2,3$ at $x_4$ occur. In the rescaled path basis, substitution from \eqref{eq:nc7-oriented} gives the following block there and zero elsewhere:
+\[
+ H=\begin{pmatrix}\phi/3&\phi/3\\ 1-\phi/3&1-\phi/3\end{pmatrix}.
+\]
+It has trace one and $H^2=H$. For $k=2$ only positions $1,4$ occur, at different terminals, giving $E_{11}+E_{44}$. Both off-diagonal entries of $H$ are nonzero, so $(1-E_{33})HE_{33}$ and $E_{33}H(1-E_{33})$ give nonzero multiples of $E_{23}$ and $E_{32}$. Their product is $(\sqrt5/9)E_{22}$, giving $E_{22}$ after division. Subtract it from $E_{22}+E_{44}$ to obtain $E_{44}$ and then from $E_{11}+E_{44}$ subtract $E_{44}$ to obtain $E_{11}$. The complement
+is the last scalar block. Thus the principal depth-six space is full.
+The dual space is full by rotation. At this depth both ambient spaces have dimension $177$.
+For each shading at depth six, \texttt{connection57.py}
+enumerates the five new paths, computes all left and
+right branch inclusions on their blocks by strip products, and checks
+that each family consists of mutually orthogonal idempotents summing
+to the compressed identity. Together the two families generate an algebra of dimension
+$7=1+2^2+1+1$. At depth seven each graph has a single new path, so the complement
+of the old blocks again gives its projection. At every later depth all blocks already occur two levels earlier. This proves fullness
+at every depth. Root evaluation now identifies each tower of flat
+box algebras with the corresponding tower $B_n(o)$, compatibly with
+inclusion by appending one edge. Their Bratteli diagrams recover $P,Q$ by \cite[Definition~2.6]{BPStability}. Finiteness of these graphs gives finite depth.
+\end{proof}
+
+\subsection{Fusion and duality of the two even parts}
+Let $b$ be the basic $N$--$M$ bimodule. Following the first two edges
+from either root gives the canonical objects
+$a=b\bar b=1+x_2$ and $a'=\bar b b=1+y_1$. We first express a fusion multiplicity as the rank of a flat projection.
+
+Choose a shortest root path to a simple $U$ and let $p_U$ be the
+diagonal matrix unit on that path. Fullness at the root gives a unique
+flat extension of $p_U$. Write $r_U(s,t)$ for the rank of its component
+on paths from $s$ to $t$. For a composable simple prefix $s$, choose a root path $\alpha$ ending at $s$ on its horizontal graph. The graph tensor product concatenates paths \cite[Theorem~3.35 and \S3.3.1]{GMPPS}. In the block ending at $t$, the tensor product of the rank-one path projection for $\alpha$ with $p_U$ is supported on paths with that prefix, and on their suffixes it is exactly the $(s,t)$ component of $p_U$. The rank is therefore $r_U(s,t)$. In the projection category, a minimal projection in the terminal block represents a copy of $t$ \cite[\S2.1, Definitions~2.2--2.3]{BPStability}. Consequently
+\[
+                         [sU:t]=r_U(s,t).
+\]
+This includes prefixes based at the opposite root: the component used there is the other member of the flat pair in \eqref{eq:nc7-transport}. The same argument applies to odd suffixes whenever the product is defined.
+
+One vertical edge at the root suffices to read off all products $\bar b U$, with $U$ any principal even or odd simple. Taking ranks in \eqref{eq:nc7-transport} gives
+\begin{equation}\label{eq:nc7-ranktransport}
+ \sum_{u\in V(t)}r_U(s,u)=\sum_{v\in V(s)}r_U(v,t).
+\end{equation}
+At $s=x_0$ the root rank is supported at $U$ with value one, and the only vertical neighbor is $\bar m_0=\bar b$. Thus
+\[
+                 [\bar b U:t]=\mathbf 1_{\{t\in V(U)\}}.
+\]
+The corresponding formula for $bU$ holds at the dual root.
+
+In particular, the simples in $x_i b$ are the horizontal neighbors indexed by $P_i$, and the simples in $\bar b x_i$ are the vertical neighbors indexed by $P_{i^*}$. Each occurs once. The principal-graph multiplicity formula and Frobenius reciprocity \cite[\S2.1, preceding Definition~2.4]{R8JMS} give
+\[
+ [x_i a:x_j]=|P_i\cap P_j|,\qquad
+ [a x_i:x_j]=|P_{i^*}\cap P_{j^*}|.
+\]
+At $i=j=5$ the counts are one and two, since $|P_5|=1$ and $|P_6|=2$. The same calculation with $Q$ at $i=j=4$ gives one and two on the dual side. Both even rings are therefore noncommutative. Write $R_a=PP^{\mathsf t}$ and $R_{a'}=QQ^{\mathsf t}$ for the right multiplication matrices in displayed vertex order.
+
+Each even ring has rank seven. Its simple dimensions are the normalized Perron weights \cite[Fact~2.8]{R8JMS}, all greater than one away from the unit. The necessary classification in Theorem~\ref{thm:perfectone} now implies that each is based-isomorphic to the exceptional ring. To identify the isomorphisms explicitly, the weight table leaves only the two ties at $1+3\phi$ and $2+3\phi$. By the automorphism of Corollary~\ref{cor:exceptionalgenerators} we may send the depth-two vertex $x_2$ to $X_1$. This sends $x_3$ to $X_2$, while the unique largest vertex $x_1$ must go to $X_6$. Row $3$ of $R_a$ gives $x_3(1+x_2)=x_3+x_1+x_6$. Comparing with $X_2X_1=X_6+X_3$ sends $x_6$ to $X_3$ and $x_5$ to $X_4$. This proves the principal labeling in the weight table. On the dual side, choose the isomorphism taking $y_1$ to $X_1$. The rooted isomorphism carries $R_a=PP^{\mathsf t}$ to $R_{a'}=QQ^{\mathsf t}$. The same row comparison at $y_{\alpha(3)}=y_6$ therefore gives the dual labeling in the table. The two based-ring identifications now give the same label to $x_i$ and $y_{\alpha(i)}$, so $x_i\mapsto y_{\alpha(i)}$ preserves every product. In particular the even dualities are $(5\ 6)$ and $(4\ 5)$, since $X_3^*=X_4$ and the other simples are self-dual.
+
+For $U=m_j$, the same one-edge formula reads $[\bar b m_j:y_{k^*}]=Q_{kj}$. If $m_j^*=\bar m_l$, duality identifies this multiplicity with $[\bar m_l b:y_k]=Q_{kl}$ from the dual graph. All columns of $Q$ are distinct, so $l=j$. This proves
+the duality assertion of Figure~\ref{fig:exceptional-principal-pair}.
+The reconstructed graph pair, with this duality, equals the four-partite
+input, which proves flatness in the sense of \cite[\S2.4.3]{R8JMS}
+and completes the proof of Theorem~\ref{thm:r8-realization}.
+
+For an independent check, the same flat-rank formula computes every right multiplication matrix directly from the cells. Start with the first edge of a shortest root path to $U$. Append one crossing and transport the projection at each subsequent endpoint by \eqref{eq:nc7-transport}. Restrict the next crossing to the image of this projection. Inductively the root image is exactly the chosen path prefix. For an exact restriction to the image of an idempotent $P_0=JI$ with $IJ=1$, multiply the original crossing by $I$ on the outgoing side and by $J$ on the incoming side. The fiber dimensions of the resulting crossing are $r_U(s,t)$.
+
+In each shading there is one nonunit even vertex at depth two, one at depth four and four at depth six. The depth-six vertex with two shortest paths gives the same ranks from either diagonal matrix unit. The file \texttt{flat\_transport.py} computes the six nonunit matrices and then, including the unit action, compares all $343$ entries per shading with Appendix~\ref{app:exceptional-fusion}. As a further check independent of the necessity theorem, \path{certificates/GRAPH_CHECK.md} derives the three characters and orientation from the incidence matrices.
+
+\subsection{Other standard invariants at this index}
+The graph in Figure~\ref{fig:exceptional-principal-pair} has seven
+even vertices and $\dim(N'\cap M_1)=2$ (the two length-four return walks at the root, \cite[Fact~2.9]{R8JMS}). We use these two invariants to distinguish our subfactor from the following examples of the same index.
+
+\smallskip\noindent\emph{The second relative commutant.}
+Liu classified the four standard invariants obtained by composing
+two $A_4$ inclusions \cite[Theorem~1.2]{R8LiuComposed}. Each has index $(4\cos^2(\pi/5))^2=\phi^4$ and a proper intermediate subfactor. Our irreducible inclusion with $\dim(N'\cap M_1)=2$ has none \cite[Theorem~10.8 and its following example]{AGPRigidity}.
+
+In the positive Fibonacci Hecke category of type $A_3$ of He and
+Liu \cite[Theorem~1.3(i), (ii), (iv) and Proposition~6.5]{HL}, the simples of dimension $\phi^2$
+are the length-two words $st$ in distinct marked Fibonacci generators.
+Each such object gives an endomorphism subfactor of index $\phi^4$.
+The generator rule \cite[(1.3)]{HL} gives $(st)(st)^*=1+s+sts$ for adjacent generators and $1+s+t+st$ for commuting generators. The sums of the squared
+multiplicities are three and four, respectively.
+
+\smallskip\noindent\emph{The number of even vertices.}
+For Wenzl's $\mathrm{SU}(3)_7$ subfactor, the index formula and principal graph in \cite[\S3, Corollary~3.4 and the formula immediately preceding it]{R8EvansKawahigashi} give, with $N=3$ and $n=10$,
+\[
+ [M:N]=\frac{\sin^2(3\pi/10)}{\sin^2(\pi/10)}=\phi^4.
+\]
+Its even vertices are the weights $(a,b)$ with $a,b\ge0$, $a+b\le7$ and $a\equiv b\pmod3$. For $b=0,1,\ldots,7$ the numbers of possible $a$ are $3,2,2,2,1,1,1,0$, respectively, giving twelve even vertices.
+
+For $V_2$ in $\mathrm{SU}(2)_8$, the quantum dimension in \cite[\S6, immediately before (6.1)]{KO} gives the same index $\dim(V_2)^2=\phi^4$. Here $V_1^2=1+V_2$ and $V_2^2=1+V_2+V_4$ by the $A_9$ fusion graph \cite[Theorem~6.1, type $A$]{KO}. Hence the even part of the endomorphism subfactor, generated by $V_2^2$, is the adjoint subcategory generated by $V_1^2$. Its five labels are $0,2,4,6,8$ \cite[Table~1 and the model conventions following it]{R5}. The Temperley--Lieb--Jones standard invariant at this
+index has principal graph $A_\infty$ \cite[\S4.2.6]{R8JMS}.
+\section{Restriction and twists in the Drinfeld center}\label{sec:centralrestrictions}
+
+For a pseudo-unitary categorification of the exceptional ring, we determine the multiset of pairs $([FZ],\theta_Z)$ as $Z$ ranges over the simple objects of its Drinfeld center. Here $F$ is the forgetful functor. We use the support of the rational modular characters, the Gram matrix of induction, and the first three indicators of a simple object of dimension $1+3\phi$.
+\begin{theorem}\label{thm:perfectexceptionalcenter}
+For every complex categorification $\mathcal C$ of the ring in Theorem~\ref{thm:perfectone}, the Drinfeld center has rank $29$. The category $\mathcal C$ has a unique pivotal structure, and this structure is spherical. Both $\mathcal C$ and its center with the induced ribbon structure have Frobenius--Schur exponent $60$. The following table gives the full restriction and twist data after passing to a pseudo-unitary Galois conjugate. A restriction column $(p,h,v,z)$ denotes $(p,v,v,z,z,v+z,h)$ in the basis $X_0,\ldots,X_6$ of Theorem~\ref{thm:perfectone}. Put $\zeta=e^{2\pi i/5}$, $\omega=e^{2\pi i/3}$. Repeated twists represent distinct labels. In the last row the two signs in $\omega^{\pm1}\zeta^{\pm1}$ are independent.
+\[
+\begin{array}{c|c|c}
+ & (p,h,v,z)&\text{twists}\\\hline
+ 1 &(1,0,0,0)&1\\
+ Q &(1,8,2,2)&1\\
+ B &(2,7,2,1)&1\\
+ C &(1,5,1,2)&1\\
+ Y &(0,1,0,1)&1\\
+ &(0,7,1,2)&i,i,-i,-i\\
+ &(0,1,0,0)&1,\zeta,\zeta^{-1}\\
+ &(0,5,1,1)&1,\zeta,\zeta^{-1}\\
+ &(0,3,1,1)&\zeta^2,\zeta^{-2}\\
+ &(0,9,2,2)&\zeta^2,\zeta^{-2}\\
+ &(0,4,1,1)&\omega,\omega^2,\quad
+ 2\text{ copies of each }\omega^{\pm1}\zeta^{\pm1}
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+\emph{Two rational modular characters.}
+Work in the pseudo-unitary Galois conjugate given by Theorem~\ref{thm:allncdescent}. Transport back supplies a spherical structure on $\mathcal C$. Its universal grading is trivial by Proposition~\ref{prop:strictnc}, so this pivotal structure is unique by \cite[Exercise~4.7.16 and Proposition~4.14.3]{EGNO}. Galois transport takes half-braidings and twists to their conjugates and commutes with forgetting the half-braiding. Thus it preserves restriction multiplicities and twist orders. 
+
+Let $1,Q,C,B$ be the simple summands of $I(1)$ attached to the characters $d,d',\lambda,t$, respectively. Here $t$ is the trace of the two-dimensional representation. Ostrik's induction theorem gives multiplicities $1,1,1,2$ and twist one for all four \cite[Theorems~2.5 and~2.13]{Ostrik}. Write $q_Z=S_{0Z}=\dim(FZ)/D$ and set $\beta_Z=4S_{BZ}$, $\gamma_Z=5S_{CZ}$. For a simple $Z$ in the center, the multiplicity vector of $FZ$ is central in the real based algebra and therefore lies in the span of $d,d',\lambda,t$. All four rows have the three coordinate equalities in the displayed restriction form. For this multiplicity vector $r_Z$, central induction gives $\beta_Z=t\cdot r_Z/2=p+v-z$ and $\gamma_Z=\lambda\cdot r_Z=p-h+v+3z$. The rational modular characters at $B,C$ have codegrees $16$ and $25$, respectively, by \cite[Example~2.9]{Ostrik}. The corresponding primitive idempotents are integral away from $2$ and $5$, respectively. By \cite[Lemma~7.7]{R6}, the $B$-row is supported on two-power twists and the $C$-row on five-power twists. The real rows of $B,C$ make both labels self-dual. Their common support has twist one, so $(STS)_{BC}=(S^2)_{BC}=0$. Since $B,C$ themselves have twist one, the modular relation $STS=T^{-1}ST^{-1}$ gives $S_{BC}=0$. As in Section~\ref{sec:exceptionalring}, the vacuum column and its positive Galois translate at $Q$ both have entries $1/4$ at $B$ and $1/5$ at $C$. The induction vector $m=e_0+e_Q+e_C+2e_B$ is fixed by $S$ and $T$ \cite[Theorem~2.5 and Proposition~2.8]{Ostrik}. Its $B$ and $C$ coordinates give $\beta_B=\gamma_C=3$.
+
+\smallskip\noindent\emph{Twist moments of the $B$-row.}
+The fusion table gives $[X_1X_1^*:X_1]=[X_2X_2^*:X_2]=1$, $[X_6X_6^*:X_5]=9$, and $[X_6X_6^*:X_6]=19$. Each $X_i$ here is self-dual. The odd multiplicities give second indicator $+1$ in all four cases by \cite[Theorem~3.4]{LPRprism}, and $X_3,X_4$ form a dual pair. Thus
+\begin{equation}\label{eq:exceptionalsecond}
+ (\nu_2(X_i))_{i=0}^6=(1,1,1,0,0,1,1).
+\end{equation}
+We use the induction formula $\nu_n(X_j)=\sum_Z q_Z[FZ:X_j]\theta_Z^n$ of \cite[Theorem~4.1]{NgS}. For $V=ST^2S$ this gives $V_{B0}=t\cdot(1,1,1,0,0,1,1)/8=1/2$. Choose a cyclotomic automorphism nontrivial on $\mathbb Q(\sqrt5)$ and trivial on the two-primary roots. It fixes the rational $B$-row and the twists on its support, and takes the vacuum row to the $Q$-row with positive sign. Hence $V_{BQ}=V_{B0}=1/2$. The common support gives $V_{BC}=0$, so $Vm=m$ gives $V_{BB}=1/2$. Off $1,Q,B,C$ the integer weights $\beta_Z^2$ have total $5$ by row norm. Their first two twist moments are $1,-3$, respectively, since $16(STS)_{BB}=12$, $16V_{BB}=8$, and the twist-one canonical summands contribute $11$ to each moment. Since $(\Re\theta)^2=(1+\Re(\theta^2))/2$, the weighted sum of the squared real parts is $(5-3)/2=1$. The canonical contribution to $\sum\beta_Z\gamma_Z=0$ is $2$, so some exterior label with $\beta_Z\ne0$ has twist one. Its weight must be one, and all other nonzero weights have twists $\pm i$. Their first moment forces weight two at each sign, which is a sum of two unit squares. Write $Y$ for the unique label of twist one in this exterior support of $\beta$. Then $\beta_Y\gamma_Y=-2$.
+
+The same row determines $q_Y$. Put $b=Se_B$ and let $b_0$ be its projection onto the twist-one subspace. The only other twists on the support of $b$ are $i$ and $-i$, so $2b_0=(T+T^{-1})b$. The modular relation $STS=T^{-1}ST^{-1}$ gives $S(Tb)=T^{-1}b$ because $Te_B=e_B$. As $B$ is self-dual and charge conjugation commutes with $S,T$, we have $S^2(Tb)=Tb$. Applying $S$ again gives $S(T^{-1}b)=Tb$. Hence $Sb_0=b_0$. The coordinates of $4b_0$ on $1,Q,B,C,Y$ are $1,1,3,0,\beta_Y$, respectively. Subtracting from the fixed vector $m$ gives another fixed vector $e_C-e_B-\beta_Y e_Y$. Its vacuum coordinate after applying $S$ is zero, so $\beta_Y q_Y=1/5-1/4=-1/20$. Positivity now gives
+\begin{equation}\label{eq:center-Y}
+ \beta_Y=-1,\qquad \gamma_Y=2,\qquad q_Y=1/20,\qquad
+ S(e_Y+e_C-e_B)=e_Y+e_C-e_B .
+\end{equation}
+
+\smallskip\noindent\emph{Which restrictions can occur?}
+To bound $\gamma_Z$, use the first moment of the $C$-row. The weights $\gamma_Z^2$ have total $25$ and first twist moment $25(STS)_{CC}=25S_{CC}=15$. The four summands of $I(1)$ and $Y$ already contribute $1+1+9+0+4=15$ to both sums. The other entries therefore have square mass ten and first moment zero. Their nonzero weights lie on roots of five-power order. Count each root with its weight. By \cite[Theorems~3.1 and~3.3(1)]{LamLeung}, a vanishing sum of roots of five-power order is a union of rotated copies of the five fifth roots. Weight ten gives two such copies, so any root has weight at most two. In particular $\gamma_Z^2\le2$, hence $\gamma_Z=0,\pm1$ on the remaining labels.
+
+The three integers $p,\beta,\gamma$ leave only $v$ to determine. Indeed the character equations give $z=p+v-\beta$ and $h=4p+4v-3\beta-\gamma$. Taking the dimension of the restriction in the ordered basis gives
+\begin{align*}
+ q&=\frac{p+h d_6+v(2d_1+d_5)+z(2d_3+d_5)}{D}\\
+  &=\frac p2-\frac{\beta}{4}-\frac{\gamma}{10}
+       +\frac{2v+2\beta+\gamma-5p}{30}\sqrt5 .
+\end{align*}
+At $1,Q,C,B$ the normalized dimensions are $1/D,1/D',1/5,1/4$. Comparing the coefficients of $\sqrt5$ gives $v=0,2,1,2$, respectively. At $Y$, \eqref{eq:center-Y} gives $p=0$, $\beta=-1$, $\gamma=2$ and rational $q$, so $v=0$. The two character equations now give all five named restrictions in the table.
+
+At every remaining label $p=0$. The values $S_{BZ}/q_Z$ and $S_{CZ}/q_Z$ are algebraic integers by \cite[Proposition~8.13.11(ii)]{EGNO}, so their norms from $K=\Q(\sqrt5)$ are integers.
+\begin{itemize}
+\item At the four labels of twist $\pm i$, $\beta=\pm1$ and $\gamma=0$. Putting $j=|v+\beta|$ gives $N_{K/\Q}(\beta/(4q))=45/(45-16j^2)$. For $j\ge3$ the denominator has absolute value greater than $45$. At $j=1,2$ its absolute values are $29,19$, neither of which divides $45$. Thus $j=0$, giving $v=1$ and $\beta=-1$.
+\item At the remaining labels $\beta=0$. If $\gamma=\pm1$, put $j=|2v+\gamma|$, an odd integer. Now $N_{K/\Q}(\gamma/(5q))=36/(9-5j^2)$. Every $j\ge5$ gives a nonzero norm of absolute value less than one. Thus $j=1$ or $3$. Requiring $h=4v-\gamma\ge0$ gives $v=0,1,2$ for $\gamma=-1$ and $v=1$ for $\gamma=1$.
+If $\gamma=0$, the restriction is nonzero, so $v>0$. By \cite[Proposition~3.3]{ENO}, $1/q=3\sqrt5/v$ is an algebraic integer. Since $\sqrt5=2\phi-1$, integrality in $\Z[\phi]$ is equivalent to $v\mid3$.
+\end{itemize}
+All the surviving reciprocals are integral, as shown in the last column.
+\[
+\begin{array}{c|rr|c|l}
+ &\beta&\gamma &(h,v,z)&1/q\\\hline
+ Y&-1&2&(1,0,1)&20\\
+ \theta=\pm i&-1&0&(7,1,2)&4\\\hline
+ &0&-1&(1,0,0),(5,1,1)&15\phi^2,\ 15\phi^{-2}\\
+ &0&1&(3,1,1)&5\phi\\
+ &0&-1&(9,2,2)&5\phi^{-1}\\
+ &0&0&(4,1,1)&3\sqrt5\\
+ &0&0&(12,3,3)&\sqrt5
+\end{array}
+\]
+
+\smallskip\noindent\emph{Multiplicities and fifth roots.}
+The first five named labels and the four of twist $\pm i$ account for nine restrictions. We need only one diagonal entry of the induction Gram matrix. By adjunction and the formula for $FI$ in \cite[Proposition~5.4]{ENO}, Appendix~\ref{app:exceptional-fusion} gives
+\[
+ \sum_Z v_Z^2=[FI(X_1):X_1]
+ =\sum_j[X_jX_1X_j^*:X_1]=36 .
+\]
+The nine known labels contribute $0^2+2^2+1^2+2^2+0^2+4\cdot1^2=13$, leaving $23$.
+
+The four labels with $p>0$ form a Galois-stable set. Indeed $1,Q$ form the orbit of the vacuum, and $B,C$ have rational modular characters. The zero set of $\beta$ is stable too, since the signed Galois action permutes the entries of its rational row up to sign. On the labels with $p=\beta=0$, the six values of $1/q_Z$ in the table are distinct. For the modular Galois permutation $Z\mapsto\widehat\sigma Z$, signed symmetry gives $q_{\widehat\sigma Z}=|\sigma(q_Z)|$, and its twist is $\sigma^2(\theta_Z)$ \cite[(4.3) and Theorem~II(iii)]{DLNG}. Thus the first pair of residual types has a common multiplicity $a$. The next two types likewise have a common multiplicity $c$. Write $d,g$ for the multiplicities of the last two single types. There are ten residual units of $\gamma^2$ mass, so $2a+2c=10$. The remaining $v^2$-sum gives $a+5c+d+9g=23$. Thus
+\[
+ a+c=5,\qquad d+9g=18-4c .
+\]
+Verlinde's formula \cite[Corollary~8.14.4]{EGNO} for $N_{CC}^{C}$ reads $125N_{CC}^{C}=\sum_Z\gamma_Z^3/q_Z$. The four summands of $I(1)$ contribute $D+D'+27\cdot5$, and $Y$ contributes $8\cdot20$. Each $a$ pair contributes $-45$, and each $c$ pair contributes $5$ since the signs are opposite. Using $D+D'=1080$ gives
+\[
+ 125N_{CC}^{C}=1080+27\cdot5+8\cdot20-45a+5c=1400-50a.
+\]
+Hence $a\equiv3\pmod5$ and $0\le a\le5$, so $a=3,c=2$ and $d+9g=10$.
+
+A twist of order at least $25$ in the $a$ or $c$ types would give a Galois orbit of size at least ten under the action $\theta\mapsto\theta^{k^2}$. These paired types have only six and four labels respectively. All ten twist orders therefore divide five, and $\sum\gamma^2\theta=0$ gives two labels at each fifth root. For $5\nmid n$ apply \eqref{eq:coprime-rational-row} with $P=0$, $E=C$ and $h=5$. Since $\gamma_Z=5S_{CZ}$, it gives $\sum_Z q_Z\gamma_Z\theta_Z^n=1$. The four canonical labels and $Y$ contribute one for every $n$. At $n=0$ the full sum is zero by orthogonality of the $C$-row and the vacuum row. Thus the sums over the ten residual labels with $\gamma\ne0$ are $-1$ at $n=0$ and zero at $n=1,2,3,4$. Fourier inversion gives total weight $-1/5$ at each fifth root. The four signed contributions are $-1/(15\phi^2),-\phi^2/15,1/(5\phi),-\phi/5$. The only pairs summing to $-1/5$ are the complementary two $a$-types and the complementary two $c$-types. Galois symmetry exchanges each pair of inverse nontrivial roots and preserves the partition into $a$ and $c$. Thus $a$ occupies $1$ and one inverse pair, and $c$ the other inverse pair.
+
+Let the $c$ pair be $\xi,\xi^{-1}$, $P_n=\xi^n+\xi^{-n}$. Form a multiset $H$ from the $d,g$ twists, repeating each with multiplicity $v^2$. Its cardinality is ten. On both types $q_Zv_Z=v_Z^2/(3\sqrt5)$, so their joint contribution to $\nu_n(X_1)$ is $(3\sqrt5)^{-1}\sum_{\eta\in H}\eta^n$. The total contribution of the $a,c$ types to $\nu_n(X_1)=\sum_Z q_Z v_Z\theta_Z^n$, when $5\nmid n$, is $4\sqrt5 P_n/15$. Indeed each $a$ pair contributes $\phi^2/15$ before its phase, and each $c$ pair contributes $(1+3\sqrt5)/10$. The labels $B,C,Q$ contribute $7/10+2/D'$. The four terms of twist $\pm i$ contribute zero when $n$ is odd and $-1$ when $n=2$. As $1/D'=3/20+\sqrt5/15$, $\nu_1(X_1)=0$ yields
+\[
+ \sum_{\eta\in H}\eta=-3\sqrt5-2-4P_1 .
+\]
+If $P_1=(\sqrt5-1)/2$, the right side is $-5\sqrt5$ and its absolute value exceeds ten. Hence $\xi=\zeta^{\pm2}$ and the sum is $-\sqrt5$. This already rules out $g>0$: nine copies of one root and a tenth root have a sum of absolute value at least eight. Thus $d=10$, and $H$ consists of the twists of ten individual labels, all of type $(4,1,1)$.
+
+\smallskip\noindent\emph{The ten remaining twists.}
+The second indicator of $X_1$ is one by \eqref{eq:exceptionalsecond}. Since $X_1$ is self-dual and $[X_1^2:X_1]=1$, the rotation space $\operatorname{Hom}(1,X_1^{\otimes3})$ is one-dimensional. Its indicator $\nu_3(X_1)$ is a cube root of unity by \cite[Definition~3.3 and Theorem~5.1]{NgPiv}. Substituting $P_2=P_3=(\sqrt5-1)/2$ into the preceding contributions gives
+\[
+ \sum_{\eta\in H}\eta^2=\sqrt5,\qquad
+ \sum_{\eta\in H}\eta^3=\sqrt5\bigl(3\nu_3(X_1)-5\bigr).
+\]
+The absolute value of the sum of cubes is at most ten. For either primitive cube root on the right its squared absolute value would be $5(9+25+15)=245$. Thus $\nu_3(X_1)=1$ and $\sum_{\eta\in H}\eta^3=-2\sqrt5$.
+
+The normalized dimension $1/(3\sqrt5)$ distinguishes the ten labels from every other type. Its absolute value is invariant under conjugation, so the modular Galois permutations preserve this set of labels and raise their twists to squares of units. Lemma~\ref{lem:ten-centertwists} below gives their twists from the three power sums and completes the table. The number of labels is $9+6+4+10=29$. The least common multiple of their twist orders is $60$. This is the Frobenius--Schur exponent of both $\cC$ and its center by \cite[Theorem~5.5 and Corollary~7.8]{NgS}.
+\end{proof}
+
+\begin{lemma}\label{lem:ten-centertwists}
+Let $H$ be a multiset of ten roots of unity, stable under raising to squares of units modulo their common order. Suppose the sums of their first, second and third powers are $-\sqrt5,\sqrt5,-2\sqrt5$, respectively. Then $H$ contains $\omega,\omega^2$ and two copies of each $\omega^{\pm1}\zeta^{\pm1}$, where $\omega=e^{2\pi i/3}$ and $\zeta=e^{2\pi i/5}$.
+\end{lemma}
+\begin{proof}
+Write the common order as $5^e M$ with $(5,M)=1$. The Chinese remainder theorem allows square powers to act on the five-part of a root while fixing its prime-to-five part. If $e\ge2$, a root whose five-part has order $5^e$ has at least $\varphi(5^e)/2\ge10$ distinct images this way. Equality requires $e=2$ and accounts for the entire multiset. The squares modulo $25$ include all five units congruent to $1$ modulo $5$, so these images occur in packets of five differing by all fifth roots. Their sum would be zero, contrary to the first moment. Thus $e\le1$.
+
+Since $-1$ is a square modulo $5$, the roots with nontrivial five-part occur in pairs. Write them as $\alpha\zeta^{\pm1}$ or $\beta\zeta^{\pm2}$, and denote the individual roots with trivial five-part by $\gamma$. All $\alpha,\beta,\gamma$ are $M$-th roots. Let $A_n,B_n$ be the sums of the $n$th powers of the respective pair coefficients, one term per pair, and $C_n$ the corresponding sum over the individual $\gamma$. The two real fifth-root sums are $(-1\pm\sqrt5)/2$. At $n=1$ the $\alpha$ pairs use the plus sign, and at $n=2,3$ they use the minus sign. The coefficients $A_n,B_n,C_n$ lie in $\Q(\zeta_M)$, over which $1$ and $\sqrt5$ are linearly independent: the automorphism fixing the $M$-th roots and sending $\zeta$ to $\zeta^2$ negates $\sqrt5$. Comparing the constant and radical terms in the three prescribed moments gives
+\[
+ 2C_n=A_n+B_n\quad(n=1,2,3),\qquad
+ (A_1-B_1,\ A_2-B_2,\ A_3-B_3)=(-2,-2,4).
+\]
+
+The last equality requires at least four pairs, and ten roots allow at most five. With five pairs there are no $\gamma$, so $A_3=2$, $B_3=-2$, and each kind occurs at least twice. There are then two or three $\beta$'s. But $B_1=B_2=1$ gives their second elementary symmetric function $(B_1^2-B_2)/2=0$. For two roots it is their nonzero product. For three roots on the unit circle it is their product times $\overline{B_1}$, also nonzero. Hence there are four pairs and two individual roots.
+
+Equality in $4=|A_3-B_3|\le4$ forces $\alpha^3=1$ and $\beta^3=-1$ for every pair. The four cube roots consisting of the $\alpha$'s and the $-\beta$'s sum to $-2$ by the first moment. Adding two copies of $1$ gives a vanishing sum of six cube roots. By \cite[Theorem~3.3(1)]{LamLeung} this consists of two complete triples, so the original four roots are two copies each of $\omega$ and $\omega^2$. Their squares also sum to $-2$, giving $A_2+B_2=-2$. Together with $A_2-B_2=-2$ this gives $B_2=0$. Every possible $\beta^2$ has real part $-1/2$, so there are no $\beta$ pairs. The two individual roots sum to $C_1=A_1/2=-1$. Together with $1$ they form a minimal vanishing triple, hence they are $\omega,\omega^2$ by \cite[Theorem~4.8]{LamLeung}.
+\end{proof}
+
+There is also an independent finite check of the lemma in the categorical case. Since the center has dimension $D^2$ with $N_{\Q(\sqrt5)/\Q}(D)=3600$, the categorical Cauchy theorem \cite[Theorem~3.9]{Cauchy} restricts prime divisors of twist orders to $2,3,5$. If a primitive $m$-th root occurs, its square orbit has size $|((\Z/m)^\times)^2|\le10$. The square subgroups at the three primes then bound their exponents by $6,3,2$, respectively, so $m\mid43\,200$. The program \texttt{center\_types.py} sends $\zeta_{43\,200}$ to $23\in\mathbb F_{43\,201}$ and enumerates unions of square orbits of total size ten. The three moments leave precisely the multiset in Lemma~\ref{lem:ten-centertwists}.
+
+\begin{corollary}\label{cor:perfectcentersimple}
+Every nonunit simple object in the center of a categorification of the exceptional ring tensor-generates the center.
+\end{corollary}
+\begin{proof}
+Restriction preserves Frobenius--Perron dimensions \cite[Proposition~4.5.7]{EGNO}. Every nonunit restriction in the table has dimension with strictly positive $\phi$-coefficient, hence has irrational Frobenius--Perron dimension. A symmetric fusion category over $\C$ has integral simple Frobenius--Perron dimensions by \cite[Corollary~9.9.25]{EGNO}, so the only symmetric fusion subcategory is trivial. Any fusion subcategory $\mathcal D$ therefore has trivial M\"uger center, so $\mathcal Z(\mathcal C)\simeq\mathcal D\boxtimes\mathcal D'$ by \cite[Theorem~3.13]{DGNOaction}. The prime rank $29$ forces every nontrivial $\mathcal D$ to be the whole center. The table gives trivial pointed subcategory, so the center equals its adjoint subcategory by \cite[Corollary~8.22.8]{EGNO}. Its universal grading is therefore trivial and its pivotal structure unique.
+\end{proof}
+
+\begin{corollary}\label{cor:perfectdualcenter}
+In the pseudo-unitary conjugate, the four labels of twist $\pm i$ and the eight of twist of order $15$ form six dual pairs, within their equal-twist classes. Each of the other seventeen labels has second Frobenius--Schur indicator $+1$. Moreover $r=e_Y+e_C-e_B$ is fixed by the modular representation, where $Y$ is the exterior twist-one label of normalized dimension $1/20$.
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:center-Y} gives $Sr=r$. All three terms have twist one, so $Tr=r$.
+
+Every restriction has an odd multiplicity on some $X_i$ of indicator $+1$ in \eqref{eq:exceptionalsecond}. For a self-dual central simple $L$, the pivotal forgetful functor preserves the sign of its self-duality. The induced nondegenerate form on $\operatorname{Hom}(X_i,FL)$ has sign $\nu_2(X_i)\nu_2(L)$, by the isotypic pairing argument in \cite[proof of Lemma~3.131]{R6}. An alternating form has even rank, so $\nu_2(L)=+1$.
+
+Put $A=X_0\oplus X_1\oplus X_2\oplus X_5\oplus X_6$. For a spherical fusion category write $\nu_2(\mathcal D)=\sum_{L\in\Irr(\mathcal D)}\dim(L)\nu_2(L)$. The higher Gauss sum formulas give $\nu_2(\mathcal Z(\mathcal C))=|\nu_2(\mathcal C)|^2$ \cite[Propositions~3.3 and~3.4]{NgSWGauss}. By \eqref{eq:exceptionalsecond}, $\nu_2(\mathcal C)=\dim A$. Thus the self-dual central simples have total dimension $(\dim A)^2$.
+
+Duality preserves each twist and each restriction, since all restriction columns are dual-invariant. Thus each of the seventeen singleton classes for these two invariants is self-dual. Their restrictions already have total dimension $(\dim A)^2$. In fact summing their columns gives
+\[
+ (5,16,16,17,17,33,71),
+\]
+which is also the coefficient vector of $A^2$ by Appendix~\ref{app:exceptional-fusion}. Every other label has positive dimension and indicator zero or $+1$, so all twelve remaining indicators vanish. The two members of each remaining class must therefore be mutual duals.
+\end{proof}
+\section{The rank-twenty-nine modular datum}\label{sec:rank29-data}
+
+Let $D=540+240\sqrt5$, $\phi=(1+\sqrt5)/2$ and $\xi=e^{2\pi i/60}$.
+We use the positive spherical structure and $T_{ii}=\theta_i$. Our normalized $S$ is the matrix of the modular representation in the convention of \cite[\S1.3]{DLNG}: for central simples $i,j$ and braiding $c$,
+\[
+ S_{ij}=D^{-1}\operatorname{tr}(c_{j,i^*}c_{i^*,j}).
+\]
+Dualizing the first index matters on the six pairs of non-self-dual labels. By \cite[\S1.3, (1.3), and \S1.4, (1.10)]{DLNG}, the center has multiplicative central charge one and
+$S^2=\mathsf C$, $STS=T^{-1}ST^{-1}$, where $\mathsf C e_j=e_{j^*}$.
+Unitarity and $\overline S=\mathsf C S$ follow from \cite[Proposition~2.12 and its proof in \S3.3]{ENO}.
+
+\begin{theorem}\label{thm:exceptionalmodularunique}
+For every pseudo-unitary categorification $\mathcal C$ of the exceptional ring, the normalized modular datum of $\mathcal Z(\mathcal C)$ is the same up to relabeling. Its rank is $29$, the conductor of its modular representation is $60$ and
+\[
+ S_{00}^{-1}=D,\qquad \operatorname{FPdim}\mathcal Z(\mathcal C)
+ =D^2=579600+259200\sqrt5 .
+\]
+Its matrices $S,T$ are given in Appendix~\ref{app:rank29-matrix}. In particular, all complex categorifications of the exceptional ring have the same based fusion ring of the center.
+\end{theorem}
+
+\begin{proof}
+The restriction and twist table in Theorem~\ref{thm:perfectexceptionalcenter} gives the same multiset of dimensions and twists for all pseudo-unitary categorifications of the exceptional ring. The recognition theorem below identifies their center matrices. The rank and twist order are read from that table, and the global dimension of the center is $D^2$. Finally, Theorem~\ref{thm:allncdescent} supplies a pseudo-unitary Galois conjugate of any complex categorification. The two spherical fusion categories have Galois-conjugate centers by \cite[Theorem~3.4]{BuicanRadhakrishnan}, and conjugation preserves the fusion multiplicities.
+\end{proof}
+
+\begin{theorem}[Recognition by dimensions and twists]\label{cor:oddextension}
+Let $\mathcal M$ be a pseudo-unitary modular category, with twists $\theta_L$ for its positive spherical structure. If the multiset of pairs $(\FPdim L,\theta_L)$ is the same as for the exceptional center, then the normalized matrices $S,T$ of $\mathcal M$ are those of Appendix~\ref{app:rank29-matrix}, up to simultaneous relabeling.
+\end{theorem}
+\begin{proof}
+Let $S,T$ denote the explicit matrices in Appendix~\ref{app:rank29-matrix}, and let $\mathsf C$ be the charge-conjugation permutation listed there. We use the following identities for the table. The matrix $S$ is symmetric and unitary, $S^2=\mathsf C$, and $STS=T^{-1}ST^{-1}$. Its vacuum column $q=Se_0$ is given by the dimensions in Theorem~\ref{thm:perfectexceptionalcenter}, and $q'=Se_Q$ is its entrywise quadratic conjugate. These identities, and the vacuum congruence identities below, are finite identities in $\Q(\xi)$ checked by \texttt{modular\_datum.py}.
+
+Choose a labeling of $\mathcal M$ matching the given pairs. The tensor unit is the unique label of dimension one. The vacuum column of $\mathcal M$ equals the listed column $q$, since $q_j=d_j/(\sum_k d_k^2)^{1/2}$ for $d_j=\FPdim L_j$. Write $S'$ for the positive normalized matrix of $\mathcal M$, $\mathsf C'$ for its duality permutation, and $E_+,E_-$ for the eigenspaces of the displayed permutation $\mathsf C$. Its seventeen singletons and six pairs give dimensions $23$ and $6$. The multiplicative central charge $q_0^{-1}\sum_jq_j^2\theta_j$ is one, since Theorem~\ref{thm:r8-realization} supplies a unitary categorification and Theorem~\ref{thm:perfectexceptionalcenter} gives these dimensions and twists for its Drinfeld center. Thus $S',T$ give a linear modular representation of level $60=\mathrm{ord}(T)$ by \cite[(1.7) and Theorem~II(i)]{DLNG}. An automorphism negating $\sqrt5$ sends $q$ to $q'$. By signed Galois symmetry and the square-power rule for twists \cite[Theorem~II(ii)--(iii)]{DLNG}, the vacuum goes to a twist-one label. The positive coordinate $q'_0$ fixes the sign and identifies that label uniquely as $Q$. Thus $S'e_Q=q'$.
+
+\smallskip\noindent\emph{Recovering the $B$-column.}
+The label $B$ is the unique twist-one label with $q_B=1/4$. For every Galois automorphism, the signed translate of its column still has this positive vacuum entry and twist one. Its sign is positive and the label is $B$, so the column is rational. The Verlinde eigenvalues are algebraic integers, since the fusion matrices are integral \cite[\S3.3]{ENO}. Thus the rational column at $B$ gives integers
+\[
+ u_j=S'_{jB}/q_B=4S'_{jB}.
+\]
+At $0,Q$ these values are both one, the latter because $q'_B=q_B$. Unitarity gives $\sum_j u_j^2=16$, so $|u_j|<4$ at each remaining label.
+
+By symmetry $S'_{Bj}/q_j=u_j/(4q_j)$ is also an algebraic integer. Put $K=\Q(\sqrt5)$. At $C$ and at labels $9$--$14$, $15$--$18$, $19$--$28$, the values of $60q_j$ and their reciprocal norms are
+\[
+\begin{array}{c|cccc}
+ j&C&9\text{--}14&15\text{--}18&19\text{--}28\\\hline
+ 60q_j&12&6\pm2\sqrt5&6\sqrt5\pm6&4\sqrt5\\
+ N_K(1/q_j)&25&225&-25&-45 .
+\end{array}
+\]
+The norm of $u_j/(4q_j)$ is $u_j^2 N_K(1/q_j)/16$. Every norm in the displayed row is odd, so integrality forces $4\mid u_j$. Hence all indicated entries vanish.
+
+Write $t=u_B$, $y=u_Y$ and $p_+,p_-$ for the sums of the two entries at twist $i,-i$, respectively. The vacuum entries at $0,Q$ sum to $6/20$, and those at $B,Y$ and the primitive fourth roots are $5/20,1/20,5/20$, respectively. The $(0,B)$ entries in $S'^2=\mathsf C'$ and $S'TS'=T^{-1}S'T^{-1}$ now give
+\[
+ 6+5t+y+5(p_++p_-)=0,\qquad 6+5t+y+5i(p_+-p_-)=20 .
+\]
+Thus $5t+y=14$ and $p_+=p_-=-2$. The four entries at $i,-i$ have squared sum at least four. The norm bound gives $t^2+y^2\le10$, so $t=3$ and $y=-1$. Equality forces the four entries to be $-1$. These are the entries of $4Se_B$ in the appendix. We have recovered the common column $b=Se_B=S'e_B$ from the dimensions and twists.
+
+\smallskip\noindent\emph{The charge-even space.}
+The labels $0,Q,B$ are self-dual in $\mathcal M$ since their vacuum entries distinguish them among the twist-one labels. Put $A=\{0\}\cup(\mathbb Z/60)^\times$ and define
+\[
+ U=\operatorname{span}\{e_0,e_Q,e_B,b,Tb,\ T^nq,T^nq'\ (n\in A)\},
+ \qquad W=U+T^{-1}U .
+\]
+These vectors lie in $E_+$. We first show that $S'=S$ on $U$. The generators $e_0,e_Q,e_B$ have images $q,q',b$. Since $0,Q,B$ are self-dual and $B$ has twist one, the modular relations give $Sq=e_0$, $Sq'=e_Q$, $Sb=e_B$, $S(Tb)=T^{-1}b$, and the same for $S'$. For a unit $n$ put $a=n^{-1}\bmod60$. By \cite[Theorem~II and Remark~4.5]{DLNG}, the modular representation $\rho'$ satisfies
+\[
+ S'T^nS'=T^{-a}S'G_nT^{-a},\qquad
+ G_n=\rho'\!\begin{pmatrix}n&0\\0&n^{-1}\end{pmatrix}
+     =\sigma_n(S')S'^{-1},\qquad \sigma_n(\xi)=\xi^n .
+\]
+The diagonal element $G_n$ fixes $e_0,e_Q$ or interchanges them according to the action of $\sigma_n$ on $\sqrt5$. Both signs are positive and both twists are one. Hence $S'T^nq,S'T^nq'$ are $T^{-a}q,T^{-a}q'$ in the order prescribed by $\sigma_n$. The explicit matrix $S$ satisfies the same identities on $e_0,e_Q$.
+
+We determine $W$ by first separating the distinct twists. Write $\zeta=\xi^{12}$ and $\omega=\xi^{20}$. The thirteen distinct twists are
+\[
+  \Omega=\{i,-i\}\ \cup\ \{\zeta^r:0\le r<5\}
+      \ \cup\ \{\omega^s\zeta^r:s=1,2,\ r=0,1,-1\}.
+\]
+The functions $\theta\mapsto\theta^n$, for $n\in H=A\cup(A-1)$, span all functions on $\Omega$. To see this, suppose complex coefficients $c_\theta$ satisfy $\sum_{\theta\in\Omega} c_\theta\theta^n=0$ for every $n\in H$. The exponents $0,30,1,31$ belong to $H$. Taking the differences for the pairs $(0,30)$ and $(1,31)$ cancels all fifteenth roots and gives $c_i+c_{-i}=c_i-c_{-i}=0$.
+
+Extend the remaining coefficients by zero to the full group $\mu_{15}$ of fifteenth roots. Modulo $15$ the exponents in $H$ occupy every residue except $5,9$: the unit exponents give $1,2,4,7,8,11,13,14$, and their shifts give $0,1,3,6,7,10,12,13$. Hence Fourier inversion on $\mu_{15}$ writes $c_z=az^{-5}+bz^{-9}$ for two constants $a,b$. Four fifteenth roots are absent from $\Omega$. Vanishing at any two of these forces $a=b=0$, since $z\mapsto z^4$ permutes $\mu_{15}$. This proves the spanning assertion. In particular each twist characteristic function is a linear combination of the stated powers. Applying it to $q$ and $q'$ puts their projections onto that twist eigenspace in $W$.
+
+Each twist of order $3$, $4$ or $15$ supports a single coordinate in $E_+$, and the projection of $q$ there is nonzero. At each primitive fifth root there are two self-dual coordinates. For $\zeta^{\pm1}$ the corresponding pair of entries of $60q$ is $(8-4\phi,4+4\phi)$ and the entries of $60q'$ are interchanged. For $\zeta^{\pm2}$ the pair for $60q$ is $(12\phi-12,12\phi)$ and quadratic conjugation negates and interchanges the entries. These values follow from $q_j=\dim(Fj)/D$ in the restriction table. In both cases the two vectors are independent because the two positive entries are distinct. At twist one, $b$ is supported only on $0,Q,B,Y$. Its entire support has twists $1,i,-i$, so its projection onto twist one is
+\[
+ \tfrac12(Tb+T^{-1}b)=\tfrac14(e_0+e_Q+3e_B-e_Y).
+\]
+Thus $W$ contains $e_0,e_Q,e_B,e_Y$. The other three coordinates are $C,9,10$. On these the two projected vectors are independent, since the entries at $9,10$ are distinct and interchanged by field conjugation. Both vectors are perpendicular to
+\[
+ h=e_9+e_{10}-e_C ,
+\]
+since the two vacuum entries at $9,10$ sum to $q_C=1/5$. The vector $h$ is also orthogonal to all the generators of $W$. Thus $W=E_+\cap h^\perp$. For the printed matrix $Sh=h$. Indeed the entries at $C,9,10$ give $h^{\mathsf t}Sh=3=\|h\|^2$, and $S$ preserves the norm. Since $Th=h$, the space $W$ is invariant under both $S$ and $T$.
+
+For $u,v\in U$ the symmetric bilinear form of either matrix on $W$ is determined by the known images on $U$. Indeed,
+\[
+ u^{\mathsf t}Sv=(Su)^{\mathsf t}v,\qquad
+ u^{\mathsf t}ST^{-1}v=(Su)^{\mathsf t}T^{-1}v,\qquad
+ (T^{-1}u)^{\mathsf t}S(T^{-1}v)=(Su)^{\mathsf t}T(Sv).
+\]
+The last equality is the modular relation. The right sides agree on replacing $S$ by $S'$. The orthogonal projection of $S'x$ onto $W$ is $Sx$ for every $x\in W$, since $W$ has a real basis and $Sx\in W$. Both matrices are unitary, so $\|S'x\|=\|Sx\|$. The component perpendicular to $W$ has norm zero, and $S'x=Sx$ on $W$.
+
+Since $q\in W$ and $W$ is $T$-invariant, both matrices give the same $v=ST^2q=S'T^2q$. Bantay expresses the number of self-dual simples as a genus-zero twisted dimension \cite[(5), (9) in the arXiv version]{BantayTrace}. With our normalization it equals
+\[
+ \#\{L:L\simeq L^*\}=\Tr((S')^2)=\sum_y\frac{|v_y|^4}{q_y^2}.
+\]
+Indeed, the categorical indicator formula \cite[Theorem~7.5 and Remark~7.6]{NgS} and the Verlinde formula \cite[Corollary~8.14.4]{EGNO} give $\nu_2=\overline{S'}\,(|v_y|^2/q_y)_y$, whose squared norm is the displayed sum. Thus the count is common to all the categories under comparison, and equals seventeen for the actual exceptional center by Corollary~\ref{cor:perfectdualcenter}. The seventeen singleton classes for the pair $(q_y,\theta_y)$ already account for them all, so duality interchanges the two labels in every remaining class.
+
+Consequently $E_+$ is also the charge-even space for $S'$. Its invariant subspace $W$ has dimension $22$ and orthogonal complement $\C h$ in $E_+$, so $S'h=\lambda h$ for a nonzero scalar $\lambda$. Since $Th=h$, the modular relation on this line gives $\lambda^2=\lambda$. Thus $S'h=h$, proving agreement on $E_+$.
+
+\smallskip\noindent\emph{The charge-odd sector.}
+Use the difference vectors $e_j-e_{j^*}$ on the six dual pairs. The difference vectors are mutually orthogonal and have equal norm. Hence the restricted matrix of $S'$ is symmetric and unitary in this basis, and purely imaginary because $\overline{S'}=\mathsf C S'$. By \cite[\S3, Lemma~7]{Eholzer}, each irreducible constituent is a tensor product over the factors of levels $4,3,5$. If both the level-four factor and the odd-level factor had a nontrivial $T$-eigenvalue, their product would have order divisible by both $2$ and an odd prime. No such twist occurs here. A factor on which $T$ acts trivially is trivial by $STS=T^{-1}ST^{-1}$. Since twist one is absent, the two fourth roots and the four primitive fifteenth roots span separate invariant spaces.
+
+On the fourth-root space the entries of $S'$ lie in $i\Q$. Indeed, for $n\equiv1\pmod4$ the level-four component of the diagonal element $G_n$ is the identity. The odd-level factor acts trivially, so $\sigma_n(S')=G_nS'$ fixes this block. Its entries therefore belong to $\Q(i)$ and are purely imaginary. If this two-dimensional representation were irreducible, its matrix for $S$ would have off-diagonal entries of absolute value $\sqrt3/2$ by the level-four classification in \cite[\S7, list preceding Table~A1 and the level-two row of Table~A1]{Eholzer}: the representation is the listed level-two representation tensored with a linear character. The two distinct $T$-eigenvalues make the change between unitary eigenbases diagonal up to permutation \cite[\S2.2, Lemma~2]{Eholzer}, so this absolute value would occur in our basis as well. It is impossible in $i\Q$. Thus the block consists of two characters. By \cite[\S2.2, Lemma~5(1)]{Eholzer}, $S=T^{-3}$ on a character, giving $\operatorname{diag}(i,-i)$ in the twist order $i,-i$.
+
+On the order-fifteen space the level-five action preserves each two-dimensional eigenspace of the cubic part $T_3$ of $T$. On either plane the fifth part $T_5$ has eigenvalues $\zeta,\zeta^{-1}$. Every linear character has $T$-order dividing $12$ \cite[\S2.2, Lemma~5(1)]{Eholzer}. Thus each plane carries an irreducible level-five representation, and the stated spectrum singles out the same representation $R_1(1,\chi_{-1})$ on both planes \cite[\S7, Table~A1]{Eholzer}. Its central $-I$ acts by $-1$, as one sees by squaring the tabulated matrix for $S$.
+
+The commuting level-three representation therefore acts on a multiplicity space of dimension two. Its central $-I$ acts trivially because both the full representation on $E_-$ and the level-five representation are odd. All irreducible degree-two level-three representations are odd \cite[\S7, list preceding Table~A1 and the level-three row]{Eholzer}: they are twists of the listed odd representation by cubic characters. Thus the multiplicity space splits into the two cubic characters with $T_3$-eigenvalues $\omega,\omega^{-1}$. Both have $S_3=1$ by \cite[\S2.2, Lemma~5(1)]{Eholzer}.
+
+It remains to identify the basis on each plane. With fifth parts ordered $\zeta,\zeta^{-1}$, Eholzer's level-five row gives
+\[
+ \frac{2i}{\sqrt5}\begin{pmatrix}
+ -\sin(\pi/5)&\sin(2\pi/5)\\ \sin(2\pi/5)&\sin(\pi/5)
+ \end{pmatrix}
+ =\frac{i}{\sqrt{2+\phi}}\begin{pmatrix}-1&\phi\\ \phi&1\end{pmatrix}.
+\]
+After dividing each difference vector by $\sqrt2$, the two orthonormal $T_5$-eigenbases differ by diagonal phases. Since the matrix in each basis is symmetric and the off-diagonal entries are nonzero, their phase ratio is $\pm1$. Exchanging the labels in one dual pair effects that sign change and fixes $E_+$. In the appendix order $\zeta^{-1},\zeta$, subtracting the columns of the two members of each pair gives the printed block $\frac1{30}\left(\begin{smallmatrix}v&u\\u&-v\end{smallmatrix}\right)$ on each plane, with $u,v$ as in Appendix~\ref{app:rank29-matrix}. This is the displayed matrix in reverse order. Thus the allowed exchanges give a simultaneous relabeling.
+\end{proof}
+
+An independent consistency test of the resulting matrix works over $\mathbb Z[\xi]$ with $A=60S$. For every unit $n$ modulo $60$ it recovers the signed permutation directly from the rows of $\sigma_n(A)$, checks the induced $n^2$-power action on all twists, and verifies $ST^nS=T^{-a}SG_nT^{-a}$ on all $29$ basis vectors for $a=n^{-1}\bmod 60$. It also verifies $A^2=3600\mathsf C$, $ATA=60T^{-1}AT^{-1}$, the $4495$ unordered three-point dimensions
+$60^{-3}\sum_l A_{il}A_{jl}A_{kl}/q_l$, the balancing equation with $i^*$ in the first tensor factor, all $29$ second indicators, and the Vafa congruences for four-point spaces. The restriction multiplicities in Theorem~\ref{thm:perfectexceptionalcenter} preserve every resulting Verlinde product in the seven-dimensional target ring.
+
+For the fields of matrix entries, Appendix~\ref{app:rank29-matrix} gives a direct description. The matrix $S$ generates $\Q(\zeta_{20})$: its entries recover $i$, $\sqrt5$ and $\zeta_5-\zeta_5^{-1}$, and $\zeta_5+\zeta_5^{-1}=(\sqrt5-1)/2$. Conversely all the entries lie in that field. The twists contain primitive third, fourth and fifth roots, so $\Q(T)=\Q(S,T)=\Q(\zeta_{60})$.
+\subsection{Comparison with the Fibonacci Hecke category of type \texorpdfstring{$A_3$}{A3}}
+\label{sec:heckecomparison}
+
+Let $\mathcal H=\mathcal C_0(A_3)$ be the positive Fibonacci Hecke category.
+The simples $X_w$ have dimensions $\phi^{\ell(w)}$ for $w\in S_4$ by \cite[Theorem~1.3(iv)]{HL}, and $\FPdim(\mathcal H)=540+240\sqrt5=D$ by \cite[Lemma~5.2 and (5.16)]{Tang}.
+
+\begin{theorem}\label{thm:heckecentermatch}
+The Drinfeld center of $\mathcal H$, with its positive spherical structure,
+has the matrices in Appendix~\ref{app:rank29-matrix}, up to a simultaneous permutation preserving the vacuum. In particular, they agree with the modular data of the center of every pseudo-unitary categorification of the exceptional rank-seven ring.
+\end{theorem}
+
+\begin{proof}
+Tang's tube calculation for $\mathcal H$ gives the dimensions and twists of its $29$ central simples in \cite[Appendix~B.3, computational supplement]{Tang}, file \path{computations/a3_exact_primitives_29.json} under \path{source_package/fourier_s}. The following permutation $j\mapsto\pi(j)$ matches the dimension and twist of appendix label $j$ to those of Tang's zero-based tube label $\pi(j)$. In order $j=0,\ldots,28$ it is
+\[
+\begin{gathered}
+ 0,27,25,28,26,5,11,4,10,3,18,1,19,2,20,\\
+ 12,17,13,16,23,24,8,15,22,6,7,21,9,14 .
+\end{gathered}
+\]
+In this order the arrays \path{dimension_coefficients} and \path{twist_exponents_mod60} give $Dq_j$ and the exponent of $\theta_j$ in base $\xi$, respectively. For example, the first three dimensions are $1$, $161+72\sqrt5$ and $135+60\sqrt5$, all with twist one. The equality of these $29$ pairs is an exact comparison in $\Q(\xi)$. The unitary realization of $\mathcal H$ in \cite[Proposition~6.5]{HL} gives its center the positive spherical structure, so Theorem~\ref{cor:oddextension} proves the result.
+\end{proof}
+
+There is also a comparison using Tang's printed rank-$74$ matrix $F$ for the center of $\mathcal H\rtimes C_2$, where $C_2$ exchanges the endpoints of $A_3$ \cite[Proposition~8.3, \S7.4 and Appendix~A]{Tang}. The matrix is real and $F^2=1$, so all its labels are self-dual. Label $9$ is the unit and $b=29$ is the only other invertible. Thus $1,b$ generate the canonical $\operatorname{Rep}(C_2)$. The extension is faithfully graded with neutral component $\mathcal H$, so \cite[Corollary~3.7]{GNN} identifies $\mathcal Z(\mathcal H)$ with the de-equivariantization of the centralizer of $b$.
+
+In the centralizer, tensoring by $b$ has $17$ two-element orbits and fixes the six Fourier labels $43,44,65,66,67,68$. For an orbit $O$, write $L_O$ for the corresponding local simples. Apply \cite[Corollary~2.13 and Theorem~3.14]{BurciuNatale} to the action of $C_2$ on the local category. A fixed local simple has two equivariant lifts, interchanged by tensoring with $b$, since its two stabilizer characters differ by the sign character. A two-element orbit of local simples has trivial stabilizer and gives one $b$-fixed ambient simple. Thus $|L_O|=2/|O|$. Each member of $L_O$, viewed as a module over $1\oplus b$, has underlying ambient object $\bigoplus_{X\in O}X$. For $X\in O$, $Z\in P$, write $F_{O,P}=F_{X,Z}$. Since $Z$ centralizes $b$, $F_{b,Z}=F_{9,Z}$, and the modular character at $Z$ gives $F_{bX,Z}=F_{X,Z}$ \cite[Proposition~8.13.11(i)]{EGNO}. Symmetry gives independence in the second index. If $R_{Xx}$ is the multiplicity of $X$ in the underlying object of a local simple $x$, then $RS=FR$ by \cite[Theorem~4.5]{KO}. Restriction preserves duality, so this normalized intertwiner also holds with our first index dualized. At $X\in O$, $y\in L_P$, it reads
+\begin{equation}\label{eq:orbitfourier}
+ \sum_{x\in L_O} S_{xy}=|P| F_{O,P}.
+\end{equation}
+For the unit orbit $O_0=\{9,29\}$ this gives $q_y=|P|F_{O_0,P}$, and the local twist of $y$ is the common twist on $P$. This recovers the same pairs directly from the printed matrix. The certificates verify all $23^2$ orbit sums, and also compare the $841$ entries of $60S$, all twists and duals under $\pi$ with Tang's supplementary rank-$29$ matrix in \path{computations/a3_modular_exact_reconstruction.json}.
+
+By \cite[Propositions~7.1--7.2]{HL}, every fusion subcategory of $\mathcal H$ is the standard parabolic category for a subset of the three Coxeter generators. Their ranks are the corresponding subgroup orders $1,2,4,6,24$, so the rank-seven even part of our subfactor cannot occur as a fusion subcategory of $\mathcal H$. Whether these two fusion categories are categorically
+Morita equivalent remains open here.
+\clearpage
+\appendix
+\section{Fusion rules of the exceptional ring}\label{app:exceptional-fusion}
+Let $d_i=\FPdim(X_i)$, where $X_0=1$, and put $\phi=(1+\sqrt5)/2$.
+By Corollary~\ref{cor:exceptionalgenerators}, the two smallest nonunit simples generate the ring, and exchanging them induces $(X_1\ X_2)(X_3\ X_4)$. Thus the based automorphism group has order two. In nondecreasing dimension order, the choice of $X_1$ and the convention $X_1X_2=X_4+X_6$ fix all labels. Their dimensions are
+\[
+\begin{array}{c|rrrrrrr}
+i&0&1&2&3&4&5&6\\\midrule
+d_i&1&1+3\phi&1+3\phi&2+3\phi&2+3\phi&3+6\phi&8+12\phi\\
+\text{approx.}&1&5.854102&5.854102&6.854102&6.854102&12.708204&27.416408
+\end{array}
+\]
+For the index $\iota=2+3\phi$ we have $\iota^2=7\iota-1$. The squared dimensions sum to $1+2(\iota-1)^2+2\iota^2+(2\iota-1)^2+16\iota^2=160\iota-20$. Thus
+\[
+ D=\sum_{i=0}^6 d_i^2=300+480\phi=540+240\sqrt5\approx 1076.656315.
+\]
+Row $j$ of $N_i$ lists the coefficients of $X_iX_j$ in the basis
+$(X_0,\ldots,X_6)$, so $(N_i)_{jk}=N_{ij}^k$. For the row vector $e_\ell$ representing $X_\ell$, $e_\ell N_jN_i$ represents $X_i(X_jX_\ell)$. Expanding $(X_iX_j)X_\ell$ therefore gives $N_jN_i=\sum_k N_{ij}^k N_k$. The unit gives $N_0=I_7$.
+% BEGIN EXCEPTIONAL FUSION MATRICES
+\begingroup
+\normalsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\arraycolsep}{4.4pt}
+\[
+N_1=\begin{pmatrix}
+0&1&0&0&0&0&0\\
+1&1&0&0&0&0&1\\
+0&0&0&0&1&0&1\\
+0&0&0&0&0&1&1\\
+0&0&1&0&1&0&1\\
+0&0&0&1&0&1&2\\
+0&1&1&1&1&2&4
+\end{pmatrix},\qquad
+N_2=\begin{pmatrix}
+0&0&1&0&0&0&0\\
+0&0&0&1&0&0&1\\
+1&0&1&0&0&0&1\\
+0&1&0&1&0&0&1\\
+0&0&0&0&0&1&1\\
+0&0&0&0&1&1&2\\
+0&1&1&1&1&2&4
+\end{pmatrix},
+\]
+\[
+N_3=\begin{pmatrix}
+0&0&0&1&0&0&0\\
+0&0&1&1&0&0&1\\
+0&0&0&0&0&1&1\\
+0&0&0&0&1&1&1\\
+1&0&1&0&0&1&1\\
+0&1&0&1&1&1&2\\
+0&1&1&1&1&2&5
+\end{pmatrix},\qquad
+N_4=\begin{pmatrix}
+0&0&0&0&1&0&0\\
+0&0&0&0&0&1&1\\
+0&1&0&0&1&0&1\\
+1&1&0&0&0&1&1\\
+0&0&0&1&0&1&1\\
+0&0&1&1&1&1&2\\
+0&1&1&1&1&2&5
+\end{pmatrix},
+\]
+\[
+N_5=\begin{pmatrix}
+0&0&0&0&0&1&0\\
+0&0&0&0&1&1&2\\
+0&0&0&1&0&1&2\\
+0&0&1&1&1&1&2\\
+0&1&0&1&1&1&2\\
+1&1&1&1&1&2&4\\
+0&2&2&2&2&4&9
+\end{pmatrix},\qquad
+N_6=\begin{pmatrix}
+0&0&0&0&0&0&1\\
+0&1&1&1&1&2&4\\
+0&1&1&1&1&2&4\\
+0&1&1&1&1&2&5\\
+0&1&1&1&1&2&5\\
+0&2&2&2&2&4&9\\
+1&4&4&5&5&9&19
+\end{pmatrix}.
+\]
+\endgroup
+% END EXCEPTIONAL FUSION MATRICES
+Frobenius reciprocity gives $N_{i^*}=N_i^{\mathsf t}$ \cite[Proposition~3.1.6]{EGNO}. Here $N_4=N_3^{\mathsf t}$ and the other four displayed matrices are symmetric.
+
+Formula~\eqref{eq:terminal-fusion-products} recovers the matrices from the three scalar characters and the explicit two-dimensional representation.
+\clearpage
+% BEGIN GENERATED MODULAR TABLE
+\section{The modular matrices}\label{app:rank29-matrix}
+Let $D=540+240\sqrt5$, $s=\sqrt5$, $\xi=e^{2\pi i/60}$ and $\zeta=\xi^{12}$. Write
+\[
+ u=6s(\zeta-\zeta^{-1}),\qquad v=6s(\zeta^2-\zeta^{-2}).
+\]
+The central simples are numbered $0,\ldots,28$. The first five are $0,Q,B,C,Y$.
+For each subsequent label $j$, its twist and the multiplicity $h_j=[Fj:X_6]$ determine its restriction tuple in Theorem~\ref{thm:perfectexceptionalcenter}.
+
+The two tables give the entries of $60S$ on one representative of each of the $23$ duality orbits. Read the row and column labels in the original numbering. The first table also gives $j^*$, $h_j$ and the twist exponent $k_j$, where $T_{jj}=T_{j^*j^*}=\xi^{k_j}$. A dot denotes zero. Symmetry supplies the upper triangle. For an omitted label use
+\[
+ S_{j^*l}=S_{jl^*}=\overline{S_{jl}},\qquad S_{j^*l^*}=S_{jl}.
+\]
+For example, $60S_{00}=9-4s=60/D$. Row $5$ gives $T_{66}=T_{55}=i$ and $60S_{65}=\overline{60S_{55}}=-15-30i$.
+\begingroup\scriptsize
+\setlength{\arraycolsep}{2pt}\renewcommand{\arraystretch}{1.04}
+\[
+\begin{array}{@{}rrrr|*{11}{r}@{}}
+j&j^*&k_j&h_j&0&1&2&3&4&5&7&9&10&11&12\\ \hline
+0&0&0&0&9-4s\\
+1&1&0&8&9+4s&9-4s\\
+2&2&0&7&15&15&45\\
+3&3&0&5&12&12&\cdot&36\\
+4&4&0&1&3&3&-15&24&21\\
+5&6&15&7&15&15&-15&\cdot&-15&-15+30i\\
+7&8&45&7&15&15&-15&\cdot&-15&15&-15-30i\\
+9&9&0&1&6-2s&6+2s&\cdot&-12&12&\cdot&\cdot&24-4s\\
+10&10&0&5&6+2s&6-2s&\cdot&-12&12&\cdot&\cdot&24+4s&24-4s\\
+11&11&12&1&6-2s&6+2s&\cdot&-12&12&\cdot&\cdot&-6+2s&-6-2s&14-2s\\
+12&12&12&5&6+2s&6-2s&\cdot&-12&12&\cdot&\cdot&-6-2s&-6+2s&4-4s&14-2s\\
+13&13&48&1&6-2s&6+2s&\cdot&-12&12&\cdot&\cdot&-6+2s&-6-2s&4+4s&14+2s\\
+14&14&48&5&6+2s&6-2s&\cdot&-12&12&\cdot&\cdot&-6-2s&-6+2s&14+2s&4+4s\\
+15&15&24&3&-6+6s&-6-6s&\cdot&12&-12&\cdot&\cdot&6+6s&6-6s&6+6s&6+6s\\
+16&16&24&9&6+6s&6-6s&\cdot&-12&12&\cdot&\cdot&-6+6s&-6-6s&-6-6s&-6-6s\\
+17&17&36&3&-6+6s&-6-6s&\cdot&12&-12&\cdot&\cdot&6+6s&6-6s&6-6s&6-6s\\
+18&18&36&9&6+6s&6-6s&\cdot&-12&12&\cdot&\cdot&-6+6s&-6-6s&-6+6s&-6+6s\\
+19&19&20&4&4s&-4s&\cdot&\cdot&\cdot&\cdot&\cdot&-4s&4s&8s&-8s\\
+20&20&40&4&4s&-4s&\cdot&\cdot&\cdot&\cdot&\cdot&-4s&4s&8s&-8s\\
+21&22&8&4&4s&-4s&\cdot&\cdot&\cdot&\cdot&\cdot&-4s&4s&10-2s&-10+2s\\
+23&24&32&4&4s&-4s&\cdot&\cdot&\cdot&\cdot&\cdot&-4s&4s&-10-2s&10+2s\\
+25&26&28&4&4s&-4s&\cdot&\cdot&\cdot&\cdot&\cdot&-4s&4s&10-2s&-10+2s\\
+27&28&52&4&4s&-4s&\cdot&\cdot&\cdot&\cdot&\cdot&-4s&4s&-10-2s&10+2s\\
+\end{array}
+\]
+\[
+\begin{array}{@{}r|*{12}{r}@{}}
+j&13&14&15&16&17&18&19&20&21&23&25&27\\ \hline
+13&14-2s\\
+14&4-4s&14-2s\\
+15&6-6s&6-6s&-6+6s\\
+16&-6+6s&-6+6s&-24&-6+6s\\
+17&6+6s&6+6s&24&6+6s&-6+6s\\
+18&-6-6s&-6-6s&6+6s&24&-24&-6+6s\\
+19&8s&-8s&\cdot&\cdot&\cdot&\cdot&-4s\\
+20&8s&-8s&\cdot&\cdot&\cdot&\cdot&8s&-4s\\
+21&-10-2s&10+2s&\cdot&\cdot&\cdot&\cdot&-4s&8s&5+s+v\\
+23&10-2s&-10+2s&\cdot&\cdot&\cdot&\cdot&-4s&8s&-5+s+u&5+s-v\\
+25&-10-2s&10+2s&\cdot&\cdot&\cdot&\cdot&8s&-4s&-10-2s&10-2s&5+s+v\\
+27&10-2s&-10+2s&\cdot&\cdot&\cdot&\cdot&8s&-4s&10-2s&-10-2s&-5+s+u&5+s-v\\
+\end{array}
+\]
+\endgroup
+% END GENERATED MODULAR TABLE
+\clearpage
+\section*{Data availability}
+\addcontentsline{toc}{section}{Data availability}
+The accompanying archive contains the three fusion tensors, the subfactor
+connection, the complete rank-$29$ modular datum and the orbit sums used
+in the comparison with Tang. The verification record in
+\path{certificates/VERIFICATION.md} lists the inputs and the identities checked. Run \texttt{python3 replay.py} from the root of the archive. The option \texttt{--raw} also checks flat transport in the full path basis. Software requirements are in the README.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small
+\bibitem{ABDP} M.~A. Alekseyev, W. Bruns, J. Dong and S. Palcoux, Classifying integral Grothendieck rings up to rank 5 and beyond, \emph{Lett. Math. Phys.} 116 (2026), article 141. \href{https://doi.org/10.1007/s11005-026-02164-7}{DOI}, \href{https://arxiv.org/abs/2507.07023v2}{arXiv:2507.07023v2}, \href{https://arxiv.org/src/2507.07023v2/anc/appendices.pdf}{supplementary appendices}. Numbering follows v2.
+\bibitem{DLMF27} T.~M. Apostol, Functions of number theory, in \emph{NIST Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/27.10}{\S27.10, Periodic Number-Theoretic Functions}.
+\bibitem{AGPRigidity} T.~A. Azzouz, M. Ghosh and S. Palcoux, Local Ocneanu rigidity for separable algebra objects, \href{https://arxiv.org/abs/2609.10440v3}{arXiv:2609.10440v3} (2026).
+\bibitem{BantayTrace} P.~Bantay, On generalizations of Verlinde's formula, \emph{J. Geom. Phys.} 48 (2003), 44--51. \href{https://doi.org/10.1016/S0393-0440(03)00024-X}{DOI}, \href{https://arxiv.org/abs/hep-th/0007164}{arXiv:hep-th/0007164}.
+\bibitem{BPStability} S. Bigelow and D. Penneys, Principal graph stability and the jellyfish algorithm, \emph{Math. Ann.} 358 (2014), 1--24. \href{https://arxiv.org/abs/1208.1564v1}{arXiv:1208.1564v1}.
+\bibitem{Cauchy} P. Bruillard, S.-H. Ng, E. C. Rowell and Z. Wang, Rank-finiteness for modular categories, \emph{J. Amer. Math. Soc.} 29 (2016), 857--881.
+\bibitem{BuicanRadhakrishnan} M.~Buican and R.~Radhakrishnan, Galois orbits of TQFTs: symmetries and unitarity, \emph{J. High Energy Phys.} (2022), no.~1, article~004. \href{https://doi.org/10.1007/JHEP01(2022)004}{DOI}.
+\bibitem{BurciuNatale} S.~Burciu and S.~Natale, Fusion rules of equivariantizations of fusion categories, \emph{J. Math. Phys.} 54 (2013), no.~1, 013511. \href{https://arxiv.org/abs/1206.6625}{arXiv:1206.6625}.
+\bibitem{Chabert} J.-L.~Chabert, What can we say about the P\'olya group of a bicyclic biquadratic number field?, \emph{Moroccan J. Algebra Geom. Appl.} 2 (2023), 70--82.
+\bibitem{DLNG} C.~Dong, X.~Lin and S.-H.~Ng, Congruence property in conformal field theory, \emph{Algebra Number Theory} 9 (2015), 2121--2166. \href{https://doi.org/10.2140/ant.2015.9.2121}{doi:10.2140/ant.2015.9.2121}.
+\bibitem{R4} J.~Dong, S.~Palcoux and A.~Plessis, Grothendieck rings of complex fusion categories: rank 4, \href{https://hexagonmath.org/2611.00645v2}{Hexagon 2611.00645v2} (2026).
+\bibitem{DongSchopieray} J.~Dong and A.~Schopieray, Near-integral fusion, \href{https://arxiv.org/abs/2407.15955v1}{arXiv:2407.15955v1} (2024).
+\bibitem{DGNOaction} V. Drinfeld, S. Gelaki, D. Nikshych and V. Ostrik, On braided fusion categories I, \emph{Selecta Math.} (N.S.) 16 (2010), 1--119, \href{https://arxiv.org/abs/0906.0620}{arXiv:0906.0620}.
+\bibitem{Eholzer} W.~Eholzer, On the classification of modular fusion algebras, \emph{Comm. Math. Phys.} 172 (1995), 623--659. \href{https://arxiv.org/abs/hep-th/9408160}{arXiv:hep-th/9408160}.
+\bibitem{EGNO} P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, \emph{Tensor Categories}, AMS Mathematical Surveys and Monographs 205 (2015).
+\bibitem{ENO} P. Etingof, D. Nikshych and V. Ostrik, On fusion categories, \emph{Ann. of Math.} 162 (2005), 581--642.
+\bibitem{R8EvansKawahigashi} D.~E. Evans and Y.~Kawahigashi, Orbifold subfactors from Hecke algebras, \emph{Comm. Math. Phys.} 165 (1994), 445--484. \href{https://doi.org/10.1007/BF02099420}{DOI}.
+\bibitem{FRSeven} J.~Fuchs, I.~Runkel and C.~Schweigert, A reason for fusion rules to be even, \emph{J. Phys. A} 35 (2002), L255--L259. \href{https://doi.org/10.1088/0305-4470/35/19/102}{DOI}.
+\bibitem{GHR} C.~Galindo, S.-M.~Hong and E.~C.~Rowell, Generalized and quasi-localizations of braid group representations, \emph{Int. Math. Res. Not. IMRN} 2013 (2013), 693--731. \href{https://doi.org/10.1093/imrn/rnr269}{DOI}, \href{https://arxiv.org/abs/1105.5048}{arXiv:1105.5048}.
+\bibitem{GannonSchopieray} T.~Gannon and A.~Schopieray, Algebraic number fields generated by dimensions in fusion rings, \emph{Commun. Number Theory Phys.} 18 (2024), 705--743. \href{https://arxiv.org/abs/1912.12260}{arXiv:1912.12260}.
+\bibitem{GNN} S. Gelaki, D. Naidu and D. Nikshych, Centers of graded fusion categories, \emph{Algebra Number Theory} 3 (2009), 959--990.
+\bibitem{GN} S. Gelaki and D. Nikshych, Nilpotent fusion categories, \emph{Adv. Math.} 217 (2008), 1053--1071.
+\bibitem{GMPPS} P. Grossman, S. Morrison, D. Penneys, E. Peters and N. Snyder, The extended Haagerup fusion categories, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} (4) 56 (2023), 589--664. References use the numbering of \href{https://arxiv.org/abs/1810.06076v1}{arXiv:1810.06076v1}.
+\bibitem{GJS} A.~Guionnet, V.~F.~R. Jones and D.~Shlyakhtenko, Random matrices, free probability, planar algebras and subfactors, in \emph{Quanta of Maths}, Clay Math. Proc. 11 (2010), 201--239. \href{https://arxiv.org/abs/0712.2904v2}{arXiv:0712.2904v2}.
+\bibitem{HL} H.~He and Z.~Liu, Coxeter rigidity and ADE classification of Fibonacci-generated tensor categories, \href{https://arxiv.org/abs/2610.41811v2}{arXiv:2610.41811v2} (2026).
+\bibitem{Herman} A.~Herman, Schur indices for reality-based algebras with two nonreal basis elements, \emph{J. Algebra Appl.} 20 (2021), no.~10, 2150177. Numbering as in \href{https://arxiv.org/abs/1905.00445v3}{arXiv:1905.00445v3}.
+\bibitem{IK} M.~Izumi and H.~Kosaki, \emph{Kac algebras arising from composition of subfactors: general theory and classification}, Mem. Amer. Math. Soc. 158 (2002), no.~750. \href{https://doi.org/10.1090/memo/0750}{doi:10.1090/memo/0750}.
+\bibitem{R8JMS} V.~F.~R. Jones, S.~Morrison and N.~Snyder, The classification of subfactors of index at most $5$, \emph{Bull. Amer. Math. Soc.} 51 (2014), 277--327, \href{https://doi.org/10.1090/S0273-0979-2013-01442-3}{DOI}.
+\bibitem{KO} A. Kirillov Jr. and V. Ostrik, On a $q$-analogue of the McKay correspondence and the ADE classification of $\widehat{\mathrm{sl}}_2$ conformal field theories, \emph{Adv. Math.} 171 (2002), 183--227. \href{https://arxiv.org/abs/math/0101219}{arXiv:math/0101219}.
+\bibitem{LamLeung} T.~Y. Lam and K.~H. Leung, On vanishing sums of roots of unity, \emph{J. Algebra} 224 (2000), 91--109. \href{https://doi.org/10.1006/jabr.1999.8089}{DOI}, \href{https://arxiv.org/abs/math/9511209}{arXiv:math/9511209}.
+\bibitem{R8LiuComposed} Z.~Liu, Composed inclusions of $A_3$ and $A_4$ subfactors, \emph{Adv. Math.} 279 (2015), 307--371. \href{https://doi.org/10.1016/j.aim.2015.03.017}{DOI}.
+\bibitem{LPRprism} Z.~Liu, S.~Palcoux, Y.~Ren and G.~Vercleyen, Triangular prism equations and categorification, \href{https://arxiv.org/abs/2203.06522v7}{arXiv:2203.06522v7} (2026).
+\bibitem{R8GraphOdometer} S.~Morrison and N.~Snyder, Subfactors of index less than $5$, Part 1: The principal graph odometer, \emph{Comm. Math. Phys.} 312 (2012), 1--35. \href{https://arxiv.org/abs/1007.1730}{arXiv:1007.1730}.
+\bibitem{MPDesert} S. Morrison and E. Peters, The little desert? Some subfactors with index in the interval $(5,3+\sqrt5)$, \emph{Internat. J. Math.} 25 (2014), 1450080. \href{https://doi.org/10.1142/S0129167X14500803}{DOI}.
+\bibitem{NgS} S.-H. Ng and P. Schauenburg, Frobenius--Schur indicators and exponents of spherical categories, \emph{Adv. Math.} 211 (2007), 34--71.
+\bibitem{NgCong} S.-H. Ng and P. Schauenburg, Congruence subgroups and generalized Frobenius--Schur indicators, \emph{Comm. Math. Phys.} 300 (2010), 1--46. \href{https://arxiv.org/abs/0806.2493}{arXiv:0806.2493}.
+\bibitem{NgPiv} S.-H. Ng and P. Schauenburg, Higher Frobenius--Schur indicators for pivotal categories, in \emph{Hopf Algebras and Generalizations}, Contemp. Math. 441 (2007), 63--90. \href{https://doi.org/10.1090/conm/441/08500}{DOI}, \href{https://arxiv.org/abs/math/0503167v2}{arXiv:math/0503167v2}.
+\bibitem{NgSWGauss} S.-H. Ng, A. Schopieray and Y. Wang, Higher Gauss sums of modular categories, \emph{Selecta Math.} (N.S.) 25 (2019), article 53. \href{https://doi.org/10.1007/s00029-019-0499-2}{DOI}, \href{https://arxiv.org/abs/1812.11234v2}{arXiv:1812.11234v2}.
+\bibitem{OstrikD} V. Ostrik, On formal codegrees of fusion categories, \emph{Math. Res. Lett.} 16 (2009), 895--901.
+\bibitem{Ostrik} V. Ostrik, Pivotal fusion categories of rank 3, with an appendix by D. Nikshych and V. Ostrik, \emph{Mosc. Math. J.} 15 (2015), 373--396.
+\bibitem{R2} S.~Palcoux, Grothendieck rings of complex fusion categories: rank 2, \href{https://hexagonmath.org/2611.00641v1}{Hexagon 2611.00641v1} (2026).
+\bibitem{R3} S.~Palcoux, Grothendieck rings of complex fusion categories: rank 3, \href{https://hexagonmath.org/2611.00642v1}{Hexagon 2611.00642v1} (2026).
+\bibitem{R5} S. Palcoux, Grothendieck rings of complex fusion categories: rank 5, \href{https://hexagonmath.org/2611.00986v2}{Hexagon 2611.00986v2} (2026).
+\bibitem{R6} S. Palcoux, Grothendieck rings of complex fusion categories: rank 6, \href{https://hexagonmath.org/2611.01078v2}{Hexagon 2611.01078v2} (2026).
+\bibitem{Pazzis} C.~de Seguins Pazzis, The singular linear preservers of non-singular matrices, \emph{Linear Algebra Appl.} 433 (2010), 483--490. \href{https://doi.org/10.1016/j.laa.2010.03.021}{DOI}.
+\bibitem{PPJellyfish} D. Penneys and E. Peters, Calculating two-strand jellyfish relations, \emph{Pacific J. Math.} 277 (2015), 463--510. \href{https://doi.org/10.2140/pjm.2015.277.463}{DOI}.
+\bibitem{Schopieray} A. Schopieray, Categorification of integral group rings extended by one dimension, \emph{J. Lond. Math. Soc.} (2) 108 (2023), 1617--1641. \href{https://doi.org/10.1112/jlms.12789}{DOI}.
+\bibitem{Greedy} A.~Schopieray, Greedy fusion, \href{https://arxiv.org/abs/2607.13126v1}{arXiv:2607.13126v1} (2026).
+\bibitem{SerreReps} J.-P.~Serre, \emph{Linear Representations of Finite Groups}, Graduate Texts in Mathematics 42, Springer, 1977. \href{https://doi.org/10.1007/978-1-4684-9458-7}{DOI}.
+\bibitem{Tang} Q.~Tang, Lusztig's Fourier matrix conjecture for finite noncrystallographic Coxeter groups, \href{https://hexagonmath.org/2611.00362v1}{Hexagon 2611.00362v1} (2026).
+\bibitem{Voight} J.~Voight, \emph{Quaternion Algebras}, Graduate Texts in Mathematics 288, Springer (2021). \href{https://doi.org/10.1007/978-3-030-56694-4}{DOI}.
+\bibitem{Washington} L.~C. Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Graduate Texts in Mathematics 83, Springer (1997). \href{https://doi.org/10.1007/978-1-4612-1934-7}{DOI}.
+\end{thebibliography}
+
+\par\bigskip
+\noindent\begin{minipage}{\linewidth}
+\small
+\textsc{S\'ebastien Palcoux}\\
+Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing, China\\
+\textit{Email address:} \href{mailto:sebastien.palcoux@gmail.com}{\nolinkurl{sebastien.palcoux@gmail.com}}
+\end{minipage}
+\end{document}
