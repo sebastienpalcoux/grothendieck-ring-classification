@@ -32,7 +32,12 @@ classification and the rank manuscript; it does not invent a case-specific
 criterion or claim that its exclusion route was rerun during this build.
 
 Missing detailed documentation is distinct from an unresolved decision. The
-full census has 1,433,506 exclusions, 533 modeled classes and three unresolved classes. Of the modeled classes, 531 have unitary realizations. R6_2_124 has a spherical realization and admits no pseudo-unitary realization. R12_1_623 has a pseudo-unitary realization whose unitarity remains open. The four outside-census profiles are counted separately.
+full census has 1,433,508 exclusions, 531 modeled classes and three unresolved classes. Of the modeled classes, 529 have unitary realizations. R6_2_124 has a spherical realization and admits no pseudo-unitary realization. R12_1_623 has a pseudo-unitary realization whose unitarity remains open. The four outside-census profiles are counted separately.
+
+The [rank-seven correction](../manuscripts/rank7/papers/inversion_orbifold_model.tex) of 13 December 2026
+moves `R7_4_35` and `R7_4_2665` from the realized catalogue to the excluded
+profiles. The source tensors, profile URLs and basis maps are unchanged.
+The 28 rank-seven models have exact-multiplicity counts 13, 10, 2, 2 and 1.
 
 These identifiers are frozen to this source snapshot. A future larger census
 must preserve this registry and its basis maps or introduce an explicitly

@@ -31,6 +31,13 @@ The [“New” constructions catalogue](https://sebastienpalcoux.github.io/groth
 
 ## Build and verify
 
+The [rank-seven correction](../manuscripts/rank7/papers/inversion_orbifold_model.tex)
+keeps both excluded profiles and their original downloads. Run
+`python3 site/rank7_correction.py --check` after restoring the pinned data to
+check the two profile basis maps, proof links, scope and census summary binding.
+To regenerate those profiles after updating the ledger and the all-rank
+summary, omit `--check` and refresh the property bindings and census index.
+
 The [current research status](../docs/RESEARCH_STATUS.md) and [verification guide](../docs/VERIFY.md) give the accepted source bindings and replay commands. After selecting that publication and generating its data, consolidate the reader presentation and version the local assets:
 
 ```bash

@@ -104,6 +104,20 @@ class CurrentPresentationTests(unittest.TestCase):
                 self.assertNotIn(identifier, open_section)
                 self.assertIn('case.html?id=' + identifier, review)
 
+    def test_corrected_rank_seven_in_both_presentations(self):
+        for inventory in ({}, self.rank6_inventory()):
+            review = presentation.review_body(inventory)
+            self.assertEqual(review.count('id="rank-seven-m5"'), 1)
+            self.assertIn("9,978 admit no complex categorification and 28 have unitary models", review)
+            for identifier in ("R7_4_35", "R7_4_2665", "R7_4_2", "R7_4_2019"):
+                self.assertIn(f'case.html?id={identifier}"', review)
+        self.assertIn("1,433,508 exclusions, 529 unitary models", review)
+        inventory = self.rank6_inventory()
+        inventory["rank7_correction"] = {"date": "2026-12-13"}
+        review = presentation.review_body(inventory)
+        self.assertIn("Research status · 13 December 2026 · rank-seven correction", review)
+        self.assertIn('./downloads/rank7-corrected-through-m5.zip', review)
+
     def test_rank6_edition_requires_one_verified_canonical_page_count(self):
         for pages in (None, 0, -1, 612.0, True, '612'):
             with self.subTest(pages=pages):

@@ -344,12 +344,29 @@ const fetchCatalogue=async url=>({ok:true,json:async()=>structuredClone(payloads
 const catalogueContext=context();catalogueContext.document.querySelector=()=>null;catalogueContext.fetch=fetchCatalogue;
 vm.createContext(catalogueContext);vm.runInContext(read("catalogue.js"),catalogueContext);
 const catalogue=await catalogueContext.RingCatalogue.load();
-assert.equal(catalogue.models.length,537);
+assert.equal(catalogue.models.length,535);
 assert.equal(catalogue.cases.length,3464);
 assert.equal(new Set(catalogue.cases.map(r=>r.id)).size,3464);
 assert.equal(catalogue.cases.filter(r=>r.status==="unresolved").length,3);
 assert.deepEqual(Array.from(catalogue.cases.filter(r=>r.status==="unresolved"),r=>r.id).sort(),["R8_3_1154","R8_3_928","R9_2_137"]);
 assert.equal(catalogue.models.filter(r=>r.rank===6).length,61);
+const rankSevenModels=catalogue.models.filter(r=>r.rank===7);
+assert.equal(rankSevenModels.length,28);
+assert.equal(atlas.scope.find(r=>r.rank===7).positive,28);
+for(const [m,count] of [[1,13],[2,10],[3,2],[4,2],[5,1]]) {
+  assert.equal(rankSevenModels.filter(r=>r.multiplicity===m).length,count);
+  assert.equal(atlas.grothendieck_rows.find(r=>r.rank===7&&r.multiplicity===m).rings,count);
+  assert.equal(statuses.find(r=>r.rank===7&&r.multiplicity===m).realized_unitary,count);
+}
+assert.equal(statuses.find(r=>r.rank===7&&r.multiplicity===4).excluded_general,2778);
+assert.deepEqual(Array.from(rankSevenModels.filter(r=>r.multiplicity===4),r=>r.id),["R7_4_2","R7_4_2019"]);
+for(const id of ["R7_4_35","R7_4_2665"]) {
+  const ring=catalogue.cases.find(r=>r.id===id);
+  assert.equal(ring.status,"excluded");
+  assert.equal(ring.criterion,"twist_order_obstruction");
+  assert.ok(!ring.model_reference && !ring.model_reference_url);
+  assert.ok(Object.values(ring.categorification_scope.level_status).every(s=>s==="excluded"));
+}
 for(const id of ["R6_4_155","R6_8_1660","R8_3_941","Half-E6-m16","C5+40"]) {
   const ring=catalogue.cases.find(r=>r.id===id);
   assert.equal(ring.status,"unitarily_realized",id);
@@ -391,8 +408,9 @@ catalogueContext.RingCatalogue.mergeAtlas(state,catalogue);
 for (const original of realized) {const {properties,...record}=state.models.find(r=>r.id===original.id);assert.equal(JSON.stringify(record),JSON.stringify(original));}
 assert.equal(state.data.rows.length,atlas.rows.length+5);
 assert.equal(state.data.scope.length,atlas.scope.length+4);
-assert.equal(new Set(state.models.map(r=>r.id)).size,537);
-const latestPublicationDate=[atlas.rank4_edition?.date,atlas.rank6_edition.date].filter(Boolean).sort().at(-1);
+assert.equal(new Set(state.models.map(r=>r.id)).size,535);
+assert.equal(atlas.rank7_correction.date,"2026-12-13");
+const latestPublicationDate=[atlas.rank7_correction.date,atlas.rank4_edition?.date,atlas.rank6_edition.date].filter(Boolean).sort().at(-1);
 assert.equal(state.data.current_publication_documents.date,latestPublicationDate);
 assert.equal(state.data.latest_catalogue_publication.date,atlas.rank6_edition.date);
 assert.equal(state.data.latest_catalogue_publication.source_url,atlas.rank6_edition.source_url);
@@ -435,7 +453,7 @@ for(const ring of catalogue.models.filter(row=>row.rank>=9||["Half-E6-m16","C5+4
   assert(links(doc.querySelector("#ring-profile")).some(item=>item.href===(ring.report_url||ring.model_reference_url)));
   if(["Half-E6-m16","C5+40"].includes(ring.id)) assert(links(doc.querySelector("#ring-profile")).some(item=>item.textContent==="Read the construction and its proof scope ↗"&&item.href===ring.model_reference_url));
 }
-for(const query of ["","?rank=2&m=1","?rank=6&m=16","?rank=6&m=40","?q=C5%2B40","?q=Half-E6-m16","?rank=10&status=unresolved","?rank=11","?rank=11&status=realized","?rank=11&status=excluded","?rank=11&status=unresolved","?rank=9&m=2&status=unresolved","?rank=99&status=invalid","?q=R10_1_189","?rank=12","?rank=12&status=realized","?rank=12&status=pseudo_unitarily_realized"]) {
+for(const query of ["","?rank=2&m=1","?rank=7&m=4&status=realized","?rank=7&m=4&status=excluded","?rank=6&m=16","?rank=6&m=40","?q=C5%2B40","?q=Half-E6-m16","?rank=10&status=unresolved","?rank=11","?rank=11&status=realized","?rank=11&status=excluded","?rank=11&status=unresolved","?rank=9&m=2&status=unresolved","?rank=99&status=invalid","?q=R10_1_189","?rank=12","?rank=12&status=realized","?rank=12&status=pseudo_unitarily_realized"]) {
   const directory=context(query);directory.location.href=origin+"records.html"+query;directory.fetch=fetchCatalogue;
   directory.history={replaceState:(_,__,url)=>{directory.location.href=String(url);directory.location.search=url.search;}};
   vm.createContext(directory);vm.runInContext(read("properties.js"),directory);vm.runInContext(read("catalogue.js"),directory);
@@ -458,7 +476,7 @@ for(const name of ["index.html","case.html","unresolved.html","records.html"]) {
   const html=read(name);assert.match(html,/src="\.\/catalogue\.js/);assert.doesNotMatch(html,/rank11-current|rank9-10-current|href="\.\/rank11\.html"/);
 }
 for(const name of ["rank11.html","rank9-10.html"])assert.match(read(name),/src="\.\/redirect\.js/);
-console.log("Unified catalogue checked: 3464 ordered case pages, 537 models, 3 open cases; named outside-census routes, shared rank/status/multiplicity filters and complete pagination through rank 12.");
+console.log("Unified catalogue checked: 3464 ordered case pages, 535 models, 3 open cases; named outside-census routes, shared rank/status/multiplicity filters and complete pagination through rank 12.");
 
 app.state.data=state.data;app.state.models=state.models;
 app.state.censusMap=new Map(state.data.rows.map(r=>[`${r.rank}:${r.multiplicity}`,r]));
@@ -485,6 +503,13 @@ app.renderPapers();
 doc.querySelector=querySelector;
 assert.equal(doc.querySelector("#rank6-frontier").hidden,false);
 const papers=doc.querySelector("#paper-grid").children;
+const rank7Paper=[...papers].find(p=>links(p).some(a=>a.href==="./papers/rank7.pdf"));
+assert.match(rank7Paper.textContent,/10,006 analyzed; 28 models/);
+const rank7Archive=atlas.upper_rank_releases["7"].archive;
+assert.equal(rank7Archive.path,"downloads/rank7-corrected-through-m5.zip");
+assert(links(rank7Paper).some(a=>a.href==="./"+rank7Archive.path));
+assert(links(rank7Paper).some(a=>a.href==="./review.html#rank-seven-m5"));
+assert.equal(createHash("sha256").update(fs.readFileSync(path.join(dist,rank7Archive.path))).digest("hex"),rank7Archive.sha256);
 const rank6Paper=[...papers].find(p=>links(p).some(a=>a.href.endsWith("/blob/main/manuscripts/rank6.tex")));
 assert(rank6Paper);assert.match(rank6Paper.textContent,/Unrestricted classification · 61 rings · automatic sphericality/);
 assert.match(doc.querySelector("#rank6-release").textContent,/unrestricted classification of 61 based rings/);

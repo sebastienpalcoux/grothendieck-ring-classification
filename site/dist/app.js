@@ -558,6 +558,13 @@ function renderPapers() {
     }
     const release=state.data.upper_rank_releases?.[String(paper.rank)];
     if (release) {
+      if (paper.rank===7 && state.data.rank7_correction) {
+        const correction=element("a","","Correction and proof ↗");
+        correction.href="./review.html#rank-seven-m5";
+        const supplement=element("a","","Corrected supplement · ZIP ↓");
+        supplement.href=`./${release.archive.path}`;supplement.download="";
+        actions.append(correction,supplement);
+      }
       if (state.data.theoretical_update) {
         const current=element("a","","Historical proof archive ↓");
         current.href=state.data.theoretical_update.archive.url || `./${state.data.theoretical_update.archive.path}`;current.download="";

@@ -13,7 +13,7 @@ def main():
     target=ROOT/'data/classification_status.json';x=json.loads(target.read_text())
     latest=load_stages(ROOT)['latest']
     old_lower=[r.copy() for r in x['rows'] if r['rank']<7]
-    sources={7:('supplements/rank7/output/rank7_ledger.json','supplements/rank7/release/rank7-certified-through-m5.zip'),
+    sources={7:('supplements/rank7/output/rank7_ledger.json','supplements/rank7/release/rank7-corrected-through-m5.zip'),
              8:(rank8_ledger(ROOT),rank8_archive(ROOT))}
     for rank,(ledger,archive) in sources.items():
         raw=(ROOT/ledger).read_bytes();rows=json.loads(raw);counts=collections.Counter(r['status'] for r in rows)

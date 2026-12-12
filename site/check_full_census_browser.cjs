@@ -14,7 +14,7 @@ fs.mkdirSync(out, {recursive: true});
 const dist = path.resolve(__dirname, 'dist'), prefix = '/grothendieck-ring-classification';
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, 'data/full-census/manifest.json')));
 const band = manifest.bands.find(b => b.rank === 4 && b.multiplicity === 128);
-const mime = {'.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.bin': 'application/octet-stream', '.txt': 'text/plain'};
+const mime = {'.pdf': 'application/pdf', '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.bin': 'application/octet-stream', '.txt': 'text/plain'};
 const server = http.createServer((req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
@@ -81,6 +81,56 @@ async function noOverflow(page, width, route) {
         assert.equal(await page.locator('.case-checksum').innerText(),checksum);
         report.interactions.push(`${width}px: ${id} download filename, exact tensor and displayed checksum`);
       }
+    }
+    if ([390, 1440].includes(width)) {
+      const atlas = await context.newPage();
+      atlas.on('pageerror', e => errors.push(e.message));
+      await atlas.goto(base+'/index.html?rank=7&m=4#rings', {waitUntil:'networkidle'});
+      await atlas.locator('#ring-cards .ring-card').first().waitFor();
+      assert.match(await atlas.locator('#catalogue-context').innerText(), /2 explicit models/);
+      assert.deepEqual((await atlas.locator('.ring-card-meta').allInnerTexts()).map(x => x.split('/').at(-1).trim()),
+                       ['R7_4_2','R7_4_2019']);
+      await atlas.locator('#catalogue-scope').click();
+      assert.match(await atlas.locator('#catalogue-context').innerText(), /28 realized rings at rank 7/);
+      assert.equal(await atlas.locator('.ring-card').count(),28);
+      const rank7Card = atlas.locator('.paper-card').filter({hasText:'Rank-seven Grothendieck rings'});
+      assert.match(await rank7Card.innerText(), /10,006 analyzed; 28 models/);
+      assert.equal(await rank7Card.locator('a[download]').filter({hasText:'Corrected supplement'}).getAttribute('href'),
+                   './downloads/rank7-corrected-through-m5.zip');
+      await rank7Card.getByRole('link',{name:/Correction and proof/}).click();
+      await atlas.locator('#rank-seven-m5 details[open]').waitFor();
+      assert.match(await atlas.locator('#rank-seven-m5').innerText(),/9,978 admit no complex categorification/);
+      await atlas.close();
+      const exactFour = '/records.html?rank=7&m=4&status=';
+      await page.goto(base+exactFour+'realized', {waitUntil:'networkidle'});await ready(page);
+      assert.match(await page.locator('#record-count').innerText(), /^2 matching census rings/);
+      assert.deepEqual((await page.getByRole('link',{name:/^Detailed profile /}).allInnerTexts()).sort(),
+                       ['Detailed profile R7_4_2 →', 'Detailed profile R7_4_2019 →'].sort());
+      await page.goto(base+exactFour+'excluded', {waitUntil:'networkidle'});await ready(page);
+      assert.match(await page.locator('#record-count').innerText(), /^2,778 matching census rings/);
+      await page.goto(base+exactFour+'excluded&scope=profiles', {waitUntil:'networkidle'});await ready(page);
+      assert.deepEqual((await page.locator('.census-card-title a').allInnerTexts()).sort(),
+                       ['R7_4_35','R7_4_2665'].sort());
+      for (const id of ['R7_4_35','R7_4_2665']) {
+        const route = '/case.html?id='+id;
+        await page.goto(base+route,{waitUntil:'networkidle'});await ready(page);
+        await noOverflow(page,width,route);
+        assert.match(await page.locator('#case-detail').innerText(), /No general categorification/);
+        assert.match(await page.locator('#case-detail').innerText(), /twist orders/);
+        assert.match(await page.locator('.census-profile-note').innerText(), /C7_4_/);
+        const download = page.waitForEvent('download');
+        await page.getByRole('link',{name:'Download fusion tensor · Python .txt ↓',exact:true}).first().click();
+        const file = await download;
+        assert.equal(file.suggestedFilename(),id+'.txt');
+        const local = path.join(out,id+'-'+width+'.txt');
+        await file.saveAs(local);
+        const tensor = JSON.parse(fs.readFileSync(local,'utf8'));
+        assert.equal(tensor.length,7);
+        assert.equal(Math.max(...tensor.flat(2)),4);
+        assert.equal(await page.locator('.case-checksum').innerText(),
+                     crypto.createHash('sha256').update(JSON.stringify(tensor)).digest('hex'));
+      }
+      report.interactions.push(width+'px: rank-seven models, exclusions, proof profiles and tensor downloads');
     }
     if (width === 390) {
       for (const [id,m] of [['Half-E6-m16',16],['C5+40',40]]) {

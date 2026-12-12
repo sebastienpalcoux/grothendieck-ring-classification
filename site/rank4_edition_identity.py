@@ -15,6 +15,7 @@ from pathlib import Path
 import sys
 import tempfile
 import zipfile
+import rank7_edition_identity as rank7
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = 'data/rank4_publication_revision.json'
@@ -97,6 +98,8 @@ def _project(name, value):
 
 def validate_editorial(repo=ROOT):
     """Check the staged editorial files, preserving all unrelated JSON fields."""
+    if rank7.active(repo):
+        return validate_editorial(rank7.predecessor_view(repo))
     repo = Path(repo)
     edition = read(repo / EDITION)
     receipt = read(repo / RECEIPT)
@@ -132,6 +135,8 @@ def validate_editorial(repo=ROOT):
 
 
 def validate(repo=ROOT):
+    if rank7.active(repo):
+        return validate(rank7.predecessor_view(repo))
     receipt = validate_editorial(repo)
     for name, expected in receipt['immutable_decisions'].items():
         need(digest(Path(repo) / name) == expected, 'Unchanged mathematical evidence: ' + name)
@@ -140,6 +145,8 @@ def validate(repo=ROOT):
 
 def predecessor_view(repo=ROOT):
     """Supply unchanged previous validators with their authenticated old bytes."""
+    if rank7.active(repo):
+        return predecessor_view(rank7.predecessor_view(repo))
     repo = Path(repo).resolve()
     receipt = validate(repo)
     if repo in _views:
@@ -180,10 +187,21 @@ def predecessor_module(repo=ROOT):
 def check(repo=ROOT, exact=False, legacy=True):
     result = predecessor_module(repo).check(exact=exact, legacy=legacy)
     result['rank4_publication'] = {'date': '2026-12-08', 'status': 'PASS', 'scope': 'Title-only source derivation and editorial publication identities; earlier mathematical checks unchanged'}
+    if rank7.active(repo):
+        rank7.validate(repo)
+        result["rank7_correction"] = dict(status="PASS", unchanged_tensors=10006, unchanged_decisions=10004, excluded=9978, realized=28)
     return result
 
 
 def matches(relative, expected, repo=ROOT):
+    if rank7.active(repo):
+        directory = rank7.predecessor_view(repo)
+        item = read(Path(repo) / rank7.RECEIPT)['files'].get(relative)
+        if item and digest(Path(repo) / relative) != item['after_sha256']:
+            return False
+        if item and item.get('before_sha256') == expected:
+            return True
+        return matches(relative, expected, directory)
     receipt = validate(repo)
     item = receipt['files'].get(relative)
     if item and expected == item.get('before_sha256'):

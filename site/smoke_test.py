@@ -16,9 +16,11 @@ args = parser.parse_args()
 from rank6_edition import active as rank6_active, check as check_rank6, predecessor_view
 if rank6_active(Path(__file__).resolve().parents[1]):
     import subprocess,sys
-    report=check_rank6(legacy=True)
+    # The legacy check prepends archived modules to sys.path. Check the
+    # live case files before entering the historical publication context.
     from check_cases import check_site
     cases=check_site()
+    report=check_rank6(legacy=True)
     prior=predecessor_view()
     command=[sys.executable,str(prior/'site/smoke_test.py')]
     prior_atlas=json.loads((prior/'site/dist/data/atlas.json').read_text())

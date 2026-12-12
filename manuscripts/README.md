@@ -1,5 +1,7 @@
 # Manuscripts
 
+**13 December 2026 · rank-seven correction.** The [revised bounded census](rank7/README.md) has 9,978 exclusions and 28 unitary models through multiplicity five. The [proof in §13.5](rank7/papers/inversion_orbifold_model.tex) excludes both rings previously attributed to inversion constructions. The separate paper on noncommutative rank-seven rings is unchanged.
+
 **8 December 2026: rank-four publication update.** The five current volumes have the common title *Grothendieck rings of complex fusion categories: rank N*. They have 3, 10, 21, 72 and 583 pages. All five classify based rings without assuming a pivotal structure and prove sphericality. Ranks two and three are computer-free; ranks four, five and six use exact computations. Rank six combines the complete sphericality proof, classification of 61 rings and explicit constructions in one source. [Series files](hexagon/README.md) · [Rank-six reading guide](rank6/README.md) · [Rank-six exact replay](../supplements/rank6/merged/README.md).
 
 **Current frontier: three unresolved cases.** R6_4_155, R6_8_1660 and R8_3_941 have the unitary realizations constructed in the merged rank-six book. R8_3_928, R8_3_1154 and R9_2_137 remain unresolved. The older exclusion of R8_3_1768 and the subsequent restrictions on the remaining cases are preserved. The [current realization overlay](../data/rank6_merged_revision.json) records the changes.

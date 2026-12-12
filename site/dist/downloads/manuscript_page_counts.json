@@ -1,6 +1,6 @@
 {
   "schema": "manuscript-page-counts/v1",
-  "date": "2026-12-08",
+  "date": "2026-12-13",
   "counting_rule": "Count each distinct current document once, including its references and appendices; exclude website/supplement copies, compatibility aliases and the superseded rank-four and rank-five papers listed in historical_documents.",
   "document_counts": {
     "mathematical_manuscripts": 7,
@@ -53,8 +53,8 @@
       "kind": "mathematical_manuscript",
       "path": "manuscripts/rank7/papers/manuscript.pdf",
       "pages": 83,
-      "bytes": 927393,
-      "sha256": "609d11cfcc119f9bff78eb8a899d0a27ab53fcc387efb09603c403d0c7437031"
+      "bytes": 924280,
+      "sha256": "0b6d1cda45a5b35355fb0c639948ade049e8ec6d9c69594b0a8b8fdc4085a5a6"
     },
     {
       "title": "Rank eight",
@@ -327,5 +327,21 @@
     "previous_series_commit": "4903bd632a2a8da466087553a00b09b64c59a485",
     "historical_verification": "supplements/rank4/sphericality/README.md",
     "publication_receipt": "data/manuscript_editions/2026-12-08/rank4/receipt.json"
+  },
+  "rank7_correction": {
+    "date": "2026-12-13",
+    "ids": [
+      "R7_4_35",
+      "R7_4_2665"
+    ],
+    "criterion": "twist_order_obstruction",
+    "scope": "general_complex",
+    "proof": "manuscripts/rank7/papers/inversion_orbifold_model.tex",
+    "ledger_sha256": "f1e53ae84207b9cfcb0e33cd86f2fa241c898d0a03c9278b1235d23ffe3f7a31",
+    "through_m5": {
+      "excluded": 9978,
+      "realized": 28,
+      "unresolved": 0
+    }
   }
 }

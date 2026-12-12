@@ -15,6 +15,19 @@
 - [Current research frontier](RESEARCH_STATUS.md) states exactly what remains open.
 - [Verification](VERIFY.md) provides reproducible commands and their limits.
 
+## Rank-seven correction (13 December 2026)
+
+The [bounded rank-seven paper](../manuscripts/rank7/papers/manuscript.pdf)
+classifies 10,006 supplied fusion rings through multiplicity five.
+The proposed actions in the earlier §13.5 fix the quotient generator.
+An independent [twist-order argument](../manuscripts/rank7/papers/inversion_orbifold_model.tex)
+excludes `R7_4_35` and `R7_4_2665` without assuming pivotality. The
+remaining models at exact multiplicity four are `R7_4_2` and
+`R7_4_2019`. In order of increasing multiplicity, the realized counts
+are **13, 10, 2, 2, 1**. All 28 have unitary models. The other 9,978
+rings have general exclusions. The [supplement](../supplements/rank7/README.md)
+separates the current results from the historical calculations.
+
 ## Rank-six classification (4 December 2026)
 
 The current book, *Grothendieck rings of complex fusion categories: rank 6*,
@@ -69,8 +82,8 @@ A model must be categorically constructed and matched to the full tensor by an e
 
 [All-rank classification totals](../data/classification_summary_all_ranks.csv) · [Current publication manifest](../data/current_publication_revision.json) · [Three open tensors](../data/current_remaining_cases.py) · [Current frontier and proofs](RESEARCH_STATUS.md)
 
-The bounded all-rank census has 1,434,042 classes: 1,433,506 exclusions,
-531 unitary models, one other realized ring, one pseudo-unitary model with
+The 1,434,042 classes in the bounded census comprise 1,433,508 exclusions,
+529 unitary models, one other realized ring, one pseudo-unitary model with
 unitarity unproved, and three unresolved cases. The two rank-six models beyond
 multiplicity nine are additional to these bounded-census totals.
 

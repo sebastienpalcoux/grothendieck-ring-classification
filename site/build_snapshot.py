@@ -51,7 +51,7 @@ def main():
     if rank4_active(repo):
         if repo != HERE.parent:raise ValueError("Build the current edition from its own repository checkout")
         rank4_check(repo,exact=False,legacy=True)
-        print("Verified the current rank-four publication snapshot; prior mathematical data and receipts are unchanged.")
+        print("Verified the current publication snapshot and the preserved predecessor receipts.")
         return
     from rank6_edition import active as rank6_active, finalize, refresh_receipt
     if rank6_active(repo):
@@ -347,7 +347,7 @@ def main():
     data["upper_rank_releases"] = {}
     bundles = {entry["name"]: entry["sha256"] for entry in status["bundles"]}
     for rank, pdf_path, archive_path in (
-        (7, "manuscripts/rank7/papers/manuscript.pdf", "supplements/rank7/release/rank7-certified-through-m5.zip"),
+        (7, "manuscripts/rank7/papers/manuscript.pdf", "supplements/rank7/release/rank7-corrected-through-m5.zip"),
         (8, "manuscripts/rank8/paper/rank8.pdf", rank8_archive(repo)),
     ):
         pdf_source, archive_source = repo / pdf_path, repo / archive_path

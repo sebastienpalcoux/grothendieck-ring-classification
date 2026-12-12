@@ -45,6 +45,7 @@
     "twisted_v4_staged_morita_obstruction",
     "quadratic_center_reciprocity_two_moment",
     "dihedral_Morita_R18_obstruction",
+    "twist_order_obstruction",
     "cyclotomic",
     "quadratic_center_Galois_two_moment_q60",
     "character",
@@ -230,6 +231,9 @@
       "3": 0,
       "4": 1
     },
+    "twist_order_obstruction": {
+      "4": 2
+    },
     "cyclotomic": {
       "5": 3
     },
@@ -287,20 +291,34 @@
       "unitarily_realized": 2
     },
     "4": {
-      "excluded": 2776,
-      "unitarily_realized": 4
+      "excluded": 2778,
+      "unitarily_realized": 2
     },
     "5": {
       "excluded": 5804,
       "unitarily_realized": 1
     }
   },
-  "model_count": 30,
-  "notes": "All earlier 4201 decision records are preserved exactly. New-band exclusions have checked exact certificates with stated categorical scope; unresolved records remain open. Source completeness is producer-reported, not independently re-enumerated in this continuation.",
+  "model_count": 28,
+  "notes": "Two multiplicity-four realizations are withdrawn and excluded by the twist-order obstruction. All other decisions and all census tensors are unchanged. Completeness of the supplied census was not independently re-enumerated.",
   "anyonwiki_import": "evidence/anyonwiki/README.md",
   "upper_residual_update": "evidence/upper_residual_20261002c/README.md",
   "theoretical_update": "evidence/theoretical_20261016/README.md",
   "unified_update": "evidence/unified_20261016/README.md",
+  "correction": {
+    "old_records_preserved": 4199,
+    "corrected_ids": [
+      "R7_4_35",
+      "R7_4_2665"
+    ],
+    "unchanged_decisions": 10004,
+    "unchanged_tensors": 10006,
+    "previous_ledger_sha256": "577d5796f92966900def5aaa934f95a4508461967937c4c6d7f7aaab4826e279",
+    "historical_ledger_sha256": "00edf884caa59384a1f7b9a91d7273539306443035db5144c02f9bda5bda3d2b",
+    "criterion": "twist_order_obstruction",
+    "proof": "manuscripts/rank7/papers/inversion_orbifold_model.tex",
+    "scope": "All 343 coefficients checked for each of the two corrected rings. The categorical obstruction is proved in the manuscript."
+  },
   "historical_source": {
     "source_sha256": "6ddea4c66de7fbe077e9552e71e8cf95ec3fec5bbd30a615e68e2d8fcb9ae9c9",
     "source_commit": "b86eb6dc6eeeafe5fc5f6906d7b074e0322e9726",

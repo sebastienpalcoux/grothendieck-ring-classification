@@ -22,7 +22,10 @@ The following files retain their dated historical contents:
 - [Legacy review source, 27 October 2026](prepublication_review_content.json).
   Its older open-case counts describe that checkpoint; the current frontier
   report workflow does not regenerate a report from this legacy JSON.
-- [Earlier category-candidate report](New_category_candidates_and_open_cases.pdf).
+- [Earlier category-candidate report, 22 October 2026](New_category_candidates_and_open_cases.pdf).
+  **Correction of 13 December 2026.** The two rank-seven constructions on
+  page 1 have been withdrawn. The [revised proof](../manuscripts/rank7/papers/inversion_orbifold_model.tex)
+  excludes both `R7_4_35` and `R7_4_2665` over the complex numbers.
 
 Earlier counts and research gaps in those records are not current claims.
 The [research-status guide](RESEARCH_STATUS.md) supplies the accepted successor

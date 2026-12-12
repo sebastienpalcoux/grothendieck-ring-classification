@@ -8,6 +8,11 @@ from rank7_publication import extension, summary, remaining_ids, replay_status, 
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
+    # This publisher also rewrites the research report and the TeX abstract
+    # using the historical October classification. Protect its successor.
+    if (ROOT/'supplements/rank7/data/history_20261020/withdrawn_models.json').is_file():
+        raise SystemExit('This publisher is for the October 2026 snapshot. '
+                         'See docs/VERIFY.md for the corrected rank-seven edition.')
     ext=extension(ROOT)
     if ext is None:raise ValueError('Integrate the rank-seven M5 ledger first')
     status=json.loads((ROOT/'data/classification_status.json').read_text())

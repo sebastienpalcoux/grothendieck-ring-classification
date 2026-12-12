@@ -19,6 +19,9 @@ if successor.is_file() and json.loads(successor.read_text()).get('schema')=='ran
     import sys,hashlib
     edition=json.loads(successor.read_text())
     receipt_path=edition.get('publication_receipt', f"data/manuscript_editions/{edition['date']}/status_receipt.json")
+    correction='data/manuscript_editions/2026-12-13/rank7/receipt.json'
+    if (ROOT/correction).is_file():
+        receipt_path=correction
     receipt=json.loads((ROOT/receipt_path).read_text())
     for name in ('README.md','docs/PROJECT_GUIDE.md'):
         source=ROOT/name

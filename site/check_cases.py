@@ -299,7 +299,7 @@ def check_site(root=None, repository=None):
     require(current_ids == set(read_json(root / "data/current_remaining_ids.json")),
             "Global unresolved identifiers disagree")
     # Higher-rank profiles are supplied by the shared rank catalogues. This
-    # legacy payload and its scope audit contain the rank-six/eight dossiers.
+    # legacy payload and its scope audit contain the rank-six to rank-eight dossiers.
     lower_ids = {rid for rid in current_ids if int(rid.split('_')[0][1:]) <= 8}
     require(set(ids) == lower_ids, "Case pages differ from the lower-rank unresolved inventory")
     require(not set(ids) & {r["id"] for r in realized},
@@ -323,13 +323,23 @@ def check_site(root=None, repository=None):
     current_ledger = ledger_path(repository)
     require(read_json(repository / "data/classification_status.json")["inputs"]["rank8"]["file"] == current_ledger, "Classification summary does not use current accepted rank-eight ledger")
     ledger = {r['id']:r for r in read_json(repository / current_ledger)}
+    from rank7_correction import CASES, LEDGER, check_basis
+    rank7 = {r['id']: r for r in read_json(repository / LEDGER) if r['id'] in CASES}
+    require(set(CASES) == {r['id'] for r in resolved if r['rank'] == 7},
+            "Retain both corrected rank-seven profiles")
+    require(Counter(r['multiplicity'] for r in realized if r['rank'] == 7) ==
+            {1: 13, 2: 10, 3: 2, 4: 2, 5: 1}, "Wrong rank-seven models by multiplicity")
     realized_by_id = {r['id']:r for r in realized}
     from rank6_edition import active as rank6_active, TRANSITIONS, predecessor
     current=rank6_active(repository)
     accepted={r['id']:r for r in predecessor('site/dist/data/unresolved_cases.json')['cases']} if current else {}
     for record in resolved:
         identifier = record['id']
-        if current and identifier in TRANSITIONS:
+        if identifier in CASES:
+            check_basis(record, rank7[identifier])
+            require(identifier in excluded_scopes and record['criterion'] == rank7[identifier]['criterion'],
+                    "Wrong rank-seven exclusion: " + identifier)
+        elif current and identifier in TRANSITIONS:
             require(identifier in accepted and record['status']=='unitarily_realized' and record['fusion_tensor']==accepted[identifier]['fusion_tensor'] and record['tensor_sha256']==accepted[identifier]['tensor_sha256'],'Accepted successor model identity: '+identifier)
         else:
             require(identifier in ledger and record['status'] == ledger[identifier]['status'] and record['tensor_sha256'] == ledger[identifier]['tensor_sha256'], 'Resolved dossier differs from accepted ledger: '+identifier)

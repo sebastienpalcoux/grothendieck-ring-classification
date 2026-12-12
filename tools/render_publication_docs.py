@@ -24,7 +24,10 @@ FRONTIER = '''### Rank-six open rings
 '''
 
 def case_inventory(repo):
-    # Render every case with current proof sources.
+    if (repo/'data/manuscript_editions/2026-12-13/rank7/receipt.json').is_file():
+        # This register includes the December corrections to the October decisions.
+        return (repo/'docs/CASE_INVENTORY.md').read_text()
+    # Render every case with the sources available at this earlier stage.
     all_cases=json.loads((repo/'evidence/rigidity_20261017/all_cases.json').read_text())
     decisions=json.loads((repo/'evidence/rigidity_20261017/decisions.json').read_text())
     accepted={d['id']:d for d in decisions}

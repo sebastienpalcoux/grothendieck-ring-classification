@@ -1,8 +1,9 @@
-"""Replay the multiplicity-five continuation without changing historical bands.
+"""Replay the multiplicity-five continuation and check the corrected prefix.
 
 --metadata-only checks source, identifier, status, and recorded-file bindings;
 it does not replay mathematical certificates. Full replay independently checks
-all new exclusions and the positive model, and preserves the earlier ledger.
+all new exclusions and the positive model. The earlier ledger is kept intact.
+This program verifies the two corrected tensor identifications, not their proof.
 """
 import os
 for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):os.environ[k]='1'
@@ -10,7 +11,9 @@ import argparse,collections,concurrent.futures,gzip,hashlib,importlib.util,itert
 from pathlib import Path
 P=Path(__file__).resolve().parents[1];ROOT=P.parents[1];OUT=P/'output/m5'
 sys.path.insert(0,str(P));sys.path.insert(0,str(P/'software'))
-OLD_SHA='00edf884caa59384a1f7b9a91d7273539306443035db5144c02f9bda5bda3d2b'
+from twist_order_correction import (CRITERION, M4_SHA as OLD_SHA, M4_TABLES_SHA,
+                                    TABLES_SHA, correction_record, historical_catalogue,
+                                    verify_ledger)
 INPUT_SHA='9018f6f195339fb153ea326ec308c955bb1adf9afe1ffc9423be1bef6818e073'
 def require(v,m):
     if not v:raise ValueError(m)
@@ -76,9 +79,13 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--metadata-only',action='store_true');ap.add_argument('--jobs',type=int,default=4);ap.add_argument('--output',type=Path);args=ap.parse_args();start=time.monotonic()
     oldpath=P/'output/rank7_ledger_through_m4.json';require(sha(oldpath)==OLD_SHA,'historical ledger checksum')
     old=json.loads(oldpath.read_text());ledger_digest=sha(P/'output/rank7_ledger.json');allrows=json.loads((P/'output/rank7_ledger.json').read_text());new=[r for r in allrows if r['multiplicity']==5]
-    require([r for r in allrows if r['multiplicity']<=4]==old,'historical records changed')
+    verify_ledger(old,allrows)
+    require(sha(P/'data/rank7_tables_through_m4.txt.gz')==M4_TABLES_SHA,'historical census checksum')
+    require(sha(OUT/'ledger.json')=='ca94334b9f11175be12bdf3ab8048066737fa6a80a3461d3344af8a7536bb763',
+            'M5-only ledger checksum')
     require(len(allrows)==10006 and len(new)==5805,'ledger cardinality')
     catalogue=json.loads((P/'data/model_catalog.json').read_text())
+    historical_catalogue(P,catalogue)
     require((P/'data/model_catalog.json').read_bytes()==(P/'output/rank7_model_catalog.json').read_bytes(),'catalogue aliases differ')
     require({r['id'] for r in catalogue}=={r['id'] for r in allrows if r['status']=='unitarily_realized'},'model catalogue omits a realized ring or includes an unverified ring')
     census=json.loads((OUT/'census.json').read_text());require(len(census)==5805,'new source census cardinality')
@@ -98,8 +105,20 @@ def main():
         else:require(record['certificate'] is None and record['model_names'],'invalid model record')
     summary=json.loads((P/'output/rank7_summary.json').read_text());counts=dict(collections.Counter(r['status'] for r in new))
     require(summary['max_multiplicity']==5 and summary['ring_counts']['5']==5805 and summary['status_counts']['5']==counts,'summary does not match ledger')
+    require(summary['correction']==correction_record() and summary['model_count']==len(catalogue)==28,
+            'correction record or model count')
+    require(summary['stage_counts'][CRITERION]=={'4':2}
+            and summary['stage_order'].count(CRITERION)==1,'twist-order correction stage')
+    for band in range(1,6):
+        rows=[r for r in allrows if r['multiplicity']==band]
+        require(summary['ring_counts'][str(band)]==len(rows)
+                and summary['status_counts'][str(band)]==dict(collections.Counter(r['status'] for r in rows)),
+                'status counts at multiplicity '+str(band))
+        expected=collections.Counter(r['criterion'] for r in rows if r['status']=='excluded')
+        actual={k:v[str(band)] for k,v in summary['stage_counts'].items() if v.get(str(band))}
+        require(actual==dict(expected),'exclusion stages at multiplicity '+str(band))
     canonical=P/'data/rank7_tables.txt.gz'
-    require(sha(canonical)==summary['source_sha256'],'canonical source checksum')
+    require(sha(canonical)==summary['source_sha256']==TABLES_SHA,'canonical source checksum')
     canonical_rows=[json.loads(s.replace('{','[').replace('}',']')) for s in gzip.open(canonical,'rt') if s.strip()]
     require(canonical_rows==[r['tensor'] for r in allrows],'canonical source order differs from ledger')
     commitment=OUT/'commitments.json'
@@ -113,8 +132,19 @@ def main():
         for record in new:
             if record['status']=='unitarily_realized':verify_model(record)
     require(sha(P/'output/rank7_ledger.json')==ledger_digest,'ledger changed during replay')
-    report={'status':'PASS','mode':'metadata_only' if args.metadata_only else 'full_exact_replay','optimized_python':not __debug__,'new_band':5,'new_rings':5805,'new_status_counts':counts,'old_records_preserved':4201,'total_rings':10006,'input_sha256':INPUT_SHA,'ledger_sha256':sha(P/'output/rank7_ledger.json'),'new_exclusions_replayed':0 if args.metadata_only else counts.get('excluded',0),'old_certificates_replayed':0,'scope':'New-band proof certificates and positive character tensor replayed; old records preserved, with historical proof replays separately archived.' if not args.metadata_only else 'Source coverage, identifiers, statuses, and file bindings only; no mathematical certificate replay.','seconds':time.monotonic()-start}
+    report={'status':'PASS','mode':'metadata_only' if args.metadata_only else 'full_exact_replay','optimized_python':not __debug__,'new_band':5,'new_rings':5805,'new_status_counts':counts,'old_records_preserved':4199,'correction':correction_record(),'total_rings':10006,'input_sha256':INPUT_SHA,'ledger_sha256':sha(P/'output/rank7_ledger.json'),'new_exclusions_replayed':0 if args.metadata_only else counts.get('excluded',0),'old_certificates_replayed':0,'scope':'New-band proof certificates and positive character tensor replayed. Two earlier decisions corrected by the manuscript proof. Historical replays are archived separately.' if not args.metadata_only else 'Source coverage, identifiers, statuses, and file bindings only; no mathematical certificate replay.','seconds':time.monotonic()-start}
     if any(r['id']=='R7_5_4982' and r['status']=='excluded' for r in new):
         report['component_execution_modes']={'R7_5_4982':'Full replay runs assertion-based Morita components in an isolated subprocess with Python optimization disabled, including when the outer verifier uses -O. Metadata-only mode does not execute this component.'}
-    target=args.output or OUT/('metadata.json' if args.metadata_only else 'replay_optimized.json' if not __debug__ else 'replay_normal.json');target.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+    target=args.output or OUT/('metadata.json' if args.metadata_only else 'replay_optimized.json' if not __debug__ else 'replay_normal.json')
+    # Replaying a publication must not replace its checksum-bound receipt just
+    # because the wall clock changed. --output always writes a fresh report.
+    previous = json.loads(target.read_bytes()) if target.exists() and not args.output else {}
+    ignore = {'seconds'}
+    if args.metadata_only:
+        ignore.add('optimized_python')
+    def evidence(item):
+        return {k:v for k,v in item.items() if k not in ignore}
+    if args.output or evidence(previous) != evidence(report):
+        target.write_text(json.dumps(report,indent=2)+'\n')
+    print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

@@ -1,305 +1,293 @@
-\subsection{An inversion orbifold model for \texorpdfstring{$R7\_4\_2665$}{R7-4-2665}}
+\subsection{A twist-order obstruction in dimension \texorpdfstring{$80+32\sqrt5$}{80 + 32 sqrt(5)}}
 \label{sec:inversion-orbifold}
 
-\begin{theorem}\label{thm:inversion-orbifold}
-The ring $R7\_4\_2665$ has a unitary categorification.
+We withdraw Theorems~38 and~39 of the earlier version. The proposed
+involutions fail after descent. We first explain the error, then give
+an independent obstruction to any complex categorification of either
+fusion ring.
+
+\paragraph{The sign after descent.}
+The proposed constructions start from near-group categories with
+invertible group $\Gamma$ and de-equivariantize by $H$, where
+\[
+ (\Gamma,H)=(C_{16},4C_{16})\quad\text{or}\quad
+ (C_4\times C_4,\langle(1,1)\rangle).
+\]
+In each case $H=H^\perp$ and the quotient lines form
+$\Gamma/H=\langle r\rangle\cong C_4$. In Izumi's fixed-point model
+\cite[proofs of Theorems~11.3 and~13.4]{IzumiNear}, let
+$\kappa:M^\alpha\hookrightarrow M$ be the inclusion and write
+\[
+ \alpha'_p=\operatorname{Ad}U(-p)|_{M^\alpha},\qquad
+ \alpha_p(U(k))=c(p,k)U(k).
+\]
+Here $c(p,k)=\overline{\langle p,k\rangle}$ is symmetric. For the
+half-braiding $e_k(Y):\alpha_kY\to Y\alpha_k$ of the central lift,
+$e_k(\rho)$ is proportional to $U(k)$ since $\alpha_p\rho=\rho$ and
+$\operatorname{Ad}U(k)\circ\rho=\rho\alpha_k$ for the near-group simple
+$\rho$. The hexagon gives
+\[
+ e_k(\rho)=\alpha_p(e_k(\rho))e_k(\alpha_p),\qquad
+ e_k(\alpha_p)=c(p,k)^{-1}.
+\]
+Write $\lambda_k:\alpha_k\kappa\to\kappa$ for the action scalars of
+a left module over $A=\bigoplus_{k\in H}\alpha_k$. On the left, the
+free module of $\alpha_p$ moves $\alpha_k$ past $\alpha_p$, giving
+$c(p,k)^{-1}\lambda_k$. On the right, tensoring with the free module
+of $\alpha'_p$ gives $\kappa\alpha'_p$ with the original left action,
+since the two algebra actions commute. Transport back to $\kappa$
+uses $U(p)$ and gives
+\[
+ U(p)\lambda_k\alpha_k(U(p)^*)=c(k,p)^{-1}\lambda_k.
+\]
+The two shifts coincide and are faithful modulo $H^\perp=H$. The
+transport on $\operatorname{End}(\rho\kappa)$ before descent uses
+$\rho(U(p))$ instead. Under the proposed regular left module
+identification the right action thus gives $F(r)=r$, even after changing
+the algebra identification by a character of $H$. Keeping the proposed
+$F(\rho_0)=r^{-1}\rho_0$ on a member of the free orbit of four
+noninvertibles gives $F^2(\rho_0)=r^2\rho_0\ne\rho_0$. The formal
+crossed-product calculations therefore lack the required involution.
+
+\begin{theorem}\label{thm:twist-order}
+Neither $R7\_4\_35$ nor $R7\_4\_2665$ is the Grothendieck ring of a
+complex fusion category.
 \end{theorem}
 \begin{proof}
-Put $t=2+\sqrt5$. Start with Budinski's unitary near-group solution
-$J_{16}^1$ for $C_{16}+16$, whose existence and exact certification are
-given in \cite[Theorem~3.1.1, Table~3.1 and Section~3.3.2]{Budinski}.
-Its data include
+Both rings are commutative. In the basis $(1,g,h,gh,X,U,V)$ the
+invertibles form $G=\langle g,h\rangle$ with $h^2=1$. Put
+$W=X+4U+4V$. We have
 \[
- \chi(g,h)=\exp(2\pi i\,3gh/16),\qquad
- a(g)=\exp(-\pi i\,3g^2/16).
+\begin{gathered}
+ aX=X\quad(a\in G),\qquad X^2=\sum_{a\in G}a,\qquad XU=XV=U+V,\\
+ hU=U,\quad hV=V,\quad gU=V,\quad gV=U,\quad U^2=V^2.
+\end{gathered}
 \]
-Let $\mathcal C$ denote this category and $H=4C_{16}$. The central lifts
-of its invertibles make $A=\bigoplus_{h\in H}h$ a commutative separable
-algebra in $Z(\mathcal C)$: $H=H^\perp$ and $\chi|_{H\times H}=1$.
-The category $\mathcal D=\mathcal C_A$ is unitary. Since $a(4)=-1$,
-the orbifold rules in \cite[Theorem~12.5]{IzumiNear} are
-\begin{equation}\label{eq:inversion-neutral}
- r^4=1,\qquad \rho r=r^{-1}\rho,\qquad
- \rho^2=r^2+(1+r+r^2+r^3)\rho.
+The remaining rules and the zero-based census indices in this basis are
+\[
+\begin{array}{c|ccccc|c}
+ &G&g^2&U^2-W&UV-W&U^*&\text{indices}\\ \hline
+ R7\_4\_35&C_2^2&1&1+h&g+gh&U&(0,1,5,2,6,3,4)\\
+ R7\_4\_2665&C_4&h&g+gh&1+h&V&(0,1,6,2,5,3,4).
+\end{array}
+\]
+
+\emph{Reduction to positive dimensions.}
+Assume a categorification $\mathcal C$ exists. Write $x=4+2\sqrt5$
+for the common Frobenius--Perron dimension of $U,V$, and use a prime
+for conjugation in $\mathbb Q(\sqrt5)$. Then
+\[
+ x^2=4+8x,\qquad D=\FPdim(\mathcal C)=8+2x^2=16+16x,\qquad DD'=1280.
+\]
+In the sphericalization take the positive-dimensional lifts of the
+simples \cite[Theorem~2.3 and Proposition~5.14]{ENO}. Their dimensions
+square to the original squared norms. Duality and multiplication by
+a positive invertible preserve the chosen lifts, so $U,V$ have a
+common lifted dimension $u>0$. By reciprocity the square of the lift
+of $X$ contains all four positive invertibles. Thus $X$ has lifted
+dimension two, forcing both terms of $XU$ to be positive. In $UU^*$
+the summands $1,h,X$ are therefore positive by reciprocity. The other
+eight terms have dimensions $\pm u$. Hence
+\[
+ u^2=4+ku,\qquad k\in\{0,\pm2,\pm4,\pm6,\pm8\},\qquad
+ E=\dim\mathcal C=8+2u^2=16+2ku .
+\]
+The quotient $E/D$ is an algebraic integer
+\cite[Proposition~8.22]{ENO}. For $L=\mathbb Q(u,\sqrt5)$, the two
+roots of the quadratic give
+\[
+ N_{L/\mathbb Q}(E/D)=
+ \left(\frac{16(16+k^2)}{1280}\right)^{[L:\mathbb Q]/2}.
+\]
+This holds also for $k=0$, when $E=16$. The norm is strictly between
+zero and one unless $|k|=8$. Thus $E=D$ or $D'$. After conjugating
+scalars if necessary, we may assume $\mathcal C$ is pseudo-unitary
+and use its positive spherical structure \cite[Proposition~8.23]{ENO}.
+
+\emph{Second indicators.}
+For the pivotal isomorphism $j$, the self-duality
+$j_Y\otimes\mathrm{id}_{Y^*}$ of $YY^*$ equals its pivotal transpose
+since $j_{Y^*}=(j_Y^*)^{-1}$. On the isotypic component of a simple
+of second indicator $-1$, such a self-duality induces a nondegenerate
+alternating form on the multiplicity space. Its multiplicity must be
+even. As $X$ occurs once in $UU^*$ and each invertible occurs once
+in $XX^*$, we have $\nu_2(X)=1$ and $\nu_2(a)=1$ for every self-dual
+$a\in G$. Put
+\[
+ I=\sum_{a\in G}\nu_2(a)+2\nu_2(X),\qquad
+ J=\nu_2(U)+\nu_2(V).
+\]
+For $C_2^2$ we have $I=6$ and $J\le2$. For $C_4$ we have $I=4$ and
+$J=0$ by duality. In both cases $I-J\ge4$.
+
+\emph{Two weights on the twists.}
+We use four characters of the fusion ring. Substitution gives their
+values and formal codegrees $f$, the squared Hermitian row lengths,
+as follows.
+\[
+\begin{array}{c|rrrrrrr|c}
+ &1&g&h&gh&X&U&V&f\\ \hline
+ d&1&1&1&1&2&x&x&D\\
+ d'&1&1&1&1&2&x'&x'&D'\\
+ \chi_\pm&1&-1&1&-1&0&\pm t&\mp t&8
+\end{array}
+\qquad
+ t=\begin{cases}\sqrt2&G=C_2^2,\\ \sqrt{-2}&G=C_4.\end{cases}
+\]
+For $B$ simple in $Z(\mathcal C)$, write $FB$ for its restriction and
+$\theta_B$ for its twist. Let $T=\operatorname{diag}(\theta_B)$ and
+use the symmetric unitary matrix $S$ of \cite[(1.6)]{NgSchauenburgGeneral}
+divided by $D$, with the first label dualized in the double braiding
+\cite[Proposition~2.12]{ENO}. For each character $\psi$ choose the
+constituent $A_\psi$ of unit induction so that
+\[
+ S_{A_\psi,B}=\frac{\psi(FB)}{f_\psi},\qquad
+ \dim A_\psi=D/f_\psi,\qquad \theta_{A_\psi}=1 .
+\]
+This is the dual of the label in
+\cite[Example~2.9 and Theorems~2.5,~2.13]{OstrikRank3}. In particular
+$A_d$ is the unit. For a twist-one simple $A$, a simple $Y$ of
+$\mathcal C$ and $n\ge1$, the generalized indicator formula gives
+\begin{equation}\label{eq:twist-indicator}
+ \nu_n^A(Y)=\sum_B S_{A,B}\theta_B^n[FB:Y]\in\mathbb Q(\zeta_n),
+ \qquad \zeta_n=e^{2\pi i/n}.
 \end{equation}
-This is the already established rank-eight model $R8\_1\_12$.
-Its canonical dual $\widehat H=C_4$ action has a generator $T$ fixing
-$r$ and cycling the four dimension-$t$ simples.
+Indeed the rotation on $\operatorname{Hom}(FA,Y^{\otimes n})$ has
+$n$th power the identity
+\cite[Lemmas~2.5,~2.7 and Corollary~5.6]{NgSchauenburgGeneral}.
+Thus $\nu_1^A(Y)=[FA:Y]$ and $\nu_2^A(Y)\in\Z$. For $A=A_d$ the
+indicators are ordinary.
 
-\emph{The Morita symmetry and its central permutation.}
-The regular $C_{16}$ algebra gives a self-Morita equivalence
-$\mathcal M$ of $\mathcal C$ by \cite[Theorem~11.3]{IzumiNear}.
-In the fixed-point model, with inclusion $\kappa:M^\alpha\to M$,
+Write $\dim B=a_B+b_Bx$, where
+$b_B=[FB:U]+[FB:V]$ and $a_B$ counts the integral summands with
+their dimensions. Put
 \[
- \alpha'_g=\operatorname{Ad}U(-g)|_{M^\alpha},\qquad
- \alpha_h\kappa=\kappa,\qquad
- \alpha_h(U(g))=\chi(h,g)U(g).
+ \delta_B=[FB:U]-[FB:V],\qquad w_B=(b_B-a_B)^2.
 \]
-The module has one fixed simple $a_0=\kappa$ of normalized dimension
-four and sixteen simples $b_\lambda$ of dimension $t$ in a free orbit.
-Its fixed simple has internal end the regular $C_{16}$ algebra, whose
-structure is unique because $H^2(C_{16},\mathbb C^\times)=0$.
-The opposite module has the same property. The argument of
-\cite[Lemma~4.7 and Remark~4.8]{GJSCyclic} therefore makes
-$\mathcal M\boxtimes_{\mathcal C}\mathcal M$ a regular bimodule with
-a tensor autoequivalence $G_0$ on the right; uniqueness of this algebra
-is the only part of that argument needed here.
-
-The central permutation of $\mathcal M$ is inversion. Indeed,
-$\operatorname{Ad}U(h)\rho=\rho\alpha_h$ gives
+Let $e$ be the difference of the standard basis vectors at $A_d,A_{d'}$
+and $z$ the analogous difference at $A_{\chi_+},A_{\chi_-}$. The
+displayed rows and unitarity give
 \[
- \operatorname{Ad}\rho(U(g))(U(h))=\chi(h,g)^{-1}U(h).
+ (Se)_B=\frac{\sqrt5}{20}(b_B-a_B),\qquad
+ (Sz)_B=\frac t4\delta_B,\qquad
+ \sum_B w_B=160,\qquad \sum_B\delta_B^2=16 .
 \]
-On $p_\lambda=16^{-1}\sum_h\lambda(h)^{-1}U(h)$ in
-$\operatorname{End}(\rho\kappa)$, left $\alpha_g$ and transported
-right $\alpha'_g$ shift the character by $\chi_g^{-1}$ and
-$\chi_g$, respectively. Every invertible has a unique central lift
-by \cite[Theorem~13.4]{IzumiNear} and triviality of the universal
-grading. The free orbit identifies its image as $g\mapsto-g$.
-Thus the square fixes all central-invertible labels.
-The faithful action on these labels in
-\cite[Corollary~13.5]{IzumiNear} implies $G_0\simeq\mathrm{Id}$.
-Inversion also preserves $H$ and its regular central algebra $A$.
-
-\emph{Descent to a coherent involution.}
-We retain the algebra identification needed for central base change.
-An invertible bimodule whose center equivalence preserves $A$ descends,
-after choosing that identification, to an invertible
-$\mathcal C_A$--$\mathcal C_A$ bimodule of left $A$-module objects.
-The identification balances the right action. This construction commutes
-with relative tensor products: both sides classify balanced functors
-with a compatible $A$-action, centrality moves $A$ across the balancing
-variable, and separability splits the coequalizers. This comparison
-respects associators and inverse bimodules.
-Two algebra identifications differ by
-$\operatorname{Aut}_{\rm alg}(A)=\widehat H$, and therefore by a
-power of $T$ after descent. The descended bimodule $\mathcal L$ satisfies
-\[
- \mathcal L\boxtimes_{\mathcal D}\mathcal L
- \simeq\mathcal D_{T^j}
-\]
-for some $j$ modulo four.
-
-The object $a_0$ has four $A$-module structures, each of normalized
-dimension one, and the free sixteen-element orbit gives four induced
-simples of dimension $t$. Left invertibles act freely on the former.
-The equation $\rho a_0=\sum_\lambda b_\lambda$ shows that the four
-summands of $Q(\rho)$ take any chosen dimension-one module to the four
-dimension-$t$ modules once each. Hence $\mathcal L$ is the regular
-left $\mathcal D$-module, and its right action is an actual tensor
-autoequivalence $F$.
-
-Write its left $A$-action on $\kappa$ as scalars
-$\lambda_h:\alpha_h\kappa\to\kappa$. Left $\alpha_g$ multiplies
-them by $\chi(h,g)$; right $\alpha'_g$, transported by $U(g)$, gives
-\[
- U(g)\lambda_h\alpha_h(U(g)^*)=\chi(h,g)^{-1}\lambda_h.
-\]
-This calculation on left $A$-modules is unaffected by the choice
-balancing the right algebra. Therefore $F(r)=r^{-1}$. Adjusting that
-choice by a character, and thus composing with $T$, gives
-\begin{equation}\label{eq:inversion-F}
- F(r)=r^{-1},\qquad F(\rho)=r^{-1}\rho.
-\end{equation}
-At the tensor-functor level the regular-module identification retains
-an inner ambiguity:
-$F^2\simeq\operatorname{Inn}(r^\ell)T^j$.
-
-Central monodromy removes it. The crossing of a central invertible
-$p$ with an $A$-module has defect on the summand $h$ equal to
-$\chi(p,h)^2$. Checking $A$-linearity of that crossing gives a
-monoidal isomorphism between $\operatorname{Inn}(Q(p))$ and the dual
-action of this character. The defect for $p=1$ is the order-two
-character of $H$, whereas that for $p=2$ is trivial. Consequently
-\[
- T^2\simeq\operatorname{Inn}(r),\qquad
- \operatorname{Inn}(r^2)\simeq\mathrm{Id}.
-\]
-By \eqref{eq:inversion-F}, $F^2$ fixes simple labels. Its action on
-the noninvertibles gives $2\ell+j=0\pmod4$. Thus $j$ is even and
-$F^2\simeq\operatorname{Inn}(r^{\ell+j/2})\simeq\mathrm{Id}$.
-The universal grading of $\mathcal D$ is trivial by
-\eqref{eq:inversion-neutral}, so
-$\operatorname{Aut}_\otimes(\mathrm{Id}_{\mathcal D})=1$.
-The two coherence composites for $F^3\to F$ therefore agree.
-We obtain a coherent unitary $C_2$ action, not only an involution of
-the based ring.
-
-\emph{The reflection dual and its pointed group.}
-Form $\mathcal E=\mathcal D\rtimes_F C_2$, with odd invertible $s$.
-Its rules include
-\[
- r^4=s^2=1,\quad srs=r^{-1},\quad
- \rho r=r^{-1}\rho,\quad \rho s=rs\rho,
-\]
-together with \eqref{eq:inversion-neutral}. Its eight invertibles form
-$D_8$, and the other eight simples are a free orbit of dimension $t$.
-The algebra $B=1+s$ exists from the coherent crossed product.
-Let $\mathcal K={}_B\mathcal E_B$ and $L=\{1,s\}$.
-On integral support, the double cosets $L$ and $r^2L$ each give two
-invertibles; $LrL$ gives a unique dimension-two simple $X$.
-The two irrational double orbits are
-\[
- U\rho,\quad r^2U\rho,\qquad U=\{1,s,rs,r^{-1}\}.
-\]
-Their stabilizers are trivial, so each gives one simple, denoted $Y,Z$,
-of dimension $2t$. Since $\rho^*=r^2\rho$, their duals interchange.
-
-The group of four invertibles requires the associator, not just the
-$D_8$ multiplication table. In the crossed-product factor model of
-\cite[Section~12.1]{IzumiNear},
-\[
- \alpha_1^4=\operatorname{Ad}\lambda_4,\qquad
- \alpha_1(\lambda_4)=\chi(1,4)\lambda_4=-i\lambda_4.
-\]
-The cyclic kernel obstruction is thus a primitive order-four class
-in $H^3(C_4,\mathbb C^\times)$. The integral reflection dual is
-$\mathcal K_{\rm int}=\mathcal C(D_8,L,\Omega,\psi)$.
-The group-theoretical exponent formula
-\cite[Theorem~9.2]{NgSchauenburgExponent} gives
-\[
- \operatorname{FSexp}(\mathcal K_{\rm int})
- =\mathop{\rm lcm}_{C\le D_8\text{ cyclic}}
-   |C|\,\operatorname{ord}(\Omega|_C).
-\]
-The subgroup $\langle r\rangle$ forces divisibility by $16$.
-On the other hand $\mathcal K_{\rm int}$ is a Tambara--Yamagami
-category, since it has four invertibles and a unique dimension-two
-simple. Every such category on $V_4$ has Frobenius--Schur exponent
-four or eight by \cite[Proposition~5.3]{LiuNgTotal}. The invertibles
-of $\mathcal K$ therefore form $C_4=\langle g\rangle$.
-Here $1,g^2$ lie above $L$ and fix $Y,Z$, while $g,g^3$ lie above
-$r^2L$ and interchange them.
-
-\emph{Complete fusion rules.}
-The free induced bimodules are $X=BrB$, $Y=B\rho B$,
-$Z=Br^2\rho B$. The genuine relative-tensor identity
-\[
- (BuB)\otimes_B(BvB)\simeq BuBvB
-\]
-computes their products using the displayed rules of $\mathcal E$.
-It gives
-\begin{align*}
- X^2&=1+g+g^2+g^3,&
- XY=YX=XZ=ZX&=Y+Z,\\
- Y^2=Z^2&=g+g^3+X+4Y+4Z,&
- YZ=ZY&=1+g^2+X+4Y+4Z.
-\end{align*}
-For example the integral support of $Y^2$ is $2r^2L+LrL$;
-Frobenius reciprocity gives $g,g^3$ once each, and the last part is
-$X$. Every irrational constituent occurs four times. The other three
-irrational products follow from the same identity. These rules,
-$gX=X$, and $gY=Z$ determine all coefficients.
-The independently generated model matches the full census tensor
-under the permutation
-\[
- (1,g,g^2,g^3,X,Y,Z)\longmapsto(0,1,6,2,5,3,4).
-\]
-All constructions preserve unitarity. This proves the theorem.
-\end{proof}
-
-The exact replay checks all $343$ source coefficients, all fusion axioms
-of the rank-seven and rank-sixteen tensors, the neutral $R8\_1\_12$
-identification, and the eight relative-induction products used above.
-It does not infer the coherent action or the associator from those
-finite checks; those are supplied by the preceding proof.
-The same inversion-descent framework gives a second model with a
-different parent group and cyclic associator.
-
-\begin{theorem}\label{thm:inversion-v4}
-The ring $R7\_4\_35$ has a unitary categorification.
-\end{theorem}
-\begin{proof}
-Use Yu--Zhang's unitary $C_4\times C_4+16$ solution
-\cite[Proposition~3.1 and Equation~(13)]{YuZhang}, with
-\[
- \chi((x,y),(u,v))=i^{xu-yv},\qquad
- a(x,y)=\exp(2\pi i\,3(x^2-y^2)/8),\qquad c=1.
-\]
-The subgroup $H=\langle(1,1)\rangle$ is cyclic of order four,
-$H=H^\perp$, and $a|_H=1$. Its quotient is generated by the class
-$r$ of $(1,0)$. Central de-equivariantization gives
-\begin{equation}\label{eq:inversion-neutral-selfdual}
- r^4=1,\qquad \rho r=r^{-1}\rho,\qquad
- \rho^2=1+(1+r+r^2+r^3)\rho.
+Taking the corresponding differences in \eqref{eq:twist-indicator}
+and using that $b_B-a_B$ and $\delta_B$ are integral linear combinations
+of $[FB:Y]$ yields
+\begin{equation}\label{eq:twist-fields}
+ \sum_B w_B\theta_B^n\in\sqrt5\,\mathbb Q(\zeta_n),\qquad
+ \sum_B\delta_B^2\theta_B^n\in t\,\mathbb Q(\zeta_n).
 \end{equation}
 
-We justify the parent Morita square despite
-$H^2(C_4\times C_4,\mathbb C^\times)\ne0$.
-In the fixed-point model of Theorem~\ref{thm:inversion-orbifold},
-the left internal-end algebra of $\kappa$ is untwisted. On the right,
-choose $u_g=U(g):\kappa\alpha'_g\to\kappa$.
-Right whiskering by $\alpha'_h$ precomposes the homomorphism and leaves
-the implementing intertwiner unchanged. Hence the right stabilizer
-cocycle is trivial as well:
+Average the two weighted distributions of twists over the Galois group
+of a cyclotomic field containing all twists and $\zeta_{40}$. This
+preserves total weight at each exact order. The averaged distributions
+are invariant under multiplication by $\mu_5$ and $\mu_8$, respectively,
+where $\mu_m$ denotes the group of $m$th roots of unity. Indeed the
+quadratic fields generated by $\sqrt5$ and $t$ have conductors $5$
+and $8$. When the corresponding conductor does not divide $n$, we
+can adjoin $\zeta_n$ and pair automorphisms fixing its image and
+giving opposite images of the quadratic generator. The averaged
+$n$th moment then vanishes by \eqref{eq:twist-fields}. Fourier
+inversion on the finite group of roots gives the asserted invariance.
+
+\emph{Two exact moments.}
+Put $R=ST^2S$. By \eqref{eq:twist-indicator},
 \[
- u_h\circ(u_g\text{ right-whiskered by }\alpha'_h)
- =U(h)U(g)=U(g+h)=u_{g+h}.
+ R_{A_\psi,A}=f_\psi^{-1}\sum_Y\psi(Y)\nu_2^A(Y).
 \]
-Here $U$ is the genuine representation in Izumi's normalization.
-No application of $\alpha'_h$ to $U(g)$ is involved; $U(g)$ need not
-belong to its domain $M^\alpha$.
-Thus the original and inverse left modules have the same untwisted
-regular internal-end algebra. Their square is regular up to a tensor
-autoequivalence. The central permutation is again inversion, and its
-square fixes all invertible labels. The faithful action in
-\cite[Corollary~13.5]{IzumiNear} makes that autoequivalence trivial.
-
-The central base-change and regularity arguments from
-Theorem~\ref{thm:inversion-orbifold} now apply. The descended symmetry
-can again be chosen with $F(r)=r^{-1}$ and $F(\rho)=r^{-1}\rho$.
-Indeed $\chi((1,0),(j,j))=i^j$, so the left and right character
-shifts are inverse and primitive. Their monodromy gives
-$T^2\simeq\operatorname{Inn}(r)$, while $(2,0)$ gives a central
-lift of $r^2$. These identities remove the same inner ambiguity in
-$F^2$, and triviality of the universal grading from
-\eqref{eq:inversion-neutral-selfdual} supplies coherence.
-The unitary crossed product has eight invertibles $D_8$ and
-$\rho s=rs\rho$, now with invertible term $1$ in $\rho^2$.
-
-The reflection algebra $B=1+s$ again has a dual with four invertibles,
-one dimension-two simple $X$, and two dimension-$2t$ simples $Y,Z$.
-Here $\rho^*=\rho$, so both irrational double orbits are self-dual.
-The pointed cyclic associator is trivial: $(1,0)$ is an actual
-order-four complement to $H$, and its extended automorphism has fourth
-power the identity, including on each $\lambda_{(j,j)}$ since
-$(i^j)^4=1$.
-Thus the associator $\Omega$ on the pointed $D_8$ part restricts
-trivially to its rotation $C_4$. Every other cyclic subgroup has
-order two, with a third-cohomology class of order at most two.
-The formula in \cite[Theorem~9.2]{NgSchauenburgExponent} consequently
+For each twist-one column $A$ the entries in rows $A_d,A_{d'}$ are
+therefore conjugate in $\mathbb Q(\sqrt5)$. Symmetry gives equal
+diagonal entries $y=(I+xJ)/D$ and equal off-diagonal entries $y'$
+in this two-by-two block. Hence
+\begin{equation}\label{eq:twist-second}
+ \sum_B w_B\theta_B^2=80e^{\mathsf T}Re
+ =160(y-y')=8\sqrt5\,(J-I).
+\end{equation}
+The $\delta^2$-weight at $1$ is unchanged by averaging and is at most
+$16/8=2$. Each $A_{\chi_\pm}$ has dimension $D/8=2+2x$, so its
+$\delta$ is even and must vanish. Taking the difference of the two
+rows in \eqref{eq:twist-indicator} for $n=1$ and evaluating on $U-V$
 gives
-\[
- \operatorname{FSexp}(\mathcal K_{\rm int})\mid4.
-\]
-The integral Tambara--Yamagami sector cannot have pointed group $C_4$.
-For that group, \cite[Theorem~3.4 and its specialization]{ShimizuTY}
-gives
-\[
- \nu_4(X)=\frac12\sum_{x\in C_4}\chi(x,x)^{-1}=1+i
- \quad\text{or}\quad1-i,
-\]
-because nondegeneracy forces $\chi(1,1)=\pm i$. This differs from
-$\FPdim(X)=2$, independently of the sign of the TY parameter,
-contradicting the exponent bound. The pointed group is therefore
-$V_4=\{1,g,h,gh\}$, with $h$ fixing $Y,Z$ and $g$ interchanging them.
+\begin{equation}\label{eq:twist-first}
+ \frac t4\sum_B \delta_B^2\theta_B
+   =\delta_{A_{\chi_+}}-\delta_{A_{\chi_-}}=0 .
+\end{equation}
 
-The same free-induction identity yields the complete rules
-\begin{align*}
- X^2&=1+g+h+gh,&XY=YX=XZ=ZX&=Y+Z,\\
- Y^2=Z^2&=1+h+X+4Y+4Z,&YZ=ZY&=g+gh+X+4Y+4Z.
-\end{align*}
-Together with $g^2=h^2=1$, $gX=hX=X$, $gY=Z$, and $hY=Y$,
-these match all $343$ census coefficients under
+\emph{The order bound.}
+We claim that $a_B\ne b_B$ implies $\theta_B^{20}=1$. Project
+\eqref{eq:twist-second} onto $\mathbb Q\sqrt5$ by averaging Galois
+conjugates weighted by the quadratic character modulo five. The
+projection fixes the right side. For a root $\theta$ the projection
+of $\theta^2$ vanishes unless the order of $\theta$ is divisible by
+five exactly once. Indeed, a trivial five-part averages against a
+nontrivial character, and for a higher five-part summing over lifts
+of each unit modulo five gives zero. For a five-part of order five,
+the Chinese remainder theorem separates the projection into a quadratic
+Gauss sum divided by four, of modulus $\sqrt5/4$, and the normalized
+trace of the prime-to-five part of $\theta^2$. The latter has modulus
+at most one, with equality only for a rational root $\pm1$.
+
+The absolute value of this projection depends only on the order,
+so its weighted sum can be bounded using the averaged distribution.
+In each $\mu_5$-coset at most four of the five roots have five-part
+of order five. Consequently
 \[
- (1,g,h,gh,X,Y,Z)\longmapsto(0,1,5,2,6,3,4).
+ 32\sqrt5\le 8\sqrt5\,(I-J)\le
+ 160\cdot\frac45\cdot\frac{\sqrt5}{4}=32\sqrt5 .
 \]
-The separate source-independent replay verifies both tensor ranks,
-all eight induction identities, and the fourth-indicator values.
-The categorical operations are unitary, proving the theorem.
+Every coset of positive averaged weight therefore has four such
+roots, and their common prime-to-five part has order dividing four.
+The fifth root has that same prime-to-five part and trivial five-part.
+Since averaging preserves the weight at every order, the claim follows.
+
+\emph{Twists over the integral subcategory.}
+The subcategory generated by $G$ and $X$ is Tambara--Yamagami
+\cite{TY}. For each of its simples $Y$, the ordinary indicators
+are the same in this subcategory and in $\mathcal C$, since the
+positive spherical structure restricts. By \eqref{eq:twist-indicator}
+they are the moments of a positive measure with weights
+$\dim(B)[FB:Y]/D$ in the full center, and similarly in the smaller
+center. Fourier inversion gives the same twist support in both.
+Thus over invertibles the twists have order dividing four. Over $X$
+their squares are, up to simultaneous inversion,
+\[
+ \frac{\epsilon}{2}\sum_{a\in G}q(a),\qquad \epsilon\in\{1,-1\}
+\]
+with one common sign and $q$ running over the quadratic refinements
+of one nondegenerate symmetric bicharacter
+\cite[arXiv version, Proposition~4.1 and Section~4.3]{GNN}.
+This covers all labels with $a_B>0$. If $a_B=0$, the order bound
+applies since $b_B>0$.
+
+\emph{The Klein four group.}
+For an alternating bicharacter the half-sums are real signs.
+Otherwise an orthogonal basis yields products of two factors
+$(1\pm i)/\sqrt2$. Thus all twists lie in $\mu_8\cup\mu_{20}$.
+The $\mu_8$-invariant average of the $\delta^2$ distribution cannot
+give weight to any nontrivial five-part, since its orbit would then
+contain a root of order forty. Hence the original distribution is
+supported on $\mu_8$ and has total weight eight at primitive eighth
+roots. Its first moment vanishes by \eqref{eq:twist-first}. Its
+second moment lies in $\mathbb Q(i)\cap\sqrt2\,\mathbb Q=\{0\}$
+by \eqref{eq:twist-fields}. Write $p_j$ for the weight at $\zeta_8^j$.
+The $\zeta_8\mathbb Q(i)$ component of the first moment gives
+$p_1=p_5$ and $p_3=p_7$. The imaginary part of the second gives
+$p_1+p_5=p_3+p_7$. Thus all four weights are two. But at a primitive
+eighth root $b_B=a_B$ by the order bound, and only $X$ contributes
+to $a_B$. Thus $\delta_B\equiv b_B\equiv0\pmod2$, so each weight
+is divisible by four, a contradiction.
+
+\emph{The cyclic group.}
+The refinements $q(j)=\zeta_8^{mj^2}i^{\ell j}$ for fixed odd $m$
+and $0\le\ell<4$ give half-sums $1,1,\zeta_8^m,-\zeta_8^m$ in some
+order. Outside $\mu_{20}$ every twist therefore has order sixteen
+with the same fourth power $i$ or $-i$. No twist has two-part of
+order eight. Each $\mu_8$-orbit meeting $\mu_{20}$ contains a root
+with such a two-part, so the averaged $\delta^2$ distribution and
+hence the original distribution are supported on order sixteen.
+Their exact-order weights agree, and the original fourth moment
+is $\pm16i$. This contradicts \eqref{eq:twist-fields} since
+$t=\sqrt{-2}\notin\mathbb Q(i)$.
 \end{proof}
-
-The two constructions settle $R7\_4\_35$ and $R7\_4\_2665$ by one
-descent method. They do not decide the other two sources
-$R7\_4\_2053$ and $R7\_4\_2603$ in
-Proposition~\ref{prop:four-dihedral}.

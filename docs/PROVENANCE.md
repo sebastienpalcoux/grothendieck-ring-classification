@@ -9,7 +9,7 @@ general exclusions, 17 unitary models and two unresolved cases among the
 unchanged 3,527 inputs. The added model R8_3_941 is a Morita dual constructed
 in the merged rank-six book. R8_3_436 retains its independent general exclusion.
 
-The rank-seven multiplicity-five continuation addresses all 5,805 supplied exact-multiplicity-five rings: 5,804 general exclusions, 1 realization and 0 unresolved cases. The classification of the supplied census is complete through multiplicity 5. The new realization R7_5_5678 is Rep(AGL(1,7)).
+**Rank-seven correction · 13 December 2026.** The [revised §13.5](../manuscripts/rank7/papers/inversion_orbifold_model.tex) excludes `R7_4_35` and `R7_4_2665` by the orders of twists in the Drinfeld center. The 5,805 supplied rank-seven rings of exact multiplicity five have 5,804 general exclusions and one unitary realization, `R7_5_5678` from Rep(AGL(1,7)). These decisions are unchanged.
 
 > **AI-generated research · independent verification pending.** Treat these
 > results, proofs, code and data with caution. They have not yet been
@@ -31,7 +31,7 @@ certificate. Classification decisions are separate from census completeness.
 | 4 | Unrestricted | Exactly 15 models; every categorification is spherical; multiplicity at most 6. |
 | 5 | Through 20 (historical census) | Unrestricted: 17 based rings, each with a unitary realization; sphericality and Galois pseudo-unitarity. Sharp bounds μ ≤ 4 and FPdim ≤ 48 + 24√3. |
 | 6 | Through 9 (historical census) | Unrestricted: exactly 61 realized based rings and sphericality for every complex rank-six fusion category. The census contains 59 models; two further models have multiplicities 16 and 40. |
-| 7 | Through 5 | Through multiplicity 5: 9,976 exclusions, 30 models and 0 unresolved; complete through 5. |
+| 7 | Through 5 | All 10,006 supplied rings are decided, with 9,978 general exclusions and 28 unitary models. |
 | 8 | Through 3 | 4,404 exclusions, 94 unitary models and two unresolved cases. |
 
 The current [rank-five paper](../manuscripts/rank5.pdf) and
@@ -41,12 +41,12 @@ checks and a 269-ring census, reduced by the sharp dimension bound to
 ledger below remains a separate historical computation with 40,999 inputs
 and 40,982 exclusions; its hashes and source identities are unchanged.
 
-The [historical 38-case continuation](CASE_INVENTORY.md) originally recorded
-36 decisions: 29 proposed general exclusions and seven unitary constructions.
-The new unitary models for R6_4_155 and R6_8_1660 complete that sample with
-38 decisions. The older residual program before the rank-eight M3 extensions
-recorded 140 decisions (120 exclusions and 20 constructions); that dated
-inventory is preserved.
+The [38-case inventory](CASE_INVENTORY.md) now has 31 general exclusions
+and seven unitary constructions. The October study left two rank-six cases
+open and counted two rank-seven constructions later withdrawn. The merged
+rank-six book realizes both previously open rings. The December correction
+excludes both rank-seven rings. The dated inventories retain the decisions
+recorded at each stage.
 
 The current [rank-six source](../manuscripts/rank6.tex) and
 [583-page PDF](../manuscripts/rank6.pdf) combine the full sphericality and
@@ -61,7 +61,7 @@ preserves the distinction between fresh release checks and inherited
 enumeration or exclusion receipts. Hexagon 2611.01078 remains unchanged.
 
 Across the unchanged 1,434,042-class bounded census, the current accepted
-partition is 1,433,506 exclusions, 531 unitary models, one other realized
+partition is 1,433,508 exclusions, 529 unitary models, one other realized
 ring, one pseudo-unitary model with unitarity unproved, and three unresolved
 cases. The two out-of-census rank-six models are additional to these totals.
 
@@ -70,14 +70,33 @@ the manuscript sources, PDFs and web copies. The
 [classification status](../data/classification_status.json) binds the decision
 ledgers and records every exact-multiplicity partition.
 
+## Corrected rank-seven ledger
+
+The [new release](https://sebastienpalcoux.github.io/grothendieck-ring-classification/downloads/rank7-corrected-through-m5.zip)
+records 9,978 general exclusions and 28 unitary realizations.
+The [manifest](../supplements/rank7/MANIFEST.json) binds the corrected
+ledger and the normal and optimized replay receipts. The ledger at
+`supplements/rank7/output/rank7_ledger.json` has SHA-256
+`f1e53ae84207b9cfcb0e33cd86f2fa241c898d0a03c9278b1235d23ffe3f7a31`.
+
+The [correction](../supplements/rank7/software/twist_order_correction.py)
+uses the original 4,201-row ledger through multiplicity four, changes
+only the decisions at source lines 82 and 3,980, and leaves the 5,805 new
+rows intact. Each basis map is checked against all 343 coefficients. All
+10,006 tensors, identifiers and source positions are preserved. The
+other 10,004 decisions are identical. The [historical records](../supplements/rank7/data/history_20261020/)
+include the two withdrawn catalogue entries with their original positions.
+Reinserting these entries recovers the original catalogue hash. Restoring
+the original prefix recovers the October ledger hash below. The old
+inversion programs test conditional identities. They cannot establish
+the required tensor actions.
+
 ## Preserved ledger identities
 
-These hashes and partitions identify the preserved earlier ledgers. They do
-not incorporate the December realization overlay: the current rank-six
-partition is 25,362 exclusions, 59 models and zero unresolved cases; the
-current rank-eight partition is 4,404 exclusions, 94 models and two unresolved
-cases. Keeping the original bytes permits the older certificates to replay
-in their original contexts.
+The following hashes identify historical ledgers. Their recorded counts
+predate the December rank-six and rank-eight realizations and the rank-seven
+correction. The current partitions appear in the scope table above.
+Keeping the original bytes permits replay in the original contexts.
 
 | Rank | Ledger SHA-256 | Records | Partition |
 |---:|---|---:|---|

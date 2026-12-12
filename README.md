@@ -1,5 +1,7 @@
 # Grothendieck ring classification
 
+**Rank-seven correction · 13 December 2026.** We withdraw the two inversion constructions in the earlier §13.5. The revised [twist-order argument](manuscripts/rank7/papers/inversion_orbifold_model.tex) excludes `R7_4_35` and `R7_4_2665` over ℂ. Only `R7_4_2` and `R7_4_2019` are realized at exact multiplicity four. [Corrected paper](manuscripts/rank7/papers/manuscript.pdf) · [Data and verification](supplements/rank7/README.md)
+
 ## Grothendieck rings of complex fusion categories: rank 6
 
 **4 December 2026 · merged working edition 20261204g.**
@@ -58,7 +60,7 @@ Higher ranks retain the explicit census ranges below.
 | 4 | Through 128 | **Unrestricted theorem** | Exactly 15 realized rings; every categorification is spherical; multiplicity at most 6. |
 | 5 | Through 20 (historical census) | **Unrestricted theorem** | Exactly 17 rings, each with a unitary realization; sphericality and Galois pseudo-unitarity; sharp bounds μ ≤ 4 and FPdim ≤ 48 + 24√3. |
 | 6 | Through 9 (historical census) | **Unrestricted theorem** | Exactly 61 realized rings; through 9: 25,362 excluded, 59 realized, none unresolved. Two further models have multiplicities 16 and 40. |
-| 7 | Through 5 | **Complete through 5** | Through 5: 9,976 excluded, 30 realized, 0 unresolved. |
+| 7 | Through 5 | **Complete through 5** | 9,978 excluded, 28 realized, 0 unresolved. |
 | 8 | Through 3 | **Complete through 2**; multiplicity 3 partial | Through 3: 4,404 excluded, 94 realized, 2 unresolved. |
 | 9 | Through 2 | **Complete through 1**; multiplicity 2 partial | Through 2: 2,148 excluded, 76 realized, [1 unresolved](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html?rank=9&m=2). |
 | 10 | Multiplicity 1 | **Complete at multiplicity 1** | 136 excluded, 58 realized, 0 unresolved. |
@@ -79,7 +81,7 @@ general categorification remains open; a dash marks an unanalyzed band.
 | 1 | 2 | 4 | 9 | 10 | 21 | 13 | 48 | 40 | 58 | 27 | 152 |
 | 2 | 0 | 1 | 3 | 3 | 22 | 10 | 29 | ≥36 | — | — | — |
 | 3 | 0 | 0 | 2 | 2 | 3 | 2 | ≥17 | — | — | — | — |
-| 4 | 0 | 0 | 0 | 2 | 6 | 4 | — | — | — | — | — |
+| 4 | 0 | 0 | 0 | 2 | 6 | 2 | — | — | — | — | — |
 | 5 | 0 | 0 | 0 | 0 | 1 | 1 | — | — | — | — | — |
 | 6 | 0 | 0 | 1 | 0 | 3 | — | — | — | — | — | — |
 | 7 | 0 | 0 | 0 | 0 | 2 | — | — | — | — | — | — |
@@ -103,6 +105,7 @@ The [earlier rank-five census through multiplicity twenty](supplements/rank5/REA
 | **Rank-four theorem** | [Unrestricted classification and reading guide](manuscripts/rank4/README.md) |
 | **Rank-five theorem** | [Unrestricted classification and reading guide](manuscripts/rank5/README.md) · [Exact replay](supplements/rank5/sharp/README.md) |
 | **Rank-six theorem** | [Merged book and reading guide](manuscripts/rank6/README.md) · [Exact replay](supplements/rank6/merged/README.md) |
+| **Rank-seven census** | [Corrected paper and source](manuscripts/rank7/README.md) · [Verification package](https://sebastienpalcoux.github.io/grothendieck-ring-classification/downloads/rank7-corrected-through-m5.zip) |
 | Mathematics | [Manuscripts by rank](manuscripts/README.md) · [Current open tensors](data/current_remaining_cases.py) · [Historical October frontier report · PDF](manuscripts/frontier/Fusion_Ring_Frontier.pdf) |
 | Data | [Current realization overlay](data/rank6_merged_revision.json) · [Publication identities](data/current_publication_revision.json) · [All fusion rings and enumeration](https://github.com/sebastienpalcoux/fusion-ring-census) |
 | Computation | [Rank-nine M2 replay](evidence/rank9_m2_20261024/README.md) · [Rank-11 replay](evidence/rank11_m1_20261023/README.md) · [Earlier replay instructions](docs/VERIFY.md) · [Provenance](docs/PROVENANCE.md) |

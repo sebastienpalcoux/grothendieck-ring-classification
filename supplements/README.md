@@ -2,7 +2,7 @@
 
 As of 3 December 2026, rank eight at exact multiplicity three has 3,527 supplied rings: 3,508 general exclusions, 17 unitary models and two unresolved cases. The new R8_3_941 realization follows from the Morita construction in the merged rank-six book. R8_3_928 and R8_3_1154 remain unresolved. The existing general exclusions, including R8_3_436 and R8_3_1768, are unchanged.
 
-The rank-seven multiplicity-five continuation addresses all 5,805 supplied exact-multiplicity-five rings: 5,804 general exclusions, 1 realization and 0 unresolved cases. The classification of the supplied census is complete through multiplicity 5. The new realization R7_5_5678 is Rep(AGL(1,7)).
+**Rank-seven correction · 13 December 2026.** The [revised supplement](rank7/README.md) excludes `R7_4_35` and `R7_4_2665` by a twist-order obstruction. The [corrected archive](https://sebastienpalcoux.github.io/grothendieck-ring-classification/downloads/rank7-corrected-through-m5.zip) preserves all 10,006 tensors and the other 10,004 decisions. The 5,805 supplied rank-seven rings of exact multiplicity five have 5,804 general exclusions and one unitary realization, `R7_5_5678` from Rep(AGL(1,7)). These decisions are unchanged.
 
 > **AI-generated research · independent verification pending.** Treat these
 > results, proofs, code and data with caution. They have not yet been
@@ -21,10 +21,10 @@ package.
 | 4 | [Current guide](rank4/README.md) · [sphericality replay](rank4/sphericality/README.md) · [earlier replay](rank4/unrestricted/README.md) | Unrestricted classification via spherical descent and the pivotal theorem; local descent leaves zero nonspherical candidates. Earlier finite censuses are preserved. |
 | 5 | [Current reading guide](../manuscripts/rank5/README.md) · [sharp-bound replay](rank5/sharp/README.md) · [historical census and replay](rank5/README.md) | Unrestricted: 17 rings; sphericality and Galois pseudo-unitarity. Sharp bounds μ ≤ 4 and FPdim ≤ 48 + 24√3. The earlier census through 20 retains 40,999 inputs, 40,982 exclusions and 17 models. |
 | 6 | [Guide](rank6/README.md) · [merged replay](rank6/merged/README.md) · [historical exclusion campaign](../docs/VERIFY.md#complete-rank-six-route) | Unrestricted classification of 61 rings; through multiplicity nine: 25,421 inputs, 25,362 exclusions, 59 models and no open case. Two further models have multiplicities sixteen and forty. |
-| 7 | [Guide](rank7/README.md) | Through multiplicity 5: 9,976 exclusions, 30 models and 0 unresolved; complete through 5. |
+| 7 | [Guide](rank7/README.md) | All 10,006 supplied rings are decided, with 9,978 general exclusions and 28 unitary models. |
 | 8 | [Guide](rank8/README.md) | Through multiplicity 3: 4,404 exclusions, 94 unitary models and 2 unresolved; complete through 2. |
 
-The [historical 38-case continuation](../docs/RESEARCH_STATUS.md) records **36 decisions among 38 cases**: 29 proposed general exclusions and 7 unitary constructions. That historical study left `R6_4_155` and `R6_8_1660` open; both are now realized in the merged rank-six book, bringing that sample to 29 exclusions and nine unitary constructions. The historical residual program before the rank-eight M3 extensions records 140 decisions (120 exclusions and 20 constructions), all subject to independent mathematical verification.
+The [38-case inventory](../docs/CASE_INVENTORY.md) now has **31 general exclusions and seven unitary constructions**. The merged rank-six book realized the two previously open cases. The December rank-seven correction reclassified two earlier constructions as exclusions. The dated October evidence retains its original counts for historical replay.
 
 Use the [verification guide](../docs/VERIFY.md) for full base loops and the
 continuation chain. Their scopes are separate. The census and enumeration code

@@ -4,7 +4,7 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve()
 if HERE.parent.name == 'papers':
-    ROOT=HERE.parents[1]
+    ROOT=HERE.parents[3]/"supplements/rank7"
     PAPERS=HERE.parent
 else:
     REPO=HERE.parents[1]
@@ -88,6 +88,7 @@ names.update({
  'quadratic_center_Galois_two_moment':'Quadratic-center Galois two-moment obstruction',
  'twisted_v4_staged_morita_obstruction':'Twisted $V_4$ staged Morita obstruction',
  'quadratic_center_reciprocity_two_moment':'Character reciprocity and two center moments',
+ 'twist_order_obstruction':'Incompatible twist orders in the center',
  'dihedral_Morita_R18_obstruction':'Dihedral Morita and full center STS',
  'quadratic_casimir_compression':'Quadratic Casimir compression',
  'oriented_signed_compression':'Complete signed quotient and compression',
@@ -134,8 +135,6 @@ lines.extend([r'\end{longtable}',r'}','',
               r'Census ID & Explicit model\\',r'\midrule'])
 for item in sorted(catalog,key=lambda r:(r['multiplicity'],int(r['id'].split('_')[-1]))):
     model=pretty_models.get(item['name'])
-    if item['id']=='R7_4_35': model=r'$C_4^2$ near-group inversion Morita model'
-    if item['id']=='R7_4_2665': model=r'$C_{16}$ near-group inversion Morita model'
     if model is None and item['id']=='R7_2_240':
         model=r'$D_{12}$ even category (\S\ref{sec:d12})'
     if model is None and 'category_code' not in item:

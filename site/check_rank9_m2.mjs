@@ -21,7 +21,8 @@ const modelIDs=catalogue.models.map(r=>r.id);assert.equal(new Set(modelIDs).size
 for(let i=1;i<catalogue.models.length;i++){const a=catalogue.models[i-1],b=catalogue.models[i];assert(a.rank<b.rank||(a.rank===b.rank&&a.multiplicity<=b.multiplicity));}
 assert.equal(state.data.catalogue_papers.find(r=>r.slug==='rank9-m2').sourcePath,'publications/rank9-m2/paper/rank9-m2.tex');
 assert.equal(state.data.current_publication_documents.date,read('current_publication_revision.json').date);
-const latestPublicationDate=[state.data.rank4_edition?.date,state.data.rank6_edition.date].filter(Boolean).sort().at(-1);
+assert.equal(state.data.rank7_correction.date,"2026-12-13");
+const latestPublicationDate=[state.data.rank7_correction.date,state.data.rank4_edition?.date,state.data.rank6_edition.date].filter(Boolean).sort().at(-1);
 assert.equal(state.data.current_publication_documents.date,latestPublicationDate);
 assert.equal(state.data.latest_catalogue_publication.date,state.data.rank6_edition.date);
 assert.equal(state.data.latest_catalogue_publication.source_url,state.data.rank6_edition.source_url);

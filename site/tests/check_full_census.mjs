@@ -29,7 +29,7 @@ const last = await api.censusPage(manifest, empty, lastOffset);
 assert.equal(last.records.length, manifest.total-lastOffset);
 assert.equal(last.records.at(-1).rank, 12);
 const models = await api.censusPage(manifest, {...empty, status: "realized"}, 0);
-assert.equal(models.total, 533, "Two rank-two and two high-multiplicity rank-six realizations are separate from the finite census");
+assert.equal(models.total, 531, "Two rank-two and two high-multiplicity rank-six realizations are separate from the finite census");
 const unresolved = await api.censusPage(manifest, {...empty, status: "unresolved"}, 0);
 assert.equal(unresolved.total, 3);
 assert.equal(new Set(unresolved.records.map(r => r.id)).size, 3);
@@ -89,6 +89,27 @@ for(const id of ["R6_4_155","R6_8_1660","R8_3_941"]) {
   assert(payload.census.census_id.startsWith("C"));
   const record=await api.getRecord(payload.census.census_id);
   assert.equal(record.status,"unitarily_realized");assert.equal(record.profile.id,id);
+}
+const expectedSeven = [13,10,2,2,1];
+for (const [index,count] of expectedSeven.entries()) {
+  const query = {...empty, rank:7, m:index+1, status:"realized"};
+  const page = await api.censusPage(manifest, query, 0);
+  assert.equal(page.total, count);
+  const details = api.metadataRows(profiles, {...query, scope:"profiles"});
+  assert.equal(details.length, count);
+  if (index === 3) {
+    assert.deepEqual(Array.from(details,r=>r.id).sort(), ["R7_4_2","R7_4_2019"].sort());
+    assert.equal((await api.censusPage(manifest, {...query,status:"excluded"}, 0)).total,2778);
+  }
+}
+for (const id of ["R7_4_35","R7_4_2665"]) {
+  const payload = await api.getProfile(id);
+  assert.equal(payload.record.status, "excluded");
+  assert.equal(payload.record.criterion, "twist_order_obstruction");
+  const record = await api.getRecord(payload.census.census_id);
+  assert.equal(record.status, "excluded");
+  assert.equal(record.profile.id, id);
+  assert.equal(record.fusion_tensor.length, 7);
 }
 const r623 = await api.getProfile("R12_1_623");
 assert.equal(r623.record.status, "pseudo_unitarily_realized");

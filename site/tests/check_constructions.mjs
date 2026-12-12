@@ -166,7 +166,8 @@ assert.equal(plus.errors.length, 0);
 const html = fs.readFileSync(path.join(site, 'dist/constructions.html'), 'utf8');
 const entries = [...html.matchAll(/<article class="construction-entry" id="([^"]+)"[\s\S]*?<\/article>/g)];
 const shortlist = JSON.parse(fs.readFileSync(path.join(site, 'dist/data/constructions.json'), 'utf8'));
-assert.equal(entries.length, 41);
+assert.equal(entries.length, 39);
+assert(!entries.some(([,id])=>["R7_4_35","R7_4_2665"].includes(id)), "Withdrawn models in construction shortlist");
 assert.deepEqual(entries.map(match=>match[1]).sort(), shortlist.entries.map(entry=>entry.id).sort());
 for (const entry of entries) {
   const href = /href="(\.\/case\.html\?[^"]+)"/.exec(entry[0])?.[1];
@@ -182,4 +183,4 @@ for (const entry of entries) {
 }
 assert.match(entries.find(entry=>entry[1]==='C5+40')[0], /id=C5%2B40/);
 
-console.log('Construction catalogue PASS: 41 static model links, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');
+console.log('Construction catalogue PASS: 39 static model links, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');

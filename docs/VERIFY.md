@@ -2,6 +2,49 @@
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
+## Rank-seven correction (13 December 2026)
+
+With Python 3.12 and a C++17 compiler, run the following from the
+classification repository root.
+
+```sh
+python3 -m pip install -r supplements/rank7/requirements-m5.txt
+python3 tools/restore_data.py
+python3 supplements/rank7/software/verify_m5.py --jobs 4
+python3 -O supplements/rank7/software/verify_m5.py --jobs 4
+```
+
+The verifier checks both proof-to-census basis maps against all 343
+coefficients, preserves every source tensor and verifies that exactly
+two of 10,006 decisions changed. It reconstructs the historical hashes
+and replays all 5,804 exclusions and the single model at multiplicity
+five. The two corrected exclusions rest on the
+[proof in §13.5](../manuscripts/rank7/papers/inversion_orbifold_model.tex).
+The October inversion calculations remain conditional on the withdrawn
+actions. See the [supplement guide](../supplements/rank7/README.md) for
+the release archive, dependencies and individual replay options.
+
+The historical publication checks and atlas tests require a full
+checkout. Install the atlas dependencies described below and use Node.js
+with npm for the site checks. The historical run extracts nested copies
+of the earlier releases. Set `TMPDIR` to a volume with sufficient free space
+and run the two modes sequentially. For a shallow checkout, first fetch
+the pinned pre-audit commit with
+`git fetch --no-tags --depth=1 origin 111137a3e3ddf93be340b39c8a7c7b6ea94b844c`.
+
+```sh
+python3 tools/verify_current_publication.py --historical
+python3 -O tools/verify_current_publication.py --historical
+# Build the untracked census index with a C++17 compiler and Boost headers.
+python3 site/build_full_census.py --check
+npm --prefix site run check
+npm --prefix site run census:check
+```
+
+The rank-seven realized list should contain 13, 10, 2, 2 and 1 rings
+at exact multiplicities one through five. Both corrected IDs remain
+searchable in the full census with general exclusions.
+
 ## Merged rank-six classification (4 December 2026)
 
 The current [book](../manuscripts/rank6.pdf) proves sphericality and an

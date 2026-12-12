@@ -2,6 +2,7 @@
 from collections import Counter
 from pathlib import Path
 import hashlib
+import importlib.util
 import json
 
 LEDGER = "supplements/rank7/output/rank7_ledger.json"
@@ -81,13 +82,25 @@ def remaining_ids(repo):
     return [row["id"] for name in paths for row in json.loads((Path(repo)/name).read_text())
             if row["status"] == "unresolved"]
 
+def correction_module():
+    # Only the full verification path requires the supplement. Standalone
+    # publication tools may still read a summary without replaying the ledger.
+    path = Path(__file__).resolve().parents[1] / 'supplements/rank7/software/twist_order_correction.py'
+    spec = importlib.util.spec_from_file_location('twist_order_correction', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def historical_rank7_bytes(repo):
     raw = (Path(repo)/HISTORICAL_LEDGER).read_bytes()
     if hashlib.sha256(raw).hexdigest() != HISTORICAL_SHA256:
         raise ValueError("Historical rank-seven ledger changed")
     current = json.loads((Path(repo)/LEDGER).read_text())
-    if [x for x in current if x["multiplicity"] <= 4] != json.loads(raw):
-        raise ValueError("Extension changes a historical rank-seven decision")
+    correction = correction_module()
+    correction.verify_ledger(json.loads(raw), current)
+    if hashlib.sha256((Path(repo) / TABLES).read_bytes()).hexdigest() != correction.TABLES_SHA:
+        raise ValueError("Current rank-seven compressed tensor source changed")
     return raw
 
 def summary(repo):
@@ -110,13 +123,18 @@ def historical_sources(repo):
     model_ids = {row['id'] for row in json.loads(ledger)
                  if row['status'] == 'unitarily_realized'}
     models = json.loads((Path(repo)/'supplements/rank7/data/model_catalog.json').read_text())
-    previous = [row for row in models if row['id'] in model_ids]
+    if (Path(repo)/'supplements/rank7/data/model_catalog.json').read_bytes() != (
+            Path(repo)/'supplements/rank7/output/rank7_model_catalog.json').read_bytes():
+        raise ValueError('Current model catalogue aliases differ')
+    # The two withdrawn entries belong only to the historical data alias.
+    restored = correction_module().historical_catalogue(Path(repo)/'supplements/rank7', models)
+    previous = [row for row in restored if row['id'] in model_ids]
     canonical = json.dumps(previous, sort_keys=True, separators=(',', ':')).encode()
     if (len(previous) != len(model_ids)
             or hashlib.sha256(canonical).hexdigest() != HISTORICAL_MODELS_CANONICAL_SHA256):
         raise ValueError('Historical rank-seven model catalog changed')
     model_bytes = (json.dumps(previous, indent=2)+'\n').encode()
-    # The old output alias predates the two unified-stage constructions.
+    # The old output alias predates the two withdrawn inversion claims.
     # Restore both historical views, each bound to its own immutable identity.
     old_output = [row for row in previous if row['id'] not in {'R7_4_35', 'R7_4_2665'}]
     canonical_output = json.dumps(old_output, sort_keys=True, separators=(',', ':')).encode()

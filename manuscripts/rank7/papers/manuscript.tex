@@ -26,22 +26,21 @@ and use them with caution. Automated checks establish only their stated
 computational scope.
 \end{quote}
 \begin{abstract}
-We study complex categorification of rank-seven fusion rings through
-multiplicity five. The earlier classification through multiplicity four
-excludes $4172$ of $4201$ rings and identifies unitary models for the
-remaining $29$. The extension addresses all $5805$ newly supplied rings
-of exact multiplicity five: $5804$ are excluded, one has the unitary
-model $\operatorname{Rep}(C_7\rtimes C_6)$, and all cases are resolved.
-The full status is recorded in Table~\ref{tab:status}.
-Every general exclusion applies without assuming pivotality.
-The arguments combine signed sphericalization, formal codegrees,
-equivariantization, module-category divisibility, Morita duality and
-Drinfeld-center induction. Positive constructions are compared against
-complete source multiplication tensors. The new input is independently
-checked for the fusion-ring axioms, uniqueness, and preservation of the
-previous census; its enumeration completeness is producer-reported.
-The classification concerns based-ring types, not fusion categories up
-to tensor equivalence, and makes no claim beyond the supplied range.
+Of the $10006$ supplied rank-seven fusion rings through multiplicity
+five, $28$ admit unitary models and $9978$ admit no complex
+categorification. A twist-order obstruction in the Drinfeld center
+corrects two earlier realization claims at multiplicity four. This
+leaves $27$ realized rings and $4174$ exclusions through multiplicity
+four. Among the $5805$ rings of exact multiplicity five, the only
+realized ring is that of $\operatorname{Rep}(C_7\rtimes C_6)$.
+The exclusions require no pivotality assumption. We use signed
+sphericalization, formal codegrees, equivariantization, module
+categories, Morita duality and generalized Frobenius--Schur indicators.
+We compare each model with the complete multiplication tensor and
+check the new input for the fusion-ring axioms, uniqueness and
+preservation of the earlier census. Completeness of the enumeration
+at multiplicity five relies on the producer's report. The count is
+up to based-ring isomorphism.
 \end{abstract}
 
 \section{Scope and statements}
@@ -62,26 +61,30 @@ For the supplied tensors, the numbers of excluded, explicitly unitarily
 realized, and undecided rings are given by Table~\ref{tab:status}.
 The negative conclusions hold for \emph{every} complex fusion category.
 The positive rows have the models in Table~\ref{tab:models}, matched
-against their complete fusion tensors. All supplied rows through multiplicity
-five are decided: $9976$ general exclusions and $30$ unitary models.
-The multiplicity-five conclusions have the source
-coverage qualification of Section~\ref{sec:m5-extension}.
+against their complete fusion tensors. The $10006$ supplied rings
+comprise $9978$ exclusions and $28$ unitary realizations. At exact
+multiplicity four only $R7\_4\_2$ and $R7\_4\_2019$ are realized.
+The coverage qualification in Section~\ref{sec:m5-extension} applies
+at multiplicity five.
 \end{theorem}
 \input{generated_tables.tex}
 
 Multiplicity one is complete: the rings $R7\_1\_19$,
 $R7\_1\_28$, and $R7\_1\_36$ have the AnyonWiki models described below.
-Multiplicities two, three, four and five are also complete. The
-case $R7\_4\_2053$ is excluded in Theorem~\ref{thm:r2053-final}.
+Theorem~\ref{thm:r2053-final} excludes $R7\_4\_2053$.
+Section~\ref{sec:inversion-orbifold} corrects the two proposed
+inversion constructions in the previous version. Its
+Theorem~\ref{thm:twist-order} excludes $R7\_4\_35$ and $R7\_4\_2665$.
 The exhaustive source-position convention is $R7\_m\_j$, where $j$
 is the position \emph{among rows of exact multiplicity $m$} in the
 pinned census file. This convention makes the positive-model
 permutations and negative witnesses unambiguous.
 
 \section{Necessary conditions and their order}
-Table~\ref{tab:stages} preserves the attribution in the earlier ledger
-and adds the continuation's first successful recorded criterion for
-each new tensor. The campaign records give the execution order.
+Table~\ref{tab:stages} retains each earlier exclusion criterion and
+adds the twist-order obstruction for the two corrected records. For
+each new tensor it lists the first successful recorded criterion.
+The campaign records give the execution order.
 Near-group and small-dimension checks read a few coefficients; the
 zero-spectrum and closed-subring passes are finite tensor scans;
 exact Casimir factoring and subcategory-dimension arithmetic follow.
@@ -467,7 +470,7 @@ provides an independent finite corroboration of this theoretical lemma.
 \input{r2053_r18_reduction.tex}
 \input{r601_center_lattice.tex}
 
-\section{Exact constructions and replay}
+\section{Exact constructions and a correction at multiplicity four}
 The three multiplicity-one rings listed here match AnyonWiki
 $\mathrm{FR}^{7,2}_3$, $\mathrm{FR}^{7,2}_{12}$, and
 $\mathrm{FR}^{7,4}_3$, respectively, by full based-ring isomorphisms.
@@ -715,12 +718,17 @@ also be run directly:
 \texttt{python3 supplements/rank7/software/verify\_m5.py --jobs 4}\\
 \texttt{python3 -O supplements/rank7/software/verify\_m5.py --jobs 4}.
 \end{quote}
-They replay every new negative certificate, reconstruct the positive
-character tensor, verify the transport of all supplied tensors, and
-check that the earlier $4201$ decision records are unchanged.
+They replay the multiplicity-five certificates, reconstruct the
+positive character tensor and check transport of the $4201$ earlier
+tensors. The verifier compares their records with the historical
+ledger after applying precisely the two exclusions in
+Theorem~\ref{thm:twist-order}. It checks all $343$ coefficients for
+each of the two displayed basis maps and preserves the other $4199$
+earlier decisions. The proof of the twist-order obstruction is
+mathematical.
 The \texttt{--metadata-only} option checks source and record bindings
 without replaying mathematical certificates. The extension archive is
-\path{supplements/rank7/release/rank7-certified-through-m5.zip}; it
+\path{supplements/rank7/release/rank7-corrected-through-m5.zip}; it
 retains the earlier multiplicity-four release as a historical package.
 The earlier component checks include
 \begin{quote}\small
@@ -768,23 +776,22 @@ They are
 The first checks the inverse Morita exclusion. The next three check
 Proposition~\ref{prop:three-case-galois-pu} and
 Propositions~\ref{prop:four-dihedral}--\ref{prop:twisted-v4} without
-changing a classification status. The next two check the complete model
-tensors and induction identities of
-Theorems~\ref{thm:inversion-orbifold}--\ref{thm:inversion-v4}.
+changing a classification status. The two historical inversion
+programs check formal tensors and induction identities conditional
+on the proposed actions. Section~\ref{sec:inversion-orbifold}
+explains the error in that premise. These computations supply no
+existence certificate.
 The last regenerates all $336$ induced-unit blocks and checks the exact
 finite-field certificates in Theorem~\ref{thm:r601-center-lattice}.
 All accept the same \texttt{--repo}
 argument. The conductor-equality proof and its independent audit are in
 \path{evidence/unified_20261016/compression/}.
-The earlier complete base-release rank-seven loop was executed successfully over
-all $4201$ source records. Its historical component replay chain and
-classification checks also passed in normal and optimized Python.
-The full-loop and component receipts document their exact inputs and
-scope in the repository verification record. These calculations verify
-finite identities, source integrity and certificate applications; the
-categorical reductions and cited theorems remain mathematical inputs.
-A checksum or a successful computation does not replace a proof of those
-inputs. Discovery programs are not needed for certificate replay.
+The historical replay reconstructs the original $4201$ records,
+including the two withdrawn models. Its receipts refer to that
+snapshot alone. The current classification uses the corrected
+records. These calculations verify finite identities, source
+integrity and certificate applications. The categorical reductions
+and cited theorems remain mathematical inputs.
 For the multiplicity-five extension, install
 \path{supplements/rank7/requirements-m5.txt} and run
 \path{supplements/rank7/software/verify_m5.py}, normally and with
@@ -819,7 +826,7 @@ The stated results are provisional pending that verification.
 \bibitem{GNN} S.~Gelaki, D.~Naidu and D.~Nikshych,
 \emph{Centers of graded fusion categories},
 \emph{Algebra Number Theory} \textbf{3} (2009), 959--990;
-Section~4A and Proposition~4.8.
+arXiv:0905.3117.
 \bibitem{BurciuNatale} S.~Burciu and S.~Natale,
 \emph{Fusion rules of equivariantizations of fusion categories},
 \emph{J. Math. Phys.} \textbf{54} (2013), 013511; arXiv:1206.6625.
@@ -927,27 +934,18 @@ J. Pure Appl. Algebra \textbf{214} (2010), 117--139; arXiv:0808.0764.
 \bibitem{MPSknots} S.~Morrison, E.~Peters and N.~Snyder,
 \emph{Knot polynomial identities and quantum group coincidences},
 Quantum Topol. \textbf{2} (2011), 101--156; arXiv:1003.0022.
-\bibitem{Budinski} P.~G.~Budinski,
-\emph{Exotic Fusion Categories and Their Modular Data},
-University of Alberta thesis (2021), Theorem~3.1.1 and Section~3.3.2.
 \bibitem{IzumiNear} M.~Izumi,
-\emph{The classification of near-group categories},
-arXiv:1512.04288v2, Theorems~11.3, 12.5, 13.4 and Corollary~13.5.
-\bibitem{GJSCyclic} P.~Grossman, D.~Jordan and N.~Snyder,
-\emph{Cyclic extensions of fusion categories via the Brauer--Picard groupoid},
-arXiv:1211.6414v2, Lemma~4.7 and Remark~4.8.
+\emph{A Cuntz algebra approach to the classification of near-group categories},
+arXiv:1512.04288v2.
+\bibitem{NgSchauenburgGeneral} S.-H.~Ng and P.~Schauenburg,
+\emph{Congruence subgroups and generalized Frobenius--Schur indicators},
+Comm. Math. Phys. \textbf{300} (2010), 1--46; arXiv:0806.2493v3.
 \bibitem{NgSchauenburgPivotal} S.-H.~Ng and P.~Schauenburg,
 Higher Frobenius--Schur indicators for pivotal categories,
 Contemp. Math. \textbf{441} (2007), 63--90; arXiv:math/0503167v2.
 \bibitem{NgSchauenburgExponent} S.-H.~Ng and P.~Schauenburg,
 \emph{Frobenius--Schur indicators and exponents of spherical categories},
 Adv. Math. \textbf{211} (2007), 34--71; arXiv:math/0601012v3.
-\bibitem{LiuNgTotal} G.~Liu and S.-H.~Ng,
-\emph{On total Frobenius--Schur indicators},
-Contemp. Math. \textbf{623} (2014), 193--213; arXiv:1212.1435.
-\bibitem{YuZhang} Z.~Yu and Q.~Zhang,
-\emph{Realizing modular data from centers of near-group categories},
-arXiv:2412.20763v2, Proposition~3.1.
 \bibitem{ShimizuTY} K.~Shimizu,
 \emph{Frobenius--Schur indicators in Tambara--Yamagami categories},
 J. Algebra \textbf{332} (2011), 543--564; arXiv:1005.4500.

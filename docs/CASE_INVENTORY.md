@@ -10,18 +10,17 @@ cases. The new model is R8_3_941, constructed as a Morita dual in the merged
 rank-six book. The remaining rank-eight questions are R8_3_928 and R8_3_1154.
 R8_3_436 retains its independent general exclusion.
 
-The rank-seven multiplicity-five continuation addresses all 5,805 supplied exact-multiplicity-five rings: 5,804 general exclusions, 1 realization and 0 unresolved cases. The classification of the supplied census is complete through multiplicity 5. The new realization R7_5_5678 is Rep(AGL(1,7)).
+**Rank-seven correction · 13 December 2026.** Section 13.5 withdraws the two proposed inversion constructions. The [twist-order obstruction](../manuscripts/rank7/papers/inversion_orbifold_model.tex) excludes `R7_4_35` and `R7_4_2665` over ℂ. The full rank-seven census through multiplicity five now has 9,978 general exclusions and 28 unitary models.
 
 > **AI-generated research · independent verification pending.** Treat these
 > results, proofs, code and data with caution. They have not yet been
 > independently verified by human experts or formalized in Lean. Automated
 > checks establish only their stated computational scope.
 
-**38 accepted decisions: 29 proposed general exclusions and nine unitary
-constructions. No question remains open within this historical 38-case
-sample.** The earlier checkpoint recorded 36 decisions and two open cases;
-the two rank-six constructions complete the sample. This is not a count of
-every ring in the full census.
+**All 38 cases in this sample are decided, with 31 general exclusions
+and seven unitary constructions.** The two rank-six constructions
+settled the previously open cases. All ten rank-seven cases in this
+sample have general exclusions after the December correction.
 
 A general exclusion concerns arbitrary complex fusion categories, without an
 initial pivotality, sphericality or unitarity assumption. A unitary construction
@@ -49,13 +48,13 @@ section; the stable LaTeX label locates the exact statement in that source.
 | `R7_3_146` | General exclusion | Galois symmetry and two center moments | [Source](../manuscripts/rank7/papers/quadratic_center_trace.tex) (`thm:quadratic-center-trace`) |
 | `R7_3_601` | General exclusion | Simple-center induction lattice | [Source](../manuscripts/rank7/papers/r601_center_lattice.tex) (`thm:r601-center-lattice`) |
 | `R7_3_1022` | General exclusion | Inverse V4 Morita reduction to a near-group obstruction | [Source](../manuscripts/rank7/papers/inverse_v4_morita.tex) (`thm:r1022-general`) |
-| `R7_4_35` | Unitary construction | Inversion orbifold and reflection Morita dual, from NG(C4 × C4,16) | [Source](../manuscripts/rank7/papers/inversion_orbifold_model.tex) (`thm:inversion-v4`) |
+| `R7_4_35` | General exclusion | Twist orders in the Drinfeld center, Klein four group | [Source](../manuscripts/rank7/papers/inversion_orbifold_model.tex) (`thm:twist-order`) |
 | `R7_4_106` | General exclusion | Galois symmetry and two center moments | [Source](../manuscripts/rank7/papers/quadratic_center_trace.tex) (`thm:quadratic-center-trace`) |
 | `R7_4_2053` | General exclusion | Dihedral Morita reduction to the R8_1_18 obstruction | [Source](../manuscripts/rank7/papers/r2053_r18_reduction.tex) (`thm:r2053-final`) |
 | `R7_4_2155` | General exclusion | Galois symmetry and two center moments | [Source](../manuscripts/rank7/papers/quadratic_center_trace.tex) (`thm:quadratic-center-trace`) |
 | `R7_4_2591` | General exclusion | Twisted V4 Morita obstruction | [Source](../manuscripts/rank7/papers/r2591_staged_morita.tex) (`thm:r2591-staged-morita`) |
 | `R7_4_2603` | General exclusion | Reciprocity and two center moments | [Source](../manuscripts/rank7/papers/r2603_center_moments.tex) (`thm:r2603-center-moments`) |
-| `R7_4_2665` | Unitary construction | Inversion orbifold and reflection Morita dual, from NG(C16,16) | [Source](../manuscripts/rank7/papers/inversion_orbifold_model.tex) (`thm:inversion-orbifold`) |
+| `R7_4_2665` | General exclusion | Twist orders in the Drinfeld center, cyclic group | [Source](../manuscripts/rank7/papers/inversion_orbifold_model.tex) (`thm:twist-order`) |
 
 ## Rank 8: accepted decisions
 
@@ -90,13 +89,12 @@ section; the stable LaTeX label locates the exact statement in that source.
 
 ## Classification boundary of the historical study
 
-The following boundary describes the 17 October study; it is retained as
-historical provenance. The current rank-six theorem and higher-rank status are
-stated above.
-Through multiplicity nine, rank six has 25,362 exclusions, 57 realizations and
-two open cases. Rank seven is complete through multiplicity four with 4,172
-exclusions and 29 models. Rank eight is complete through multiplicity two:
-896 exclusions and 77 models, with no open case.
+The 17 October study covered rank six through multiplicity nine,
+rank seven through four and rank eight through two. It left two
+rank-six cases open and counted the two withdrawn rank-seven models.
+Its archived receipts reproduce that snapshot. The corrected rank-seven
+classification through four has 4,174 exclusions and 27 models. The
+rank-eight result through two remains 896 exclusions and 77 models.
 
 To validate the current publication and request the preserved historical
 certificate chain, run from the repository root:
