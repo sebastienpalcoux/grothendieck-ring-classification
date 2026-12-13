@@ -23,9 +23,15 @@ if successor.is_file() and json.loads(successor.read_text()).get('schema')=='ran
     if (ROOT/correction).is_file():
         receipt_path=correction
     receipt=json.loads((ROOT/receipt_path).read_text())
+    presentation = {}
+    if (ROOT/correction).is_file():
+        sys.path.insert(0, str(ROOT/'site'))
+        from rank7_edition_identity import series_presentation
+        presentation = series_presentation(ROOT, receipt['files'])
     for name in ('README.md','docs/PROJECT_GUIDE.md'):
         source=ROOT/name
-        if args.check and hashlib.sha256(source.read_bytes()).hexdigest()!=receipt['files'][name]['after_sha256']:
+        identity = presentation.get(name, receipt['files'][name])
+        if args.check and hashlib.sha256(source.read_bytes()).hexdigest()!=identity['after_sha256']:
             raise ValueError('Refresh the current edition identity for '+name)
         target=args.output if name=='README.md' else args.output.parent/name
         if not args.check and target.resolve()!=source.resolve():

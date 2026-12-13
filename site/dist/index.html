@@ -19,6 +19,7 @@
   <script src="./app.js?v=39782b7fce47" defer></script>
   <link rel="stylesheet" href="./responsive.css?v=185b6fcb0e04">
   <script src="./responsive.js?v=845cf00dd2f7" defer></script>
+  <link rel="stylesheet" href="./revised-series.css?v=ea017450017c">
 </head>
 <body>
   <a class="skip-link" href="#atlas">Skip to ring explorer</a>
@@ -29,12 +30,12 @@
     </a>
     <nav class="top-nav" aria-label="Sections">
       <a href="#atlas" class="nav-active">Explore</a>
-      <a href="#classification">Classification</a>
-      <a href="#rings">Ring catalogue</a>
-      <a href="./constructions.html">New constructions</a><a href="./unresolved.html">Unresolved cases</a>
+      <a href="#classification">Coverage</a>
+      <a href="#rings">Models</a>
+      <a href="./constructions.html">Constructions</a><a href="./unresolved.html">Open cases</a>
       <a href="#papers">Papers</a>
       <a href="#sources">Sources</a>
-    <a href="./theory.html">Theory &amp; definitions</a></nav>
+    <a href="./theory.html">Theory</a></nav>
     <span class="edition">RESEARCH EDITION <span class="edition-dot" aria-hidden="true"></span> <span id="edition-date">13 DEC 2026</span></span>
   </header>
 
@@ -45,12 +46,10 @@
         <div>
           <h1 id="page-title">Low-rank<br><em>Grothendieck rings</em></h1>
           <p class="intro-subtitle">Classification, constructions, and open problems.</p>
-          <p class="intro-text">Classification results through rank 12, unrestricted in fusion multiplicity for ranks 2–6, with explicit census bounds in higher ranks.</p>
-          <p class="intro-resource"><a href="./constructions.html">“New” constructions catalogue →</a> Specific constructions not, to our knowledge, explicitly recorded in the literature; no claim of novelty up to tensor equivalence or of exoticness.</p>
-          <p class="intro-resource">Supporting resource: <a href="https://github.com/sebastienpalcoux/fusion-ring-census">Fusion-ring census <span aria-hidden="true">↗</span></a></p>
+          <p class="intro-text">The revised papers classify <strong>133 based rings</strong> over ℂ in ranks 2–7. Explore models, exclusions and open cases in census ranges through rank twelve.</p>
           <div class="intro-actions">
             <a class="intro-primary" href="#atlas">Explore the atlas <span aria-hidden="true">↓</span></a>
-            <a href="#papers">Read the manuscripts <span aria-hidden="true">↘</span></a>
+            <a href="#revised-editions">Read the revised papers <span aria-hidden="true">↘</span></a>
             <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification">View on GitHub <span aria-hidden="true">↗</span></a>
             <a href="./unresolved.html">Open cases <span aria-hidden="true">↗</span></a>
           </div>
@@ -97,6 +96,7 @@
         </div>
         <div class="section-aside">EXPLICITLY REALIZED RING TYPES · ≥ ON PARTIAL BANDS</div>
       </div>
+      <p id="atlas-coverage" class="scope-note series-coverage"><strong>Rank seven in the Atlas.</strong> The published census indexes 28 realized rings through multiplicity five. The <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank7.pdf">unrestricted classification</a> gives 33 rings overall, including five at higher multiplicity. <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank7.json">All 33 multiplication tables</a>.</p>
       <div class="atlas-reading-actions"><a href="./records.html">Browse case records →</a><a href="./unresolved.html">Explore open cases →</a><button class="reading-link" type="button" data-open-dialog="research-dialog">Current research scope ↗</button></div>
       <noscript><p class="static-note">The interactive explorer needs JavaScript. The <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/manuscripts">manuscript index</a>, <a href="#sources">data downloads</a> and <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification">source repository</a> remain available.</p></noscript>
       <div class="workspace-grid">
@@ -145,20 +145,20 @@
       </div>
       <details class="reading-panel count-conventions"><summary>How to read the counts</summary>
       <p class="scope-note" id="fusion-census-status" hidden></p>
-<p class="scope-note" id="frontier-update"><strong>Current frontier: three unresolved rings.</strong> R8_3_928, R8_3_1154 and R9_2_137 remain open. The merged rank-six manuscript completes its unrestricted classification of 61 based rings and also realizes R8_3_941. <a href="./review.html#current-frontier">Current results and remaining questions →</a></p>
+<p class="scope-note" id="frontier-update"><strong>Three open cases in the released census.</strong> <a href="./case.html?id=R8_3_928">R8_3_928</a>, <a href="./case.html?id=R8_3_1154">R8_3_1154</a> and <a href="./case.html?id=R9_2_137">R9_2_137</a>. <a href="./unresolved.html">View the open-case directory →</a></p>
 <p class="scope-note">Grothendieck counts mean <strong>ring types reported as realized</strong>, subject to the <a href="#research-notice">research caution above</a>. A ≥ sign marks a lower bound in a band containing unresolved fusion rings; the eventual total could be larger. The Grothendieck view omits rows containing only zeros. Fusion view includes the separate census bands, including those without categorification results; the <a href="https://github.com/sebastienpalcoux/fusion-ring-census" target="_blank" rel="noopener">full fusion-ring census table ↗</a> covers more bands.</p>
       </details>
     </section>
 
     <section id="classification" class="classification-section" aria-labelledby="classification-heading">
       <div class="section-heading">
-        <div><div class="eyebrow">02 / CATEGORIFICATION</div><h2 id="classification-heading">Classification scope</h2></div>
+        <div><div class="eyebrow">02 / CATEGORIFICATION</div><h2 id="classification-heading">Classification and census coverage</h2></div>
         <div class="section-aside">OVER THE COMPLEX NUMBERS</div>
       </div>
       <div id="scope-cards" class="scope-cards"></div>
       <div class="definition-strip">
         <span class="definition-mark">↗</span>
-        <p><strong>What “complete” means here.</strong> The current research assigns each counted based ring within the stated range either a categorical model or an exclusion by a necessary criterion. This is a coverage claim, pending independent verification. Results outside that range are not implied by the count table.</p>
+        <p><strong>Reading the scope cards.</strong> Each census card gives the range and outcomes of the released catalogue. The <a href="#revised-editions">rank-two through rank-seven papers</a> give unrestricted classifications. A ring is counted up to based-ring isomorphism.</p>
       </div>
     </section>
 
@@ -195,8 +195,30 @@
         <div><div class="eyebrow">04 / THE MANUSCRIPTS</div><h2 id="papers-heading">Papers &amp; verification</h2></div>
         <div class="section-aside">THEOREMS · CERTIFICATES · REPRODUCTION</div>
       </div>
-      <div id="paper-grid" class="paper-grid"></div>
-      <p class="scope-note" id="rank-five-edition"><strong>24 November 2026 · rank five.</strong> The current paper proves sphericality and Galois pseudo-unitarity, classifies seventeen based rings and establishes the sharp bounds μ ≤ 4 and FPdim ≤ 48 + 24√3. The <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/rank5/README.md">reading guide</a> distinguishes the new sharp replay from the preserved historical census through multiplicity twenty.</p>
+      <!-- revised-series -->
+      <div id="revised-editions" class="series-library">
+        <h3>Unrestricted classifications</h3>
+        <p>Six papers classify 133 based rings. The proofs in ranks 2–5 can be read by hand. The rank-six and rank-seven proofs include exact finite calculations.</p>
+        <table class="series-table">
+          <thead><tr><th scope="col">Classification</th><th scope="col">Rings</th><th scope="col">Pages</th><th scope="col">Read the paper</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rank 2</th><td>2</td><td>2</td><td><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.pdf">Rank 2 PDF</a> <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.tex" aria-label="Rank 2 LaTeX source">LaTeX</a></td></tr>
+<tr><th scope="row">Rank 3</th><td>5</td><td>4</td><td><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank3.pdf">Rank 3 PDF</a> <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank3.tex" aria-label="Rank 3 LaTeX source">LaTeX</a></td></tr>
+<tr><th scope="row">Rank 4</th><td>15</td><td>11</td><td><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank4.pdf">Rank 4 PDF</a> <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank4.tex" aria-label="Rank 4 LaTeX source">LaTeX</a></td></tr>
+<tr><th scope="row">Rank 5</th><td>17</td><td>30</td><td><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank5.pdf">Rank 5 PDF</a> <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank5.tex" aria-label="Rank 5 LaTeX source">LaTeX</a></td></tr>
+<tr><th scope="row">Rank 6</th><td>61</td><td>98</td><td><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6.pdf">Rank 6 PDF</a> <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6.tex" aria-label="Rank 6 LaTeX source">LaTeX</a></td></tr>
+<tr><th scope="row">Rank 7</th><td>33</td><td>200</td><td><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank7.pdf">Rank 7 PDF</a> <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank7.tex" aria-label="Rank 7 LaTeX source">LaTeX</a></td></tr>
+          </tbody>
+        </table>
+        <h3 class="series-companion-title">Companion papers</h3>
+        <ul class="series-companions"><li><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf">Braidings, Morita equivalences and arithmetic of rank-six fusion categories</a> <span class="series-pages">100 pages</span></li><li><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank7-hecke.pdf">Rigidity of the exceptional rank-seven ring and two Fibonacci Hecke duals</a> <span class="series-pages">19 pages</span></li><li><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank7-spider.pdf">A pivotal A₂ spider in rank seven and a second unitary construction</a> <span class="series-pages">16 pages</span></li><li><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank7-obstruction.pdf">Two rank-seven fusion rings of dimension 80 + 32√5</a> <span class="series-pages">7 pages</span></li></ul>
+        <p class="series-resources"><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/README.md#data-and-verification">Catalogues and exact checks</a> <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/README.md">All source ZIPs and reading guides</a></p>
+      </div>
+      <!-- /revised-series -->
+      <details id="atlas-paper-archive" class="reading-panel">
+        <summary>Earlier Atlas editions and papers for ranks 8–12</summary>
+        <div id="paper-grid" class="paper-grid"></div>
+      </details>
       <aside id="cite" class="citation-panel" aria-labelledby="cite-heading">
         <h3 id="cite-heading">How to cite</h3>
         <p>For an overview of the project, cite the Hexagon announcement:</p>
@@ -216,8 +238,8 @@
       <details class="reading-panel paper-reading-notes" id="research-and-verification">
         <summary>Research updates, verification and reading notes</summary>
       <div class="paper-review-note"><p><strong>A concise introduction to the project.</strong> The Hexagon overview introduces the classification programme and constructions catalogue. The rank manuscripts and current research-status page give the latest results.</p><a href="https://hexagonmath.org/2610.00300" target="_blank" rel="noopener">Hexagon · 2610.00300 ↗</a> · <a href="./papers/announcement.pdf" target="_blank" rel="noopener">Research announcement · PDF ↗</a></div>
-      <div class="paper-review-note"><p><strong>Current manuscripts and verification materials.</strong> Each PDF presents the project’s current arguments, classification scope and remaining questions. Read the verification notes for the precise coverage of automated checks.</p><div class="paper-current-links"><a href="./downloads/Fusion-Ring-Frontier-Proofs-and-Checks.zip" download>Historical frontier proofs and checks · ZIP ↓</a><br><a href="./review.html">Research status &amp; verification <span aria-hidden="true">↗</span></a></div></div>
-      <p class="scope-note" id="current-manuscript-page-summary">11 mathematical manuscripts: 1042 pages; with 0 verification guides: 1042; including the preserved historical frontier report: 1054. Each listed document is counted once. <a href="./downloads/current_manuscript_page_counts.json" download>Current page inventory and checksums ↓</a></p>
+      <div class="paper-review-note"><p><strong>Earlier Atlas release and verification.</strong> The page inventory below describes the earlier Atlas manuscript shelf. The revised papers have their own <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/README.md#data-and-verification">verification packages</a>.</p><div class="paper-current-links"><a href="./downloads/Fusion-Ring-Frontier-Proofs-and-Checks.zip" download>Historical frontier proofs and checks · ZIP ↓</a><br><a href="./review.html">Research status and verification →</a></div></div>
+      <p class="scope-note" id="current-manuscript-page-summary">11 mathematical manuscripts: 1042 pages; with 0 verification guides: 1042; including the preserved historical frontier report: 1054. Each listed document is counted once. <a href="./downloads/current_manuscript_page_counts.json" download>Earlier page inventory and checksums ↓</a></p>
       
       <p class="scope-note">Every <a href="./records.html">individual case record</a> includes a fusion tensor download. The <a href="./downloads/current_remaining_cases.py" download>three open fusion tensors · Python ↓</a> use their original source bases and checksums.</p>
       <details id="theoretical-update" class="frontier-panel theoretical-update" hidden>
@@ -228,7 +250,7 @@
         <p id="theoretical-update-checksum" class="download-checksum"></p>
       </details>
       <p id="rank6-release" class="scope-note"></p>
-      <details id="rank6-frontier" class="frontier-panel"><summary>Rank six · complete classification</summary><p>The merged manuscript classifies <strong>61 based rings</strong> without a multiplicity restriction and proves that every complex rank-six fusion category admits a spherical structure. The historical census through multiplicity nine contains 25,362 exclusions and 59 realized rings, with no unresolved case. Two further unitary models have multiplicities sixteen and forty and lie outside that census.</p><p><a href="./papers/rank6.pdf">Current merged rank-six paper · PDF</a> · <a href="./review.html#rank-six">Classification, constructions and verification scope →</a></p></details>
+      <details id="rank6-frontier" class="frontier-panel"><summary>Rank six · complete classification</summary><p>The <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6.pdf">98-page classification</a> gives 61 based rings and constructs the four new models. The <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf">companion</a> studies braidings, centers and Morita equivalences.</p></details>
       </details>
 
     </section>

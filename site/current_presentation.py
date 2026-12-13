@@ -10,6 +10,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 from frontier import FINDINGS,REMAINING
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from revised_series import apply as apply_revised, read_series
+
 PROOFS = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/frontier/README.md"
 
 
@@ -191,6 +194,9 @@ def apply(site=HERE):
         html = html.replace('all six open fusion tensors', 'all three open fusion tensors')
         html = html.replace('<a href="' + PROOFS + '">current case summaries and proofs</a>', '<a href="./review.html#current-frontier">current case summaries and verification scope</a>')
     path.write_text(html)
+    series = read_series(site.parent)
+    if series:
+        apply_revised(site, series)
     return 3 if rank6_active else 6
 
 

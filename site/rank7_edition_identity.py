@@ -12,9 +12,26 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import zipfile
 
 ARCHIVE = 'data/manuscript_editions/2026-12-13/rank7'
 RECEIPT = ARCHIVE + '/receipt.json'
+SERIES_ARCHIVE = 'data/manuscript_editions/revised-series'
+SERIES_RECEIPT = SERIES_ARCHIVE + '/receipt.json'
+SERIES_PREDECESSOR = SERIES_ARCHIVE + '/predecessor.zip'
+SERIES_DIRECTORY = 'manuscripts/revised'
+SERIES_PRESENTATION = frozenset({
+    'README.md', 'docs/VERIFY.md',
+    'manuscripts/README.md', 'manuscripts/hexagon/README.md',
+    'manuscripts/rank4/README.md', 'manuscripts/rank5/README.md',
+    'manuscripts/rank6/README.md', 'manuscripts/rank7/README.md',
+    'site/README.md', 'site/check_full_census_browser.cjs',
+    'site/current_presentation.py', 'site/dist/index.html',
+    'site/dist/review.html', 'site/dist/theory.html',
+    'site/rank7_edition_identity.py', 'tools/render_readme.py',
+    'site/revised_series.py', 'site/dist/revised-series.css',
+})
+SERIES_NEW_PRESENTATION = frozenset({'site/revised_series.py', 'site/dist/revised-series.css'})
 LEDGER = 'supplements/rank7/output/rank7_ledger.json'
 BUNDLE = 'supplements/rank7/release/rank7-corrected-through-m5.zip'
 BASE = 'f3a41d206fa897a356453121f2a83d3ce72d384e'
@@ -40,6 +57,39 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def series_presentation(repo, correction_files):
+    """Validate the separate series release and its presentation predecessors."""
+    receipt_path = repo / SERIES_RECEIPT
+    if not receipt_path.is_file():
+        return {}
+    release = read(receipt_path)
+    need(release['schema'] == 'revised-series-presentation/v1'
+         and release['predecessor'] == '9443654aa59ad8b1b511cf8dfe529e23d02801c5'
+         and release['manuscript_commit'] == '9efcd372c12bf8f1fc1af2bc335e9af19d282525',
+         'Revised-series release identity')
+    files = release['presentation']
+    need(set(files) == SERIES_PRESENTATION, 'Revised-series presentation paths')
+    need(sha(repo / SERIES_PREDECESSOR) == release['predecessor_sha256'], 'Revised-series predecessor archive')
+    with zipfile.ZipFile(repo / SERIES_PREDECESSOR) as archive:
+        expected = SERIES_PRESENTATION - correction_files.keys() - SERIES_NEW_PRESENTATION
+        need(set(archive.namelist()) == expected and len(archive.namelist()) == len(expected),
+             'Revised-series predecessor archive paths')
+        for name, item in files.items():
+            need(sha(repo / name) == item['after_sha256'], 'Revised-series presentation: ' + name)
+            before = item['before_sha256']
+            if name in correction_files:
+                need(before == correction_files[name]['after_sha256'], 'Prior correction presentation: ' + name)
+            elif name in expected:
+                need(hashlib.sha256(archive.read(name)).hexdigest() == before, 'Series predecessor bytes: ' + name)
+            else:
+                need(before is None, 'Series presentation path must be new: ' + name)
+    actual = {p.relative_to(repo).as_posix() for p in (repo / SERIES_DIRECTORY).rglob('*') if p.is_file()}
+    need(actual == release['manuscripts'].keys(), 'Revised-series manuscript inventory')
+    for name, expected in release['manuscripts'].items():
+        need(sha(repo / name) == expected, 'Revised-series manuscript, catalogue or package: ' + name)
+    return files
+
+
 def validate(repo):
     repo = Path(repo).resolve()
     receipt = read(repo / RECEIPT)
@@ -48,8 +98,10 @@ def validate(repo):
     files = receipt['files']
     need(files[LEDGER]['before_sha256'] == OLD and files[LEDGER]['after_sha256'] == CURRENT,
          'Rank-seven ledger identities')
+    presentation = series_presentation(repo, files)
     for name, item in files.items():
-        need(sha(repo / name) == item['after_sha256'], 'Rank-seven publication identity: ' + name)
+        if name not in presentation:
+            need(sha(repo / name) == item['after_sha256'], 'Rank-seven publication identity: ' + name)
     spec = importlib.util.spec_from_file_location('_rank7_publication', repo / 'tools/rank7_publication.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -99,19 +151,30 @@ def predecessor_view(repo):
     if repo in _views:
         return _views[repo][1]
     receipt = validate(repo)
+    release_path = repo / SERIES_RECEIPT
+    presentation = read(release_path)['presentation'] if release_path.is_file() else {}
+    prior_presentation = {}
+    if presentation:
+        with zipfile.ZipFile(repo / SERIES_PREDECESSOR) as archive:
+            prior_presentation = {name: archive.read(name) for name in archive.namelist()}
     tmp = tempfile.TemporaryDirectory(prefix='rank7-predecessor-')
     atexit.register(tmp.cleanup)
     root = Path(tmp.name)
     skip = {'.git', '.cache', 'node_modules', '__pycache__'}
+    skipped = {ARCHIVE, 'site/dist/data/full-census'}
+    if presentation:
+        skipped.update({SERIES_ARCHIVE, SERIES_DIRECTORY})
     for folder, dirs, names in os.walk(repo):
         rel = Path(folder).relative_to(repo)
         dirs[:] = [d for d in dirs if d not in skip and
-                   (rel / d).as_posix() not in {ARCHIVE, 'site/dist/data/full-census'}]
+                   (rel / d).as_posix() not in skipped]
         for name in names:
             path = (rel / name).as_posix()
             item = receipt['files'].get(path)
             dest = root / path
             if item and not item.get('before_sha256'):
+                continue
+            if path in presentation and path in SERIES_NEW_PRESENTATION:
                 continue
             dest.parent.mkdir(parents=True, exist_ok=True)
             if item:
@@ -119,6 +182,8 @@ def predecessor_view(repo):
                 old = gzip.decompress((repo / ARCHIVE / 'prior' / (digest + '.gz')).read_bytes())
                 need(hashlib.sha256(old).hexdigest() == digest, 'Predecessor bytes: ' + path)
                 dest.write_bytes(old)
+            elif path in prior_presentation:
+                dest.write_bytes(prior_presentation[path])
             elif path.endswith('.py'):
                 dest.write_bytes((repo / path).read_bytes())
             else:

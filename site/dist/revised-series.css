@@ -1,0 +1,113 @@
+.series-coverage {
+  margin: 0 0 14px;
+  max-width: 78ch;
+}
+.series-coverage a,
+.series-library a {
+  color: #70411d;
+  text-underline-offset: 3px;
+}
+.series-coverage a:focus-visible,
+.series-library a:focus-visible {
+  outline: 2px solid #70411d;
+  outline-offset: 2px;
+}
+.series-library {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid #9e683b;
+  padding: clamp(14px, 3vw, 32px);
+  margin-bottom: 16px;
+}
+.series-library h3 {
+  color: var(--ink);
+  font: 500 clamp(22px, 3vw, 29px)/1.2 var(--serif);
+  margin: 0 0 8px;
+}
+.series-library p {
+  color: var(--ink-soft);
+  line-height: 1.65;
+  max-width: 78ch;
+  margin: 0 0 14px;
+}
+.series-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+.series-table th,
+.series-table td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 10px 12px;
+}
+.series-table thead th {
+  background: #f1eee7;
+}
+.series-table th:nth-child(2),
+.series-table th:nth-child(3),
+.series-table td:nth-child(2),
+.series-table td:nth-child(3) {
+  text-align: right;
+  width: 12%;
+  font-variant-numeric: tabular-nums;
+}
+.series-table td:last-child a {
+  display: inline-block;
+  margin-right: 16px;
+  line-height: 1.9;
+}
+.series-library .series-companion-title {
+  margin-top: 24px;
+  font-size: 22px;
+}
+.series-companions {
+  padding: 0;
+  margin: 0 0 18px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.series-companions li {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  line-height: 1.5;
+}
+.series-pages {
+  color: var(--ink-soft);
+  font-size: 12px;
+  display: block;
+  margin-top: 2px;
+}
+.series-library .series-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 24px;
+  margin: 0;
+}
+#atlas-paper-archive {
+  margin-bottom: 16px;
+}
+#atlas-paper-archive .paper-grid {
+  margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .series-companions {
+    grid-template-columns: 1fr;
+  }
+  .series-table th,
+  .series-table td {
+    padding: 8px 5px;
+    font-size: 13px;
+  }
+  .series-table td:last-child a {
+    margin-right: 5px;
+  }
+  .series-table th:nth-child(2),
+  .series-table th:nth-child(3),
+  .series-table td:nth-child(2),
+  .series-table td:nth-child(3) {
+    padding-right: 8px;
+  }
+}

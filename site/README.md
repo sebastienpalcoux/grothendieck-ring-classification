@@ -8,16 +8,9 @@
 
 ## Browse the mathematics
 
-The current series classifies complex fusion-category rings without a
-pivotality assumption at ranks **2–6**. The [rank-six paper](../manuscripts/rank6.pdf) proves sphericality and classifies 61 based rings. Its half-E6 extension and C5+40 have multiplicities sixteen and forty. The rank-five paper proves
-sphericality and Galois pseudo-unitarity, identifies **17 based rings**, and
-gives the sharp bounds **μ ≤ 4** and **FPdim ≤ 48 + 24√3**.
-[Current paper](../manuscripts/rank5.pdf) · [Reading guide](../manuscripts/rank5/README.md) ·
-[Exact replay](../supplements/rank5/sharp/README.md) ·
-[Portable publication package](../manuscripts/hexagon/rank5-publication-package.zip).
-The [earlier rank-five census](../supplements/rank5/README.md) remains
-historical evidence through multiplicity twenty; its 40,999 inputs and
-40,982 exclusions are unchanged.
+The [revised classification papers](../manuscripts/revised/README.md) give 133 based rings in ranks 2–7 without a multiplicity bound. The [rank-six classification](../manuscripts/revised/rank6.pdf) contains all 61 rings and all four new constructions in 98 pages. The [companion](../manuscripts/revised/rank6-companion.pdf) treats braidings, Morita equivalences and arithmetic. The [rank-seven classification](../manuscripts/revised/rank7.pdf) gives 33 rings, including three noncommutative cases.
+
+The Atlas indexes 28 rank-seven models through multiplicity five. [Download the complete rank-seven catalogue](../manuscripts/revised/catalogues/rank7.json) for all 33 multiplication tables.
 
 All ranks through twelve use the same [record directory](https://sebastienpalcoux.github.io/grothendieck-ring-classification/records.html), model catalogue, manuscript shelf and [open-case list](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html). Choose the full census or detailed profiles. Records are ordered by rank, exact multiplicity and identifier; the directory shows 24 per page and loads tensors only on request.
 

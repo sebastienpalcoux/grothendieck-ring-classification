@@ -93,6 +93,12 @@ async function noOverflow(page, width, route) {
       await atlas.locator('#catalogue-scope').click();
       assert.match(await atlas.locator('#catalogue-context').innerText(), /28 realized rings at rank 7/);
       assert.equal(await atlas.locator('.ring-card').count(),28);
+      assert.match(await atlas.locator('#atlas-coverage').innerText(), /28 realized rings through multiplicity five.*33 rings overall/);
+      const revised = atlas.locator('#revised-editions');
+      assert.equal(await revised.locator('tbody tr').count(), 6);
+      assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 6'}).innerText(), /61\s+98/);
+      assert.match(await revised.getByRole('link',{name:'Rank 7 PDF'}).getAttribute('href'), /manuscripts\/revised\/rank7\.pdf$/);
+      await atlas.locator('#atlas-paper-archive summary').click();
       const rank7Card = atlas.locator('.paper-card').filter({hasText:'Rank-seven Grothendieck rings'});
       assert.match(await rank7Card.innerText(), /10,006 analyzed; 28 models/);
       assert.equal(await rank7Card.locator('a[download]').filter({hasText:'Corrected supplement'}).getAttribute('href'),
