@@ -1,4 +1,8 @@
-# Hexagon series: ranks 2–6
+# Hexagon editions
+
+The [revised ranks two through seven series](../revised/README.md) lists the PDFs, standalone LaTeX and submission ZIPs. The [deposit metadata](../revised/hexagon/metadata.json) lists the five existing records and four new works.
+
+## Earlier submission packages
 
 The five manuscripts use the uniform title **Grothendieck rings of complex fusion categories: rank N**. The 72-page rank-five revision on Hexagon includes the author byline and updated AI disclosure.
 

@@ -1,5 +1,11 @@
 # Grothendieck rings of complex fusion categories: rank 5
 
+[Revised PDF · 30 pages](../revised/rank5.pdf) · [LaTeX](../revised/rank5.tex) · [Reproduction package](../revised/verification/rank5-reproduction.zip)
+
+The revised classification gives a proof by hand for all 17 rings.
+
+## Previous edition and evidence
+
 Publication edition of **24 November 2026**, with an updated byline and AI disclosure. The 72-page manuscript joins the uniform rank-two, rank-three and rank-four series. Its bibliography contains 51 references. GPT-6.2 Astra assisted with the research. Complete human verification is pending, and the results should be treated with caution.
 
 ## Current manuscript and supporting files

@@ -1,0 +1,347 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,microtype}
+\usepackage[margin=.89in]{geometry}
+\microtypesetup{expansion=false}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\FPdim}{FPdim}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Ad}{Ad}
+\renewcommand{\Vec}{\operatorname{Vec}}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Fib}{\mathrm{Fib}}
+\newcommand{\Near}{\mathrm{NG}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\definecolor{ink}{RGB}{13,67,115}
+\usepackage[colorlinks=true,allcolors=ink,linktoc=page]{hyperref}
+\hypersetup{pdftitle={Grothendieck rings of complex fusion categories: rank 3},
+ pdfauthor={Sébastien Palcoux},
+ pdfsubject={AI-assisted draft for author review}}
+\title[Grothendieck rings of rank 3]{Grothendieck rings of complex fusion categories: rank 3}
+\author{S\'ebastien Palcoux}
+\address{Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing 101408, China}
+\email{sebastienpalcoux@gmail.com}
+\date{}
+\dedicatory{\normalfont\small\itshape GPT-6.3 Astra assisted with the research and preparation of this manuscript. Complete human verification is pending.}
+\subjclass[2020]{Primary 18M20; Secondary 18M15}
+\keywords{Fusion category, spherical structure, formal codegree, central induction}
+% Preserve large operators and delimiters when copying text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\begin{document}
+\begin{abstract}
+Every complex fusion category of rank three has a pseudo-unitary
+Galois conjugate. We prove this by comparing the ordinary and
+signed character tables in the sphericalization. The first two
+twist moments of the center give a uniform bound on the
+Frobenius--Perron dimension. This recovers the five based rings
+without a multiplicity cutoff. The sharp dimension bound is
+$6+2\sqrt3$, attained only by the $E_6$ ring.
+\end{abstract}
+\maketitle
+\begingroup\makeatletter
+\renewcommand{\l@section}{\@tocline{1}{0pt}{0pt}{2.1em}{}}
+\makeatother\setcounter{tocdepth}{1}\small
+\tableofcontents\vspace{-25pt}
+\endgroup
+
+
+\section{The five rings}
+The Grothendieck ring of a fusion category records products in the
+basis of simple isomorphism classes. Its rank is the size of this basis.
+We work over $\C$ throughout \cite{EGNO}. For self-dual simple classes
+$\one,X,Y$ write $K(a,b,m,n)$ for the rules
+\begin{equation}\label{rules}
+ X^2=\one+mX+aY,\qquad XY=aX+bY,\qquad
+ Y^2=\one+bX+nY .
+\end{equation}
+The ring is commutative since duality reverses products.
+Frobenius reciprocity gives the repeated coefficients. Associativity
+amounts to $a^2+b^2=an+bm+1$. All four parameters are nonnegative integers.
+
+\begin{theorem}\label{main}
+Every rank-three fusion category admits a spherical structure.
+Some Galois conjugate is pseudo-unitary. The following table gives
+all the based rings up to isomorphism and a unitary realization of each.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Based ring}&\text{Model}&\text{Nonunit classes}\\
+\midrule
+\Z[C_3]&\Vec_{C_3}&g,\ g^{-1}\\
+K(1,0,0,0)&\mathrm{SU}(2)_2&1,\ 2\text{ (highest weights)}\\
+K(1,0,1,0)&\Rep(S_3)&\text{standard, sign}\\
+K(1,0,2,0)&\Ad(E_6)&\FPdim X=1+\sqrt3,\ Y^2=\one\\
+K(1,1,1,0)&\mathrm{SU}(2)_5^{\rm even}&2,\ 4\text{ (highest weights)}\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+Ostrik classified the pivotal categories of rank three up to tensor
+equivalence \cite[Theorem~1.1]{OstrikRank3}. Sphericality makes that
+classification unconditional. We prove the ring list independently
+of the tensor classification, using Ostrik's general results on
+the center. The key is to compare Galois conjugates before trying
+to bound any fusion coefficient. In rank three the dimension
+character and its conjugates leave at most one other row as soon
+as the Frobenius--Perron dimension of the category is irrational.
+This accounts for the short descent argument in
+Section~\ref{sec:descent}. Once the dimensions are positive, a
+quadratic polynomial bounds the mass at twist one. This step
+works uniformly in all dimension fields.
+
+If $X^*=Y\ne X$, put $u=\FPdim X=\FPdim Y$. As $X^2$ has no unit,
+$u^2$ is a multiple of $u$, so $u$ is integral. Now $XY$ has one unit,
+so $u$ divides one. This gives the pointed row, which is pseudo-unitary.
+Henceforth all simples are self-dual.
+
+
+\section{Spherical descent}\label{sec:descent}
+Write $d$ for the Frobenius--Perron character, $D=1+d_X^2+d_Y^2$
+and $E=\dim\cC$ for the intrinsic dimension, the sum of the squared
+norms. By \cite[Propositions~8.21--8.24]{ENO}, $E\le D$.
+Equality means pseudo-unitarity and gives a canonical positive
+spherical structure. Rational $D$ is integral, hence gives equality.
+Otherwise conjugate the category to maximize $E$. This preserves
+the fusion rules, and spherical structures transport back.
+
+\subsection*{Two tables}
+The sphericalization $\cS$ has two simple lifts of each class,
+exchanged by the negative lift $\varepsilon$ of $\one$.
+The lifts have opposite nonzero dimensions and are self-dual,
+since spherical dimension is invariant under duality
+\cite[\S7.21]{EGNO}. The two quotients of $K_0(\cS)$ at
+$\varepsilon=1,-1$ are the ordinary and signed rings $R,T$.
+Their dimension characters are $d$ and the spherical dimension
+row $e$ respectively. Choose one lift of each class, including
+the unit, as basis in either quotient. For both rings the
+coefficient of the unit satisfies $\tau(UV)=\delta_{U,V}$ on basis
+elements. Thus the multiplication matrices are commuting real
+symmetric matrices. Their three character rows are orthogonal,
+so in either ring
+\begin{equation}\label{tau}
+ f_\chi=\sum_U\chi(U)^2,\qquad
+ \tau(w)=\sum_\chi\frac{\chi(w)}{f_\chi},\qquad
+ \sum_\chi\frac1{f_\chi}=1.
+\end{equation}
+Indeed the common eigenspaces of the regular representation have
+multiplicity one, and the character rows normalized to length one
+form an orthogonal matrix. All entries before normalization are
+algebraic integers, being eigenvalues of integral matrices.
+We have $f_d=D$ and $f_e=E$ since the square of a lift's
+dimension is the squared norm of the underlying simple.
+Pullback to $K_0(\cS)$ doubles each codegree.
+
+For the forgetful functor $F:Z(\cS)\to\cS$ and its right adjoint $I$,
+the six rows label the distinct simple summands $A_\chi$ of
+$I(\one)$, each with multiplicity one. Normalize the double-braiding trace matrix $S$ by dividing
+by $\dim\cS=2E$. Then
+\begin{equation}\label{S}
+ \dim A_\chi=E/f_\chi,\qquad S_{A_\chi,W}=\chi(FW)/(2f_\chi)
+\end{equation}
+by \cite[Example~2.9 and Theorem~2.13]{OstrikRank3}.
+Each $FA_\chi$ contains one unit and no $\varepsilon$.
+Indeed $\varepsilon$ in $FI(\one)=\bigoplus_U UU^*$, with $U$
+now running over all six simples, would fix a simple by tensor product.
+Here and below $F$-images can be evaluated in either quotient.
+The signed coefficients of such an image can be negative. Positivity
+in the following argument is a property of its character values.
+
+\subsection*{Comparison}
+All codegrees belong to $\Q(e)$ by \eqref{S}, since forgetting
+preserves dimension. Consequently $K=\Q(D)$ is contained in
+$\Q(e)$, which has degree at most three by the number of signed
+rows. As $D$ is irrational, $K=\Q(e)$ has degree $k=2$ or $3$.
+It contains all conjugates of $D$ and hence is cyclic over $\Q$.
+Likewise $K\subseteq\Q(d)$ and $[\Q(d):\Q]\le3$ give $K=\Q(d)$.
+In each table the dimension row has $k$ conjugates and any
+remaining row is rational.
+
+
+Let $g\in\operatorname{Gal}(K/\Q)$ and take $U_g=FA_{ge}$,
+$V=FA_d$. Symmetry of \eqref{S} gives for either row type
+\begin{equation}\label{ratios}
+ \chi(U_g)=\frac{f_\chi}{g(f_\chi)},\qquad
+ \chi(V)=\frac{f_\chi}{D}\,d(FA_\chi)>0 .
+\end{equation}
+For instance $(ge)(FA_\chi)=g(E/f_\chi)$ gives the first equality.
+Therefore $\alpha=e(V)=E/D$ is a totally positive algebraic integer.
+Perron domination on $U_g$ gives $E/g(E)=e(U_g)\le d(U_g)=D/g(D)$,
+so $\alpha\le g(\alpha)$.
+
+Put $q=1/E$, $s=\Tr_{K/\Q}(1/D)$ and $t=\Tr_{K/\Q}q$.
+In $T$ both $U_g$ and $V$ have unit coefficient one.
+The $e$-orbit contributes $\Tr_{K/\Q}(\alpha q)=s$ to $\tau(V)$.
+The remaining row, if present, has weight $1-t$ and takes a
+positive integral value on $V$ by \eqref{ratios}. Thus $s\le t$.
+As that row takes value one on $U_g$, we also have
+\[
+ 1\le\tau(U_gV)=1-s+\Tr_{K/\Q}\big(g(q)\alpha\big).
+\]
+Indeed on the $e$-orbit the trace contribution is the field
+trace of $e(U_g)e(V)/E=g(q)\alpha$. By \eqref{ratios} all terms of \eqref{tau} for $U_gV$
+are positive, while their sum is integral.
+
+If $\alpha<1$, it is irrational and generates $K$ since $k$ is
+prime. Order the embeddings by increasing $q_i$, putting the
+chosen embedding first since $E$ is maximal.
+For $k=2,3$ the cyclic shift $i\mapsto i-1$ in this order comes
+from a field automorphism. Thus
+\[
+ 0\ge s-\sum_i q_{i-1}\alpha_i
+ =\sum_{i=1}^{k-1}(q_i-q_{i-1})(\alpha_i-\alpha_0).
+\]
+Every second factor is positive and every first factor is nonnegative.
+Thus the conjugates of $q$ coincide and $q$ is rational.
+Now $s\le t$ says $\Tr_{K/\Q}\alpha\le k$. The arithmetic--geometric
+mean inequality and the positive integral norm force $\alpha=1$,
+a contradiction. Hence $E=D$, proving the descent.
+
+\section{A dimension bound}
+Work in the positive spherical conjugate. Write $u=d_X$, $v=d_Y$,
+so $D=1+u^2+v^2$. We show that
+\begin{equation}\label{bound}
+                           D<124/7 .
+\end{equation}
+Now $F$ and $I$ refer to the center of the category itself.
+Give each central simple $W$ mass $(\dim W/D)^2$ at its twist
+$\theta_W$, a root of unity by Vafa's theorem \cite{EGNO}.
+The masses sum to one since the center has dimension
+$D^2$. For $j=1,2$ the moments $M_j=\sum_W(\dim W/D)^2\theta_W^j$
+are expressed in terms of Frobenius--Schur indicators by
+\[
+ M_j=\frac1D\sum_{U=\one,X,Y}d_U\nu_j(U),\qquad
+ M_1=1/D,\qquad M_2\le(1+u+v)/D .
+\]
+Indeed let $[I(U):W]$ count copies of $W$ in $I(U)$. Insert
+$\dim W=\sum_U[I(U):W]d_U$ by adjunction and use the twist trace
+formula of Ng and Schauenburg, as stated in \cite[Theorems~2.5 and~2.7]{OstrikRank3}. The second
+indicator of a self-dual simple is a sign.
+
+The three summands of $I(\one)$ in this center have twist one
+and dimensions $D/f_\chi$ for the three ordinary rows. Write
+$P=\sum_\chi f_\chi^{-2}$. One reciprocal codegree is $1/D$
+and the other two sum to $1-1/D$. Integrating $|1+z+z^2|^2$
+on the circle with the above masses gives
+\begin{align*}
+ \frac12-\frac1D
+ &< \frac1{D^2}+\frac12\left(1-\frac1D\right)^2
+ \le P\le \frac{3+4M_1+2M_2}{9}\\
+ &\le\frac13+\frac{6+2(u+v)}{9D}
+ \le\frac{10}{27}+\frac{35}{27D}.
+\end{align*}
+The last step expands $(u-3)^2+(v-3)^2\ge0$.
+Rearrangement yields \eqref{bound}.
+
+\subsection*{Recovering the rules}
+When $ab>0$, \eqref{rules} gives $a/v+b/u=1$.
+If $a+b\ge3$, Cauchy's inequality implies
+\[
+ u+v\ge(\sqrt a+\sqrt b)^2\ge3+2\sqrt2,\qquad
+ D\ge1+(3+2\sqrt2)^2/2>124/7 .
+\]
+Hence $a=b=1$ and $m+n=1$, giving the last row up to exchange.
+
+Otherwise take $b=0$. Then $a(a-n)=1$ gives $a=1,n=0$.
+Thus $Y$ is invertible, $u^2=2+mu$ and $D=2+u^2$.
+Since $u>m$, \eqref{bound} forces $m\le3$. The character
+$(1,0,-1)$ has codegree two, so $D/2$ is a central dimension
+and hence integral over $\Z$. At $m=3$ it would be
+$(17+3\sqrt{17})/4$, whose trace $17/2$ is impossible.
+The remaining three rings are distinguished by $m$.
+
+
+\section{Realizations and the sharp bound}
+The pointed and group representation rules are immediate.
+For $\mathrm{SU}(2)_r$ the labels in $i\otimes j$ run in steps of
+two from $|i-j|$ to $\min(i+j,2r-i-j)$. This checks both stated
+levels directly \cite[\S3.3]{LPR}. For the principal graph of the $E_6$
+subfactor \cite{BN,EIP}, order the even vertices as $\one,X,Y$.
+The incidence matrix from even to odd vertices is
+\[
+ B=\begin{pmatrix}1&0&0\\1&1&1\\0&1&0\end{pmatrix},\qquad
+ BB^{\mathsf t}-I=\begin{pmatrix}0&1&0\\1&2&1\\0&1&0\end{pmatrix}.
+\]
+Two steps tensor by the basic bimodule and then its dual.
+The first row of $BB^{\mathsf t}$ shows that their product is
+$\one+X$. Thus the second matrix is fusion by $X$,
+giving $K(1,0,2,0)$. This proves Theorem~\ref{main}.
+
+\begin{corollary}
+In rank three $D\le 6+2\sqrt3$, with equality precisely for $K(1,0,2,0)$.
+The only irreducible polynomial $\prod_\chi(t-f_\chi)$ is
+$t^3-14t^2+49t-49$.
+\end{corollary}
+\begin{proof}
+In the pointed ring $f_\chi=\sum_U|\chi(U)|^2=3$. In the near-group rows
+$K(1,0,m,0)$ the character with $Y=-1$ contributes $2$, and the
+other two codegrees are $4+mu$ for the two roots of $u^2=2+mu$.
+Thus the three maximal values are $4,6,6+2\sqrt3$ in order.
+In the last row the eigenvalues of multiplication by
+$\one+X^2+Y^2=3\one+2X+Y$ are the three codegrees.
+Taking the characteristic polynomial gives the asserted cubic,
+irreducible modulo two. It is increasing above nine and takes
+the value $5+2\sqrt3$ at $6+2\sqrt3$. This proves both assertions.
+\end{proof}
+
+\subsection*{Recognizing a table}
+Let $W_j=\sum_U U^j$ over the three simple classes, $j\ge1$.
+The unit coefficient of $W_1^3$ equals the sum of all structure
+constants by duality. This gives nine for the pointed row and
+$7+3(a+b)+m+n$ for $K(a,b,m,n)$ by \eqref{rules}.
+Thus $9,10,11,12,14$ identify the five rows in order.
+No other product of power sums of total degree at most three does.
+In degrees one and two the unit coefficient is one, three or
+the number of self-dual classes. In degree three, $W_1W_2$ gives
+six on both final rows and $W_3$ gives three on rows one and four.
+
+\section*{Acknowledgments}
+The National Natural Science Foundation of China supported this work (Grant~12471031).
+
+\begin{thebibliography}{99}
+\bibitem{BN} J.~Bion-Nadal,
+\href{https://jot.theta.ro/jot/archive/1992-028-001/1992-028-001-002.html}{\emph{Subfactor of the hyperfinite $\mathrm{II}_1$ factor with Coxeter graph $E_6$ as invariant}},
+J. Operator Theory \textbf{28} (1992), 27--50.
+\bibitem{EIP} C. Edie-Michell, M. Izumi and D. Penneys,
+\href{https://doi.org/10.4171/QT/201}{\emph{Classification of $\mathbb Z/2\mathbb Z$-quadratic unitary fusion categories}},
+with an appendix by R. Johnson, S.-H. Ng, D. Penneys, J. Roat, M. Titsworth and H. Tucker,
+Quantum Topol. \textbf{16} (2025), 493--568.
+\bibitem{EGNO} P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
+\href{https://doi.org/10.1090/surv/205}{\emph{Tensor categories}},
+Mathematical Surveys and Monographs \textbf{205},
+Amer. Math. Soc., Providence, RI, 2015.
+\bibitem{ENO} P. Etingof, D. Nikshych, and V. Ostrik,
+\href{https://doi.org/10.4007/annals.2005.162.581}{\emph{On fusion categories}},
+Ann. of Math. (2) \textbf{162} (2005), no.~2, 581--642.
+\bibitem{LPR} Z. Liu, S. Palcoux and Y. Ren,
+\href{https://doi.org/10.1007/s11005-022-01542-1}{\emph{Classification of Grothendieck rings of complex fusion categories of multiplicity one up to rank six}},
+Lett. Math. Phys. \textbf{112} (2022), article 54.
+\bibitem{OstrikRank3} V. Ostrik,
+\href{https://doi.org/10.17323/1609-4514-2015-15-2-373-396}{\emph{Pivotal fusion categories of rank 3}},
+Mosc. Math. J. \textbf{15} (2015), 373--396.
+\end{thebibliography}
+\end{document}

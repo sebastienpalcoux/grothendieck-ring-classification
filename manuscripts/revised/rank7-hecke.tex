@@ -1,0 +1,1690 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,graphicx}
+\usepackage[margin=23.5mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\FPdim}{FPdim}\DeclareMathOperator{\Rep}{Rep}\renewcommand{\Vec}{\operatorname{Vec}}
+\DeclareMathOperator{\Irr}{Irr}\DeclareMathOperator{\Tr}{Tr}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks[2]
+\hypersetup{pdftitle={Rigidity of the exceptional rank-seven ring and two Fibonacci Hecke duals},pdfauthor={Sébastien Palcoux}}
+\title{Rigidity of the exceptional rank-seven ring\\
+and two Fibonacci Hecke duals}
+\author{S\'ebastien Palcoux}
+\date{\small\itshape GPT-6.3 Astra assisted with the research and preparation of this manuscript. Complete human verification is pending.}
+% Preserve large operators and delimiters when copying text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+The unique nonintegral noncommutative Grothendieck ring
+of a complex fusion category of rank seven has exactly two
+complex categorifications up to tensor equivalence. They are
+Galois conjugate. Only one is pseudo-unitary, and it admits a
+unitary structure. We recover a spherical connection from a
+fifth rotation and determine its branch by linear equations.
+We also construct the two rank-seven duals of the Fibonacci
+Hecke category of type $A_3$ by explicit braid intertwiners
+on module categories of ranks two and ten. Integral Gram
+matrices recover both multiplication tables. The rank-two
+action gives the pseudo-unitary category above and identifies
+both even parts of the exceptional subfactor of index
+$(7+3\sqrt5)/2$.
+\end{abstract}
+{\setcounter{tocdepth}{1}\small\tableofcontents}
+
+
+\section{Two rings and the rigidity question}
+Put $\phi=(1+\sqrt5)/2$ and let $\mathcal H=\mathcal C_0(A_3)$
+be the positive Fibonacci Hecke category of He and Liu \cite{HL}.
+Its simples correspond to permutations $w\in S_4$ and have
+dimensions $\phi^{\ell(w)}$, where $\ell$ is Coxeter length.
+Consequently
+\[
+       D=\FPdim\mathcal H=\prod_{j=2}^4
+       (1+\phi^2+\cdots+\phi^{2(j-1)})=540+240\sqrt5 .
+\]
+At this dimension \cite[Theorem~11.1]{RankSeven} singles out
+one noncommutative rank-seven ring, called exceptional. In a
+unitary model $\mathbf1\oplus X_2$ of Theorem~\ref{thm:perfectmorita}
+gives the exceptional subfactor, an irreducible inclusion
+of index $\phi^4=(7+3\sqrt5)/2$.
+
+The full Morita class, including these two rank-seven entries,
+is treated in \cite[Theorems~1.1--1.2 and Table~1]{MoritaDraft}.
+We construct both independently and prove that, up to Galois
+conjugation, this recovers \emph{every} categorification of
+the exceptional ring, allowing arbitrary complex associators.
+
+\begin{theorem}\label{thm:note-main}
+The exceptional ring has precisely two complex
+categorifications. They are Galois conjugate, with a unique
+pseudo-unitary member up to tensor equivalence.
+Both even categories of the exceptional subfactor are tensor equivalent to a dual of
+$\mathcal H$ on a module category of rank two. In particular
+their Drinfeld centers are braided equivalent to
+$\mathcal Z(\mathcal H)$. There are precisely two based rings
+of rank seven in this Morita class. The module ranks, the
+type of the complexified dual ring and the largest fusion
+coefficient are as follows.
+\[
+\begin{array}{c|c|r}
+  \text{module rank}&\text{complexified dual ring}&
+        \max N_{ij}^k\\\hline
+  2&\C^3\oplus M_2(\C)&19\\
+  10&\C^7&10
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Theorems~\ref{thm:r23-hecke-dual} and
+\ref{thm:r23-hecke-bridge} construct the two actions.
+Theorem~\ref{thm:r23-hecke-class} gives exhaustion. For the
+identification with both even categories we use the rigidity
+theorem proved in the last section,
+Theorem~\ref{thm:r23-exceptional-rigidity}.
+\end{proof}
+
+We work over $\C$ with finite semisimple module categories.
+Rank counts isomorphism classes of simple objects. Fusion matrices have input labels on rows and output
+labels on columns. Dual categories can be taken with either
+convention for composing endofunctors when computing their
+based rings, since duality identifies the two opposite based
+rings. Tensor equivalences will use fixed compositions throughout.
+
+We use the order $X_0,\dots,X_6$ of row $33$ of the
+accompanying catalogue \cite{RankSeven}. In particular
+$X_3X_2=X_1+X_5$. Our first incidence matrix comes from
+left multiplication. Right multiplication instead would
+interchange the two dual labels. The simple dimensions and
+duality are
+\[
+ \begin{gathered}
+ d=(1,8+12\phi,1+3\phi,1+3\phi,3+6\phi,2+3\phi,2+3\phi),\\
+                       *= (5\ 6).
+ \end{gathered}
+\]
+Every realization has a pseudo-unitary Galois conjugate
+\cite[Theorem~11.1]{RankSeven}. We derive the required center
+data in Lemma~\ref{lem:exceptional-restriction}. The two
+actions and their products can be obtained first.
+
+\section{The two constructions}
+
+\subsection{A ten-object module for the Fibonacci Hecke category}
+\label{sec:r23-hecke-module}
+
+\begin{theorem}\label{thm:r23-hecke-dual}
+The category $\mathcal H$ admits a unitary module category
+of rank ten. Its dual has rank seven and a commutative based
+ring with multiplication determined by
+\eqref{eq:r23-four-products}. Its maximum multiplicity is ten.
+\end{theorem}
+
+\begin{proof}
+We give a construction by matrices of Hilbert spaces.
+An auxiliary graph provides a naturality equation which keeps
+the tensor unit simple. It also makes the braid relations
+checkable on small path spaces.
+
+\emph{The monoidal category of pairs.}
+Let $\mathcal M$ be the semisimple unitary category of
+ten-tuples of finite-dimensional Hilbert spaces, numbered
+from zero. Use endofunctors acting on the right, composing
+in reading order. A finite matrix of Hilbert spaces represents
+such a functor, and the entries of its products are direct
+sums over paths. For a fixed functor $X$, take pairs consisting
+of a functor $F$ and a unitary natural isomorphism
+$c_F:FX\longrightarrow XF$. Morphisms $F\to G$ are natural
+transformations $v$ satisfying
+\[
+                 c_G\circ(v X)=(Xv)\circ c_F .
+\]
+In a product move $X$ first through the last factor and then
+through the preceding ones. This defines a monoidal category
+closed under adjoints, direct sums and splitting projections.
+Indeed the commutation equation carries the range of the
+amplified source projection onto the corresponding range in
+the target. All endomorphism algebras are finite dimensional.
+When the graph of $X$ is connected, an endomorphism of the
+unit has a constant scalar on the vertices, so the unit is simple.
+
+Use a symmetric $0,1$ matrix $X$ with loops at $1,4,5$ and
+the following thirteen undirected edges:
+\[
+ 01,\ 08,\ 19,\ 24,\ 27,\ 35,\ 36,\ 37,\ 46,\ 49,\ 57,\ 58,\ 59 .
+\]
+Here $ij$ denotes the edge between the single digits $i,j$.
+The graph is connected. For three more matrices use the
+ordered pairs in the following array, each pair contributing
+a block $\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$.
+\[
+\begin{array}{c|ccccc}
+ a&02&14&35&69&87\\
+ b&01&23&45&67&89\\
+ c&06&14&29&75&83
+\end{array}
+\]
+
+\emph{Three Fibonacci tensor functors.}
+For any one letter $s$ the five pairs identify $\mathcal M$
+with five copies of the regular Fibonacci module. On each
+pair let $s$ act by tensoring with the Fibonacci generator.
+Every block of $X$ between two of these pairs is zero, the
+identity, or the Fibonacci matrix itself. On a nonzero block
+realize $X$ by tensoring from the opposite side by the
+corresponding simple object. Associativity supplies the
+commutation maps. The pentagon gives a tensor functor from
+the positive Fibonacci category to the category of pairs.
+For $s=b$ conjugate the realization of $X$ by the scalar
+$-1$ on the oriented edges over $58$ and $59$, in both
+directions. This is an isomorphism of the underlying $X$
+and transports its entire module structure.
+
+For clarity, take $t=\phi^{-1/2}$ and use the positive Fibonacci
+gauge with nontrivial associativity block
+\[
+                        R=\begin{pmatrix}t^2&t\\t&-t^2\end{pmatrix}.
+\]
+All one-dimensional associativity blocks are one.
+For fixed endpoints $i,k$, take the source paths $i,s,j,X,k$
+as rows and the target paths $i,X,l,s,k$ as columns.
+On a block of size two the entry is $R_{[j=i],[l=k]}$ in
+zero-based notation. In both pairs the endpoint is then the
+second vertex, and the two intermediate vertices are ordered
+by the Fibonacci labels $1,\tau$. Multiply each entry, also
+in size one, by the product of the two signs on the $X$-edges
+$jk,il$ just specified. These are the maps $c_s$.
+The three images are simple. Indeed none contains the unit,
+by a zero diagonal entry, and $s^2\simeq1\oplus s$ with
+$s$ self-dual gives $\dim\operatorname{End}(s)=1$.
+They are distinct by their matrices. Each tensor functor
+is therefore fully faithful.
+
+\emph{Braid intertwiners.}
+The following explicit unitary maps give
+\[
+                ac\simeq ca,\qquad aba\simeq bab,\qquad
+                bcb\simeq cbc .
+\]
+In each endpoint fiber order both sets of paths
+lexicographically, with source indexing the rows. For $ac$
+use $R$ at endpoints $44$ and the identity elsewhere.
+For $aba$ put $(i,j)=(6,7)$, and for $bcb$ put
+$(i,j)=(2,3)$. Use $-1$ at
+\[
+                     ii,\ i9,\ 9i,\ 88,\ 89,\ 98 ,
+\]
+and the following blocks at the three double fibers.
+\[
+\begin{array}{c|cc}
+ &aba\longrightarrow bab&bcb\longrightarrow cbc\\ \hline
+9j&\begin{pmatrix}t&-t^2\\-t^2&-t\end{pmatrix}
+   &\begin{pmatrix}t&-t^2\\-t^2&-t\end{pmatrix}\\[3pt]
+55&R&\begin{pmatrix}t&t^2\\-t^2&t\end{pmatrix}\\[3pt]
+j9&\begin{pmatrix}-t^2&t\\-t&-t^2\end{pmatrix}
+   &\begin{pmatrix}-t^2&-t\\t&-t^2\end{pmatrix}
+\end{array}
+\]
+Use the identity on every other fiber. Here is an exact
+verification procedure for the morphism equation.
+For a word $w=s_1\cdots s_r$, a path
+$P=(p_0,\dots,p_{r+1})$ of $wX$ and a path
+$Q=(q_0,\dots,q_{r+1})$ of $Xw$ with the same endpoints,
+form the product of the local entries at
+$(p_{i-1},p_i,q_{i+1},q_i)$ for $1\le i\le r$, taking
+zero if any required edge is missing. This gives the matrix
+$C_w$ of $c_w$. For each map $B:w\to w'$ above, multiplying
+on the two sides gives
+\[
+                     (B X)C_{w'}=C_w(X B).
+\]
+There are respectively $54,70,70$ nonempty endpoint blocks
+of this equality and $124,249,249$ scalar entries. The file
+\path{hecke_module_certificate/verify.py} checks every entry
+and all orthogonality identities in $\Z[t]/(t^4+t^2-1)$.
+
+\emph{Identifying the action.}
+Take the full tensor subcategory generated by the three images,
+including sums and summands. It is rigid by the Fibonacci
+dualities. The three intertwiners and the quadratic rules reduce
+any word to a direct sum of the $24$ reduced words indexed by
+$S_4$ using the Coxeter word property. Thus this is a unitary
+fusion category. Neither adjacent pair commutes, already on
+the matrices. Coxeter rigidity and marked uniqueness
+\cite[Theorems~1.1, 1.5, Proposition~6.5 and Corollary~15.2]{HL}
+identify the category with
+$\mathcal H=\mathcal C_0(A_3)$. The underlying functors give
+a right action on $\mathcal M$. Its graph is connected since
+the three lists of pairs together connect all ten vertices.
+The dual $\mathcal D$ is consequently a unitary fusion category.
+Here the category of unitary module endofunctors computes the
+ordinary dual by \cite[Lemma~5.12]{CFHPS}.
+
+\emph{Recovering a dual from a Gram matrix.}
+Use ordinary composition of module functors.
+Including two indecomposable right modules and the regular
+module in a direct sum gives a multifusion category of module
+endofunctors \cite[Corollary~9.3.3]{EGNO}, with left and right
+adjoints $L,R$. Suppose the two modules
+have simples $m_i,n_j$ and action matrices $T_w,U_w$ indexed
+by the simples of the acting category. Write $P_s(i,j)$ for
+the multiplicity of $n_j$ in the image of $m_i$ under the simple
+module functor $s$. Then
+\begin{equation}\label{eq:r23-gram}
+    \sum_s P_s(i,j)P_s(k,l)=
+    \sum_w T_w(i,k)U_w(j,l).
+\end{equation}
+Identify $m_i,n_j$ with the functors out of the regular module
+taking the unit to those objects. By adjunction
+\[
+ P_s(i,j)=\dim\Hom(n_jm_i^R,s)=\dim\Hom(s,n_jm_i^L).
+\]
+Hence the left side equals
+\[
+ \dim\Hom(n_jm_i^R,n_lm_k^L)=\dim\Hom(n_l^L n_j,m_k^L m_i)
+      =\sum_w U_w(l,j)T_w(k,i).
+\]
+Replace $w$ by its dual. Every simple generates its module, so
+no nonzero module functor kills one. With source rows the matrices
+represent the opposite ring. Passing to adjoint labels reverses
+multiplication again.
+
+Apply \eqref{eq:r23-gram} with both arguments equal to $\mathcal M$. Denote the simple
+dual action matrices by $B_s$, with $B_0=I$, and write
+$v_j=(B_s(0,j))_{s\ne0}$. Only $1,bacb,abcba$ among the
+$24$ reduced-word representatives have a nonzero $(0,0)$ entry,
+always one. Thus the Gram matrix of the $v_j$ is
+$I+T_{bacb}+T_{abcba}-e_0e_0^{\mathsf t}$.
+On the indices $0,2,3,1,9$ this gives
+\[
+ \begin{pmatrix}
+ 2&1&0&1&1\\
+ 1&2&1&0&1\\
+ 0&1&3&1&2\\
+ 1&0&1&3&2\\
+ 1&1&2&2&3
+ \end{pmatrix}.
+\]
+The other vectors satisfy
+$v_4=v_7=v_3$, $v_5=v_2+v_9$, $v_6=v_2$ and
+$v_8=v_3+v_1-v_9$, by taking squared norms. All five short
+vectors have entries zero or one. Their supports in order,
+up to renaming the coordinates, are
+\[
+           25,\quad 56,\quad 136,\quad 124,\quad 126 .
+\]
+Indeed the third support is disjoint from the first and
+meets the second once. The fourth misses the second and meets
+the first and third once each. The last must contain the
+common point of the two triples and meet each pair once.
+Thus there are six nonunit simples.
+
+The first rows determine the matrices. For every nonloop edge $jk$
+of a letter $s$ propagate the rows of $B$ by
+\[
+            e_k^{\mathsf t}B=e_j^{\mathsf t}BT_s
+                    -T_s(j,j)e_j^{\mathsf t}B .
+\]
+This uses commutation with $T_s$. All seven matrices are
+symmetric and distinct, with $B_4=X$. Thus all simples are
+self-dual and multiplication is commutative. To obtain the
+fusion matrix $N_4$, expand $B_4B_j$ in these matrices. The
+unit coefficient is $\delta_{4j}$. The five short positions of
+the first row determine the remaining coefficients up to an
+integral multiple of $(-2,1,1,1,-1,1)$. Nonnegativity gives
+the unique lists of summands below, for $j=0,\ldots,6$.
+\begin{equation}\label{eq:r23-four-products}
+    (4),\ (1,2,5,6),\ (1,2,4),\ (5,6),\
+          (0,2),\ (1,3),\ (1,3,6,6).
+\end{equation}
+The matrix with columns $N_4^j e_0$, $0\le j\le6$, has
+determinant $-4$. Hence $N_4$ generates the rational algebra
+and all $N_i$ are obtained by replacing $e_0$ by $e_i$ and
+multiplying on the right by the inverse of that matrix.
+In particular
+\begin{equation}\label{eq:r23-four-poly}
+   \det(xI-N_4)=x(x-1)(x-2)(x^2-2x-4)(x^2+x-1).
+\end{equation}
+These calculations and the analogous ones below are implemented
+using only integer and rational arithmetic in
+\path{hecke_module_certificate/gram.py}.
+
+The formal codegrees in factor order in \eqref{eq:r23-four-poly}
+are $4,5,20,300+240x,15-15x$, evaluated at the corresponding
+roots. One obtains them by summing the squares of the seven
+polynomials expressing $N_i$ in $N_4$ and reducing modulo each
+factor. The Perron root $2\phi$ gives $D=540+240\sqrt5$.
+
+The largest entry of the seven fusion matrices is ten.
+\end{proof}
+
+We next construct smaller modules for this same tensor category.
+Their duals have the other rank-seven multiplication table at
+this dimension.
+\subsection{Two rank-two modules and the noncommutative dual}
+\label{sec:r23-hecke-bridge}
+
+\begin{theorem}\label{thm:r23-hecke-bridge}
+The commutative ring of \eqref{eq:r23-four-products} and the
+exceptional noncommutative ring of dimension $540+240\sqrt5$
+have categorically Morita equivalent unitary realizations.
+One can take duals of the same $\mathcal H=\mathcal C_0(A_3)$
+on modules of ranks ten and two, respectively. Two inequivalent
+rank-two actions are connected by a simple module functor $X$
+such that both $XX^*$ and $X^*X$ have dimension $\phi^4$
+and decompose as the unit and one simple of dimension $1+3\phi$.
+\end{theorem}
+
+\begin{proof}
+Use the category of pairs from Section~\ref{sec:r23-hecke-module}
+on the direct sum of two categories $\mathcal M_0,\mathcal M_1$,
+each having two simples $0,1$. For each horizontal letter $a,b,c$
+on both sides take the same matrix
+\[
+                         T=\begin{pmatrix}0&1\\1&1\end{pmatrix}.
+\]
+The auxiliary functor $X$ goes only from the first side to the
+second, with matrix $I+T$. Thus its graph is connected after
+forgetting orientations and the unit in the category of pairs
+is simple. Use edge labels $0,1$ for the contributions of
+$I,T$, respectively. Define
+\[
+     t=\phi^{-1/2},\quad z=i\sqrt3,\quad r=1+2t^2=\sqrt5,\quad
+     m=(1-z)/2,\qquad u=(1-3r+(1+r)z)/8 .
+\]
+We have $|m|=|u|=1$. Write $R$ for the two-by-two Fibonacci
+matrix in the previous proof.
+
+For $b$ take the regular Fibonacci action and the commutation
+with opposite tensoring by $\mathbf1+\tau$, where $\tau$
+is the Fibonacci generator. In the path convention
+$j\xrightarrow{b}k\xrightarrow{X}l$ to
+$j\xrightarrow{X}h\xrightarrow{b}l$, write
+$C_b(j,k,l,h)$ for the block with rows the edge labels on $kl$
+and columns the edge labels on $jh$. The entry is zero on
+unequal labels and one on equal labels, except that the entry
+for two labels $1$ at $j=l=1$ is $R_{kh}$.
+For $s=a,c$ use
+\[
+       C_s(j,k,l,h)=D_s(k,l)C_b(j,k,l,h)D_s(j,h)^* .
+\]
+In endpoint order $00,01,10,11$ take
+\[
+ D_a=\big(i,i,1,R\operatorname{diag}(-i,1)R\big),\qquad
+ D_c(j,k)=\operatorname{diag}(u^\alpha)_{\alpha\text{ on }jk}D_a(j,k).
+\]
+Transport by these edge unitaries gives the full Fibonacci
+tensor functors, as before.
+
+Here are the braids, with row and column conventions as before.
+For $ac\longrightarrow ca$ on the two sides take the respective
+lists
+\[
+ \left(1,m,m,\begin{pmatrix}-mt^2&-t\\-t&\bar m t^2\end{pmatrix}\right),
+ \qquad
+ \left(-m,-1,-1,\begin{pmatrix}t^2&mt\\mt&\bar m t^2\end{pmatrix}\right).
+\]
+For $bab\longrightarrow aba$ and $bcb\longrightarrow cbc$
+use $(1,A,A^*,B)$ on each side, where
+\[
+ A=\begin{pmatrix}(-1+i)t^2&-it^3\\-it^3&(-1-i)t^2\end{pmatrix},
+ \qquad B=\begin{pmatrix}
+ it^4&t^2&(-1+i)t^3\\
+ t^2&-it^4&(-1-i)t^3\\
+ (-1+i)t^3&(-1-i)t^3&-t^6
+ \end{pmatrix}.
+\]
+
+For $w=s_1\cdots s_d$, let $p,q$ be paths of length $d$
+on the two sides. The block of the word crossing between
+$p$ followed by an $X$ edge and an $X$ edge followed by $q$
+is the matrix product
+\[
+ C_w(p,q)=
+ \prod_{\ell=d,d-1,\dots,1}
+    C_{s_\ell}(p_{\ell-1},p_\ell,q_\ell,q_{\ell-1}).
+\]
+Each displayed braid is unitary and satisfies
+$(B_0 X)C_{w'}=C_w(X B_1)$, with $B_j$ denoting the full
+braid on side $j$. The three identities have $47,123,123$
+scalar entries. They can be checked by substitution using
+$t^4=1-t^2$, $i^2=-1$, $z^2=-3$.
+
+For distinctness one must check the crossings, since the
+matrices $T$ alone do not distinguish the letters.
+Use arbitrary endpoint blocks on the two sides as unknown
+matrices in the same linear identity. The ranks of the systems
+are as follows.
+\[
+ \begin{array}{c|ccccc}
+ (w,w') &(a,b)&(a,c)&(b,c)&(ab,ba)&(bc,cb)\\\hline
+ \text{unknowns}&6&6&6&14&14\\
+ \text{rank modulo }181&6&6&6&14&14
+ \end{array}
+\]
+For reproduction reduce $t,i,z$ to $23,19,84$, respectively.
+This is a specialization of the coefficient ring. Indeed
+$t^2$ has norm $-1$ in $\Q(\sqrt5)$, so $\Q(t)$ has degree
+four and a nonreal embedding. It cannot contain $\sqrt3$,
+since otherwise it would be the totally real biquadratic
+field. Adjoining $\sqrt3$ and then $i$ thus gives degree
+sixteen. The three relations used above suffice, and all
+denominators are powers of two. A nonzero minor modulo $181$
+certifies full column rank in characteristic zero. The file
+\path{hecke_module_certificate/bridge.py} implements both
+the exact identities and this rank test.
+
+The three Fibonacci generators are therefore distinct,
+and neither neighboring pair commutes. The same Coxeter
+argument and \cite[Theorems~1.1, 1.5, Proposition~6.5 and
+Corollary~15.2]{HL} give the
+category $\mathcal H$. Restriction of the action to each
+$\mathcal M_j$ is indecomposable, since $T$ is connected.
+The structure of the pairs gives $X$ the structure of
+a module functor.
+
+Every endomorphism of $X$ compatible with $b$
+acts by a scalar on each of the two summands $\mathbf1,\tau$,
+by evaluation at the unit in the regular module. Compatibility
+with $a$ requires the conjugated endomorphism to have the same
+diagonal form. Since $D_a(1,1)$ has no zero entry, the scalars
+agree. This proves simplicity.
+
+\emph{The mixed modules.}
+Here is a direct determination of the duals, independent of
+the center comparison. Write $\mathcal M$ for the module of
+rank ten and $\mathcal D$ for its dual. For $\epsilon=0,1$
+let
+\[
+   \mathcal N_\epsilon=
+      \operatorname{Fun}_{\mathcal H}(\mathcal M,\mathcal M_\epsilon).
+\]
+Applying \cite[Theorem~7.12.16]{EGNO} to $\mathcal H^{\mathrm{rev}}$
+makes $\mathcal N_\epsilon$ an indecomposable right
+$\mathcal D$-module by precomposition, with dual the category we seek.
+For a simple functor in $\mathcal N_\epsilon$, let $(a,b)$ be
+row zero of its multiplicity matrix. Stack these nonzero pairs
+as the rows of $R_\epsilon$. By \eqref{eq:r23-gram}
+\[
+  R_\epsilon^{\mathsf t}R_\epsilon=I+T^4+T^5
+                      =\begin{pmatrix}6&8\\8&14\end{pmatrix}.
+\]
+Let $W_\epsilon$ be the symmetric action matrix of label four
+in \eqref{eq:r23-four-products}. The matrix $B_4$ of that object
+has row zero supported at $1,8$. Both corresponding rows of
+the simple functor are $(a,b)T$, by commutation with the three
+letter actions. For row $8$ one can follow the edges
+$02,23,38$, using $T^2(T-I)=T$. Hence
+\[
+                 W_\epsilon R_\epsilon=2R_\epsilon T.
+\]
+The graph of $W_\epsilon$ is connected, since this matrix
+generates all action matrices over $\Q$, and it satisfies the
+polynomial \eqref{eq:r23-four-poly}. Postcomposition with $X$
+and its adjoint gives a matrix $C$ between the two mixed
+modules and its transpose. Thus
+\[
+  CR_1=R_0(I+T),\qquad C^{\mathsf t}R_0=R_1(I+T),\qquad
+                        W_0 C=CW_1 .
+\]
+
+For clarity we give the whole small enumeration. In the first
+column $ab$ denotes a row $(a,b)$ and exponents give repetitions.
+The next three columns count symmetric nonnegative integral $W$
+satisfying $WR=2RT$, then those satisfying the polynomial,
+then those also connected, before dividing by permutations.
+\[
+\begin{array}{l|rrr}
+ R&\text{symmetric}&\text{polynomial}&\text{connected}\\\hline
+ 01^3,11^2,23  &0&0&0\\
+ 01^2,11^4,12^2&4446&156&0\\
+ 01^2,12^2,22&3&2&2\\
+ 01,10,12,23&1&1&0\\
+ 10,11^2,12^3&0&0&0\\
+ 11^5,13&26&1&1\\
+ 11,13,22&1&1&1
+\end{array}
+\]
+To obtain the first column subtract successive outer products
+of weakly increasing nonzero pairs from the Gram matrix,
+retaining positive semidefinite remainders. For row $i$ of $W$
+partition $(2b_i,2a_i+2b_i)$ into rows of $R$ with the first
+$i$ multiplicities fixed by symmetry, starting at zero.
+In the last two cases all pairs have equal coordinates modulo
+two, but some row has both coordinates odd. This contradicts
+$CC^{\mathsf t}R_0=R_0(I+T)^2$ or its transpose analogue, since
+$(1,1)(I+T)^2=(5,8)$.
+
+Thus $R_0=R_1$ is the third list. The two possibilities for
+either $W$ are
+\[
+       W=\begin{pmatrix}
+         0&0&0&0&1\\0&0&0&0&1\\
+         0&0&h&2-h&1\\0&0&2-h&h&1\\1&1&1&1&1
+         \end{pmatrix},\qquad h=1,2 .
+\]
+The first two rows and the first two columns of $C$ each
+have one entry, a one in position two or three in zero-based
+notation, by their target $(1,2)$. The row and column targets
+at positions two and three are $(3,5)$ and the last target
+is $(4,6)$. Partitioning these targets as above gives eight
+matrices $C$ satisfying both equations with $R$. All eight
+intertwine the pair $h=1,1$ and none intertwines any other
+pair. Thus both modules give $h=1$.
+
+\emph{The rank and products.}
+Let $U_i$ be the seven action matrices on this mixed module,
+obtained by evaluating the polynomials in label four at $W$.
+For the unknown dual matrices $V_s$ put
+$v_{jk}=(V_s(j,k))_{s\ne0}$. Their Gram matrix is given by
+\eqref{eq:r23-gram} with $T_i=U_i$ on both sides, subtracting
+the unit contribution $\delta_{jk}\delta_{lm}$ at $(jk,lm)$.
+On the six positions $00,01,02,03,20,04$ write the vectors as
+$p,q,x,y,z,w$. The Gram matrix on these positions is
+\[
+ \begin{pmatrix}
+ 2&1&4&4&4&5\\1&3&4&4&4&5\\4&4&12&10&11&13\\
+ 4&4&10&12&11&13\\4&4&11&11&12&13\\5&5&13&13&13&17
+ \end{pmatrix}.
+\]
+The full matrix has rank six, this minor has determinant $36$,
+and $v_{23}=2p+q+(x+y+2w)/3$. Thus $x+y-w$ is divisible
+by three. Its squared norm is nine and its inner products
+with $p,q$ both equal three. With $e_A,e_B,\ldots$ coordinate
+vectors, we may therefore write
+\[
+           p=e_A+e_B,\qquad q=e_A+e_C+e_D,\qquad
+           x+y-w=3e_A .
+\]
+Pairing the last identity with $x,y,z$ gives $x_A=y_A=z_A=3$.
+Thus each has $A,B$ entries $3,1$, a single one on
+$C,D$, and a single one outside these four coordinates.
+The extra supports of $x,y$ are disjoint. Those of $z$ meet
+each of them once. We may write
+\[
+   x=3e_A+e_B+e_C+e_E,\qquad
+   y=3e_A+e_B+e_D+e_F .
+\]
+There are exactly six nonunit simples, since all vectors
+are spanned by the six displayed ones and no simple acts by
+zero. The $C,D$ entry of $z$ determines its other entry.
+
+The first row of each $V_s$ determines its positive dimension.
+Indeed apply it to the column with entries $a+b\phi$, which
+is the common positive eigenvector by commutation with $W$.
+In order $A,\ldots,F$ the dimensions are
+\[
+             8+12\phi,\ 3+6\phi,\ 2+3\phi,\ 2+3\phi,\
+                       1+3\phi,\ 1+3\phi.
+\]
+The two products of $X$ with its adjoint have dimension
+$\phi^4$ by their matrix $(I+T)^2$ on the rank-two modules.
+Simplicity of $X$ leaves one self-dual simple of dimension
+$\phi^4-1=1+3\phi$ on each side. Hence $E,F$ are both
+self-dual. Transposition between positions $02$ and $20$
+now gives $z=3e_A+e_B+e_D+e_E$.
+The modules are inequivalent. Otherwise composing $X$ with
+an equivalence back would give a simple endofunctor of
+dimension $\phi^2$ by the adjoint composite, absent from the list.
+
+To recover every matrix entry take the six inner products
+with $p,q,x,y,z,w$ in the full Gram matrix and solve the
+resulting system. The seven matrices, including $I$, are
+linearly independent. The minor on $00,01,02,03,04,20,22$
+has absolute determinant twelve. Thus products give all
+fusion coefficients uniquely. In order
+$\mathbf1,A,E,F,B,D,C$ they give the exceptional table
+in the order above. In particular the two duals
+are noncommutative. The script
+\path{hecke_module_certificate/gram.py} checks all these
+calculations, including all $343$ coefficients of each ring.
+
+\end{proof}
+
+
+\begin{lemma}\label{lem:r23-hecke-conjugation}
+Each of the two rank-two dual categories in
+Theorem~\ref{thm:r23-hecke-bridge} is tensor equivalent to its
+complex conjugate.
+\end{lemma}
+\begin{proof}
+In the two actions simultaneously, conjugate the matrices
+and interchange $a,c$. For the letter $s$ use the gauge
+$g_s(j,k)=\lambda_s^{\,k-j}$ on an edge $jk$, with
+$\lambda_a=\lambda_c=-i$ and $\lambda_b=1$.
+On a word path take the product $g_w(p)$ of its successive
+edge gauges. If $B$ denotes one of the braid maps in the
+previous proof and $\widetilde B$ its counterpart with $a,c$
+exchanged, direct substitution gives
+\[
+    \overline{B_{pq}}=\overline{g_w(p)}
+                      \,\widetilde B_{pq}\, g_{w'}(q).
+\]
+Use the inverse braid for $\widetilde B$ at $ac$. These
+identities are checked in \path{hecke_module_certificate/bridge.py}.
+All Fibonacci maps agree as well, since the chosen bases
+are real and the gauge on a one-letter power telescopes to
+a factor depending only on its endpoints.
+
+These maps suffice to compare the actions. Each word decomposes
+into reduced words using the braids and Fibonacci splittings.
+The $24$ reduced-word representatives are distinct simples,
+and every two expressions for a given representative are
+connected by the braids. Consequently the resulting inclusions,
+projections and braids span all morphism spaces under composition
+and tensor product. The joint underlying representation is
+faithful. The gauge therefore gives a tensor equivalence from
+the conjugate acting category to the original one, compatible
+with the two actions separately. Passing to module endofunctors
+gives the result.
+\end{proof}
+
+
+\section{Exhaustion at rank seven}
+We give a short arithmetic characterization of the
+commutative table, used below to handle all possible actions.
+
+\begin{lemma}\label{thm:r23-five-twenty-unique}
+A commutative fusion ring of rank seven with distinct formal
+codegrees
+\[
+        4,\quad 5,\quad 20,\quad 15\phi^2,\quad 15/\phi^2,
+            \quad 540\pm240\sqrt5
+\]
+has the table \eqref{eq:r23-four-products}.
+\end{lemma}
+\begin{proof}
+For a character $\chi$ write $f_\chi=\sum_i|\chi(X_i)|^2$.
+Its Galois conjugates have the corresponding conjugate
+codegrees. Since the seven codegrees are distinct, the three
+characters at rational values are rational and the other four
+are defined over $\Q(\sqrt5)$. In particular all rows are real, hence all basis elements are
+self-dual. The Perron codegree is the largest one by Perron
+domination. Write $s=1/D+1/D'=3/10$ and
+$D/D'=\phi^{2n}$, so $n=6$.
+After permutation and sign changes of the six nonunit columns
+the entire fixed part of the table is
+\begin{equation}\label{eq:r23-20-frame}
+\begin{array}{c|rrrrrrr}
+ f&1&1&1&1&0&0&0\\
+ x&1&-1&0&0&1&1&1\\
+ y&1&1&-3&1&2&0&-2\\
+ p&-1&0&-1&2&-1&1&1\\
+ q&1&-1&0&0&0&-2&0
+\end{array}
+\end{equation}
+Here $f,x,y$ are the four, five and twenty, and the larger
+auxiliary character is $\phi(p+\phi q)$. All seven
+characters are integral over $\Z$, so the auxiliary row divided
+by the unit $\phi$ has entries in $\Z[\phi]$. Orthogonality to the conjugate and the
+norm $15\phi^2$ give
+$p^2+pq-q^2=0$, $p^2+q^2=15$ and $2pq+q^2=0$,
+where juxtaposition here denotes the dot product.
+For a direct reproduction normalize $f$ as displayed.
+The five has five unit signs, since a single additional entry
+$\pm2$ would contradict orthogonality to the Perron row.
+Up to the remaining symmetries it is the displayed $x$ or
+$(1,-1,-1,1,0,0,1)$. Enumerate $p,q,y$ in the common
+perpendicular lattice with the indicated unit entries and
+squared lengths $9,6,20$, imposing $p\cdot q=-3$ and
+$y\perp p,q$. Reject a zero diagonal in the remaining
+orthogonal projection since every Perron entry is nonzero.
+Sorting the three nonunit columns on each side of the
+four-support after allowing signs off it leaves just
+\eqref{eq:r23-20-frame}. For the check, sum the squares of
+the components divided by their codegrees down each column.
+For the five rows the sum must be strictly below one. In the
+last two character rows the combined summand is
+$(2p_i^2+2p_i q_i+3q_i^2)/15$.
+The test is implemented in \path{hecke_module_certificate/characters.py}.
+
+Put $\Psi_n=\sqrt5\phi^n$. In the same column convention the
+Perron row must be
+\begin{equation}\label{eq:r23-20-row}
+ d=\tfrac19\left((9,1,-5,-5,-11,4,-1)
+            \ \pm\ \Psi_n(0,4,-2,-2,1,-2,5)\right) .
+\end{equation}
+Indeed if the two displayed rational vectors divided by nine
+are $a,b$, the remaining projector is
+$s(aa^{\mathsf t}+5bb^{\mathsf t})$, with vectors regarded
+as columns. Its unit column fixes the rational component
+$\Tr(d/D)/s=a$. The kernel of $v\mapsto\Tr_K(v/D)$ is $\Q\Psi_n$ since
+$n$ is even. Its norm in the trace pairing with weight
+$1/D$ is $5s$, so the rank-one remainder fixes the coefficient
+vector up to a simultaneous sign.
+
+
+Here $\Psi_6=11+18\phi$, so integrality in position four
+forces the plus sign. Multiply the columns of the character
+table by $1,1,-1,-1,1,-1,1$ to make the Perron row positive.
+Pointwise multiplication of character columns now gives
+\eqref{eq:r23-four-products}, which determines all products
+by cyclicity at $e_0$.
+\end{proof}
+\subsection{The central restrictions of the exceptional ring}
+
+\begin{lemma}\label{lem:exceptional-restriction}
+In any positive spherical realization of the exceptional ring, put
+$q_Z=S_{0Z}=\dim Z/D$ for a central simple $Z$. Write
+$(p,h,v,z)$ for the multiplicities $(p,h,v,v,v+z,z,z)$ in
+the restriction $FZ$. With $\zeta=e^{2\pi i/5}$ and
+$\omega=e^{2\pi i/3}$ the complete list is as follows.
+A pair of rows sharing a twist list uses each twist on each row.
+\[
+\begin{array}{c|c|c|c}
+  & (p,h,v,z)&1/q&\theta\\\hline
+ 0 &(1,0,0,0)&D&1\\
+ Q &(1,8,2,2)& D'=540-240\sqrt5&1\\
+ B &(2,7,2,1)&4&1\\
+ C &(1,5,1,2)&5&1\\
+ Y &(0,1,0,1)&20&1\\
+   &(0,7,1,2)&4&i,i,-i,-i\\
+ a &(0,1,0,0)&15\phi^2&1,\zeta^{\pm1}\\
+ A &(0,5,1,1)&15/\phi^2&1,\zeta^{\pm1}\\
+   &(0,3,1,1)&5\phi&\zeta^{\pm2}\\
+   &(0,9,2,2)&5/\phi&\zeta^{\pm2}\\
+   &(0,4,1,1)&3\sqrt5&\omega^{\pm1},\
+         \text{twice each }\omega^{\pm1}\zeta^{\pm1}
+\end{array}
+\]
+The signs in the last entry are independent. On the two rows
+marked $a,A$ we reserve these letters for the twist-one labels.
+Moreover $4S_{BZ}=p+v-z$.
+\end{lemma}
+\begin{proof}
+We use the induction and Galois formulas of \cite[\S2]{RankSeven}.
+The two characters besides $d,d'$ are the scalar $\lambda$ and the
+matrix trace $t$, with codegrees $5,4$ respectively. Explicitly
+\[
+ \lambda=(1,-1,0,0,1,1,1),\qquad t=(2,0,1,1,0,-1,-1).
+\]
+Indeed the products give the scalar row, and subtracting the
+three scalar characters from the regular trace gives $2t$.
+These four rows span the center of the based algebra by trace
+duality. Thus the central element $[FZ]$ has the stated shape.
+The multiplicity vector of $I(1)$ is
+$m=e_0+e_Q+2e_B+e_C$, fixed by $S,T$, with labels corresponding
+to $d,d',t,\lambda$. Evaluating $t/2,\lambda$ on $[FZ]$ and
+then computing $q$ gives
+\[
+ \begin{aligned}
+ \beta&=4S_{BZ}=p+v-z,&\gamma&=5S_{CZ}=p-h+v+3z,\\
+ q&=\tfrac p2-\tfrac{\beta}4-\tfrac{\gamma}{10}
+       +\tfrac{\sqrt5}{30}(2v+2\beta+\gamma-5p).
+ \end{aligned}
+\]
+By \cite[Theorem~3.11]{RankSeven} the two rows are supported
+on twists of two-power and five-power order respectively. They
+are real, so $B,C$ are self-dual. Their supports intersect only at
+twist one, giving $S_{BC}=(STS)_{BC}=(S^2)_{BC}=0$.
+At $0,Q$ both $\beta,\gamma$ equal one by Galois symmetry.
+Hence $Sm=m$ gives $\beta_B=\gamma_C=3$.
+
+\smallskip\noindent\emph{Second rotation.}
+The vector of second indicators is $(1,1,1,1,1,0,0)$.
+Use the odd multiplicities $19,9$ of $X_1,X_4$ in $X_1^2$ and
+$[X_j^2:X_j]=1$ for $j=2,3$ in \cite[Lemma~3.16]{RankSeven}.
+For $V=ST^2S$ the indicator formula \cite[Theorem~4.1]{NgS}
+gives $V_{B0}=t\cdot\nu_2/8=1/2$. Conjugating $\sqrt5$
+while fixing the two-primary roots sends the vacuum row to
+the $Q$-row, so $V_{BQ}=1/2$. Also $V_{BC}=0$ and $Vm=m$,
+whence $V_{BB}=1/2$. Off the four labels of $m$ we obtain
+\[
+  \sum\beta^2=5,\quad \sum\beta^2\theta=1,\quad
+  \sum\beta^2\theta^2=-3,\quad\sum\beta\gamma=-2
+\]
+by subtracting their contributions to $16(S^2)_{BB}$,
+$16(STS)_{BB}$, $16V_{BB}$ and $20(S^2)_{BC}$.
+Thus $\sum\beta^2(\Re\theta)^2=1$. The last sum forces a common
+label $Y$ of twist one, necessarily unique on this part of
+the $\beta$-support with $\beta_Y^2=1$. All remaining mass lies
+at $\pm i$, two unit squares at each sign by the first moment.
+
+Put $b=Se_B$. Its twist-one projection $(T+T^{-1})b/2$
+is $S$-fixed since $STb=T^{-1}b$ and $S^2Tb=Tb$. Subtract
+four times that projection from $m$. The resulting fixed
+vector $e_C-e_B-\beta_Ye_Y$ has vacuum entry zero. Hence
+$\beta_Y q_Y=-1/20$, so $\beta_Y=-1,\ \gamma_Y=2$.
+The formula for $q$ now determines the first five restrictions.
+
+\smallskip\noindent\emph{The possible restrictions.}
+Outside these five labels $\sum\gamma^2=10$ and
+$\sum\gamma^2\theta=0$ by $S^2,STS$ at $C,C$.
+A zero sum of $5^j$-th roots splits into complete cycles of
+five, by dividing the multiplicity polynomial by
+$\Phi_{5^j}(x)=\sum_{i=0}^4 x^{i5^{j-1}}$.
+There are just two cycles, so every $\gamma^2$ is at most two.
+
+The fusion eigenvalues $\beta/(4q),\gamma/(5q)$ have
+integral norms from $\Q(\sqrt5)$. At $\pm i$ the former norm is
+$45/(45-16(v+\beta)^2)$, forcing $v=1,\ \beta=-1$.
+Elsewhere $\beta=0$. For $\gamma=\pm1$ the latter norm is
+$36/(9-5(2v+\gamma)^2)$, forcing $|2v+\gamma|=1,3$.
+With $h=4v-\gamma\ge0$ this leaves $v=0,1,2$ for $-1$
+and $v=1$ for $+1$. When $\gamma=0$ also, integrality of
+the modular codegree $q^{-2}$ gives $1/q=3\sqrt5/v\in\Z[\phi]$.
+Hence $v=1$ or $3$.
+
+For a unit $a$ modulo the exponent the signed permutation
+$G$ in $\sigma_a(S)=SG$ satisfies $TG=GT^{a^2}$ by the
+diagonal action in \cite[\S2]{RankSeven}. Thus $q$ transforms
+by absolute value and twists by squares of units. The types with $p=\beta=0$
+are stable as a set, since the four induction labels are
+stable and the $B$-row is rational. Thus the two types
+$1/q=15\phi^{\pm2}$ have equal multiplicity $a_0$, and so
+do the two types $5\phi^{\pm1}$, say $c_0$. Denote the
+multiplicities at $3\sqrt5,\sqrt5$ by $u,g$.
+Induction gives $\sum v^2=\sum_j[X_jX_2 X_j^*:X_2]=36$.
+Using also the remaining $\gamma^2$ mass and Verlinde gives
+\[
+ \begin{gathered}
+ a_0+c_0=5,\qquad a_0+5c_0+u+9g=23,\\
+ 125N_{CC}^{C}=\sum\gamma^3/q
+   =D+D'+135+160-45a_0+5c_0=1400-50a_0.
+ \end{gathered}
+\]
+Consequently $(a_0,c_0)=(3,2)$ and $u+9g=10$.
+
+The ten labels in these two pairs of types have twists of
+order dividing five. Higher orders would require a square orbit
+of size at least ten in a set of size six or four. The two
+cycles above give two labels per fifth root. Their signed
+weights $q\gamma$ sum to $-1/5$ at each root. Indeed the full
+sum $\sum q\gamma\theta^n$ is zero at $n=0$ and one at
+$n=1,\dots,4$ by \cite[Lemma~3.4]{RankSeven}. Removing the
+first five rows subtracts one throughout, so use Fourier
+inversion. Among the four weights
+$-1/(15\phi^2),-\phi^2/15,1/(5\phi),-\phi/5$ only the first
+two or last two give the required sum. Galois symmetry exchanges
+inverse nontrivial roots, so the $c_0$ types occupy an inverse
+pair $\xi,\xi^{-1}$ and the $a_0$ types the other three roots.
+
+\smallskip\noindent\emph{The remaining ten twists.}
+Let $H_n$ be the power sum of the $u,g$ twists counted with
+weights $v^2$. Put $P_n=\xi^n+\xi^{-n}$. Summing $vq\theta^n$
+over all types gives, for $5\nmid n$,
+\[
+ \nu_n(X_2)=7/10+2/D'+\cos(n\pi/2)+
+                       4\sqrt5\,P_n/15+H_n/(3\sqrt5).
+\]
+In particular $H_1=-3\sqrt5-2-4P_1$ since $\nu_1(X_2)=0$.
+The bound $|H_1|\le10$ forces $\xi=\zeta^{\pm2}$ and
+$H_1=-\sqrt5$, so $g=0$ (nine equal terms would give modulus
+at least eight). Similarly $H_2=\sqrt5$ and
+$H_3=\sqrt5(3\nu_3(X_2)-5)$. Since $[X_2^2:X_2]=1$, the third
+indicator is a cube root of unity. The bound $|H_3|\le10$
+gives $\nu_3(X_2)=1$.
+
+The ten twists are stable under square powers of units by
+their common $q$. A five-part of order at least $25$ would
+use all ten places and give sum zero, since squares modulo
+$25$ contain all units congruent to one modulo five.
+Group the twists into pairs $\alpha\zeta^{\pm1}$,
+$\beta'\zeta^{\pm2}$ and singles $\delta$, where the coefficients
+have order prime to five. By the Chinese remainder theorem
+a square power can invert the fifth root while fixing the
+coefficient. For the respective coefficient power sums
+$L_n,M_n,J_n$ compare the parts with and without $\sqrt5$,
+which lies outside the prime-to-five cyclotomic field. We obtain
+\[
+ 2J_n=L_n+M_n\quad(n=1,2,3),\qquad
+ (L_1-M_1,L_2-M_2,L_3-M_3)=(-2,-2,4).
+\]
+There are four or five pairs. Five would give
+$L_3=2,M_3=-2$ and $M_1=M_2=1$, so the two or three
+$\beta'$ coefficients would have zero second elementary
+symmetric function. This is impossible since it is their
+product for two and their product times $\overline{M_1}$
+for three. With four pairs equality at the third power makes
+all $\alpha,-\beta'$ cube roots with sum $-2$. Thus these
+are two copies each of $\omega,\bar\omega$. Squaring gives
+$L_2+M_2=-2$, whence $M_2=0$. Each possible $(\beta')^2$
+has real part $-1/2$, so there are no such pairs. The two
+singles sum to $-1$, proving the table.
+\end{proof}
+
+ 
+\subsection{Rank seven in the Morita class}
+
+\begin{theorem}\label{thm:r23-hecke-class}
+Let $\mathcal M$ be an indecomposable finite semisimple module
+category over $\mathcal H=\mathcal C_0(A_3)$. Its dual has rank seven
+if and only if $\mathcal M$ has rank two or ten. At two
+the dual has the exceptional noncommutative ring. At ten
+it has the commutative ring of
+\eqref{eq:r23-four-products}. Both ranks occur.
+\end{theorem}
+
+\begin{proof}
+The dual is pseudo-unitary by Morita invariance, since the
+two centers are braided equivalent, and the global and Perron
+dimensions of a center are the squares of the corresponding
+dimensions \cite[Theorems~7.16.6, 8.12.3 and Proposition~9.3.4]{EGNO}.
+The center equivalence preserves the positive
+spherical structures by uniqueness. By
+Theorem~\ref{thm:r23-hecke-bridge} and
+Lemma~\ref{lem:exceptional-restriction} the common center has
+precisely seven twist-one labels. In order $0,Q,B,C,Y,a,A$
+their vacuum entries are
+\[
+          1/D,\quad 1/D',\quad 1/4,\quad 1/5,\quad 1/20,
+          \quad 1/(15\phi^2),\quad \phi^2/15 ,
+\]
+where $D=540+240\sqrt5$ and $D'$ is its quadratic conjugate.
+Each canonical induction vector is fixed by $S,T$
+\cite[Proposition~2.8 and Theorem~2.5]{Ostrik}.
+Galois symmetry permutes these seven positions with positive
+signs since the dimensions and their conjugates are positive.
+By connectedness each vector has the form $(1,1,b,c,y,h,h)$.
+The vacuum equation and the $B$-row
+$(1,1,3,0,-1,0,0)/4$ give
+\[
+                   5b+4c+y+4h=14,\qquad b+y=2 .
+\]
+Thus $b+c+h=3$. The squared norm equals the rank of the
+category by adjunction. For $\mathcal H$ this determines
+$(b,c,y,h)=(0,0,2,3)$.
+
+The inner product of the two vectors equals the rank of
+$\mathcal M$. To see this, view $\mathcal M$ as a left
+module over its dual $\mathcal D$ with ordinary composition.
+In the reversed-composition convention of
+\cite[\S3.7]{ShimizuEnd} the dual of this action is
+$\mathcal H$ by \cite[Theorem~7.12.11]{EGNO}.
+Transport the unit induction from $\mathcal H$ to
+$\mathcal Z(\mathcal D)$ and forget to $\mathcal D$.
+By \cite[Corollary~3.15]{ShimizuEnd} this gives the sum
+of the internal endomorphism objects of the module simples.
+Its unit multiplicity counts these simples and equals the
+inner product by adjunction. Writing $m=\operatorname{rk}\mathcal M$
+and $r$ for the rank of the dual we get
+\[
+                 m=2+2y+6h,\qquad r=2+b^2+c^2+y^2+2h^2 .
+\]
+For reference the numerical possibilities are
+\[
+\begin{array}{c|rrrrrrrrr}
+ m&2&4&6&8&10&12&16&18&24\\
+ r&7&8&15&8&7&12&12&15&24\\
+ b&2&1&0&2&1&0&1&0&0\\
+ h&0&0&0&1&1&1&2&2&3
+\end{array}
+\]
+This is a necessary list. The two constructions above prove
+existence in the columns with $r=7$.
+
+At two, the entry $b=2$ gives a two-dimensional irreducible
+representation by \cite[Theorems~2.5 and 2.13]{Ostrik}.
+The table follows from \cite[Theorem~11.1]{RankSeven}. At ten all
+seven entries are one. Thus the ring is commutative with
+the seven distinct codegrees reciprocal to the displayed
+vacuum entries. The fixed-codegree calculation in the proof of
+Lemma~\ref{thm:r23-five-twenty-unique} gives the table
+\eqref{eq:r23-four-products}.
+\end{proof}
+
+
+\section{The exceptional ring and the even categories}
+
+\subsection{The low indicators}
+We need four indicators from
+Lemma~\ref{lem:exceptional-restriction}. For each central label $Z$
+write $q_Z=\dim Z/D$ and let $v_Z$ be the multiplicity of
+$X_2$ in its restriction. It is also the multiplicity of $X_3$.
+Then \cite{NgS} gives
+\[
+ \nu_n(X_2)=\nu_n(X_3)=\sum_Z v_Z q_Z\theta_Z^n
+ =\begin{cases}
+   1& n=2,3,4,\\
+   1+\phi&n=5 .
+  \end{cases}
+\]
+For reproducibility the complete sum is in
+\path{perfect_frame_certificate/branch_rigidity.py}.
+\subsection{A four-point rotation and the resulting module category}
+\begin{theorem}\label{thm:perfectmorita}
+In a positive spherical categorification of the exceptional table, each of
+$1\oplus X_2$ and $1\oplus X_3$ has a unique connected separable algebra
+structure up to isomorphism. Their module categories are equivalent. This
+module category has seven simple objects, and its dual fusion category
+has the same exceptional based ring. The two induction matrices for
+$A=1\oplus X_2$ are specified below. Thus the two sides of the Morita
+equivalence and its incidence data are prescribed at index $\phi^4$.
+\end{theorem}
+\begin{proof}
+Put $X=X_2$ or $X_3$, and $d=\dim X=1+3\phi$. Then
+$X^2=1+X+X_1$. The indicator formula in
+the preceding subsection, applied with $n=2,3,4$,
+gives $\nu_2(X)=\nu_3(X)=\nu_4(X)=1$. Choose a symmetric
+self-duality and a cyclic trivalent form. Its two rotations
+$u:X^2\to X$ and $u^\vee:X\to X^2$ may be normalized to give
+$uu^\vee=1_X$: their composite is nonzero by simplicity and
+multiplicity one. Write $p=u^\vee u$ and $p_0$ for the projection
+onto $1$ in $X^2$.
+
+Identify the four-point space with $\operatorname{End}(X^2)$ and let
+$R$ be quarter rotation. A half turn sends each of its three primitive
+idempotents to itself by self-duality of $1,X,X_1$, hence $R^2=1$.
+Since $\operatorname{Tr}(R)=\nu_4(X)=1$ on a three-dimensional
+space, the image of $1-R$ is one-dimensional. In this space both
+$(1-R)(d p_0)=d p_0-1$ and $(1-R)p$ are nonzero.
+Indeed planar closure gives
+$\operatorname{tr}((Rp)p_0)=\operatorname{tr}(p R^{-1}p_0)
+=\operatorname{tr}(p)/d=1$ whereas $pp_0=0$.
+In particular
+\[
+ (1-R)p=-\frac{1}{d-1}(d p_0-1).
+\]
+To multiply on $1\oplus X$, use the unit on both sides and on
+$X^2$ use $b\operatorname{ev}:X^2\to1$ and $c u:X^2\to X$.
+The scalar component of associativity on $X^3$ is cyclicity.
+After bending its output, the $X$ component is the sum of
+$b(1-R)(d p_0)$ and $c^2(1-R)p$ (a simultaneous reversal of the
+two parenthesizations reverses both signs). Hence $c\ne0$ and
+$b=c^2/(d-1)$ give an associative multiplication.
+The unit projection gives a nondegenerate symmetric invariant pairing
+because $b\ne0$. Use its inverse to define the Frobenius coproduct
+$\Delta$. The composite $m\Delta$ is scalar since it is left linear and
+$\operatorname{Hom}(1,A)=\mathbb C$. Closing the inverse pairing
+against the pairing gives $1+d$ for this scalar, with counit normalized
+on the unit. Since $1+d\ne0$, the algebra is separable. Conversely, a
+connected separable algebra of this form must have $b\ne0$. If $b=0$,
+associativity forces $c=0$, and $X$ is a square-zero right ideal.
+The quotient right module $A\to1$ then has no right-linear section
+(the only possible underlying section is the unit). This contradicts
+semisimplicity. The remaining choices of $c$ are identified by rescaling
+$X$. This proves existence and uniqueness.
+
+For the left module category of $A=1\oplus X_2$, let $P$ record the
+simple summands of $A\otimes X_i$ by rows. Write $W$ for the
+corresponding free bimodule matrix for $A\otimes X_i\otimes A$.
+If $L,R$ are left and right multiplication by $X_2$ on the based
+lattice, adjunction gives
+$PP^{\mathsf t}=1+L$, whose $(i,j)$ entry is $\delta_{ij}+[X_2X_i:X_j]$.
+Likewise $WW^{\mathsf t}=(1+L)(1+R)$. Every column of both matrices
+occurs by dominance of the free functors. To specify the matrices
+compactly, list each row of $P$ as the support of a $0,1$ vector
+with coordinates numbered from zero:
+\[
+ (0),\ (1,2,4,5,6),\ (0,1),\ (2),\ (4,5),\ (4),\ (2,3).
+\]
+Write $W=PQ^{\mathsf t}$. The rows of $Q$ are
+\[
+ (0),\ (0,1),\ (1,2,4,5,6),\ (2,4),\ (4),\ (3,5),\ (5).
+\]
+Here $Q$ records each simple bimodule after forgetting its right action,
+as follows by adjunction. These displayed factors are forced up to
+permuting the columns: at any row of squared norm one the unique
+column through that row is read off from the Gram matrix. Subtract
+its outer product and repeat. For $P$ one may pick the least row of
+norm one each time; for $W$ first subtract the column of the regular
+bimodule, $(1,0,1,0,0,0,0)^{\mathsf t}$, and do the same.
+Both residual matrices vanish after seven columns and both $P,Q$
+are unimodular. See \texttt{check\_incidence} in
+\path{perfect_frame_certificate/connection57.py}.
+
+Let $M_0=A$ and $M_3$ denote the two module objects numbered $0,3$
+in $P$. The right action on the module lattice is obtained by
+conjugating each right multiplication matrix on the regular lattice
+by $P$. At $M_3$ its diagonal entries are
+$(1,0,0,1,0,0,0)$. Thus $\underline{\operatorname{End}}(M_3)$
+has underlying object $1\oplus X_3$. Since $M_3$ generates,
+this algebra gives the same semisimple module category by
+\cite[Theorem~7.10.1]{EGNO} applied with reversed tensor product.
+This rules out the square-zero case (also for left modules),
+leaving the unique separable multiplication above.
+Finally evaluation of the left action
+of the dual category at $M_0$ has matrix $Q$, while evaluation of the
+original action there has matrix $P$. Both are invertible. The dual
+algebra over $\mathbb Q$ therefore identifies with the full commutant
+of the regular rank-seven algebra, hence is noncommutative. Its global
+FP dimension is $D$ by Morita invariance, so
+\cite[Theorem~11.1]{RankSeven} determines its based ring.
+\end{proof}
+
+For the unitary model of Theorem~\ref{thm:r23-hecke-bridge},
+the connected algebra just constructed has a nondegenerate
+invariant pairing. Thus it is equivalent to a standard
+$Q$-system by \cite[Theorem~3.2]{CGGH}. Realize the category
+as a full subcategory of endomorphisms of a type $\mathrm{III}_1$
+factor \cite[\S2.1]{Bischoff} and apply the $Q$-system
+correspondence \cite[\S1]{CGGH} to obtain an irreducible
+inclusion of index $\dim A=\phi^4$. Its even parts are the
+full original and bimodule categories. Indeed both incidence
+graphs $P,Q$ are connected, so iterating induction and
+restriction from the respective units reaches every vertex.
+In particular the inclusion has finite depth.
+\subsection{An exact connection on the principal graphs}
+\begin{proposition}\label{prop:r8-principal-connection}
+The two incidence matrices $P,Q$ above admit a biunitary connection.
+For one choice of connection the $5\times5$ branch matrix $U$, in
+a gauge with real first row and column, satisfies
+$(UU^{\mathsf t})^5=1$ and $\operatorname{Tr}(UU^{\mathsf t})=2+\phi$.
+All crossing maps and their inverses have entries in $\Q(\phi,i)$
+after rescaling edge bases.
+\end{proposition}
+\begin{proof}
+Number the vertices on the two even sides by $x,y$ and on the two
+odd sides by $m,n$, keeping the row and column indices of $P,Q$.
+A face $(x,m,y,n)$ is allowed when
+$P_{xm}Q_{ym}P_{x^*n}Q_{y^*n}=1$. There are $57$ faces.
+On the negative side the vertex for this convention is
+indexed by $y^*$. The odd labels match by duality
+$m_j\leftrightarrow\bar m_j$.
+Let $d_x,e_y$ be the simple dimensions on the even sides and let
+$z_m$ be the odd weights. In these indices
+\[
+ \begin{aligned}
+ d&=(1,8+12\phi,1+3\phi,1+3\phi,3+6\phi,2+3\phi,2+3\phi),\\
+ e&=(d_0,d_2,d_1,d_4,d_5,d_6,d_3),\qquad
+ Pz=(1+\phi)d,\quad Qz=(1+\phi)e .
+ \end{aligned}
+\]
+Put $L=d_xe_y$ and $R=z_mz_n$ on each face. For fixed $x,y$, let a
+matrix have rows $m$ and columns $n$. For fixed $m,n$, use rows $x$
+and columns $y$. Solve the linear equations prescribing each row
+and column sum of a face weight $h$ as $L$ for the first matrices
+and $R$ for the second. Rational row reduction has rank 57 and gives
+a unique solution, positive in the distinguished embedding.
+Thus $h/L$ and $h/R$ give the two required squared moduli.
+
+There is one $5\times5$ block, at $(x,y)=(1,2)$, in the odd-vertex
+order $(1,2,4,5,6)$. Write $p_{ij}$ for $h/L$ there,
+$a=(-5+3\phi)/4$, and let $r_0=a$, $r_j=\sqrt{p_{0j}}$ for $j>0$.
+Then $a^2=p_{00}$. Define $U_{ij}=r_i r_j W_{ij}/a$ by
+\[
+ W=\begin{pmatrix}
+ 1&1&1&1&1\\
+ 1&A&B&C&H\\
+ 1&B&J&\bar B&C\\
+ 1&C&\bar B&\bar A&\bar H\\
+ 1&H&C&\bar H&C
+ \end{pmatrix},\qquad
+ \begin{array}{rl}
+ 15 A={}&7-4\phi+i(36-22\phi),\\
+ 15 B={}&29-18\phi+i(22-14\phi),\\
+ 15 C={}&15-10\phi,\\
+ 15 H={}&14-8\phi+i(7-4\phi),\\
+ J={}&13-8\phi .
+ \end{array}
+\]
+Each squared modulus equals $p_{ij}$. The symmetric $U$ is similar
+to $M=W\operatorname{diag}(p_{0j}/a)$. Multiplication gives
+$M^{10}=1$ and $\operatorname{Tr}(M^2)=2+\phi$. Both checks take
+place in $\Q(\phi,i)$.
+
+Here is a reproduction of the full connection. Set $Z=W$ on the
+branch block. Of the remaining blocks twelve have size two, and all
+others have size one. For each size-two block write $h_{ij}$, $Z_{ij}$
+locally. Orthogonality requires
+\[
+ Z_{11}Z_{22}/(Z_{12}Z_{21})=-h_{11}/h_{12} .
+\]
+The twelve exponent rows on faces outside the branch block have an
+integral right inverse, obtained from their first pivot columns by
+ordinary elimination. Set the free entries to one and solve on the
+pivot columns by applying this inverse multiplicatively.
+An ordered face compares the paths through its second and fourth
+vertices. In the order
+\[
+ (x,m,y,n),\quad(y,n,x,m),\quad(m,x,n,y),\quad(n,y,m,x)
+\]
+take amplitudes $Z,LZ/R,h/(LZ),h/(LZ)$ respectively. For each oriented entry its inverse crossing coefficient
+at transposed indices is its prescribed squared modulus divided by
+the entry. Multiplication in both orders gives the identity on
+every block.
+
+To see explicitly why the rational rescaling recovers a unitary gauge,
+take the logarithms of the ratios between the desired horizontal
+moduli and $|Z|$. They annihilate the twelve size-two exponent rows
+and the sixteen independent rectangular ratios in the branch block.
+These 28 rows are independent. The incidence map sending edge log
+rescalings to oriented face sums has rank 29 and its image lies in
+their common kernel: each edge contribution cancels in every
+rectangle. The dimensions agree, so the required positive rescalings
+exist. For completeness these rescalings work in all four orientations.
+Start with the physical horizontal entry of modulus $\sqrt{h/L}$
+and phase $Z/|Z|$, its identical half-turn, and its conjugate phase
+with modulus $\sqrt{h/R}$ at the odd starts.
+On the branch, row signs $(-1,1,1,1,1)$ and column signs
+$(1,-1,-1,-1,-1)$ give the displayed $U$. Each is an edge
+sign at the initial even vertex. Choose primary directed
+edge rescalings with product ratio $g=|Z|/\sqrt{h/L}$ and initially
+rescale the reversed edges by the reciprocal factors. The ratios on
+the four entries, in order $x,y,m,n$, are then $g,g,g^{-1},g^{-1}$.
+On the reverse directions $m\to x$, $y\to n$, $y\to m$, $n\to x$,
+multiply the edge rescalings additionally by
+$\sqrt{z_m/d_x}$, $\sqrt{e_y/z_n}$,
+$\sqrt{z_m/e_y}$, $\sqrt{d_x/z_n}$ respectively.
+Each face then acquires the further factors
+$1,L/R,\sqrt{R/L},\sqrt{R/L}$. The resulting entries are exactly
+the four rational-gauge amplitudes above. The size-two identities and the branch calculation give
+unitarity in both directions. All row reductions, moduli, and matrix
+products above are checked in \path{perfect_frame_certificate/connection57.py}.
+\end{proof}
+\subsection{Rigidity of the exceptional category}
+\label{sec:r23-exceptional-rigidity}
+
+We compare every positive spherical realization with the
+rank-two dual. The comparison has to work before a positive
+definite inner product on morphism spaces is known.
+
+\begin{theorem}\label{thm:r23-exceptional-rigidity}
+Up to complex-linear tensor equivalence, the exceptional
+noncommutative based ring has a unique pseudo-unitary
+categorification. It is unitarizable. Both even parts of the
+exceptional subfactor are tensor equivalent
+to the rank-two dual in Theorem~\ref{thm:r23-hecke-bridge}.
+In particular they are categorically Morita equivalent to
+the Fibonacci Hecke category of type $A_3$. There are exactly
+two complex categorifications of the exceptional ring up to
+tensor equivalence, interchanged by Galois conjugation.
+\end{theorem}
+
+We first specify the connection formalism used in the proof.
+For any positive spherical realization take $A=1+X_2$ of
+Theorem~\ref{thm:perfectmorita}. Normalize its symmetric
+Frobenius structure so that both the counit on the unit
+and the scalar of multiplication after comultiplication
+are $\phi^2$. Indeed in the proof of that theorem these are
+$1,\phi^4$, so multiply the counit by $\phi^2$ and divide
+the coproduct by $\phi^2$. The algebra is connected. After pivotal strictification
+\cite[Theorem~2.2]{NgStrict},
+by \cite[Proposition~5.1 and Theorem~5.12]{MugerFrob} we
+have a semisimple spherical bicategory with simple identities
+and a simple arrow $J$ with $\bar J J=A$. We compose in
+reading order. The two even sides, the odd sides, and the
+actions by $J,\bar J$ have the incidence data $P,Q$ of
+Theorem~\ref{thm:perfectmorita}, with $J=m_0$. The dimensions
+are $d,e,z$ of Proposition~\ref{prop:r8-principal-connection}.
+Indeed $\dim J=\phi^2$ and $P,Q$ are invertible, so the
+dimension equations determine all of them. The dualities
+on the second even side follow from the dimensions and the
+exceptional table. The same construction can start at $X_3$,
+since $(2\,3)(5\,6)$ preserves the multiplication table.
+
+
+\begin{lemma}\label{lem:r23-algebraic-connection}
+Choose splitting bases on the edges of the four-partite graph.
+In a block with fixed $x,y$ write $U_{mn}$ for the crossing
+between the paths through $m$ and $\bar n$. Then
+\[
+       U_{mn}(U^{-1})_{nm}=h(x,m,y,n)/(d_xe_y)
+\]
+for the same face weights $h$ as in
+Proposition~\ref{prop:r8-principal-connection}. In particular
+none of the entries is zero. The gauge class of the five-by-five
+block determines the even tensor categories.
+\end{lemma}
+\begin{proof}
+An edge of multiplicity one is given by a projection onto
+a simple and a section with composite the identity there.
+Use one such choice for each forward edge in the two paths
+\[
+  x\ \xrightarrow{J\cdot}\ m\ \xrightarrow{\cdot\bar J}\ y,
+  \qquad
+  x\ \xrightarrow{\cdot\bar J}\ \bar n\
+       \xrightarrow{J\cdot}\ y .
+\]
+Define $U_{mn}$ by projecting via the first path after
+including via the second, in the object $Jx\bar J$.
+The opposite composite gives $(U^{-1})_{nm}$.
+For a reverse edge from $v$ back to $u$ take the mates
+of the section and projection, both multiplied by
+$\sqrt{\dim u/\dim v}$. They again split the identity,
+since the unscaled composite is the partial trace of the
+projection onto $v$ and has trace $\dim v$.
+
+For fixed $m,\bar n$ the crossing with paths via $x,y$
+has entries
+\[
+      \sqrt{d_xe_y/(z_m z_n)}\,(U^{-1})_{nm}
+\]
+and its inverse has entries with the same factor times
+$U_{mn}$. To see the factor, close the composite at $\bar n$
+and bend the two reverse edges back. Sphericity gives the
+original closed composite at $y$, multiplied by the two
+edge factors $\sqrt{d_x/z_m}$ and $\sqrt{z_n/e_y}$.
+Dividing by $z_n$ gives the stated formula. At the other
+odd start the same calculation interchanges the two odd
+vertices. At $y$ all four reverse factors multiply to
+$d_x/e_y$, canceled by the quotient of closure dimensions,
+so the entry through $\bar n$ against $m$ is $U_{mn}$.
+Thus $h=d_x e_y U_{mn}(U^{-1})_{nm}$ has both sets of
+prescribed line sums. The unique solution of the linear
+system in Proposition~\ref{prop:r8-principal-connection}
+applies over $\C$.
+
+Each two-by-two block has prescribed rectangular ratio
+$U_{11}U_{22}/(U_{12}U_{21})=-h_{11}/h_{12}$ in local
+coordinates. For fixed $m,n$ the odd-start entries are
+$h/(\sqrt{LR}\,U_{mn})$ with $L=d_xe_y$, $R=z_mz_n$.
+Hence the entrywise quotients for two solutions invert
+the corresponding even-start quotients. For connections with the same branch all twelve ratios
+of the quotient are therefore one,
+as well as the sixteen branch ratios. These conditions
+characterize edge gauges over $\C^\times$. Indeed the
+twelve exponent rows have a unimodular minor outside the
+branch, by the integral inverse in
+Proposition~\ref{prop:r8-principal-connection}. The other
+sixteen have an identity minor inside the branch. Thus the
+kernel on the $57$-dimensional torus is connected and has
+dimension $29$. It contains the edge-gauge torus, which
+has dimension $29$ by the same proposition. This proves
+equality.
+
+Finally the connection determines the tensor category.
+On the direct sum of the four semisimple hom categories
+use the functor $R$ of right multiplication by $J+\bar J$.
+Left multiplication by a composable word commutes with $R$,
+with the commutation maps the successive crossings. As in
+Section~\ref{sec:r23-hecke-module} take the category of pairs,
+now allowing arbitrary invertible commutation maps and using
+ordinary functional composition for the left actions. The
+left multiplication functor into this category is fully
+faithful. Indeed a transformation compatible with $R$ is
+determined at each identity arrow. Its value on every
+composable right word is obtained by tensoring that component
+with the word, and naturality determines it on every summand.
+Here the alternating words reach all vertices by connectedness,
+and their source determines the first letter. Conversely every
+map of left factors induces such a transformation. Sums and
+summands of the two generating left actions therefore recover
+the bicategory, in particular the two even categories.
+A change of edge bases gives natural isomorphisms of $R$
+and of the two left generators. Transporting commutation
+maps along the first identifies the categories of pairs,
+and the others identify their generating objects.
+\end{proof}
+
+
+\begin{lemma}\label{lem:r23-branch-spectrum}
+Order the branch paths by $1,2,4,5,6$, on the second side
+using duals of those on the first. Put
+$a=(-5+3\phi)/4$ and write $p_{ij}=h_{ij}/(d_1e_2)$,
+numbering the positions here from zero. There is a gauge
+in which the five-by-five block $U$ is symmetric and has
+first row and column
+\[
+            (a,\sqrt{1-a^2}\,f),\qquad
+            f_i=\sqrt{p_{0i}/(1-a^2)}\quad(1\le i\le4).
+\]
+It acts by reflection on $\langle e_0,(0,f)\rangle$
+and has eigenvalues $1,\zeta^2,\zeta^{-2}$ on its
+orthogonal complement, where $\zeta=\exp(2\pi i/5)$.
+All orthogonality in this calculation is bilinear.
+\end{lemma}
+
+\begin{proof}
+We give an algebraic version of the diagrammatic gauge of
+\cite[\S5.2]{IJMS}. Write $[1]=1$, $[2]=\phi^2$ and
+$[j+1]=\phi^2[j]-[j-1]$. In each shading use the endomorphism
+algebra of the alternating word, with pairing
+$(u,v)=\operatorname{tr}(uv)$ from spherical closure.
+Write $E_\pm$ for these algebras at length five, the plus word
+starting with $J$. One-click rotation $r$ changes shading.
+The two directions $E_-\to E_+$ and $E_+\to E_-$ of the same
+rotation are transpose for these pairings. Indeed on the sphere
+the two boxes in $\operatorname{tr}(uv)$ have boundary points
+paired in reverse cyclic order, so
+$\operatorname{tr}((ru)v)=\operatorname{tr}(u(rv))$.
+In particular $r$ preserves the orthogonal complement of
+Temperley--Lieb, since it preserves Temperley--Lieb itself.
+
+The Temperley--Lieb diagrams are independent by their closure
+pairing at loop parameter $\phi^2>2$ (all the Jones--Wenzl
+traces $[j+1]$ are positive). They span through depth four
+by the path dimensions. The depth-four simples $x=x_1,y=y_2$
+are the Jones--Wenzl summands in their respective shadings.
+At depth five each $E_\pm$ has dimension $45$, with
+Temperley--Lieb dimension $42$. Write $P_i^\pm$ for the four
+central primitive idempotents at the new vertices, in dual
+orders. Each has a single path. Its trace $z_i^\circ$ is the
+corresponding odd dimension, the same in both shadings.
+Every nonidentity Temperley--Lieb diagram factors through length
+three, so annihilates these idempotents. Their trace-zero
+combinations thus give the entire three-dimensional orthogonal
+complement. Their sum is the Jones--Wenzl idempotent $f_5$.
+Indeed $f_5$ acts as the identity there and its trace $[6]$
+equals $\sum_i z_i^\circ$ by the dimension recursion. All
+simple dimensions are positive.
+
+Bending the left or right outer string gives the identifications
+\[
+ \Hom(\bar J y,x\bar J)
+ \ \simeq\ \Hom(y,Jx\bar J)
+ \ \simeq\ \Hom(yJ,Jx).
+\]
+The outside spaces are corners in $E_-$ and $E_+$ respectively,
+using the depth-four projections. The map from left to right
+is one click. More explicitly, it puts a $J\bar J$ cup on
+the left and a $\bar J J$ cap on the right. The two path
+bases of the middle space give the bases through $\bar n$
+on the left and $m$ on the right, so its matrix is $U$
+in suitable edge bases. Each forward line in the corner
+is spanned by $P_i^\pm$, since that summand has multiplicity
+one in the whole word. Rescale the paths independently to
+use $P_i^\pm/\sqrt{z_i^\circ}$. The back line is in a
+different simple block and hence is orthogonal to the
+three-dimensional complement. It lies in Temperley--Lieb
+by nondegeneracy.
+
+Put $f_i=\sqrt{z_i^\circ/[6]}$. The forward sum with coordinates
+$f$ is $f_5/\sqrt{[6]}$. Thus $U$ is block diagonal for the
+plane spanned by the back coordinate and $(0,f)$ and its
+bilinear orthogonal complement. In the latter the coordinate
+pairing is the ordinary dot product. Five clicks send a
+projection to its dual, hence act as the identity in the
+chosen coordinates on this complement. Commuting five clicks
+with one click makes the two one-click matrices there equal.
+They are transpose, so this block is symmetric and its fifth
+power is the identity.
+
+It remains to normalize the plane. Its lower right entry is
+the coefficient of the identity diagram in $r(f_5)$, since
+$f_5$ kills every other diagram. This coefficient is $1/[5]=-a$.
+Indeed in $f_j$ the coefficient of the inverse rotation of
+the identity is $(-1)^{j-1}/[j]$. For $j>1$ this diagram
+has one top cup and one bottom cap at opposite ends.
+In the recursion
+\[
+ f_j=F-\frac{[j-1]}{[j]}F e_{j-1}F,\qquad F=f_{j-1}\otimes 1,
+\]
+take $e_{j-1}$ to be the unnormalized cup-cap. With the
+bottom cap at the right, the bottom $F$ must contribute
+the identity, since another cap among the first $j-1$
+positions cannot occur. The top $F$ must then contribute
+the corresponding diagram on $j-1$ strings tensored with
+the identity, with no loop. Reflection handles the other
+direction, proving the recursion from coefficient one at $j=1$.
+
+Both off-diagonal entries on the plane are nonzero by
+Lemma~\ref{lem:r23-algebraic-connection}. Rescale the source
+and target back lines to make both $\sqrt{1-a^2}$. For the
+upper left entry $u$ we have
+$au/(au+1-a^2)=U_{00}(U^{-1})_{00}=a^2$, so $u=a$. This gives the reflection in the statement
+and $p_{0i}=(1-a^2)f_i^2$.
+
+Finally the trace of two clicks on $E_-$ is $\nu_5(A)$.
+Bending the input identifies the space with $\Hom(1,A^5)$
+and two clicks rotate one factor (the inverse convention
+has conjugate trace). Lemma~\ref{lem:exceptional-restriction} gives
+$\nu_5(X_2)=1+\phi$, so $\nu_5(A)=2+\phi$.
+On Temperley--Lieb the trace is two. Every noncrossing
+matching has an adjacent pair, whose five translates force
+one of the two adjacent matchings. Thus on the complement
+the trace of two clicks is $\phi=1+\zeta+\zeta^{-1}$.
+The three fifth roots in this trace are determined by the
+fifth cyclotomic polynomial and their total multiplicity.
+Taking their square roots among fifth roots proves the claim.
+\end{proof}
+
+
+\begin{lemma}\label{lem:r23-branch-unique}
+The matrix of Lemma~\ref{lem:r23-branch-spectrum} is the
+matrix of Proposition~\ref{prop:r8-principal-connection}
+or its complex conjugate.
+\end{lemma}
+\begin{proof}
+Set $b=-\phi/2$, $s^2=1-b^2$. Take the forward four-by-four
+blocks $A,B$ of $(U+U^{-1})/2$ and $(U-U^{-1})/(2i)$,
+respectively. The letter $A$ in this calculation denotes
+a matrix. On the three-dimensional complement the simple
+$1$-eigenline of $U$ admits a unit vector $(0,v)$, since
+the eigenspaces of a diagonalizable symmetric matrix with
+distinct eigenvalues are orthogonal and nondegenerate.
+We have $v^{\mathsf t}f=0$ and
+\[
+ A=bI+(-a-b)ff^{\mathsf t}+(1-b)vv^{\mathsf t},\qquad
+ Bf=Bv=0,\qquad B^2=s^2 P,\quad
+ P=I-ff^{\mathsf t}-vv^{\mathsf t}.
+\]
+On the plane of $P$, $B$ has eigenvalues $s,-s$. Taking
+two-by-two principal minors therefore gives
+\[
+ B_{ii}B_{jj}-B_{ij}^2
+       =-s^2(P_{ii}P_{jj}-P_{ij}^2).
+\]
+Indeed the second exterior power on that plane is scalar
+$-s^2$, and it vanishes on the complementary wedges.
+By Lemma~\ref{lem:r23-algebraic-connection} and symmetry,
+$p_{ij}=A_{ij}^2+B_{ij}^2$. Hence the matrix
+\[
+        C_{ij}=p_{ij}-A_{ij}^2-s^2(P_{ii}P_{jj}-P_{ij}^2)
+                         =B_{ii}B_{jj}
+\]
+has rank at most one.
+
+We give a small linear certificate for determining $vv^{\mathsf t}$.
+Write $F_i=f_i^2$, $X_i=v_i/f_i$ and
+\[
+ X_1=x+t,\qquad X_2=y,\qquad X_3=x-t,\qquad
+ X_4=-\sum_{j=1}^3F_j X_j/F_4 .
+\]
+Since $F_1=F_3$, the last expression is independent of $t$.
+Set $t^2=H(x,y)$ using $\sum F_jX_j^2=1$. All coefficients
+belong to $\Q(\sqrt5)$. Explicitly, with
+$M_{ij}=-a-b+(1-b)X_iX_j$, one has
+\begin{align*}
+ C_{ii}&=p_{ii}-(b+F_iM_{ii})^2,\\
+ C_{ij}&=p_{ij}-F_iF_jM_{ij}^2\\
+       &\hspace{3mm}-s^2\big(1-F_i(1+X_i^2)-F_j(1+X_j^2)
+                               +F_iF_j(X_i-X_j)^2\big),\qquad i\ne j .
+\end{align*}
+Take the nine two-by-two minors on the first three indices,
+with row and column pairs each in order $12,13,23$, row pair
+first. Each has degree at most six, since the degree-four
+part of $C$ has rank one and there are no odd degrees.
+Reduce each minor to $L+tK$ with $t^2=H$.
+
+The values $p_{ij}$ are invariant under simultaneous
+interchange of the first and third forward indices, by the
+displayed branch of Proposition~\ref{prop:r8-principal-connection}.
+Hence $t\mapsto-t$ acts by that interchange on $C$. Thus both $L$ and $HK$ vanish
+at a solution, including when $t=0$. Use the following rows
+for each minor in the given order.
+\[
+    x^j y^{d-j} L\quad(d=0,2,4),\qquad
+    x^j y^{d-j} HK\quad(d=1,3),\qquad 0\le j\le d .
+\]
+These rows are combinations of the $36$ monomials of even
+total degree at most ten. They have rank at least $35$.
+To check this, reduce $\sqrt5$ to $45$ modulo $101$. Take
+the $35$ triples in the box $0\le x\le6$, $0\le y\le10$,
+$0\le t\le50$ satisfying $t^2=H(x,y)$ modulo $101$, in
+lexicographic order. Evaluation of the rows numbered
+$0,\dots,33,68$ on them gives determinant $85$ modulo $101$.
+Here $L$ is the mean of the two evaluations of the minor
+at $\pm t$, and $HK$ is $t$ times their half-difference.
+This proves independence over the number field. The monomial
+values at any solution, including the constant $1$, lie on
+a single line.
+
+For the matching vector put $r=\sqrt5$ and take
+\[
+            x^2=(5+r)/10,\qquad y=(4-2r)x,\qquad t=0 .
+\]
+Substitution gives $H=0$ and all minors zero.
+Thus these are the forced values of $x^2,xy,y^2,t^2$,
+which determine $vv^{\mathsf t}$. For reproduction,
+\path{perfect_frame_certificate/branch_rigidity.py}
+checks the fifth indicator, this vector, and the rank bound.
+
+
+This $A$ is the real part of the forward block in
+Proposition~\ref{prop:r8-principal-connection}. The squares
+$p_{ij}-A_{ij}^2$ are nonzero exactly at
+$11,33,12,23,14,34$ and their transposes. Once $B_{11}$
+is chosen, $B_{33}=-B_{11}$ by trace. The first row
+of $Bf=Bv=0$ determines $B_{12},B_{14}$ because
+$X_2\ne X_4$. Rows two and four of $Bf=0$ then determine
+$B_{23},B_{34}$. There are only the two opposite choices,
+both supplied by the displayed connection and its conjugate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r23-exceptional-rigidity}]
+By the three lemmas every positive spherical categorification
+has the branch, hence the tensor category, of the first
+rank-two dual of Theorem~\ref{thm:r23-hecke-bridge} up to
+conjugation. Lemma~\ref{lem:r23-hecke-conjugation} removes
+this ambiguity. This gives uniqueness and unitarizability.
+Both even parts have the exceptional table by
+Theorem~\ref{thm:perfectmorita}, so both realize that category.
+The same holds for any subfactor with these two based rings.
+
+Every categorification has a pseudo-unitary Galois conjugate
+\cite[Theorem~11.1]{RankSeven}. Automorphisms fixing $\sqrt5$
+preserve the positive character and hence this equivalence
+class. The other coset changes the intrinsic dimension from
+$540+240\sqrt5$ to $540-240\sqrt5$, giving exactly one
+further class.
+\end{proof}
+
+
+\noindent
+Run \texttt{python3 replay.py} for the seven exact checks
+(standard library). In \path{realized_rings.json},
+$\texttt{N}[i][j][k]=[X_i X_j:X_k]$ for both rings.
+
+\section*{Acknowledgments}
+The National Natural Science Foundation of China supported this work (Grant~12471031).
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{Bischoff} M.~Bischoff, Generalized orbifold construction for conformal nets, \href{https://arxiv.org/abs/1608.00253}{arXiv:1608.00253}.
+\bibitem{CGGH} S.~Carpi, T.~Gaudio, L.~Giorgetti and R.~Hillier, Haploid algebras in $C^*$-tensor categories and the Schellekens list, \emph{Comm. Math. Phys.} 402 (2023), 169--212, \href{https://arxiv.org/abs/2211.12790}{arXiv:2211.12790}.
+\bibitem{CFHPS} Q.~Chen, G.~Ferrer, B.~Hungar, D.~Penneys and S.~Sanford, Manifestly unitary higher Hilbert spaces, \href{https://arxiv.org/abs/2410.05120}{arXiv:2410.05120} (2024).
+\bibitem{EGNO} P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, \emph{Tensor Categories}, AMS Mathematical Surveys and Monographs 205 (2015). \href{https://doi.org/10.1090/surv/205}{DOI}.
+\bibitem{HL} H.~He and Z.~Liu, Coxeter rigidity and ADE classification of Fibonacci-generated tensor categories, \href{https://arxiv.org/abs/2610.41811v2}{arXiv:2610.41811v2} (2026).
+\bibitem{MoritaDraft} H. He, Z. Liu and S. Palcoux, \emph{The Morita class of the Fibonacci Hecke category of type $A_3$}, \href{https://hexagonmath.org/2612.01445v2}{Hexagon 2612.01445v2} (2026).
+\bibitem{IJMS} M.~Izumi, V.~F.~R. Jones, S.~Morrison and N.~Snyder,
+Subfactors of index less than 5, part 3: quadruple points,
+\href{https://arxiv.org/abs/1109.3190}{arXiv:1109.3190}.
+\bibitem{MugerFrob} M.~M\"uger, From subfactors to categories and topology I. Frobenius algebras in and Morita equivalence of tensor categories, \href{https://arxiv.org/abs/math/0111204}{arXiv:math/0111204}.
+\bibitem{NgS} S.-H. Ng and P. Schauenburg, Frobenius--Schur indicators and exponents of spherical categories, \emph{Adv. Math.} 211 (2007), 34--71, \href{https://arxiv.org/abs/math/0601012}{arXiv:math/0601012}.
+\bibitem{NgStrict} S.-H. Ng and P. Schauenburg, Higher Frobenius--Schur indicators for pivotal categories, \href{https://arxiv.org/abs/math/0503167}{arXiv:math/0503167}.
+\bibitem{Ostrik} V. Ostrik, Pivotal fusion categories of rank 3, with an appendix by D. Nikshych and V. Ostrik, \emph{Mosc. Math. J.} 15 (2015), 373--396, \href{https://arxiv.org/abs/1309.4822}{arXiv:1309.4822}.
+\bibitem{RankSeven} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 7}, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank7.pdf}{accompanying classification paper} (2026).
+\bibitem{ShimizuEnd} K. Shimizu, Further results on the structure of (co)ends in finite tensor categories, \href{https://arxiv.org/abs/1801.02493}{arXiv:1801.02493}.
+\end{thebibliography}
+\par\medskip
+{\small\noindent\textsc{Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing 101408, China}\par
+\noindent\emph{Email address:} \href{mailto:sebastienpalcoux@gmail.com}{\nolinkurl{sebastienpalcoux@gmail.com}}\par}
+\end{document}

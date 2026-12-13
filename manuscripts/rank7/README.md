@@ -1,5 +1,11 @@
 # Rank-seven manuscripts
 
+[Revised PDF · 200 pages](../revised/rank7.pdf) · [LaTeX](../revised/rank7.tex) · [Reproduction package](../revised/verification/rank7-reproduction.zip)
+
+The unrestricted classification gives 33 rings. It includes the noncommutative cases and the Morita constructions. [Rank-seven companions](../revised/README.md).
+
+## Previous edition and evidence
+
 **13 December 2026 · correction to the bounded census.** Section 13.5
 withdraws Theorems 38 and 39 of the earlier version. The two proposed
 actions fix the quotient generator. An independent

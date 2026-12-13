@@ -1,0 +1,222 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,microtype}
+\usepackage[margin=.82in,top=.62in,bottom=.62in]{geometry}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\FPdim}{FPdim}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Ad}{Ad}
+\renewcommand{\Vec}{\operatorname{Vec}}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Fib}{\mathrm{Fib}}
+\newcommand{\Near}{\mathrm{NG}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\definecolor{ink}{RGB}{13,67,115}
+\usepackage[colorlinks=true,allcolors=ink,linktoc=page]{hyperref}
+\hypersetup{pdftitle={Grothendieck rings of complex fusion categories: rank 2},
+ pdfauthor={Sébastien Palcoux},
+ pdfsubject={AI-assisted draft for author review}}
+\title[Grothendieck rings of rank 2]{Grothendieck rings of complex fusion categories: rank 2}
+\author{S\'ebastien Palcoux}
+\date{}
+\dedicatory{\normalfont\small\itshape GPT-6.3 Astra assisted with the research and preparation of this manuscript. Complete human verification is pending.}
+\subjclass[2020]{Primary 18M20; Secondary 18M15}
+\keywords{Fusion category, spherical structure, formal codegree, central induction}
+% Preserve large operators and delimiters when copying text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\usepackage{multicol}
+\makeatletter
+\newcommand{\compactcontents}{%
+  \begingroup
+  \small
+  \par\medskip\centerline{\normalfont\small\bfseries\contentsname}%
+  \setlength{\columnsep}{18pt}%
+  \setlength{\multicolsep}{6pt}%
+  \renewcommand{\l@section}{\@tocline{1}{0pt}{0pt}{2.2em}{}}%
+  \begin{multicols}{2}\@input{\jobname.toc}\end{multicols}%
+  \if@filesw
+    \newwrite\tf@toc
+    \immediate\openout\tf@toc=\jobname.toc\relax
+  \fi
+  \endgroup
+}
+\makeatother
+\begin{document}
+\begin{abstract}
+We give a short proof of sphericality and of Ostrik's based-ring
+classification in rank two. A summand of the induced unit in the
+sphericalization has dimension in
+$1+d\Z$, where $d$ is a lifted dimension. Comparing $d$ with
+the Frobenius--Perron character forces a spherical section. The first twist moment
+then bounds the unique free fusion coefficient.
+\end{abstract}
+\maketitle
+\compactcontents
+
+\section{Two simple classes}
+We work over $\C$ and use fusion categories in the sense of
+\cite{EGNO}. Rank counts simple isomorphism classes. Write products
+for tensor products and use the same letters for classes in the
+Grothendieck ring. In rank two the simple other than $\one$ is necessarily
+self-dual. Thus its square contains the unit once.
+
+\begin{theorem}[Ostrik {\cite{O2}}]\label{main}
+A rank-two fusion category admits a spherical structure. Its based
+ring has basis $\one,X$ and is one of the following two rings.
+Both have unitary realizations.
+\[
+\begin{array}{lccc}
+\toprule
+\text{Model}&X^2&\FPdim X&\FPdim\cC\\
+\midrule
+\Vec_{\Z/2}&\one&1&2\\
+\Fib&\one+X&(1+\sqrt5)/2&(5+\sqrt5)/2\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+Write $X^2=\one+nX$ with $n\ge0$. The unit coefficient of
+$(\one+X)^3$ is the sum $4+n$ of all structure constants.
+This is the first power of $\one+X$ for which the unit
+coefficient depends on $n$. Every such rule defines a fusion
+ring. We must exclude $n\ge2$. Ostrik's classification
+determines even the tensor structures. We give a proof at the level
+of based rings using only central induction. In particular we can
+use the same argument on either side of spherical descent.
+
+\subsection*{A summand of the induced unit}
+Let $F:Z(\cA)\to\cA$ be the forgetful functor for a spherical
+fusion category and $I$ its right adjoint. By \cite[Proposition~2.4 and Theorem~2.13]{O3} we have
+\[
+ FI(\one)=\bigoplus_{Y\in\Irr(\cA)}YY^*,\qquad
+ [I(\one):A_\chi]=1,\qquad
+ \dim A_\chi=\frac{\dim\cA}{\sum_Y|\chi(Y)|^2}.
+\]
+Here brackets count multiplicities. The last two formulas apply to
+the central simple $A_\chi$ attached to any one-dimensional character
+of the based ring. In particular $FA_\chi$ contains the unit once.
+An invertible $g$ of dimension $-1$ cannot occur in $FA_\chi$.
+Otherwise $gY=Y$ for some simple $Y$, contradicting $\dim Y\ne0$.
+
+\subsection*{The signed and ordinary characters}
+In the sphericalization $\cS$ of $\cC$ the four simples are
+$\one,\varepsilon,x,\varepsilon x$. The central involution
+$\varepsilon$ has dimension $-1$, and $x,\varepsilon x$ are
+the two lifts of $X$ \cite[\S7.21]{EGNO}. Since the lifts have
+opposite nonzero dimensions and spherical duality preserves
+dimension, $x^*=x$. Hence
+\[
+ x^2=\one+a x+b\varepsilon x,\qquad a+b=n,\qquad
+ d^2=1+(a-b)d,\qquad d=\dim x .
+\]
+Since $d$ is a unit, choose $\sigma\in\operatorname{Gal}(\overline{\Q}/\Q)$
+with $|d_0|\ge1$ for $d_0=\sigma(d)$. Put $u=\FPdim X$.
+Then $|d_0|^2\le1+n|d_0|$ and $u^2=1+nu$, so $|d_0|\le u$.
+
+Pull $\sigma^{-1}\circ\FPdim$ back along $\cS\to\cC$.
+The resulting character $\chi$ takes values $1,1,v,v$ with
+$v=\sigma^{-1}(u)\in\mathbb R$, hence has codegree $2(1+v^2)$.
+As $FA_\chi$ contains the unit once and no $\varepsilon$,
+its dimension is $1+kd$ for some $k\in\Z$.
+Now $\dim\cS=2(1+d^2)$, so conjugating gives
+\[
+       0<\frac{1+d_0^2}{1+u^2}=1+k d_0\le1 .
+\]
+Thus $kd_0\in(-1,0]$, forcing $k=0$. Thus $|d_0|=u$, forcing
+$|a-b|=n$ and $ab=0$. By interchanging the lifts we obtain
+$x^2=\one+nx$. The full additive subcategory on $\one,x$
+is closed under products and duals. Forgetting is a tensor
+equivalence onto $\cC$, since it matches the simples bijectively.
+This transports the spherical structure to $\cC$.
+
+\section{The first twist moment}
+Now apply induction to $\cC$ itself, with the transported structure.
+Write $D_X=\dim X$, so $D_X^2=1+nD_X$. By adjunction and
+$FI(V)=V\oplus XVX$, the two induced objects have Gram matrix
+\[
+ \begin{pmatrix}
+   2& n\\ n& n^2+2
+ \end{pmatrix}
+ \quad\text{in the order } I(\one),I(X).
+\]
+Since $I(\one)$ contains the unit once, it has just one further
+simple summand $A$. The inner product gives $n$ copies of $A$
+in $I(X)$ and no copies of the unit, leaving squared norm two.
+Each central simple occurs
+in some $I(V)$ since its image under $F$ is nonzero. This gives
+the complete restriction table of \cite[Lemma~2.1]{O2}
+\[
+ \begin{array}{c|cccc}
+ Y&\one&A&B&C\\ \hline
+ FY&\one&\one+nX&X&X\\
+ \theta_Y&1&1&\beta&\gamma
+ \end{array}
+\]
+where $\beta,\gamma$ are roots of unity. Indeed the twist is
+trivial on $I(\one)$ and has trace zero on $I(X)$
+\cite[Theorem~2.5]{O3}, \cite[Theorem~5.5]{NS}. Consequently
+\[
+        0=nD_X^2+(\beta+\gamma)D_X,\qquad
+        \beta+\gamma=-nD_X .
+\]
+For $n>0$ the polynomial $t^2-nt-1$ has no rational root.
+Taking a conjugate with $D_X$ sent to $u$ now gives $nu\le2$.
+Since $u>n$, this forces $n=1$.
+
+Conversely the category of $\Z/2$-graded vector spaces and the
+even part of $\mathrm{SU}(2)_3$ realize the two rows. In the
+latter the label $2$ squares to $0\oplus2$ \cite[\S5.3.2]{RSW}.
+This proves Theorem~\ref{main}. For $n=1$ the sum of the last
+two twists is real and nonzero, so the twists are conjugate.
+They are $e^{\pm4\pi i/5}$ when $D_X=u$ and $e^{\pm2\pi i/5}$
+when $D_X=1-u$.
+
+\section*{Acknowledgments}
+The National Natural Science Foundation of China supported this work (Grant~12471031).
+
+\begin{thebibliography}{9}
+\bibitem{EGNO} P.~Etingof, S.~Gelaki, D.~Nikshych and V.~Ostrik,
+\href{https://doi.org/10.1090/surv/205}{\emph{Tensor Categories}},
+Math. Surveys Monogr. \textbf{205}, Amer. Math. Soc., 2015.
+\bibitem{NS} S.-H.~Ng and P.~Schauenburg,
+\href{https://doi.org/10.1016/j.aim.2006.07.017}{\emph{Frobenius--Schur indicators and exponents of spherical categories}},
+Adv. Math. \textbf{211} (2007), 34--71.
+\bibitem{O2} V.~Ostrik,
+\href{https://doi.org/10.4310/MRL.2003.v10.n2.a5}{\emph{Fusion categories of rank 2}},
+Math. Res. Lett. \textbf{10} (2003), 177--183.
+\bibitem{O3} V.~Ostrik,
+\href{https://doi.org/10.17323/1609-4514-2015-15-2-373-396}{\emph{Pivotal fusion categories of rank 3}},
+Mosc. Math. J. \textbf{15} (2015), 373--396.
+\bibitem{RSW} E.~Rowell, R.~Stong and Z.~Wang,
+\href{https://doi.org/10.1007/s00220-009-0908-z}{\emph{On classification of modular tensor categories}},
+Comm. Math. Phys. \textbf{292} (2009), 343--389.
+\end{thebibliography}
+\par\smallskip
+{\footnotesize\noindent\textsc{Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing 101408, China}\par
+\noindent\emph{Email address:} \href{mailto:sebastienpalcoux@gmail.com}{\nolinkurl{sebastienpalcoux@gmail.com}}\par}
+\end{document}

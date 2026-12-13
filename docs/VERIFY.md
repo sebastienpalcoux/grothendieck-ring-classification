@@ -1,4 +1,8 @@
-# Verify the current publication
+# Verification
+
+The [revised ranks two through seven series](../manuscripts/revised/README.md#data-and-verification) has reproduction packages for ranks four through seven. These include the exact calculations used in the rank-six and rank-seven proofs. The mathematical proofs in ranks two through five can be read by hand.
+
+## Earlier atlas editions and evidence
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
@@ -144,4 +148,3 @@ Run them with ordinary Python, since some short matrix verifiers use assertions.
 For runtime dependencies and the explicit inherited mathematical premises, read [the current proof index](../evidence/frontier/README.md) and [R1768 replay instructions](../evidence/frontier/replay/new/r1768/REPLAY_README.md).
 
 Earlier categorical certificates stay in their frozen rank-specific contexts. The current replay does not claim to repeat every previous exclusion or establish external hypotheses by arithmetic alone. [Manuscripts](../manuscripts/README.md) identify the corresponding proof for each rank.
-

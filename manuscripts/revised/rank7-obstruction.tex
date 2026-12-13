@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=24mm,top=21mm,bottom=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D55}
+\definecolor{sea}{HTML}{09685E}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Two rank-seven fusion rings of dimension 80 + 32 sqrt(5)},pdfauthor={Sébastien Palcoux}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rank seven\quad$\cdot$\quad Multiplicity four}
+\fancyhead[R]{\small\color{ink}Two noncategorification results}
+\fancyfoot[L]{\footnotesize Research draft\quad$\cdot$\quad 13 December 2026}
+\fancyfoot[R]{\thepage}
+\setlength\parindent{1.15em}
+\setlength\parskip{1.5pt}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\FPdim}{\operatorname{FPdim}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\caseK}{\texttt{R7\_4\_35}}
+\newcommand{\caseC}{\texttt{R7\_4\_2665}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+% Preserve large operators and delimiters when copying text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\title{Two rank-seven fusion rings of dimension \texorpdfstring{$80+32\sqrt5$}{80 + 32 sqrt(5)}}
+\author{S\'ebastien Palcoux}
+\date{\small\itshape GPT-6.3 Astra assisted with the research and preparation of this manuscript. Complete human verification is pending.}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exclude complex categorifications of two rank-seven fusion rings
+of multiplicity four and Frobenius--Perron dimension $80+32\sqrt5$.
+The proof compares twist orders obtained from two induction measures.
+We also show that the proposed inversion of the group of lines in
+the parent quotients cannot be lifted to a tensor autoequivalence.
+\end{abstract}
+{\setcounter{tocdepth}{1}\small\tableofcontents}
+
+
+\begin{theorem}\label{thm:main}
+Neither of the following based rings is the Grothendieck ring
+of a complex fusion category. No pivotality or unitarity is assumed.
+\end{theorem}
+
+\noindent Both rings are commutative. The basis is
+$1,g,h,gh,X,U,V$, where the lines form $G=\langle g,h\rangle$
+with $h^2=1$. The remaining rules are
+\[
+ \begin{gathered}
+ aX=X\quad(a\in G),\qquad X^2=\sum_{a\in G}a,\qquad
+ hU=U,\quad hV=V,\quad gU=V,\quad gV=U,\\
+ XU=XV=U+V,\qquad U^2=V^2,\qquad W=X+4U+4V.
+ \end{gathered}
+\]
+\begin{center}
+\begin{tabular}{@{}lccccl@{}}\toprule
+Ring & $G$ & $g^2$ & $U^2-W$ & $UV-W$ & Duality\\\midrule
+\caseK & $C_2^2$ & $1$ & $1+h$ & $g+gh$ & $U^*=U$\\
+\caseC & $C_4$ & $h$ & $g+gh$ & $1+h$ & $U^*=V$\\\bottomrule
+\end{tabular}
+\end{center}
+The two rings are distinct. Their positive dimensions are
+$1,1,1,1,2,x,x$ with $x=4+2\sqrt5$. Sections~\ref{sec:red}--\ref{sec:finish}
+prove Theorem~\ref{thm:main} directly from these tables.
+The failure of a proposed construction is logically separate.
+
+\section{The sign in the proposed inversion}
+In each proposal a near-group category with sixteen lines is first
+de-equivariantized by a subgroup of order four. The next step
+requires a tensor involution inverting the four quotient lines.
+Use Izumi's fixed-point model \cite[proofs of Theorems~11.3 and~13.4]{IzumiNear}.
+Write $\kappa:M^\alpha\hookrightarrow M$ and
+$\alpha'_p=\Ad U(-p)|_{M^\alpha}$.
+Define the symmetric scalar $c(p,k)$ by $\alpha_p(U(k))=c(p,k)U(k)$.
+In \cite[arXiv p.~102]{IzumiNear} it is the \emph{complex conjugate}
+of the bicharacter $\langle p,k\rangle$.
+For a central lift of $\alpha_k$, write
+$e_k(Y):\alpha_kY\to Y\alpha_k$ for its half-braiding.
+The identities $\alpha_p\rho=\rho$ and $\Ad U(k)\circ\rho=\rho\alpha_k$
+on the full factor \cite[Lemma~12.1 and proof of Theorem~13.4]{IzumiNear}
+make $e_k(\rho)$ proportional to $U(k)$. The hexagon gives
+\[
+ e_k(\rho)=\alpha_p(e_k(\rho))\,e_k(\alpha_p),
+ \qquad\text{hence}\qquad e_k(\alpha_p)=c(p,k)^{-1}.
+\]
+For the central algebra $A=\bigoplus_{k\in H}\alpha_k$ of either
+case in Section~\ref{sec:parent}, consider the left $A$-modules
+on the fixed-point inclusion $\kappa$. Write
+$\lambda_k:\alpha_k\kappa\to\kappa$ for their action scalars.
+Acting on the left by the free module of $\alpha_p$ crosses
+$\alpha_k$ past $\alpha_p$ and gives $c(p,k)^{-1}\lambda_k$.
+On the right the free module $A\alpha'_p$ first gives
+$\kappa\alpha'_p$ with the original left action, since the right
+$A$-action commutes with the left one. Transporting
+$\kappa\alpha'_p=\Ad U(-p)\kappa$ back by $U(p)$ gives
+\[
+               U(p)\lambda_k\alpha_k(U(p)^*)=c(k,p)^{-1}\lambda_k .
+\]
+The two shifts agree and act faithfully modulo $H=H^\perp$.
+If the descended bimodule is identified with the regular left module
+as proposed, its right action therefore gives $F(r)=r$ on the quotient
+generator $r$.
+Changing the algebra identification by a character of $H$ also
+fixes $r$. The proposed choice $F(\rho_0)=r^{-1}\rho_0$ on the
+quotient would give $F^2(\rho_0)=r^2\rho_0\ne\rho_0$.
+It cannot define the required involution. Even a genuine involution
+fixing $r$ would give pointed group $C_4\times C_2$ in the crossed
+product. In its dual at $1+s$ for the new involution $s$, the four
+integral double cosets each have stabilizer $C_2$, hence each gives
+two lines. The target rings have only four lines in total.
+
+\newpage
+\section{Reduction to positive dimensions}\label{sec:red}
+Assume a realization $\cC$ exists. Put
+\[
+ D=\FPdim\cC=8+2x^2=16+16x,\qquad x^2=4+8x,\qquad DD'=1280 ,
+\]
+with primes denoting conjugation in $\Q(\sqrt5)$.
+
+\begin{lemma}
+Some Galois conjugate is pseudo-unitary.
+\end{lemma}
+\begin{proof}
+Use the sphericalization \cite[Theorem~2.3 and Proposition~5.14]{ENO}.
+Use the same letters for the lifts of the simples with positive
+spherical dimension. Their dimensions square to the squared norms
+of the original objects. Each other lift has the opposite dimension.
+Duality preserves the chosen signs. So does multiplication by a
+positive line, as the product is simple and its dimension is positive.
+In particular $U,V$ have a common lifted dimension $u>0$.
+All lines have dimension one. The square of the lift of $X$
+contains each positive line once by reciprocity since the lines
+fix $X$. Thus its dimension is two, and $XU$ must have both
+summands positive. In $UU^*$ the integral part $1+h+X$ therefore
+has all signs positive by reciprocity. The eight other summands
+have dimensions $u$ or $-u$. Hence
+\[
+ u^2=4+ku,\qquad k\in\{0,\pm2,\pm4,\pm6,\pm8\}.
+\]
+The intrinsic global dimension $E=8+2u^2=16+2ku$ has $E/D$
+an algebraic integer \cite[Proposition~8.22]{ENO}.
+Consequently $5$ divides the product of the two values of
+$16+2ku$ at the roots of the displayed quadratic, namely
+$16(16+k^2)$. Indeed $D$ has a prime divisor over $5$, which
+also divides this product in a common number field.
+This leaves $|k|=2,8$. If $|k|=2$, then $E\in\Q(\sqrt5)$ has
+norm $320$, so $E/D$ has nonintegral norm $1/4$. If $|k|=8$,
+then $E=D$ or $D'$. Transporting scalars to make $E=D$
+preserves the fusion rules and proves the claim.
+\end{proof}
+
+Use the positive spherical structure on this conjugate
+\cite[Proposition~8.23]{ENO}. Write $[Y:Z]$ for the multiplicity of a simple $Z$ in $Y$.
+Formal codegrees here are squared Hermitian row lengths.
+We need four characters, displayed here with their values on the simple basis.
+\[
+\begin{array}{c|rrrrrrr|c}
+ &1&g&h&gh&X&U&V& f\\\hline
+ d  &1&1&1&1&2&x&x&D\\
+ d' &1&1&1&1&2&x'&x'&D'\\
+ \chi_\pm&1&-1&1&-1&0&\pm t&\mp t&8
+\end{array}
+\quad
+ t=\begin{cases}\sqrt2&G=C_2^2,\\ \sqrt{-2}&G=C_4.\end{cases}
+\]
+These follow by substitution. In particular the lines $g,gh$
+interchange $U,V$ in both cases.
+
+\paragraph{Second indicators.}
+The pivotal self-duality $j_Y\otimes \id_{Y^*}$ on $YY^*$ equals
+its pivotal transpose, since $j_Y^*j_{Y^*}=1$ for the pivotal map $j$.
+A simple with indicator $-1$ would require a nondegenerate alternating
+form on its multiplicity space, so cannot occur there just once.
+Since $X$ occurs once in $UU^*$ and each line occurs once in $XX^*$,
+$\nu_2(X)=1$ and each self-dual line has indicator $1$.
+Put
+\[
+ I=\sum_{a\in G}\nu_2(a)+2\nu_2(X),\qquad J=\nu_2(U)+\nu_2(V).
+\]
+In the Klein case $I=6$ and $J\le2$. In the cyclic case $I=4$
+and $J=0$ by duality. In particular $I-J\ge4$ in both cases.
+\newpage
+\section{Two measures on the twists}\label{sec:measures}
+Write $B$ for a simple label of $Z(\cC)$, $FB$ for its restriction
+and $\theta_B$ for its twist. Use the unitary modular matrix $S$
+\cite[Proposition~2.12]{ENO} normalized by $S_{11}=1/D$ with one label dualized, and
+$T=\operatorname{diag}(\theta_B)$. For a character $\psi$ of codegree $f$
+the corresponding simple constituent $A_\psi$ of unit induction
+has twist one, dimension $D/f$ and
+\[
+ S_{A_\psi,B}=\psi(FB)/f .
+\]
+This is the induction formula \cite[Example~2.9 and Theorems~2.5, 2.13]{Ostrik},
+with the choice of label fixed by the displayed equation.
+For $n\ge1$ and a label $A$ of twist one the generalized indicator
+formula \cite[Theorem~5.1(ii)--(iii)]{DLNG} gives
+\begin{equation}\label{eq:ins}
+ \nu_n^A(Y)=\sum_B S_{A,B}\theta_B^n[FB:Y]\ \in\Q(\zeta_n),
+ \qquad \zeta_n=\exp(2\pi i/n).
+\end{equation}
+Indeed $(1,0)\left(\begin{smallmatrix}n&1\\-1&0\end{smallmatrix}\right)=(n,1)$,
+and the sign change on the off-diagonal entries gives the action
+$T^n S$ on the insertion. At $(1,0)$ one takes multiplicity.
+Rotation on $\Hom(FA,Y^{\otimes n})$ has $n$th power the
+identity \cite[Lemmas~2.5, 2.7]{NgCong}. For $A_d$ these are the ordinary indicators.
+
+Write $\dim B=a_B+b_Bx$ by separating integral from irrational
+summands of $FB$, so $b_B=[FB:U]+[FB:V]$. Put
+\[
+ \delta_B=[FB:U]-[FB:V],\qquad w_B=(b_B-a_B)^2.
+\]
+Let $e$ be the difference of the coordinate vectors at $A_d,A_{d'}$,
+and $z$ the analogous difference at $A_{\chi_+},A_{\chi_-}$.
+The rows above give
+\[
+   (Se)_B=\frac{\sqrt5}{20}(b_B-a_B),\qquad
+   (Sz)_B=\frac{t}{4}\delta_B,\qquad
+   \sum_B w_B=160,\quad \sum_B\delta_B^2=16 ,
+\]
+using unitarity. Since $b-a$ and $\delta$ are integral combinations
+of the multiplicities in \eqref{eq:ins}, we obtain
+\begin{equation}\label{eq:fields}
+ \sum_B w_B\theta_B^n\in\sqrt5\,\Q(\zeta_n),
+ \qquad
+ \sum_B\delta_B^2\theta_B^n\in t\,\Q(\zeta_n).
+\end{equation}
+
+\paragraph{Averaging.}
+Average each weighted multiset of roots over the Galois group of
+a cyclotomic field containing the twists and $\zeta_{40}$. This
+preserves the total weight at every exact order. The first average
+is invariant under multiplication by $\mu_5$, the group of fifth roots.
+The second is invariant under $\mu_8$. Indeed a moment in \eqref{eq:fields}
+has rational trace zero if $5\nmid n$ or $8\nmid n$, respectively,
+by the conductor of the quadratic field. One may first extend the
+cyclotomic field to include $\zeta_n$ without changing the average.
+Fourier inversion gives the stated invariance.
+
+\paragraph{Two specific moments.}
+Let $R=ST^2S$. In row $A_\psi$, column $A$, it has entry
+$\psi(\nu_2^A)/f$ by \eqref{eq:ins}, where the indicator vector
+is evaluated linearly. At twist one this vector is integral.
+Thus in the $d,d'$ block the rows are conjugate, and symmetry
+gives diagonal entries $y=(I+xJ)/D$ and off-diagonal entries $y'$.
+Consequently
+\begin{equation}\label{eq:moment}
+ \sum_B w_B\theta_B^2=80e^tRe=160(y-y')=8\sqrt5(J-I).
+\end{equation}
+The $\delta^2$-weight at twist one is at most $16/8=2$ by averaging.
+Both $\chi$-labels have dimension $D/8=2+2x$, hence even $\delta$,
+which must vanish there. For a twist-one insertion,
+$\nu_1^A(Y)=[FA:Y]$. Apply \eqref{eq:ins} at $n=1$ to the
+difference $z$ and the virtual object $U-V$. This gives
+\[
+  \frac{t}{4}\sum_B\delta_B^2\theta_B
+       =\delta_{A_{\chi_+}}-\delta_{A_{\chi_-}}=0.
+\]
+\newpage
+\section{Incompatible twist orders}\label{sec:finish}
+\begin{lemma}\label{lem:20}
+Every label with $a_B\ne b_B$ has $\theta_B^{20}=1$.
+\end{lemma}
+\begin{proof}
+Project \eqref{eq:moment} onto the rational line $\Q\sqrt5$
+by averaging Galois conjugates multiplied by the quadratic
+character modulo five. This fixes its right side.
+For a root $\theta$, the projection of $\theta^2$ vanishes
+unless the order of $\theta$ is divisible by five exactly once.
+Indeed a trivial five-part averages against a nontrivial character,
+and a higher five-part sums to zero over lifts modulo five.
+When five divides the order just once, the quadratic Gauss sum
+divided by four has modulus $\sqrt5/4$. The remaining factor is the normalized
+trace of the prime-to-five part of $\theta^2$, of modulus at most
+one, with equality only for a rational root $1$ or $-1$.
+
+In a $\mu_5$-coset at most four of the five orders are divisible by five
+just once. By the first average of Section~\ref{sec:measures},
+the modulus in \eqref{eq:moment} is bounded above by
+\[
+             160\cdot\frac45\cdot\frac{\sqrt5}4=32\sqrt5.
+\]
+The opposite inequality follows from $I-J\ge4$. Thus every
+coset of positive averaged weight attains the fraction $4/5$,
+and the four roots in question have prime-to-five part of order
+dividing four. So does the fifth. This proves the assertion
+since the average preserves weight at each order.
+\end{proof}
+
+\paragraph{The integral subcategory.}
+It is Tambara--Yamagami \cite{TY}. A simple object of this
+subcategory sees exactly the same twist support in its own center
+and the full center. Indeed the ordinary indicators are unchanged
+and by \eqref{eq:ins} they are the moments of a positive measure
+with weights $\dim(B)[FB:Y]/D$. Fourier inversion determines
+the measure. Over lines the twists have order dividing four.
+Over $X$ the squared twists are, up to inversion,
+\[
+          \pm\frac12\sum_{a\in G}q(a)
+\]
+with a common sign and $q$ ranging over refinements of one
+nondegenerate symmetric bicharacter \cite[\S4.3]{GNN}.
+All labels with $a_B>0$ are covered by these rules.
+Those with $a_B=0$ are covered by Lemma~\ref{lem:20}.
+
+\paragraph{Klein case.}
+The half-sums are fourth roots. For an alternating form they
+are real signs. Otherwise an orthogonal basis gives products of
+two factors $(1\pm i)/\sqrt2$. Thus all twists belong to
+$\mu_8\cup\mu_{20}$. The $\mu_8$-invariant average of
+$\delta^2$ cannot charge a nontrivial five-part, as it would
+then charge order forty. Hence $\delta^2$ is supported on
+$\mu_8$, with weight eight at primitive eighth roots.
+
+The first moment vanishes. The second belongs both to
+$\sqrt2\,\Q$ by \eqref{eq:fields} and to $\Q(i)$, so is zero.
+Writing the first moment in $\Q(i)\oplus\zeta_8\Q(i)$ shows
+equal weights at opposite primitive eighth roots. The imaginary
+part of the second then forces all four weights to equal two.
+But at these roots $b_B=a_B$ is even since only $X$ contributes
+to $a_B$. Thus $\delta_B$ is even, a contradiction.
+
+\paragraph{Cyclic case.}
+The refinements $q(j)=\zeta_8^{m j^2}i^{lj}$ with fixed odd $m$
+give half-sums $1,1,\zeta_8^m,-\zeta_8^m$. Outside $\mu_{20}$
+all twists therefore have order sixteen with the same fourth
+power, $i$ or $-i$. The $\mu_8$ average forces all the
+$\delta^2$-weight there, since no twist has two-part of order
+eight. Its fourth moment is $\pm16i$, contrary to
+\eqref{eq:fields} since $t\notin\Q(i)$. This proves
+Theorem~\ref{thm:main}.\hfill$\square$
+\newpage
+\section{Why a different tensorator cannot restore inversion}\label{sec:parent}
+Here $\Gamma$ is the group of sixteen lines in a parent category. This
+additional obstruction concerns the proposed construction only.
+It is independent of Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:no-inversion-quotient}
+Consider unitary near-group data of type
+$\Gamma+16$, written with Izumi's quadratic refinement $a$,
+\[
+\begin{array}{c|c|c}
+  \Gamma&H&a\\\hline
+  C_{16}&4C_{16}&a(x)=\zeta_{32}^{-3x^2}\\
+  C_4^2&\langle(1,1)\rangle&a(x,y)=\zeta_8^{3(x^2-y^2)} .
+\end{array}
+\]
+Let $\mathcal D$ be the central de-equivariantization by the
+invertibles in $H$, with the orbifold rules \cite[Theorem~12.5]{IzumiNear}
+\[
+ r^4=1,\qquad \rho_0 r=r^{-1}\rho_0,\qquad
+ \rho_0^2=r^\ell+\sum_{i\bmod4} r^i\rho_0,\qquad \ell=0\text{ or }2.
+\]
+Here $r$ generates the image $\Gamma/H$, and $\ell$ is two in the first row and zero in the second. No tensor autoequivalence
+of $\mathcal D$ inverts $r$.
+\end{proposition}
+\begin{proof}
+To identify the quotient, extend $X$ to $M\rtimes H$ by
+$\widetilde X(\lambda_h)=e_h(X)\lambda_h$ on the implementing
+unitaries \cite[\S12.1 and proof of Theorem~13.4]{IzumiNear}.
+In an intertwiner $\widetilde X\to\widetilde Y$ the coefficients
+of $\sum_h t_h\lambda_h$ are precisely the maps $t_h:\alpha_h X\to Y$.
+This tests the relation on $M$, and that on $\lambda_k$ follows by
+naturality and $e_k(\alpha_h)=1$. These are the free-module maps
+by adjunction, via $\alpha_{-h}(t_h):X\to\alpha_{-h}Y$.
+Composition uses $\lambda_h t=\alpha_h(t)\lambda_h$, and tensoring
+with $s_k\lambda_k$ gives $t_h\alpha_h(X(s_k)e_k(X))\lambda_{h+k}$,
+the free-module tensor product. Splitting idempotents gives the quotient.
+The two values of $\ell$ follow since $a|_H$ has order two and one,
+respectively.
+
+We show that the action on simple classes is faithful up to tensor
+isomorphism. Write $i$ for $r^i$ and
+$X_i=r^i\rho_0$. A functor fixing the classes can be identified
+linearly with the identity. Its tensorator has a scalar
+$u(A,B;C)$ on each simple summand $C$ of $AB$ by multiplicity
+freeness. On a nonzero recoupling entry the products of the two
+tensorator scalars on either side agree, by cancellation of
+the same associator coefficient. A gauge $\theta$ multiplies
+$u(A,B;C)$ by $\theta(A)\theta(B)/\theta(C)$.
+
+By gauge on the simples make $u(g,h)=u(g,X_i)=1$ for all
+group elements. Indeed $H^2(C_4,\C^\times)=0$ and the left
+action on the $X_i$ is free and transitive. Triples with two
+group elements give $u(X_i,g)=\lambda(g)$ for a character
+$\lambda$. Putting a group element on the left and right gives
+$u(X_{i+g},X_j;X_k)=u(X_i,X_j;X_{k-g})$ and
+$u(X_i,X_j;X_{k+g})=u(X_i,X_{j-g};X_k)$. Thus the value
+depends only on $k-i-j$. Putting the line in the middle yields
+\[
+ u(X_i,X_j;X_k)=v_{k-i-j},\qquad
+                  \lambda(g)v_{d+2g}=v_d .
+\]
+Thus $\lambda(2)=1$. Rescaling $g,X_i$ by $\theta(g),\theta(i)$
+for a character $\theta$ changes $\lambda$ by $\theta^2$,
+so we may suppose $\lambda=1$. Now $v$ has period two and
+$u(X_i,X_j;i-j+\ell)$ is constant, say $K$, by the same
+triples. In $(X_i X_i^*)X_k$ the unit channel recouples
+nontrivially to every $X_m$ in $X_i^* X_k$. Indeed the composite
+of coevaluation with projection to $X_i X_m$ is adjoint under
+rigidity to the nonzero projection $X_i^* X_k\to X_m$.
+Consequently
+\[
+        K=v_{m-i-\ell-k}v_{k-i-m}=v_0^2=v_1^2
+\]
+as $m$ varies, since $\ell$ is even. The residual character
+$\theta(i)=(-1)^i$ can therefore make $v$ constant. One common
+rescaling of the $X_i$ trivializes the tensorator.
+
+\newpage
+\noindent Let $T$ generate the dual $\widehat H$-action on $\mathcal D$.
+It fixes $r$ and cycles the $X_i$ by translation. Indeed the
+four summands of the induced near-group object form a single
+free orbit by equivariantization. Equivalently see the action on
+the four character idempotents in \cite[\S12]{IzumiNear}. If $F$ inverts $r$, it acts
+on the indices $i$ by a reflection. Hence
+$FTF^{-1}\simeq T^{-1}$ by faithfulness. These intertwining
+isomorphisms for all powers are coherent since
+$\operatorname{Aut}_\otimes(\mathrm{Id}_{\mathcal D})=1$
+by the displayed fusion rules. Thus $F$ lifts to a tensor
+autoequivalence of the original near-group category
+$\mathcal D^{\widehat H}$ by equivariantization
+\cite[Theorem~4.18]{DGNOaction}. By
+\cite[Theorem~1]{Reutter}
+this lift is monoidally isomorphic to a unitary functor.
+Its permutation of $\Gamma$ preserves
+$H$ and induces inversion on $\Gamma/H$.
+
+By \cite[Corollary~13.5]{IzumiNear} this group automorphism
+preserves $a$ and $b$. In the first row preservation of $a$
+requires multiplication by a unit with square one modulo $32$,
+hence by $\pm1$ modulo $16$. In the second, preservation of
+$x^2-y^2$ modulo eight on the two standard basis vectors
+forces diagonal sign changes, and preservation of $H$ makes
+the signs equal. Thus in both rows it must be inversion on $\Gamma$.
+
+The following field argument precludes this inversion.
+By \cite[Remark~9.2, (9.6), (9.8)--(9.10)]{IzumiNear}, with
+$c'=\overline c/4$ for the near-group phase $c$, we have
+\[
+ (c')^3\in\Q(\zeta_{32}),\quad
+ b(0)=-1/(8+4\sqrt5)=c'\sum_g b(g),\quad
+ a(g)b(g)b(-g)=1/16\quad(g\ne0).
+\]
+Inversion invariance would give $b(g)\in\Q(\zeta_{64})$ off
+zero. Since $(1-c')b(0)=c'\sum_{g\ne0}b(g)$ and $|c'|=1/4$,
+it would follow that
+$\sqrt5\in\Q(\zeta_{192},c')$. But adjoining $c'$ has degree
+one or three over $\Q(\zeta_{192})$, which contains the cube
+roots of unity and does not contain $\sqrt5$ by conductor.
+This rules out the required quadratic subextension.
+\end{proof}
+
+\section*{Acknowledgments}
+The National Natural Science Foundation of China supported this work (Grant~12471031).
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{DGNOaction} V. Drinfeld, S. Gelaki, D. Nikshych and V. Ostrik, On braided fusion categories I, \emph{Selecta Math. (N.S.)} 16 (2010), 1--119, \href{https://arxiv.org/abs/0906.0620}{arXiv:0906.0620}.
+\bibitem{DLNG} C. Dong, X. Lin and S.-H. Ng, Congruence property in conformal field theory, \emph{Algebra Number Theory} 9 (2015), 2121--2166. \href{https://doi.org/10.2140/ant.2015.9.2121}{DOI}.
+\bibitem{ENO} P. Etingof, D. Nikshych and V. Ostrik, On fusion categories, \emph{Ann. of Math.} 162 (2005), 581--642, \href{https://arxiv.org/abs/math/0203060}{arXiv:math/0203060}.
+\bibitem{GNN} S. Gelaki, D. Naidu and D. Nikshych, Centers of graded fusion categories, \emph{Algebra Number Theory} 3 (2009), 959--990, \href{https://arxiv.org/abs/0905.3117}{arXiv:0905.3117}.
+\bibitem{IzumiNear} M. Izumi, A Cuntz algebra approach to the classification of near-group categories, \emph{Proc. Centre Math. Appl. Austral. Nat. Univ.} 46 (2017), 222--343, \href{https://arxiv.org/abs/1512.04288}{arXiv:1512.04288}.
+\bibitem{NgCong} S.-H. Ng and P. Schauenburg, Congruence subgroups and generalized Frobenius--Schur indicators, \emph{Comm. Math. Phys.} 300 (2010), 1--46. \href{https://arxiv.org/abs/0806.2493}{arXiv:0806.2493}.
+\bibitem{Ostrik} V. Ostrik, Pivotal fusion categories of rank 3, with an appendix by D. Nikshych and V. Ostrik, \emph{Mosc. Math. J.} 15 (2015), 373--396, \href{https://arxiv.org/abs/1309.4822}{arXiv:1309.4822}.
+\bibitem{Reutter} D. Reutter, Uniqueness of unitary structure for unitarizable fusion categories, \emph{Comm. Math. Phys.} 397 (2023), 37--52, \href{https://arxiv.org/abs/1906.09710}{arXiv:1906.09710}.
+\bibitem{TY} D. Tambara and S. Yamagami, Tensor categories with fusion rules of self-duality for finite abelian groups, \emph{J. Algebra} 209 (1998), 692--707. \href{https://doi.org/10.1006/jabr.1998.7558}{DOI}.
+\end{thebibliography}
+\par\medskip
+{\small\noindent\textsc{Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing 101408, China}\par
+\noindent\emph{Email address:} \href{mailto:sebastienpalcoux@gmail.com}{\nolinkurl{sebastienpalcoux@gmail.com}}\par}
+\end{document}

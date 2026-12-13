@@ -1,37 +1,12 @@
 # Grothendieck ring classification
 
-**Rank-seven correction · 13 December 2026.** We withdraw the two inversion constructions in the earlier §13.5. The revised [twist-order argument](manuscripts/rank7/papers/inversion_orbifold_model.tex) excludes `R7_4_35` and `R7_4_2665` over ℂ. Only `R7_4_2` and `R7_4_2019` are realized at exact multiplicity four. [Corrected paper](manuscripts/rank7/papers/manuscript.pdf) · [Data and verification](supplements/rank7/README.md)
+## Unrestricted classifications in ranks two through seven
 
-## Grothendieck rings of complex fusion categories: rank 6
+The [revised manuscripts](manuscripts/revised/README.md) give 133 based rings in ranks 2–7. The rank-six [98-page classification](manuscripts/revised/rank6.pdf) contains the four new constructions and is accompanied by a [separate paper on braidings, Morita equivalences and arithmetic](manuscripts/revised/rank6-companion.pdf). The [rank-seven classification](manuscripts/revised/rank7.pdf) gives 33 rings and includes all three noncommutative cases.
 
-**4 December 2026 · merged working edition 20261204g.**
-The [583-page book](manuscripts/rank6.pdf) combines sphericality, the unrestricted classification of **61 based rings**, and the categorical constructions in one self-contained source. It includes the exact unitary construction of **C5+40**. The sharp bounds are **μ ≤ 40** and **FPdim ≤ 810 + 360√5**, obtained from the completed classification.
+[PDFs, LaTeX and Hexagon packages](manuscripts/revised/README.md) · [Catalogue and reproducible checks](manuscripts/revised/README.md#data-and-verification)
 
-[Single-file TeX](manuscripts/rank6.tex) · [Reading guide](manuscripts/rank6/README.md) · [Census, code and certification](supplements/rank6/merged/README.md)
-
-The proof is computer-assisted; independent human verification remains pending. The ring R6_2_124 has no pseudo-unitary categorification, so the classification does not assert that every ring has a unitary model. **The published Hexagon record [2611.01078](https://hexagonmath.org/2611.01078) has not been updated.** Its sphericality proof is incorporated in the merged book.
-
-## Revised series: ranks 2–6
-
-**Grothendieck rings of complex fusion categories.**
-Five independently readable volumes classify the based rings without assuming a pivotal structure and prove sphericality in each rank.
-
-| Rank | Paper | Source | Pages | Proof |
-|---:|---|---|---:|---|
-| 2 | [PDF](manuscripts/rank2.pdf) | [TeX](manuscripts/rank2.tex) | 3 | Computer-free; 2 based rings |
-| 3 | [PDF](manuscripts/rank3.pdf) | [TeX](manuscripts/rank3.tex) | 10 | Computer-free; 5 based rings |
-| 4 | [PDF](manuscripts/rank4.pdf) | [TeX](manuscripts/rank4.tex) | 21 | Sphericality, dimension bound and complete census; 15 based rings |
-| 5 | [PDF](manuscripts/rank5.pdf) | [TeX](manuscripts/rank5.tex) | 72 | Sphericality and Galois pseudo-unitarity; 17 based rings |
-| 6 | [PDF](manuscripts/rank6.pdf) | [TeX](manuscripts/rank6.tex) | 583 | Computer-assisted sphericality and classification; 61 based rings |
-
-[Series submission sources and revision letters](manuscripts/hexagon/README.md) ·
-[Rank-four proof and exact replay](manuscripts/rank4/README.md).
-The 8 December rank-four revision is by Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis. It proves sphericality, obtains the uniform bound FPdim < 3600 and classifies the complete census of 8,977 rings. The [dedicated rank-four repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four) maintains the mathematical source and [current verification package](https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/6dd8503a438b5c8cfcc564afdfb8a9dc048400b7/supplementary/README.md); this repository preserves the series-title submission snapshot. Earlier rank-four papers and their verification data remain historical evidence.
-
-The rank-five paper proves the sharp bounds **μ ≤ 4** and
-**FPdim ≤ 48 + 24√3** and gives a unitary realization of every listed ring.
-[Rank-five reading guide](manuscripts/rank5/README.md) ·
-[Exact structural and classification replay](supplements/rank5/sharp/README.md).
+The [rank-seven census through multiplicity five](manuscripts/rank7/README.md) records 28 unitary models. It incorporates the [two exclusions at multiplicity four](manuscripts/revised/rank7-obstruction.pdf).
 
 <!-- current-frontier -->
 **Current classification · 4 December 2026.** The merged rank-six book constructs R6_4_155 and R6_8_1660 and, as a Morita-theoretic consequence, R8_3_941. **Three cases remain unresolved in the repository's stated census ranges:** R8_3_928, R8_3_1154 and R9_2_137. The earlier R8_3_1768 general exclusion and all recorded restrictions on the remaining cases are retained. [Current realization overlay](data/rank6_merged_revision.json) · [Construction proofs and exact checks](supplements/rank6/merged/README.md).
@@ -50,8 +25,7 @@ The rank-five paper proves the sharp bounds **μ ≤ 4** and
 
 ## Classification at a glance
 
-Ranks **2–6 have unrestricted classification claims**, including **15 rank-four rings**, **17 rank-five rings** and **61 rank-six rings**.
-Higher ranks retain the explicit census ranges below.
+Ranks **2–7 have unrestricted classification claims**. The census column records the range of the released atlas data.
 
 | Rank | Full census | General classification | Current conclusion |
 |---:|---:|---:|---|
@@ -60,7 +34,7 @@ Higher ranks retain the explicit census ranges below.
 | 4 | Through 128 | **Unrestricted theorem** | Exactly 15 realized rings; every categorification is spherical; multiplicity at most 6. |
 | 5 | Through 20 (historical census) | **Unrestricted theorem** | Exactly 17 rings, each with a unitary realization; sphericality and Galois pseudo-unitarity; sharp bounds μ ≤ 4 and FPdim ≤ 48 + 24√3. |
 | 6 | Through 9 (historical census) | **Unrestricted theorem** | Exactly 61 realized rings; through 9: 25,362 excluded, 59 realized, none unresolved. Two further models have multiplicities 16 and 40. |
-| 7 | Through 5 | **Complete through 5** | 9,978 excluded, 28 realized, 0 unresolved. |
+| 7 | Through 5 (bounded census) | **Unrestricted theorem** | Exactly 33 realized rings, including 28 through multiplicity five. The bounded census records 9,978 exclusions. |
 | 8 | Through 3 | **Complete through 2**; multiplicity 3 partial | Through 3: 4,404 excluded, 94 realized, 2 unresolved. |
 | 9 | Through 2 | **Complete through 1**; multiplicity 2 partial | Through 2: 2,148 excluded, 76 realized, [1 unresolved](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html?rank=9&m=2). |
 | 10 | Multiplicity 1 | **Complete at multiplicity 1** | 136 excluded, 58 realized, 0 unresolved. |
@@ -83,10 +57,13 @@ general categorification remains open; a dash marks an unanalyzed band.
 | 3 | 0 | 0 | 2 | 2 | 3 | 2 | ≥17 | — | — | — | — |
 | 4 | 0 | 0 | 0 | 2 | 6 | 2 | — | — | — | — | — |
 | 5 | 0 | 0 | 0 | 0 | 1 | 1 | — | — | — | — | — |
-| 6 | 0 | 0 | 1 | 0 | 3 | — | — | — | — | — | — |
+| 6 | 0 | 0 | 1 | 0 | 3 | 1 | — | — | — | — | — |
 | 7 | 0 | 0 | 0 | 0 | 2 | — | — | — | — | — | — |
 | 8 | 0 | 0 | 0 | 0 | 1 | — | — | — | — | — | — |
+| 10 | 0 | 0 | 0 | 0 | 0 | 2 | — | — | — | — | — |
+| 12 | 0 | 0 | 0 | 0 | 0 | 1 | — | — | — | — | — |
 | 16 | 0 | 0 | 0 | 0 | 1 | — | — | — | — | — | — |
+| 19 | 0 | 0 | 0 | 0 | 0 | 1 | — | — | — | — | — |
 | 40 | 0 | 0 | 0 | 0 | 1 | — | — | — | — | — | — |
 
 [Ranks 2–8 counts](data/grothendieck_counts.csv) · [Ranks 9–10 ledger](evidence/unresolved_retry_20261024/rank9_rank10_m1_ledger.csv) · [Rank-nine M2 ledger](evidence/frontier_20261027/rank9_m2_ledger.csv) · [Rank-11 ledger](evidence/rank11_m1_20261023/work/rank11/ledger.csv) · [Definitions and scope](docs/PROJECT_GUIDE.md#grothendieck-rings--known-realizations-at-each-exact-multiplicity)
@@ -104,7 +81,8 @@ The [earlier rank-five census through multiplicity twenty](supplements/rank5/REA
 |---|---|
 | **Rank-four theorem** | [Unrestricted classification and reading guide](manuscripts/rank4/README.md) |
 | **Rank-five theorem** | [Unrestricted classification and reading guide](manuscripts/rank5/README.md) · [Exact replay](supplements/rank5/sharp/README.md) |
-| **Rank-six theorem** | [Merged book and reading guide](manuscripts/rank6/README.md) · [Exact replay](supplements/rank6/merged/README.md) |
+| **Rank-six theorem** | [Classification and companion](manuscripts/rank6/README.md) · [Exact replay](manuscripts/revised/verification/rank6-reproduction.zip) |
+| **Rank-seven theorem** | [Unrestricted classification](manuscripts/revised/rank7.pdf) · [Exact replay](manuscripts/revised/verification/rank7-reproduction.zip) |
 | **Rank-seven census** | [Corrected paper and source](manuscripts/rank7/README.md) · [Verification package](https://sebastienpalcoux.github.io/grothendieck-ring-classification/downloads/rank7-corrected-through-m5.zip) |
 | Mathematics | [Manuscripts by rank](manuscripts/README.md) · [Current open tensors](data/current_remaining_cases.py) · [Historical October frontier report · PDF](manuscripts/frontier/Fusion_Ring_Frontier.pdf) |
 | Data | [Current realization overlay](data/rank6_merged_revision.json) · [Publication identities](data/current_publication_revision.json) · [All fusion rings and enumeration](https://github.com/sebastienpalcoux/fusion-ring-census) |
@@ -114,4 +92,3 @@ The [earlier rank-five census through multiplicity twenty](supplements/rank5/REA
 
 The companion [Fusion Ring Census](https://github.com/sebastienpalcoux/fusion-ring-census)
 enumerates based rings. This repository records their categorifications and exclusions.
-
