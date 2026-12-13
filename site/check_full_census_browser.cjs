@@ -106,6 +106,9 @@ async function noOverflow(page, width, route) {
       await rank7Card.getByRole('link',{name:/Correction and proof/}).click();
       await atlas.locator('#rank-seven-m5 details[open]').waitFor();
       assert.match(await atlas.locator('#rank-seven-m5').innerText(),/9,978 admit no complex categorification/);
+      assert.match(await atlas.locator('#review-classification-scope').innerText(), /ranks 2–7.*ranks 8–12/);
+      const reviewedRank5 = atlas.locator('#rank-five').getByRole('link', {name:'30-page paper',exact:true});
+      assert.match(await reviewedRank5.getAttribute('href'), /manuscripts\/revised\/rank5\.pdf$/);
       await atlas.close();
       const exactFour = '/records.html?rank=7&m=4&status=';
       await page.goto(base+exactFour+'realized', {waitUntil:'networkidle'});await ready(page);

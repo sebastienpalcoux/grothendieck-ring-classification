@@ -72,6 +72,15 @@ def paper_library(papers):
 
 
 def home_page(source, papers):
+    description = (
+        "Unrestricted classifications of Grothendieck rings in ranks 2–7, with census records "
+        "through rank 12. AI-generated research. Human verification is pending."
+    )
+    for attribute in ('name="description"', 'property="og:description"'):
+        source = replace_once(
+            source, rf'<meta {attribute} content="[^"]*">',
+            f'<meta {attribute} content="{description}">',
+        )
     release = paper_library(papers)
     if 'id="revised-editions"' in source:
         source = replace_once(
@@ -155,6 +164,43 @@ def home_page(source, papers):
 
 
 def review_page(source, papers):
+    rank5 = papers["5"]
+    rank5_link = pdf(rank5, f"{rank5['pages']}-page paper")
+    rank5_panel = (
+        '<section class="review-panel" id="rank-five"><h2>Rank five · unrestricted classification</h2>'
+        f'<p>The {rank5_link} classifies 17 based rings, '
+        'each with a unitary realization. Every complex rank-five fusion category has a pseudo-unitary '
+        'Galois conjugate and admits a spherical structure. The sharp bounds are '
+        '<strong>μ ≤ 4</strong> and <strong>FPdim ≤ 48 + 24√3</strong>.</p>'
+        f'<p><a href="{PAPERS}/{rank5["slug"]}.tex">LaTeX source</a> · '
+        f'<a href="{PAPERS}/catalogues/rank5.json">Catalogue</a> · '
+        f'<a href="{PAPERS}/verification/rank5-reproduction.zip">Reproduction package</a></p>'
+        f'<p>The <a href="{GITHUB}/blob/main/supplements/rank5/sharp/README.md">earlier census replay</a> '
+        'records 269 rings, with 114 within both sharp bounds, 97 exclusions and 17 model identifications. '
+        'The earlier multiplicity-twenty census records 40,999 rings, with 40,982 exclusions and 17 models.</p>'
+        '</section>'
+    )
+    if 'id="rank-five"' in source:
+        source = replace_once(source, r'<section class="review-panel" id="rank-five">.*?</section>', rank5_panel)
+    else:
+        rank6_start = '<section class="review-panel" id="rank-six">'
+        source = source.replace(rank6_start, rank5_panel + "\n    " + rank6_start, 1)
+    source = replace_once(
+        source, r'<p(?: id="review-classification-scope")?>'
+        r'(?:Ranks two through \w+ have unrestricted classification claims\.|'
+        r'The revised papers classify every multiplicity).*?</p>',
+        '<p id="review-classification-scope">The revised papers classify every multiplicity in '
+        '<a href="./#revised-editions">ranks 2–7</a>. The Atlas reports ranks 8–12 '
+        'within the listed census ranges.</p>',
+    )
+    source = source.replace('href="./#papers"', 'href="./#revised-editions"')
+    source = source.replace(
+        'The merged manuscript constructs unitary realizations',
+        'The earlier merged rank-six manuscript constructs unitary realizations',
+    ).replace(
+        'the current merged rank-six paper supplies the later constructions',
+        'the earlier merged rank-six paper contains the later constructions',
+    )
     source = replace_once(
         source, r'<section class="review-panel" id="rank-six">.*?</section>',
         '<section class="review-panel" id="rank-six"><h2>Rank six · unrestricted classification</h2>'
