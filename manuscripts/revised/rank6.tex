@@ -251,14 +251,14 @@ the row for a fusion category, but for a proposed abstract
 ring one must still check its full multiplication table.
 
 The pair $(\mu,j)$ records the identifier $\mathrm{R6}\_\mu\_j$
-in the census of \cite{palatlas}. A dash indicates that the
+in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/supplements/rank6/merged/census/census_through9.json.gz}{bounded census} of \cite{palatlas}. A dash indicates that the
 coefficient exceeds the census range. Write $N_X$ for the
 matrix of multiplication by $X$. The number $D$ is the largest
 root of the characteristic polynomial of $\sum_X N_XN_X^{\mathsf T}$
 by the common positive eigenvector. We display it to two
-decimal places when irrational. The accompanying product tables
-and \code{rings.json} give all coefficients, including both
-orders of multiplication in the noncommutative cases.
+decimal places when irrational. The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/manuscripts/revised/catalogues/rank6.json}{GitHub catalogue}
+gives all coefficients, including both orders of multiplication
+in the noncommutative cases.
 
 \paragraph{Models.}
 Write $\cP_l=\Ad(\SU(2)_l)$, $\cI$ for Ising and $\cH$ for
@@ -293,9 +293,9 @@ $6\,553\,600$ cubic equations for $C_5+40$. The third compares
 finite lists, including the products and the invariants in
 Table~\ref{tab:models}.
 
-The files accompanying the paper contain the exact tests
-under \code{checks/}. The quadratic searches are in its
-\code{quadratic/} subdirectory. To run all tests, use
+The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/manuscripts/revised/verification/rank6-reproduction.zip}{GitHub reproduction package} contains the exact
+code, inputs and certificates. Unpack it and run all tests from
+the directory containing \code{verify.py}:
 \begin{center}
 \texttt{python3 -B -E -S verify.py}
 \end{center}

@@ -916,11 +916,12 @@ conjugate short character rows and integral fusion coefficients
 often exclude all exponents beyond a threshold at once.
 
 \emph{Finite calculations.}
-Run \verb|python3 replay.py --jobs 3| with Python 3.10 or later
-to check the finite tests. Only the standard library is needed.
-The companion tables give one page per ring. The tensors are in
-\path{realized_rings.json}. For comparison up to based isomorphism
-use \verb|python3 catalogue.py match table.json|.
+The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/manuscripts/revised/verification/rank7-reproduction.zip}{GitHub reproduction package} contains the code, input data,
+certificates and \path{Verification.md}. Run \verb|python3 replay.py --jobs 3|
+with Python 3.10 or later. The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/manuscripts/revised/catalogues/rank7.json}{GitHub catalogue} gives all
+33 multiplication tables. To compare tables up to based isomorphism,
+use \verb|python3 catalogue.py match table.json|. For comparison, see the
+earlier \href{https://github.com/sebastienpalcoux/fusion-ring-census/blob/4e81914a6772ccd5aa2a2b5fe1b6e2cd06e2d700/results/rank7/tables.txt.gz}{census through multiplicity five}.
  \section{Induction before and after spherical descent}
 \label{sec:common}
 \subsection{The two based orders}\label{sec:two-orders}
