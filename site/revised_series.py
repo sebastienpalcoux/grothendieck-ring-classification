@@ -121,7 +121,8 @@ def home_page(source, papers):
     band_note = (
         '<p id="atlas-coverage" class="scope-note series-coverage"><strong>Rank seven in the Atlas.</strong> '
         'The published census indexes 28 realized rings through multiplicity five. '
-        f'The {pdf(papers["7"], "unrestricted classification")} gives 33 rings overall, including five at higher multiplicity. '
+        f'The {pdf(papers["7"], "unrestricted classification")} gives 33 rings overall. '
+        'The count table and model catalogue include all 33. '
         f'<a href="{PAPERS}/catalogues/rank7.json">All 33 multiplication tables</a>.</p>'
     )
     if 'id="atlas-coverage"' in source:
@@ -134,9 +135,9 @@ def home_page(source, papers):
     )
     source = replace_once(
         source, r'<p><strong>(?:What “complete” means here|Reading the scope cards)\.</strong>.*?</p>',
-        '<p><strong>Reading the scope cards.</strong> Each census card gives the range and outcomes of '
-        'the released catalogue. The <a href="#revised-editions">rank-two through rank-seven papers</a> '
-        'give unrestricted classifications. A ring is counted up to based-ring isomorphism.</p>',
+        '<p><strong>Reading the scope cards.</strong> The '
+        '<a href="#revised-editions">rank-two through rank-seven papers</a> give unrestricted classifications. '
+        'Census counts cover the listed multiplicity ranges. A ring is counted up to based-ring isomorphism.</p>',
     )
     source = replace_once(
         source, r'<p class="scope-note" id="frontier-update">.*?</p>',
@@ -160,6 +161,15 @@ def home_page(source, papers):
         'Historical frontier proofs and checks · ZIP ↓</a><br><a href="./review.html">Research status and verification →</a></div></div>',
     ) if "Current manuscripts and verification materials." in source else source
     source = source.replace("Current page inventory and checksums ↓", "Earlier page inventory and checksums ↓")
+    source = source.replace("Ranks 2–8 · realized rings JSON", "Ranks 2–8 · released model profiles JSON")
+    source = source.replace("Ranks 2–8 · Grothendieck counts CSV", "Ranks 2–8 · released Grothendieck count snapshot CSV")
+    if 'id="rank7-catalogue-download"' not in source:
+        source = source.replace(
+            '<a href="./data/rank9_rank10_m1.json" download>',
+            f'<a id="rank7-catalogue-download" href="{PAPERS}/catalogues/rank7.json">'
+            'Rank 7 · all 33 multiplication tables ↗</a><a href="./data/rank9_rank10_m1.json" download>',
+            1,
+        )
     return source
 
 
@@ -215,6 +225,8 @@ def review_page(source, papers):
     introduction = (
         '<p id="rank-seven-unrestricted">The '
         f'{pdf(papers["7"], "unrestricted rank-seven paper")} classifies 33 rings, including three noncommutative cases. '
+        'Five have multiplicity above the published census cutoff. '
+        '<a href="./index.html?rank=7#atlas">Browse all rank-seven counts</a> · '
         f'<a href="{PAPERS}/catalogues/rank7.json">Full catalogue</a> · '
         f'<a href="{PAPERS}/verification/rank7-reproduction.zip">Proofs and exact checks</a>. '
         'The figures below describe the published census through multiplicity five.</p>'
@@ -230,7 +242,12 @@ def review_page(source, papers):
 
 
 def apply(site, papers):
-    dist = Path(site) / "dist"
+    site = Path(site)
+    dist = site / "dist"
+    if (site.parent / "manuscripts/revised/catalogues/rank7.json").is_file():
+        from rank7_models import build
+
+        build(site)
     for name, renderer in (("index.html", home_page), ("review.html", review_page)):
         path = dist / name
         path.write_text(renderer(path.read_text(), papers))

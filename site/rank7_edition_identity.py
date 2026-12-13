@@ -26,12 +26,16 @@ SERIES_PRESENTATION = frozenset({
     'manuscripts/rank4/README.md', 'manuscripts/rank5/README.md',
     'manuscripts/rank6/README.md', 'manuscripts/rank7/README.md',
     'site/README.md', 'site/check_full_census_browser.cjs',
-    'site/current_presentation.py', 'site/dist/index.html',
+    'site/current_presentation.py', 'site/dist/index.html', 'site/dist/app.js',
     'site/dist/review.html', 'site/dist/theory.html',
     'site/rank7_edition_identity.py', 'tools/render_readme.py',
     'site/revised_series.py', 'site/dist/revised-series.css',
+    'site/rank7_models.py', 'site/dist/data/rank7_models.json',
 })
-SERIES_NEW_PRESENTATION = frozenset({'site/revised_series.py', 'site/dist/revised-series.css'})
+SERIES_NEW_PRESENTATION = frozenset({
+    'site/revised_series.py', 'site/dist/revised-series.css',
+    'site/rank7_models.py', 'site/dist/data/rank7_models.json',
+})
 LEDGER = 'supplements/rank7/output/rank7_ledger.json'
 BUNDLE = 'supplements/rank7/release/rank7-corrected-through-m5.zip'
 BASE = 'f3a41d206fa897a356453121f2a83d3ce72d384e'

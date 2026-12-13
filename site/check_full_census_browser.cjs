@@ -91,9 +91,49 @@ async function noOverflow(page, width, route) {
       assert.deepEqual((await atlas.locator('.ring-card-meta').allInnerTexts()).map(x => x.split('/').at(-1).trim()),
                        ['R7_4_2','R7_4_2019']);
       await atlas.locator('#catalogue-scope').click();
-      assert.match(await atlas.locator('#catalogue-context').innerText(), /28 realized rings at rank 7/);
-      assert.equal(await atlas.locator('.ring-card').count(),28);
+      assert.match(await atlas.locator('#catalogue-context').innerText(), /33 realized rings at rank 7/);
+      assert.equal(await atlas.locator('.ring-card').count(),33);
       assert.match(await atlas.locator('#atlas-coverage').innerText(), /28 realized rings through multiplicity five.*33 rings overall/);
+      const scope = atlas.locator('#scope-cards .scope-card').filter({hasText:'RANK 7 / COMPLEX'});
+      assert.match(await scope.innerText(), /ALL MULTIPLICITIES[\s\S]+33 realized Grothendieck rings/);
+      const bandCell = m => atlas.locator(`#count-table tr[data-multiplicity="${m}"] .count-cell`);
+      for (const [m, ids] of [
+        [6,['C6plus6']], [10,['HeckeDual','Rank40']], [12,['DihedralPlus12']], [19,['Exceptional']],
+      ]) {
+        const cell = bandCell(m);
+        assert.equal(await cell.innerText(), String(ids.length));
+        await cell.click();
+        assert.match(await atlas.locator('#cell-detail').innerText(), /Outside the published census/);
+        assert.deepEqual((await atlas.locator('.ring-card-meta').allInnerTexts())
+          .map(x => x.split('/').at(-1).trim()).sort(), ids.sort());
+      }
+      const exceptional = atlas.locator('.ring-card').filter({hasText:'Exceptional'});
+      await exceptional.locator('.open-ring').click();
+      const dialog = atlas.locator('#ring-dialog[open]');
+      assert.match(await dialog.locator('#ring-kicker').innerText(), /MULTIPLICITY 19 · Exceptional/);
+      assert.equal(await dialog.locator('.matrix-btn').count(),7);
+      const pending = atlas.waitForEvent('download');
+      await dialog.getByRole('link', {name:'Download Exceptional fusion tensor as a Python list (.txt)', exact:true}).click();
+      const exactTensor = await pending;
+      assert.equal(exactTensor.suggestedFilename(),'Exceptional.txt');
+      const local = path.join(out,`rank7-exceptional-${width}.txt`);
+      await exactTensor.saveAs(local);
+      const tensor = JSON.parse(fs.readFileSync(local,'utf8'));
+      assert.equal(tensor.length,7);
+      assert.equal(Math.max(...tensor.flat(2)),19);
+      assert.match(await dialog.locator('.profile-note').last().innerText(),
+        new RegExp(crypto.createHash('sha256').update(JSON.stringify(tensor)).digest('hex')));
+      await dialog.locator('#close-ring').click();
+      await atlas.goto(base+'/index.html?rank=7&m=6', {waitUntil:'networkidle'});
+      await atlas.locator('#ring-cards .ring-card').first().waitFor();
+      assert.match(await atlas.locator('.ring-card-meta').innerText(),/C6plus6/);
+      await atlas.route('https://raw.githubusercontent.com/sebastienpalcoux/fusion-ring-census/main/results/census.json', route => route.abort());
+      await atlas.locator('#view-fusion').click();
+      await atlas.locator('#table-scroll[aria-label="Fusion ring count table"]').waitFor();
+      for (const [m, count] of [[1,'43'],[2,'319'],[3,'1,059'],[4,'2,780'],[5,'5,805']]) {
+        assert.equal(await bandCell(m).innerText(),count);
+      }
+      for (const m of [6,10,12,19]) assert.equal(await bandCell(m).count(),0);
       const revised = atlas.locator('#revised-editions');
       assert.equal(await revised.locator('tbody tr').count(), 6);
       assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 6'}).innerText(), /61\s+98/);
@@ -139,7 +179,7 @@ async function noOverflow(page, width, route) {
         assert.equal(await page.locator('.case-checksum').innerText(),
                      crypto.createHash('sha256').update(JSON.stringify(tensor)).digest('hex'));
       }
-      report.interactions.push(width+'px: rank-seven models, exclusions, proof profiles and tensor downloads');
+      report.interactions.push(width+'px: all 33 rank-seven models, four new multiplicity bands, exact tensor download and the unchanged bounded census');
     }
     if (width === 390) {
       for (const [id,m] of [['Half-E6-m16',16],['C5+40',40]]) {

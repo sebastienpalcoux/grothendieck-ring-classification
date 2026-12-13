@@ -55,7 +55,9 @@ function linkUnresolvedText(container,text,filters={}) {
 }
 function tensorDownload(ring,classes="download-tensor") {
   const anchor=element("a",classes,"Download fusion tensor (.txt) ↓");
-  anchor.href=`./downloads/fusion-tensors/${encodeURIComponent(ring.id)}.txt`;
+  anchor.href=ring.rank===7 && ring.outside_census
+    ? `data:text/plain;charset=utf-8,${encodeURIComponent(JSON.stringify(ring.fusion_tensor)+"\n")}`
+    : `./downloads/fusion-tensors/${encodeURIComponent(ring.id)}.txt`;
   anchor.download=`${ring.id}.txt`;
   anchor.setAttribute("aria-label",`Download ${ring.id} fusion tensor as a Python list (.txt)`);
   return anchor;
@@ -68,7 +70,36 @@ function visibleCountRows(data=state.data) {
 }
 function countRow(rank, multiplicity) {
   const key=`${rank}:${multiplicity}`;
-  return state.censusMap?.get(key) || (state.mode==="grothendieck" ? state.positiveMap?.get(key) : null);
+  if (state.mode==="fusion") return state.censusMap?.get(key);
+  const realized=state.positiveMap?.get(key);
+  return realized?.outside_census ? realized : state.censusMap?.get(key) || realized;
+}
+async function loadRankSevenModels() {
+  const response=await fetch("./data/rank7_models.json",{cache:"no-cache"});
+  if (!response.ok) throw new Error("Rank-seven manuscript models are unavailable");
+  return (await response.json()).records;
+}
+function addRankSevenModels(records) {
+  const census=state.data.scope.find(record=>record.rank===7);
+  const published=state.models.filter(record=>record.rank===7);
+  if (!Array.isArray(records) || records.length!==5 || published.length!==census?.positive ||
+      new Set([...published,...records].map(record=>record.id)).size!==published.length+records.length ||
+      records.some(record=>record.rank!==7 || record.multiplicity<=census.analyzed_through || !record.outside_census))
+    throw new Error("Rank-seven manuscript models do not match the census snapshot");
+  const extraBands=new Map();
+  for (const record of records) {
+    const m=record.multiplicity;
+    extraBands.set(m,(extraBands.get(m)||0)+1);
+  }
+  for (const [multiplicity,rings] of extraBands) {
+    state.data.grothendieck_rows.push({
+      rank:7,multiplicity,rings,outside_census:true,is_lower_bound:false,
+      source:`${state.data.classification_repository}/blob/main/manuscripts/revised/rank7.pdf`
+    });
+  }
+  state.rankSevenTotal=published.length+records.length;
+  state.models=[...state.models,...records].sort((a,b)=>a.rank-b.rank ||
+    a.multiplicity-b.multiplicity || a.id.localeCompare(b.id,"en",{numeric:true}));
 }
 async function loadFusionCounts() {
   if (state.fusionRequest) return state.fusionRequest;
@@ -317,12 +348,14 @@ function renderDetail() {
       if (status.realized_spherical_nonpseudounitary)
         appendDetailRow(panel,"Spherical, not pseudo-unitary",fmt.format(status.realized_spherical_nonpseudounitary));
     } else appendDetailRow(panel,"Unassessed",fmt.format(status.unassessed));
-  } else if (scope?.kind==="unrestricted") appendDetailRow(panel,"Classification","Unrestricted rank");
+  } else if (scope?.kind==="unrestricted" || (row.rank===7 && outsideCensus)) appendDetailRow(panel,"Classification","Unrestricted rank");
   else if (scope?.kind==="provisional") appendDetailRow(panel,"Classification","Revision in progress");
   else appendDetailRow(panel,"Classification","Categorification not assessed");
   if (row.tensor_download) appendDetailLink(panel,"Data",row.tensor_download,"Download census tensors (.gz) ↓");
-  if (outsideCensus && state.data.rank6_edition?.source_url)
+  if (outsideCensus && row.rank===6 && state.data.rank6_edition?.source_url)
     appendDetailLink(panel,"Source",state.data.rank6_edition.source_url,"Unrestricted rank-six classification ↗");
+  else if (outsideCensus && row.rank===7)
+    appendDetailLink(panel,"Source",row.source,"Unrestricted rank-7 classification ↗");
   else if (typeof row.source==="string" && /^https?:\/\//.test(row.source))
     appendDetailLink(panel,"Source",row.source,"Exact count table ↗");
   else appendDetailRow(panel,"Source",String(row.source||"Census repository"));
@@ -339,16 +372,19 @@ function renderDetail() {
   else if (status?.classification_coverage==="complete_classification")
     note="Each ring in this band is realized or excluded by the stated criteria.";
   if (!assessed) note="Categorification has not been assessed for this census band. No model or exclusion count is asserted.";
-  if (outsideCensus) note="This model is part of the unrestricted rank-six classification and lies outside the historical multiplicity-nine census. The realized count does not give a total number of fusion rings in this band.";
+  if (outsideCensus)
+    note=`The unrestricted rank-${row.rank} classification gives this realized count. This band lies outside the published census, which indexes fusion rings through multiplicity ${scope.analyzed_through}.`;
   panel.append(element("p","detail-note",note));
   if (realized) renderTrend(panel,row);
   if (realized) {
     const browse=element("a","detail-link",`Browse ${fmt.format(realized)} explicit ${realized===1?"ring":"rings"} ↓`);
     browse.href="#rings";panel.append(browse);
   }
-  const records=element("a","detail-link","Browse recorded cases →");
-  records.href=`./records.html?rank=${row.rank}&m=${row.multiplicity}${outsideCensus?"&scope=profiles":""}`;
-  panel.append(records);
+  if (!(outsideCensus && row.rank===7)) {
+    const records=element("a","detail-link","Browse recorded cases →");
+    records.href=`./records.html?rank=${row.rank}&m=${row.multiplicity}${outsideCensus?"&scope=profiles":""}`;
+    panel.append(records);
+  }
   const link=element("a","detail-link","Open census source ↗");
   link.href=state.data.source_repository;
   link.target="_blank";link.rel="noopener";
@@ -359,18 +395,22 @@ function renderScope() {
   grid.replaceChildren();
   for (const record of state.data.scope) {
     const card=element("article","scope-card");
-    const unrestricted=record.kind==="unrestricted" || record.through===null;
+    const completeRankSeven=record.rank===7 && state.rankSevenTotal;
+    const unrestricted=completeRankSeven || record.kind==="unrestricted" || record.through===null;
     card.append(element("div","scope-index",`RANK ${record.rank} / COMPLEX`));
     card.append(element("div","scope-rank",`r = ${record.rank}`));
     card.append(element("div","scope-limit",unrestricted?"ALL MULTIPLICITIES":record.through>0?`COMPLETE THROUGH m ≤ ${record.through}`:"NO COMPLETE INITIAL BAND"));
     let summary;
     if (!unrestricted && record.rings!==null && record.positive!==null)
       summary=`${record.unresolved?"≥ ":""}${fmt.format(record.positive)} realized among ${fmt.format(record.rings)} analyzed fusion rings through m ≤ ${record.analyzed_through}. ${record.unresolved?`${fmt.format(record.unresolved)} unresolved.`:""}`;
+    else if (completeRankSeven) summary=`${fmt.format(state.rankSevenTotal)} realized Grothendieck rings. Unrestricted classification.`;
     else summary=`${fmt.format(record.positive)} realized Grothendieck rings. ${record.note||"Unrestricted classification."}`;
     const description=element("p","scope-description",summary);
     if (record.unresolved) linkUnresolvedText(description,`${fmt.format(record.unresolved)} unresolved`,{rank:record.rank,max_m:record.analyzed_through});
     card.append(description);
-    if (unrestricted && record.rings!==null && record.analyzed_through!==null)
+    if (completeRankSeven)
+      card.append(element("p","scope-extra",`The ${fmt.format(record.rings)}-ring census through m ≤ ${record.analyzed_through} indexes ${record.positive} realized models.`));
+    else if (unrestricted && record.rings!==null && record.analyzed_through!==null)
       card.append(element("p","scope-extra",`Historical census through m ≤ ${record.analyzed_through}: ${fmt.format(record.rings)} fusion rings. The unrestricted theorem has no imposed multiplicity cutoff.`));
     else if (!unrestricted && record.rings!==null && record.note) card.append(element("p","scope-extra",record.note));
     grid.append(card);
@@ -853,9 +893,10 @@ async function start() {
     state.data=await response.json();
     state.data.classification_rows=(await statusResponse.json()).rows;
     state.models=(await modelsResponse.json()).records;
-    const catalogue = await RingCatalogue.load();
+    const [catalogue,rankSevenModels] = await Promise.all([RingCatalogue.load(),loadRankSevenModels()]);
     RingCatalogue.mergeAtlas(state, catalogue);
     if (!Array.isArray(state.data.rows) || !state.data.rows.length) throw new Error("No counts");
+    addRankSevenModels(rankSevenModels);
     state.data.rows=state.data.rows.map((r)=>({...r,rank:Number(r.rank),multiplicity:Number(r.multiplicity),rings:Number(r.rings)}));
     state.data.grothendieck_rows=(state.data.grothendieck_rows||[]).map((r)=>({...r,rank:Number(r.rank),multiplicity:Number(r.multiplicity),rings:Number(r.rings)}));
     state.censusMap=new Map(state.data.rows.map((r)=>[`${r.rank}:${r.multiplicity}`,r]));
