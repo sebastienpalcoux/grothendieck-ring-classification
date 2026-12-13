@@ -25,17 +25,17 @@ The rank-six classification contains all four new constructions, including the q
 
 The Atlas indexes individual records in the released census ranges. At rank seven it includes 28 realized rings through multiplicity five. The catalogue in the table above includes the five further models.
 
-| Rank | Released classification range | Outcome |
+| Rank | Multiplicity range | Outcome |
 |---:|---|---|
-| 7 | Through multiplicity 5 | 9,978 exclusions and 28 models |
-| 8 | Through multiplicity 3 | 4,404 exclusions, 94 models and 2 open cases |
-| 9 | Through multiplicity 2 | 2,148 exclusions, 76 models and 1 open case |
-| 10 | Multiplicity 1 | 136 exclusions and 58 models |
-| 11 | Multiplicity 1 | 155 exclusions and 27 models |
-| 12 | Multiplicity 1 | 480 exclusions and 152 models |
+| 7 | Through 5 | 9,978 excluded, 28 realized |
+| 8 | Through 3 | 4,404 excluded, 94 realized, 2 open cases |
+| 9 | Through 2 | 2,148 excluded, 76 realized, 1 open case |
+| 10 | Through 1 | 136 excluded, 58 realized |
+| 11 | Through 1 | 155 excluded, 27 realized |
+| 12 | Through 1 | 480 excluded, 152 realized |
 
 <!-- current-frontier -->
-**Three open cases in these census ranges.** [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928), [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) and [R9_2_137](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R9_2_137). [Open-case directory and tensors](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html).
+The released census ranges have **3 open cases.** [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928), [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) and [R9_2_137](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R9_2_137). [Open-case directory and tensors](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html).
 <!-- /current-frontier -->
 
 <details id="grothendieck-rings--known-realizations-at-each-exact-multiplicity">

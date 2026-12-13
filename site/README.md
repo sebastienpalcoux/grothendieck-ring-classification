@@ -10,7 +10,7 @@
 
 The [revised classification papers](../manuscripts/revised/README.md) give 133 based rings in ranks 2–7 without a multiplicity bound. The [rank-six classification](../manuscripts/revised/rank6.pdf) contains all 61 rings and all four new constructions in 98 pages. The [companion](../manuscripts/revised/rank6-companion.pdf) treats braidings, Morita equivalences and arithmetic. The [rank-seven classification](../manuscripts/revised/rank7.pdf) gives 33 rings, including three noncommutative cases.
 
-The Atlas indexes 28 rank-seven models through multiplicity five. [Download the complete rank-seven catalogue](../manuscripts/revised/catalogues/rank7.json) for all 33 multiplication tables.
+The Atlas indexes 28 rank-seven models through multiplicity five. [Download the complete rank-seven catalogue](../manuscripts/revised/catalogues/rank7.json) for all 33 multiplication tables. The [project overview](../README.md#census-and-open-cases) lists the census cutoffs and outcomes by rank.
 
 All ranks through twelve use the same [record directory](https://sebastienpalcoux.github.io/grothendieck-ring-classification/records.html), model catalogue, manuscript shelf and [open-case list](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html). Choose the full census or detailed profiles. Records are ordered by rank, exact multiplicity and identifier; the directory shows 24 per page and loads tensors only on request.
 
