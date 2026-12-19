@@ -4,7 +4,7 @@ The [revised series](revised/README.md) contains the six classifications in rank
 
 The rank-eight manuscript proves finiteness and exhibits 127 rings. Its [tables and verification files](revised/verification/rank8/README.md) are independent of the bounded census.
 
-**Three cases remain open in the earlier census records.** R6_4_155, R6_8_1660 and R8_3_941 have the unitary realizations constructed in the merged rank-six book. R8_3_928, R8_3_1154 and R9_2_137 remain unresolved. The older exclusion of R8_3_1768 and the subsequent restrictions on the remaining cases are preserved. The [current realization overlay](../data/rank6_merged_revision.json) records the changes.
+**Two cases remain open in the bounded census.** The [rank-eight paper](revised/rank8.pdf) realizes R8_3_1154 as the Hecke dual H₄ (No. 95). R8_3_928 is candidate A1. R9_2_137 remains open. See the [comparison with earlier profiles](revised/catalogues/rank8-atlas.json) and the [earlier rank-six update](../data/rank6_merged_revision.json).
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 

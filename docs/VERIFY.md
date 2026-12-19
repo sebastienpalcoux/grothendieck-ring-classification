@@ -10,6 +10,12 @@ The [reproduction package](../manuscripts/revised/verification/rank8-reproductio
 
 The [driver](../manuscripts/revised/verification/rank8/checks/run.py) checks the calculations and compares its output with the [transcript](../manuscripts/revised/verification/rank8/checks/expected.txt). To check just the 127 realized rings and four explicit candidates, run `python3 -B checks/inventory.py`. The main replay is offline. The comparison with the Anyon Atlas is optional.
 
+For the independent comparison with the earlier Atlas, run the following in the repository root.
+
+    python3 -B manuscripts/revised/catalogues/compare_rank8.py
+
+This compares all 512 coefficients per profile after a basis permutation. The [published maps](../manuscripts/revised/catalogues/rank8-atlas.json) cover 96 profiles. R8_3_1154 is row 95, the Hecke dual H₄. R8_3_928 is candidate A1. The comparison is separate from the manuscript replay.
+
 ## Earlier atlas editions and evidence
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
