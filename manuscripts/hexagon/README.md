@@ -1,6 +1,6 @@
 # Hexagon editions
 
-The [revised ranks two through seven series](../revised/README.md) lists the PDFs, standalone LaTeX and submission ZIPs. The [deposit metadata](../revised/hexagon/metadata.json) lists the five existing records and four new works.
+The [revised series through rank eight](../revised/README.md) lists the PDFs, standalone LaTeX and submission ZIPs with their [deposit metadata](../revised/hexagon/metadata.json). The [rank-eight submission ZIP](../revised/hexagon/rank8-source.zip) contains only `main.tex`, including the bibliography. The [data and checks](../revised/verification/rank8/README.md) are hosted separately on GitHub.
 
 ## Earlier submission packages
 

@@ -1,8 +1,10 @@
 # Manuscripts
 
-The [revised rank-two through rank-seven series](revised/README.md) contains the six unrestricted classifications, the rank-six companion and the three rank-seven companion papers. The rank-six classification gives all 61 rings and all four new constructions in 98 pages. The rank-seven classification gives all 33 rings.
+The [revised series](revised/README.md) contains the six classifications in ranks two through seven, the rank-six and rank-seven companions and the new [rank-eight manuscript](revised/rank8.pdf). The rank-six classification gives all 61 rings and all four new constructions in 98 pages. The rank-seven classification gives all 33 rings.
 
-**Current frontier: three unresolved cases.** R6_4_155, R6_8_1660 and R8_3_941 have the unitary realizations constructed in the merged rank-six book. R8_3_928, R8_3_1154 and R9_2_137 remain unresolved. The older exclusion of R8_3_1768 and the subsequent restrictions on the remaining cases are preserved. The [current realization overlay](../data/rank6_merged_revision.json) records the changes.
+The rank-eight manuscript proves finiteness and exhibits 127 rings. Its [tables and verification files](revised/verification/rank8/README.md) are independent of the bounded census.
+
+**Three cases remain open in the earlier census records.** R6_4_155, R6_8_1660 and R8_3_941 have the unitary realizations constructed in the merged rank-six book. R8_3_928, R8_3_1154 and R9_2_137 remain unresolved. The older exclusion of R8_3_1768 and the subsequent restrictions on the remaining cases are preserved. The [current realization overlay](../data/rank6_merged_revision.json) records the changes.
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
@@ -16,7 +18,8 @@ The following inventory lists the atlas manuscripts once, in rank order. Counts 
 | Rank five | [PDF](revised/rank5.pdf) | [TeX](revised/rank5.tex) | 30 |
 | Rank six | [PDF](revised/rank6.pdf) | [TeX](revised/rank6.tex) | 98 |
 | Rank seven | [PDF](revised/rank7.pdf) | [TeX](revised/rank7.tex) | 200 |
-| Rank eight | [PDF](rank8/paper/rank8.pdf) | [TeX](rank8/paper/rank8.tex) | 153 |
+| Rank eight, arbitrary multiplicities (partial classification) | [PDF](revised/rank8.pdf) | [TeX](revised/rank8.tex) | 1192 |
+| Rank eight, earlier bounded census | [PDF](rank8/paper/rank8.pdf) | [TeX](rank8/paper/rank8.tex) | 153 |
 | Rank-nine and rank-ten multiplicity-one classification | [PDF](../publications/rank9-rank10/paper/rank9-rank10.pdf) | [TeX](../publications/rank9-rank10/paper/rank9-rank10.tex) | 35 |
 | Rank-nine multiplicity-two classification | [PDF](../publications/rank9-m2/paper/rank9-m2.pdf) | [TeX](../publications/rank9-m2/paper/rank9-m2.tex) | 57 |
 | Rank-eleven multiplicity-one classification | [PDF](../publications/rank11/paper/rank11.pdf) | [TeX](../publications/rank11/paper/rank11.tex) | 18 |

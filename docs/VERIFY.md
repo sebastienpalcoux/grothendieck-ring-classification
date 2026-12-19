@@ -2,6 +2,14 @@
 
 The [revised ranks two through seven series](../manuscripts/revised/README.md#data-and-verification) has reproduction packages for ranks four through seven. These include the exact calculations used in the rank-six and rank-seven proofs. The mathematical proofs in ranks two through five can be read by hand.
 
+## Rank eight
+
+The [reproduction package](../manuscripts/revised/verification/rank8-reproduction.zip) includes the two source tables, the exported tensors, the modular data and the exact checks. Unzip it and run the following from the directory containing the [guide](../manuscripts/revised/verification/rank8/README.md), using Python 3.10 or later and PARI/GP.
+
+    python3 -B checks/run.py
+
+The [driver](../manuscripts/revised/verification/rank8/checks/run.py) checks the calculations and compares its output with the [transcript](../manuscripts/revised/verification/rank8/checks/expected.txt). To check just the 127 realized rings and four explicit candidates, run `python3 -B checks/inventory.py`. The main replay is offline. The comparison with the Anyon Atlas is optional.
+
 ## Earlier atlas editions and evidence
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.

@@ -21,6 +21,8 @@ The unrestricted classification papers give **133 based rings in ranks 2–7**. 
 
 The rank-six classification contains all four new constructions, including the quartic Morita pair and the near-group model C₅+40. The rank-seven classification includes three noncommutative rings. [LaTeX, submission ZIPs and verification packages](manuscripts/revised/README.md).
 
+The [rank-eight sequel](manuscripts/revised/rank8.pdf) proves finiteness and gives **at least 127 rings**, including 33 noncommutative rings. It treats arbitrary multiplicities. The [tables](manuscripts/revised/catalogues/rank8.json) list the 127 constructions and four explicit open candidates separately. The remaining simple cases are discussed in the paper. [TeX](manuscripts/revised/rank8.tex) · [Exact checks](manuscripts/revised/verification/rank8/README.md).
+
 ## Census and open cases
 
 The Atlas indexes individual records in the released census ranges. At rank seven it includes 28 realized rings through multiplicity five. The catalogue in the table above includes the five further models.
