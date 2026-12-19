@@ -2,6 +2,8 @@
 
 The [revised series through rank eight](../revised/README.md) lists the PDFs, standalone LaTeX and submission ZIPs with their [deposit metadata](../revised/hexagon/metadata.json). The [rank-eight submission ZIP](../revised/hexagon/rank8-source.zip) contains only `main.tex`, including the bibliography. The [data and checks](../revised/verification/rank8/README.md) are hosted separately on GitHub.
 
+The rank-eight archive omits leading indentation from the [standalone source](../revised/rank8.tex) to fit Hexagon’s 4 MiB limit per text file. Line numbers and the typeset pages are unchanged.
+
 ## Earlier submission packages
 
 The five manuscripts use the uniform title **Grothendieck rings of complex fusion categories: rank N**. The 72-page rank-five revision on Hexagon includes the author byline and updated AI disclosure.
