@@ -305,6 +305,15 @@ def check_site(root=None, repository=None):
     require(not set(ids) & {r["id"] for r in realized},
             "A ring appears as both unresolved and realized")
     scope_source = read_json(repository / "site/categorification_scope.json")
+    # The base ledgers cite the retained pre-Hecke guides. Check the old citations
+    # against the archive, then check the live records against the revised guides.
+    if (root / "data/rank8_models.json").is_file():
+        from rank8_models import bind_scope_guides, guide_bindings
+        overlay = read_json(root / "data/rank8_models.json")
+        require(overlay["scope_guides"] == guide_bindings(repository), "Guide editions differ from the catalogue")
+        scopes = (scope for group in ("cases", "closed_cases", "realized_cases")
+                  for scope in scope_source[group].values())
+        bind_scope_guides(repository, unresolved + resolved + realized, scopes)
     require(scope_source.get("levels") == list(STRUCTURE_LEVELS), "Categorification hierarchy is not ordered from general to unitary")
     require(set(scope_source.get("cases", {})) == set(ids), "Categorification audit does not cover precisely the current cases")
     sys.path.insert(0, str(repository / "tools"))

@@ -2,7 +2,7 @@
 // One catalogue for every rank; source-bound research payloads remain intact.
 globalThis.RingCatalogue = (() => {
   const sources = ["rank9_rank10_m1.json", "rank11_m1.json", "rank9_m2.json", "rank12_m1.json"];
-  const dataVersion = "e4dde2ad9f50e08b343b";
+  const dataVersion = "3ae2a801bb8c8012f450";
   let pending;
   async function fetchJSON(name) {
     const response = await fetch(`./data/${name}?v=${dataVersion}`);
@@ -16,6 +16,17 @@ globalThis.RingCatalogue = (() => {
     ]).then(([realized, unresolved, resolved, ...updates]) => {
       const rankEight = updates.pop();
       const properties = updates.pop();
+      // Legacy profiles retain the proof guides of their own edition on disk.
+      for (const record of [...realized.records, ...unresolved.cases, ...resolved.cases]) {
+        const sources = record.categorification_scope?.braided?.sources || [];
+        for (const source of [...(record.evidence || []), ...sources]) {
+          if (!Object.hasOwn(rankEight.scope_guides, source.path)) continue;
+          const edition = rankEight.scope_guides[source.path];
+          if (source.sha256 !== edition.before_sha256)
+            throw new Error("Unexpected proof guide version for " + record.id);
+          source.sha256 = edition.after_sha256;
+        }
+      }
       const attach = ring => {const entry = properties.records[ring.id]; if (!entry || entry.tensor_sha256 !== ring.tensor_sha256) throw new Error("Ring properties do not match the tensor: " + ring.id); return {...ring, properties: entry.properties};};
       const models = [...realized.records, ...updates.flatMap(p => p.cases.filter(r => ["unitarily_realized", "pseudo_unitarily_realized", "realized"].includes(r.status)))];
       const cases = new Map(models.map(r => [r.id, {...r, status: r.status || (r.existence === "unitary" ? "unitarily_realized" : "realized")} ]));

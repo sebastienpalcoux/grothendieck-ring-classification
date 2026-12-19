@@ -40,6 +40,7 @@ SERIES_PRESENTATION = frozenset({
     'site/FULL_CENSUS.md',
     'site/build_full_census.py',
     'site/check_cases.mjs',
+    'site/check_cases.py',
     'site/check_full_census.py',
     'site/check_rank9_m2.mjs',
     'site/check_rank9_m2.py',

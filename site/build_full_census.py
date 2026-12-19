@@ -60,7 +60,8 @@ def version_inputs():
     paths = [SITE / 'census_sources.json', SITE / 'census_properties.cpp', Path(__file__),
              ROOT / 'data/classification_summary_all_ranks.json',
              DIST / 'data/ring_property_flags.json']
-    paths += [SITE / 'rank8_models.py', *(ROOT / key for key in rank8_models.DIGESTS)]
+    paths += [SITE / 'rank8_models.py', *(ROOT / key for key in rank8_models.DIGESTS),
+              *(ROOT / key for key in rank8_models.SCOPE_GUIDES)]
     paths += [DIST / 'data' / name for name in SOURCES]
     return {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in paths}
 

@@ -8,6 +8,7 @@ import hashlib
 from itertools import product
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 PAPER = "manuscripts/revised/"
 CATALOGUE = PAPER + "catalogues/rank8.json"
@@ -27,6 +28,7 @@ UNITARY = "https://doi.org/10.1112/jlms.70532"
 H4 = "R8_3_1154"
 A1 = "R8_3_928"
 OPEN = [A1, "R9_2_137"]
+SCOPE_GUIDES = ("site/BRAIDED_CATEGORIFICATION.md", "site/CATEGORIFICATION_SCOPE.md")
 MODELS = "site/dist/data/rank8_models.json"
 DOWNLOAD = "site/dist/downloads/census-open-cases.py"
 NAMES = {
@@ -79,6 +81,42 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def guide_bindings(root):
+    """Verify the two editions of each proof guide before updating its references."""
+    from rank7_edition_identity import SERIES_PREDECESSOR, SERIES_RECEIPT
+
+    receipt = json.loads((root / SERIES_RECEIPT).read_bytes())
+    archive = root / SERIES_PREDECESSOR
+    require(digest(archive.read_bytes()) == receipt["predecessor_sha256"], "guide archive")
+    bindings = {}
+    with ZipFile(archive) as prior:
+        for path in SCOPE_GUIDES:
+            entry = receipt["presentation"][path]
+            require(digest(prior.read(path)) == entry["before_sha256"], "archived guide: " + path)
+            require(digest((root / path).read_bytes()) == entry["after_sha256"], "current guide: " + path)
+            bindings[path] = entry
+    return bindings
+
+
+def bind_scope_guides(root, records, scopes=()):
+    """Transport citations in memory, preserving every deposited dossier on disk."""
+    bindings = guide_bindings(root)
+
+    def update(sources):
+        for source in sources:
+            path = source.get("path")
+            if path in bindings:
+                entry = bindings[path]
+                require(source.get("sha256") == entry["before_sha256"], "prior guide citation: " + path)
+                source["sha256"] = entry["after_sha256"]
+
+    for scope in scopes:
+        update(scope.get("braided", {}).get("sources", []))
+    for record in records:
+        update(record.get("evidence", []))
+        update(record.get("categorification_scope", {}).get("braided", {}).get("sources", []))
+
+
 def citation(path, name, anchor=""):
     return {"label": name, "path": path, "sha256": DIGESTS[path], "url": BLOB + path + anchor}
 
@@ -120,6 +158,7 @@ def check_maps(book, comparison, profiles):
 def revise(root, profiles):
     book, comparison, lines = edition(root)
     matches = check_maps(book, comparison, profiles)
+    bind_scope_guides(root, profiles.values())
     h4, a1 = profiles[H4], profiles[A1]
     require(h4["status"] == a1["status"] == "unresolved", "unexpected starting frontier")
     transport = citation(MAPS, "All 96 verified basis permutations")
@@ -228,6 +267,7 @@ def build(site, check=False):
             r["id"] for r in records[1:]), "model ID collision")
     payload = {
         "schema": "rank-eight-model-overlay/v1", "edition": EDITION,
+        "scope_guides": guide_bindings(root),
         "source_sha256": DIGESTS, "remaining_ids": OPEN,
         "realized_by_multiplicity": comparison["realized_by_multiplicity"],
         "explicit_candidates": comparison["explicit_candidates"], "records": records,

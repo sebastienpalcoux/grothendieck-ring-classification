@@ -344,6 +344,20 @@ const fetchCatalogue=async url=>({ok:true,json:async()=>structuredClone(payloads
 const catalogueContext=context();catalogueContext.document.querySelector=()=>null;catalogueContext.fetch=fetchCatalogue;
 vm.createContext(catalogueContext);vm.runInContext(read("catalogue.js"),catalogueContext);
 const catalogue=await catalogueContext.RingCatalogue.load();
+for (const file of ["BRAIDED_CATEGORIFICATION.md", "CATEGORIFICATION_SCOPE.md"]) {
+  const guide = "site/" + file;
+  const hash = createHash("sha256").update(fs.readFileSync(path.join(dist, "..", file))).digest("hex");
+  let count = 0;
+  for (const record of [...catalogue.cases, ...catalogue.models]) {
+    const sources = record.categorification_scope?.braided?.sources || [];
+    for (const source of [...(record.evidence || []), ...sources]) {
+      if (source.path !== guide) continue;
+      assert.equal(source.sha256, hash, record.id + " guide digest: " + guide);
+      count++;
+    }
+  }
+  assert(count > 0, "Missing guide citations: " + guide);
+}
 assert.equal(catalogue.models.length,536);
 assert.equal(catalogue.cases.length,3464);
 assert.equal(new Set(catalogue.cases.map(r=>r.id)).size,3464);
@@ -408,7 +422,19 @@ assert.match(pseudoView.textContent,/Unitarity remains unproved/);
 assert.doesNotMatch(pseudoView.textContent,/General categorifiability remains unresolved/);
 const state={data:structuredClone(atlas),models:structuredClone(realized)};state.data.classification_rows=structuredClone(statuses);
 catalogueContext.RingCatalogue.mergeAtlas(state,catalogue);
-for (const original of realized) {const {properties,...record}=state.models.find(r=>r.id===original.id);assert.equal(JSON.stringify(record),JSON.stringify(original));}
+for (const original of realized) {
+  const {properties, ...record} = state.models.find(r => r.id === original.id);
+  const expected = structuredClone(original);
+  // For previously realized profiles only the two guide digests can change.
+  const sources = expected.categorification_scope?.braided?.sources || [];
+  for (const source of [...(expected.evidence || []), ...sources]) {
+    if (!["site/BRAIDED_CATEGORIFICATION.md", "site/CATEGORIFICATION_SCOPE.md"].includes(source.path)) continue;
+    const binding = payloads["rank8_models.json"].scope_guides[source.path];
+    assert.equal(source.sha256, binding.before_sha256);
+    source.sha256 = createHash("sha256").update(fs.readFileSync(path.join(dist, "../..", source.path))).digest("hex");
+  }
+  assert.equal(JSON.stringify(record), JSON.stringify(expected), original.id);
+}
 assert.equal(state.data.rows.length,atlas.rows.length+5);
 assert.equal(state.data.scope.length,atlas.scope.length+4);
 assert.equal(new Set(state.models.map(r=>r.id)).size,536);
