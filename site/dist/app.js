@@ -55,7 +55,7 @@ function linkUnresolvedText(container,text,filters={}) {
 }
 function tensorDownload(ring,classes="download-tensor") {
   const anchor=element("a",classes,"Download fusion tensor (.txt) ↓");
-  anchor.href=ring.rank===7 && ring.outside_census
+  anchor.href=[7,8].includes(ring.rank) && ring.outside_census
     ? `data:text/plain;charset=utf-8,${encodeURIComponent(JSON.stringify(ring.fusion_tensor)+"\n")}`
     : `./downloads/fusion-tensors/${encodeURIComponent(ring.id)}.txt`;
   anchor.download=`${ring.id}.txt`;
@@ -99,6 +99,24 @@ function addRankSevenModels(records) {
   }
   state.rankSevenTotal=published.length+records.length;
   state.models=[...state.models,...records].sort((a,b)=>a.rank-b.rank ||
+    a.multiplicity-b.multiplicity || a.id.localeCompare(b.id,"en",{numeric:true}));
+}
+function addRankEightModels(edition) {
+  const added=edition.records.slice(1);
+  const records=[...state.models.filter(r=>r.rank===8),...added];
+  if (records.length!==127 || added.length!==32 || new Set(records.map(r=>r.id)).size!==127 ||
+      added.some(r=>r.rank!==8 || r.multiplicity<4 || !r.outside_census))
+    throw new Error("Rank-eight manuscript models do not match the census snapshot");
+  for (const [key,rings] of Object.entries(edition.realized_by_multiplicity)) {
+    const multiplicity=Number(key);
+    if (records.filter(r=>r.multiplicity===multiplicity).length!==rings)
+      throw new Error("Rank-eight realization count mismatch");
+    if (multiplicity>3) state.data.grothendieck_rows.push({
+      rank:8,multiplicity,rings,outside_census:true,is_lower_bound:true,
+      source:`${state.data.classification_repository}/blob/main/manuscripts/revised/rank8.pdf`
+    });
+  }
+  state.models=[...state.models,...added].sort((a,b)=>a.rank-b.rank ||
     a.multiplicity-b.multiplicity || a.id.localeCompare(b.id,"en",{numeric:true}));
 }
 async function loadFusionCounts() {
@@ -349,11 +367,14 @@ function renderDetail() {
         appendDetailRow(panel,"Spherical, not pseudo-unitary",fmt.format(status.realized_spherical_nonpseudounitary));
     } else appendDetailRow(panel,"Unassessed",fmt.format(status.unassessed));
   } else if (scope?.kind==="unrestricted" || (row.rank===7 && outsideCensus)) appendDetailRow(panel,"Classification","Unrestricted rank");
+  else if (outsideCensus && row.rank===8) appendDetailRow(panel,"Classification","Lower bound");
   else if (scope?.kind==="provisional") appendDetailRow(panel,"Classification","Revision in progress");
   else appendDetailRow(panel,"Classification","Categorification not assessed");
   if (row.tensor_download) appendDetailLink(panel,"Data",row.tensor_download,"Download census tensors (.gz) ↓");
   if (outsideCensus && row.rank===6 && state.data.rank6_edition?.source_url)
     appendDetailLink(panel,"Source",state.data.rank6_edition.source_url,"Unrestricted rank-six classification ↗");
+  else if (outsideCensus && row.rank===8)
+    appendDetailLink(panel,"Source",row.source,"Rank-eight paper · Table 1 ↗");
   else if (outsideCensus && row.rank===7)
     appendDetailLink(panel,"Source",row.source,"Unrestricted rank-7 classification ↗");
   else if (typeof row.source==="string" && /^https?:\/\//.test(row.source))
@@ -372,7 +393,9 @@ function renderDetail() {
   else if (status?.classification_coverage==="complete_classification")
     note="Each ring in this band is realized or excluded by the stated criteria.";
   if (!assessed) note="Categorification has not been assessed for this census band. No model or exclusion count is asserted.";
-  if (outsideCensus)
+  if (outsideCensus && row.rank===8)
+    note="Table 1 gives these models beyond multiplicity three. The unrestricted rank-eight classification is still open.";
+  else if (outsideCensus)
     note=`The unrestricted rank-${row.rank} classification gives this realized count. This band lies outside the published census, which indexes fusion rings through multiplicity ${scope.analyzed_through}.`;
   panel.append(element("p","detail-note",note));
   if (realized) renderTrend(panel,row);
@@ -380,7 +403,7 @@ function renderDetail() {
     const browse=element("a","detail-link",`Browse ${fmt.format(realized)} explicit ${realized===1?"ring":"rings"} ↓`);
     browse.href="#rings";panel.append(browse);
   }
-  if (!(outsideCensus && row.rank===7)) {
+  if (!(outsideCensus && [7,8].includes(row.rank))) {
     const records=element("a","detail-link","Browse recorded cases →");
     records.href=`./records.html?rank=${row.rank}&m=${row.multiplicity}${outsideCensus?"&scope=profiles":""}`;
     panel.append(records);
@@ -435,43 +458,45 @@ function renderTheoreticalUpdate() {
   const totalOpen = Object.values(currentRemaining).reduce((a,b)=>a+b,0);
   const rankNames = {"6":"rank-six", "7":"rank-seven", "8":"rank-eight", "9":"rank-nine", "10":"rank-ten"};
   const openText = Object.entries(currentRemaining).filter(([,n])=>n).map(([rank,n])=>`${n} ${rankNames[rank] || `rank-${rank}`}`).join(", ");
+  const residualLabel = m3?.unresolved===1 ? "1 unresolved case" : `${m3?.unresolved} unresolved cases`;
   const scopeText = `General existence remains open for ${openText} rings. ` +
-    (m3 ? `The rank-eight multiplicity-three band has ${fmt.format(m3.excluded)} general exclusions, ${m3.unitarily_realized} unitary models and ${m3.unresolved} unresolved cases. ` : "") +
-    "R8_3_1768 is excluded by pivotal conjugation parity and the complete necessary indicator system. The other current restrictions do not provide another category or general exclusion.";
+    (m3 ? `The rank-eight multiplicity-three band has ${fmt.format(m3.excluded)} general exclusions, ${m3.unitarily_realized} unitary models and ${residualLabel}. ` : "") +
+    (m3?.edition ? "The Hecke dual H₄ realizes R8_3_1154. R8_3_928 remains open as candidate A1." :
+    "R8_3_1768 is excluded by pivotal conjugation parity and the complete necessary indicator system.");
   $("#research-update-title").textContent = `Current classification · ${totalOpen} open cases`;
   $("#theoretical-update-heading").textContent = `Current proofs · ${totalOpen} open cases`;
   $("#research-update-summary").textContent = scopeText;
   $("#theoretical-update-scope").textContent = scopeText + " The current proof notes distinguish the inherited categorical premises, exact certificates, and remaining gaps.";
   for (const selector of ["#research-update-title", "#theoretical-update-heading"]) linkUnresolvedText($(selector), `${totalOpen} open cases`);
   for (const container of [$("#research-update-summary"),$("#theoretical-update-scope")]) {
-    if (m3?.unresolved) linkUnresolvedText(container,`${m3.unresolved} unresolved cases`,{rank:8,m:3});
+    if (m3?.unresolved) linkUnresolvedText(container,residualLabel,{rank:8,m:3});
     for (const [rank,count] of Object.entries(currentRemaining)) if (count) linkUnresolvedText(container,`${count} ${rankNames[rank] || `rank-${rank}`}`,{rank});
   }
   const edition=state.data.rank6_edition;
-  const base = `${state.data.classification_repository}/blob/main/${edition ? "supplements/rank6/merged/README.md" : "evidence/frontier/README.md"}`;
+  const base = m3?.edition ? `${state.data.classification_repository}/blob/main/manuscripts/revised/verification/rank8/README.md` : `${state.data.classification_repository}/blob/main/${edition ? "supplements/rank6/merged/README.md" : "evidence/frontier/README.md"}`;
   $("#latest-research-source").href = base;
-  $("#latest-research-source").textContent = edition ? "Current rank-six proofs and exact checks ↗" : "Current proofs and remaining cases ↗";
+  $("#latest-research-source").textContent = m3?.edition ? "Rank-eight proofs and exact checks ↗" : edition ? "Current rank-six proofs and exact checks ↗" : "Current proofs and remaining cases ↗";
   const actions = $("#theoretical-update-actions");
   actions.replaceChildren();
   const archive = element("a", "", edition ? "Historical frontier proofs and checks · ZIP ↓" : "Current proofs and exact checks · ZIP ↓");
   archive.href = "./downloads/Fusion-Ring-Frontier-Proofs-and-Checks.zip"; archive.download = "";
   const remaining = element("a", "", "Current open tensors · Python ↓");
-  remaining.href = "./downloads/current_remaining_cases.py"; remaining.download = "";
-  const source = element("a", "", edition ? "Evidence for the three remaining cases ↗" : "Proof notes and commands ↗");
-  source.href = edition ? `${state.data.classification_repository}/blob/main/docs/RESEARCH_STATUS.md` : base;
+  remaining.href = "./downloads/census-open-cases.py"; remaining.download = "";
+  const source = element("a", "", "Current open cases ↗");
+  source.href = "./unresolved.html";
   const review = element("a", "", "Research status & verification ↗"); review.href = "./review.html";
   actions.append(archive, remaining, source, review);
   const rows = $("#theoretical-update-rows");
   rows.replaceChildren();
-  const ids = [...new Set(["R8_3_1768", ...(state.data.remaining_ids || [])])].sort((a,b)=>a.localeCompare(b, "en", {numeric:true}));
+  const ids = [...new Set(["R8_3_1768", ...(m3?.edition ? ["R8_3_1154"] : []), ...(state.data.remaining_ids || [])])].sort((a,b)=>a.localeCompare(b, "en", {numeric:true}));
   for (const id of ids) {
     const row = element("tr"); const name = element("th", "", id); name.scope = "row";
-    const proof = element("a", "", id === "R8_3_1768" ? "General exclusion: pivotal conjugation parity →" : "Current restrictions and remaining gap →");
+    const proof = element("a", "", id === "R8_3_1154" ? "Realized by the Hecke dual H₄ →" : id === "R8_3_1768" ? "General exclusion: pivotal conjugation parity →" : "Current restrictions and remaining gap →");
     proof.href = `./case.html?id=${encodeURIComponent(id)}`;
     const cell = element("td"); cell.append(proof); row.append(name, cell); rows.append(row);
   }
   const checksum = $("#theoretical-update-checksum"); checksum.replaceChildren();
-  const manifest = element("a", "", "Current source and download checksums ↓"); manifest.href = "./data/current_publication_revision.json"; manifest.download = "";
+  const manifest = element("a", "", "Current source and download checksums ↗"); manifest.href = `${state.data.classification_repository}/blob/main/data/manuscript_editions/revised-series/receipt.json`;
   checksum.append(manifest);
   notice.querySelector("a").addEventListener("click", () => { details.open = true; });
 }
@@ -479,7 +504,7 @@ function renderTheoreticalUpdate() {
 function renderPapers() {
   const release = state.data.rank6_release;
   if (release) {
-    const date = new Date((state.data.publication_date || state.data.snapshot)+"T12:00:00Z");
+    const date = new Date((state.data.rank8_m3_update?.edition ? "2026-12-19" : state.data.publication_date || state.data.snapshot)+"T12:00:00Z");
     const dateOptions = {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"};
     $("#edition-date").textContent = date.toLocaleDateString("en-GB", {...dateOptions,month:"short"}).toUpperCase();
     $("#snapshot-date").textContent = `Research snapshot · ${date.toLocaleDateString("en-GB", dateOptions)}`;
@@ -897,6 +922,7 @@ async function start() {
     RingCatalogue.mergeAtlas(state, catalogue);
     if (!Array.isArray(state.data.rows) || !state.data.rows.length) throw new Error("No counts");
     addRankSevenModels(rankSevenModels);
+    addRankEightModels(catalogue.rankEight);
     state.data.rows=state.data.rows.map((r)=>({...r,rank:Number(r.rank),multiplicity:Number(r.multiplicity),rings:Number(r.rings)}));
     state.data.grothendieck_rows=(state.data.grothendieck_rows||[]).map((r)=>({...r,rank:Number(r.rank),multiplicity:Number(r.multiplicity),rings:Number(r.rings)}));
     state.censusMap=new Map(state.data.rows.map((r)=>[`${r.rank}:${r.multiplicity}`,r]));

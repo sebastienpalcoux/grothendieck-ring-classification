@@ -1,12 +1,12 @@
 # Project guide
 
-**Current classification · 4 December 2026, revision 20261204g.** The merged rank-six theorem gives exactly **61 based Grothendieck rings**, each with a categorical model. The two former rank-six open cases and their rank-eight Morita partner R8_3_941 have unitary realizations. The repository's three remaining general categorification questions are R8_3_928, R8_3_1154 and R9_2_137.
+**Rank-eight revision · 19 December 2026.** The [rank-eight paper](../manuscripts/revised/rank8.pdf) realizes R8_3_1154 as H₄, row 95. **R8_3_928 and R9_2_137 remain open in the census.** The unrestricted rank-eight classification is partial. The paper lists 127 models and four explicit candidates, three of them above the census cutoff. [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensors](../site/dist/downloads/census-open-cases.py)
 
-> **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
+> **Primarily AI-generated research. Complete human verification is pending.** Exact checks establish only their stated computational scope.
 
 ## Read the project
 
-- [Current ranks 2–6 series](../manuscripts/README.md) gives unrestricted classifications without an initial pivotality assumption.
+- [Ranks 2–7 in the revised series](../manuscripts/revised/README.md) gives unrestricted classifications without an initial pivotality assumption.
 - [Merged rank-six book](../manuscripts/rank6.pdf), [single TeX source](../manuscripts/rank6.tex) and [verification package](../supplements/rank6/merged/README.md) provide the current rank-six result.
 - [Rank-five paper](../manuscripts/rank5.pdf), [reading guide](../manuscripts/rank5/README.md) and [exact replay](../supplements/rank5/sharp/README.md) provide the current rank-five route.
 - [Public Atlas](https://sebastienpalcoux.github.io/grothendieck-ring-classification/) presents the current classification and case records.
@@ -80,12 +80,11 @@ A model must be categorically constructed and matched to the full tensor by an e
 
 ## Current data
 
-[All-rank classification totals](../data/classification_summary_all_ranks.csv) · [Current publication manifest](../data/current_publication_revision.json) · [Three open tensors](../data/current_remaining_cases.py) · [Current frontier and proofs](RESEARCH_STATUS.md)
+[Current rank-eight data](../manuscripts/revised/catalogues/rank8-atlas.json) · [Earlier all-rank totals](../data/classification_summary_all_ranks.csv) · [Earlier publication manifest](../data/current_publication_revision.json) · [Both open census tensors](../site/dist/downloads/census-open-cases.py) · [Current frontier and proofs](RESEARCH_STATUS.md)
 
 The 1,434,042 classes in the bounded census comprise 1,433,508 exclusions,
-529 unitary models, one other realized ring, one pseudo-unitary model with
-unitarity unproved, and three unresolved cases. The two rank-six models beyond
-multiplicity nine are additional to these bounded-census totals.
+530 unitary models, one other realized ring, one pseudo-unitary model with
+unitarity unproved, and two unresolved cases. Models outside the census include two more at rank six, five at rank seven and 32 at rank eight.
 
 ## Construction catalogue
 

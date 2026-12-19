@@ -1,11 +1,11 @@
 # Reader guides and historical records
 
-The current guides describe revision **20261204g**, dated 4 December 2026:
+The current guides include the [rank-eight paper](../manuscripts/revised/rank8.pdf) and the Atlas update of 19 December 2026.
 
 | Guide | Purpose |
 |---|---|
 | [Project guide](PROJECT_GUIDE.md) | Current classification, scope and manuscript navigation. |
-| [Research status](RESEARCH_STATUS.md) | The three remaining general categorification questions and the completed constructions. |
+| [Research status](RESEARCH_STATUS.md) | Two open census questions, the Hecke realization and the higher-multiplicity candidates. |
 | [Verification](VERIFY.md) | Replay commands and the scope of each computation. |
 | [Verification review](PREPUBLICATION_REVIEW.md) | Mathematical dependencies, release checks and their limitations. |
 | [Provenance](PROVENANCE.md) | Current accepted overlays and the identities of preserved earlier ledgers. |

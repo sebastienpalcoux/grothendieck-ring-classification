@@ -1,13 +1,10 @@
 # Provenance and boundaries
 
 <!-- current-frontier -->
-**Current classification · 4 December 2026, revision 20261204g.** Rank six has exactly 61 realized based rings. R6_4_155, R6_8_1660 and R8_3_941 now have unitary realizations. **Three general categorification questions remain:** R8_3_928, R8_3_1154 and R9_2_137. [Current frontier and proofs](RESEARCH_STATUS.md).
+**Rank-eight revision · 19 December 2026.** The [rank-eight paper](../manuscripts/revised/rank8.pdf) realizes R8_3_1154 as H₄, row 95. **R8_3_928 and R9_2_137 remain open in the census.** The unrestricted rank-eight classification is partial. The paper lists 127 models and four explicit candidates, three of them above the census cutoff. [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensors](../site/dist/downloads/census-open-cases.py)
 <!-- /current-frontier -->
 
-The accepted rank-eight exact-multiplicity-three partition now has 3,508
-general exclusions, 17 unitary models and two unresolved cases among the
-unchanged 3,527 inputs. The added model R8_3_941 is a Morita dual constructed
-in the merged rank-six book. R8_3_436 retains its independent general exclusion.
+Of the 3,527 rank-eight rings of exact multiplicity three, 3,508 have general exclusions, 18 have unitary models and one remains open. The [rank-six paper](../manuscripts/revised/rank6.pdf) supplies the Morita partner R8_3_941. The [rank-eight paper](../manuscripts/revised/rank8.pdf#page=193) supplies H₄ for R8_3_1154. R8_3_436 retains its independent general exclusion. The [96 basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) compare the paper with the earlier profiles.
 
 **Rank-seven correction · 13 December 2026.** The [revised §13.5](../manuscripts/rank7/papers/inversion_orbifold_model.tex) excludes `R7_4_35` and `R7_4_2665` by the orders of twists in the Drinfeld center. The 5,805 supplied rank-seven rings of exact multiplicity five have 5,804 general exclusions and one unitary realization, `R7_5_5678` from Rep(AGL(1,7)). These decisions are unchanged.
 
@@ -32,7 +29,7 @@ certificate. Classification decisions are separate from census completeness.
 | 5 | Through 20 (historical census) | Unrestricted: 17 based rings, each with a unitary realization; sphericality and Galois pseudo-unitarity. Sharp bounds μ ≤ 4 and FPdim ≤ 48 + 24√3. |
 | 6 | Through 9 (historical census) | Unrestricted: exactly 61 realized based rings and sphericality for every complex rank-six fusion category. The census contains 59 models; two further models have multiplicities 16 and 40. |
 | 7 | Through 5 | All 10,006 supplied rings are decided, with 9,978 general exclusions and 28 unitary models. |
-| 8 | Through 3 | 4,404 exclusions, 94 unitary models and two unresolved cases. |
+| 8 | Through 3 | 4,404 exclusions, 95 unitary models and one unresolved case. The paper also gives 32 models beyond multiplicity three. |
 
 The current [rank-five paper](../manuscripts/rank5.pdf) and
 [sharp replay](../supplements/rank5/sharp/README.md) use eighteen structural
@@ -61,13 +58,13 @@ preserves the distinction between fresh release checks and inherited
 enumeration or exclusion receipts. Hexagon 2611.01078 remains unchanged.
 
 Across the unchanged 1,434,042-class bounded census, the current accepted
-partition is 1,433,508 exclusions, 529 unitary models, one other realized
-ring, one pseudo-unitary model with unitarity unproved, and three unresolved
-cases. The two out-of-census rank-six models are additional to these totals.
+partition is 1,433,508 exclusions, 530 unitary models, one other realized
+ring, one pseudo-unitary model with unitarity unproved, and two unresolved
+cases. Models outside the census include two more at rank six, five at rank seven and 32 at rank eight.
 
-The [current document manifest](../data/current_document_revision.json) binds
+The [revised edition inventory](../data/manuscript_editions/revised-series/receipt.json) binds the new papers and presentation files. The [earlier document manifest](../data/current_document_revision.json) binds
 the manuscript sources, PDFs and web copies. The
-[classification status](../data/classification_status.json) binds the decision
+[earlier classification status](../data/classification_status.json) binds the decision
 ledgers and records every exact-multiplicity partition.
 
 ## Corrected rank-seven ledger

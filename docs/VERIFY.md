@@ -16,6 +16,15 @@ For the independent comparison with the earlier Atlas, run the following in the 
 
 This compares all 512 coefficients per profile after a basis permutation. The [published maps](../manuscripts/revised/catalogues/rank8-atlas.json) cover 96 profiles. R8_3_1154 is row 95, the Hecke dual H₄. R8_3_928 is candidate A1. The comparison is separate from the manuscript replay.
 
+To reproduce the Atlas update after restoring the release data, use the following commands.
+
+    python3 -B site/rank8_models.py --check
+    python3 -B site/build_full_census.py --check
+    python3 -B site/check_full_census.py --full --property-samples
+    node site/tests/check_full_census.mjs
+
+The first check tests all 96 profile maps and the two open census downloads. The complete census check validates the indexed status of every class. The categorical construction is [Theorem 26.1](../manuscripts/revised/rank8.pdf#page=193).
+
 ## Earlier atlas editions and evidence
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.

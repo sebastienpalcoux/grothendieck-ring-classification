@@ -197,6 +197,7 @@ def apply(site=HERE):
     series = read_series(site.parent)
     if series:
         apply_revised(site, series)
+        return 2 if "8" in series else 3
     return 3 if rank6_active else 6
 
 

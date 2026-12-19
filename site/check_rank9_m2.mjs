@@ -9,7 +9,7 @@ const context=vm.createContext({document:{querySelector:()=>null},fetch:async ur
 vm.runInContext(fs.readFileSync(path.join(dist,'catalogue.js'),'utf8'),context);
 const catalogue=await context.RingCatalogue.load();
 assert.equal(catalogue.cases.filter(r=>r.rank===9&&r.multiplicity===2).length,2083);
-assert.equal(catalogue.cases.filter(r=>r.status==='unresolved').length,3);
+assert.equal(catalogue.cases.filter(r=>r.status==='unresolved').length,2);
 const state={data:read('atlas.json')};state.data.classification_rows=read('classification_status.json').rows;context.RingCatalogue.mergeAtlas(state,catalogue);
 assert.equal(state.data.classification_rows.filter(r=>r.rank===9&&r.multiplicity===2).length,1);
 const scope=state.data.scope.find(r=>r.rank===9);
@@ -34,4 +34,4 @@ const stale={...catalogue,summaries:catalogue.summaries.map(s=>({...s,current_do
 context.RingCatalogue.mergeAtlas(state,stale);
 assert.equal(JSON.stringify(state.data.current_publication_documents),publication);
 assert.equal(state.data.latest_catalogue_publication.date,state.data.rank6_edition.date);
-console.log(`Shared catalogue PASS: ${catalogue.cases.length} case records, ${catalogue.models.length} models, 3 unresolved; rank9 M1/M2 merged and ordered, rank10 M1 complete, December publication identity preserved.`);
+console.log(`Shared catalogue PASS: ${catalogue.cases.length} case records, ${catalogue.models.length} models, 2 unresolved; rank9 M1/M2 merged and ordered, rank10 M1 complete, December publication identity preserved.`);

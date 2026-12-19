@@ -32,7 +32,9 @@ classification and the rank manuscript; it does not invent a case-specific
 criterion or claim that its exclusion route was rerun during this build.
 
 Missing detailed documentation is distinct from an unresolved decision. The
-full census has 1,433,508 exclusions, 531 modeled classes and three unresolved classes. Of the modeled classes, 529 have unitary realizations. R6_2_124 has a spherical realization and admits no pseudo-unitary realization. R12_1_623 has a pseudo-unitary realization whose unitarity remains open. The four outside-census profiles are counted separately.
+full census has 1,433,508 exclusions, 532 modeled classes and two unresolved classes. Of the modeled classes, 530 have unitary realizations. R6_2_124 has a spherical realization and admits no pseudo-unitary realization. R12_1_623 has a pseudo-unitary realization whose unitarity remains open. The four outside-census profiles are counted separately.
+
+The [rank-eight identification](../manuscripts/revised/catalogues/rank8-atlas.json) of 19 December 2026 moves `R8_3_1154` to the realized set. The [paper](../manuscripts/revised/rank8.pdf#page=193) constructs H₄. [The profile revision](rank8_models.py) checks the 96 basis maps against the paper. The exact multiplicity-three partition is 3,508 excluded, 18 realized and one open. The two remaining census cases are `R8_3_928` and `R9_2_137`. The extra 32 rank-eight models and five rank-seven models have no census IDs.
 
 The [rank-seven correction](../manuscripts/rank7/papers/inversion_orbifold_model.tex) of 13 December 2026
 moves `R7_4_35` and `R7_4_2665` from the realized catalogue to the excluded

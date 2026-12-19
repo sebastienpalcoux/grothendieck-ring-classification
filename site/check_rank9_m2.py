@@ -51,9 +51,26 @@ def main():
  pages=read(ROOT/'data/current_manuscript_page_counts.json');need(sum(d['pages']for d in pages['documents']if d['kind']=='mathematical_manuscript')==pages['totals']['mathematical_manuscript'],'Page inventory')
  front=(ROOT/'README.md').read_text();rank9=[line for line in front.splitlines()if line.startswith('| 9 |')]
  need(len(rank9)==1 and 'Through 2' in rank9[0] and ('2,148 excluded, 76 realized'if latest else'2,145 excluded, 76 realized') in rank9[0],'Single current rank-nine README row')
- need(f'**{current_count} open cases.**'in front,'Current README frontier')
- review=(DIST/'review.html').read_text();need(f'Current classification · {current_count} open questions'in review and 'rank-nine-m2'in review and 'rank-ten-m1'in review and 'rank-eleven-m1'in review,'Current review-page scope')
- need('./data/current_publication_revision.json'in review and './downloads/current_remaining_cases.py'in review,'Current review downloads')
+ review=(DIST/'review.html').read_text()
+ if (DIST/'data/rank8_models.json').is_file():
+  actual=read(DIST/'data/rank8_models.json')
+  need(set(revision['remaining_ids'])=={'R8_3_928','R8_3_1154','R9_2_137'},'Prior frontier')
+  need(actual['remaining_ids']==['R8_3_928','R9_2_137'] and actual['records'][0]['id']=='R8_3_1154'
+       and actual['records'][0]['status']=='unitarily_realized','Updated frontier')
+  need('**Two cases remain open in the released census ranges.**' in front,'Rank-eight README frontier')
+  need('Current classification · 2 open questions in the census' in review,'Rank-eight reader frontier')
+  need('./downloads/census-open-cases.py' in review,'Updated open-case download')
+  download=ast.parse((DIST/'downloads/census-open-cases.py').read_text())
+  tensors={node.targets[0].id:ast.literal_eval(node.value) for node in download.body if isinstance(node,ast.Assign)
+           and node.targets[0].id.startswith('R')}
+  need(set(tensors)==set(actual['remaining_ids']),'Open census IDs')
+  need(tensors=={rid:values['TENSORS'][rid] for rid in actual['remaining_ids']},'Open census tensor transport')
+ else:
+  need(f'**{current_count} open cases.**'in front,'Current README frontier')
+  need(f'Current classification · {current_count} open questions'in review,'Current review frontier')
+  need('./downloads/current_remaining_cases.py'in review,'Current review download')
+ need('rank-nine-m2'in review and 'rank-ten-m1'in review and 'rank-eleven-m1'in review,'Current review-page scope')
+ need('./data/current_publication_revision.json'in review,'Publication inventory')
  for name,x in revision['documents'].items():
   if name.startswith('publications/rank9-m2/'):need(sha(ROOT/name)==x['sha256'],'Manuscript source identity')
  print('Rank-nine M2: all2083 case/tensor identities, accepted partition,36 model transports, current scopes and every archive hash PASS.')

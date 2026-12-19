@@ -9,8 +9,10 @@
   <link rel="stylesheet" href="./styles.css?v=71b7d617aa5b">
   <link rel="stylesheet" href="./cases.css?v=b593390cf65b">
   <script src="./properties.js?v=5c1751fb0801" defer></script>
-  <script src="./catalogue.js?v=9fb74155af51" defer></script>
-  <script src="./cases.js?v=9e5439cd974e" defer></script>
+  <script src="./catalogue.js?v=384f24e16b46" defer></script>
+  <script src="./vendor/fflate-0.8.2.js?v=c3b34f2e9f5e" defer></script>
+  <script src="./census.js?v=21bbf7b0f224" defer></script>
+  <script src="./cases.js?v=390009da4309" defer></script>
   <link rel="stylesheet" href="./responsive.css?v=185b6fcb0e04">
   <script src="./responsive.js?v=845cf00dd2f7" defer></script>
 </head>
@@ -25,7 +27,7 @@
       <a class="case-back" href="./index.html#atlas">← Back to the atlas</a>
       <p class="eyebrow">OPEN CLASSIFICATION / CASE DIRECTORY</p>
       <h1>Unresolved <em>cases</em></h1>
-      <p class="case-hero-description">Open questions in complex fusion categorification.</p>
+      <p class="case-hero-description">Two open questions in the bounded census. <a href="./review.html#rank-eight-m3">Three further rank-eight candidates</a> lie above the cutoff.</p>
       <details class="case-directory-guide"><summary>What each case record contains</summary><p>Explore the remaining rings, their categorification status and invariants. Each case shows established obstructions and implications between categorical structures, supporting evidence, and its complete fusion tensor as a Python list.</p></details>
       <p id="case-scope" class="case-scope" aria-live="polite">Loading the current case list…</p>
     </section>
@@ -41,7 +43,7 @@
       <div id="case-property-filters"></div>
       <div class="case-list-toolbar"><h2 id="case-results-title">Current cases</h2><label for="case-search"><span class="sr-only">Search case identifiers or research summaries</span><input type="search" id="case-search" placeholder="Find a case or invariant…"></label></div>
       <div id="case-list" aria-live="polite"><p class="case-loading">Loading case records…</p></div>
-      <noscript><p class="static-note">This directory uses JavaScript. Download <a href="./downloads/current_remaining_cases.py">all three open fusion tensors</a>, or read the <a href="./review.html#current-frontier">current case summaries and verification scope</a>.</p></noscript>
+      <noscript><p class="static-note">This directory uses JavaScript. Download <a href="./downloads/census-open-cases.py">both open census tensors</a>, or read the <a href="./review.html#current-frontier">current case summaries and verification scope</a>.</p></noscript>
     </section>
   </main>
   <footer class="site-footer"><div class="footer-main"><span class="footer-brand">FUSION &amp; GROTHENDIECK RING ATLAS</span><a href="./index.html">Research atlas ↑</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification">GitHub source ↗</a></div><p class="footer-caution">AI-generated research · Independent human verification and Lean formalization pending. <a href="./review.html">Research status &amp; verification</a></p></footer>

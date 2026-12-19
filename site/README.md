@@ -18,7 +18,9 @@ The shared selectors cover integral, weakly integral, simple, perfect, pointed, 
 
 A case page presents its current categorical status, precise research scope, invariants and one fusion matrix at a time. Every tensor is downloadable as a Python list; the convention is `N[i][j][k] = [X_i X_j:X_k]`, with unit `X_0`. Model existence means at least one categorification, not a classification of associators.
 
-Three cases remain unresolved: R8_3_928, R8_3_1154 and R9_2_137. The [rank-six book](../manuscripts/rank6.pdf) gives unitary models for R6_4_155, R6_8_1660 and R8_3_941. R8_3_1768 is generally excluded by pivotal conjugation parity and the complete necessary indicator system. The [earlier frontier account](../evidence/frontier/README.md) states the inherited general-complex gate, exact replay and remaining categorical gaps. The latest continuation excludes three R928 center patterns and the positive TY branch of R137. R928’s surviving positive spherical center must have rank 40 and split as Sem⁻ ⊠ B, with B of rank 20 (or the conjugate orientation). [Anyon Atlas B20-02148](https://anyonatlas.org/data/B20-02148) supplies exact candidate modular data for B; uniqueness of the full data is unproved, and no category or required algebra is constructed. All 28 finite checks in that frontier study passed. Necessary-condition witnesses are not models.
+Two cases remain unresolved in the census, R8_3_928 and R9_2_137. The [rank-eight paper](../manuscripts/revised/rank8.pdf#page=193) identifies R8_3_1154 with H₄. The [Atlas update](rank8_models.py) verifies 96 basis maps against the paper, preserves each census tensor and generates [the two open records](dist/downloads/census-open-cases.py). The catalogue includes 95 rank-eight models in the census and 32 additional models. The [full tables](../manuscripts/revised/catalogues/rank8.json) also include four explicit candidates. The unrestricted rank-eight classification remains open.
+
+The [rank-six book](../manuscripts/rank6.pdf) gives unitary models for R6_4_155, R6_8_1660 and R8_3_941. R8_3_1768 is generally excluded by pivotal conjugation parity and the complete necessary indicator system. The [earlier frontier account](../evidence/frontier/README.md) states the inherited general-complex gate, exact replay and remaining categorical gaps. The latest continuation excludes three R928 center patterns and the positive TY branch of R137. R928’s surviving positive spherical center must have rank 40 and split as Sem⁻ ⊠ B, with B of rank 20 (or the conjugate orientation). [Anyon Atlas B20-02148](https://anyonatlas.org/data/B20-02148) supplies exact candidate modular data for B; uniqueness of the full data is unproved, and no category or required algebra is constructed. All 28 finite checks in that frontier study passed. Necessary-condition witnesses are not models.
 
 The [“New” constructions catalogue](https://sebastienpalcoux.github.io/grothendieck-ring-classification/constructions.html) collects the project’s documented shortlist, ordered by rank, multiplicity and identifier. “New” means only that a specific construction has not, to our knowledge, been explicitly recorded in the literature; it does not claim novelty up to tensor equivalence or exoticness. Each entry credits its known ingredients and links to its construction proof and complete case record.
 
@@ -34,11 +36,14 @@ summary, omit `--check` and refresh the property bindings and census index.
 The [current research status](../docs/RESEARCH_STATUS.md) and [verification guide](../docs/VERIFY.md) give the accepted source bindings and replay commands. After selecting that publication and generating its data, consolidate the reader presentation and version the local assets:
 
 ```bash
-python3 site/current_presentation.py
-python3 site/version_assets.py
+python3 -B site/current_presentation.py
+python3 -B site/rank8_models.py --check
+python3 -B site/version_catalogue.py
+python3 -B site/build_full_census.py
+python3 -B site/version_assets.py
 ```
 
-`current_presentation.py` is also called by `build_snapshot.py`. Run it after any retained historical synchronizer: it presents the current classification once and does not change accepted decisions. The canonical manuscripts, website copies, page counts and SHA-256 bindings are recorded in `data/current_publication_revision.json`. The current [rank-six replay](../supplements/rank6/merged/README.md) accompanies the merged book. The stable download `Fusion-Ring-Frontier-Proofs-and-Checks.zip` preserves the earlier frontier checks.
+`current_presentation.py` is also called by `build_snapshot.py`. Run it after any retained historical synchronizer: it applies the current manuscript results while preserving the original ledgers. The canonical manuscripts, website copies, page counts and SHA-256 bindings are recorded in `data/current_publication_revision.json`. The current [rank-six replay](../supplements/rank6/merged/README.md) accompanies the merged book. The stable download `Fusion-Ring-Frontier-Proofs-and-Checks.zip` preserves the earlier frontier checks.
 
 `dist/data/constructions.json` curates the construction examples. After updating it or the linked catalogue records, run `python3 site/build_constructions.py` from the repository root. The `--check` mode checks accepted model status, tensor-bound property flags, proof-source paths and the generated HTML. All entries remain readable without JavaScript; the shared filters are an enhancement.
 

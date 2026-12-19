@@ -18,11 +18,11 @@ def read_series(repo):
         return None
     records = json.loads(path.read_text())["papers"]
     papers = {record["key"]: record for record in records}
-    if len(records) != len(papers) or set(papers) != set(COUNTS) | set(COMPANIONS):
+    if len(records) != len(papers) or set(papers) != set(COUNTS) | set(COMPANIONS) | {"8"}:
         raise ValueError("Unexpected revised-series paper inventory")
     for record in papers.values():
         slug = record["slug"]
-        if not re.fullmatch(r"rank[2-7](?:-[a-z]+)?", slug) or record["pdf"] != slug + ".pdf":
+        if not re.fullmatch(r"rank[2-8](?:-[a-z]+)?", slug) or record["pdf"] != slug + ".pdf":
             raise ValueError("Invalid revised-series paper path")
         if type(record["pages"]) is not int or record["pages"] < 1:
             raise ValueError("Invalid revised-series page count")
@@ -42,7 +42,7 @@ def replace_once(source, pattern, replacement):
 
 def paper_library(papers):
     rows = []
-    for rank, rings in COUNTS.items():
+    for rank, rings in {**COUNTS, "8": "≥127"}.items():
         record = papers[rank]
         pages = record["pages"]
         slug = record["slug"]
@@ -57,10 +57,10 @@ def paper_library(papers):
         for key in COMPANIONS
     )
     return f"""      <div id="revised-editions" class="series-library">
-        <h3>Unrestricted classifications</h3>
-        <p>Six papers classify {sum(COUNTS.values())} based rings. The proofs in ranks 2–5 can be read by hand. The rank-six and rank-seven proofs include exact finite calculations.</p>
+        <h3>Grothendieck rings of complex fusion categories</h3>
+        <p>The six unrestricted classifications in ranks 2–7 give {sum(COUNTS.values())} based rings. The rank-eight paper proves finiteness and gives at least 127 rings. The classification remains partial. The proofs in ranks 2–5 can be read by hand. The rank-six and rank-seven proofs include exact finite calculations.</p>
         <table class="series-table">
-          <thead><tr><th scope="col">Classification</th><th scope="col">Rings</th><th scope="col">Pages</th><th scope="col">Read the paper</th></tr></thead>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Rings</th><th scope="col">Pages</th><th scope="col">Read the paper</th></tr></thead>
           <tbody>
             {chr(10).join(rows)}
           </tbody>
@@ -73,7 +73,7 @@ def paper_library(papers):
 
 def home_page(source, papers):
     description = (
-        "Unrestricted classifications of Grothendieck rings in ranks 2–7, with census records "
+        "Grothendieck rings in ranks 2–7, at least 127 models in rank eight and census records "
         "through rank 12. AI-generated research. Human verification is pending."
     )
     for attribute in ('name="description"', 'property="og:description"'):
@@ -107,7 +107,8 @@ def home_page(source, papers):
         source, r'<p class="intro-text">.*?</p>(?:\s*<p class="intro-resource">.*?</p>)*',
         '<p class="intro-text">The revised papers classify '
         f'<strong>{sum(COUNTS.values())} based rings</strong> over ℂ in ranks 2–7. '
-        'Explore models, exclusions and open cases in census ranges through rank twelve.</p>',
+        'The rank-eight paper gives <strong>at least 127 rings</strong>. '
+        'Explore the census through rank twelve.</p>',
     )
     source = replace_once(
         source, r'<a href="#(?:papers|revised-editions)">Read the (?:manuscripts|revised papers) <span aria-hidden="true">↘</span></a>',
@@ -141,8 +142,8 @@ def home_page(source, papers):
     )
     source = replace_once(
         source, r'<p class="scope-note" id="frontier-update">.*?</p>',
-        '<p class="scope-note" id="frontier-update"><strong>Three open cases in the released census.</strong> '
-        '<a href="./case.html?id=R8_3_928">R8_3_928</a>, <a href="./case.html?id=R8_3_1154">R8_3_1154</a> and '
+        '<p class="scope-note" id="frontier-update"><strong>Two open cases in the released census.</strong> '
+        '<a href="./case.html?id=R8_3_928">R8_3_928</a> and '
         '<a href="./case.html?id=R9_2_137">R9_2_137</a>. '
         '<a href="./unresolved.html">View the open-case directory →</a></p>',
     )
@@ -170,10 +171,69 @@ def home_page(source, papers):
             'Rank 7 · all 33 multiplication tables ↗</a><a href="./data/rank9_rank10_m1.json" download>',
             1,
         )
+    rank8 = (
+        '<p id="rank-eight-coverage" class="scope-note series-coverage"><strong>Rank eight.</strong> '
+        'Of 4,500 rings through multiplicity three, 95 are realized and one remains open. '
+        'The Hecke dual H₄ realizes <a href="./case.html?id=R8_3_1154">R8_3_1154</a>. '
+        'The paper gives 32 further models and three explicit candidates above this cutoff. '
+        f'<a href="{PAPERS}/catalogues/rank8.json">All 127 models and four candidates</a> · '
+        '<a href="./review.html#rank-eight-m3">Proofs and open questions</a>.</p>'
+    )
+    if 'id="rank-eight-coverage"' in source:
+        source = replace_once(source, r'<p id="rank-eight-coverage"[^>]*>.*?</p>', rank8)
+    else:
+        source = source.replace(band_note, band_note + "\n      " + rank8, 1)
+    if 'id="rank8-catalogue-download"' not in source:
+        source = source.replace(
+            '<a href="./data/rank9_rank10_m1.json" download>',
+            f'<a id="rank8-catalogue-download" href="{PAPERS}/catalogues/rank8.json">'
+            'Rank 8 · multiplication tables and candidates ↗</a>'
+            f'<a href="{PAPERS}/catalogues/rank8-atlas.json">Rank 8 · 96 basis maps ↗</a>'
+            '<a href="./data/rank8_models.json" download>Rank 8 · Hecke model and 32 additional records ↓</a>'
+            '<a href="./data/rank9_rank10_m1.json" download>', 1)
+    source = source.replace("three open fusion tensors", "two open census tensors").replace(
+        "All 3 open rings", "Both open census rings").replace("Current classification · 3 open cases",
+        "Current classification · 2 open cases").replace("current_remaining_cases.py", "census-open-cases.py")
+    source = source.replace("Ranks 2–8 · status JSON", "Ranks 2–8 · earlier status JSON").replace(
+        "Ranks 2–8 · released model profiles JSON", "Ranks 2–8 · earlier model profiles JSON")
+    source = source.replace("Current rank-six proofs and exact checks", "Rank-six proofs and exact checks")
+    source = replace_once(source, r'(<span id="edition-date">).*?</span>', '<span id="edition-date">19 DEC 2026</span>')
+    source = replace_once(source, r'<span id="snapshot-date">.*?</span>', '<span id="snapshot-date">Research snapshot · 19 December 2026</span>')
     return source
 
 
+def rank_eight_review(source, papers):
+    source = replace_once(source, r'<p class="review-meta">.*?</p>',
+                          '<p class="review-meta">Research status · 19 December 2026 · rank-eight update</p>')
+    source = replace_once(
+        source, r'<section class="review-panel" id="current-frontier">.*?(?=<section id="rank-nine-m2">)',
+        f'''<section class="review-panel" id="current-frontier"><h2>Current classification · 2 open questions in the census</h2>
+      <p><a href="./case.html?id=R8_3_928">R8_3_928</a> and <a href="./case.html?id=R9_2_137">R9_2_137</a> remain open.
+      <a href="./case.html?id=R8_3_1154">R8_3_1154</a> is realized by H₄, the dual of the positive type A₃ Fibonacci Hecke category on a module with four simples.</p>
+      <p><a href="./unresolved.html">Browse both open cases →</a> · <a href="./downloads/census-open-cases.py" download>Download both tensors</a> ·
+      <a href="./papers/frontier.pdf">Historical frontier-stage report · PDF</a> · <a href="{GITHUB}/blob/main/evidence/frontier/README.md">Earlier proofs and commands</a></p></section>
+    <div class="review-panel" id="review-outcome"><h2>Classification counts and scope</h2>
+      <p>Through multiplicity three, rank eight has <strong>4,404 exclusions, 95 unitary models and one open case</strong>. At multiplicity three alone the counts are 3,508, 18 and one.</p>
+      <p>Through multiplicity two, rank nine has 2,148 exclusions, 76 unitary models and one open case. At multiplicity two alone the counts are 2,046, 36 and one.</p>
+      <p>Of the <strong>1,434,042 rings</strong> in the bounded census, 1,433,508 are excluded, 532 are realized and two remain open. Of the 532, 530 have unitary models. R6_2_124 has a spherical realization and admits no pseudo-unitary one. R12_1_623 has a pseudo-unitary realization, with unitarity open.</p>
+      <p>The model catalogue also includes rank two and the higher-multiplicity examples in ranks six, seven and eight. These lie outside the bounded census.</p>
+      <p><a href="./records.html">Full census and individual records →</a> · <a href="./#classification">Classification by rank →</a></p></div>
+    <h2>Rank eight and the remaining census questions</h2>
+    <section id="rank-eight-m3"><details class="review-details" open><summary>Rank eight · 127 known models and four explicit candidates</summary>
+      <p>The {pdf(papers["8"], "rank-eight paper")} proves finiteness without imposing a multiplicity bound. Table 1 lists 94 commutative and 33 noncommutative rings. Of these, 32 lie above the census cutoff. The unrestricted classification remains open.</p>
+      <p><strong>Row 95 · <a href="./case.html?id=R8_3_1154">R8_3_1154</a>.</strong> <a href="{PAPERS}/rank8.pdf#page=193">Theorem 26.1</a> supplies H₄. The profile indices map to [0, 4, 7, 1, 2, 3, 6, 5] in the paper. The <a href="{PAPERS}/rank7.tex#L15575-L15586">unitary Hecke source</a> and <a href="https://doi.org/10.1112/jlms.70532">Corollary 5.13 of Chen et al.</a> give a unitary realization.</p>
+      <p><strong>A1 · <a href="./case.html?id=R8_3_928">R8_3_928</a>.</strong> The <a href="{PAPERS}/rank8.tex#L82033-L82040">rank-20 modular data</a> are unique up to simultaneous permutation and agree with <a href="https://anyonatlas.org/data/B20-02148">B20-02148</a>. Existence of the required category with a nontrivial connected étale algebra remains open.</p>
+      <p>Table 2 also lists A2, A3 and A4 at multiplicities 15, 21 and 42. The four candidates cover the remaining possibilities with a proper nontrivial fusion subcategory. Questions about simple rings remain.</p>
+      <p><a href="./index.html?rank=8#atlas">Browse rank eight</a> · <a href="{PAPERS}/catalogues/rank8.json">Multiplication tables</a> · <a href="{PAPERS}/catalogues/rank8-atlas.json">96 exact basis maps</a> · <a href="{PAPERS}/verification/rank8-reproduction.zip">Proofs and computation files</a></p>
+    </details></section>
+    ''')
+    source = source.replace('Publication checksums</a>', 'Earlier publication checksums</a>') if 'Earlier publication checksums' not in source else source
+    return source.replace('href="./downloads/current_remaining_cases.py" download>All 3 open fusion tensors',
+                          'href="./downloads/census-open-cases.py" download>Both open census tensors')
+
+
 def review_page(source, papers):
+    source = rank_eight_review(source, papers)
     rank5 = papers["5"]
     rank5_link = pdf(rank5, f"{rank5['pages']}-page paper")
     rank5_panel = (
@@ -201,7 +261,7 @@ def review_page(source, papers):
         r'The revised papers classify every multiplicity).*?</p>',
         '<p id="review-classification-scope">The revised papers classify every multiplicity in '
         '<a href="./#revised-editions">ranks 2–7</a>. The Atlas reports ranks 8–12 '
-        'within the listed census ranges.</p>',
+        'within the listed census ranges. The rank-eight paper adds models beyond the census and leaves the unrestricted classification open.</p>',
     )
     source = source.replace('href="./#papers"', 'href="./#revised-editions"')
     source = source.replace(
@@ -248,6 +308,22 @@ def apply(site, papers):
         from rank7_models import build
 
         build(site)
+    if (site.parent / "manuscripts/revised/catalogues/rank8.json").is_file():
+        from rank8_models import build as build_eight
+        build_eight(site)
+    unresolved = dist / "unresolved.html"
+    if unresolved.is_file():
+        contents = unresolved.read_text()
+        if 'src="./census.js' not in contents:
+            contents = contents.replace('  <script src="./cases.js',
+                                        '  <script src="./vendor/fflate-0.8.2.js" defer></script>\n'
+                                        '  <script src="./census.js" defer></script>\n  <script src="./cases.js', 1)
+        contents = contents.replace("all three open fusion tensors", "both open census tensors")
+        contents = contents.replace("current_remaining_cases.py", "census-open-cases.py")
+        contents = replace_once(contents, r'<p class="case-hero-description">.*?</p>',
+            '<p class="case-hero-description">Two open questions in the bounded census. '
+            '<a href="./review.html#rank-eight-m3">Three further rank-eight candidates</a> lie above the cutoff.</p>')
+        unresolved.write_text(contents)
     for name, renderer in (("index.html", home_page), ("review.html", review_page)):
         path = dist / name
         path.write_text(renderer(path.read_text(), papers))
@@ -257,7 +333,7 @@ def apply(site, papers):
         note = (
             '<p id="series-proof-scope">An unrestricted classification covers every possible fusion multiplicity. '
             'The <a href="./index.html#revised-editions">rank-two through rank-seven papers</a> give '
-            'such classifications. The case directory reports the individual tensors in the released census ranges.</p>'
+            'such classifications. Rank eight has at least 127 known models. The case directory reports the individual tensors in the released census ranges.</p>'
         )
         if 'id="series-proof-scope"' in source:
             source = replace_once(source, r'<p id="series-proof-scope">.*?</p>', note)

@@ -2,7 +2,7 @@
 // One catalogue for every rank; source-bound research payloads remain intact.
 globalThis.RingCatalogue = (() => {
   const sources = ["rank9_rank10_m1.json", "rank11_m1.json", "rank9_m2.json", "rank12_m1.json"];
-  const dataVersion = "afe556123c5120c4573b";
+  const dataVersion = "e4dde2ad9f50e08b343b";
   let pending;
   async function fetchJSON(name) {
     const response = await fetch(`./data/${name}?v=${dataVersion}`);
@@ -12,16 +12,28 @@ globalThis.RingCatalogue = (() => {
   function load() {
     return pending ||= Promise.all([
       fetchJSON("realized_rings.json"), fetchJSON("unresolved_cases.json"), fetchJSON("resolved_cases.json"),
-      ...sources.map(fetchJSON), fetchJSON("ring_property_flags.json"),
+      ...sources.map(fetchJSON), fetchJSON("ring_property_flags.json"), fetchJSON("rank8_models.json"),
     ]).then(([realized, unresolved, resolved, ...updates]) => {
+      const rankEight = updates.pop();
       const properties = updates.pop();
       const attach = ring => {const entry = properties.records[ring.id]; if (!entry || entry.tensor_sha256 !== ring.tensor_sha256) throw new Error("Ring properties do not match the tensor: " + ring.id); return {...ring, properties: entry.properties};};
       const models = [...realized.records, ...updates.flatMap(p => p.cases.filter(r => ["unitarily_realized", "pseudo_unitarily_realized", "realized"].includes(r.status)))];
       const cases = new Map(models.map(r => [r.id, {...r, status: r.status || (r.existence === "unitary" ? "unitarily_realized" : "realized")} ]));
       for (const ring of [...unresolved.cases, ...resolved.cases, ...updates.flatMap(p => p.cases)]) cases.set(ring.id, ring);
+      const h4 = rankEight.records[0], earlier = cases.get(h4.id);
+      if (rankEight.schema !== "rank-eight-model-overlay/v1" || h4.id !== "R8_3_1154" ||
+          h4.status !== "unitarily_realized" || earlier?.status !== "unresolved" ||
+          h4.tensor_sha256 !== earlier.tensor_sha256 || h4.paper_match.row !== "95")
+        throw new Error("Rank-eight Hecke identification does not match the published profile");
+      cases.set(h4.id, h4);
+      models.push(h4);
+      const a1 = cases.get("R8_3_928");
+      if (a1?.status !== "unresolved" || a1.tensor_sha256 !== rankEight.a1.tensor_sha256)
+        throw new Error("Rank-eight A1 profile identity changed");
+      cases.set(a1.id, {...a1, ...rankEight.a1});
       const ordered = [...cases.values()].sort((a, b) => a.rank - b.rank || a.multiplicity - b.multiplicity || a.id.localeCompare(b.id, "en", {numeric: true}));
       models.sort((a,b)=>a.rank-b.rank || a.multiplicity-b.multiplicity || a.id.localeCompare(b.id,"en",{numeric:true}));
-      return {models: models.map(attach), cases: ordered.map(attach), summaries: updates.map(p => p.summary)};
+      return {rankEight, models: models.map(attach), cases: ordered.map(attach), summaries: updates.map(p => p.summary)};
     });
   }
   function mergeAtlas(state, catalogue) {
@@ -52,6 +64,20 @@ globalThis.RingCatalogue = (() => {
       if (summary.current_documents?.date > (state.data.current_publication_documents?.date || state.data.current_documents?.date || ""))
         state.data.current_publication_documents = summary.current_documents;
     }
+    const eight = catalogue.rankEight, scope = state.data.scope.find(r => r.rank === 8);
+    const band = rows => rows.find(r => r.rank === 8 && r.multiplicity === 3);
+    const m3 = band(state.data.classification_rows);
+    if (m3?.rings !== 3527 || m3.excluded_general !== 3508 || scope.rings !== 4500 ||
+        catalogue.models.filter(r => r.rank === 8).length !== 95 ||
+        catalogue.cases.filter(r => r.status === "unresolved").map(r => r.id).join() !== eight.remaining_ids.join())
+      throw new Error("Rank-eight census partition mismatch");
+    Object.assign(m3, {realized_unitary:18, unresolved_general:1});
+    Object.assign(band(state.data.grothendieck_rows), {rings:18, is_lower_bound:true});
+    Object.assign(scope, {positive:95, unresolved:1,
+      note:"The paper adds 32 models beyond the census. At least 127 are known overall. The unrestricted classification remains open."});
+    state.data.remaining_ids = eight.remaining_ids;
+    state.data.rank8_m3_update = {rank:8, multiplicity:3, rings:3527, excluded:3508, realized:18,
+      unitarily_realized:18, unresolved:1, remaining_ids:["R8_3_928"], edition:eight.edition};
     state.models = catalogue.models;
     state.data.catalogue_records = catalogue.cases;
     const publications = [...catalogue.summaries, state.data.latest_catalogue_publication, state.data.theoretical_retry, state.data.rank6_edition].filter(item => item?.date);

@@ -44,7 +44,7 @@ async function noOverflow(page, width, route) {
     const page = await context.newPage(), errors = [], requests = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('response', r => {if (r.url().startsWith(base)) requests.push(r.url().slice(base.length));});
-    for (const route of ['/records.html', '/case.html?id=C3_1000_1', '/case.html?id=R12_1_623', '/case.html?id=F_%7B1%2C10%7D', '/case.html?id=Half-E6-m16', '/case.html?id=C5%2B40']) {
+    for (const route of ['/records.html', '/case.html?id=C3_1000_1', '/case.html?id=R12_1_623', '/case.html?id=R8_3_1154', '/case.html?id=R8_3_928', '/case.html?id=F_%7B1%2C10%7D', '/case.html?id=Half-E6-m16', '/case.html?id=C5%2B40']) {
       await page.goto(base+route, {waitUntil: 'networkidle'});await ready(page);
       await noOverflow(page, width, route);
       assert(!requests.some(p => /^\/data\/(rank9_m2|rank12_m1|realized_rings|resolved_cases|unresolved_cases)\.json/.test(p)), 'Single-record views must not request full legacy tensor catalogues');
@@ -53,6 +53,16 @@ async function noOverflow(page, width, route) {
         assert.equal(await page.locator('.census-card').count(), 24);
         assert(!requests.some(p => /\/rank\d+\/\d+\.bin/.test(p)), 'Directory must not request tensors');
         if ([390, 1440].includes(width)) await page.screenshot({path: path.join(out, `census-${width}.png`), fullPage: false});
+      }
+      if (route.includes('R8_3_1154')) {
+        assert.match(await page.locator('#case-kicker').innerText(), /REALIZED RING/);
+        assert.match(await page.locator('#case-detail').innerText(), /Theorem 26\.1/);
+        assert.match(await page.locator('#case-subtitle').innerText(), /H₄/);
+        assert.match(await page.locator('.census-profile-note').innerText(), /C8_3_/);
+      }
+      if (route.includes('R8_3_928')) {
+        assert.match(await page.locator('#case-kicker').innerText(), /UNRESOLVED CASE/);
+        assert.match(await page.locator('#case-detail').innerText(), /A1 remains open/);
       }
       if (route.includes('R12_1_623')) {
         assert.match(await page.locator('#case-detail').innerText(), /[Uu]nitarity remains unproved/);
@@ -135,7 +145,9 @@ async function noOverflow(page, width, route) {
       }
       for (const m of [6,10,12,19]) assert.equal(await bandCell(m).count(),0);
       const revised = atlas.locator('#revised-editions');
-      assert.equal(await revised.locator('tbody tr').count(), 6);
+      assert.equal(await revised.locator('tbody tr').count(), 7);
+      assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 8'}).innerText(), /≥127\s+1192/);
+      assert.match(await revised.getByRole('link',{name:'Rank 8 PDF'}).getAttribute('href'), /manuscripts\/revised\/rank8\.pdf$/);
       assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 6'}).innerText(), /61\s+98/);
       assert.match(await revised.getByRole('link',{name:'Rank 7 PDF'}).getAttribute('href'), /manuscripts\/revised\/rank7\.pdf$/);
       await atlas.locator('#atlas-paper-archive summary').click();
@@ -149,6 +161,22 @@ async function noOverflow(page, width, route) {
       assert.match(await atlas.locator('#review-classification-scope').innerText(), /ranks 2–7.*ranks 8–12/);
       const reviewedRank5 = atlas.locator('#rank-five').getByRole('link', {name:'30-page paper',exact:true});
       assert.match(await reviewedRank5.getAttribute('href'), /manuscripts\/revised\/rank5\.pdf$/);
+      await atlas.goto(base+'/index.html?rank=8&m=3#rings', {waitUntil:'networkidle'});
+      await atlas.locator('#ring-cards .ring-card').first().waitFor();
+      assert.match(await atlas.locator('#catalogue-context').innerText(), /18 explicit models/);
+      assert.match(await atlas.locator('#ring-cards').innerText(), /R8_3_1154/);
+      await atlas.locator('#catalogue-scope').click();
+      assert.match(await atlas.locator('#catalogue-context').innerText(), /127 realized rings at rank 8/);
+      assert.equal(await atlas.locator('.ring-card').count(),127);
+      assert.match(await atlas.locator('#ring-cards').innerText(), /Rank8-127/i);
+      await atlas.goto(base+'/index.html?rank=8&m=27#rings', {waitUntil:'networkidle'});
+      await atlas.locator('#ring-cards .ring-card').first().waitFor();
+      assert.match(await atlas.locator('#cell-detail').innerText(), /Outside the published census/i);
+      assert.match(await atlas.locator('#cell-detail').innerText(), /Lower bound/i);
+      await atlas.goto(base+'/unresolved.html', {waitUntil:'networkidle'});
+      await atlas.locator('#case-list .case-id-link').first().waitFor();
+      assert.deepEqual((await atlas.locator('#case-list .case-id-link').allTextContents()).sort(), ['R8_3_928','R9_2_137']);
+      await noOverflow(atlas,width,'open cases');
       await atlas.close();
       const exactFour = '/records.html?rank=7&m=4&status=';
       await page.goto(base+exactFour+'realized', {waitUntil:'networkidle'});await ready(page);

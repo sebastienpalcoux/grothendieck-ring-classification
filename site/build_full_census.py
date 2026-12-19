@@ -23,6 +23,8 @@ import sys
 import tempfile
 import urllib.request
 
+import rank8_models
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 DIST = SITE / 'dist'
@@ -58,6 +60,7 @@ def version_inputs():
     paths = [SITE / 'census_sources.json', SITE / 'census_properties.cpp', Path(__file__),
              ROOT / 'data/classification_summary_all_ranks.json',
              DIST / 'data/ring_property_flags.json']
+    paths += [SITE / 'rank8_models.py', *(ROOT / key for key in rank8_models.DIGESTS)]
     paths += [DIST / 'data' / name for name in SOURCES]
     return {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in paths}
 
@@ -144,6 +147,7 @@ def load_profiles():
     from rank6_edition import active as rank6_active
     if len(profiles) != (3464 if rank6_active(ROOT) else 3462):
         raise ValueError('Review profile-coverage expectations before changing this snapshot')
+    rank8_models.revise(ROOT, profiles)
     return profiles
 
 
@@ -222,6 +226,7 @@ def build(args):
         raise ValueError('The accepted classification summary changed; review the source snapshot')
     rows = {(r['rank'], r['multiplicity']): r for r in json.loads(summary_raw)['rows']}
     profiles = load_profiles()
+    rows[8, 3] = rank8_models.revise_band(rows[8, 3])
     by_band = defaultdict(list)
     literal = defaultdict(list)
     from rank6_edition import active as rank6_active, NEW_IDS
@@ -378,13 +383,16 @@ def build(args):
                 'census_repository': config['census_repository'], 'census_commit': config['census_commit'],
                 'classification_commit': os.environ.get('GITHUB_SHA', config['classification_commit']),
                 'classification_baseline_commit': config['classification_commit'],
-                'classification_overlay': config.get('classification_overlay'),
+                'prior_classification_overlay': config.get('classification_overlay'),
+                'classification_overlay': {'path': rank8_models.MAPS, 'sha256': rank8_models.DIGESTS[rank8_models.MAPS],
+                     'edition': rank8_models.EDITION, 'remaining_ids': rank8_models.OPEN,
+                     'scope': 'Rank 8, multiplicity 3: R8_3_1154 is realized by H₄. R8_3_928 remains open as A1. The census tensors are unchanged.'},
                 'classification_summary': 'data/classification_summary_all_ranks.json',
                 'source_inputs': version_inputs(), 'bands': bands, 'ranks': ranks,
                 'profiles': profile_index_record, 'bindings': file_record(binding_file, staging),
                 'identifiers': 'C{rank}_{exact multiplicity}_{1-based index within that band in the pinned census export}. Existing R and F profile identifiers retain their original meaning and URLs. Census basis maps are verified coefficient by coefficient.',
                 'classification_scope': 'Published band classification transported by exact identification of every modeled and unresolved class. Other classes are excluded by that band classification; a case-specific criterion is shown only when documented.'}
-    if sum(totals.values()) != 1434042 or len(matched) != 3460 or totals['unresolved'] != (3 if outside else 6):
+    if sum(totals.values()) != 1434042 or len(matched) != 3460 or totals['unresolved'] != len(rank8_models.OPEN):
         raise ValueError('Review full-census coverage expectations before publication')
     manifest['generated_bytes'] = sum(p.stat().st_size for p in staging.rglob('*') if p.is_file())
     manifest['max_tensor_request_bytes'] = max_tensor_request

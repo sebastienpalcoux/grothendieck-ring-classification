@@ -1,14 +1,10 @@
 # Historical 38-case study and current proof references
 
 <!-- current-frontier -->
-**Current classification · 4 December 2026, revision 20261204g.** The merged rank-six book gives exactly 61 realized based rings. The former open cases R6_4_155, R6_8_1660 and R8_3_941 have unitary models. **Three cases remain unresolved:** R8_3_928, R8_3_1154 and R9_2_137. [Current frontier and proofs](RESEARCH_STATUS.md).
+**Rank-eight revision · 19 December 2026.** The [rank-eight paper](../manuscripts/revised/rank8.pdf) realizes R8_3_1154 as H₄, row 95. **R8_3_928 and R9_2_137 remain open in the census.** The unrestricted rank-eight classification is partial. The paper lists 127 models and four explicit candidates, three of them above the census cutoff. [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensors](../site/dist/downloads/census-open-cases.py)
 <!-- /current-frontier -->
 
-At rank eight, the current exact-multiplicity-three partition of the same 3,527
-supplied rings is 3,508 general exclusions, 17 unitary models and two unresolved
-cases. The new model is R8_3_941, constructed as a Morita dual in the merged
-rank-six book. The remaining rank-eight questions are R8_3_928 and R8_3_1154.
-R8_3_436 retains its independent general exclusion.
+Of the 3,527 rank-eight rings of exact multiplicity three, 3,508 have general exclusions, 18 have unitary models and one remains open. The [rank-six paper](../manuscripts/revised/rank6.pdf) supplies the Morita partner R8_3_941. The [rank-eight paper](../manuscripts/revised/rank8.pdf#page=193) supplies H₄ for R8_3_1154. R8_3_436 retains its independent general exclusion. The [96 basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) compare the paper with the earlier profiles.
 
 **Rank-seven correction · 13 December 2026.** Section 13.5 withdraws the two proposed inversion constructions. The [twist-order obstruction](../manuscripts/rank7/papers/inversion_orbifold_model.tex) excludes `R7_4_35` and `R7_4_2665` over ℂ. The full rank-seven census through multiplicity five now has 9,978 general exclusions and 28 unitary models.
 

@@ -1,10 +1,12 @@
 # Rank-eight current supplement
 
-**3 December 2026.** Through multiplicity three: **4,404 general exclusions, 94 unitary models and two unresolved rings**. At exact multiplicity three: **3,508 exclusions, 17 unitary models and two unresolved rings**. The merged rank-six book constructs a unitary model of R8_3_941; R8_3_928 and R8_3_1154 remain open. The earlier R8_3_1768 and R8_3_436 general exclusions are retained.
+**19 December 2026.** Through multiplicity three there are **4,404 general exclusions, 95 unitary models and one open case**. At exact multiplicity three there are 3,508 exclusions, 18 unitary models and one open case. [Theorem 26.1](../../manuscripts/revised/rank8.pdf#page=193) realizes R8_3_1154 as H₄. R8_3_928 remains open as A1. The merged rank-six book constructs R8_3_941. The exclusions of R8_3_1768 and R8_3_436 still apply.
 
-[Current realization overlay](../../data/rank6_merged_revision.json) · [Morita construction in the merged book](../../manuscripts/rank6.pdf) · [Exact reconstruction checks](../rank6/merged/README.md) · [Earlier rank-eight manuscript](../../manuscripts/rank8/paper/rank8.pdf) · [Current open records](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html?rank=8)
+[Rank-eight paper](../../manuscripts/revised/rank8.pdf) · [127 models and four candidates](../../manuscripts/revised/catalogues/rank8.json) · [Verification package](../../manuscripts/revised/verification/rank8/README.md) · [96 Atlas basis maps](../../manuscripts/revised/catalogues/rank8-atlas.json) · [Open census case](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928)
 
-The older source-bound ledgers and receipts below describe their respective historical stages. Apply the current accepted overlay for today's classification. Independent human verification remains pending.
+[Rank-six realization overlay](../../data/rank6_merged_revision.json) · [Morita construction in the merged book](../../manuscripts/rank6.pdf) · [Exact reconstruction checks](../rank6/merged/README.md) · [Earlier rank-eight manuscript](../../manuscripts/rank8/paper/rank8.pdf) · [Current open records](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html?rank=8)
+
+The older source-bound ledgers and receipts below describe their respective historical stages. For the current classification see the paper and basis maps above. Independent human verification remains pending.
 
 <details><summary>Historical method notes, counts and replay receipts</summary>
 

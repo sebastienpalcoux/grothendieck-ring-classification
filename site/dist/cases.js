@@ -615,7 +615,12 @@
     } else classification.append(el("p", "case-small-note", "The complete band classification and rank manuscript are the supporting sources. No separate detailed research profile is attached to this basic census record."));
     const snapshot = ring.snapshot;
     const classificationURL = `https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/${snapshot.classification_commit}/${snapshot.classification_summary}`;
-    classification.append(link("Published classification table ↗", classificationURL), document.createTextNode(" · "), link(`Rank-${ring.rank} manuscript ↗`, `./papers/rank${ring.rank}.pdf`));
+    if (ring.rank === 8) {
+      const latest = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/";
+      classification.append(link("Rank-eight basis maps ↗", latest + "catalogues/rank8-atlas.json"),
+        document.createTextNode(" · "), link("Rank-eight paper ↗", latest + "rank8.pdf"),
+        document.createTextNode(" · "), link("Earlier classification table ↗", classificationURL));
+    } else classification.append(link("Published classification table ↗", classificationURL), document.createTextNode(" · "), link(`Rank-${ring.rank} manuscript ↗`, `./papers/rank${ring.rank}.pdf`));
     root.append(classification);
     const props = section("properties", "Exact ring properties", "02 / SOURCE TENSOR");
     props.append(el("p", "case-prose", "These properties are calculated from the census tensor with exact integer arithmetic. They do not depend on categorifiability."));
