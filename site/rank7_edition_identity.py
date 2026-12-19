@@ -55,6 +55,11 @@ SERIES_PRESENTATION = frozenset({
     'site/tests/check_full_census.mjs',
     'site/version_catalogue.py',
     'supplements/rank8/README.md',
+    'oeis/README.md',
+    'site/BRAIDED_CATEGORIFICATION.md',
+    'site/CATEGORIFICATION_SCOPE.md',
+    'site/RANK11_RELEASE.md',
+    'supplements/README.md',
 })
 SERIES_NEW_PRESENTATION = frozenset({
     'site/revised_series.py', 'site/dist/revised-series.css',

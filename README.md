@@ -33,7 +33,7 @@ The rank-six classification contains all four new constructions, including the q
 | A3 | 21 | A second algebra for the same rank-36 data |
 | A4 · C₇ + 42 | 42 | Rank-22 modular category and algebra |
 
-**Change in the Atlas.** The former open case **R8_3_1154** is realized by the Hecke dual H₄ in row 95 (Theorem 26.1, p. 193). **R8_3_928 remains open** as A1. The [96 basis maps](manuscripts/revised/catalogues/rank8-atlas.json) and [independent comparison](manuscripts/revised/catalogues/compare_rank8.py) identify the earlier Atlas profiles with the new tables. The comparison is separate from the proof. The [unitary Hecke source](manuscripts/revised/rank7.tex#L15575-L15586) and [Corollary 5.13 of Chen et al.](https://doi.org/10.1112/jlms.70532) give a unitary realization of H₄.
+**Change in the Atlas.** **[R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) is unitarily realized** by the Hecke dual H₄ in row 95 ([Theorem 26.1, p. 193](manuscripts/revised/rank8.pdf#page=193)). **[R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) remains open** as A1. The [96 basis maps](manuscripts/revised/catalogues/rank8-atlas.json) and [independent comparison](manuscripts/revised/catalogues/compare_rank8.py) identify the earlier Atlas profiles with the new tables. The comparison is separate from the proof. The [unitary Hecke source](manuscripts/revised/rank7.tex#L15575-L15586) and [Corollary 5.13 of Chen et al.](https://doi.org/10.1112/jlms.70532) give a unitary realization of H₄.
 
 ## Census and open cases
 

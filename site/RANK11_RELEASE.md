@@ -5,12 +5,7 @@ Its 182 source-bound ledger entries give 155 general complex exclusions and
 27 unitary realizations, with no unresolved cases. Physical line identifiers,
 original basis order and both tensor hashes are unchanged.
 
-The current paper is `publications/rank11/paper/rank11.pdf` and its self-contained
-TeX source. The [current publication manifest](../data/current_publication_revision.json)
-covers ranks 2–12 and lists the three open cases. The
-[page inventory](../data/current_manuscript_page_counts.json) lists the eleven current
-classification manuscripts. Older inventories and their receipts are retained
-with the corresponding publication stages.
+The rank-eleven paper is [available as a PDF](../publications/rank11/paper/rank11.pdf) with its self-contained TeX source. The [publication manifest](../data/current_publication_revision.json) and [page inventory](../data/current_manuscript_page_counts.json) preserve that edition. Of its three open cases, the [rank-eight Hecke dual](../docs/RESEARCH_STATUS.md#r8_3_1154-is-realized) settles R8_3_1154. The two [open census cases](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html) are R8_3_928 and R9_2_137. The rank-eleven counts are unchanged.
 
 Run additive builders last when rebuilding older snapshots, because the
 historical tensor exporter prunes files outside its original inventory:

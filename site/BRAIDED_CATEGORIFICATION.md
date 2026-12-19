@@ -1,16 +1,12 @@
 # Braided scope of the unresolved and retained cases
 
-Braiding is a separate requirement from pivotality, sphericality,
-pseudo-unitarity and unitarity. All three current unresolved rings are excluded from braided categorification without a pivotality assumption. The table also lists earlier cases with established unbraided realizations or general exclusions.
-The retained four-case sphericalization gates also apply to the now generally
-excluded R8_3_1768. All conclusions retain
-the project's independent-review caution.
+Braiding is a separate requirement from pivotality, sphericality, pseudo-unitarity and unitarity. Both open census cases, [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) and [R9_2_137](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R9_2_137), are excluded from braided categorification without a pivotality assumption. The table includes earlier cases with unbraided realizations or general exclusions. The four-case sphericalization argument also applies to R8_3_1768, which has since been excluded in general. Independent human verification is pending.
 
 | Cases | Strongest braided exclusion recorded here |
 | --- | --- |
 | `R6_4_155` (unitarily realized) | No braided Morita representative |
 | `R6_8_1660` (unitarily realized) | No general braided categorification |
-| `R8_3_928`, `R8_3_1154`, and `R8_3_941` (the last unitarily realized) | No general braided categorification, and no braided Morita representative |
+| `R8_3_928` (open), `R8_3_1154` and `R8_3_941` (both unitarily realized) | No braided categorification and no braided Morita representative |
 | `R9_2_137` | No general braided categorification; see the current center restrictions |
 | `R8_3_1768` (generally excluded) | No complex categorification, by pivotal conjugation parity |
 | `R8_3_982` (unitarily realized) | No general braided categorification, and no braided Morita representative |
@@ -168,7 +164,7 @@ rings is pointed, and each global FP dimension is irrational. The
 [minimal-image Morita criterion](../evidence/rank8_research_20261022/braided_morita/PROOF.md)
 therefore shows that a braided Morita representative would give a braiding
 on the source category itself. The preceding exclusions rule this out.
-The rank-eight cases R8_3_928 and R8_3_1154 remain open for unbraided categorification. R8_3_941 and R8_3_982 both have unitary realizations and satisfy the braided-Morita exclusion.
+Among these rank-eight cases, only R8_3_928 remains open for unbraided categorification. [Theorem 26.1](../manuscripts/revised/rank8.pdf#page=193) identifies [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) with the Hecke dual H₄ (Table 1, row 95), which admits a [unitary realization](../docs/RESEARCH_STATUS.md#r8_3_1154-is-realized). The [basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) give a unit-preserving permutation matching all 512 coefficients. R8_3_941 and R8_3_982 also have unitary realizations. The braided Morita obstruction applies to all three realized rings.
 
 ## Replay and maintenance
 
