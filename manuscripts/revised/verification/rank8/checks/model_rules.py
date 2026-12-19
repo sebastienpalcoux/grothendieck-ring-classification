@@ -319,8 +319,14 @@ def integral_models():
             if max(i, j) < 6:
                 return [(i+j) % 6]
             return [6+(i+j) % 2]
-        return [(i+j) % 2+2*k for k in range(3)]+[6, 7]
-    yield "Q8equiv", sums(8, q8orbit)
+        # In Q8 the two free orbits are inverse, so XY contains the
+        # three characters over +1 and X^2 = Y^2 those over -1.
+        return [(i+j+1) % 2+2*k for k in range(3)]+[6, 7]
+    orbits = sums(8, q8orbit)
+    assert dual(orbits)[6:] == [7, 6]
+    assert summands(orbits, 6, 7) == [0, 2, 4, 6, 7]
+    assert summands(orbits, 6, 6) == summands(orbits, 7, 7) == [1, 3, 5, 6, 7]
+    yield "Q8equiv", orbits
 
     def matrix(a, b, c, d):
         return lambda v: ((a*v[0]+b*v[1]) % 5, (c*v[0]+d*v[1]) % 5)
