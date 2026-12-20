@@ -2,9 +2,9 @@
 
 The [revised series](revised/README.md) contains the six classifications in ranks two through seven, the rank-six and rank-seven companions and the new [rank-eight manuscript](revised/rank8.pdf). The rank-six classification gives all 61 rings and all four new constructions in 98 pages. The rank-seven classification gives all 33 rings.
 
-The rank-eight manuscript proves finiteness and exhibits 127 rings. Its [tables and verification files](revised/verification/rank8/README.md) are independent of the bounded census.
+The [rank-eight revision](revised/rank8.pdf) proves finiteness and exhibits **131 rings**. It classifies all 114 nonsimple rings and all 60 rings with quadratic dimension field. The [tables and verification files](revised/verification/rank8/README.md) are independent of the bounded census. All four explicit candidates of the [first Hexagon submission](https://hexagonmath.org/2612.04377v1) are now realized. Exhaustiveness remains open for simple commutative rings of even field norm in degrees four and eight.
 
-**Two cases remain open in the bounded census.** The [rank-eight paper](revised/rank8.pdf) realizes R8_3_1154 as the Hecke dual H₄ (No. 95). R8_3_928 is candidate A1. R9_2_137 remains open. See the [comparison with earlier profiles](revised/catalogues/rank8-atlas.json) and the [earlier rank-six update](../data/rank6_merged_revision.json).
+**Only R9_2_137 remains open in the bounded census.** In rank eight, R8_3_928 is the quaternion ring (No. 94), and R8_3_1154 is the Hecke dual H₄ (formerly No. 95, now No. 96). See the [96 basis maps](revised/catalogues/rank8-atlas.json) and [current research status](../docs/RESEARCH_STATUS.md).
 
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
@@ -18,7 +18,7 @@ The following inventory lists the atlas manuscripts once, in rank order. Counts 
 | Rank five | [PDF](revised/rank5.pdf) | [TeX](revised/rank5.tex) | 30 |
 | Rank six | [PDF](revised/rank6.pdf) | [TeX](revised/rank6.tex) | 98 |
 | Rank seven | [PDF](revised/rank7.pdf) | [TeX](revised/rank7.tex) | 200 |
-| Rank eight, arbitrary multiplicities (partial classification) | [PDF](revised/rank8.pdf) | [TeX](revised/rank8.tex) | 1192 |
+| Rank eight, arbitrary multiplicities (partial classification) | [PDF](revised/rank8.pdf) | [TeX](revised/rank8.tex) | 1312 |
 | Rank eight, earlier bounded census | [PDF](rank8/paper/rank8.pdf) | [TeX](rank8/paper/rank8.tex) | 153 |
 | Rank-nine and rank-ten multiplicity-one classification | [PDF](../publications/rank9-rank10/paper/rank9-rank10.pdf) | [TeX](../publications/rank9-rank10/paper/rank9-rank10.tex) | 35 |
 | Rank-nine multiplicity-two classification | [PDF](../publications/rank9-m2/paper/rank9-m2.pdf) | [TeX](../publications/rank9-m2/paper/rank9-m2.tex) | 57 |
@@ -51,6 +51,6 @@ and 15 models**.
 
 ## Scope
 
-Ranks 2–7 have unrestricted classification claims. The rank-six historical census through multiplicity nine has 59 models and no open cases; the complete list adds models at multiplicities sixteen and forty. The historical rank-seven and rank-eight censuses go through multiplicities five and three, respectively. Two rank-eight cases remain open. Rank nine through multiplicity two has 2,148 general exclusions, 76 unitary models and one unresolved case. Ranks 10–12 at multiplicity one have no unresolved cases; R12_1_623 has a complex/pseudo-unitary model with unitarity unproved.
+Ranks 2–7 have unrestricted classification claims. The rank-six historical census through multiplicity nine has 59 models and no open cases; the complete list adds models at multiplicities sixteen and forty. The historical rank-seven and rank-eight censuses go through multiplicities five and three, respectively. All 4,500 rank-eight inputs are decided, with 4,404 exclusions and 96 unitary realizations. Rank nine through multiplicity two has 2,148 general exclusions, 76 unitary models and one unresolved case. Ranks 10–12 at multiplicity one have no unresolved cases; R12_1_623 has a complex/pseudo-unitary model with unitarity unproved.
 
 [Current proofs and exact replay](../docs/VERIFY.md) · [All open cases](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html)

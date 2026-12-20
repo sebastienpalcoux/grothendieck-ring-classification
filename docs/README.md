@@ -1,11 +1,11 @@
 # Reader guides and historical records
 
-The current guides include the [rank-eight paper](../manuscripts/revised/rank8.pdf) and the Atlas update of 19 December 2026.
+The [rank-eight revision](../manuscripts/revised/rank8.pdf) gives 131 constructions. All 96 earlier Atlas profiles in rank eight match realized rings. The [first submission](https://hexagonmath.org/2612.04377v1) records the four candidates that these new constructions settle.
 
 | Guide | Purpose |
 |---|---|
 | [Project guide](PROJECT_GUIDE.md) | Current classification, scope and manuscript navigation. |
-| [Research status](RESEARCH_STATUS.md) | Two open census questions, the Hecke realization and the higher-multiplicity candidates. |
+| [Research status](RESEARCH_STATUS.md) | The open rank-nine census case, the four new rank-eight constructions and the remaining classification questions. |
 | [Verification](VERIFY.md) | Replay commands and the scope of each computation. |
 | [Verification review](PREPUBLICATION_REVIEW.md) | Mathematical dependencies, release checks and their limitations. |
 | [Provenance](PROVENANCE.md) | Current accepted overlays and the identities of preserved earlier ledgers. |

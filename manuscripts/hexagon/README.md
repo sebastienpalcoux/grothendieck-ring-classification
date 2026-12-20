@@ -1,8 +1,10 @@
 # Hexagon editions
 
-The [revised series through rank eight](../revised/README.md) lists the PDFs, standalone LaTeX and submission ZIPs with their [deposit metadata](../revised/hexagon/metadata.json). The [rank-eight submission ZIP](../revised/hexagon/rank8-source.zip) contains only `main.tex`, including the bibliography. The [data and checks](../revised/verification/rank8/README.md) are hosted separately on GitHub.
+The [revised series through rank eight](../revised/README.md) lists the PDFs, standalone LaTeX and submission ZIPs with their [deposit metadata](../revised/hexagon/metadata.json).
 
-The rank-eight archive omits leading indentation from the [standalone source](../revised/rank8.tex) to fit Hexagon’s 4 MiB limit per text file. Line numbers and the typeset pages are unchanged.
+## Rank-eight revision
+
+[Hexagon 2612.04377v1](https://hexagonmath.org/2612.04377v1) records the first submission. The [revised manuscript](../revised/rank8.pdf) gives 131 realized rings, including all four candidates from that submission. The [source ZIP](../revised/hexagon/rank8-source.zip) contains only the manuscript, with the bibliography embedded. Compile `main.tex` with `part-two.tex` in the same folder. The [catalogue](../revised/catalogues/rank8.json), [data and exact checks](../revised/verification/rank8/README.md) are hosted separately on GitHub.
 
 ## Earlier submission packages
 

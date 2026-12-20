@@ -319,7 +319,7 @@
     const all = [...payload.cases].sort((a, b) => a.rank - b.rank || a.multiplicity - b.multiplicity || a.id.localeCompare(b.id, "en", {numeric:true}));
     const scoped = all.filter(matchesFilters);
     $("#case-scope").textContent = `${scopeText()} · ${scoped.length} unresolved ${scoped.length === 1 ? "case" : "cases"}`;
-    document.title = `${scoped.length} unresolved cases · ${scopeText()} · Ring Atlas`;
+    document.title = `${scoped.length} unresolved ${scoped.length === 1 ? "case" : "cases"} · ${scopeText()} · Ring Atlas`;
     const rankSelect = $("#case-rank");
     [...new Set([...all.map((r) => r.rank), ...(filters.has("rank") ? [Number(filters.get("rank"))] : [])])].sort((a,b) => a-b).forEach((rank) => {
       const option = el("option", "", `Rank ${rank}`); option.value = rank; rankSelect.append(option);

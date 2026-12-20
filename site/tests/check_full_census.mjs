@@ -29,10 +29,10 @@ const last = await api.censusPage(manifest, empty, lastOffset);
 assert.equal(last.records.length, manifest.total-lastOffset);
 assert.equal(last.records.at(-1).rank, 12);
 const models = await api.censusPage(manifest, {...empty, status: "realized"}, 0);
-assert.equal(models.total, 532, "The bounded census omits rank two and additional higher-multiplicity models");
+assert.equal(models.total, 533, "The bounded census omits rank two and additional higher-multiplicity models");
 const unresolved = await api.censusPage(manifest, {...empty, status: "unresolved"}, 0);
-assert.equal(unresolved.total, 2);
-assert.equal(new Set(unresolved.records.map(r => r.id)).size, 2);
+assert.equal(unresolved.total, 1);
+assert.equal(new Set(unresolved.records.map(r => r.id)).size, 1);
 const rankFour = await api.censusPage(manifest, {...empty, rank: 4}, 0);
 assert.equal(rankFour.total, 889530);
 const propertyQueries = [
@@ -94,13 +94,16 @@ const h4 = await api.getProfile("R8_3_1154"), a1 = await api.getProfile("R8_3_92
 assert.equal(h4.record.status, "unitarily_realized");
 assert.equal(h4.record.categorification_scope.level_status.unitary, "realized");
 assert.equal(h4.record.categorification_scope.braided.status, "excluded");
-assert.equal(h4.record.paper_match.row, "95");
-assert.equal(a1.record.status, "unresolved");
-assert.equal(a1.record.paper_match.row, "A1");
+assert.equal(h4.record.paper_match.row, "96");
+assert.equal(a1.record.status, "unitarily_realized");
+assert.equal(a1.record.paper_match.row, "94");
+assert.equal(a1.record.categorification_scope.level_status.unitary, "realized");
+assert.equal(a1.record.categorification_scope.braided.status, "excluded");
+assert.equal((await api.getRecord(a1.census.census_id)).status, "unitarily_realized");
 assert.equal((await api.getRecord(h4.census.census_id)).status, "unitarily_realized");
 const r9open = await api.getProfile("R9_2_137");
-assert.deepEqual(Array.from(unresolved.records, r=>r.id).sort(), [a1.census.census_id,r9open.census.census_id].sort());
-for (const [status,count] of [["realized",18],["excluded",3508],["unresolved",1]]) {
+assert.deepEqual(Array.from(unresolved.records, r=>r.id).sort(), [r9open.census.census_id]);
+for (const [status,count] of [["realized",19],["excluded",3508],["unresolved",0]]) {
   assert.equal((await api.censusPage(manifest,{...empty,rank:8,m:3,status},0)).total,count);
 }
 const expectedSeven = [13,10,2,2,1];

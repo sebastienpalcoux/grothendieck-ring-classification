@@ -58,10 +58,11 @@ def main():
  if (DIST/'data/rank8_models.json').is_file():
   actual=read(DIST/'data/rank8_models.json')
   need(set(revision['remaining_ids'])=={'R8_3_928','R8_3_1154','R9_2_137'},'Prior frontier')
-  need(actual['remaining_ids']==['R8_3_928','R9_2_137'] and actual['records'][0]['id']=='R8_3_1154'
-       and actual['records'][0]['status']=='unitarily_realized','Updated frontier')
-  need('**Two cases remain open in the released census ranges.**' in front,'Rank-eight README frontier')
-  need('Current classification · 2 open questions in the census' in review,'Rank-eight reader frontier')
+  need(actual['remaining_ids']==['R9_2_137'] and
+       {r['id']:r['paper_match']['row'] for r in actual['records'] if not r.get('outside_census')
+        and r['status']=='unitarily_realized'}=={'R8_3_928':'94','R8_3_1154':'96'},'Updated frontier')
+  need('**One case remains open in the released census ranges.**' in front,'Rank-eight README frontier')
+  need('Current classification · 1 open question in the census' in review,'Rank-eight reader frontier')
   need('./downloads/census-open-cases.py' in review,'Updated open-case download')
   download=ast.parse((DIST/'downloads/census-open-cases.py').read_text())
   tensors={node.targets[0].id:ast.literal_eval(node.value) for node in download.body if isinstance(node,ast.Assign)

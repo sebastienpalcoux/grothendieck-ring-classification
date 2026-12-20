@@ -1,6 +1,6 @@
 # Research status and verification scope
 
-**Rank-eight revision · 19 December 2026.** The [rank-eight paper](../manuscripts/revised/rank8.pdf) realizes R8_3_1154 as H₄, row 95. **R8_3_928 and R9_2_137 remain open in the census.** The unrestricted rank-eight classification is partial. The paper lists 127 models and four explicit candidates, three of them above the census cutoff. [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensors](../site/dist/downloads/census-open-cases.py)
+**Rank-eight revision · 20 December 2026.** The [revised paper](../manuscripts/revised/rank8.pdf) realizes all four candidates of the [first Hexagon submission](https://hexagonmath.org/2612.04377v1), bringing the list to 131 rings. Only simple commutative rings of even field norm in degrees four and eight remain to be classified. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
 
 > **Primarily AI-generated research. Complete human verification is pending.** Exact checks establish only their stated computational scope.
 
@@ -8,7 +8,7 @@ The project distinguishes proofs, their categorical premises, encoded necessary 
 
 ## Current evidence
 
-Of the 3,527 rank-eight rings of exact multiplicity three, 3,508 have general exclusions, 18 have unitary models and one remains open. The [rank-six paper](../manuscripts/revised/rank6.pdf) supplies the Morita partner R8_3_941. The [rank-eight paper](../manuscripts/revised/rank8.pdf#page=193) supplies H₄ for R8_3_1154. R8_3_436 retains its independent general exclusion. The [96 basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) compare the paper with the earlier profiles.
+Of the 3,527 rank-eight rings of exact multiplicity three, 3,508 have general exclusions and 19 have unitary models. The [rank-six paper](../manuscripts/revised/rank6.pdf) supplies the Morita partner R8_3_941. The [rank-eight paper](../manuscripts/revised/rank8.pdf) supplies the quaternion ring for R8_3_928 (No. 94, formerly A1) and the Hecke dual H₄ for R8_3_1154 (No. 96, formerly No. 95). R8_3_436 retains its independent general exclusion. The [96 basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) compare the constructions with the earlier Atlas profiles. The underlying census is unchanged.
 
 The [verification package](../manuscripts/revised/verification/rank8/README.md) distinguishes the mathematical classification from the optional Atlas comparison.
 

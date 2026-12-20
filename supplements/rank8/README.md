@@ -1,12 +1,29 @@
 # Rank-eight current supplement
 
-**19 December 2026.** Through multiplicity three there are **4,404 general exclusions, 95 unitary models and one open case**. At exact multiplicity three there are 3,508 exclusions, 18 unitary models and one open case. [Theorem 26.1](../../manuscripts/revised/rank8.pdf#page=193) realizes R8_3_1154 as H₄. R8_3_928 remains open as A1. The merged rank-six book constructs R8_3_941. The exclusions of R8_3_1768 and R8_3_436 still apply.
+**20 December 2026.** All 4,500 rings in the published rank-eight census through multiplicity three have a decision. There are **4,404 general exclusions and 96 unitary realizations**.
 
-[Rank-eight paper](../../manuscripts/revised/rank8.pdf) · [127 models and four candidates](../../manuscripts/revised/catalogues/rank8.json) · [Verification package](../../manuscripts/revised/verification/rank8/README.md) · [96 Atlas basis maps](../../manuscripts/revised/catalogues/rank8-atlas.json) · [Open census case](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928)
+| Exact multiplicity | Rings | General exclusions | Unitary models | Open |
+|---:|---:|---:|---:|---:|
+| 1 | 96 | 48 | 48 | 0 |
+| 2 | 877 | 848 | 29 | 0 |
+| 3 | 3,527 | 3,508 | 19 | 0 |
+| **Total** | **4,500** | **4,404** | **96** | **0** |
 
-[Rank-six realization overlay](../../data/rank6_merged_revision.json) · [Morita construction in the merged book](../../manuscripts/rank6.pdf) · [Exact reconstruction checks](../rank6/merged/README.md) · [Earlier rank-eight manuscript](../../manuscripts/rank8/paper/rank8.pdf) · [Current open records](https://sebastienpalcoux.github.io/grothendieck-ring-classification/unresolved.html?rank=8)
+The [rank-eight paper](../../manuscripts/revised/rank8.pdf) constructs [131 distinct rings](../../manuscripts/revised/catalogues/rank8.json). The 35 models above multiplicity three lie outside this census. The unrestricted classification remains open for simple commutative rings whose dimension has even field norm and degree four or eight. Complete human verification is pending.
 
-The older source-bound ledgers and receipts below describe their respective historical stages. For the current classification see the paper and basis maps above. Independent human verification remains pending.
+| Paper row | Earlier label or Atlas profile | Construction |
+|---:|---|---|
+| 94 | A1 · [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) | [Quaternion ring by a unitary associator](../../manuscripts/revised/rank8.pdf#page=1243) |
+| 96 | [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) | [Fibonacci Hecke dual H₄](../../manuscripts/revised/rank8.pdf#page=196) |
+| 125 | A2 | [Unitary graph construction for ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1256) |
+| 128 | A3 | [Morita dual of ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1261) |
+| 131 | A4 | [Near-group category C₇ + 42](../../manuscripts/revised/rank8.pdf#page=1278) |
+
+The [verification package](../../manuscripts/revised/verification/rank8/README.md) accompanies the census-free proofs. A separate comparison gives the [96 Atlas basis maps](../../manuscripts/revised/catalogues/rank8-atlas.json). Run `python3 manuscripts/revised/catalogues/compare_rank8.py` from the repository root to check all 49,152 structure constants against the earlier profiles. The [model guide](../../site/dist/data/rank8_models.json) keeps the original supplementary identifiers and gives the current manuscript row in the `number` field.
+
+The [merged rank-six book](../../manuscripts/rank6.pdf) constructs R8_3_941, now row 93. The [rank-six realization overlay](../../data/rank6_merged_revision.json) and [exact reconstruction checks](../rank6/merged/README.md) document the identification. The exclusions of R8_3_1768 and R8_3_436 still apply.
+
+The [earlier rank-eight manuscript](../../manuscripts/rank8/paper/rank8.pdf) and the ledgers and receipts below record their respective historical stages.
 
 <details><summary>Historical method notes, counts and replay receipts</summary>
 

@@ -23,8 +23,8 @@ def check(source_cache, full=False, property_samples=False):
     assert manifest['total'] == 1434042
     assert manifest['detailed_profiles'] == (3464 if current else 3462) and manifest['census_detailed_profiles'] == 3460
     assert manifest['rank_two_profiles'] == 2
-    assert manifest['counts'] == {'unitarily_realized': 530 if current else 528, 'excluded': 1433508 if current else 1433506,
-                                  'unresolved': 2 if current else 6, 'realized': 1, 'pseudo_unitarily_realized': 1}
+    assert manifest['counts'] == {'unitarily_realized': 531 if current else 528, 'excluded': 1433508 if current else 1433506,
+                                  'unresolved': 1 if current else 6, 'realized': 1, 'pseudo_unitarily_realized': 1}
     assert manifest.get('additional_rank6_profiles',0)==len(outside)
     assert manifest['max_tensor_request_bytes'] <= 32768
     assert manifest['max_index_request_bytes'] <= 160000

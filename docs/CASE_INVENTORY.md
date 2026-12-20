@@ -1,10 +1,10 @@
 # Historical 38-case study and current proof references
 
 <!-- current-frontier -->
-**Rank-eight revision · 19 December 2026.** The [rank-eight paper](../manuscripts/revised/rank8.pdf) realizes R8_3_1154 as H₄, row 95. **R8_3_928 and R9_2_137 remain open in the census.** The unrestricted rank-eight classification is partial. The paper lists 127 models and four explicit candidates, three of them above the census cutoff. [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensors](../site/dist/downloads/census-open-cases.py)
+**Rank-eight revision · 20 December 2026.** The [revised paper](../manuscripts/revised/rank8.pdf) realizes all four candidates of the [first Hexagon submission](https://hexagonmath.org/2612.04377v1), bringing the list to 131 rings. Only simple commutative rings of even field norm in degrees four and eight remain to be classified. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
 <!-- /current-frontier -->
 
-Of the 3,527 rank-eight rings of exact multiplicity three, 3,508 have general exclusions, 18 have unitary models and one remains open. The [rank-six paper](../manuscripts/revised/rank6.pdf) supplies the Morita partner R8_3_941. The [rank-eight paper](../manuscripts/revised/rank8.pdf#page=193) supplies H₄ for R8_3_1154. R8_3_436 retains its independent general exclusion. The [96 basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) compare the paper with the earlier profiles.
+Of the 3,527 rank-eight rings of exact multiplicity three, 3,508 have general exclusions and 19 have unitary models. The [rank-six paper](../manuscripts/revised/rank6.pdf) supplies the Morita partner R8_3_941. The [rank-eight paper](../manuscripts/revised/rank8.pdf) supplies the quaternion ring for R8_3_928 (No. 94, formerly A1) and the Hecke dual H₄ for R8_3_1154 (No. 96, formerly No. 95). R8_3_436 retains its independent general exclusion. The [96 basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) compare the constructions with the earlier Atlas profiles. The underlying census is unchanged.
 
 **Rank-seven correction · 13 December 2026.** Section 13.5 withdraws the two proposed inversion constructions. The [twist-order obstruction](../manuscripts/rank7/papers/inversion_orbifold_model.tex) excludes `R7_4_35` and `R7_4_2665` over ℂ. The full rank-seven census through multiplicity five now has 9,978 general exclusions and 28 unitary models.
 
@@ -26,7 +26,7 @@ All accepted arguments remain subject to independent mathematical verification.
 
 Read the [merged rank-six manuscript](../manuscripts/rank6.pdf),
 [rank-seven manuscript](../manuscripts/rank7/papers/manuscript.pdf) and
-[rank-eight manuscript](../manuscripts/rank8/paper/rank8.pdf).
+[earlier bounded rank-eight manuscript](../manuscripts/rank8/paper/rank8.pdf).
 The source links below identify the current integrated proof or open-case
 section; the stable LaTeX label locates the exact statement in that source.
 

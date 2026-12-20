@@ -1,10 +1,10 @@
 # Provenance and boundaries
 
 <!-- current-frontier -->
-**Rank-eight revision · 19 December 2026.** The [rank-eight paper](../manuscripts/revised/rank8.pdf) realizes R8_3_1154 as H₄, row 95. **R8_3_928 and R9_2_137 remain open in the census.** The unrestricted rank-eight classification is partial. The paper lists 127 models and four explicit candidates, three of them above the census cutoff. [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensors](../site/dist/downloads/census-open-cases.py)
+**Rank-eight revision · 20 December 2026.** The [revised paper](../manuscripts/revised/rank8.pdf) realizes all four candidates of the [first Hexagon submission](https://hexagonmath.org/2612.04377v1), bringing the list to 131 rings. Only simple commutative rings of even field norm in degrees four and eight remain to be classified. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
 <!-- /current-frontier -->
 
-Of the 3,527 rank-eight rings of exact multiplicity three, 3,508 have general exclusions, 18 have unitary models and one remains open. The [rank-six paper](../manuscripts/revised/rank6.pdf) supplies the Morita partner R8_3_941. The [rank-eight paper](../manuscripts/revised/rank8.pdf#page=193) supplies H₄ for R8_3_1154. R8_3_436 retains its independent general exclusion. The [96 basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) compare the paper with the earlier profiles.
+Of the 3,527 rank-eight rings of exact multiplicity three, 3,508 have general exclusions and 19 have unitary models. The [rank-six paper](../manuscripts/revised/rank6.pdf) supplies the Morita partner R8_3_941. The [rank-eight paper](../manuscripts/revised/rank8.pdf) supplies the quaternion ring for R8_3_928 (No. 94, formerly A1) and the Hecke dual H₄ for R8_3_1154 (No. 96, formerly No. 95). R8_3_436 retains its independent general exclusion. The [96 basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) compare the constructions with the earlier Atlas profiles. The underlying census is unchanged.
 
 **Rank-seven correction · 13 December 2026.** The [revised §13.5](../manuscripts/rank7/papers/inversion_orbifold_model.tex) excludes `R7_4_35` and `R7_4_2665` by the orders of twists in the Drinfeld center. The 5,805 supplied rank-seven rings of exact multiplicity five have 5,804 general exclusions and one unitary realization, `R7_5_5678` from Rep(AGL(1,7)). These decisions are unchanged.
 
@@ -29,7 +29,7 @@ certificate. Classification decisions are separate from census completeness.
 | 5 | Through 20 (historical census) | Unrestricted: 17 based rings, each with a unitary realization; sphericality and Galois pseudo-unitarity. Sharp bounds μ ≤ 4 and FPdim ≤ 48 + 24√3. |
 | 6 | Through 9 (historical census) | Unrestricted: exactly 61 realized based rings and sphericality for every complex rank-six fusion category. The census contains 59 models; two further models have multiplicities 16 and 40. |
 | 7 | Through 5 | All 10,006 supplied rings are decided, with 9,978 general exclusions and 28 unitary models. |
-| 8 | Through 3 | 4,404 exclusions, 95 unitary models and one unresolved case. The paper also gives 32 models beyond multiplicity three. |
+| 8 | Through 3 | 4,404 exclusions and 96 unitary models. The paper also gives 35 models beyond multiplicity three. |
 
 The current [rank-five paper](../manuscripts/rank5.pdf) and
 [sharp replay](../supplements/rank5/sharp/README.md) use eighteen structural
@@ -58,9 +58,9 @@ preserves the distinction between fresh release checks and inherited
 enumeration or exclusion receipts. Hexagon 2611.01078 remains unchanged.
 
 Across the unchanged 1,434,042-class bounded census, the current accepted
-partition is 1,433,508 exclusions, 530 unitary models, one other realized
-ring, one pseudo-unitary model with unitarity unproved, and two unresolved
-cases. Models outside the census include two more at rank six, five at rank seven and 32 at rank eight.
+partition is 1,433,508 exclusions, 531 unitary models, one other realized
+ring, one pseudo-unitary model with unitarity unproved, and one unresolved
+case. Models outside the census include two more at rank six, five at rank seven and 35 at rank eight.
 
 The [revised edition inventory](../data/manuscript_editions/revised-series/receipt.json) binds the new papers and presentation files. The [earlier document manifest](../data/current_document_revision.json) binds
 the manuscript sources, PDFs and web copies. The
@@ -160,7 +160,7 @@ Counts and open-case statements in these historical descriptions refer to
 those stages; the current accepted successor is stated at the top of this
 page and in [RESEARCH_STATUS.md](RESEARCH_STATUS.md).
 
-The rank-eight multiplicity-three continuation addresses all 3,527 supplied exact-multiplicity-three rings: 3,508 general exclusions, 16 models and 3 unresolved cases. Every recorded model admits a unitary realization. The three remaining rank-eight rings retain unresolved status for general complex categorification. R8_3_436 has an independent general exclusion.
+The rank-eight multiplicity-three continuation addresses all 3,527 supplied exact-multiplicity-three rings: 3,508 general exclusions, 16 models and 3 unresolved cases. Every recorded model admits a unitary realization. Those three cases were open at that checkpoint. R8_3_941, R8_3_1154 and R8_3_928 have since been realized. R8_3_436 has an independent general exclusion.
 
 The complete census is producer-reported, with independent tensor and isomorphism audits. The supplied optimized source matches both producer run receipts; full enumeration was not independently rerun. The normal and optimized mathematical replay receipts, individually investigated residuals and proof dependencies are in [`evidence/rank8_m3_20261021`](../evidence/rank8_m3_20261021). A candidate has neither a general exclusion nor a constructed associator; it is not an established exotic category. New arguments remain subject to independent human review.
 
@@ -173,7 +173,7 @@ Metadata-only mode checks source identity and reconciliation with both full rece
 
 ## Further rank-eight frontier investigation
 
-The historical frontier stage recorded 25 further general exclusions among the original 34 unresolved M3 cases. The later October construction and research stages left three rank-eight questions. The original M3 ledger, proof inputs and full receipts are unchanged. Their successor October ledger is `evidence/frontier/rank8_ledger.json`; the December overlay additionally realizes R8_3_941.
+The historical frontier stage recorded 25 further general exclusions among the original 34 unresolved M3 cases. The later October construction and research stages left three rank-eight questions. The original M3 ledger, proof inputs and full receipts are unchanged. Their successor October ledger is `evidence/frontier/rank8_ledger.json`; the December constructions realize R8_3_941, R8_3_1154 and R8_3_928.
 
 Canonical normal and optimized frontier replays each passed all 108 checks. These receipts cover the historical frontier stage. Fresh replay after extraction from the publication archive is deferred.
 
@@ -199,11 +199,11 @@ python3 tools/rank8_next.py --check
 python3 -O tools/rank8_next.py --check
 ```
 
-A separately reviewed Galois follow-up reduces the 36 retained R8_3_1154 pair histograms to 25 across the same three center patterns. Its proof and exact replay are in `evidence/rank8_postpublication_20261021/r1154_galois_review/`; the ring remains unresolved.
+A separately reviewed Galois follow-up reduces the 36 retained R8_3_1154 pair histograms to 25 across the same three center patterns. Its proof and exact replay are in `evidence/rank8_postpublication_20261021/r1154_galois_review/`; the subsequent Hecke construction realizes the ring.
 
 ## General exclusion of R8_3_3472
 
-R8_3_3472 admits no fusion categorification over the complex numbers. The sphericalization and Galois reduction covers general complex categories; complete center-frame and twist-orbit domains reduce the remaining case to 628 exact equations in 572 integer variables. A certificate of 1648 rational bound deductions and a final strictly positive separating gap proves infeasibility, with two independent exact checkers. The proof and reproducible certificate are in evidence/r3472_exclusion_20261022/. This complete obstruction supersedes the earlier feasible necessary systems and conditional Morita restrictions for R3472. R8_3_982 remains unitarily realized by the neutral triality component of the exceptional E21 chiral fusion category, with all 512 canonical fusion coefficients identified exactly. Four rank-eight general categorification questions remain: R8_3_928, R8_3_941, R8_3_1154 and R8_3_1768. Every hypothetical categorification of these four rings admits a spherical structure and has a pseudo-unitary Galois conjugate; none has a braided Morita representative. The R928 phase refinement leaves four of ten necessary center patterns, all fourteen R941 allocations survive the stated refinements, and R1154 retains its forced semionic data. R1768 has 39 of 40 necessary Gram/indicator branches excluded, while its final cone survives. These necessary data do not construct categories or settle the four remaining questions.
+R8_3_3472 admits no fusion categorification over the complex numbers. The sphericalization and Galois reduction covers general complex categories; complete center-frame and twist-orbit domains reduce the remaining case to 628 exact equations in 572 integer variables. A certificate of 1648 rational bound deductions and a final strictly positive separating gap proves infeasibility, with two independent exact checkers. The proof and reproducible certificate are in evidence/r3472_exclusion_20261022/. This complete obstruction supersedes the earlier feasible necessary systems and conditional Morita restrictions for R3472. R8_3_982 remains unitarily realized by the neutral triality component of the exceptional E21 chiral fusion category, with all 512 canonical fusion coefficients identified exactly. At that stage four rank-eight categorification questions remained, namely R8_3_928, R8_3_941, R8_3_1154 and R8_3_1768. Every hypothetical categorification of these four rings admits a spherical structure and has a pseudo-unitary Galois conjugate; none has a braided Morita representative. The R928 phase refinement leaves four of ten necessary center patterns, all fourteen R941 allocations survive the stated refinements, and R1154 retains its forced semionic data. R1768 has 39 of 40 necessary Gram/indicator branches excluded, while its final cone survives. These results were necessary conditions. Later work excluded R8_3_1768 and realized the other three rings.
 
 The complete center-domain reduction and exact infeasibility certificates are in `evidence/r3472_exclusion_20261022/README.md`. This accepted decision removes R8_3_3472 from the unresolved ledger. The earlier E21 construction and its research receipts retain their historical scope.
 

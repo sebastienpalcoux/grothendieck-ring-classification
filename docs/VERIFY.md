@@ -4,26 +4,30 @@ The [revised ranks two through seven series](../manuscripts/revised/README.md#da
 
 ## Rank eight
 
-The [reproduction package](../manuscripts/revised/verification/rank8-reproduction.zip) includes the two source tables, the exported tensors, the modular data and the exact checks. Unzip it and run the following from the directory containing the [guide](../manuscripts/revised/verification/rank8/README.md), using Python 3.10 or later and PARI/GP.
+The [reproduction package](../manuscripts/revised/verification/rank8-reproduction.zip) includes the source tables, tensors, modular data, code and certificates for the [rank-eight revision](../manuscripts/revised/rank8.pdf). Extract it and run the following from the directory containing the [guide](../manuscripts/revised/verification/rank8/README.md).
 
     python3 -B checks/run.py
 
-The [driver](../manuscripts/revised/verification/rank8/checks/run.py) checks the calculations and compares its output with the [transcript](../manuscripts/revised/verification/rank8/checks/expected.txt). To check just the 127 realized rings and four explicit candidates, run `python3 -B checks/inventory.py`. The main replay is offline. The comparison with the Anyon Atlas is optional.
+The full replay runs offline. It requires Python 3.10 or later with assertions enabled, PARI/GP with `gp` on `PATH`, and a C++17 compiler with signed 128-bit integers (`__int128`). Use `c++` or set `CXX`. Nos. 125 and 128 also require at least 64 bits of significand in `long double` or support for `__float128`. The [driver](../manuscripts/revised/verification/rank8/checks/run.py) checks the calculations and compares its output with the [expected transcript](../manuscripts/revised/verification/rank8/checks/expected.txt).
 
-For the independent comparison with the earlier Atlas, run the following in the repository root.
+For a shorter check of the 131 realized rings, run `python3 -B checks/inventory.py`. The four former candidates have individual programs for [No. 94](../manuscripts/revised/verification/rank8/checks/a1.py), [No. 125](../manuscripts/revised/verification/rank8/checks/a2.py), [No. 128](../manuscripts/revised/verification/rank8/checks/a3.py) and [No. 131](../manuscripts/revised/verification/rank8/checks/a4.py). The manuscript explains the structural arguments and how each finite calculation enters its proof.
+
+### Independent comparison with the Atlas
+
+The rank-eight proof uses no census. For the optional comparison with the earlier Atlas, run this command in the repository root.
 
     python3 -B manuscripts/revised/catalogues/compare_rank8.py
 
-This compares all 512 coefficients per profile after a basis permutation. The [published maps](../manuscripts/revised/catalogues/rank8-atlas.json) cover 96 profiles. R8_3_1154 is row 95, the Hecke dual H₄. R8_3_928 is candidate A1. The comparison is separate from the manuscript replay.
+It compares all 512 coefficients per profile after a basis permutation. The [published maps](../manuscripts/revised/catalogues/rank8-atlas.json) identify all 96 profiles with realized rings. R8_3_928 is the quaternion ring, No. 94, and R8_3_1154 is the Hecke dual H₄, No. 96.
 
-To reproduce the Atlas update after restoring the release data, use the following commands.
+To check the Atlas after restoring the release data, run the following commands.
 
     python3 -B site/rank8_models.py --check
     python3 -B site/build_full_census.py --check
     python3 -B site/check_full_census.py --full --property-samples
     node site/tests/check_full_census.mjs
 
-The first check tests all 96 profile maps and the two open census downloads. The complete census check validates the indexed status of every class. The categorical construction is [Theorem 26.1](../manuscripts/revised/rank8.pdf#page=193).
+The first check tests the rank-eight profile maps and the [open census download](../site/dist/downloads/census-open-cases.py), which now contains only R9_2_137. The complete census check validates the indexed status of every class. These comparisons use the unchanged census inputs.
 
 ## Earlier atlas editions and evidence
 

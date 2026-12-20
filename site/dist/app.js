@@ -102,9 +102,9 @@ function addRankSevenModels(records) {
     a.multiplicity-b.multiplicity || a.id.localeCompare(b.id,"en",{numeric:true}));
 }
 function addRankEightModels(edition) {
-  const added=edition.records.slice(1);
+  const added=edition.records.filter(r=>r.outside_census);
   const records=[...state.models.filter(r=>r.rank===8),...added];
-  if (records.length!==127 || added.length!==32 || new Set(records.map(r=>r.id)).size!==127 ||
+  if (records.length!==131 || added.length!==35 || new Set(records.map(r=>r.id)).size!==131 ||
       added.some(r=>r.rank!==8 || r.multiplicity<4 || !r.outside_census))
     throw new Error("Rank-eight manuscript models do not match the census snapshot");
   for (const [key,rings] of Object.entries(edition.realized_by_multiplicity)) {
@@ -458,16 +458,17 @@ function renderTheoreticalUpdate() {
   const totalOpen = Object.values(currentRemaining).reduce((a,b)=>a+b,0);
   const rankNames = {"6":"rank-six", "7":"rank-seven", "8":"rank-eight", "9":"rank-nine", "10":"rank-ten"};
   const openText = Object.entries(currentRemaining).filter(([,n])=>n).map(([rank,n])=>`${n} ${rankNames[rank] || `rank-${rank}`}`).join(", ");
-  const residualLabel = m3?.unresolved===1 ? "1 unresolved case" : `${m3?.unresolved} unresolved cases`;
-  const scopeText = `General existence remains open for ${openText} rings. ` +
+  const residualLabel = m3?.unresolved===0 ? "no unresolved cases" : m3?.unresolved===1 ? "1 unresolved case" : `${m3?.unresolved} unresolved cases`;
+  const openLabel = `${totalOpen} open ${totalOpen===1 ? "case" : "cases"}`;
+  const scopeText = `General existence remains open for ${openText} ${totalOpen===1 ? "ring" : "rings"} in the census. ` +
     (m3 ? `The rank-eight multiplicity-three band has ${fmt.format(m3.excluded)} general exclusions, ${m3.unitarily_realized} unitary models and ${residualLabel}. ` : "") +
-    (m3?.edition ? "The Hecke dual H₄ realizes R8_3_1154. R8_3_928 remains open as candidate A1." :
+    (m3?.edition ? "A unitary associator realizes the quaternion ring R8_3_928. The Hecke dual H₄ realizes R8_3_1154." :
     "R8_3_1768 is excluded by pivotal conjugation parity and the complete necessary indicator system.");
-  $("#research-update-title").textContent = `Current classification · ${totalOpen} open cases`;
-  $("#theoretical-update-heading").textContent = `Current proofs · ${totalOpen} open cases`;
+  $("#research-update-title").textContent = `Current classification · ${openLabel}`;
+  $("#theoretical-update-heading").textContent = `Current proofs · ${openLabel}`;
   $("#research-update-summary").textContent = scopeText;
   $("#theoretical-update-scope").textContent = scopeText + " The current proof notes distinguish the inherited categorical premises, exact certificates, and remaining gaps.";
-  for (const selector of ["#research-update-title", "#theoretical-update-heading"]) linkUnresolvedText($(selector), `${totalOpen} open cases`);
+  for (const selector of ["#research-update-title", "#theoretical-update-heading"]) linkUnresolvedText($(selector), openLabel);
   for (const container of [$("#research-update-summary"),$("#theoretical-update-scope")]) {
     if (m3?.unresolved) linkUnresolvedText(container,residualLabel,{rank:8,m:3});
     for (const [rank,count] of Object.entries(currentRemaining)) if (count) linkUnresolvedText(container,`${count} ${rankNames[rank] || `rank-${rank}`}`,{rank});
@@ -480,18 +481,18 @@ function renderTheoreticalUpdate() {
   actions.replaceChildren();
   const archive = element("a", "", edition ? "Historical frontier proofs and checks · ZIP ↓" : "Current proofs and exact checks · ZIP ↓");
   archive.href = "./downloads/Fusion-Ring-Frontier-Proofs-and-Checks.zip"; archive.download = "";
-  const remaining = element("a", "", "Current open tensors · Python ↓");
+  const remaining = element("a", "", totalOpen===1 ? "Open census tensor · Python ↓" : "Open census tensors · Python ↓");
   remaining.href = "./downloads/census-open-cases.py"; remaining.download = "";
-  const source = element("a", "", "Current open cases ↗");
+  const source = element("a", "", totalOpen===1 ? "Open census case ↗" : "Open census cases ↗");
   source.href = "./unresolved.html";
   const review = element("a", "", "Research status & verification ↗"); review.href = "./review.html";
   actions.append(archive, remaining, source, review);
   const rows = $("#theoretical-update-rows");
   rows.replaceChildren();
-  const ids = [...new Set(["R8_3_1768", ...(m3?.edition ? ["R8_3_1154"] : []), ...(state.data.remaining_ids || [])])].sort((a,b)=>a.localeCompare(b, "en", {numeric:true}));
+  const ids = [...new Set(["R8_3_1768", ...(m3?.edition ? ["R8_3_928", "R8_3_1154"] : []), ...(state.data.remaining_ids || [])])].sort((a,b)=>a.localeCompare(b, "en", {numeric:true}));
   for (const id of ids) {
     const row = element("tr"); const name = element("th", "", id); name.scope = "row";
-    const proof = element("a", "", id === "R8_3_1154" ? "Realized by the Hecke dual H₄ →" : id === "R8_3_1768" ? "General exclusion: pivotal conjugation parity →" : "Current restrictions and remaining gap →");
+    const proof = element("a", "", id === "R8_3_928" ? "Quaternion ring · unitary associator →" : id === "R8_3_1154" ? "Realized by the Hecke dual H₄ →" : id === "R8_3_1768" ? "General exclusion: pivotal conjugation parity →" : "Current restrictions and remaining gap →");
     proof.href = `./case.html?id=${encodeURIComponent(id)}`;
     const cell = element("td"); cell.append(proof); row.append(name, cell); rows.append(row);
   }
@@ -504,7 +505,7 @@ function renderTheoreticalUpdate() {
 function renderPapers() {
   const release = state.data.rank6_release;
   if (release) {
-    const date = new Date((state.data.rank8_m3_update?.edition ? "2026-12-19" : state.data.publication_date || state.data.snapshot)+"T12:00:00Z");
+    const date = new Date((state.data.rank8_m3_update?.edition ? "2026-12-20" : state.data.publication_date || state.data.snapshot)+"T12:00:00Z");
     const dateOptions = {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"};
     $("#edition-date").textContent = date.toLocaleDateString("en-GB", {...dateOptions,month:"short"}).toUpperCase();
     $("#snapshot-date").textContent = `Research snapshot · ${date.toLocaleDateString("en-GB", dateOptions)}`;
@@ -560,7 +561,11 @@ function renderPapers() {
   if (r7)
     entries.push({rank:7,title:r7.unresolved ? `Rank-seven Grothendieck rings: exclusions and models through multiplicity ${r7.analyzed_through}` : `Rank-seven Grothendieck rings: complete classification through multiplicity ${r7.analyzed_through}`,
       subtitle:`${fmt.format(r7.rings)} analyzed; ${r7.positive} models${r7.unresolved ? ` and ${r7.unresolved} general open ${r7.unresolved===1?"case":"cases"}` : "; complete classification"}`,type:"CLASSIFICATION",slug:"rank7"});
-  if (r8)
+  if (r8 && state.data.rank8_m3_update?.edition)
+    entries.push({rank:8,title:"Rank-eight census through multiplicity three",
+      subtitle:`Earlier manuscript. The current revision identifies all ${r8.positive} models among ${fmt.format(r8.rings)} census rings.`,
+      type:"ARCHIVE",slug:"rank8"});
+  else if (r8)
     entries.push({rank:8,title:r8.unresolved ? `Rank-eight Grothendieck rings through multiplicity ${r8.analyzed_through}: criteria, models, and unresolved candidates` : `Rank-eight Grothendieck rings: complete classification through multiplicity ${r8.analyzed_through}`,
       subtitle:`${fmt.format(r8.rings)} analyzed; ${r8.positive} models${r8.unresolved ? ` and ${r8.unresolved} general open ${r8.unresolved===1?"case":"cases"}` : "; complete classification"}`,type:"CLASSIFICATION",slug:"rank8"});
   entries.push(...(state.data.catalogue_papers || []));
@@ -621,6 +626,11 @@ function renderPapers() {
       guide.href=`./papers/rank${paper.rank}_guide.pdf`;
       actions.append(guide);
     }
+    if (paper.rank===8 && state.data.rank8_m3_update?.edition) {
+      const revision=element("a","","Current rank-eight results ↗");
+      revision.href="./review.html#rank-eight-m3";
+      actions.append(revision);
+    }
     const release=state.data.upper_rank_releases?.[String(paper.rank)];
     if (release) {
       if (paper.rank===7 && state.data.rank7_correction) {
@@ -677,6 +687,8 @@ function renderCatalogue() {
     const meta=element("div","ring-card-meta",`RANK ${ring.rank}   /   m = ${ring.multiplicity}   /   ${ring.id}`);
     card.append(meta,element("h3","",ring.name));
     const facts=element("div","ring-card-facts");
+    if (ring.rank===8 && (ring.number || ring.paper_match?.row))
+      facts.append(element("span","",`Table 1 · No. ${ring.number || ring.paper_match.row}`));
     if (ring.properties) {
       facts.append(element("span","",ring.properties.integral ? "integral" : ring.properties.weakly_integral ? "weakly integral · nonintegral" : "not weakly integral"));
       for (const key of ["simple","perfect","pointed"]) if (ring.properties[key]) facts.append(element("span","",key));
@@ -787,6 +799,10 @@ function renderRingProfile() {
     panel.append(profileFact("Existence",ring.existence));
     panel.append(element("p","profile-citation",ring.model_reference));
     if (ring.case_url) panel.append(link("Complete case record and research →",ring.case_url));
+    else if (ring.rank===8 && ring.paper_match)
+      panel.append(link("Complete case record and research →",`./case.html?id=${encodeURIComponent(ring.id)}`));
+    if (ring.rank===8 && ring.outside_census && ring.report_url)
+      panel.append(link("Read the rank-eight construction ↗",ring.report_url));
     panel.append(link("Inspect this exact model record ↗",ring.source_url || `${state.data.classification_repository}/blob/${state.data.classification_commit || "main"}/${ring.source_file}`));
     if (ring.model_reference_url)
       panel.append(link("Open the model's cited source ↗",ring.model_reference_url));
@@ -797,6 +813,8 @@ function renderRingProfile() {
       panel.append(link("Read the construction and its proof scope ↗",proofURL));
     }
     panel.append(element("p","profile-note",`Source entry: ${ring.source_location}. Catalogue tensors were checked for unit, duality and associativity; existence is cited from the model source, not inferred from ring axioms.`));
+    if (ring.paper_match?.profile_to_paper)
+      panel.append(profileFact("Atlas profile → paper basis",ring.paper_match.profile_to_paper.join(", ")));
     if (ring.basis_permutation_model_to_census)
       panel.append(profileFact("Model basis → census basis",ring.basis_permutation_model_to_census.join(", ")));
     if (ring.basis_permutation_census_to_model)

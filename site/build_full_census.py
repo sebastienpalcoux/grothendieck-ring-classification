@@ -387,7 +387,7 @@ def build(args):
                 'prior_classification_overlay': config.get('classification_overlay'),
                 'classification_overlay': {'path': rank8_models.MAPS, 'sha256': rank8_models.DIGESTS[rank8_models.MAPS],
                      'edition': rank8_models.EDITION, 'remaining_ids': rank8_models.OPEN,
-                     'scope': 'Rank 8, multiplicity 3: R8_3_1154 is realized by H₄. R8_3_928 remains open as A1. The census tensors are unchanged.'},
+                     'scope': 'Rank eight is complete through multiplicity three. The quaternion ring R8_3_928 (No. 94) and the Hecke dual R8_3_1154 (No. 96) have unitary models. The census tensors are unchanged.'},
                 'classification_summary': 'data/classification_summary_all_ranks.json',
                 'source_inputs': version_inputs(), 'bands': bands, 'ranks': ranks,
                 'profiles': profile_index_record, 'bindings': file_record(binding_file, staging),

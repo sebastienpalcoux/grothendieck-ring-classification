@@ -223,7 +223,7 @@ const appSource=read("app.js"),appEnd="\nstart();";
 assert.equal(appSource.split(appEnd).length,2,"Expected one atlas application entry point");
 const sandbox=context();vm.createContext(sandbox);
 vm.runInContext(appSource.replace(appEnd,
-  "\nglobalThis.testApp={state,element,countRow,unresolvedUrl,linkUnresolvedText,tensorDownload,renderDetail,renderScope,renderTheoreticalUpdate,renderRingProfile,renderPapers,renderFilters};"),sandbox);
+  "\nglobalThis.testApp={state,element,countRow,unresolvedUrl,linkUnresolvedText,tensorDownload,renderDetail,renderScope,renderTheoreticalUpdate,renderRingProfile,renderPapers,renderFilters,addRankEightModels,renderCatalogue};"),sandbox);
 const app=sandbox.testApp,doc=sandbox.document;
 app.state.data=atlas;
 app.state.models=realized;
@@ -358,15 +358,21 @@ for (const file of ["BRAIDED_CATEGORIFICATION.md", "CATEGORIFICATION_SCOPE.md"])
   }
   assert(count > 0, "Missing guide citations: " + guide);
 }
-assert.equal(catalogue.models.length,536);
+assert.equal(catalogue.models.length,537);
 assert.equal(catalogue.cases.length,3464);
 assert.equal(new Set(catalogue.cases.map(r=>r.id)).size,3464);
-assert.equal(catalogue.cases.filter(r=>r.status==="unresolved").length,2);
-assert.deepEqual(Array.from(catalogue.cases.filter(r=>r.status==="unresolved"),r=>r.id).sort(),["R8_3_928","R9_2_137"]);
+assert.equal(catalogue.cases.filter(r=>r.status==="unresolved").length,1);
+assert.deepEqual(Array.from(catalogue.cases.filter(r=>r.status==="unresolved"),r=>r.id).sort(),["R9_2_137"]);
 assert.equal(catalogue.models.filter(r=>r.rank===6).length,61);
-assert.equal(catalogue.models.filter(r=>r.rank===8).length,95);
-assert.equal(catalogue.models.find(r=>r.id==="R8_3_1154").paper_match.row,"95");
-assert.match(catalogue.cases.find(r=>r.id==="R8_3_928").summary,/A1 remains open/);
+assert.equal(catalogue.models.filter(r=>r.rank===8).length,96);
+assert.equal(catalogue.models.find(r=>r.id==="R8_3_1154").paper_match.row,"96");
+assert.equal(catalogue.models.find(r=>r.id==="R8_3_928").paper_match.row,"94");
+for (const id of ["R8_3_928","R8_3_1154"]) {
+  const profile = catalogue.cases.find(r => r.id === id);
+  assert.equal(profile.status, "unitarily_realized");
+  assert.equal(profile.categorification_scope.level_status.unitary, "realized");
+  assert.equal(profile.categorification_scope.braided.status, "excluded");
+}
 const rankSevenModels=catalogue.models.filter(r=>r.rank===7);
 assert.equal(rankSevenModels.length,28);
 assert.equal(atlas.scope.find(r=>r.rank===7).positive,28);
@@ -422,6 +428,12 @@ assert.match(pseudoView.textContent,/Unitarity remains unproved/);
 assert.doesNotMatch(pseudoView.textContent,/General categorifiability remains unresolved/);
 const state={data:structuredClone(atlas),models:structuredClone(realized)};state.data.classification_rows=structuredClone(statuses);
 catalogueContext.RingCatalogue.mergeAtlas(state,catalogue);
+const eight = state.data.scope.find(r=>r.rank===8);
+assert.deepEqual([eight.through, eight.analyzed_through, eight.positive, eight.unresolved], [3,3,96,0]);
+const thirdBand = state.data.classification_rows.find(r=>r.rank===8 && r.multiplicity===3);
+assert.deepEqual([thirdBand.realized_unitary,thirdBand.unresolved_general,thirdBand.classification_coverage], [19,0,"complete_classification"]);
+const thirdCounts = state.data.grothendieck_rows.find(r=>r.rank===8 && r.multiplicity===3);
+assert.deepEqual([thirdCounts.rings,thirdCounts.is_lower_bound], [19,false]);
 for (const original of realized) {
   const {properties, ...record} = state.models.find(r => r.id === original.id);
   const expected = structuredClone(original);
@@ -437,7 +449,7 @@ for (const original of realized) {
 }
 assert.equal(state.data.rows.length,atlas.rows.length+5);
 assert.equal(state.data.scope.length,atlas.scope.length+4);
-assert.equal(new Set(state.models.map(r=>r.id)).size,536);
+assert.equal(new Set(state.models.map(r=>r.id)).size,537);
 assert.equal(atlas.rank7_correction.date,"2026-12-13");
 const latestPublicationDate=[atlas.rank7_correction.date,atlas.rank4_edition?.date,atlas.rank6_edition.date].filter(Boolean).sort().at(-1);
 assert.equal(state.data.current_publication_documents.date,latestPublicationDate);
@@ -505,9 +517,30 @@ for(const name of ["index.html","case.html","unresolved.html","records.html"]) {
   const html=read(name);assert.match(html,/src="\.\/catalogue\.js/);assert.doesNotMatch(html,/rank11-current|rank9-10-current|href="\.\/rank11\.html"/);
 }
 for(const name of ["rank11.html","rank9-10.html"])assert.match(read(name),/src="\.\/redirect\.js/);
-console.log("Unified catalogue checked: 3464 ordered case pages, 536 models, 2 open cases; named outside-census routes, shared rank/status/multiplicity filters and complete pagination through rank 12.");
+console.log("Unified catalogue checked: 3464 ordered case pages, 537 models, 1 open case; named outside-census routes, shared rank/status/multiplicity filters and complete pagination through rank 12.");
 
 app.state.data=state.data;app.state.models=state.models;
+app.addRankEightModels(catalogue.rankEight);
+app.state.rank=8;
+app.state.allModels=true;
+app.renderCatalogue();
+assert.equal(doc.querySelector("#ring-cards").children.length,131);
+for(const [id, number] of [["R8_3_928","94"],["R8_3_1154","96"],["Rank8-R15","125"],["Rank8-R","128"],["Rank8-C7m42","131"]]) {
+  const model=app.state.models.find(r=>r.id===id);
+  assert.equal(model.number,number);
+  assert.equal(model.status,"unitarily_realized");
+  const card=doc.querySelector("#ring-cards").children.find(node=>node.textContent.includes(id) && node.textContent.includes("No. "+number));
+  assert(card, `Missing Table 1 reference for ${id}`);
+  app.state.profile=model; app.state.profileTab="source"; app.renderRingProfile();
+  assert(links(doc.querySelector("#ring-profile")).some(a=>a.href===model.report_url));
+}
+app.state.rank="all";app.state.allModels=false;
+app.renderTheoreticalUpdate();
+assertLink(doc.querySelector("#research-update-title"),"1 open case","");
+assertLink(doc.querySelector("#research-update-summary"),"1 rank-nine","?rank=9");
+assert(!links(doc.querySelector("#research-update-summary")).some(a=>a.href.includes("rank=8")));
+assert.match(doc.querySelector("#research-update-summary").textContent,/19 unitary models and no unresolved cases/);
+
 app.state.censusMap=new Map(state.data.rows.map(r=>[`${r.rank}:${r.multiplicity}`,r]));
 app.state.positiveMap=new Map(state.data.grothendieck_rows.map(r=>[`${r.rank}:${r.multiplicity}`,r]));
 app.state.statusMap=new Map(state.data.classification_rows.map(r=>[`${r.rank}:${r.multiplicity}`,r]));

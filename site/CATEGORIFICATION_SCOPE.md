@@ -1,6 +1,6 @@
 # Categorification status and implication diagrams
 
-The bounded census has two open cases, [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) and [R9_2_137](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R9_2_137). The table below gives the implications for those rings. This guide also retains conditional results for earlier cases. The [pivotal conjugation argument](../evidence/frontier/README.md) excludes R8_3_1768 in general.
+The only open case in the bounded census is [R9_2_137](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R9_2_137). This guide gives the current implications for that ring and retains conditional results for earlier cases. The [pivotal conjugation argument](../evidence/frontier/README.md) excludes R8_3_1768 in general.
 
 The standard implications are unitary ⇒ pseudo-unitary ⇒ spherical ⇒ pivotal
 ⇒ general. A case page highlights only the strongest established exclusion:
@@ -29,18 +29,17 @@ algebraic identities, and remain identities under the inverse automorphism.
 
 ## Current implications
 
-The following implications hold for both open cases.
+The rank-nine case has the following implications.
 
-| Cases | Same-category consequence | Additional existence reduction |
+| Case | Same-category consequence | Additional existence reduction |
 | --- | --- | --- |
-| `R8_3_928` | General ⇒ spherical | Every categorification has a pseudo-unitary Galois conjugate |
 | `R9_2_137` | General ⇒ spherical | A pseudo-unitary representative exists if a complex categorification exists |
 
-Both cases remain open at each of the five unbraided levels. The [braided audit](BRAIDED_CATEGORIFICATION.md) excludes braided categorification for each and rules out a braided Morita representative for R8_3_928.
+R9_2_137 remains open at each of the five unbraided levels. The [braided audit](BRAIDED_CATEGORIFICATION.md) excludes braided categorification.
 
 ### Realized cases
 
-[Theorem 26.1](../manuscripts/revised/rank8.pdf#page=193) identifies [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) with the Hecke dual H₄ (Table 1, row 95), which admits a [unitary realization](../docs/RESEARCH_STATUS.md#r8_3_1154-is-realized). The [basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) identify the Atlas tensor with H₄. This supplies a categorification at every unbraided level. The earlier sphericality and Galois implications still hold. Noncommutativity excludes a braiding, and the braided Morita obstruction still applies.
+The [rank-eight paper](../manuscripts/revised/rank8.pdf) constructs a unitary associator for the quaternion ring [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) (No. 94) and identifies [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) with the unitary Hecke dual H₄ (No. 96). The [basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) verify both identifications. Both rings admit categorifications at all five unbraided levels. The earlier sphericality and Galois implications still hold. Noncommutativity excludes a braiding, and the braided Morita obstruction still applies to each ring.
 
 The [rank-six book](../manuscripts/rank6.pdf) gives unitary models of `R6_4_155`, `R6_8_1660` and `R8_3_941`. The individual records retain their sphericality and Galois implications.
 

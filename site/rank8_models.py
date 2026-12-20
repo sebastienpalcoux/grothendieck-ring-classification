@@ -15,23 +15,53 @@ CATALOGUE = PAPER + "catalogues/rank8.json"
 MAPS = PAPER + "catalogues/rank8-atlas.json"
 MANUSCRIPT = PAPER + "rank8.tex"
 PREVIOUS = PAPER + "rank7.tex"
+QUATERNION_CHECK = PAPER + "verification/rank8/checks/a1.py"
 DIGESTS = {
-    CATALOGUE: "5c8664dd40ce8a280076b4a651b6cecc129ebf401d8bed67a5883cba6d7d3673",
-    MAPS: "b405439153f734054e55c2e42563a2a9b24c0c171023e1708184011e702f263b",
-    MANUSCRIPT: "3ea41856246b3d927e0bddc8510750ed17946df33dcb56f6f72781e93d3ca59e",
+    CATALOGUE: "4c538f01fd1710d9c9d1213d309f43f2b5a336169020f71ffce33e7a49785e6c",
+    MAPS: "ec0f2b95b6a04257ebaea2a44528e1d6e0488a94ec79dac53fe2de69af02e04a",
+    MANUSCRIPT: "5d02ef363aea27569be10d6cbd6b03f28af8fa96b183c1b6952f2e9fdbaae718",
+    QUATERNION_CHECK: "50da67b5fc7e3e778c161af71f5fb90d2cb93bd9a4494a29f5693dc95f8fddc8",
     PREVIOUS: "e3b0df68b248035e27291e29a5d8b0f9b6eb4b3145573a09f8931722c218dfd9",
 }
-EDITION = "8ba20153c86dc68f151ab46867966e7a60bfc06e"
+EDITION = "eac9a47083847d9576c1f36fb7f60a815e6fda27"
 BLOB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/" + EDITION + "/"
-THEOREM = BLOB + PAPER + "rank8.pdf#page=193"
+# Label, number and page for the unitary constructions cited in this guide.
+THEOREMS = {
+    "quat": ("quaternionconstruction", "321.1", 1243),
+    "H4": ("hecke", "26.1", 196),
+    "S1": ("silverpair", "217.1", 1001),
+    "AGL8": ("seven", "8.1", 56),
+    "C7m7": ("seven", "8.1", 56),
+    "S3": ("silverthird", "218.1", 1003),
+    "S4": ("silverfourth", "219.1", 1005),
+    "S5": ("silverpair", "217.1", 1001),
+    "thirteen10R": ("q2", "209.1", 972),
+    "C7m14": ("seven", "8.1", 56),
+    "R15": ("a2", "326.1", 1256),
+    "thirteen16R": ("q4", "208.1", 968),
+    "H8": ("hecke", "26.1", 196),
+    "R": ("a3", "328.1", 1261),
+    "cubic-pair": ("b27", "184.1", 887),
+    "C7m42": ("a4", "334.1", 1278),
+}
 UNITARY = "https://doi.org/10.1112/jlms.70532"
 H4 = "R8_3_1154"
-A1 = "R8_3_928"
-OPEN = [A1, "R9_2_137"]
+QUAT = "R8_3_928"
+PROMOTIONS = {QUAT: "quat", H4: "H4"}
+OPEN = ["R9_2_137"]
 SCOPE_GUIDES = ("site/BRAIDED_CATEGORIFICATION.md", "site/CATEGORIFICATION_SCOPE.md")
 MODELS = "site/dist/data/rank8_models.json"
 DOWNLOAD = "site/dist/downloads/census-open-cases.py"
+# The first supplement used paper row numbers as IDs. Keep each old ID
+# attached to its model when the table is reordered, and use keys for new IDs.
+LEGACY_IDS = {key: f"Rank8-{i}" for i, key in enumerate((
+    "S5dual", "Q200", "EH2", "EH4", "S1", "M10", "AGL8", "C36e0", "C36e1",
+    "C36odd0m", "C36odd0p", "C36odd3m", "C36odd3p", "FibC3m6", "twins36",
+    "Dic300", "twins66", "C7m7", "EH3", "EE", "4442", "GL32", "S3", "S4", "S5",
+    "thirteen10R", "L11dual", "C7m14", "thirteen16R", "H8", "aff600", "cubic-pair",
+), 96)}
 NAMES = {
+    "quat": "Quaternion ring · unitary associator",
     "H4": "H₄ · Fibonacci Hecke dual on four simples",
     "S5dual": "Subgroup bimodules for S₄ in S₅",
     "Q200": "Rep(𝔽₅² ⋊ Q₈)",
@@ -61,10 +91,13 @@ NAMES = {
     "thirteen10R": "𝒬₁₀,ᴿ · bimodule construction",
     "L11dual": "Subgroup bimodules for A₅ in PSL₂(11)",
     "C7m14": "Near-group C₇ + 14",
+    "R15": "ℛ₁₅ · unitary graph construction",
     "thirteen16R": "𝒬₁₆,ᴿ · graph construction",
     "H8": "H₈ · Fibonacci Hecke dual on eight simples",
+    "R": "ℛ · Morita dual of ℛ₁₅",
     "aff600": "Rep(𝔽₅² ⋊ SL₂(3))",
     "cubic-pair": "ℬ₂₇ · graph construction",
+    "C7m42": "Near-group C₇ + 42",
 }
 
 
@@ -127,16 +160,17 @@ def edition(root):
     book, comparison = json.loads(raw[CATALOGUE]), json.loads(raw[MAPS])
     rings = book["realized"]
     require(book["rank"] == 8 and book["unit"] == 0, "catalogue basis")
-    require([r["number"] for r in rings] == [str(i) for i in range(1, 128)], "row order")
-    require([r["key"] for r in rings[94:]] == list(NAMES), "model names")
+    require([r["number"] for r in rings] == [str(i) for i in range(1, 132)], "row order")
+    require([r["key"] for r in rings[93:96]] == ["quat", "L11", "H4"], "final census rows")
+    require([r["key"] for r in rings if r["mu"] > 3 or r["key"] in PROMOTIONS.values()]
+            == list(NAMES), "model names")
     require(Counter(str(r["mu"]) for r in rings) == comparison["realized_by_multiplicity"], "counts")
-    require({r["number"]: r["mu"] for r in book["unresolved"]} == comparison["explicit_candidates"]
-            == {"A1": 3, "A2": 15, "A3": 21, "A4": 42}, "candidate list")
+    require(book["unresolved"] == [] and comparison["explicit_candidates"] == {}, "candidate list")
     return book, comparison, raw[MANUSCRIPT].decode().splitlines()
 
 
 def check_maps(book, comparison, profiles):
-    table = {r["number"]: r for r in book["realized"] + book["unresolved"] if r["mu"] <= 3}
+    table = {r["number"]: r for r in book["realized"] if r["mu"] <= 3}
     maps = comparison["matches"]
     require(len(table) == len(maps) == 96 and {m["row"] for m in maps} == set(table), "row bijection")
     original = {rid for rid, r in profiles.items() if r["rank"] == 8 and r["status"] != "excluded"}
@@ -151,61 +185,88 @@ def check_maps(book, comparison, profiles):
         require(all(tensor[i][j][k] == row["N"][p[i]][p[j]][p[k]]
                     for i, j, k in product(range(8), repeat=3)), "coefficient transport " + rid)
     by_id = {m["atlas_id"]: m for m in maps}
-    require(by_id[H4]["row"] == "95" and by_id[A1]["row"] == "A1", "frontier identities")
+    require(by_id[QUAT]["row"] == "94" and by_id[H4]["row"] == "96", "frontier identities")
     return by_id
+
+
+def theorem_source(key, lines):
+    label, number, page = THEOREMS[key]
+    anchor = r"\label{thm:" + label + "}"
+    matches = [i for i, line in enumerate(lines, 1) if anchor in line]
+    require(len(matches) == 1, "theorem locator " + key)
+    ref = citation(MANUSCRIPT, f"Theorem {number} · {NAMES[key]}", f"#L{matches[0]}")
+    return ref, BLOB + PAPER + f"rank8.pdf#page={page}"
+
+
+def morita_unitarity():
+    return {"label": "Chen–Ferrer–Hungar–Penneys–Sanford, Corollary 5.13", "url": UNITARY}
+
+
+def hecke_sources():
+    return [citation(PREVIOUS, "Unitary realization of the positive type A₃ source", "#L15575-L15586"),
+            morita_unitarity()]
 
 
 def revise(root, profiles):
     book, comparison, lines = edition(root)
     matches = check_maps(book, comparison, profiles)
     bind_scope_guides(root, profiles.values())
-    h4, a1 = profiles[H4], profiles[A1]
-    require(h4["status"] == a1["status"] == "unresolved", "unexpected starting frontier")
     transport = citation(MAPS, "All 96 verified basis permutations")
-    hecke = citation(MANUSCRIPT, "Theorem 26.1 · rank-eight Hecke duals", "#L16404")
-    source = citation(PREVIOUS, "Unitary realization of the positive type A₃ source", "#L15575-L15586")
-    corollary = {"label": "Chen–Ferrer–Hungar–Penneys–Sanford, Corollary 5.13", "url": UNITARY}
-    refs = [hecke, transport, source, corollary]
-    notes = [
-        "Theorem 26.1 identifies the dual of the positive type A₃ Fibonacci Hecke category on a four-simple module. Its global dimension is 540 + 240√5.",
-        "In the order (1, g, a, ga, b, gb, bg, gbg), the Atlas indices map to "
-        + str(matches[H4]["profile_to_paper"]) + ". The map preserves all 512 structure constants.",
-        "The rank-seven paper identifies the source with a unitary fusion category. Corollary 5.13 of Chen, Ferrer, Hungar, Penneys and Sanford gives unitarizability of its Morita dual.",
-    ]
-    h4.update(status="unitarily_realized", existence="unitary", name=NAMES["H4"],
-              summary="Realized by H₄, row 95 in the rank-eight paper. This settles general existence.",
-              model_reference="H₄ · Theorem 26.1, page 193, rank-eight paper", model_reference_url=THEOREM,
-              source_file=MAPS, source_url=BLOB + MAPS, source_location="R8_3_1154 → row 95",
-              report_label="Rank-eight paper · Theorem 26.1", report_url=THEOREM,
-              construction_notes=notes, paper_match=matches[H4],
-              evidence=refs + h4["evidence"])
-    h4["source"]["earlier_status"] = h4["source"].pop("status")
-    h4["research"] = [dict(item, historical=True) for item in h4["research"]]
-    h4["categorification_scope"] = {
-        "general_status": "realized", "strongest_excluded": None,
-        "level_status": dict.fromkeys(("general", "pivotal", "spherical", "pseudo_unitary", "unitary"), "realized"),
-        "same_category_implications": [], "existence_implications": [], "notes": [],
-        "model_sources": refs, "audit_sources": refs, "braided": h4["categorification_scope"]["braided"],
-    }
-    uniqueness = citation(MANUSCRIPT, "A1 · uniqueness of the modular data", "#L82033-L82040")
-    entry = citation(MANUSCRIPT, "A1 · comparison with Anyon Atlas B20-02148", "#L110952-L110958")
-    a1["summary"] = (
-        "A1 remains open. The rank-eight paper determines the auxiliary rank-20 modular data up to simultaneous permutation. "
-        "They agree with Anyon Atlas B20-02148. It remains to realize the required modular category with a nontrivial connected étale algebra. "
-        "The support of the candidate algebra in the Anyon Atlas numbering is {0, 7, 11, 18}.")
-    a1["paper_match"] = matches[A1]
-    a1["evidence"] = [uniqueness, entry, transport, {"label": "Anyon Atlas B20-02148",
-                       "url": "https://anyonatlas.org/data/B20-02148"}] + a1["evidence"]
-    report = {"title": "A1 · current rank-eight reduction", "source": MANUSCRIPT, "url": uniqueness["url"],
-              "source_sha256": DIGESTS[MANUSCRIPT], "data": {"result": a1["summary"], **matches[A1]}}
-    a1["research"] = [report] + [dict(item, historical=True) for item in a1["research"]]
+    for rid, key in PROMOTIONS.items():
+        profile, match = profiles[rid], matches[rid]
+        require(profile["status"] == "unresolved", "unexpected starting status " + rid)
+        row, permutation = match["row"], match["profile_to_paper"]
+        _, theorem, page = THEOREMS[key]
+        ref, report = theorem_source(key, lines)
+        refs = [ref, transport]
+        comparisons = []
+        if key == "quat":
+            refs.append(citation(QUATERNION_CHECK, "Integer checks for the quaternion associator"))
+            entry = "https://anyonatlas.org/data/B20-02148"
+            locations = [i for i, line in enumerate(lines, 1) if entry in line]
+            require(len(locations) == 1, "rank-20 comparison locator")
+            comparisons = [citation(MANUSCRIPT, "Independent comparison of the rank-20 modular data",
+                                    f"#L{locations[0]}"),
+                           {"label": "Anyon Atlas B20-02148", "url": entry}]
+            summary = f"The quaternion ring, formerly A1, has a unitary realization in row {row} of the rank-eight paper."
+            notes = [
+                f"Theorem {theorem} constructs a unitary associator. Integer checks bound the errors of rational matrices, and the correction argument gives an exact solution of the pentagon.",
+                f"In the order (1, a, b, c, g, ga, gb, gc), the Atlas indices map to {permutation}. The map preserves all 512 structure constants.",
+                "The rank-20 modular data agree with Anyon Atlas B20-02148. The construction supplies the connected étale algebra, supported on {0, 7, 11, 18} in that numbering.",
+            ]
+        else:
+            refs.extend(hecke_sources())
+            summary = f"H₄, row {row} in the rank-eight paper, realizes this ring by a unitary category."
+            notes = [
+                f"Theorem {theorem} identifies the dual of the positive type A₃ Fibonacci Hecke category on a four-simple module. Its global dimension is 540 + 240√5.",
+                f"In the order (1, g, a, ga, b, gb, bg, gbg), the Atlas indices map to {permutation}. The map preserves all 512 structure constants.",
+                "The rank-seven paper identifies the source with a unitary fusion category. Corollary 5.13 of Chen, Ferrer, Hungar, Penneys and Sanford gives unitarizability of its Morita dual.",
+            ]
+        profile.update(status="unitarily_realized", existence="unitary", name=NAMES[key],
+                       key=key, number=row, atlas_id=rid, outside_census=False, summary=summary,
+                       model_reference=f"{NAMES[key]} · Theorem {theorem}, page {page}, rank-eight paper",
+                       model_reference_url=report, source_file=MAPS, source_url=BLOB + MAPS,
+                       source_location=f"{rid} → row {row}",
+                       report_label=f"Rank-eight paper · Theorem {theorem}", report_url=report,
+                       construction_notes=notes, paper_match=match, evidence=refs + comparisons + profile["evidence"])
+        profile["source"]["earlier_status"] = profile["source"].pop("status")
+        profile["research"] = [dict(item, historical=True) for item in profile["research"]]
+        profile["categorification_scope"] = {
+            "general_status": "realized", "strongest_excluded": None,
+            "level_status": dict.fromkeys(("general", "pivotal", "spherical", "pseudo_unitary", "unitary"), "realized"),
+            "same_category_implications": [], "existence_implications": [], "notes": [],
+            "model_sources": refs, "audit_sources": refs + comparisons,
+            "braided": profile["categorification_scope"]["braided"],
+        }
+    require(Counter(p["status"] for p in profiles.values() if p["rank"] == 8 and p["status"] != "excluded")
+            == {"unitarily_realized": 96}, "bounded rank-eight models")
     return book, comparison, lines
 
 
 def revise_band(row):
     require((row["rank"], row["multiplicity"], row["rings"], row["excluded_general"], row["realized_unitary"],
              row["unresolved_general"], row["unassessed"]) == (8, 3, 3527, 3508, 17, 2, 0), "prior census partition")
-    return dict(row, realized_unitary=18, unresolved_general=1)
+    return dict(row, realized_unitary=19, unresolved_general=0, classification_coverage="complete_classification")
 
 
 def supplemental(row, lines):
@@ -214,7 +275,7 @@ def supplemental(row, lines):
     from build_ring_properties import derive
     key, number, tensor, mu = row["key"], row["number"], row["N"], row["mu"]
     name = NAMES[key]
-    rid = "Rank8-" + number
+    rid = LEGACY_IDS.get(key, "Rank8-" + key)
     require(len(tensor) == 8 and mu > 3 and max(x for a in tensor for b in a for x in b) == mu, rid)
     inv = invariants(tensor)
     require((inv["dual_indices"], inv["commutative"], inv["invertible_indices"]) ==
@@ -223,18 +284,29 @@ def supplemental(row, lines):
     matches = [i for i, line in enumerate(lines, 1) if line.endswith("% @ring " + key)]
     require(len(matches) == 1 and lines[matches[0]-1].startswith(number), "table locator " + rid)
     ref = citation(MANUSCRIPT, name, "#L" + str(matches[0]))
+    evidence = [ref]
+    report = BLOB + PAPER + "rank8.pdf"
+    if key in THEOREMS:
+        source, report = theorem_source(key, lines)
+        evidence.append(source)
+    if key == "H8":
+        evidence.extend(hecke_sources())
+    if key == "R":
+        evidence.extend([theorem_source("R15", lines)[0], morita_unitarity()])
+    # Other records make only the general existence claim of Table 1.
+    unitary = key in THEOREMS
     return {
         "id": rid, "atlas_id": None, "outside_census": True, "name": name,
         "rank": 8, "multiplicity": mu, "number": number, "key": key,
         "basis": ["X" + str(i) for i in range(8)], "unit_index": 0,
-        "status": "unitarily_realized" if key == "H8" else "realized",
-        "existence": "unitary" if key == "H8" else "complex",
+        "status": "unitarily_realized" if unitary else "realized",
+        "existence": "unitary" if unitary else "complex",
         "fusion_tensor": tensor, "tensor_sha256": digest(compact(tensor)),
         "source_file": CATALOGUE, "source_url": BLOB + CATALOGUE,
         "source_location": f"Rank-eight table, row {number} ({key})",
         "model_reference": f"{name}, rank-eight paper, Table 1, row {number}",
-        "model_reference_url": ref["url"], "report_url": BLOB + PAPER + "rank8.pdf",
-        "report_label": "Rank-eight paper", "evidence": [ref],
+        "model_reference_url": ref["url"], "report_url": report,
+        "report_label": "Rank-eight paper", "evidence": evidence,
         "census_membership": "Outside the published rank-eight census through multiplicity three",
         "invariants": exact_json_integers(inv), "properties": derive(tensor)["properties"],
     }
@@ -255,24 +327,28 @@ def open_file(profiles):
     return ("\n\n".join(lines) + "\n").encode()
 
 
-def build(site, check=False):
-    from build_full_census import load_profiles
-    root = site.parent
-    profiles = load_profiles()
+def model_guide(root, profiles):
+    """Collect the two census realizations and the 35 supplementary models."""
     book, comparison, lines = edition(root)
-    h4 = profiles[H4]
-    records = [{k: v for k, v in h4.items() if k not in ("research", "source", "evidence")}]
-    records += [supplemental(row, lines) for row in book["realized"][95:]]
-    require(len({r["id"] for r in records}) == 33 and not set(profiles).intersection(
-            r["id"] for r in records[1:]), "model ID collision")
-    payload = {
-        "schema": "rank-eight-model-overlay/v1", "edition": EDITION,
+    records = [{k: v for k, v in profiles[rid].items() if k not in ("research", "source", "evidence")}
+               for rid in PROMOTIONS]
+    records += [supplemental(row, lines) for row in book["realized"] if row["mu"] > 3]
+    require(len({r["id"] for r in records}) == 37 and not set(profiles).intersection(
+            r["id"] for r in records if r["outside_census"]), "model ID collision")
+    return {
+        "schema": "rank-eight-model-overlay/v2", "edition": EDITION,
         "scope_guides": guide_bindings(root),
         "source_sha256": DIGESTS, "remaining_ids": OPEN,
         "realized_by_multiplicity": comparison["realized_by_multiplicity"],
         "explicit_candidates": comparison["explicit_candidates"], "records": records,
-        "a1": {k: profiles[A1][k] for k in ("summary", "tensor_sha256", "paper_match")},
     }
+
+
+def build(site, check=False):
+    from build_full_census import load_profiles
+    root = site.parent
+    profiles = load_profiles()
+    payload = model_guide(root, profiles)
     for rel, data in [(MODELS, compact(payload) + b"\n"), (DOWNLOAD, open_file(profiles))]:
         path = root / rel
         if not check:
@@ -291,7 +367,7 @@ def build(site, check=False):
                         "commutative", "dual_indices", "invertible_indices", "central_casimir_polynomial")}
                 return obj
             require(exact(path.read_bytes()) == exact(data), "stale model supplement")
-    return len(records)
+    return len(payload["records"])
 
 
 if __name__ == "__main__":
@@ -299,4 +375,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     print(build(Path(__file__).resolve().parent, parser.parse_args().check),
-          "rank-eight model profiles, 96 basis maps and both open census tensors verified")
+          "rank-eight model profiles, 96 basis maps and the one open census tensor verified")
