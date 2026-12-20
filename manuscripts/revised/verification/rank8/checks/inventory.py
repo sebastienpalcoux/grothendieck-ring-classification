@@ -42,7 +42,7 @@ def validate(R):
 
 
 
-from model_rules import graded_irrational, ungraded_irrational, unresolved
+from model_rules import graded_irrational, ungraded_irrational
 from math import comb
 import json
 import re
@@ -136,9 +136,9 @@ def global_dim(R, star):
 
 def build():
     families = ("integral", "strictly weakly integral", "graded irrational",
-                "ungraded irrational", "unresolved")
+                "ungraded irrational")
     group = [integral_models, weak_models, graded_irrational,
-             ungraded_irrational, unresolved]
+             ungraded_irrational]
     records, roots = {}, {}
     for name, method in zip(families, group):
         for key, R in method():
@@ -156,18 +156,16 @@ def build():
                                 dimension_polynomial=f, N=R)
     assert len(records) == len(set(x["recognition"] for x in records.values()))
     assert all(b-a > 2 for a, b in zip(sorted(roots), sorted(roots)[1:]))
-    known, pending = [], []
-    for x in records.values():
-        (pending if x['family'] == "unresolved" else known).append(x)
-    for L in (known, pending):
-        L.sort(key=lambda x: (x["mu"], x["scale"], x["family"], x["key"]))
-        for i, x in enumerate(L):
-            x['number'] = str(i+1) if L is known else dict(quat='A1', R15='A2', R='A3', C7m42='A4').get(x['key'], x['key'])
-    assert len(known) == 127 and len(pending) == 4 and max(x['scale'] for x in known) < 4700*STEP
+    known = sorted(records.values(), key=lambda x: (x["mu"], x["scale"], x["family"], x["key"]))
+    for i,x in enumerate(known):
+        x['number'] = str(i+1)
+    assert len(known) == 131
+    pending = []
+    assert max(x['scale'] for x in known if x['key'] not in ('R15','R')) < 4700*STEP
     c = Counter((x['family'], len(x['adjoint']) == 8) for x in known)
     assert c == {(families[0], False): 18, (families[0], True): 21,
                  (families[1], False): 7, (families[2], False): 29,
-                 (families[3], True): 52}
+                 (families[3], True): 56}
     return known, pending
 
 
@@ -289,10 +287,10 @@ def subcategories(known, pending):
             fib.append(name)
         elif P-ints:
             other.append(name)
-    assert fib == '10 11 16 21 22 35 37 38 39 40 53 66 67 80 81 82 83 88 109 115 125 A3'.split()
+    assert fib == '10 11 16 21 22 35 37 38 39 40 53 66 67 80 81 82 83 88 110 116 127 128'.split()
     assert other == ('6 8 23 24 25 26 27 28 29 30 36 59 60 61 62 64 65 78 79 '
-                     '87 103 104 105 106 107 108 110 112').split()
-    assert simple == '48 71 75 76 77 90 94 98 99 100 114 118 119 120 121 124 127'.split()
+                     '87 104 105 106 107 108 109 111 113').split()
+    assert simple == '48 71 75 76 77 90 95 99 100 101 115 119 120 121 122 126 130'.split()
 
 
 def gradings(known, pending):
@@ -368,9 +366,9 @@ def annotated():
                 labels.add(label)
             item.update(D_tex=label, model_tex=model, reference_tex=ref)
     assert labels == set(targets())
-    assert sum(i['commutative'] for i in known) == 94
-    assert Counter(i['degree'] for i in known)=={1:46,2:59,3:6,4:13,6:2,8:1}
-    assert Counter(i['degree'] for i in pending)=={2:1,4:3}
+    assert sum(i['commutative'] for i in known) == 97
+    assert Counter(i['degree'] for i in known)=={1:46,2:60,3:6,4:16,6:2,8:1}
+    assert Counter(i['degree'] for i in pending)=={}
     assert Counter(i['degree'] for i in known if i['norm']%2)=={2:7,3:3,4:4,6:2,8:1}
     assert [i['number'] for i in known if i['degree']==6]==['40','71']
     return dict(rank=8, unit=0,
@@ -398,7 +396,7 @@ def export():
 def run():
     obj = annotated()
     assert obj == json.loads((BASE/'rank8-rings.json').read_text(encoding='utf8'))
-    print('Inventory: 127 realized (94 commutative, 33 noncommutative), 4 unresolved')
+    print('Inventory: 131 realized (97 commutative, 34 noncommutative), 0 unresolved listed candidates')
     print('All 131 based tensors, dimensions, order and distinct kappa values verified.')
     print('Realized by maximum multiplicity:', sorted(Counter(x['mu'] for x in obj['realized']).items()))
 

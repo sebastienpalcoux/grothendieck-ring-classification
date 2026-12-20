@@ -212,13 +212,41 @@ import quarticbound
 import quarticrecover
 import quarticthird
 import quarticprime
+import quarticfour
+import quarticconjugate
+import quarticdyadic
+import quarticsix
+import quarticrat
+import quarticeightnine
+import quarticthreeeight
+import quarticequal
+import quarticlong
+import quartictwopairs
+import quarticonepair
+import quarticrationalend
+import quarticlarger
+import quarticbigpole
+import quarticfourbound
+import quarticfifteen
+import quarticfortybound
+import a1
+import quartictwogenuine
+import quarticeightsixteen
+import quarticotherorbit
+import a2
+import a3
+import quarticsigned
+import quarticonegenuine
+import quarticboth
+import quarticsignedgrid
+import a4
 
 
 if __name__ == "__main__":
     if not __debug__:
         sys.exit("Use Python without -O or PYTHONOPTIMIZE")
     chunks = []
-    for module in (seven, sixteen, five, centers, pell, gram, cubic, quartic, integral, oneorbit, manyorbits, oddcubic, oddsextic, oddquartic, octic, octic_rays, quintic, sextic, sextic_units, sextic_rays, ncimag, ncfour, ncstatic, ncplanes, ncmoving, psecond, pthue, twoeight, twozero, twosign, twoforms, twoextra, tworanges, twostatic, twomove, threecubic, threestatic, trifour, trilocal, tridescent, tritails, triplane, trimove, tritwo, tristhree, tritwelve, trizero, trizstatic, trizmove, freefour, freeminus, freedescent, freetail, freefive, freeqd, freeqa, freeqm, fibquad, fiboct, fibdual, fibequal, fibstatic, inventory, fibmoving, fibcross, fibheight, fibunits, freestatic, paulilog, golden, lowmass, fourblocks, threecolumn, threefixed, highpu, twelvebound, signedfour, signedfive, signedtwelve, goldgap, silvergap, silverfour, silverblocks, silverstatic, silvermoving, silvercolumns, silverpower, goldtails, goldfixed, goldmoving, goldstatic, goldcolumns, cubichigh, cubicsmall, cubicsigns, cubiccenter, cubicdata, cubictails, cubicdouble, cubicintrinsic, cubicdescent, cubiclarge, cubiccolumns, cubicordinary, cubicend, octthird, sixirr, sixrat, sixpositive, sixsmall, sixlogs, six59, sixmode, six21, sixthirdfree, sixdygrid, sixjoint, octenergy, b27, qdata, qmodules, rotdata, sphgold, pueight, pularge, pumoving, pufinal, puseparated, pucommon, puhigh, pufinite, pumidmove, pumidsymbol, pumidfinite, thirteendata, q4, pudozen, pudozenstatic, pusilverstatic, pusilverlong, pusilverbound, pusilverend, silverpair, silverthird, silverfourth, goldenprefix, goldenlast, goldenfinite, goldenhead, goldenframes, goldenproduct, goldenwindow, goldenfivebound, goldenplain, goldenranges, goldenspectrum, goldenend, threeexact, signedhigh, signedone, signed12four, signed12one, signed12tiny, signed12middle, signed12direct, signed12short, signed12long, signed12end, silverfourlow, silverfourmid, silverfourlarge, silverfourend, silveronelow, silveronelong, silverone, silvertwotiny, silvertwoend, silvertwolarge, silvertwomid, silvertwoordinary, silvertwoequal, silvertwoweight, silvertwoshort, silvertwopos, silvertworepeat, silvertwoprice, silvertwostatic, silvertwoodd, silvertwomass, silvertwogcd, silvertwoeights, goldsignlow, goldsignone, goldsignfour, goldsignfourend, goldsigntiny, goldsignequal, goldsignsmall, ade, goldsignmid, goldsignlarge, quarticdouble, quarticpositive, quarticbound, quarticrecover, quarticthird, quarticprime):
+    for module in (seven, sixteen, five, centers, pell, gram, cubic, quartic, integral, oneorbit, manyorbits, oddcubic, oddsextic, oddquartic, octic, octic_rays, quintic, sextic, sextic_units, sextic_rays, ncimag, ncfour, ncstatic, ncplanes, ncmoving, psecond, pthue, twoeight, twozero, twosign, twoforms, twoextra, tworanges, twostatic, twomove, threecubic, threestatic, trifour, trilocal, tridescent, tritails, triplane, trimove, tritwo, tristhree, tritwelve, trizero, trizstatic, trizmove, freefour, freeminus, freedescent, freetail, freefive, freeqd, freeqa, freeqm, fibquad, fiboct, fibdual, fibequal, fibstatic, inventory, fibmoving, fibcross, fibheight, fibunits, freestatic, paulilog, golden, lowmass, fourblocks, threecolumn, threefixed, highpu, twelvebound, signedfour, signedfive, signedtwelve, goldgap, silvergap, silverfour, silverblocks, silverstatic, silvermoving, silvercolumns, silverpower, goldtails, goldfixed, goldmoving, goldstatic, goldcolumns, cubichigh, cubicsmall, cubicsigns, cubiccenter, cubicdata, cubictails, cubicdouble, cubicintrinsic, cubicdescent, cubiclarge, cubiccolumns, cubicordinary, cubicend, octthird, sixirr, sixrat, sixpositive, sixsmall, sixlogs, six59, sixmode, six21, sixthirdfree, sixdygrid, sixjoint, octenergy, b27, qdata, qmodules, rotdata, sphgold, pueight, pularge, pumoving, pufinal, puseparated, pucommon, puhigh, pufinite, pumidmove, pumidsymbol, pumidfinite, thirteendata, q4, pudozen, pudozenstatic, pusilverstatic, pusilverlong, pusilverbound, pusilverend, silverpair, silverthird, silverfourth, goldenprefix, goldenlast, goldenfinite, goldenhead, goldenframes, goldenproduct, goldenwindow, goldenfivebound, goldenplain, goldenranges, goldenspectrum, goldenend, threeexact, signedhigh, signedone, signed12four, signed12one, signed12tiny, signed12middle, signed12direct, signed12short, signed12long, signed12end, silverfourlow, silverfourmid, silverfourlarge, silverfourend, silveronelow, silveronelong, silverone, silvertwotiny, silvertwoend, silvertwolarge, silvertwomid, silvertwoordinary, silvertwoequal, silvertwoweight, silvertwoshort, silvertwopos, silvertworepeat, silvertwoprice, silvertwostatic, silvertwoodd, silvertwomass, silvertwogcd, silvertwoeights, goldsignlow, goldsignone, goldsignfour, goldsignfourend, goldsigntiny, goldsignequal, goldsignsmall, ade, goldsignmid, goldsignlarge, quarticdouble, quarticpositive, quarticbound, quarticrecover, quarticthird, quarticprime, quarticfour, quarticconjugate, quarticdyadic, quarticsix, quarticrat, quarticeightnine, quarticthreeeight, quarticequal, quarticlong, quartictwopairs, quarticonepair, quarticrationalend, quarticlarger, quarticbigpole, quarticfourbound, quarticfifteen, quarticfortybound, a1, quartictwogenuine, quarticeightsixteen, quarticotherorbit, a2, a3, quarticsigned, quarticonegenuine, quarticboth, quarticsignedgrid, a4):
         buffer = StringIO()
         with redirect_stdout(buffer):
             module.run()

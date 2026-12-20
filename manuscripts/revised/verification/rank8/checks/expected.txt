@@ -525,9 +525,9 @@ First length and second cutoff 10580 4096
 Distinct fixed lengths {'first': 287480, 'rows': 614, 'pairs': 3340, 'sums': 23155, 'planes': 1048, 'dyadic': 716, 'congruences': 167, 'independent': 165, 'parameters': 41}
 Fixed coordinate products [((2, 0), ((-1, 0), (0, 0), (0, 0)), (3, 0), ((1, 0), (-1, 0), (0, 0))), ((2, 0), ((-1, 0), (0, 0), (0, 0)), (6, 0), ((1, 0), (0, 0), (2, 0)))]
 Last relative norm test [((4, 0), ((-1, 0), (1, 0), (1, 0)), (12, 0), ((1, 0), (1, -2), (-1, 2)), (-1, 2))]
-Inventory: 127 realized (94 commutative, 33 noncommutative), 4 unresolved
+Inventory: 131 realized (97 commutative, 34 noncommutative), 0 unresolved listed candidates
 All 131 based tensors, dimensions, order and distinct kappa values verified.
-Realized by maximum multiplicity: [(1, 48), (2, 29), (3, 18), (4, 5), (5, 1), (6, 11), (7, 2), (8, 1), (9, 1), (10, 5), (12, 1), (14, 1), (16, 1), (19, 1), (23, 1), (27, 1)]
+Realized by maximum multiplicity: [(1, 48), (2, 29), (3, 19), (4, 5), (5, 1), (6, 11), (7, 2), (8, 1), (9, 1), (10, 5), (12, 1), (14, 1), (15, 1), (16, 1), (19, 1), (21, 1), (23, 1), (27, 1), (42, 1)]
 Moving lengths with positive conjugate {'shapes': 135, 'lengths': 3197, 'reciprocals': 2385, 'traces': 49, 'Gram': 550, 'all coordinates': 272, 'moments': 145} survivors 0
 Fibonacci opposite pairs (xi, after cuts, delta): [[124, 1, 0], [119, 3, 0], [216, 0, 0], [218, 0, 0], [32, 0, 0], [25, 0, 0], [252, 1, 0], [267, 14, 5], [197, 1, 0], [197, 2, 0]]
 Fibonacci opposite pairs, totals: [1647, 22, 5]
@@ -1321,8 +1321,8 @@ Five, two supplementary pairs through 100000 1620 4753 219 21 390 5
 ADE, fixed sources. Dual numbers, objects and algebra classes
 37 22 24
 67 4 4
-95 2 4
-125 16 16
+96 2 4
+127 16 16
   static records 49
 Five, two supplementary pairs, medium mass 100000 1200000 600 12 60 0
   static records 118
@@ -1354,3 +1354,197 @@ Quartic prime, two places, quadratic partner 7 5 0 0
   larger rational partner at seven 3640 4
   repeated seven, positions after the scalar tests [((8, 28, 56), 'singles', 4, 9, 0, 1), ((8, 28, 56), 'singles', 8, 8, 2, 2), ((8, 28, 56), 8, 8, 32, 8, 8, 2)]
   indicator on J, frames and minimum one-norm [(0, 3, '19/2'), (2, 4, '19/2')]
+Four in degree four, tail 8 [(6, 6), (8, 11), (8, 12)]
+  finite profiles 54 17
+  matrices before and after trace congruence 311 0
+  eight and sixteen [(16, (2, 2, 2), (8, 16, 16)), (25, (2, 2, 1), (8, 16, 16)), (32, (2, 2, 2), (8, 16, 16)), (36, (2, 2, 0), (8, 16, 16))]
+  single nine [(16, (8, 16, 16)), (25, (8, 16, 16)), (32, (5, 8, 40)), (49, (8, 16, 16))]
+  rows and sign patterns at 81 (2, 10, 10)
+  traces divided by four at conductor 16 [(1, 1, 1), (3, 3, 1), (3, 1, 3), (1, 3, 3)]
+Four and a conjugate pair, (f, discriminant, h), field counts [((8, -8, 8), 3), ((8, 8, 8), 3), ((10, 5, 9), 3), ((10, 5, 16), 3), ((10, 5, 36), 2), ((10, 5, 144), 1), ((12, 8, 8), 4), ((12, 8, 10), 1), ((16, -4, 8), 1), ((16, 8, 8), 5)]
+  biquadratic residues by valuation [(8192, 3072), (16384, 2048)]
+  cyclic positive representatives and unit residues [(4, 240), (4, 192)]
+Dyadic quadratic partner at four, before parity [(8, 1, 6, 2, 28, 14, 2), (8, 1, 6, 2, 36, 6, 0), (12, 6, 6, 1, 6, 6, 0), (12, 6, 18, 5, 18, 6, 0), (24, 3, 6, 1, 12, 6, 0)]
+  other lengths before the pairing at three [(8, 1, 6, 2, 36, 6, 0, 12), (8, 1, 6, 2, 36, 6, 0, 24), (8, 1, 6, 2, 36, 6, 0, 48), (8, 1, 6, 2, 36, 6, 0, 60), (12, 6, 6, 1, 6, 6, 0, 12), (12, 6, 6, 1, 6, 6, 0, 24), (12, 6, 18, 5, 18, 6, 0, 12), (12, 6, 18, 5, 18, 6, 0, 24), (24, 3, 6, 1, 12, 6, 0, 12), (24, 3, 6, 1, 12, 6, 0, 24)]
+  before and after pairing 46 [((5, 8, 40), (8, 1, 6, 2, 36, 6, 0), 48, 12)]
+Quartic six: fields, ramified with square residue, rational tests 9 3 [((6, 90, 12, 9), (5, 15, 15)), ((6, 90, 12, 9), (5, 20, 20))]
+Rational quartic rows, h >= 10000, prefixes and counts [((8, 8, 10), 6), ((8, 8, 11), 1), ((8, 8, 12), 3), ((8, 8, 13), 1), ((8, 8, 14), 3), ((8, 8, 15), 1), ((8, 9, 9), 1), ((8, 9, 10), 2), ((8, 9, 12), 1), ((8, 10, 10), 2), ((9, 9, 10), 2), ((9, 9, 12), 1), ((9, 10, 10), 3)]
+  h < 10000, counts by length [((8, 8, 10, 10), 6), ((8, 8, 16, 16), 10), ((8, 8, 16, 20), 1), ((8, 9, 9, 72), 1), ((9, 9, 9, 36), 1), ((9, 9, 12, 15), 1)]
+  up to permutation of equal lengths
+    (5, 8, 40) (8, 8, 10, 10) (2, 2, 0, 2)
+    (5, 8, 40) (8, 9, 9, 72) (2, 1, 1, 8)
+    (5, 8, 40) (9, 9, 9, 36) (1, 1, 1, 8)
+    (5, 12, 60) (8, 8, 10, 10) (2, 2, 0, 2)
+    (5, 13, 65) (8, 8, 10, 10) (2, 2, 0, 2)
+    (5, 15, 15) (8, 8, 16, 16) (0, 2, 2, 4)
+    (5, 15, 15) (8, 8, 16, 16) (2, 2, -2, 4)
+    (5, 15, 15) (8, 8, 16, 16) (2, 2, 0, 2)
+    (5, 15, 15) (8, 8, 16, 16) (2, 2, 2, 2)
+    (5, 15, 15) (8, 8, 16, 20) (2, 2, 2, 2)
+    (5, 20, 20) (9, 9, 12, 15) (1, 1, 4, 1)
+    (8, 16, 16) (8, 8, 16, 16) (2, 2, 2, 2)
+Two rational eights and a nine, endpoint tests 531 finite field and length choices 1217 before last bound 6
+Three rational eights, h >= 648 [((5, 15, 15), 3), ((8, 16, 16), 3)]
+  fields and (h, evaluation) (5, 8, 40) [(32, 2)]
+  fields and (h, evaluation) (5, 15, 15) [(32, 2), (40, -2), (128, 2), (512, 2)]
+  fields and (h, evaluation) (5, 20, 20) [(32, 2)]
+  fields and (h, evaluation) (8, 12, 24) [(32, 2)]
+  fields and (h, evaluation) (8, 16, 16) [(9, 1), (16, 2), (25, 1), (32, 2), (36, 0), (49, 1), (64, 2), (81, 1)]
+  h, arrays, least one-norm 9 6 21/2
+  h, arrays, least one-norm 16 0 None
+  h, arrays, least one-norm 25 27 28/3
+  h, arrays, least one-norm 32 0 None
+  h, arrays, least one-norm 36 15 9
+  h, arrays, least one-norm 49 36 28/3
+  h, arrays, least one-norm 64 0 None
+  h, arrays, least one-norm 81 33 46/5
+  ramified (5, 8, 40) primitive forms 112
+  ramified (5, 12, 60) primitive forms 160
+  ramified (8, 12, 24) primitive forms 160
+  ramified (8, 17, 136) primitive forms 112
+  ramified (8, 33, 264) primitive forms 112
+  ramified (12, 13, 156) primitive forms 160
+  ramified (12, 17, 204) primitive forms 160
+  ramified (12, 21, 28) primitive forms 160
+  ramified (12, 33, 44) primitive forms 160
+  ramified (12, 57, 76) primitive forms 160
+  ramified (8, 16, 16) primitive forms 32
+  ramified (5, 20, 20) primitive forms 64
+Four rational eights after the local test [(5, 13, 65), (5, 17, 85), (5, 21, 105), (5, 33, 165), (13, 17, 221), (17, 17, 17)]
+  biquadratic modes [((5, 13, 65), '010'), ((5, 13, 65), '01X'), ((5, 17, 85), '001')]
+Rational lengths on a quartic orbit [((5, 15, 15), 10, 6), ((5, 15, 15), 12, 6), ((8, 16, 16), 10, 6), ((5, 20, 20), 10, 6)]
+Rational lengths on a cubic orbit and a singleton [((5, 15, 15), 9, 18, 3, 4)]
+Two quadratic orbits with rational lengths [((8, 8), 144), ((8, 12), 4), ((8, 16), 5)]
+  different lengths [((8, 12), (5, 8, 40), (4, 0)), ((8, 12), (8, 12, 24), (4, 0)), ((8, 16), (5, 15, 15), (4, 4))]
+  four eights and a split quadratic subfield at two [(5, 13, 65), (5, 17, 85), (5, 21, 105), (8, 17, 136), (12, 17, 204), (12, 33, 44), (12, 57, 76), (13, 17, 221), (17, 17, 17)]
+One quadratic pair, long prefixes 14
+  short range, first count by pair length [(8, 8438), (10, 1701), (12, 16), (15, 3), (16, 3)]
+  with local and rotation refinements
+   (8, -8, 8, 8) [((8, 16, 16), 0, 2, 2), ((8, 16, 16), 4, 0, 0)]
+   (8, -8, 8, 9) [((5, 8, 40), 4, 0, 1), ((5, 13, 65), 4, 2, 1), ((8, 12, 24), 4, 0, 1)]
+   (8, -8, 8, 16) [((5, 8, 40), 4, 0, 4), ((5, 13, 65), 4, 2, 2), ((5, 15, 15), 4, 0, 4), ((5, 20, 20), 4, 0, 4), ((8, 12, 24), 4, 0, 4), ((8, 16, 16), 4, 0, 4), ((12, 21, 28), 4, 0, 4)]
+   (8, -8, 8, 20) [((5, 15, 15), 4, 0, 2)]
+   (8, -8, 9, 9) [((8, 16, 16), 4, 1, 1)]
+   (8, -8, 9, 36) [((8, 16, 16), 4, 1, 2)]
+   (8, 8, 8, 8) [((8, 16, 16), 0, 2, 2), ((8, 16, 16), 4, 0, 0)]
+   (8, 8, 8, 9) [((5, 8, 40), 4, 0, 1), ((5, 13, 65), 4, 2, 1), ((8, 12, 24), 4, 0, 1)]
+   (8, 8, 8, 16) [((5, 8, 40), 4, 0, 4), ((5, 13, 65), 4, 2, 2), ((5, 15, 15), 4, 0, 4), ((5, 20, 20), 4, 0, 4), ((8, 12, 24), 4, 0, 4), ((8, 16, 16), 4, 0, 4), ((12, 21, 28), 4, 0, 4)]
+   (8, 8, 8, 20) [((5, 15, 15), 4, 0, 2)]
+   (8, 8, 9, 9) [((8, 16, 16), 4, 1, 1)]
+   (8, 8, 9, 36) [((8, 16, 16), 4, 1, 2)]
+   (12, -3, 9, 12) [((5, 8, 40), 2, 1, 4), ((5, 8, 40), 4, 1, 2), ((5, 8, 40), 6, 1, 0), ((8, 12, 24), 2, 1, 4), ((8, 12, 24), 4, 1, 2), ((8, 12, 24), 6, 1, 0)]
+   (12, 8, 8, 20) [((5, 15, 15), 0, 2, 6), ((5, 15, 15), 4, 0, 4), ((5, 15, 15), 4, 2, -2), ((5, 15, 15), 4, 2, 0)]
+   (12, 8, 10, 16) [((5, 15, 15), 0, 2, 4), ((5, 15, 15), 0, 4, 2), ((5, 15, 15), 4, 0, 2), ((5, 15, 15), 4, 2, 0)]
+   (12, 12, 9, 12) [((5, 8, 40), 4, 1, 2), ((8, 12, 24), 4, 1, 2)]
+   (15, 5, 8, 8) [((5, 15, 15), 2, 0, 2), ((5, 15, 15), 2, 2, 0), ((5, 15, 15), 2, 2, 2)]
+   (16, -4, 8, 8) [((5, 15, 15), 4, 2, 2), ((8, 16, 16), 4, 2, 2)]
+   (16, 8, 8, 8) [((8, 16, 16), 4, 2, 2)]
+  orbit matrices (12, 9, 12) 58 compatible 0
+  orbit matrices (8, 9, 36) 23 compatible 0
+Final rational lengths, residues of nonzero trace mod 8 at twenty 1088
+  scaled bounds (5, 8, 40) (32, 7882, 20316, 714)
+  scaled bounds (8, 12, 24) (23, 8105, 22725, 3892)
+  scaled bounds (12, 21, 28) (52, 9023, 17712, -1541)
+  tails 8 3
+    (0, 0, -1, 0, 0, 1, 1) (0, 0, -1, 0, 2, -1, -1) (2, 2, 1, -2, 0, -1, 1)
+    (0, 0, -1, 0, 0, 1, 1) (0, 0, 1, -2, 0, -1, 1) (2, 2, -1, 0, 2, -1, -1)
+    (0, 0, -1, 0, 0, 1, 1) (0, 0, 1, -2, 0, -1, 1) (2, 2, 1, 0, -2, 1, -1)
+  tails -8 4
+    (-1, -1, 0, 0, 0, 0, 1) (1, 1, -2, 0, 0, 0, 1) (1, 1, 2, -2, 0, 2, 1)
+    (0, 0, -1, 0, 0, 1, 1) (0, 0, -1, 0, 2, -1, -1) (2, 2, 1, 2, 0, -1, 1)
+    (0, 0, -1, 0, 0, 1, 1) (0, 0, 1, -2, 0, -1, 1) (2, 2, 1, 0, 2, 1, -1)
+    (0, 0, -1, 0, 0, 1, 1) (0, 0, 1, -2, 0, -1, 1) (2, 2, 1, 2, 0, -1, 1)
+  orbit matrices before positivity 18 after 1
+Four with a large quadratic member, coarse bound 30
+  coarse ((5, 8, 40), 5) 16 6
+   polygon at t=2, remaining matrices 3 0
+  coarse ((5, 8, 40), 5) 36 12
+  coarse ((5, 8, 40), 5) 36 14
+  coarse ((5, 8, 40), 5) 36 16
+  coarse ((5, 8, 40), 8) 8 2
+  coarse ((5, 8, 40), 8) 16 6
+   polygon at t=2, remaining matrices 4 0
+  coarse ((5, 8, 40), 8) 32 12
+  coarse ((5, 8, 40), 8) 32 14
+  coarse ((5, 8, 40), 8) 36 14
+  coarse ((5, 8, 40), 8) 36 16
+  coarse ((5, 15, 15), 5) 9 1
+  coarse ((5, 15, 15), 5) 16 4
+  coarse ((5, 15, 15), 5) 16 6
+   polygon at t=2, remaining matrices 3 0
+  coarse ((5, 15, 15), 5) 36 8
+  coarse ((5, 15, 15), 5) 36 10
+  coarse ((5, 15, 15), 5) 36 12
+  coarse ((5, 15, 15), 5) 36 14
+  coarse ((5, 15, 15), 5) 36 16
+  coarse ((5, 15, 15), 5) 64 14
+   polygon at t=2, remaining matrices 8 0
+  coarse ((5, 15, 15), 5) 64 16
+  coarse ((5, 15, 15), 5) 64 18
+   polygon at t=2, remaining matrices 6 0
+  coarse ((5, 15, 15), 5) 64 20
+  coarse ((5, 15, 15), 5) 64 22
+   polygon at t=2, remaining matrices 3 0
+  coarse ((5, 15, 15), 5) 80 18
+   polygon at t=2, remaining matrices 9 0
+  coarse ((5, 15, 15), 5) 80 20
+  coarse ((5, 15, 15), 5) 80 22
+   polygon at t=2, remaining matrices 6 0
+  coarse ((5, 15, 15), 5) 80 24
+  coarse ((5, 15, 15), 5) 100 24
+  coarse ((5, 15, 15), 5) 100 26
+  coarse ((5, 15, 15), 5) 100 28
+  remaining [(((5, 8, 40), 8), 8, 2), (((5, 15, 15), 5), 9, 1)]
+Four with rational pole at least 10000 36 300 546 358 40 24
+  exclusions [('inert', 2), ('odd', 6), ('parity', 2), ('saturation', 14)]
+Four, bounded quadratic pair 16339 145 54 36
+Bounded (5, 8, 40) 16 2 (5, 5, 5, 1, 5) [(3, 1, 0, 0)]
+Bounded (5, 8, 40) 16 2 (5, 5, 10, 4, 8) [(8, 4, 0, 0), (8, 4, 4, 0), (8, 4, 4, 4)]
+Bounded (5, 8, 40) 16 2 (5, 5, 10, 4, 9) [(18, 8, 0, 0)]
+Bounded (5, 8, 40) 16 2 (5, 5, 10, 4, 10) [(6, 2, 0, 0), (14, 6, 0, 0), (22, 10, 0, 0)]
+Bounded (5, 8, 40) 16 2 (8, 2, 4, 1, 8) [(4, 2, 0, 0), (4, 2, 4, 0), (4, 2, 4, 4)]
+Bounded (5, 8, 40) 16 2 (8, 2, 4, 1, 10) [(4, 1, 0, 0), (8, 3, 0, 0)]
+Bounded (5, 8, 40) 25 1 (5, 5, 10, 4, 9) [(18, 8, 0, 0)]
+Bounded (5, 8, 40) 32 6 (8, 1, 6, 2, 24) [(16, 6, 8, 0)]
+Bounded (5, 20, 20) 16 2 (5, 5, 10, 4, 9) [(18, 8, 0, 0)]
+Bounded (8, 12, 24) 9 1 (8, 1, 6, 2, 32) [(36, 12, 0, 0)]
+Bounded (8, 16, 16) 8 2 (8, 2, 4, 1, 8) [(0, 0, 0, 0), (4, 2, 0, 0)]
+Bounded (8, 16, 16) 8 2 (8, 2, 4, 1, 16) [(4, 0, 0, 0), (8, 2, 0, 0), (12, 4, 0, 0), (16, 6, 0, 0)]
+Bounded (8, 16, 16) 8 2 (8, 2, 4, 1, 18) [(4, 1, 0, 0), (8, 3, 0, 0), (12, 5, 0, 0)]
+Bounded (8, 16, 16) 8 2 (8, 2, 20, 7, 40) [(56, 20, 0, 0)]
+Bounded (8, 16, 16) 8 2 (8, 2, 20, 7, 50) [(76, 27, 0, 0)]
+Bounded (8, 16, 16) 8 2 (8, 2, 20, 7, 56) [(80, 28, 0, 0)]
+Bounded (8, 16, 16) 8 2 (8, 2, 20, 7, 64) [(92, 32, 0, 0)]
+Bounded (8, 16, 16) 16 2 (8, 1, 6, 2, 32) [(36, 12, 0, 0), (36, 12, 2, 0), (36, 12, 2, 4), (36, 12, 4, 0), (36, 12, 4, 4), (36, 12, 6, 0)]
+lambda 0 margin > 1/500 4W + lambda u > 291/500
+lambda 2 margin > 1/250 4W + lambda u > 981/1000
+lambda 4 margin > 9/1000 4W + lambda u > 767/1000
+lambda 0 margin > 17/25000 value before pair errors > 1081/2000
+lambda 4/3 margin > 53/100000 value before pair errors > 7673/10000
+lambda 4 margin > 11/5000 value before pair errors > 4011/5000
+Quaternion ring: 38179 complex entries, 308992 unitarity tests,
+1216 Gram tests and 10713728 reduced pentagon tests. All passed.
+Two genuine pairs, upper member at least 2000 768 520 80600 15
+  small pairs [((3, 3, 1), 5), ((4, 6, 2), 4), ((6, 10, 2), 3), ((6, 12, 4), 3)]
+  spectral certificates 8
+6 2500 [2439, 51, 4, 6, 0, 0, 0]
+7 33192 [32484, 619, 22, 57, 8, 1, 1]
+Repeated quadratic pair on a quartic orbit 54 886 31
+  profiles per repeated pair [((5, 1, 3, 1, 15), 2), ((5, 5, 5, 1, 3), 6), ((5, 5, 5, 1, 4), 16), ((5, 5, 5, 1, 6), 2), ((8, 2, 4, 1, 8), 1), ((8, 2, 4, 1, 10), 3), ((12, 6, 6, 1, 4), 1)]
+R_15 passed 295340 arrow and 295000 decomposition Gram tests,
+8701280 intertwining, 10608 cup Gram and 285280 cup arrow tests.
+A3 passed the A2 replay, 134608 associativity coordinates,
+two sets of 716 cup coordinates and the convolution estimate.
+Signed quartic matrix block, coefficient tests [2348, 60, 40, 0]
+Large quadratic length, two rational lengths 35
+  conductors and pair discriminant [(((5, 8, 40), 5), 5), (((5, 8, 40), 8), 10), (((5, 8, 40), 40), 4), (((5, 15, 15), 5), 15), (((5, 20, 20), 5), 1)]
+Large rational length, smaller one below 500 453 177
+  pairs [((5, 5, 5, 1, 3), 158), ((5, 5, 5, 1, 4), 11), ((5, 5, 10, 4, 7), 6), ((5, 5, 10, 4, 9), 2)]
+  arithmetic and third rotation tests [(1, 45), (2, 64), (3, 66), (4, 2)]
+  last two possibilities [((5, 15, 15), (5, 5, 5, 1, 4), 9, 1, 4, 0), ((5, 15, 15), (5, 5, 5, 1, 4), 9, 1, 6, 2)]
+Counter({'evaluations': 727267, 'moments': 388622, 'lengths': 47487, 'determinant': 35593, 'third': 13081, 'partners': 9104, 'first': 3022, 'second': 2467, 'sums': 1588, 'heavy': 90})
+Cases with discriminant eight after applying the condition at two 12
+Cases of discriminants five and five after applying local tests 16
+Quartic signed reciprocals [345, 8517, 166, 14, 35, 0]
+C7+42 passed 3584 unitarity rows, 42410578 direct pentagon
+entries and 2286144 reduced cubic tests.

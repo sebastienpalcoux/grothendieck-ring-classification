@@ -800,6 +800,9 @@ def ungraded_irrational():
     yield "H4", h4()
     yield "ex", two_projected("ex")
     yield "mat", two_projected("mat")
+    yield "quat", two_projected("quat")
+    yield "R15", rotated()
+    yield "R", quadratic(tensor(cyclic(2), fib), [2], [0, 2]*5+[1, 3]*8)
     yield "J6", j6_or_7(6)
     yield "L4", centralizer(4)
     yield "P14", P(14)
@@ -820,6 +823,7 @@ def ungraded_irrational():
     yield "thirteen10R",dict(disc13())["thirteen10R"]
     yield "thirteen16R",dict(disc13())["thirteen16R"]
     yield from silver_models((1, 3, 4, 5))
+    yield "C7m42", near(7, 42)
 
 
 def rotated():
@@ -840,13 +844,6 @@ def rotated():
         pos = T[x, y, z] if x else int(y == z)
         return Q(pos+(-1)**((i ^ j ^ k)//4)*neg(a, b, c), 2)
     return table(8, coeff)
-
-
-def unresolved():
-    yield "quat", two_projected("quat")
-    yield "R15", rotated()
-    yield "R", quadratic(tensor(cyclic(2), fib), [2], [0, 2]*5+[1, 3]*8)
-    yield "C7m42", near(7, 42)
 
 
 def silver_models(indices):

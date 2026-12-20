@@ -1,12 +1,12 @@
-# Rank eight — data and exact calculations
+# Rank eight · Verification files
 
-The [manuscript](../../rank8.pdf) proves finiteness and gives 127 realized rings. The four specified candidates are open. The classification is incomplete. The calculations use no rank-eight census.
+The [revised manuscript](../../rank8.pdf) gives 131 realized rings, including all 114 nonsimple rings. The remaining issue is exhaustiveness for simple commutative rings of even norm in degrees four and eight. No rank-eight census is required for the proofs.
 
-Download the [reproduction archive](../rank8-reproduction.zip) and extract it into an empty directory, or use this directory directly. Run the commands below from the directory containing this file. The two table fragments [models.tex](models.tex) and [pending.tex](pending.tex) are the rows printed in the manuscript and are read by the table checker. All other TeX is incorporated in the [single-file edition](../../rank8.tex).
+Download the [reproduction archive](../rank8-reproduction.zip) and extract it into an empty directory, or use this directory directly. Run the commands below from the directory containing this file. The fragments [models.tex](models.tex) and [pending.tex](pending.tex) supply Tables 1 and 2. The [catalogue](rank8-rings.json) gives all 131 multiplication tensors in Table 1 order. The [standalone TeX source](../../rank8.tex) incorporates both tables.
 
 ## Replaying the exact checks
 
-Use Python 3.10 or later with its standard library. The graph constructions at multiplicities 4, 10, 16 and 27, the checks at ranks 20, 26 and 36 and the quartic Thue equations and the primality checks on Fibonacci and Lucas divisors also use PARI/GP (tested with 2.17.3) with gp on PATH. No internet access or external database is needed for the replay.
+Use Python 3.10 or later with its standard library. Nos. 94, 125, 128 and 131 also use a C++17 compiler with signed 128-bit integers (__int128), invoked as c++ or selected via CXX. For Nos. 125 and 128 the compiler should support either long double with at least 64 bits of significand or __float128. The graph constructions at multiplicities 4, 10, 16 and 27, the checks at ranks 20, 26 and 36 and the quartic Thue equations and the primality checks on Fibonacci and Lucas divisors also use PARI/GP (tested with 2.17.3) with gp on PATH. No internet access or external database is needed for the replay.
 
     python3 -B checks/run.py
 
@@ -107,7 +107,7 @@ The checks halt on a failed equality or inequality. The driver disallows disable
 * [checks/cubichigh.py](checks/cubichigh.py) checks the large cubic conductors with five rational supplementary codegrees.
 * [checks/cubicsmall.py](checks/cubicsmall.py) bounds the cubic height and reconstructs two simple candidate rings by a ternary trace form.
 * [checks/cubicsigns.py](checks/cubicsigns.py) checks signed multiplication and second indicators on both cubic tables.
-* [checks/cubiccenter.py](checks/cubiccenter.py) recovers dimensions, twists and forgotten images for the positive center of No. 127.
+* [checks/cubiccenter.py](checks/cubiccenter.py) recovers dimensions, twists and forgotten images for the positive center of No. 130.
 * [checks/cubicdata.py](checks/cubicdata.py) determines the modular matrix and verifies its identities and Verlinde coefficients in the seventh cyclotomic field.
 * [checks/cubictails.py](checks/cubictails.py) bounds two cubic orbits using the second indicator and local logarithms.
 * [checks/cubicdouble.py](checks/cubicdouble.py) enumerates and tests the five remaining positive double cubic spectra.
@@ -219,16 +219,44 @@ The checks halt on a failed equality or inequality. The driver disallows disable
 * [checks/quarticrecover.py](checks/quarticrecover.py) recovers the dimension frames and tests the symmetric tensors, using quarticlow.py for the rays and the supplementary spectra.
 * [checks/quarticthird.py](checks/quarticthird.py) excludes two large supplementary codegrees in the positive quartic case by three rotation estimates.
 * [checks/quarticprime.py](checks/quarticprime.py) tests the two places over five and seven and verifies the integral relations for two sevens.
+* [checks/quarticfour.py](checks/quarticfour.py) tests the rational supplementary characters with a four using congruences on the trace of the global dimension.
+* [checks/quarticconjugate.py](checks/quarticconjugate.py) treats conjugate characters of equal length in the presence of four and checks the local traces at sixteen.
+* [checks/quarticdyadic.py](checks/quarticdyadic.py) uses a local column at two to bound the larger quadratic codegree when a rational character has dyadic valuation one.
+* [checks/quarticsix.py](checks/quarticsix.py) checks the scalar bounds and remaining lengths after the two local columns at six.
+* [checks/quarticrat.py](checks/quarticrat.py) tests the four rational supplementary rows up to the two triples beginning with two eights in Theorem 294.1.
+* [checks/quarticeightnine.py](checks/quarticeightnine.py) tests two eights and a nine using the positive form on a sum of two labels and a third label.
+* [checks/quarticthreeeight.py](checks/quarticthreeeight.py) checks the three-eights argument with a longer row, including the minimum one-norm for each remaining array.
+* [checks/quarticequal.py](checks/quarticequal.py) checks the primitive dyadic trace forms and the possible Fourier modes for four eights.
+* [checks/quarticlong.py](checks/quarticlong.py) checks the estimates for orbits of three and four characters with rational codegrees.
+* [checks/quartictwopairs.py](checks/quartictwopairs.py) tests two pairs of conjugate rows at rational lengths and the resulting fields at two.
+* [checks/quarticonepair.py](checks/quarticonepair.py) checks the rational lengths with one quadratic orbit and the paired trace congruences for two short lists.
+* [checks/quarticrationalend.py](checks/quarticrationalend.py) excludes the last rational supplementary lengths by a trace test, three convex hulls, the indicator signs and the two orbit matrices.
+* [checks/quarticlarger.py](checks/quarticlarger.py) bounds a quadratic pair next to a four using two rotations and a projection off induction.
+* [checks/quarticbigpole.py](checks/quarticbigpole.py) bounds the last rational codegree in the presence of a four by an interval test and local partners.
+* [checks/quarticfourbound.py](checks/quarticfourbound.py) reduces the bounded case of a supplementary four and a genuine quadratic pair to eighteen sets of lengths.
+* [checks/quarticfifteen.py](checks/quarticfifteen.py) checks the three rational bounds on the simultaneous spectral estimates at conductor fifteen.
+* [checks/quarticfortybound.py](checks/quarticfortybound.py) checks the joint spectrum bounds at conductor forty and the estimate on the product of the other three reciprocals.
+* [checks/a1.py](checks/a1.py) builds [checks/a1.cc](checks/a1.cc) and tests the quaternion associator from [checks/a1.txt](checks/a1.txt) by integer arithmetic.
+* [checks/quartictwogenuine.py](checks/quartictwogenuine.py) bounds both genuine quadratic pairs, using two difference projections on the same spectral type.
+* [checks/quarticeightsixteen.py](checks/quarticeightsixteen.py) checks the dyadic Fourier entries against seven inequalities at conductor sixteen.
+* [checks/quarticotherorbit.py](checks/quarticotherorbit.py) treats the supplementary orbit of size four with repeated quadratic lengths.
+* [checks/a2.py](checks/a2.py) generates and checks the graph intertwiners for No. 125 from a2.cc and a2.txt.
+* [checks/a3.py](checks/a3.py) checks the algebra, both cup rotations and the convolution estimate using a3.cc and a3.txt in addition to the inputs for No. 125.
+* [checks/quarticsigned.py](checks/quarticsigned.py) excludes a signed matrix block by testing the symmetric functions of four simultaneous induction classes.
+* [checks/quarticonegenuine.py](checks/quarticonegenuine.py) bounds both rational formal codegrees when the other two are quadratic conjugates.
+* [checks/quarticboth.py](checks/quarticboth.py) excludes two orbits of unequal quadratic lengths by local tests and rotational estimates.
+* [checks/quarticsignedgrid.py](checks/quarticsignedgrid.py) bounds the mass for a signed complement with rational lengths or rational evaluations.
+* [checks/a4.py](checks/a4.py) certifies No. 131 using [checks/a4.cc](checks/a4.cc) and the integer table [checks/a4.txt](checks/a4.txt) for the near-group category on seven invertibles at level 42.
 
 The replay tests the specified finite calculations. The structural arguments, uses of cited results and conclusions of the manuscript need separate mathematical review.
 
-## Using the two lists
+## Using the catalogue
 
-The file [rank8-rings.json](rank8-rings.json) has separate arrays named realized and unresolved. Their order and numbers are those of Tables 1 and 2. The second array consists of four specific open existence questions. It does not enumerate every possible gap in the classification.
+The original candidates A1, A2, A3 and A4 are now Nos. 94, 125, 128 and 131. Former Nos. 94–123, 124–125 and 126–127 are now Nos. 95–124, 126–127 and 129–130. The realized array of [rank8-rings.json](rank8-rings.json) follows Table 1. The unresolved array is now empty. Table 2 describes the remaining cases for exhaustiveness.
 
 Each grading record gives the components of the universal grading and its group table, both indexed from zero. C2_neutral_ranks lists the neutral rank for each surjection to the group of order two, with repetitions. An empty list means no such grading.
 
-Each N[i][j][k] is the multiplicity of basis element k in i times j, with indices 0 through 7 and unit 0. The array dual is the involution. The lists invertibles and adjoint give basis indices, with the latter closed under products. The integer recognition is the invariant kappa in the introduction. It is injective on this file. An arbitrary ring with the same kappa still requires a based isomorphism check. The value D is the largest real root of dimension_polynomial with coefficients in ascending order. The field scale is an integer satisfying abs(scale - 10^8 D) < 1. The three TeX fields transcribe the dimension, model and source columns, with cross-reference labels from the LaTeX source. For a candidate the last field refers to the relevant reduction.
+Each N[i][j][k] is the multiplicity of basis element k in i times j, with indices 0 through 7 and unit 0. The array dual is the involution. The lists invertibles and adjoint give basis indices, with the latter closed under products. The integer recognition is the invariant kappa in the introduction. It is injective on this file. An arbitrary ring with the same kappa still requires a based isomorphism check. The value D is the largest real root of dimension_polynomial with coefficients in ascending order. The field scale is an integer satisfying abs(scale - 10^8 D) < 1. The three TeX fields transcribe the dimension, model and source columns, with cross-reference labels from the LaTeX source.
 
 For example, to extract the multiplication matrix of the second basis element in ring 41, run the following from the extracted source folder.
 
@@ -240,13 +268,13 @@ The numerical columns are recomputed from the model constructors and compared wi
 
 ## The center of the ring of multiplicity 27
 
-[B2-center.json](B2-center.json) contains the unique possible positive center data in Sections 138 and 139. Theorem 184.1 constructs the category of No. 127, called B2 in earlier drafts. The algebra of Theorem 138.1 is given by unit induction in its center. The first eight entries of labels specify the induction of the unit. The two plus and minus labels in each pair are dual. Each entry of S56 gives the coefficients of 56 times the normalized modular matrix in the basis of powers 0 through 5 of exp(2 pi i / 7). Each T14 entry is an exponent of exp(2 pi i / 14). The row F[i] gives the multiplicities in the forgotten image in the basis order of No. 127. The multiplication convention for N is the same as in [rank8-rings.json](rank8-rings.json). Run python3 -B [checks/cubicdata.py](checks/cubicdata.py) to reconstruct and compare all these entries.
+[B2-center.json](B2-center.json) contains the unique possible positive center data in Sections 138 and 139. Theorem 184.1 constructs the category of No. 130, called B2 in earlier drafts. The algebra of Theorem 138.1 is given by unit induction in its center. The first eight entries of labels specify the induction of the unit. The two plus and minus labels in each pair are dual. Each entry of S56 gives the coefficients of 56 times the normalized modular matrix in the basis of powers 0 through 5 of exp(2 pi i / 7). Each T14 entry is an exponent of exp(2 pi i / 14). The row F[i] gives the multiplicities in the forgotten image in the basis order of No. 130. The multiplication convention for N is the same as in [rank8-rings.json](rank8-rings.json). Run python3 -B [checks/cubicdata.py](checks/cubicdata.py) to reconstruct and compare all these entries.
 
-[A1-centralizer.json](A1-centralizer.json) gives the modular matrices and the fusion rules forced in the rank-twenty problem of Theorem 185.1. This is a necessary condition. The existence of the modular category and the connected algebra is open. The convention is described in the file.
+[A1-centralizer.json](A1-centralizer.json) gives the modular matrices and the fusion rules forced in the rank-twenty problem of Theorem 185.1. The quaternion construction (No. 94, formerly A1) realizes these data and the connected algebra. The convention is described in the file.
 
-[A23-centralizer.json](A23-centralizer.json) gives the common modular data forced by Theorem 187.1. Both restriction matrices are in the corresponding bases of [rank8-rings.json](rank8-rings.json). The existence of the category and the algebras is open.
+[A23-centralizer.json](A23-centralizer.json) gives the common modular data forced by Theorem 187.1. Both restriction matrices are in the corresponding bases of [rank8-rings.json](rank8-rings.json). Nos. 125 and 128 realize both algebra conditions on B in one Morita class. The labels A2 and A3 identify the original candidates.
 
-[Q24-center.json](Q24-center.json) gives the two possibilities of rank 26 with three choices of marked induction, in the notation of Section 207. All give nonnegative integral restriction maps to both Q2 and Q4, realized as Nos. 121 and 124.
+[Q24-center.json](Q24-center.json) gives the two possibilities of rank 26 with three choices of marked induction, in the notation of Section 207. All give nonnegative integral restriction maps to both Q2 and Q4, realized as Nos. 122 and 126.
 
 Optional comparison with the Anyon Atlas
 ------------------------------------------

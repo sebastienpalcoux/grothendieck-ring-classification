@@ -31,7 +31,7 @@ def data():
     assert len(t)==len(s)==len(N)==len(LABELS)
     assert max(max(max(row) for row in A) for A in N)==18
     assert sum(sum(sum(row) for row in A) for A in N)==26924
-    return dict(description="Necessary data, no claim of existence. "
+    return dict(description="Rank-twenty data realized by the quaternion construction (No. 94, formerly A1). "
         "z=exp(2*pi*i/96). S is given by the coefficients of 24 S "
         "in increasing powers 0 to 31 of z. Twists are powers of z. "
         "N[i][j][k] is the multiplicity of k in i times j.",

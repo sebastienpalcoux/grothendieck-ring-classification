@@ -1,4 +1,4 @@
-"""Compare the two introductory tables with the earlier Atlas profiles.
+"""Compare the construction table with the earlier Atlas profiles.
 
 This optional check takes place after the construction of the rank-eight
 catalogue. The manuscript and its reproduction package use no census.
@@ -18,10 +18,13 @@ from build_full_census import isomorphism
 
 def comparison():
     paper = json.loads((HERE / "rank8.json").read_bytes())
-    entries = paper["realized"] + paper["unresolved"]
-    small = [row for row in entries if row["mu"] <= 3]
-    if len(paper["realized"]) != 127 or len(paper["unresolved"]) != 4:
+    entries = paper["realized"]
+    if (paper["rank"] != 8 or paper["unit"] != 0 or paper["unresolved"] != []
+            or [row["number"] for row in entries] != [str(n) for n in range(1, 132)]):
         raise ValueError("Unexpected manuscript inventory")
+    small = [row for row in entries if row["mu"] <= 3]
+    if Counter(row["mu"] for row in small) != {1: 48, 2: 29, 3: 19}:
+        raise ValueError("Expected 96 realized rings through multiplicity three")
     profiles = []
     for name, field in [("realized_rings", "records"), ("unresolved_cases", "cases")]:
         source = SITE / "dist/data" / (name + ".json")
@@ -53,17 +56,15 @@ def comparison():
     index = {r["atlas_id"]: r["row"] for r in matches}
     if len(index) != 96 or set(index.values()) != {row["number"] for row in small}:
         raise ValueError("Incomplete comparison")
-    if index["R8_3_928"] != "A1" or index["R8_3_1154"] != "95":
-        raise ValueError("Unexpected correspondence for the earlier open cases")
-    if any(row.startswith("A") and rid != "R8_3_928" for rid, row in index.items()):
-        raise ValueError("Unexpected unresolved identification")
+    if (index["R8_3_928"], index["R8_3_724"], index["R8_3_1154"]) != ("94", "95", "96"):
+        raise ValueError("Unexpected correspondence for the last three Atlas matches")
     return dict(
         convention="For each record and all i,j,k from 0 to 7, the Atlas profile "
                    "coefficient N[i][j][k] equals the paper coefficient N[p[i]][p[j]][p[k]], "
                    "where p = profile_to_paper. Both units have index 0.",
         realized_by_multiplicity=dict(sorted(Counter(x["mu"] for x in paper["realized"]).items())),
         explicit_candidates={r["number"]: r["mu"] for r in paper["unresolved"]},
-        matches=sorted(matches, key=lambda x: int(x["row"]) if x["row"].isdigit() else 128),
+        matches=sorted(matches, key=lambda x: int(x["row"])),
     )
 
 
@@ -78,7 +79,7 @@ def main():
     if target.read_text(encoding="utf8") != out:
         raise ValueError("Atlas comparison differs from the recorded basis maps")
     print("Verified 96 distinct profile identifications and 49,152 structure constants.")
-    print("R8_3_1154 = No. 95 (H4), R8_3_928 = A1 (open).")
+    print("R8_3_928 = No. 94 (quaternion ring), R8_3_1154 = No. 96 (H4).")
 
 
 if __name__ == "__main__":
