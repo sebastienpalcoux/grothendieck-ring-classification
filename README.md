@@ -18,7 +18,7 @@ The papers classify **133 rings in ranks 2–7** and establish **at least 131 in
 | 5 | 17 | [PDF · 30 pages](manuscripts/revised/rank5.pdf) | [Catalogue](manuscripts/revised/catalogues/rank5.json) |
 | 6 | 61 | [PDF · 98 pages](manuscripts/revised/rank6.pdf) | [Braidings, Morita equivalences and arithmetic](manuscripts/revised/rank6-companion.pdf) · [Catalogue](manuscripts/revised/catalogues/rank6.json) |
 | 7 | 33 | [PDF · 200 pages](manuscripts/revised/rank7.pdf) | [Hecke duals](manuscripts/revised/rank7-hecke.pdf) · [Spider](manuscripts/revised/rank7-spider.pdf) · [Two exclusions at multiplicity four](manuscripts/revised/rank7-obstruction.pdf) · [Catalogue](manuscripts/revised/catalogues/rank7.json) |
-| **8** | **≥131** | [PDF · 1,312 pages](manuscripts/revised/rank8.pdf) | [TeX](manuscripts/revised/rank8.tex) · [Hexagon](https://hexagonmath.org/2612.04377) · [Catalogue](manuscripts/revised/catalogues/rank8.json) · [Code and certificates](manuscripts/revised/verification/rank8/README.md) · [Replay ZIP](manuscripts/revised/verification/rank8-reproduction.zip) |
+| **8** | **≥131** | [PDF · 1,312 pages](manuscripts/revised/rank8.pdf) | [TeX](manuscripts/revised/rank8.tex) · [Hexagon v2](https://hexagonmath.org/2612.04377v2) · [Catalogue](manuscripts/revised/catalogues/rank8.json) · [Code and certificates](manuscripts/revised/verification/rank8/README.md) · [Replay ZIP](manuscripts/revised/verification/rank8-reproduction.zip) |
 
 The rank-six classification contains all four new constructions, including the quartic Morita pair and the near-group model C₅+40. The rank-seven classification includes three noncommutative rings. [LaTeX, submission ZIPs and verification packages](manuscripts/revised/README.md).
 

@@ -2,7 +2,7 @@
 
 The [revised series](revised/README.md) contains the six classifications in ranks two through seven, the rank-six and rank-seven companions and the new [rank-eight manuscript](revised/rank8.pdf). The rank-six classification gives all 61 rings and all four new constructions in 98 pages. The rank-seven classification gives all 33 rings.
 
-The [rank-eight revision](revised/rank8.pdf) proves finiteness and exhibits **131 rings**. It classifies all 114 nonsimple rings and all 60 rings with quadratic dimension field. The [tables and verification files](revised/verification/rank8/README.md) are independent of the bounded census. All four explicit candidates of the [first Hexagon submission](https://hexagonmath.org/2612.04377v1) are now realized. Exhaustiveness remains open for simple commutative rings of even field norm in degrees four and eight.
+The [rank-eight revision](revised/rank8.pdf), published as [Hexagon 2612.04377v2](https://hexagonmath.org/2612.04377v2), proves finiteness and exhibits **131 rings**. It classifies all 114 nonsimple rings and all 60 rings with quadratic dimension field. The [tables and verification files](revised/verification/rank8/README.md) are independent of the bounded census. All four explicit candidates of the [first Hexagon submission](https://hexagonmath.org/2612.04377v1) are now realized. Exhaustiveness remains open for simple commutative rings of even field norm in degrees four and eight.
 
 **Only R9_2_137 remains open in the bounded census.** In rank eight, R8_3_928 is the quaternion ring (No. 94), and R8_3_1154 is the Hecke dual H₄ (formerly No. 95, now No. 96). See the [96 basis maps](revised/catalogues/rank8-atlas.json) and [current research status](../docs/RESEARCH_STATUS.md).
 

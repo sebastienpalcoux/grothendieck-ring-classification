@@ -1,6 +1,6 @@
 # Reader guides and historical records
 
-The [rank-eight revision](../manuscripts/revised/rank8.pdf) gives 131 constructions. All 96 earlier Atlas profiles in rank eight match realized rings. The [first submission](https://hexagonmath.org/2612.04377v1) records the four candidates that these new constructions settle.
+The [rank-eight revision](../manuscripts/revised/rank8.pdf), published as [Hexagon 2612.04377v2](https://hexagonmath.org/2612.04377v2), gives 131 constructions. All 96 earlier Atlas profiles in rank eight match realized rings. The [first submission](https://hexagonmath.org/2612.04377v1) records the four candidates that these new constructions settle.
 
 | Guide | Purpose |
 |---|---|
