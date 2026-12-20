@@ -14,15 +14,19 @@ The six classification papers in ranks two through seven give 2, 5, 15, 17, 61 a
 | Rigidity of the exceptional rank-seven ring and two Fibonacci Hecke duals | [PDF](rank7-hecke.pdf) | 19 | [TeX](rank7-hecke.tex) | [ZIP](hexagon/rank7-hecke-source.zip) |
 | A pivotal A₂ spider in rank seven and a second unitary construction | [PDF](rank7-spider.pdf) | 16 | [TeX](rank7-spider.tex) | [ZIP](hexagon/rank7-spider-source.zip) |
 | Two rank-seven fusion rings of dimension 80 + 32√5 | [PDF](rank7-obstruction.pdf) | 7 | [TeX](rank7-obstruction.tex) | [ZIP](hexagon/rank7-obstruction-source.zip) |
-| Grothendieck rings of complex fusion categories: rank 8 | [PDF](rank8.pdf) | 1192 | [TeX](rank8.tex) | [ZIP](hexagon/rank8-source.zip) |
+| Grothendieck rings of complex fusion categories: rank 8 | [PDF](rank8.pdf) | 1312 | [TeX](rank8.tex) | [ZIP](hexagon/rank8-source.zip) |
 
 The 98-page rank-six classification contains all four new constructions, including the two Morita-equivalent quartic models and the near-group model $C_5+40$. Its separate companion develops the results on braidings, centers, Morita equivalences and fields of definition.
 
 The rank-seven classification includes the noncommutative cases and the Morita constructions. Its three companion papers address exceptional ring rigidity, the pivotal spider and two exclusions at multiplicity four.
 
-The rank-eight paper proves finiteness without imposing a multiplicity bound. Table 1 gives 127 realized rings, including 94 commutative and 33 noncommutative rings. Table 2 gives four explicit candidates. Further simple commutative rings of even norm in degrees four and eight remain possible. The [earlier bounded census](../rank8/paper/rank8.pdf) is separate.
+## Rank eight
 
-**Comparison with the earlier Atlas.** Theorem 26.1 realizes R8_3_1154 as H₄, row 95. Candidate A1 is R8_3_928. The [basis maps](catalogues/rank8-atlas.json) match the 94 previously realized and two previously unresolved profiles to 95 realized rings and one open candidate. [Check all 96 identifications](catalogues/compare_rank8.py) with Python 3 in a repository checkout.
+The [revised manuscript](rank8.pdf) of [Hexagon 2612.04377](https://hexagonmath.org/2612.04377) proves finiteness for arbitrary fusion multiplicities. [Table 1](verification/rank8/models.tex) gives 131 realized rings, 97 commutative and 34 noncommutative. The classification is complete for all 114 nonsimple rings, including the 103 with a nonidentity invertible object, and for all 60 rings with quadratic dimension field. [Table 2](verification/rank8/pending.tex) describes the remaining simple commutative cases of even field norm in degrees four and eight.
+
+**Changes from the first submission.** All four original candidates have unitary models. The verification files give the [quaternion associator](verification/rank8/checks/a1.py) for A1 (No. 94), the [graph construction](verification/rank8/checks/a2.py) for A2 (No. 125), its [Morita dual](verification/rank8/checks/a3.py) for A3 (No. 128) and the [near-group construction](verification/rank8/checks/a4.py) for A4 (No. 131). Original Nos. 94–123, 124–125 and 126–127 become Nos. 95–124, 126–127 and 129–130, respectively.
+
+**Comparison with the earlier Atlas.** The [bounded census](../rank8/paper/rank8.pdf) is separate from the proof. All [96 earlier profiles](catalogues/rank8-atlas.json) match realized rings. R8_3_928 is No. 94 and R8_3_1154 is the Hecke dual H₄, No. 96 (formerly No. 95). [Check the basis maps](catalogues/compare_rank8.py) in a repository checkout with Python 3.10 or later.
 
 **Table correction.** In row 17 the two free quaternion orbits are inverse and the corresponding simples are dual. Their mixed product contains the unit. The recognition value is 126. The table, tensor, code and reproduction package incorporate this correction.
 
