@@ -58,7 +58,7 @@ Necessary-condition witnesses and candidate algebras are not counted as categori
 
 The [catalogue](../manuscripts/revised/catalogues/rank8.json) includes 35 rings above multiplicity three. The former A2, A3 and A4 are now [No. 125 at multiplicity 15](../manuscripts/revised/verification/rank8/checks/a2.py), [No. 128 at multiplicity 21](../manuscripts/revised/verification/rank8/checks/a3.py) and [No. 131 at multiplicity 42](../manuscripts/revised/verification/rank8/checks/a4.py). No. 128 is a Morita dual of No. 125. No. 131 is the near-group ring C₇ + 42.
 
-The paper classifies all 114 rings with a proper nontrivial fusion subcategory, including the 103 with a nonidentity invertible object. It also classifies all 34 noncommutative rings and all 60 rings of quadratic dimension field. [Table 2](../manuscripts/revised/verification/rank8/pending.tex) records what remains for exhaustiveness. There is no individual unresolved rank-eight candidate.
+The paper classifies all 114 rings with a proper nontrivial fusion subcategory, including the 103 with a nonidentity invertible object. It also classifies all 34 noncommutative rings and all 60 rings of quadratic dimension field. Among the nine simple commutative quadratic rings, Nos. 75 and 76 have norm 2025 and No. 77 has norm 2597. The remaining six have even norm. Corollaries 228.2 and 275.2 give the complete list. [Table 2](../manuscripts/revised/verification/rank8/pending.tex) records what remains for exhaustiveness. There is no individual unresolved rank-eight candidate.
 
 | Dimension field degree | Remaining possibility |
 |---:|---|

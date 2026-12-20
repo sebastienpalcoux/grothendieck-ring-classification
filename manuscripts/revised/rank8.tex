@@ -94,10 +94,10 @@ of dimension $8+5\sqrt2$. A signed cup and a
 rotation on paths of length two give a fourth unitary
 example of the same dimension. In quadratic degree
 there are exactly $60$ rings.
-Exactly seven are simple and commutative.
-All seven admit unitary realizations and
-every realization has a pseudo-unitary Galois
-conjugate.
+Nine are simple and commutative, three of odd
+field norm and six of even field norm. All nine
+admit unitary models, and every realization of
+these nine has a pseudo-unitary Galois conjugate.
 The construction table and the remaining cases are given
 in Section~\ref{sec:opening}. The classification
 of the remaining simple rings is open.
@@ -1110,16 +1110,18 @@ Corollary~\ref{cor:quadraticend} gives exactly
 $60$ rings. For $C_7+42$ we use the spectrum of a
 half-braiding to find an approximate associator,
 then certify it by the correction lemma.
-Exactly seven simple
-commutative rings have quadratic dimension field.
-Every realization of these rings has a
-pseudo-unitary Galois conjugate. The list in
-Corollary~\ref{cor:quadraticspherical} consists of four
-at discriminant eight, two at thirteen and one at
-fifty-three, all realized by unitary categories.
-Theorem~\ref{thm:sphgold} shows that
-every spherical realization of a simple commutative
-ring has a pseudo-unitary Galois conjugate.
+Exactly nine of the $60$ are simple and commutative.
+In odd norm they are Nos.~75 and~76 at discriminant
+five and No.~77 at discriminant fifty-three, by
+Theorems~\ref{thm:quadraticodd} and~\ref{thm:oneorbit}.
+In even norm there are four at discriminant eight
+and two at thirteen. All nine have unitary models
+by Corollary~\ref{cor:quadraticspherical}, and
+every realization has a pseudo-unitary Galois conjugate.
+
+For the even-norm classification we first treat
+spherical realizations. Theorem~\ref{thm:sphgold}
+gives a pseudo-unitary Galois conjugate.
 The proof compares the two dimension characters on
 columns of codegree four and five. By Theorem~\ref{thm:pufinal}
 there must then be at least four rational
@@ -1132,7 +1134,8 @@ By Theorem~\ref{thm:puhigh},
 Corollary~\ref{cor:pumid} and
 Theorems~\ref{thm:pudozenstatic}, \ref{thm:pusilverstatic}
 and~\ref{thm:pusilverend}, to complete this result it suffices
-to consider $c=5$. We reduce to four rational
+to consider $c=5$ with $N(D)$ even.
+We reduce to four rational
 formal codegrees.
 Indeed, with six, Theorems~\ref{thm:goldenprefix}
 and~\ref{thm:goldenlast} give $f_5<2000$ and $f_6<10^6$.
@@ -1253,7 +1256,8 @@ In Theorem~\ref{thm:silvertwoparity} the same
 forgotten object has incompatible norm parities
 in the two orders.
 
-At five Theorem~\ref{thm:goldsignfourend} leaves
+At five in the nonspherical case,
+Theorem~\ref{thm:goldsignfourend} leaves
 two supplementary signed pairs. Propositions~\ref{prop:goldsignsmall}
 and~\ref{prop:goldsignmid} bound the dimension
 mass from below, and Proposition~\ref{prop:goldsigntwolarge}
@@ -16895,7 +16899,8 @@ The second equality pairs lengths summing to $d$.
 Apart from the empty diagram the field is
 $\Q(\sqrt5)$. All the partners are pseudo-unitary
 \cite[Remark~2.19]{Ostrik}. Thus Theorems~\ref{thm:nonsimple},
-\ref{thm:noncommoverview} and~\ref{thm:goldenend}
+\ref{thm:noncommoverview}, \ref{thm:quadraticodd}
+and~\ref{thm:goldenend}
 reduce the dimension comparison to the tables
 in Section~\ref{sec:opening}. No entry of the
 candidate table has this field. For clarity,
@@ -83006,8 +83011,11 @@ throughout, without making a positivity assumption.
 
 \subsection{The third pair}
 
-The grading is trivial. We can assume even norm by
-Theorem~\ref{thm:quadraticodd} and simplicity.
+The grading is trivial. In odd norm, simplicity
+leaves $\mathcal L_{3,3},\mathcal L_9,\mathcal J_7$
+by Theorem~\ref{thm:quadraticodd}.
+Theorem~\ref{thm:oneorbit} gives a positive conjugate
+in all three cases. Hence assume $N(D)$ even.
 Let $K=\Q(D)$ have discriminant $c$ and use a prime for its
 conjugation. We retain the notation of Section~\ref{sec:golden}.
 Maximize the global dimension $E$ by transport and suppose
@@ -93204,8 +93212,8 @@ given.
 
 \begin{theorem}\label{thm:goldenprefix}
 Suppose a simple commutative rank-eight Grothendieck
-ring with dimension field $\Q(\sqrt5)$ admits a spherical
-realization and has six rational formal codegrees.
+ring with $K=\Q(\sqrt5)$ and $N(D)$ even admits a
+spherical realization and has six rational formal codegrees.
 In increasing order they satisfy $f_5<2000$.
 \end{theorem}
 
@@ -93778,9 +93786,8 @@ This proves Theorem~\ref{thm:goldenlast}.
 
 \begin{theorem}\label{thm:goldenfinite}
 A simple commutative rank-eight Grothendieck ring
-with quadratic dimension field of discriminant five
-and a spherical realization has exactly four rational
-formal codegrees.
+with $K=\Q(\sqrt5)$, $N(D)$ even and a spherical
+realization has exactly four rational formal codegrees.
 \end{theorem}
 
 By Theorems~\ref{thm:sphgold} and~\ref{thm:pufinal}
@@ -93831,8 +93838,10 @@ on the last two positions.
 
 This gives $224522$ prefixes. We list the counts
 with the tests of Section~\ref{sec:pumidfinite}.
-The preliminary field test is made only at the
-multiplicities covered by Section~\ref{sec:puhigh}.
+The first count precedes the even-norm test.
+In passing to the second we require $k_D B_n$ even,
+since $N(D)=k_D^2 B_n$. The preliminary field test
+uses only the multiplicities of Section~\ref{sec:puhigh}.
 \[
  \begin{array}{l|r}
  \text{spectra with the unit index and scale}&4560\\
@@ -94313,8 +94322,8 @@ of the size of $H$.
 
 \begin{theorem}\label{thm:goldenproduct}
 Suppose a simple commutative rank-eight Grothendieck
-ring with dimension field $\Q(\sqrt5)$ has a spherical
-realization. Each rational formal codegree is less
+ring with $K=\Q(\sqrt5)$ and $N(D)$ even has a
+spherical realization. Each rational formal codegree is less
 than $10^6$.
 \end{theorem}
 
@@ -95109,8 +95118,8 @@ This proves Theorem~\ref{thm:goldenplain}.
 
 \begin{theorem}\label{thm:goldenend}
 There is no simple commutative rank-eight Grothendieck
-ring of dimension field $\Q(\sqrt5)$ admitting a
-spherical realization.
+ring with $K=\Q(\sqrt5)$ and $N(D)$ even admitting
+a spherical realization.
 \end{theorem}
 
 Work with a positive conjugate. By
@@ -95435,13 +95444,14 @@ Theorem~\ref{thm:goldenend}.
 \hfill$\square$
 
 \begin{corollary}\label{cor:quadraticspherical}
-There are exactly seven simple commutative rank-eight
+There are exactly nine simple commutative rank-eight
 Grothendieck rings with quadratic dimension field and
 a spherical realization. Each has a unitary model.
 In the numbering of Table~\ref{tab:realized} they are
 \[
  \begin{array}{c|l|l}
  c&\text{numbers}&\text{rings}\\\hline
+ 5&75,76&\mathcal L_{3,3},\mathcal L_9\\
  8&101,119,120,121&
    \mathcal S_1,\mathcal S_3,\mathcal S_4,\mathcal S_5\\
  13&122,126&\mathrm{Q2},\mathrm{Q4}\\
@@ -95450,12 +95460,22 @@ In the numbering of Table~\ref{tab:realized} they are
 \]
 \end{corollary}
 \begin{proof}
-Use Corollary~\ref{cor:pumid} and
+For odd norm use Theorem~\ref{thm:quadraticodd}.
+A nonidentity line or a Fibonacci factor excludes
+simplicity here, leaving Nos.~75--77. Their unitary
+models are given by Theorems~\ref{thm:ngcenter}
+and~\ref{thm:hidual}. In particular Nos.~75 and~76
+have $D=45\phi^4$, $N(D)=2025$ and six rational
+formal codegrees $5,5,9,9,9,9$ by
+Theorem~\ref{thm:oneorbit}. This explains the norm
+hypothesis in Theorems~\ref{thm:goldenfinite}
+and~\ref{thm:goldenend}.
+
+For even norm use Corollary~\ref{cor:pumid} and
 Theorems~\ref{thm:goldenend}, \ref{thm:silverfourth},
 \ref{thm:pudozenstatic} and~\ref{thm:thirteenorbit}.
-For the realizations at thirteen use
-Theorems~\ref{thm:q2} and~\ref{thm:q4},
-and at fifty-three use Theorem~\ref{thm:hidual}.
+At thirteen use Theorems~\ref{thm:q2} and~\ref{thm:q4}
+for the realizations.
 \end{proof}
 \section{Exclusion of three in the two orders}
 \label{sec:threeexact}
@@ -104241,7 +104261,7 @@ as required.
 
 \begin{theorem}\label{thm:goldsignlarge}
 There is no simple commutative Grothendieck ring
-of rank eight with dimension field $\Q(\sqrt5)$.
+of rank eight with $K=\Q(\sqrt5)$ and $N(D)$ even.
 \end{theorem}
 \begin{proof}
 The spherical case is Theorem~\ref{thm:goldenend}.
@@ -104365,21 +104385,27 @@ This is the final contradiction.
 \end{proof}
 
 \begin{corollary}\label{cor:quadraticend}
-There are exactly seven simple commutative
+There are exactly nine simple commutative
 rank-eight Grothendieck rings of quadratic
 dimension field. Every realization of any
 of these rings has a pseudo-unitary Galois
-conjugate. All seven have unitary models.
+conjugate. All nine have unitary models.
 The full quadratic list consists of the $60$
 quadratic entries of Table~\ref{tab:realized}.
 \end{corollary}
 \begin{proof}
-Apply Theorems~\ref{thm:goldsignlarge},
+In odd norm Theorems~\ref{thm:quadraticodd}
+and~\ref{thm:oneorbit} give Nos.~75--77 and a
+positive conjugate for every realization.
+For even norm apply Theorems~\ref{thm:goldsignlarge},
 \ref{thm:silvertwoparity}, \ref{thm:12end}
-and~\ref{thm:signedone}, then
-Corollary~\ref{cor:quadraticspherical}.
-For the last statement use
-Theorem~\ref{thm:nonsimple}.
+and~\ref{thm:signedone}, then Theorem~\ref{thm:sphgold}
+and Corollary~\ref{cor:quadraticspherical}.
+For the full count use Theorems~\ref{thm:nonsimple}
+and~\ref{thm:noncommoverview}. The table contains
+$50$ nonsimple quadratic rings and one simple
+noncommutative quadratic ring, No.~90.
+Together with the nine above this gives $60$.
 \end{proof}
 \section{Two quartic character orbits in the spherical center}
 \label{sec:quarticdouble}

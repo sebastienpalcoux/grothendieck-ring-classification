@@ -24,7 +24,7 @@ The rank-six classification contains all four new constructions, including the q
 
 ### Rank eight
 
-[Table 1](manuscripts/revised/verification/rank8/models.tex) lists **97 commutative and 34 noncommutative rings**. The classification is complete for all 114 rings with a proper nontrivial fusion subcategory, including the 103 with a nonidentity invertible object. It is also complete for all 60 rings with quadratic dimension field.
+[Table 1](manuscripts/revised/verification/rank8/models.tex) lists **97 commutative and 34 noncommutative rings**. The classification is complete for all 114 rings with a proper nontrivial fusion subcategory, including the 103 with a nonidentity invertible object. It is also complete for all 60 rings with quadratic dimension field. Nine of the 60 are simple and commutative. Nos. 75–77 have odd field norm, and Nos. 101, 119–122 and 126 have even field norm.
 
 All four candidates in the [first Hexagon submission](https://hexagonmath.org/2612.04377v1) now have unitary constructions. The numbers below refer to the revised table.
 
