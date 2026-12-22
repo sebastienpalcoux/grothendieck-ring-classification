@@ -524,8 +524,14 @@ app.addRankEightModels(catalogue.rankEight);
 app.state.rank=8;
 app.state.allModels=true;
 app.renderCatalogue();
-assert.equal(doc.querySelector("#ring-cards").children.length,131);
-for(const [id, number] of [["R8_3_928","94"],["R8_3_1154","96"],["Rank8-R15","125"],["Rank8-R","128"],["Rank8-C7m42","131"]]) {
+assert.equal(doc.querySelector("#ring-cards").children.length,133);
+assert.equal(app.state.rankEightTotal,133);
+const listed8=app.state.data.grothendieck_rows.filter(row=>row.rank===8);
+assert.equal(listed8.length,42);
+assert.equal(listed8.reduce((count,row)=>count+row.rings,0),133);
+assert(listed8.every(row=>!row.is_lower_bound));
+for (const [m,n] of [[4,6],[17,1],[40,0],[42,1]]) assert.equal(listed8.find(r=>r.multiplicity===m).rings,n);
+for(const [id, number] of [["R8_3_928","94"],["R8_3_1154","96"],["Rank8-D10P","98"],["Rank8-R15","126"],["Rank8-Q17","128"],["Rank8-R","130"],["Rank8-C7m42","133"]]) {
   const model=app.state.models.find(r=>r.id===id);
   assert.equal(model.number,number);
   assert.equal(model.status,"unitarily_realized");

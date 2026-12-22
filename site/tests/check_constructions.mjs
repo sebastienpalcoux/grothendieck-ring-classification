@@ -222,10 +222,10 @@ const html = fs.readFileSync(path.join(site, 'dist/constructions.html'), 'utf8')
 const entries = [...html.matchAll(/<article class="construction-entry" id="([^"]+)"[\s\S]*?<\/article>/g)];
 const shortlist = JSON.parse(fs.readFileSync(path.join(site, 'dist/data/constructions.json'), 'utf8'));
 assert.match(html, /<title>New fusion categories<\/title>/);
-assert.equal(entries.length, 77);
-assert.match(html, /73 new entries/);
+assert.equal(entries.length, 78);
+assert.match(html, /74 new entries/);
 assert.match(html, /Known categories in search of a conceptual model/);
-assert.equal(shortlist.entries.filter(e => !e.earlier && e.rank <= 8).length, 49);
+assert.equal(shortlist.entries.filter(e => !e.earlier && e.rank <= 8).length, 50);
 assert.equal(html.split('class="atlas-additions"').length, 3);
 assert(!shortlist.entries.some(e => ['R8_2_557','R8_3_458'].includes(e.id)));
 assert(shortlist.entries.every(e => Boolean(e.earlier) === (e.level === 4)));
@@ -235,13 +235,13 @@ assert(earlier.every(e => e.level === 4 && e.links.length > 0));
 assert.equal(entries.filter(e => e[0].includes('class="earlier"')).length, earlier.length);
 const family = earlier.filter(e => e.title.startsWith('Extended Haagerup'));
 assert.deepEqual(family.map(e => [e.id, e.rank, e.multiplicity, e.row]), [
-  ['R6_7_2274', 6, 7, undefined], ['Rank8-98', 8, 4, 99],
-  ['Rank8-114', 8, 7, 115], ['Rank8-99', 8, 4, 100],
+  ['R6_7_2274', 6, 7, undefined], ['Rank8-98', 8, 4,100],
+  ['Rank8-114', 8, 7, 116], ['Rank8-99', 8, 4, 101],
 ]);
 for (const e of family) {
   assert.deepEqual(e.related.slice().sort(), family.filter(x => x !== e).map(x => x.id).sort());
 }
-assert.deepEqual([1,2,3,4].map(n => shortlist.entries.filter(e => e.level === n).length), [10,18,45,4]);
+assert.deepEqual([1,2,3,4].map(n => shortlist.entries.filter(e => e.level === n).length), [10,19,45,4]);
 assert.deepEqual(entries.map(match => match[1]), shortlist.entries.map(e => e.id));
 for (const [i,e] of shortlist.entries.entries()) {
   const prev = shortlist.entries[i - 1];
@@ -249,7 +249,7 @@ for (const [i,e] of shortlist.entries.entries()) {
     (prev.rank < e.rank || (prev.rank === e.rank && (e.level === 4 || prev.multiplicity <= e.multiplicity)))), e.id);
   for (const related of e.related) assert(shortlist.entries.some(other => other.id === related));
 }
-for (const id of ['C5+40', 'Rank8-123', 'Rank8-C7m42', 'HeckeDual', 'Exceptional', 'R8_3_1154', 'Rank8-125']) {
+for (const id of ['C5+40', 'Rank8-123', 'Rank8-C7m42', 'HeckeDual', 'Exceptional', 'R8_3_1154', 'Rank8-125', 'Rank8-Q17']) {
   assert.equal(shortlist.entries.find(e => e.id === id)?.level, 2);
 }
 const additional = new Set([7,8].flatMap(rank => JSON.parse(fs.readFileSync(
@@ -277,4 +277,4 @@ for (const entry of entries) {
 }
 assert.match(entries.find(entry=>entry[1]==='C5+40')[0], /id=C5%2B40/);
 
-console.log('Construction catalogue PASS: 73 new entries and 4 known categories, higher-rank disclosures, chapter navigation, compact mode, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');
+console.log('Construction catalogue PASS: 74 new entries and 4 known categories, higher-rank disclosures, chapter navigation, compact mode, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');

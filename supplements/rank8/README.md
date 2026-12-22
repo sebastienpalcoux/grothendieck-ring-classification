@@ -1,6 +1,6 @@
 # Rank-eight current supplement
 
-**20 December 2026.** All 4,500 rings in the published rank-eight census through multiplicity three have a decision. There are **4,404 general exclusions and 96 unitary realizations**.
+**23 December 2026.** All 4,500 rings in the published rank-eight census through multiplicity three have a decision. There are **4,404 general exclusions and 96 unitary realizations**.
 
 | Exact multiplicity | Rings | General exclusions | Unitary models | Open |
 |---:|---:|---:|---:|---:|
@@ -9,15 +9,17 @@
 | 3 | 3,527 | 3,508 | 19 | 0 |
 | **Total** | **4,500** | **4,404** | **96** | **0** |
 
-The [rank-eight paper](../../manuscripts/revised/rank8.pdf) constructs [131 distinct rings](../../manuscripts/revised/catalogues/rank8.json). The 35 models above multiplicity three lie outside this census. The unrestricted classification remains open for simple commutative rings whose dimension has even field norm and degree four or eight. Complete human verification is pending.
+The [joint paper](../../manuscripts/revised/rank8.pdf) classifies [133 distinct rings](../../manuscripts/revised/catalogues/rank8.json), with 37 above the census limit. Complete human verification is pending.
 
 | Paper row | Earlier label or Atlas profile | Construction |
 |---:|---|---|
-| 94 | A1 · [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) | [Quaternion ring by a unitary associator](../../manuscripts/revised/rank8.pdf#page=1243) |
-| 96 | [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) | [Fibonacci Hecke dual H₄](../../manuscripts/revised/rank8.pdf#page=196) |
-| 125 | A2 | [Unitary graph construction for ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1256) |
-| 128 | A3 | [Morita dual of ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1261) |
-| 131 | A4 | [Near-group category C₇ + 42](../../manuscripts/revised/rank8.pdf#page=1278) |
+| 94 | A1 · [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) | [Quaternion ring by a unitary associator](../../manuscripts/revised/rank8.pdf#page=1308) |
+| 96 | [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) | [Fibonacci Hecke dual H₄](../../manuscripts/revised/rank8.pdf#page=214) |
+| 98 | [Rank8-D10P](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-D10P) | [Liu’s fixed point planar algebra and the symmetric square](../../manuscripts/revised/rank8.pdf#page=418) |
+| 126 | A2 | [Unitary graph construction for ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1322) |
+| 128 | [Rank8-Q17](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-Q17) | [Bimodules over 1 + U₇, with the same center as Nos. 123 and 127](../../manuscripts/revised/rank8.pdf#page=1016) |
+| 130 | A3 | [Morita dual of ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1327) |
+| 133 | A4 | [Near-group category C₇ + 42](../../manuscripts/revised/rank8.pdf#page=1346) |
 
 The [verification package](../../manuscripts/revised/verification/rank8/README.md) accompanies the census-free proofs. A separate comparison gives the [96 Atlas basis maps](../../manuscripts/revised/catalogues/rank8-atlas.json). Run `python3 manuscripts/revised/catalogues/compare_rank8.py` from the repository root to check all 49,152 structure constants against the earlier profiles. The [model guide](../../site/dist/data/rank8_models.json) keeps the original supplementary identifiers and gives the current manuscript row in the `number` field.
 

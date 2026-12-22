@@ -197,10 +197,11 @@ def apply(site=HERE):
     series = read_series(site.parent)
     if series:
         apply_revised(site, series)
-        return 2 if "8" in series else 3
+        return 1 if "8" in series else 3
     return 3 if rank6_active else 6
 
 
 if __name__ == "__main__":
     count = apply()
-    print(f"Current Atlas presentation consolidated: {count} open cases, current manuscripts and scoped proof routes.")
+    what = "open case" if count == 1 else "open cases"
+    print(f"Current Atlas presentation consolidated: {count} {what}, current manuscripts and scoped proof routes.")

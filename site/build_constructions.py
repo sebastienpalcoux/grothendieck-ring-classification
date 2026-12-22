@@ -14,7 +14,7 @@ DIST = ROOT / "site/dist"
 DATA = DIST / "data"
 OUTPUT = DIST / "constructions.html"
 PAPERS = {2: "2611.00641v2", 3: "2611.00642v2", 4: "2611.00645v3",
-          5: "2611.00986v3", 6: "2611.01078v3", 7: "2612.01766v1", 8: "2612.04377v2"}
+          5: "2611.00986v3", 6: "2611.01078v3", 7: "2612.01766v1", 8: "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf"}
 GITHUB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/"
 esc = html.escape
 
@@ -147,7 +147,7 @@ def render():
                                            subtitle=esc(level["subtitle"]), guide=GUIDE if number == 4 else "",
                                            rows=body))
     ranks = "".join(f'<option value="{r}">{r}</option>' for r in sorted({e["rank"] for e in entries}))
-    papers = "".join(link("https://hexagonmath.org/" + slug, f"Rank {r}") for r, slug in PAPERS.items())
+    papers = "".join(link(slug if slug.startswith("https://") else "https://hexagonmath.org/" + slug, f"Rank {r}") for r, slug in PAPERS.items())
     return PAGE.substitute(
         new_count=sum(not e.get("earlier") for e in entries),
         count=len(entries), menu="".join(menu), sections="\n".join(sections), papers=papers,
@@ -190,7 +190,7 @@ GUIDE = '''
                     <div><dt>EH₃</dt><dd>≈ 2.6511</dd></div>
                     <div><dt>EH₄</dt><dd>≈ 6.3022</dd></div>
                   </dl>
-                  <a href="https://hexagonmath.org/pdf/2612.04377v2#page=524">Rank 8 · Thm. 77.1 ↗</a>
+                  <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=556">Rank 8 · Thm. 77.1 ↗</a>
                 </details>
               </aside>'''
 
@@ -234,7 +234,7 @@ PAGE = Template('''<!doctype html>
           <p class="kicker">Grothendieck ring classification <span>·</span> $new_count new entries</p>
           <h1 id="page-title">New <em>fusion categories</em></h1>
           <p class="abstract">$meaning</p>
-          <nav class="papers" aria-label="Classification manuscripts on Hexagon"><span>Hexagon series</span>$papers</nav>
+          <nav class="papers" aria-label="Classification manuscripts"><span>Papers by rank</span>$papers</nav>
         </div>
         <svg viewBox="0 0 356 222" class="pentagon" role="img" aria-labelledby="pentagon-title pentagon-desc" xmlns="http://www.w3.org/2000/svg">
           <title id="pentagon-title">The pentagon identity</title>
@@ -286,9 +286,9 @@ PAGE = Template('''<!doctype html>
         <div class="reading-tools">
           <details class="scope" id="meaning-of-new"><summary>What does “new” mean here?</summary>
             <p>$coverage</p>
-            <p>For example, two rank-eight constructions already appear in the literature. <a href="https://arxiv.org/pdf/1909.09843#page=28">Bruillard et al.</a> describe the quotient of two PSU(2)₆ factors (no. 64). <a href="https://orca.cardiff.ac.uk/id/eprint/58819/8/Pugh%20spectral_measures_G2-CMP_submitted.pdf#page=23">Evans and Pugh</a> give the full induced system for the conformal embedding (G₂)₃ ⊂ (E₆)₁ (no. 87). Both remain in the full Atlas.</p>
+            <p>Three rank-eight examples illustrate how we identify earlier constructions. <a href="https://arxiv.org/pdf/1909.09843#page=28">Bruillard et al.</a> describe the quotient of two PSU(2)₆ factors (no. 64). <a href="https://orca.cardiff.ac.uk/id/eprint/58819/8/Pugh%20spectral_measures_G2-CMP_submitted.pdf#page=23">Evans and Pugh</a> give the full induced system for the conformal embedding (G₂)₃ ⊂ (E₆)₁ (no. 87). For <a href="./index.html?ring=Rank8-D10P">no. 98</a>, <a href="https://arxiv.org/pdf/1507.06030v3#page=50">Liu’s fixed point construction</a> gives a unitary model. <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=418">Theorem 59.17</a> determines its duality and gives a second construction starting from <a href="https://arxiv.org/pdf/1608.04119#page=9">Xu’s rank-ten fusion rules</a>. All three appear in the full Atlas.</p>
             <p>The rank counts the simple objects. The number μ is the largest fusion coefficient, and FPdim is the Frobenius–Perron dimension of the category. Here φ = (1 + √5)/2. The ring properties refer to the Grothendieck ring.</p>
-            <p>The rank-eight numbers follow Table 1 of <a href="https://hexagonmath.org/2612.04377v2">version 2</a>. The series is complete through rank seven. Rank eight remains open in some simple cases. Examples in ranks nine and twelve come from the bounded Atlas census.</p>
+            <p>The series classifies the rings through rank eight. The numbers for rank eight follow <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=6">Table 1 of the joint paper by Sébastien Palcoux and Kai Wang</a>. Examples in ranks nine and twelve come from the bounded Atlas census.</p>
           </details>
           <button id="compact" type="button" aria-pressed="false" hidden>Compact view</button>
         </div>
@@ -299,7 +299,7 @@ $sections
         <section class="reading" id="references" aria-labelledby="sources">
           <p class="kicker">Further reading</p><h2 id="sources">Connections between the papers</h2>
           <p><strong>Fibonacci–Hecke duals.</strong> Starting with <a href="https://arxiv.org/abs/2610.41811">He and Liu’s positive category of type A₃</a>, <a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He, Liu and Palcoux</a> find seven tensor equivalence classes in its Morita class. Modules of ranks 2, 4, 8 and 10 give the four duals of ranks seven and eight in <a href="?q=Hecke#catalogue">this catalogue</a>. The other members have ranks 12, 12 and 24.</p>
-          <p><strong>Near-group categories.</strong> In Cₙ + m the invertible simples form Cₙ and the remaining simple X satisfies X² = ∑<sub>g ∈ Cₙ</sub> g + mX. <a href="https://hexagonmath.org/2612.04273v1">Peter Yau</a> obtained the list of possible multiplicities for C₇. The rank-eight paper constructs the cases <a href="#Rank8-123">m = 14</a> and <a href="#Rank8-C7m42">m = 42</a>.</p>
+          <p><strong>Near-group categories.</strong> In Cₙ + m the invertible simples form Cₙ and the remaining simple X satisfies X² = ∑<sub>g ∈ Cₙ</sub> g + mX. <a href="https://hexagonmath.org/pdf/2612.04273v1">Peter Zhang</a> obtained the list of possible multiplicities for C₇. The rank-eight paper constructs the cases <a href="#Rank8-123">m = 14</a> and <a href="#Rank8-C7m42">m = 42</a>.</p>
           <p><strong>Graded categories.</strong> <a href="https://hexagonmath.org/2612.03751v1">Kai Wang</a> classifies all 54 rank-eight rings with a nontrivial faithful grading. The October Atlas already recorded four of the examples featured here, nos. <a href="#R8_2_575">51</a>, <a href="#R8_2_239">52</a>, <a href="#R8_2_37">62</a> and <a href="#R8_3_715">83</a>. Each entry links to both treatments.</p>
           <a href="#construction-main" class="top-link">Back to the top ↑</a>
         </section>

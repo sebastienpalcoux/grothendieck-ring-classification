@@ -1,6 +1,6 @@
 # Current research frontier
 
-**Rank eight · [Hexagon v2](https://hexagonmath.org/2612.04377v2) · 20 December 2026.** The [revised paper](../manuscripts/revised/rank8.pdf) realizes all four candidates of the [first Hexagon submission](https://hexagonmath.org/2612.04377v1), bringing the list to 131 rings. Only simple commutative rings of even field norm in degrees four and eight remain to be classified. **R9_2_137 is the only open case in the released census ranges.** [Open census tensor](../site/dist/downloads/census-open-cases.py)
+**Rank eight · 23 December 2026.** The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 133 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2173) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Open census tensor](../site/dist/downloads/census-open-cases.py)
 
 > **Primarily AI-generated research. Complete human verification is pending.** Exact checks establish only their stated computational scope.
 
@@ -56,12 +56,23 @@ Necessary-condition witnesses and candidate algebras are not counted as categori
 
 ## Beyond the rank-eight census
 
-The [catalogue](../manuscripts/revised/catalogues/rank8.json) includes 35 rings above multiplicity three. The former A2, A3 and A4 are now [No. 125 at multiplicity 15](../manuscripts/revised/verification/rank8/checks/a2.py), [No. 128 at multiplicity 21](../manuscripts/revised/verification/rank8/checks/a3.py) and [No. 131 at multiplicity 42](../manuscripts/revised/verification/rank8/checks/a4.py). No. 128 is a Morita dual of No. 125. No. 131 is the near-group ring C₇ + 42.
+The [catalogue](../manuscripts/revised/catalogues/rank8.json) includes 37 rings above multiplicity three. The former A2, A3 and A4 are now [No. 126 at multiplicity 15](../manuscripts/revised/verification/rank8/checks/a2.py), [No. 130 at multiplicity 21](../manuscripts/revised/verification/rank8/checks/a3.py) and [No. 133 at multiplicity 42](../manuscripts/revised/verification/rank8/checks/a4.py). No. 130 is a Morita dual of No. 126. No. 133 is the near-group ring C₇ + 42.
 
-The paper classifies all 114 rings with a proper nontrivial fusion subcategory, including the 103 with a nonidentity invertible object. It also classifies all 34 noncommutative rings and all 60 rings of quadratic dimension field. Among the nine simple commutative quadratic rings, Nos. 75 and 76 have norm 2025 and No. 77 has norm 2597. The remaining six have even norm. Corollaries 228.2 and 275.2 give the complete list. [Table 2](../manuscripts/revised/verification/rank8/pending.tex) records what remains for exhaustiveness. There is no individual unresolved rank-eight candidate.
+The 133 rings include 115 with a proper nontrivial fusion subcategory, 104 with a nonidentity invertible object and 35 noncommutative rings. Of the 62 rings with quadratic dimension field, nine are simple and commutative. Nos. 75–77 have odd field norm. Nos. 102, 120–123 and 127 have even field norm.
 
-| Dimension field degree | Remaining possibility |
-|---:|---|
-| 4 | Without a positive conjugate both character orders must be commutative, and the middle conductor is at most 4,095. |
-| 4 | With a positive conjugate the global Frobenius–Perron dimension exceeds $10^{200}$. The complementary formal codegrees comprise two rational lengths and one pair of distinct quadratic conjugates. |
-| 8 | A positive conjugate is forced. At most thirteen fields remain and the maximum fusion multiplicity exceeds $2^{507}$. |
+| Degree of the dimension field | Number of rings |
+|---:|---:|
+| 1 | 46 |
+| 2 | 62 |
+| 3 | 6 |
+| 4 | 16 |
+| 5 | 0 |
+| 6 | 2 |
+| 7 | 0 |
+| 8 | 1 |
+
+No. 98 has dimension 100 + 40√5 and maximum multiplicity four. [Theorem 59.17](../manuscripts/revised/rank8.pdf#page=418) identifies its ring in the unitary even part of [Liu’s fixed point planar algebra at N = 4](https://arxiv.org/pdf/1507.06030v3#page=50). A second construction starts with the [rank-ten rules of Xu](https://arxiv.org/pdf/1608.04119#page=9).
+
+No. 128 is a noncommutative ring of maximum multiplicity 17. [Theorem 209.4](../manuscripts/revised/rank8.pdf#page=1016) realizes it by bimodules over 1 + U₇. It shares its [rank-26 center](../manuscripts/revised/rank8.pdf#page=1020) with Nos. 123 and 127. The [algebra calculation](../manuscripts/revised/verification/rank8/checks/q17.gp) and the [three induction tables](../manuscripts/revised/verification/rank8/rank26.json) give the details. The [correction to v2](../manuscripts/revised/rank8.pdf#page=596) explains why the matrix label must be counted twice.
+
+[Table 2](../manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](../manuscripts/revised/rank8.pdf#page=2173) shows that No. 48 is the unique ring with dimension field of degree eight.

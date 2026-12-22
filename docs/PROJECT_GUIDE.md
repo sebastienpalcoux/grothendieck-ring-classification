@@ -1,12 +1,12 @@
 # Project guide
 
-**Rank eight · [Hexagon v2](https://hexagonmath.org/2612.04377v2) · 20 December 2026.** The [revised paper](../manuscripts/revised/rank8.pdf) realizes all four candidates of the [first Hexagon submission](https://hexagonmath.org/2612.04377v1), bringing the list to 131 rings. Only simple commutative rings of even field norm in degrees four and eight remain to be classified. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
+**Rank eight · 23 December 2026.** The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 133 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2173) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
 
 > **Primarily AI-generated research. Complete human verification is pending.** Exact checks establish only their stated computational scope.
 
 ## Read the project
 
-- [Ranks 2–7 in the revised series](../manuscripts/revised/README.md) gives unrestricted classifications without an initial pivotality assumption.
+- [The revised series for ranks 2–8](../manuscripts/revised/README.md) gives unrestricted classifications without an initial pivotality assumption.
 - [Merged rank-six book](../manuscripts/rank6.pdf), [single TeX source](../manuscripts/rank6.tex) and [verification package](../supplements/rank6/merged/README.md) provide the current rank-six result.
 - [Rank-five paper](../manuscripts/rank5.pdf), [reading guide](../manuscripts/rank5/README.md) and [exact replay](../supplements/rank5/sharp/README.md) provide the current rank-five route.
 - [Public Atlas](https://sebastienpalcoux.github.io/grothendieck-ring-classification/) presents the current classification and case records.
@@ -15,9 +15,9 @@
 - [Current research frontier](RESEARCH_STATUS.md) states exactly what remains open.
 - [Verification](VERIFY.md) provides reproducible commands and their limits.
 
-## Rank-eight revision (20 December 2026)
+## Rank eight
 
-The [construction table](../manuscripts/revised/verification/rank8/models.tex) lists 97 commutative and 34 noncommutative rings. It includes all 114 nonsimple rings and all 60 rings of quadratic dimension field. These two classes overlap. The proof establishes finiteness without a multiplicity bound or a rank-eight census. The [remaining cases](../manuscripts/revised/verification/rank8/pending.tex) concern exhaustiveness in degrees four and eight.
+The [construction table](../manuscripts/revised/verification/rank8/models.tex) contains 98 commutative and 35 noncommutative rings. Of the 133 rings, 115 have a nontrivial proper fusion subcategory. Of the 62 rings with quadratic dimension field, nine are simple and commutative. Nos. 75–77 have odd field norm. Nos. 102, 120–123 and 127 have even field norm. The classification uses no census data. [Table 2](../manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](../manuscripts/revised/rank8.pdf#page=2173) shows that No. 48 is the unique ring with dimension field of degree eight.
 
 The [independent profile comparison](../manuscripts/revised/catalogues/compare_rank8.py) identifies all 96 earlier Atlas profiles with realized rings. R8_3_928 is the quaternion ring, No. 94, and R8_3_1154 is the Hecke dual H₄, No. 96. The unchanged census contains 4,500 inputs through multiplicity three, with 4,404 exclusions. The realized counts at exact multiplicities one, two and three are 48, 29 and 19.
 
@@ -90,7 +90,7 @@ A model must be categorically constructed and matched to the full tensor by an e
 
 The 1,434,042 classes in the bounded census comprise 1,433,508 exclusions,
 531 unitary models, one other realized ring, one pseudo-unitary model with
-unitarity unproved, and one unresolved case. Models outside the census include two more at rank six, five at rank seven and 35 at rank eight.
+unitarity unproved, and one unresolved case. Models outside the census include two more at rank six, five at rank seven and 37 at rank eight.
 
 ## Construction catalogue
 

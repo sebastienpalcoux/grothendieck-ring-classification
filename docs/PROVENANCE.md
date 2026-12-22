@@ -1,7 +1,7 @@
 # Provenance and boundaries
 
 <!-- current-frontier -->
-**Rank eight · [Hexagon v2](https://hexagonmath.org/2612.04377v2) · 20 December 2026.** The [revised paper](../manuscripts/revised/rank8.pdf) realizes all four candidates of the [first Hexagon submission](https://hexagonmath.org/2612.04377v1), bringing the list to 131 rings. Only simple commutative rings of even field norm in degrees four and eight remain to be classified. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
+**Rank eight · 23 December 2026.** The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 133 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2173) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
 <!-- /current-frontier -->
 
 Of the 3,527 rank-eight rings of exact multiplicity three, 3,508 have general exclusions and 19 have unitary models. The [rank-six paper](../manuscripts/revised/rank6.pdf) supplies the Morita partner R8_3_941. The [rank-eight paper](../manuscripts/revised/rank8.pdf) supplies the quaternion ring for R8_3_928 (No. 94, formerly A1) and the Hecke dual H₄ for R8_3_1154 (No. 96, formerly No. 95). R8_3_436 retains its independent general exclusion. The [96 basis maps](../manuscripts/revised/catalogues/rank8-atlas.json) compare the constructions with the earlier Atlas profiles. The underlying census is unchanged.
@@ -29,7 +29,7 @@ certificate. Classification decisions are separate from census completeness.
 | 5 | Through 20 (historical census) | Unrestricted: 17 based rings, each with a unitary realization; sphericality and Galois pseudo-unitarity. Sharp bounds μ ≤ 4 and FPdim ≤ 48 + 24√3. |
 | 6 | Through 9 (historical census) | Unrestricted: exactly 61 realized based rings and sphericality for every complex rank-six fusion category. The census contains 59 models; two further models have multiplicities 16 and 40. |
 | 7 | Through 5 | All 10,006 supplied rings are decided, with 9,978 general exclusions and 28 unitary models. |
-| 8 | Through 3 | 4,404 exclusions and 96 unitary models. The paper also gives 35 models beyond multiplicity three. |
+| 8 | Through 3 | 4,404 exclusions and 96 unitary models. The paper also gives 37 models beyond multiplicity three. |
 
 The current [rank-five paper](../manuscripts/rank5.pdf) and
 [sharp replay](../supplements/rank5/sharp/README.md) use eighteen structural
@@ -60,7 +60,7 @@ enumeration or exclusion receipts. Hexagon 2611.01078 remains unchanged.
 Across the unchanged 1,434,042-class bounded census, the current accepted
 partition is 1,433,508 exclusions, 531 unitary models, one other realized
 ring, one pseudo-unitary model with unitarity unproved, and one unresolved
-case. Models outside the census include two more at rank six, five at rank seven and 35 at rank eight.
+case. Models outside the census include two more at rank six, five at rank seven and 37 at rank eight.
 
 The [revised edition inventory](../data/manuscript_editions/revised-series/receipt.json) binds the new papers and presentation files. The [earlier document manifest](../data/current_document_revision.json) binds
 the manuscript sources, PDFs and web copies. The

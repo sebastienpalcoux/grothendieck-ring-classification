@@ -4,7 +4,7 @@ The [revised series through rank eight](../revised/README.md) lists the PDFs, st
 
 ## Rank-eight revision
 
-[Hexagon 2612.04377v1](https://hexagonmath.org/2612.04377v1) records the first submission. [Hexagon 2612.04377v2](https://hexagonmath.org/2612.04377v2), published on 20 December 2026, gives 131 realized rings, including all four candidates from that submission. The [revised manuscript](../revised/rank8.pdf) runs to 1,312 pages. The [source ZIP](../revised/hexagon/rank8-source.zip) contains only the manuscript, with the bibliography embedded. Compile `main.tex` with `part-two.tex` in the same folder. The [catalogue](../revised/catalogues/rank8.json), [data and exact checks](../revised/verification/rank8/README.md) are hosted separately on GitHub.
+[Hexagon 2612.04377v1](https://hexagonmath.org/2612.04377v1) records the first submission. [Hexagon 2612.04377v2](https://hexagonmath.org/2612.04377v2), published on 20 December 2026, gives 131 realized rings, including all four candidates from that submission. The [GitHub revision](../revised/rank8.pdf) by Sébastien Palcoux and Kai Wang adds Nos. 98 and 128 and gives a proof of completeness for all 133 rings in 2,224 pages. Review is ongoing. The [source ZIP](../revised/hexagon/rank8-source.zip) contains only the manuscript, with the bibliography embedded. Compile `main.tex` with `part-two.tex` in the same folder. The [catalogue](../revised/catalogues/rank8.json), [data and exact checks](../revised/verification/rank8/README.md) are hosted separately on GitHub.
 
 ## Earlier submission packages
 

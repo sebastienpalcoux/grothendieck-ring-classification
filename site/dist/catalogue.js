@@ -2,7 +2,7 @@
 // One catalogue for every rank; source-bound research payloads remain intact.
 globalThis.RingCatalogue = (() => {
   const sources = ["rank9_rank10_m1.json", "rank11_m1.json", "rank9_m2.json", "rank12_m1.json"];
-  const dataVersion = "104e1f554fd10244c05c";
+  const dataVersion = "fa93daa7835f3c55713a";
   let pending;
   async function fetchJSON(name) {
     const response = await fetch(`./data/${name}?v=${dataVersion}`);
@@ -85,7 +85,7 @@ globalThis.RingCatalogue = (() => {
     Object.assign(m3, {realized_unitary:19, unresolved_general:0, classification_coverage:"complete_classification"});
     Object.assign(band(state.data.grothendieck_rows), {rings:19, is_lower_bound:false});
     Object.assign(scope, {through:3, kind:"complete", positive:96, unresolved:0,
-      note:"The paper gives 35 further models above multiplicity three, bringing the total to at least 131. The unrestricted classification remains open."});
+      note:"The unrestricted classification adds 37 models above multiplicity three for a total of 133."});
     state.data.remaining_ids = eight.remaining_ids;
     state.data.rank8_m3_update = {rank:8, multiplicity:3, rings:3527, excluded:3508, realized:19,
       unitarily_realized:19, unresolved:0, remaining_ids:[], edition:eight.edition};

@@ -531,10 +531,24 @@
     if (packaged) node.append(lazyDetails("Reading packaged sources and verifying checksums", () => restorationNote(packaged)));
     return node;
   }
+  function rankPaper(ring) {
+    if (ring.rank === 9 && ring.multiplicity === 2) return "./papers/rank9-m2.pdf";
+    if (ring.rank === 9 || ring.rank === 10) return "./papers/rank9-rank10-m1.pdf";
+    return `./papers/rank${ring.rank}.pdf`;
+  }
   function renderSources(ring) {
     const node = section("sources", "Sources & provenance", "05 / COMPLETE RECORDED EVIDENCE");
     const actions = el("div", "case-source-actions");
-    actions.append(link(ring.report_url ? (ring.report_label || "Research manuscript") + " ↗" : `Rank-${ring.rank} manuscript ↗`, ring.report_url || `./papers/rank${ring.rank}.pdf`), recordDownload(ring));
+    if (ring.rank === 8) {
+      actions.append(link("Rank-eight classification ↗", "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf"));
+      if (ring.status !== "excluded" && ring.status !== "unresolved")
+        actions.append(link("Maps to the rank-eight catalogue ↗", "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/catalogues/rank8-atlas.json"));
+      if (ring.report_url) actions.append(link((ring.report_label || "Construction") + " ↗", ring.report_url));
+      else actions.append(link("Earlier rank-eight census paper ↗", "./papers/rank8.pdf"));
+      actions.append(recordDownload(ring));
+    } else {
+      actions.append(link(ring.report_url ? (ring.report_label || "Research manuscript") + " ↗" : `Rank-${ring.rank} manuscript ↗`, ring.report_url || rankPaper(ring)), recordDownload(ring));
+    }
     node.append(actions);
     if (ring.source) node.append(lazyDetails("Census source, basis and tensor provenance", () => structured(ring.source)));
     const other = Object.fromEntries(Object.entries(ring).filter(([key]) => !["id", "rank", "multiplicity", "status", "fusion_tensor", "tensor", "tensor_sha256", "basis", "unit_index", "source", "invariants", "research", "evidence", "download_url", "categorification_scope"].includes(key)));
@@ -617,10 +631,11 @@
     const classificationURL = `https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/${snapshot.classification_commit}/${snapshot.classification_summary}`;
     if (ring.rank === 8) {
       const latest = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/";
-      classification.append(link("Rank-eight basis maps ↗", latest + "catalogues/rank8-atlas.json"),
-        document.createTextNode(" · "), link("Rank-eight paper ↗", latest + "rank8.pdf"),
+      if (ring.profile && ring.status !== "excluded" && ring.status !== "unresolved")
+        classification.append(link("Rank-eight basis maps ↗", latest + "catalogues/rank8-atlas.json"), document.createTextNode(" · "));
+      classification.append(link("Rank-eight paper ↗", latest + "rank8.pdf"),
         document.createTextNode(" · "), link("Earlier classification table ↗", classificationURL));
-    } else classification.append(link("Published classification table ↗", classificationURL), document.createTextNode(" · "), link(`Rank-${ring.rank} manuscript ↗`, `./papers/rank${ring.rank}.pdf`));
+    } else classification.append(link("Published classification table ↗", classificationURL), document.createTextNode(" · "), link(`Rank-${ring.rank} manuscript ↗`, rankPaper(ring)));
     root.append(classification);
     const props = section("properties", "Exact ring properties", "02 / SOURCE TENSOR");
     props.append(el("p", "case-prose", "These properties are calculated from the census tensor with exact integer arithmetic. They do not depend on categorifiability."));

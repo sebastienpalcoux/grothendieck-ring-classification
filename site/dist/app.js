@@ -104,18 +104,23 @@ function addRankSevenModels(records) {
 function addRankEightModels(edition) {
   const added=edition.records.filter(r=>r.outside_census);
   const records=[...state.models.filter(r=>r.rank===8),...added];
-  if (records.length!==131 || added.length!==35 || new Set(records.map(r=>r.id)).size!==131 ||
+  if (records.length!==133 || added.length!==37 || new Set(records.map(r=>r.id)).size!==133 ||
       added.some(r=>r.rank!==8 || r.multiplicity<4 || !r.outside_census))
     throw new Error("Rank-eight manuscript models do not match the census snapshot");
-  for (const [key,rings] of Object.entries(edition.realized_by_multiplicity)) {
-    const multiplicity=Number(key);
+  const counts=edition.realized_by_multiplicity;
+  const maximum=Math.max(...Object.keys(counts).map(Number));
+  if (maximum!==42 || counts["4"]!==6 || counts["17"]!==1 || counts["42"]!==1)
+    throw new Error("Rank-eight sharp multiplicity data disagree");
+  for (let multiplicity=1; multiplicity<=maximum; multiplicity++) {
+    const rings=counts[multiplicity] ?? 0;
     if (records.filter(r=>r.multiplicity===multiplicity).length!==rings)
       throw new Error("Rank-eight realization count mismatch");
     if (multiplicity>3) state.data.grothendieck_rows.push({
-      rank:8,multiplicity,rings,outside_census:true,is_lower_bound:true,
+      rank:8,multiplicity,rings,outside_census:true,is_lower_bound:false,
       source:`${state.data.classification_repository}/blob/main/manuscripts/revised/rank8.pdf`
     });
   }
+  state.rankEightTotal=records.length;
   state.models=[...state.models,...added].sort((a,b)=>a.rank-b.rank ||
     a.multiplicity-b.multiplicity || a.id.localeCompare(b.id,"en",{numeric:true}));
 }
@@ -273,7 +278,7 @@ function renderTable() {
   renderTableWindow();
   const records=sourceRows.filter((r)=>r.multiplicity<=limit && visibleRanks.includes(r.rank)).length;
   $("#table-scroll").setAttribute("aria-label",state.mode==="grothendieck"?"Grothendieck ring count table":"Fusion ring count table");
-  $("#table-footer").firstElementChild.textContent = `${fmt.format(records)} recorded cells · zero-only rows omitted · exact multiplicity m · — = ${state.mode==="grothendieck"?"no realized model":"no census record"}`;
+  $("#table-footer").firstElementChild.textContent = `${fmt.format(records)} recorded cells · zero-only rows omitted · exact multiplicity m · — = ${state.mode==="grothendieck"?"no count reported":"no census record"}`;
 }
 function appendDetailRow(container,label,value) {
   const tone=label==="Excluded"?"excluded":label==="Unresolved"?"open":label==="Realized"?"realized":"";
@@ -366,15 +371,15 @@ function renderDetail() {
       if (status.realized_spherical_nonpseudounitary)
         appendDetailRow(panel,"Spherical, not pseudo-unitary",fmt.format(status.realized_spherical_nonpseudounitary));
     } else appendDetailRow(panel,"Unassessed",fmt.format(status.unassessed));
-  } else if (scope?.kind==="unrestricted" || (row.rank===7 && outsideCensus)) appendDetailRow(panel,"Classification","Unrestricted rank");
-  else if (outsideCensus && row.rank===8) appendDetailRow(panel,"Classification","Lower bound");
+  } else if (scope?.kind==="unrestricted" || ([7,8].includes(row.rank) && outsideCensus)) appendDetailRow(panel,"Classification","Unrestricted rank");
+
   else if (scope?.kind==="provisional") appendDetailRow(panel,"Classification","Revision in progress");
   else appendDetailRow(panel,"Classification","Categorification not assessed");
   if (row.tensor_download) appendDetailLink(panel,"Data",row.tensor_download,"Download census tensors (.gz) ↓");
   if (outsideCensus && row.rank===6 && state.data.rank6_edition?.source_url)
     appendDetailLink(panel,"Source",state.data.rank6_edition.source_url,"Unrestricted rank-six classification ↗");
   else if (outsideCensus && row.rank===8)
-    appendDetailLink(panel,"Source",row.source,"Rank-eight paper · Table 1 ↗");
+    appendDetailLink(panel,"Source",row.source,"Unrestricted rank-8 classification · Table 1 ↗");
   else if (outsideCensus && row.rank===7)
     appendDetailLink(panel,"Source",row.source,"Unrestricted rank-7 classification ↗");
   else if (typeof row.source==="string" && /^https?:\/\//.test(row.source))
@@ -393,9 +398,7 @@ function renderDetail() {
   else if (status?.classification_coverage==="complete_classification")
     note="Each ring in this band is realized or excluded by the stated criteria.";
   if (!assessed) note="Categorification has not been assessed for this census band. No model or exclusion count is asserted.";
-  if (outsideCensus && row.rank===8)
-    note="Table 1 gives these models beyond multiplicity three. The unrestricted rank-eight classification is still open.";
-  else if (outsideCensus)
+  if (outsideCensus)
     note=`The unrestricted rank-${row.rank} classification gives this realized count. This band lies outside the published census, which indexes fusion rings through multiplicity ${scope.analyzed_through}.`;
   panel.append(element("p","detail-note",note));
   if (realized) renderTrend(panel,row);
@@ -418,20 +421,20 @@ function renderScope() {
   grid.replaceChildren();
   for (const record of state.data.scope) {
     const card=element("article","scope-card");
-    const completeRankSeven=record.rank===7 && state.rankSevenTotal;
-    const unrestricted=completeRankSeven || record.kind==="unrestricted" || record.through===null;
+    const classifiedTotal=record.rank===7 ? state.rankSevenTotal : record.rank===8 ? state.rankEightTotal : null;
+    const unrestricted=classifiedTotal || record.kind==="unrestricted" || record.through===null;
     card.append(element("div","scope-index",`RANK ${record.rank} / COMPLEX`));
     card.append(element("div","scope-rank",`r = ${record.rank}`));
     card.append(element("div","scope-limit",unrestricted?"ALL MULTIPLICITIES":record.through>0?`COMPLETE THROUGH m ≤ ${record.through}`:"NO COMPLETE INITIAL BAND"));
     let summary;
     if (!unrestricted && record.rings!==null && record.positive!==null)
       summary=`${record.unresolved?"≥ ":""}${fmt.format(record.positive)} realized among ${fmt.format(record.rings)} analyzed fusion rings through m ≤ ${record.analyzed_through}. ${record.unresolved?`${fmt.format(record.unresolved)} unresolved.`:""}`;
-    else if (completeRankSeven) summary=`${fmt.format(state.rankSevenTotal)} realized Grothendieck rings. Unrestricted classification.`;
+    else if (classifiedTotal) summary=`${fmt.format(classifiedTotal)} realized Grothendieck rings. Unrestricted classification.`;
     else summary=`${fmt.format(record.positive)} realized Grothendieck rings. ${record.note||"Unrestricted classification."}`;
     const description=element("p","scope-description",summary);
     if (record.unresolved) linkUnresolvedText(description,`${fmt.format(record.unresolved)} unresolved`,{rank:record.rank,max_m:record.analyzed_through});
     card.append(description);
-    if (completeRankSeven)
+    if (classifiedTotal)
       card.append(element("p","scope-extra",`The ${fmt.format(record.rings)}-ring census through m ≤ ${record.analyzed_through} indexes ${record.positive} realized models.`));
     else if (unrestricted && record.rings!==null && record.analyzed_through!==null)
       card.append(element("p","scope-extra",`Historical census through m ≤ ${record.analyzed_through}: ${fmt.format(record.rings)} fusion rings. The unrestricted theorem has no imposed multiplicity cutoff.`));
@@ -505,7 +508,7 @@ function renderTheoreticalUpdate() {
 function renderPapers() {
   const release = state.data.rank6_release;
   if (release) {
-    const date = new Date((state.data.rank8_m3_update?.edition ? "2026-12-20" : state.data.publication_date || state.data.snapshot)+"T12:00:00Z");
+    const date = new Date((state.data.rank8_m3_update?.edition ? "2026-12-23" : state.data.publication_date || state.data.snapshot)+"T12:00:00Z");
     const dateOptions = {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"};
     $("#edition-date").textContent = date.toLocaleDateString("en-GB", {...dateOptions,month:"short"}).toUpperCase();
     $("#snapshot-date").textContent = `Research snapshot · ${date.toLocaleDateString("en-GB", dateOptions)}`;
@@ -679,7 +682,7 @@ function renderCatalogue() {
     ? `${records.length} realized rings ${state.rank==="all"?"across the analyzed ranks":`at rank ${state.rank}`}`
     : chosen?`Rank ${chosen.rank} · exact multiplicity ${chosen.multiplicity} · ${records.length} explicit model${records.length===1?"":"s"}`:"Choose a cell above";
   if (!records.length) {
-    grid.append(element("p","catalogue-empty",(query || state.propertyFilter?.size)?"No recorded model matches the selected filters.":"No realized Grothendieck rings in this band. The classification panel still records its excluded or unresolved fusion rings."));
+    grid.append(element("p","catalogue-empty",(query || state.propertyFilter?.size)?"No recorded model matches the selected filters.":"No model is listed for this band. See the classification panel for its scope."));
     return;
   }
   for (const ring of records) {
@@ -722,6 +725,11 @@ function matrixTable(headers,rows) {
     tbody.append(line);
   });
   table.append(tbody);wrap.append(table);return wrap;
+}
+function rankPaper(ring) {
+  if (ring.rank === 9 && ring.multiplicity === 2) return "./papers/rank9-m2.pdf";
+  if (ring.rank === 9 || ring.rank === 10) return "./papers/rank9-rank10-m1.pdf";
+  return `./papers/rank${ring.rank}.pdf`;
 }
 function renderRingProfile() {
   const ring=state.profile;
@@ -799,13 +807,21 @@ function renderRingProfile() {
     panel.append(profileFact("Existence",ring.existence));
     panel.append(element("p","profile-citation",ring.model_reference));
     if (ring.case_url) panel.append(link("Complete case record and research →",ring.case_url));
-    else if (ring.rank===8 && ring.paper_match)
+    else if (ring.rank===8 && !ring.outside_census)
       panel.append(link("Complete case record and research →",`./case.html?id=${encodeURIComponent(ring.id)}`));
     if (ring.rank===8 && ring.outside_census && ring.report_url)
       panel.append(link("Read the rank-eight construction ↗",ring.report_url));
     panel.append(link("Inspect this exact model record ↗",ring.source_url || `${state.data.classification_repository}/blob/${state.data.classification_commit || "main"}/${ring.source_file}`));
     if (ring.model_reference_url)
       panel.append(link("Open the model's cited source ↗",ring.model_reference_url));
+    if (ring.rank===8 && ring.outside_census) {
+      const seen=new Set([ring.model_reference_url,ring.report_url,ring.source_url]);
+      for (const item of ring.evidence||[]) {
+        if (!item.url || !item.label || seen.has(item.url)) continue;
+        panel.append(link(item.label+" ↗",item.url));
+        seen.add(item.url);
+      }
+    }
     for (const note of ring.construction_notes||[])
       panel.append(element("p","profile-note",note));
     if (ring.construction_proof_file) {
@@ -830,7 +846,17 @@ function renderRingProfile() {
       if (alternative.source_url) block.append(link("Open alternative source ↗",alternative.source_url));
       panel.append(block);
     }
-    panel.append(link(ring.report_url ? (ring.report_label || "Rank-nine/ten research report") + " ↗" : `Rank-${ring.rank} manuscript ↗`,ring.report_url || `./papers/rank${ring.rank}.pdf`));
+    if (ring.rank===8) {
+      if (!ring.report_url)
+        panel.append(link("Earlier rank-eight census paper ↗","./papers/rank8.pdf"));
+      else if (!ring.outside_census)
+        panel.append(link((ring.report_label || "Construction")+" ↗",ring.report_url));
+      panel.append(link("Rank-eight classification ↗","https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf"));
+      if (!ring.outside_census)
+        panel.append(link("Maps to the rank-eight catalogue ↗","https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/catalogues/rank8-atlas.json"));
+    } else {
+      panel.append(link(ring.report_url ? (ring.report_label || "Rank-nine/ten research report") + " ↗" : `Rank-${ring.rank} manuscript ↗`,ring.report_url || rankPaper(ring)));
+    }
   }
 }
 function openRing(ring) {
@@ -844,6 +870,10 @@ function openRing(ring) {
   const dialog=$("#ring-dialog");if (!dialog.open) dialog.showModal();
 }
 function initCatalogue() {
+  if (state.allModels) {
+    $("#catalogue-scope").setAttribute("aria-pressed","true");
+    $("#catalogue-scope").textContent="Show selected band";
+  }
   state.propertyFilter=RingProperties.mount($("#model-property-filters"), "model-property", () => {const url=new URL(location.href);state.propertyFilter.applyParams(url.searchParams);history.replaceState(null,"",url);renderCatalogue();});
   $("#catalogue-scope").addEventListener("click",()=>{
     state.allModels=!state.allModels;
@@ -966,11 +996,14 @@ async function start() {
     const linkedModel=requestedRing?state.models.find((r)=>r.id===requestedRing):null;
     const requestedRank=Number(params.get("rank"))||linkedModel?.rank||0;
     const requestedM=Number(params.get("m"))||linkedModel?.multiplicity||0;
-    state.selected=countRow(requestedRank,requestedM)
+    state.selected=countRow(requestedRank,requestedM || 1)
+      || countRow(requestedRank,1)
       || state.data.rows.find((r)=>r.rank===4 && r.multiplicity===1)
       || state.data.rows[0];
     if (requestedRank && ranges(state.data).ranks.includes(requestedRank))state.rank=requestedRank;
-    if (state.selected && requestedM>Number(state.range)) {state.range="all";$("#range-select").value="all"}
+    state.allModels=Boolean(requestedRank && !requestedM && state.rank===requestedRank);
+    const showHigher=state.allModels && visibleCountRows().some(row=>row.rank===requestedRank && row.multiplicity>Number(state.range));
+    if (showHigher || (state.selected && requestedM>Number(state.range))) {state.range="all";$("#range-select").value="all"}
     renderFilters();renderTable();renderDetail();renderScope();renderTheoreticalUpdate();renderPapers();initControls();initCatalogue();renderCatalogue();
     if (requestedRank && requestedM) {
       const index=state.virtual.bands.indexOf(requestedM);

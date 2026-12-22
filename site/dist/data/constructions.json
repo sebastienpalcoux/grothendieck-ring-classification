@@ -1,6 +1,6 @@
 {
   "schema": "fusion-category-constructions/v2",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "meaning": "The classification of Grothendieck rings leads to fusion categories for which we found no earlier explicit construction. Levels 1–3 describe how these examples arise, from solving the pentagon equations to applying familiar models. Level 4 asks whether the known Extended Haagerup categories fit into a larger family.",
   "coverage": "We looked for an explicit construction of the fusion category before its appearance in the classification project, including the Atlas and companion papers. The fusion rules, the ingredients or the general method may have been known earlier. An earlier realization may still come to light. We group categories with identical fusion rules in one entry. The four known examples in Level 4 are counted separately.",
   "levels": [
@@ -98,11 +98,11 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 321.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1243"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1308"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/a1.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/a1.py"
         }
       ],
       "related": [
@@ -114,7 +114,7 @@
       "level": 1,
       "rank": 8,
       "multiplicity": 4,
-      "row": 101,
+      "row": 102,
       "title": "The first even part 𝒮₁",
       "dimension": "560 + 392√2",
       "construction": "A biunitary connection at index 4 + √2 gives two rank-eight even parts. On this side the largest fusion coefficient is 4. The other side has the same global dimension and reaches 10.",
@@ -122,11 +122,11 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 217.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1001"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1047"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/silverpair.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/silverpair.py"
         }
       ],
       "related": [
@@ -140,7 +140,7 @@
       "level": 1,
       "rank": 8,
       "multiplicity": 10,
-      "row": 120,
+      "row": 121,
       "title": "The signed cup category 𝒮₄",
       "dimension": "560 + 392√2",
       "construction": "A sign in the cup and a half-turn on paths of length two give a fourth rank-eight model at this dimension. Its fusion rules distinguish it from both even parts and their bimodule example.",
@@ -148,11 +148,11 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 219.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1005"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1051"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/silverfourth.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/silverfourth.py"
         }
       ],
       "related": [
@@ -166,7 +166,7 @@
       "level": 1,
       "rank": 8,
       "multiplicity": 10,
-      "row": 121,
+      "row": 122,
       "title": "The second even part 𝒮₅",
       "dimension": "560 + 392√2",
       "construction": "Reading the connection of index 4 + √2 from the other side produces 𝒮₅. An algebra in this even part yields a third member of the Morita class, 𝒮₃.",
@@ -174,11 +174,11 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 217.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1001"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1047"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/silverpair.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/silverpair.py"
         }
       ],
       "related": [
@@ -192,7 +192,7 @@
       "level": 1,
       "rank": 8,
       "multiplicity": 15,
-      "row": 125,
+      "row": 126,
       "title": "A graph model for ℛ₁₅",
       "dimension": "2(2 + φ)(1 + x²),  x = φ⁶ + 3√2 φ³",
       "construction": "The construction starts with approximate intertwiners on a graph. Quantitative estimates turn them into a unitary category with commutative fusion rules and maximum multiplicity 15. Its Morita dual contains a Fibonacci object.",
@@ -200,11 +200,11 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 326.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1256"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1322"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/a2.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/a2.py"
         }
       ],
       "related": [
@@ -216,23 +216,24 @@
       "level": 1,
       "rank": 8,
       "multiplicity": 16,
-      "row": 126,
+      "row": 127,
       "title": "A connection at index 4 + √13",
       "dimension": "2340 + 648√13",
-      "construction": "A graph connection produces the rank-eight category 𝒬₁₆,ᴿ. Its opposite even part has rank twelve and provides the intermediate category for a second rank-eight model, 𝒬₁₀,ᴿ.",
+      "construction": "A graph connection produces the rank-eight category 𝒬₁₆,ᴿ. Its opposite even part has rank twelve. Two algebras there give the rank-eight Morita partners 𝒬₁₀,ᴿ and 𝒬₁₇,ᴺ.",
       "keywords": "Q16 Q16R discriminant thirteen graph subfactor rank eight",
       "links": [
         {
           "text": "Rank 8 · Thm. 208.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=968"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1009"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/q4.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/q4.py"
         }
       ],
       "related": [
-        "Rank8-121"
+        "Rank8-121",
+        "Rank8-Q17"
       ]
     },
     {
@@ -240,7 +241,7 @@
       "level": 1,
       "rank": 8,
       "multiplicity": 27,
-      "row": 130,
+      "row": 132,
       "title": "The graph model ℬ₂₇",
       "dimension": "≈ 4,635.1534",
       "construction": "A connection of index 8 cos²(π/7) on a graph with eight even and six odd vertices gives a simple rank-eight category. Its Drinfeld center has rank 42. The global dimension is the largest root of z³ − 4648z² + 59584z − 175616.",
@@ -248,11 +249,11 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 184.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=887"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=926"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/b27.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/b27.py"
         }
       ],
       "related": []
@@ -369,8 +370,8 @@
           "url": "https://hexagonmath.org/pdf/2611.01078v3#page=91"
         },
         {
-          "text": "Rank 8 · §51",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=316"
+          "text": "Rank 8 · Thm. 51.1",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=330"
         }
       ],
       "related": [
@@ -392,7 +393,7 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 26.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=196"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=214"
         },
         {
           "text": "He–Liu–Palcoux · Table 1",
@@ -410,7 +411,7 @@
       "level": 2,
       "rank": 8,
       "multiplicity": 10,
-      "row": 119,
+      "row": 120,
       "title": "The Morita dual 𝒮₃",
       "dimension": "560 + 392√2",
       "construction": "An explicit multiplication on 1 ⊕ X₆ in 𝒮₅ gives an algebra of dimension 8 + 5√2. Its bimodules yield a third rank-eight category Morita equivalent to both even parts at index 4 + √2.",
@@ -418,11 +419,11 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 218.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1003"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1049"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/silverthird.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/silverthird.py"
         }
       ],
       "related": [
@@ -436,7 +437,7 @@
       "level": 2,
       "rank": 8,
       "multiplicity": 10,
-      "row": 122,
+      "row": 123,
       "title": "The Morita partner 𝒬₁₀,ᴿ",
       "dimension": "2340 + 648√13",
       "construction": "Start with the rank-twelve even part at index 4 + √13. Solving for an algebra of dimension 12 + 3√13 gives a rank-eight dual of maximum multiplicity 10, in the Morita class of 𝒬₁₆,ᴿ.",
@@ -444,15 +445,16 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 209.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=972"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1013"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/q4.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/q4.py"
         }
       ],
       "related": [
-        "Rank8-124"
+        "Rank8-124",
+        "Rank8-Q17"
       ]
     },
     {
@@ -460,7 +462,7 @@
       "level": 2,
       "rank": 8,
       "multiplicity": 14,
-      "row": 124,
+      "row": 125,
       "title": "The near-group category C₇ + 14",
       "dimension": "112 + 28√14",
       "construction": "An exact solution of Izumi’s equations in Fourier coordinates realizes the first of the two higher multiplicities on C₇. Its unique noninvertible simple has dimension 7 + 2√14.",
@@ -468,11 +470,11 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 8.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=56"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=66"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/seven.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/seven.py"
         }
       ],
       "related": [
@@ -481,11 +483,40 @@
       ]
     },
     {
+      "id": "Rank8-Q17",
+      "level": 2,
+      "rank": 8,
+      "multiplicity": 17,
+      "row": 128,
+      "title": "The noncommutative Morita partner 𝒬₁₇,ᴺ",
+      "dimension": "2340 + 648√13",
+      "construction": "In the rank-twelve even part at index 4 + √13, four commuting matrices give an algebra on 1 ⊕ U₇. Its bimodules have a noncommutative Grothendieck ring. The second indicators distinguish it from the commutative partner of multiplicity ten.",
+      "keywords": "Q17 Q17N discriminant thirteen bimodule rank eight Q-system Morita induction",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 209.4",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1016"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/q17.gp"
+        },
+        {
+          "text": "Common center",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1020"
+        }
+      ],
+      "related": [
+        "Rank8-121",
+        "Rank8-124"
+      ]
+    },
+    {
       "id": "Rank8-125",
       "level": 2,
       "rank": 8,
       "multiplicity": 19,
-      "row": 127,
+      "row": 129,
       "title": "The Fibonacci–Hecke dual H₈",
       "dimension": "540 + 240√5",
       "construction": "Inducing a rank-two module from a parabolic subcategory of type A₂ gives an eight-simple module over the Hecke category of type A₃. Its dual also has rank eight, with just one invertible simple.",
@@ -493,7 +524,7 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 26.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=196"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=214"
         },
         {
           "text": "He–Liu–Palcoux · Table 1",
@@ -511,7 +542,7 @@
       "level": 2,
       "rank": 8,
       "multiplicity": 21,
-      "row": 128,
+      "row": 130,
       "title": "The Fibonacci object in ℛ",
       "dimension": "2(2 + φ)(1 + x²),  x = φ⁶ + 3√2 φ³",
       "construction": "An algebra on 1 ⊕ Y ⊕ Y* ⊕ Z ⊕ Z* in ℛ₁₅ produces a Morita dual with a Fibonacci object. The two rank-eight categories have maximum multiplicities 21 and 15 and a common center of rank 36.",
@@ -519,11 +550,11 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 328.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1261"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1327"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/a3.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/a3.py"
         }
       ],
       "related": [
@@ -535,7 +566,7 @@
       "level": 2,
       "rank": 8,
       "multiplicity": 42,
-      "row": 131,
+      "row": 133,
       "title": "The near-group category C₇ + 42",
       "dimension": "896 + 336√7",
       "construction": "Izumi’s coordinates give an approximate solution. A quantitative correction produces a unitary associator, completing the list of possible multiplicities over C₇. The noninvertible simple has dimension 21 + 8√7.",
@@ -543,11 +574,11 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 334.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1278"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=1346"
         },
         {
           "text": "Verification",
-          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/a4.py"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/verification/rank8/checks/a4.py"
         }
       ],
       "related": [
@@ -892,7 +923,7 @@
       "links": [
         {
           "text": "Rank 8 · Prop. 22.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=141"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=157"
         }
       ],
       "related": [
@@ -913,7 +944,7 @@
       "links": [
         {
           "text": "Rank 8 · Prop. 22.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=141"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=157"
         }
       ],
       "related": [
@@ -934,7 +965,7 @@
       "links": [
         {
           "text": "Rank 8 · §4.5",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=33"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=43"
         },
         {
           "text": "Atlas proof",
@@ -960,8 +991,8 @@
       "keywords": "S3 C7 C3 Morita Wang rank eight",
       "links": [
         {
-          "text": "Rank 8 · §3",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=27"
+          "text": "Rank 8 · §3.5",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=40"
         },
         {
           "text": "Wang · graded cases",
@@ -982,8 +1013,8 @@
       "keywords": "Wang 2D2 extension rank eight",
       "links": [
         {
-          "text": "Rank 8 · §5",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=34"
+          "text": "Rank 8 · Prop. 5.6",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=47"
         },
         {
           "text": "Atlas proof",
@@ -1012,7 +1043,7 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 28.3",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=204"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=226"
         }
       ],
       "related": []
@@ -1030,7 +1061,7 @@
       "links": [
         {
           "text": "Rank 8 · Prop. 6.9",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=49"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=57"
         },
         {
           "text": "Atlas proof",
@@ -1060,7 +1091,7 @@
       "links": [
         {
           "text": "Rank 8 · Prop. 21.5",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=133"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=148"
         },
         {
           "text": "Atlas proof",
@@ -1086,7 +1117,7 @@
       "links": [
         {
           "text": "Rank 8 · Prop. 21.5",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=133"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=148"
         },
         {
           "text": "Atlas proof",
@@ -1112,7 +1143,7 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 55.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=336"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=358"
         },
         {
           "text": "Atlas proof",
@@ -1135,7 +1166,7 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 74.2",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=518"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=550"
         }
       ],
       "related": []
@@ -1153,7 +1184,7 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 19.4",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=120"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=134"
         },
         {
           "text": "Atlas proof",
@@ -1171,7 +1202,7 @@
       "level": 3,
       "rank": 8,
       "multiplicity": 6,
-      "row": 111,
+      "row": 112,
       "title": "A shared C₃ at levels 3 and 6",
       "dimension": "(21 + 3√21)(24 + 12√3)/6",
       "construction": "The categories C₃ + 3 and C₃ + 6 share their invertibles after diagonal condensation. Their distinguished objects Y and P have different dimensions and YP is the sum of the three objects in a free C₃ orbit.",
@@ -1179,7 +1210,7 @@
       "links": [
         {
           "text": "Rank 8 · §31.2",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=221"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=239"
         }
       ],
       "related": [
@@ -1191,7 +1222,7 @@
       "level": 3,
       "rank": 8,
       "multiplicity": 6,
-      "row": 113,
+      "row": 114,
       "title": "Two copies of C₃ + 6 sharing their invertibles",
       "dimension": "(24 + 12√3)²/3",
       "construction": "Condense the diagonal algebra of the two groups of invertibles in a product of two C₃ + 6 categories. The product of the distinguished objects splits into an orbit of three, giving eight simples in all.",
@@ -1199,7 +1230,7 @@
       "links": [
         {
           "text": "Rank 8 · §31.2",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=221"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=239"
         }
       ],
       "related": [
@@ -1211,7 +1242,7 @@
       "level": 3,
       "rank": 8,
       "multiplicity": 8,
-      "row": 116,
+      "row": 117,
       "title": "Two even parts of E₈ sharing Fibonacci",
       "dimension": "(2 + φ)(1 + t²)²,  t² = 1 + φ²t,  t > 0",
       "construction": "Pair the even part of E₈ with its reverse and condense 1 ⊕ (f ⊠ f), where f is the Fibonacci generator. The two copies now share f. The eight square-free monomials in the three generators label the simples.",
@@ -1219,7 +1250,7 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 36.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=241"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=260"
         }
       ],
       "related": []
@@ -1229,7 +1260,7 @@
       "level": 3,
       "rank": 8,
       "multiplicity": 10,
-      "row": 118,
+      "row": 119,
       "title": "A twisted A₄ dual in GL₃(2)",
       "dimension": "168",
       "construction": "Transfer a cocycle from S₄ using parity and the double cover GL₂(3). The A₄ bimodules have three exterior simples of dimension two and one of dimension twelve.",
@@ -1237,7 +1268,7 @@
       "links": [
         {
           "text": "Rank 8 · §7.6",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=55"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=65"
         }
       ],
       "related": [
@@ -1250,7 +1281,7 @@
       "level": 3,
       "rank": 8,
       "multiplicity": 12,
-      "row": 123,
+      "row": 124,
       "title": "An A₅ dual in PSL₂(11)",
       "dimension": "660",
       "construction": "The A₅ subgroup gives a category of bimodules in the pointed category on PSL₂(11). An S₃ stabilizer contributes three exterior simples of dimensions 10, 10 and 20. This distinguishes the dual from Rep(PSL₂(11)).",
@@ -1258,7 +1289,7 @@
       "links": [
         {
           "text": "Rank 8 · Thm. 19.4",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=120"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=134"
         }
       ],
       "related": [
@@ -1698,7 +1729,7 @@
         },
         {
           "text": "Rank 8 · Thm. 77.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=524"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=556"
         }
       ],
       "related": [
@@ -1706,7 +1737,7 @@
         "Rank8-114",
         "Rank8-99"
       ],
-      "row": 99
+      "row": 100
     },
     {
       "id": "Rank8-114",
@@ -1729,7 +1760,7 @@
         },
         {
           "text": "Rank 8 · Thm. 77.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=524"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=556"
         }
       ],
       "related": [
@@ -1737,7 +1768,7 @@
         "Rank8-98",
         "Rank8-99"
       ],
-      "row": 115
+      "row": 116
     },
     {
       "id": "Rank8-99",
@@ -1760,7 +1791,7 @@
         },
         {
           "text": "Rank 8 · Thm. 77.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=524"
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf#page=556"
         }
       ],
       "related": [
@@ -1768,7 +1799,7 @@
         "Rank8-98",
         "Rank8-114"
       ],
-      "row": 100
+      "row": 101
     }
   ]
 }

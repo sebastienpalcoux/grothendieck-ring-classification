@@ -1,6 +1,6 @@
 # Verification
 
-The [revised ranks two through seven series](../manuscripts/revised/README.md#data-and-verification) has reproduction packages for ranks four through seven. These include the exact calculations used in the rank-six and rank-seven proofs. The mathematical proofs in ranks two through five can be read by hand.
+The [revised series](../manuscripts/revised/README.md#data-and-verification) covers ranks two through eight. The proofs in ranks two through five can be read by hand. Reproduction packages are available for ranks four through eight, including the exact calculations used in ranks six through eight.
 
 ## Rank eight
 
@@ -8,9 +8,13 @@ The [reproduction package](../manuscripts/revised/verification/rank8-reproductio
 
     python3 -B checks/run.py
 
-The full replay runs offline. It requires Python 3.10 or later with assertions enabled, PARI/GP with `gp` on `PATH`, and a C++17 compiler with signed 128-bit integers (`__int128`). Use `c++` or set `CXX`. Nos. 125 and 128 also require at least 64 bits of significand in `long double` or support for `__float128`. The [driver](../manuscripts/revised/verification/rank8/checks/run.py) checks the calculations and compares its output with the [expected transcript](../manuscripts/revised/verification/rank8/checks/expected.txt).
+To release memory between groups, run `python3 -B checks/replay.py --batch all` instead. The [batch driver](../manuscripts/revised/verification/rank8/checks/replay.py) runs all 582 calculations in 26 groups. The mathematical audit and full replay of this revision are unfinished.
 
-For a shorter check of the 131 realized rings, run `python3 -B checks/inventory.py`. The four former candidates have individual programs for [No. 94](../manuscripts/revised/verification/rank8/checks/a1.py), [No. 125](../manuscripts/revised/verification/rank8/checks/a2.py), [No. 128](../manuscripts/revised/verification/rank8/checks/a3.py) and [No. 131](../manuscripts/revised/verification/rank8/checks/a4.py). The manuscript explains the structural arguments and how each finite calculation enters its proof.
+The full replay runs offline. It requires Python 3.10 or later with assertions enabled, PARI/GP with `gp` on `PATH`, GMP with its C++ interface (`gmpxx`), and a C++17 compiler with signed 128-bit integers (`__int128`). Use `c++` or set `CXX`. Nos. 126 and 130 also require at least 64 bits of significand in `long double` or support for `__float128`. The [driver](../manuscripts/revised/verification/rank8/checks/run.py) checks the calculations and compares its output with the [expected transcript](../manuscripts/revised/verification/rank8/checks/expected.txt).
+
+For a shorter check of the 133 realized rings, run `python3 -B checks/inventory.py`. The four former candidates have individual programs for [No. 94](../manuscripts/revised/verification/rank8/checks/a1.py), [No. 126](../manuscripts/revised/verification/rank8/checks/a2.py), [No. 130](../manuscripts/revised/verification/rank8/checks/a3.py) and [No. 133](../manuscripts/revised/verification/rank8/checks/a4.py). The manuscript explains the structural arguments and how each finite calculation enters its proof.
+
+Use the [index of individual checks](../manuscripts/revised/verification/rank8/checks/index.md) to find the corresponding lines of the transcript. For example, `python3 -B checks/replay.py inventory pueight` runs just those two checks and compares their outputs. The [paper](../manuscripts/revised/rank8.pdf#page=2174) describes the mathematical inputs and their role in the proof.
 
 ### Independent comparison with the Atlas
 

@@ -1,11 +1,11 @@
 # Reader guides and historical records
 
-The [rank-eight revision](../manuscripts/revised/rank8.pdf), published as [Hexagon 2612.04377v2](https://hexagonmath.org/2612.04377v2), gives 131 constructions. All 96 earlier Atlas profiles in rank eight match realized rings. The [first submission](https://hexagonmath.org/2612.04377v1) records the four candidates that these new constructions settle.
+The [rank-eight manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies 133 rings. The [proof guide](VERIFY.md) explains how to inspect the computations, reproduce the checks and verify the independent comparison with all 96 earlier rank-eight Atlas profiles.
 
 | Guide | Purpose |
 |---|---|
 | [Project guide](PROJECT_GUIDE.md) | Current classification, scope and manuscript navigation. |
-| [Research status](RESEARCH_STATUS.md) | The open rank-nine census case, the four new rank-eight constructions and the remaining classification questions. |
+| [Research status](RESEARCH_STATUS.md) | The rank-eight classification, the four earlier candidates and the open rank-nine census case. |
 | [Verification](VERIFY.md) | Replay commands and the scope of each computation. |
 | [Verification review](PREPUBLICATION_REVIEW.md) | Mathematical dependencies, release checks and their limitations. |
 | [Provenance](PROVENANCE.md) | Current accepted overlays and the identities of preserved earlier ledgers. |

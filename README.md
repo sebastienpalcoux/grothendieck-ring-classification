@@ -8,7 +8,9 @@ Which based fusion rings occur as Grothendieck rings of complex fusion categorie
 
 ## Classification at a glance
 
-The papers classify **133 rings in ranks 2–7** and establish **at least 131 in rank 8**. All counts are up to based-ring isomorphism. The [rank-eight manuscript](manuscripts/revised/rank8.pdf) proves finiteness without a multiplicity bound. The unrestricted classification remains open only for simple commutative rings of even field norm in degrees four and eight.
+The seven papers give **266 Grothendieck rings in ranks 2–8** up to based-ring isomorphism. The rank-eight manuscript by Sébastien Palcoux and Kai Wang gives **133 rings in rank eight** without a census, a bound on the fusion coefficients or a pivotality assumption. See the [main theorem](manuscripts/revised/rank8.pdf#page=3) and the [conclusion](manuscripts/revised/rank8.pdf#page=2173).
+
+**Rank eight · 23 December 2026.** The [GitHub revision](manuscripts/revised/rank8.pdf) is under review. The mathematical audit and the full [computational replay](manuscripts/revised/verification/rank8/checks/index.md) are unfinished. The previous public release is [Hexagon v2](https://hexagonmath.org/2612.04377v2).
 
 | Rank | Rings | Classification | Companion papers and data |
 |---:|---:|---|---|
@@ -18,28 +20,34 @@ The papers classify **133 rings in ranks 2–7** and establish **at least 131 in
 | 5 | 17 | [PDF · 30 pages](manuscripts/revised/rank5.pdf) | [Catalogue](manuscripts/revised/catalogues/rank5.json) |
 | 6 | 61 | [PDF · 98 pages](manuscripts/revised/rank6.pdf) | [Braidings, Morita equivalences and arithmetic](manuscripts/revised/rank6-companion.pdf) · [Catalogue](manuscripts/revised/catalogues/rank6.json) |
 | 7 | 33 | [PDF · 200 pages](manuscripts/revised/rank7.pdf) | [Hecke duals](manuscripts/revised/rank7-hecke.pdf) · [Spider](manuscripts/revised/rank7-spider.pdf) · [Two exclusions at multiplicity four](manuscripts/revised/rank7-obstruction.pdf) · [Catalogue](manuscripts/revised/catalogues/rank7.json) |
-| **8** | **≥131** | [PDF · 1,312 pages](manuscripts/revised/rank8.pdf) | [TeX](manuscripts/revised/rank8.tex) · [Hexagon v2](https://hexagonmath.org/2612.04377v2) · [Catalogue](manuscripts/revised/catalogues/rank8.json) · [Code and certificates](manuscripts/revised/verification/rank8/README.md) · [Replay ZIP](manuscripts/revised/verification/rank8-reproduction.zip) |
+| **8** | **133** | [PDF · 2,224 pages](manuscripts/revised/rank8.pdf) | [TeX](manuscripts/revised/rank8.tex) · [Previous Hexagon v2](https://hexagonmath.org/2612.04377v2) · [Catalogue](manuscripts/revised/catalogues/rank8.json) · [Code and certificates](manuscripts/revised/verification/rank8/README.md) · [Replay ZIP](manuscripts/revised/verification/rank8-reproduction.zip) |
 
 The rank-six classification contains all four new constructions, including the quartic Morita pair and the near-group model C₅+40. The rank-seven classification includes three noncommutative rings. [LaTeX, submission ZIPs and verification packages](manuscripts/revised/README.md).
 
 ### Rank eight
 
-[Table 1](manuscripts/revised/verification/rank8/models.tex) lists **97 commutative and 34 noncommutative rings**. The classification is complete for all 114 rings with a proper nontrivial fusion subcategory, including the 103 with a nonidentity invertible object. It is also complete for all 60 rings with quadratic dimension field. Nine of the 60 are simple and commutative. Nos. 75–77 have odd field norm, and Nos. 101, 119–122 and 126 have even field norm.
+[Table 1](manuscripts/revised/verification/rank8/models.tex) lists **98 commutative and 35 noncommutative rings**. Exactly 115 rings have a proper nontrivial fusion subcategory, 104 have a nonidentity invertible object and 54 admit a nontrivial faithful grading. The largest fusion coefficient is 42, attained only by the near-group ring C₇ + 42.
+
+No. 98 has dimension 100 + 40√5 and maximum multiplicity four. [Theorem 59.17](manuscripts/revised/rank8.pdf#page=418) identifies its ring in the unitary even part of [Liu’s fixed point planar algebra at N = 4](https://arxiv.org/pdf/1507.06030v3#page=50). A second construction starts with the [rank-ten rules of Xu](https://arxiv.org/pdf/1608.04119#page=9).
+
+No. 128 is a noncommutative ring of maximum multiplicity 17. [Theorem 209.4](manuscripts/revised/rank8.pdf#page=1016) realizes it by bimodules over 1 + U₇. It shares its [rank-26 center](manuscripts/revised/rank8.pdf#page=1020) with Nos. 123 and 127. The [algebra calculation](manuscripts/revised/verification/rank8/checks/q17.gp) and the [three induction tables](manuscripts/revised/verification/rank8/rank26.json) give the details. The [correction to v2](manuscripts/revised/rank8.pdf#page=596) explains why the matrix label must be counted twice.
+
+Of the 62 rings with quadratic dimension field, nine are simple and commutative. Nos. 75–77 have odd field norm. Nos. 102, 120–123 and 127 have even field norm.
 
 All four candidates in the [first Hexagon submission](https://hexagonmath.org/2612.04377v1) now have unitary constructions. The numbers below refer to the revised table.
 
 | Former candidate | No. | Maximum multiplicity | Construction and exact checks |
 |---|---:|---:|---|
 | A1 · [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) | 94 | 3 | [Unitary associator for the quaternion ring](manuscripts/revised/verification/rank8/checks/a1.py) |
-| A2 | 125 | 15 | [Graph construction](manuscripts/revised/verification/rank8/checks/a2.py) |
-| A3 | 128 | 21 | [Morita dual of No. 125 with a Fibonacci object](manuscripts/revised/verification/rank8/checks/a3.py) |
-| A4 | 131 | 42 | [Near-group category C₇ + 42](manuscripts/revised/verification/rank8/checks/a4.py) |
+| A2 | 126 | 15 | [Graph construction](manuscripts/revised/verification/rank8/checks/a2.py) |
+| A3 | 130 | 21 | [Morita dual of No. 126 with a Fibonacci object](manuscripts/revised/verification/rank8/checks/a3.py) |
+| A4 | 133 | 42 | [Near-group category C₇ + 42](manuscripts/revised/verification/rank8/checks/a4.py) |
 
-[Table 2](manuscripts/revised/verification/rank8/pending.tex) describes the remaining cases for exhaustiveness. There is no individual unresolved candidate.
+[Table 2](manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](manuscripts/revised/rank8.pdf#page=2173) shows that No. 48 is the unique ring with dimension field of degree eight.
 
 ## Census and open cases
 
-The rank-eight proof is independent of the census. A [separate comparison](manuscripts/revised/catalogues/compare_rank8.py) matches [all 96 earlier Atlas profiles](manuscripts/revised/catalogues/rank8-atlas.json) to realized rings, including the quaternion ring above and [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154), the Hecke dual H₄ (formerly No. 95, now No. 96). The census inputs are unchanged. Five further rank-seven rings and 35 further rank-eight rings lie above the indicated multiplicities.
+The rank-eight proof is independent of the census. A [separate comparison](manuscripts/revised/catalogues/compare_rank8.py) matches [all 96 earlier Atlas profiles](manuscripts/revised/catalogues/rank8-atlas.json) to realized rings, including the quaternion ring above and [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154), the Hecke dual H₄ (formerly No. 95, now No. 96). The census inputs are unchanged. Five further rank-seven rings and 37 further rank-eight rings lie above the indicated multiplicities.
 
 | Rank | Multiplicity range | Outcome |
 |---:|---|---|
@@ -57,30 +65,31 @@ The rank-eight proof is independent of the census. A [separate comparison](manus
 <details id="grothendieck-rings--known-realizations-at-each-exact-multiplicity">
 <summary><strong>Known realizations at each exact multiplicity</strong></summary>
 
-Multiplicity is the largest fusion coefficient. Ranks 2–8 use the manuscript tables. The sign ≥ marks lower bounds. A dash indicates a multiplicity with no reported count. In rank eight the first three counts, 48, 29 and 19, are exact within the classified census range. Counts above multiplicity three are lower bounds.
+Multiplicity is the largest fusion coefficient. The counts in ranks 2–8 are exact, with zero at all omitted multiplicities. In higher ranks ≥ marks a lower bound and a dash indicates a multiplicity outside the reported range.
 
 | Multiplicity | Rank 2 | Rank 3 | Rank 4 | Rank 5 | Rank 6 | Rank 7 | Rank 8 | Rank 9 | Rank 10 | Rank 11 | Rank 12 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 2 | 4 | 9 | 10 | 21 | 13 | 48 | 40 | 58 | 27 | 152 |
 | 2 | 0 | 1 | 3 | 3 | 22 | 10 | 29 | ≥36 | — | — | — |
 | 3 | 0 | 0 | 2 | 2 | 3 | 2 | 19 | — | — | — | — |
-| 4 | 0 | 0 | 0 | 2 | 6 | 2 | ≥5 | — | — | — | — |
-| 5 | 0 | 0 | 0 | 0 | 1 | 1 | ≥1 | — | — | — | — |
-| 6 | 0 | 0 | 1 | 0 | 3 | 1 | ≥11 | — | — | — | — |
-| 7 | 0 | 0 | 0 | 0 | 2 | 0 | ≥2 | — | — | — | — |
-| 8 | 0 | 0 | 0 | 0 | 1 | 0 | ≥1 | — | — | — | — |
-| 9 | 0 | 0 | 0 | 0 | 0 | 0 | ≥1 | — | — | — | — |
-| 10 | 0 | 0 | 0 | 0 | 0 | 2 | ≥5 | — | — | — | — |
-| 12 | 0 | 0 | 0 | 0 | 0 | 1 | ≥1 | — | — | — | — |
-| 14 | 0 | 0 | 0 | 0 | 0 | 0 | ≥1 | — | — | — | — |
-| 15 | 0 | 0 | 0 | 0 | 0 | 0 | ≥1 | — | — | — | — |
-| 16 | 0 | 0 | 0 | 0 | 1 | 0 | ≥1 | — | — | — | — |
-| 19 | 0 | 0 | 0 | 0 | 0 | 1 | ≥1 | — | — | — | — |
-| 21 | 0 | 0 | 0 | 0 | 0 | 0 | ≥1 | — | — | — | — |
-| 23 | 0 | 0 | 0 | 0 | 0 | 0 | ≥1 | — | — | — | — |
-| 27 | 0 | 0 | 0 | 0 | 0 | 0 | ≥1 | — | — | — | — |
-| 40 | 0 | 0 | 0 | 0 | 1 | 0 | — | — | — | — | — |
-| 42 | 0 | 0 | 0 | 0 | 0 | 0 | ≥1 | — | — | — | — |
+| 4 | 0 | 0 | 0 | 2 | 6 | 2 | 6 | — | — | — | — |
+| 5 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | — | — | — | — |
+| 6 | 0 | 0 | 1 | 0 | 3 | 1 | 11 | — | — | — | — |
+| 7 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | — | — | — | — |
+| 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | — | — | — | — |
+| 9 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | — | — | — | — |
+| 10 | 0 | 0 | 0 | 0 | 0 | 2 | 5 | — | — | — | — |
+| 12 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | — | — | — | — |
+| 14 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | — | — | — | — |
+| 15 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | — | — | — | — |
+| 16 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | — | — | — | — |
+| 17 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | — | — | — | — |
+| 19 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | — | — | — | — |
+| 21 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | — | — | — | — |
+| 23 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | — | — | — | — |
+| 27 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | — | — | — | — |
+| 40 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | — | — | — | — |
+| 42 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | — | — | — | — |
 
 [Rank-eight counts and matches](manuscripts/revised/catalogues/rank8-atlas.json) · [Earlier census counts](data/grothendieck_counts.csv) · [Ranks 9–10 ledger](evidence/unresolved_retry_20261024/rank9_rank10_m1_ledger.csv) · [Rank-nine M2 ledger](evidence/frontier_20261027/rank9_m2_ledger.csv) · [Rank-11 ledger](evidence/rank11_m1_20261023/work/rank11/ledger.csv) · [Definitions and scope](docs/PROJECT_GUIDE.md#grothendieck-rings--known-realizations-at-each-exact-multiplicity)
 
