@@ -19,11 +19,11 @@ QUATERNION_CHECK = PAPER + "verification/rank8/checks/a1.py"
 DIGESTS = {
     CATALOGUE: "4c538f01fd1710d9c9d1213d309f43f2b5a336169020f71ffce33e7a49785e6c",
     MAPS: "ec0f2b95b6a04257ebaea2a44528e1d6e0488a94ec79dac53fe2de69af02e04a",
-    MANUSCRIPT: "5d02ef363aea27569be10d6cbd6b03f28af8fa96b183c1b6952f2e9fdbaae718",
+    MANUSCRIPT: "6aa5a2eb010c73ab6769225b1790a914fa4510313e92ae553e4ef9a0f27d814f",
     QUATERNION_CHECK: "50da67b5fc7e3e778c161af71f5fb90d2cb93bd9a4494a29f5693dc95f8fddc8",
     PREVIOUS: "e3b0df68b248035e27291e29a5d8b0f9b6eb4b3145573a09f8931722c218dfd9",
 }
-EDITION = "eac9a47083847d9576c1f36fb7f60a815e6fda27"
+EDITION = "d53b0857d05f8948a35338e27b258137b9c2be4f"
 BLOB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/" + EDITION + "/"
 # Label, number and page for the unitary constructions cited in this guide.
 THEOREMS = {
