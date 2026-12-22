@@ -39,6 +39,18 @@
     return String(value);
   };
   const isPrimitive = (value) => value === null || typeof value !== "object" || ("re" in value && "im" in value);
+  // A profile may name a shared ledger only inside its nested provenance.
+  // These paths are restored locally. On GitHub, link to the actual parts.
+  const sharedPackages = new Map([
+    ["supplements/rank7/output/rank7_ledger.json", {
+      url: `${repository}/tree/main/data/payloads/rank7_20261213__supplements__rank7__output__rank7_ledger_json`,
+      sha256: "f1e53ae84207b9cfcb0e33cd86f2fa241c898d0a03c9278b1235d23ffe3f7a31",
+    }],
+    ["evidence/rank8_m3_20261021/pipeline/census_m3.json", {
+      url: `${repository}/tree/main/data/payloads/evidence__rank8_m3_20261021__pipeline__census_m3_json`,
+      sha256: "e79ca3c2a7de9c74c677f768284842a42a2eaa52d77d82a4680c208b41fd7836",
+    }],
+  ]);
   let evidenceSources = new Map();
   const sourcePath = (value) => typeof value === "string" && /^(evidence|data|supplements|verification|tools|manuscripts|site)\/[\w./+-]+$/.test(value);
   const repoURL = (path) => evidenceSources.get(path)?.url || `${repository}/blob/main/${path.split("/").map(encodeURIComponent).join("/")}`;
@@ -438,7 +450,8 @@
     const hasHistory = Boolean(ring.research?.length);
     const node = section("research", ring.status === "excluded" ? "Exclusion & proof" : unresolved ? "Current research" : "Models & constructions", "01 / RESULTS & RESEARCH");
     if (!unresolved && ring.status !== "excluded") {
-      if (ring.model_reference) node.append(el("p", "case-model-reference", ring.model_reference));
+      if (ring.model_reference) node.append(el("p", "case-model-reference", ring.model_reference.replace(
+        /^Rank-eight manuscript, positive model catalogue/, "Earlier rank-eight census paper, positive model catalogue")));
       if (ring.model_reference_url) node.append(link("Read the model’s cited source ↗", ring.model_reference_url));
       for (const note of ring.construction_notes || []) node.append(el("p", "case-prose", note));
       if (ring.construction_proof_file) node.append(link("Construction and proof scope ↗", repoURL(ring.construction_proof_file)));
@@ -562,6 +575,12 @@
   function renderCase(ring, unresolved) {
     evidenceSources = new Map((ring.research || []).filter((item) => item.source).map((item) => [item.source, item]));
     for (const item of ring.evidence || []) if (item.path) evidenceSources.set(item.path, item);
+    for (const [path, source] of sharedPackages) {
+      if (!evidenceSources.has(path)) evidenceSources.set(path, {
+        ...source, packaged: true,
+        restoration_note: "Run python3 tools/restore_data.py after cloning to restore the file and verify its SHA-256.",
+      });
+    }
     const excluded = ring.status === "excluded";
     document.title = `${ring.id} · ${excluded ? "Excluded case" : unresolved ? "Unresolved case" : ring.name} · Ring Atlas`;
     $("#case-title").textContent = ring.id;
@@ -577,6 +596,7 @@
     } else { back.href = `./index.html?rank=${ring.rank}&m=${ring.multiplicity}#rings`; back.textContent = "← Back to realized rings"; }
     $("#case-actions").replaceChildren(downloadLink(ring), recordDownload(ring));
     const root = $("#case-detail"); root.replaceChildren();
+    if (ring.rank === 8) root.append(rankEightGuide(ring.id));
     if (ring.census_membership) root.append(el("p", "case-small-note", `Census scope: ${ring.census_membership}. This model has no census identifier.`));
     const notice = el("div", "case-notice");
     notice.append(el("p", "", "These records belong to the project’s current research claims. Independent human verification and Lean formalization are pending."), link("Research status and verification ↗", "./review.html")); root.append(notice);
@@ -591,6 +611,14 @@
     root.append(nav);
     if (unresolved || ring.categorification_scope) root.append(renderCategorification(ring));
     root.append(renderResearch(ring, unresolved), renderDimensions(ring), renderCharacters(ring), renderTensor(ring), renderSources(ring));
+  }
+  function rankEightGuide(id) {
+    const guide = el("p", "case-small-note");
+    const entry = globalThis.RingCatalogue?.rankEightRows?.get(id);
+    if (entry) guide.append(link(`Table 1 · No. ${entry.number} ↗`, entry.table_url), " · ");
+    guide.append(link("All 133 rank-eight models →", "./index.html?rank=8#rings"), " · ",
+      link("Rank-eight proof and review status →", "./review.html#rank-eight-m3"));
+    return guide;
   }
   function renderError(message) {
     const target = $("#case-list") || $("#case-detail");
@@ -631,6 +659,7 @@
     const classificationURL = `https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/${snapshot.classification_commit}/${snapshot.classification_summary}`;
     if (ring.rank === 8) {
       const latest = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/";
+      classification.append(rankEightGuide(ring.profile?.id));
       if (ring.profile && ring.status !== "excluded" && ring.status !== "unresolved")
         classification.append(link("Rank-eight basis maps ↗", latest + "catalogues/rank8-atlas.json"), document.createTextNode(" · "));
       classification.append(link("Rank-eight paper ↗", latest + "rank8.pdf"),

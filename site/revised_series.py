@@ -65,6 +65,7 @@ def paper_library(papers):
             {chr(10).join(rows)}
           </tbody>
         </table>
+        <p>The <a href="{PAPERS}/rank8.pdf">rank-eight revision by Sébastien Palcoux and Kai Wang</a> is under review. See the <a href="./review.html#rank-eight-m3">new results and verification status</a> and the <a href="{PAPERS}/verification/rank8/README.md">code and certificates</a>. The earlier release is <a href="https://hexagonmath.org/2612.04377v2">Hexagon v2</a>.</p>
         <h3 class="series-companion-title">Companion papers</h3>
         <ul class="series-companions">{companions}</ul>
         <p class="series-resources"><a href="{PAPERS}/README.md#data-and-verification">Catalogues and exact checks</a> <a href="{PAPERS}/README.md">All source ZIPs and reading guides</a></p>
@@ -107,7 +108,7 @@ def home_page(source, papers):
         source, r'<p class="intro-text">.*?</p>(?:\s*<p class="intro-resource">.*?</p>)*',
         '<p class="intro-text">The revised papers classify '
         f'<strong>{sum(COUNTS.values())} based rings</strong> over ℂ in ranks 2–8. '
-        'Rank eight accounts for <strong>133 rings</strong>. '
+        'Rank eight accounts for <a href="./index.html?rank=8#rings"><strong>133 rings</strong></a>. '
         'Explore the census through rank twelve.</p>',
     )
     source = replace_once(
@@ -176,12 +177,14 @@ def home_page(source, papers):
         'including the quaternion ring <a href="./case.html?id=R8_3_928">R8_3_928</a> and the Hecke dual '
         'H₄ <a href="./case.html?id=R8_3_1154">R8_3_1154</a>. The paper gives 37 further models above this cutoff. '
         f'<a href="{PAPERS}/catalogues/rank8.json">All 133 multiplication tables</a> · '
-        '<a href="./review.html#rank-eight-m3">Proof of completeness</a>. Full verification is pending.</p>'
+        '<a href="./review.html#rank-eight-m3">Proof and review status</a>. Full verification is pending.</p>'
     )
     if 'id="rank-eight-coverage"' in source:
         source = replace_once(source, r'<p id="rank-eight-coverage"[^>]*>.*?</p>', rank8)
     else:
         source = source.replace(band_note, band_note + "\n      " + rank8, 1)
+    source = source.replace("Find model or ring ID…", "Model, ring ID or #128…")
+    source = source.replace("Search realized rings by name or identifier", "Search by name, identifier or rank-eight table number")
     if 'id="rank8-catalogue-download"' not in source:
         source = source.replace(
             '<a href="./data/rank9_rank10_m1.json" download>',
@@ -232,7 +235,7 @@ def rank_eight_review(source, papers):
       <p><strong>No. 98 · <a href="./index.html?ring=Rank8-D10P">The fixed point construction</a>.</strong> The even part in <a href="https://arxiv.org/pdf/1507.06030v3#page=50">Liu’s third graph</a> gives a unitary model. <a href="{PAPERS}/rank8.pdf#page=418">Theorem 59.17</a> determines its duality and gives another construction from <a href="https://arxiv.org/pdf/1608.04119#page=9">Xu’s conformal embedding example</a>.</p>
       <p><strong>No. 128 · <a href="./index.html?ring=Rank8-Q17">A noncommutative Morita partner</a>.</strong> Bimodules over 1 + U₇ realize a ring with maximum multiplicity 17. It shares the <a href="{PAPERS}/rank8.pdf#page=1020">rank-26 center</a> of Nos. 123 and 127. The <a href="{PAPERS}/rank8.pdf#page=596">correction to v2</a> explains the multiplicity of two in induction.</p>
       <p>Of the 133 rings, 115 admit a proper nontrivial fusion subcategory and 18 are simple. <a href="{PAPERS}/verification/rank8/pending.tex">Table 2</a> lists the thirteen degree-eight fields excluded in the even-norm case. The <a href="{PAPERS}/rank8.pdf#page=2173">last step of the proof</a> shows that No. 48 is the only ring with dimension field of degree eight.</p>
-      <p><a href="./index.html?rank=8#atlas">Browse rank eight</a> · <a href="{PAPERS}/catalogues/rank8.json">Multiplication tables</a> · <a href="{PAPERS}/catalogues/rank8-atlas.json">96 exact basis maps</a> · <a href="{PAPERS}/verification/rank8-reproduction.zip">Proofs and computation files</a></p>
+      <p><a href="./index.html?rank=8#rings">Browse all 133 models</a> · <a href="./records.html?rank=8">Census records</a> · <a href="{PAPERS}/catalogues/rank8.json">Multiplication tables</a> · <a href="{PAPERS}/catalogues/rank8-atlas.json">96 exact basis maps</a> · <a href="{PAPERS}/verification/rank8-reproduction.zip">Proofs and computation files</a></p>
     </details></section>
     ''')
     source = source.replace('Publication checksums</a>', 'Earlier publication checksums</a>') if 'Earlier publication checksums' not in source else source
@@ -242,6 +245,8 @@ def rank_eight_review(source, papers):
 
 def review_page(source, papers):
     source = rank_eight_review(source, papers)
+    source = source.replace("The rank-eight manuscript also includes the R8_2_24 rigidity argument.",
+                            "The earlier rank-eight census paper also includes the R8_2_24 rigidity argument.")
     rank5 = papers["5"]
     rank5_link = pdf(rank5, f"{rank5['pages']}-page paper")
     rank5_panel = (
@@ -324,6 +329,13 @@ def apply(site, papers):
 def render_pages(site, papers):
     """Refresh reader text without reprocessing any census records."""
     dist = Path(site) / "dist"
+    records = dist / "records.html"
+    if records.is_file():
+        contents = records.read_text()
+        contents = re.sub(r'The <a href="\./index.html#rings">model catalogue</a> also gives five rank-seven and (?:35|37) rank-eight rings above the published cutoffs\.',
+            'The model catalogue adds <a href="./index.html?rank=7#rings">five rank-seven rings</a> and '
+            '<a href="./index.html?rank=8#rings">37 rank-eight rings</a> above the published cutoffs.', contents)
+        records.write_text(contents)
     unresolved = dist / "unresolved.html"
     if unresolved.is_file():
         contents = unresolved.read_text()
@@ -335,7 +347,7 @@ def render_pages(site, papers):
         contents = contents.replace("current_remaining_cases.py", "census-open-cases.py")
         contents = replace_once(contents, r'<p class="case-hero-description">.*?</p>',
             '<p class="case-hero-description">The only open case in the bounded census is <a href="./case.html?id=R9_2_137">R9_2_137</a>. '
-            '<a href="./review.html#rank-eight-m3">Rank eight is classified for all multiplicities</a>.</p>')
+            '<a href="./review.html#rank-eight-m3">Rank eight is classified for all multiplicities</a>. <a href="./index.html?rank=8#rings">Browse all 133 models</a>.</p>')
         unresolved.write_text(contents)
     for name, renderer in (("index.html", home_page), ("review.html", review_page)):
         path = dist / name
@@ -346,7 +358,10 @@ def render_pages(site, papers):
         note = (
             '<p id="series-proof-scope">An unrestricted classification covers every possible fusion multiplicity. '
             'The <a href="./index.html#revised-editions">rank-two through rank-eight papers</a> give '
-            'such classifications. The case directory reports the individual tensors in the released census ranges.</p>'
+            'such classifications. For example, the <a href="./records.html?rank=8">rank-eight census</a> '
+            'contains 96 realized rings through multiplicity three. The <a href="./index.html?rank=8#rings">full catalogue</a> '
+            'includes 37 more, for a total of 133. The <a href="./review.html#rank-eight-m3">proof of completeness</a> '
+            'does not use the census.</p>'
         )
         if 'id="series-proof-scope"' in source:
             source = replace_once(source, r'<p id="series-proof-scope">.*?</p>', note)

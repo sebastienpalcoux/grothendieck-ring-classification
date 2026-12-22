@@ -238,6 +238,22 @@ globalThis.RingCensus = (() => {
           const searchProfiles = Boolean(query.q && !exactCensusID);
           const separateRankTwo = query.rank === 2;
           const profileView = query.scope === "profiles" || separateRankTwo || searchProfiles;
+          if (query.rank === 8 && query.m > 3 && !query.q) {
+            query.page = 1;
+            saveURL();
+            controls.count.textContent = "Outside the rank-eight census";
+            controls.note.textContent = "The census ends at multiplicity three. The unrestricted classification gives 37 further rings with multiplicities up to 42.";
+            root.replaceChildren();
+            const band = [...globalThis.RingCatalogue.rankEightRows].some(([id, entry]) =>
+              id.startsWith("Rank8-") && entry.multiplicity === query.m);
+            if (band) root.append(anchor(`Browse the models at multiplicity ${query.m} →`, `./index.html?rank=8&m=${query.m}#rings`));
+            else root.append(text("p", "Table 1 contains no realized ring of this multiplicity.", "case-small-note"));
+            root.append(anchor("All 133 rank-eight models →", "./index.html?rank=8#rings"));
+            controls.page.value = controls.page.max = "1";
+            controls.page.disabled = true;
+            document.querySelector("#record-pages").textContent = "of 1";
+            return;
+          }
           if (!profileView && !selectedBands(manifest, query).length) {
             const covered = query.rank && manifest.ranks.find(r => r.rank === query.rank);
             throw new Error(covered ? `Rank ${covered.rank} is released through multiplicity ${covered.bound}. This requested band is outside the published coverage; it does not mean there are zero rings.` : "This rank or multiplicity is outside the published census coverage; it does not mean there are zero rings.");
@@ -271,6 +287,10 @@ globalThis.RingCensus = (() => {
             : searchProfiles ? "Text searches cover documented models, criteria and research identifiers, including rank-two profiles and the two rank-six models outside the historical multiplicity-nine census. Enter an exact C identifier to find any census ring."
             : query.scope === "profiles" ? "Detailed profiles add constructions, proofs and research history, including two rank-two models and two rank-six models outside the census. The full census view includes every released census ring."
             : "Complete released census at the stated bounds. All eight property filters cover every ring. Detailed profiles provide additional mathematical explanations where available.";
+          if (query.rank === 8 || exactCensusID?.rank === 8 || /^(R8_|Rank8-)/i.test(query.q)) {
+            controls.note.textContent = "This census covers rank eight through multiplicity three. It contains 96 realized rings and 4,404 exclusions. The paper gives 37 further models at higher multiplicities. ";
+            controls.note.append(anchor("Browse all 133 rank-eight models →", "./index.html?rank=8#rings"));
+          }
           root.replaceChildren();
           for (const row of result.records) {
             const isCensusRecord = Boolean(parseID(row.id));

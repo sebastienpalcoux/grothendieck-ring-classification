@@ -121,8 +121,14 @@ function addRankEightModels(edition) {
     });
   }
   state.rankEightTotal=records.length;
-  state.models=[...state.models,...added].sort((a,b)=>a.rank-b.rank ||
-    a.multiplicity-b.multiplicity || a.id.localeCompare(b.id,"en",{numeric:true}));
+  state.models=[...state.models,...added].map(r=>{
+    if (r.rank!==8) return r;
+    const entry=edition.table.get(r.id);
+    if (!entry || r.multiplicity!==entry.multiplicity || r.number && r.number!==entry.number)
+      throw new Error("Table 1 does not match " + r.id);
+    return {...r,...entry};
+  }).sort((a,b)=>a.rank-b.rank || (a.rank===8 ? Number(a.number)-Number(b.number) :
+    a.multiplicity-b.multiplicity || a.id.localeCompare(b.id,"en",{numeric:true})));
 }
 async function loadFusionCounts() {
   if (state.fusionRequest) return state.fusionRequest;
@@ -406,7 +412,12 @@ function renderDetail() {
     const browse=element("a","detail-link",`Browse ${fmt.format(realized)} explicit ${realized===1?"ring":"rings"} ↓`);
     browse.href="#rings";panel.append(browse);
   }
-  if (!(outsideCensus && [7,8].includes(row.rank))) {
+  // The live count table can extend beyond the released case directory.
+  // Rank two has only its two model profiles, both at multiplicity one.
+  const recorded = row.rank===2 ? row.multiplicity===1 :
+    outsideCensus ? row.rank===6 && realized>0 :
+    state.data.rows.some(r=>r.rank===row.rank && r.multiplicity===row.multiplicity && r.rings>0);
+  if (recorded) {
     const records=element("a","detail-link","Browse recorded cases →");
     records.href=`./records.html?rank=${row.rank}&m=${row.multiplicity}${outsideCensus?"&scope=profiles":""}`;
     panel.append(records);
@@ -543,7 +554,7 @@ function renderPapers() {
     }
     const manifest=state.data.current_publication_documents || state.data.current_documents;
     if (manifest) {
-      const checksums=element("a", "", "Manuscript checksums");
+      const checksums=element("a", "", "Earlier publication checksums");
       checksums.href=`./${manifest.path}`;checksums.download="";
       summary.append(document.createTextNode(" · "),checksums);
     }
@@ -675,7 +686,9 @@ function renderCatalogue() {
                                          : chosen && r.rank===chosen.rank && r.multiplicity===chosen.multiplicity);
   records=records.filter(r=>state.propertyFilter?.matches(r) ?? true);
   const query=$("#catalogue-search").value.trim().toLowerCase();
-  if (query) records=records.filter((r)=>`${r.id} ${r.name} ${r.model_reference}`.toLowerCase().includes(query));
+  const tableQuery=query.match(/^(?:no\.?\s*|#)(\d+)$/);
+  if (query) records=records.filter((r)=>tableQuery ? r.rank===8 && r.number===tableQuery[1] :
+    `${r.id} ${r.name} ${r.model_reference}`.toLowerCase().includes(query));
   $("#extended-haagerup-note").hidden=all || chosen?.rank!==6 || chosen?.multiplicity!==7
     || !records.some((r)=>r.id==="R6_7_2274");
   $("#catalogue-context").textContent=all
@@ -805,7 +818,10 @@ function renderRingProfile() {
     panel.append(element("p","profile-note",inv.character_method));
   } else {
     panel.append(profileFact("Existence",ring.existence));
-    panel.append(element("p","profile-citation",ring.model_reference));
+    if (ring.rank===8 && ring.table_url)
+      panel.append(link(`Table 1 · No. ${ring.number} ↗`,ring.table_url));
+    panel.append(element("p","profile-citation",ring.model_reference?.replace(
+      /^Rank-eight manuscript, positive model catalogue/, "Earlier rank-eight census paper, positive model catalogue")));
     if (ring.case_url) panel.append(link("Complete case record and research →",ring.case_url));
     else if (ring.rank===8 && !ring.outside_census)
       panel.append(link("Complete case record and research →",`./case.html?id=${encodeURIComponent(ring.id)}`));

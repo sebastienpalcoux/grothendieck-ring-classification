@@ -290,6 +290,14 @@ const fusionDetail=fusionContext.document.querySelector("#cell-detail").textCont
 assert.match(fusionDetail,/7censused fusion rings/);
 assert.match(fusionDetail,/Categorification not assessed/);
 assert.doesNotMatch(fusionDetail,/reported realized Grothendieck/);
+assert.doesNotMatch(fusionDetail,/Browse recorded cases/);
+for(const m of [1,2,1000]) {
+  fusion.state.selected=fusion.state.censusMap.get("2:"+m);
+  fusion.renderDetail();
+  assert.equal(links(fusionContext.document.querySelector("#cell-detail"))
+    .some(item=>item.href.startsWith("./records.html?")),m===1);
+}
+fusion.state.selected=fusion.state.censusMap.get("20:1");
 fusion.state.mode="grothendieck";fusion.normalizeCountSelection();
 assert.ok(!fusion.ranges(fusion.state.data).ranks.includes(20));
 assert.equal(fusion.state.rank,"all");assert.equal(fusion.state.selected,null);
@@ -462,6 +470,7 @@ for(const [rank,total,models,open] of [[9,142,40,1],[10,194,58,0],[11,182,27,0],
   assert.equal(state.data.scope.find(r=>r.rank===rank).unresolved,open);
 }
 const releaseContext=context();releaseContext.Blob=Blob;vm.createContext(releaseContext);
+releaseContext.RingCatalogue=catalogueContext.RingCatalogue;
 vm.runInContext(caseSource.replace(caseEnd,"  globalThis.renderReleaseCase=renderCase;\n})();"),releaseContext);
 for(const ring of catalogue.cases) {
   releaseContext.renderReleaseCase(ring,["unresolved","excluded"].includes(ring.status));
@@ -470,6 +479,35 @@ for(const ring of catalogue.cases) {
   assert(!/rank11|rank9-10/.test(back),"Every case returns to a common atlas view");
   if(ring.status==="excluded")assert.equal(back,`./records.html?rank=${ring.rank}&m=${ring.multiplicity}`);
   if(ring.status==="unitarily_realized")assert.equal(back,`./index.html?rank=${ring.rank}&m=${ring.multiplicity}#rings`);
+}
+// The six profiles below refer to a packed source inside their folded
+// provenance. Check rendered links against the public restoration manifest.
+const payloadManifest=json("../../data/large_files_manifest.json").files;
+for(const [source, ids] of [
+  ["supplements/rank7/output/rank7_ledger.json", ["R7_4_35", "R7_4_2665"]],
+  ["evidence/rank8_m3_20261021/pipeline/census_m3.json", ["R8_3_941", "R8_3_928", "R8_3_1154", "R8_3_1768"]],
+]) {
+  const payload=payloadManifest.find(item=>item.path===source);
+  const folder=path.posix.dirname(payload.parts[0].path);
+  const url="https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/"+folder;
+  for(const id of ids) {
+    const model=catalogue.cases.find(item=>item.id===id);
+    // The full profiles preserve the two former candidates' original source.
+    const ring={...model,source:model.source || unresolved.find(item=>item.id===id)?.source};
+    releaseContext.renderReleaseCase(ring,["unresolved","excluded"].includes(ring.status));
+    const detail=releaseContext.document.querySelector("#case-detail");
+    function expand(node) {
+      if(node.tagName==="details"){node.open=true; node.emit("toggle");}
+      for(const child of node.children) expand(child);
+    }
+    expand(detail);
+    const matches=links(detail).filter(a=>a.textContent===source);
+    assert(matches.length,id+": missing nested source");
+    for(const a of matches) {
+      assert.equal(a.href,url,id);
+      assert(a.title.includes(payload.sha256),id+": missing file checksum");
+    }
+  }
 }
 // Exercise both actual route branches, including '+' query decoding. The two
 // added models are individual profiles and must never request a census record.
@@ -526,6 +564,27 @@ app.state.allModels=true;
 app.renderCatalogue();
 assert.equal(doc.querySelector("#ring-cards").children.length,133);
 assert.equal(app.state.rankEightTotal,133);
+const tableLines=read("../../manuscripts/revised/verification/rank8/models.tex").split("\n");
+const paperIDs=new Map(json("../../manuscripts/revised/catalogues/rank8-atlas.json")
+  .matches.map(m=>[m.row,m.atlas_id]));
+const indexedModels=app.state.models.filter(r=>r.rank===8);
+for(const [index,model] of indexedModels.entries()) {
+  const number=String(index+1);
+  assert.equal(model.number,number,model.id);
+  if (index<96) assert.equal(paperIDs.get(number),model.id);
+  const line=Number(new URL(model.table_url).hash.slice(2));
+  assert.equal(tableLines[line-1].match(/^\d+/)[0],number);
+  assert(doc.querySelector("#ring-cards").children[index].textContent.includes("Table 1 · No. "+number));
+}
+for(const [query,id] of [["#128","Rank8-Q17"],["No. 98","Rank8-D10P"],["#94","R8_3_928"]]) {
+  doc.querySelector("#catalogue-search").value=query;
+  app.renderCatalogue();
+  const cards=doc.querySelector("#ring-cards");
+  assert.equal(cards.children.length,1,query);
+  assert(cards.textContent.includes(id),query);
+}
+doc.querySelector("#catalogue-search").value="";
+app.renderCatalogue();
 const listed8=app.state.data.grothendieck_rows.filter(row=>row.rank===8);
 assert.equal(listed8.length,42);
 assert.equal(listed8.reduce((count,row)=>count+row.rings,0),133);
