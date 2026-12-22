@@ -1,6 +1,6 @@
 # Project guide
 
-**Rank eight · 23 December 2026.** The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 133 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2173) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
+**Rank eight · 23 December 2026.** The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 133 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2172) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
 
 > **Primarily AI-generated research. Complete human verification is pending.** Exact checks establish only their stated computational scope.
 
@@ -17,7 +17,7 @@
 
 ## Rank eight
 
-The [construction table](../manuscripts/revised/verification/rank8/models.tex) contains 98 commutative and 35 noncommutative rings. Of the 133 rings, 115 have a nontrivial proper fusion subcategory. Of the 62 rings with quadratic dimension field, nine are simple and commutative. Nos. 75–77 have odd field norm. Nos. 102, 120–123 and 127 have even field norm. The classification uses no census data. [Table 2](../manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](../manuscripts/revised/rank8.pdf#page=2173) shows that No. 48 is the unique ring with dimension field of degree eight.
+The [construction table](../manuscripts/revised/verification/rank8/models.tex) contains 98 commutative and 35 noncommutative rings. Of the 133 rings, 115 have a nontrivial proper fusion subcategory. Of the 62 rings with quadratic dimension field, nine are simple and commutative. Nos. 75–77 have odd field norm. Nos. 102, 120–123 and 127 have even field norm. The classification uses no census data. [Table 2](../manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](../manuscripts/revised/rank8.pdf#page=2172) shows that No. 48 is the unique ring with dimension field of degree eight.
 
 The [independent profile comparison](../manuscripts/revised/catalogues/compare_rank8.py) identifies all 96 earlier Atlas profiles with realized rings. R8_3_928 is the quaternion ring, No. 94, and R8_3_1154 is the Hecke dual H₄, No. 96. The unchanged census contains 4,500 inputs through multiplicity three, with 4,404 exclusions. The realized counts at exact multiplicities one, two and three are 48, 29 and 19.
 

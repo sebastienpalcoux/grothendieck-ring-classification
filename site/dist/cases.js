@@ -553,9 +553,9 @@
     const node = section("sources", "Sources & provenance", "05 / COMPLETE RECORDED EVIDENCE");
     const actions = el("div", "case-source-actions");
     if (ring.rank === 8) {
-      actions.append(link("Rank-eight classification ↗", "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf"));
+      actions.append(link("Rank-eight classification ↗", "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/rank8.pdf"));
       if (ring.status !== "excluded" && ring.status !== "unresolved")
-        actions.append(link("Maps to the rank-eight catalogue ↗", "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/catalogues/rank8-atlas.json"));
+        actions.append(link("Maps to the rank-eight catalogue ↗", "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/catalogues/rank8-atlas.json"));
       if (ring.report_url) actions.append(link((ring.report_label || "Construction") + " ↗", ring.report_url));
       else actions.append(link("Earlier rank-eight census paper ↗", "./papers/rank8.pdf"));
       actions.append(recordDownload(ring));

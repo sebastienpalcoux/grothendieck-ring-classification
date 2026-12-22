@@ -18,7 +18,7 @@ The following inventory lists the atlas manuscripts once, in rank order. Counts 
 | Rank five | [PDF](revised/rank5.pdf) | [TeX](revised/rank5.tex) | 30 |
 | Rank six | [PDF](revised/rank6.pdf) | [TeX](revised/rank6.tex) | 98 |
 | Rank seven | [PDF](revised/rank7.pdf) | [TeX](revised/rank7.tex) | 200 |
-| Rank eight, arbitrary multiplicities | [PDF](revised/rank8.pdf) | [TeX](revised/rank8.tex) | 2224 |
+| Rank eight, arbitrary multiplicities | [PDF](revised/rank8.pdf) | [TeX](revised/rank8.tex) | 2222 |
 | Rank eight, earlier bounded census | [PDF](rank8/paper/rank8.pdf) | [TeX](rank8/paper/rank8.tex) | 153 |
 | Rank-nine and rank-ten multiplicity-one classification | [PDF](../publications/rank9-rank10/paper/rank9-rank10.pdf) | [TeX](../publications/rank9-rank10/paper/rank9-rank10.tex) | 35 |
 | Rank-nine multiplicity-two classification | [PDF](../publications/rank9-m2/paper/rank9-m2.pdf) | [TeX](../publications/rank9-m2/paper/rank9-m2.tex) | 57 |

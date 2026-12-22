@@ -14,7 +14,7 @@ The full replay runs offline. It requires Python 3.10 or later with assertions e
 
 For a shorter check of the 133 realized rings, run `python3 -B checks/inventory.py`. The four former candidates have individual programs for [No. 94](../manuscripts/revised/verification/rank8/checks/a1.py), [No. 126](../manuscripts/revised/verification/rank8/checks/a2.py), [No. 130](../manuscripts/revised/verification/rank8/checks/a3.py) and [No. 133](../manuscripts/revised/verification/rank8/checks/a4.py). The manuscript explains the structural arguments and how each finite calculation enters its proof.
 
-Use the [index of individual checks](../manuscripts/revised/verification/rank8/checks/index.md) to find the corresponding lines of the transcript. For example, `python3 -B checks/replay.py inventory pueight` runs just those two checks and compares their outputs. The [paper](../manuscripts/revised/rank8.pdf#page=2174) describes the mathematical inputs and their role in the proof.
+Use the [index of individual checks](../manuscripts/revised/verification/rank8/checks/index.md) to find the corresponding lines of the transcript. For example, `python3 -B checks/replay.py inventory pueight` runs just those two checks and compares their outputs. The [paper](../manuscripts/revised/rank8.pdf#page=2173) describes the mathematical inputs and their role in the proof.
 
 ### Independent comparison with the Atlas
 

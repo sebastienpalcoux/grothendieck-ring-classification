@@ -1,6 +1,6 @@
 # Current research frontier
 
-**Rank eight · 23 December 2026.** The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 133 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2173) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Open census tensor](../site/dist/downloads/census-open-cases.py)
+**Rank eight · 23 December 2026.** See the [changes since v2](RANK8_CHANGES.md). The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 133 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2172) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Open census tensor](../site/dist/downloads/census-open-cases.py)
 
 > **Primarily AI-generated research. Complete human verification is pending.** Exact checks establish only their stated computational scope.
 
@@ -71,8 +71,8 @@ The 133 rings include 115 with a proper nontrivial fusion subcategory, 104 with 
 | 7 | 0 |
 | 8 | 1 |
 
-No. 98 has dimension 100 + 40√5 and maximum multiplicity four. [Theorem 59.17](../manuscripts/revised/rank8.pdf#page=418) identifies its ring in the unitary even part of [Liu’s fixed point planar algebra at N = 4](https://arxiv.org/pdf/1507.06030v3#page=50). A second construction starts with the [rank-ten rules of Xu](https://arxiv.org/pdf/1608.04119#page=9).
+No. 98 has dimension 100 + 40√5 and maximum multiplicity four. [Theorem 59.17](../manuscripts/revised/rank8.pdf#page=417) identifies its ring in the unitary even part of [Liu’s fixed point planar algebra at N = 4](https://arxiv.org/pdf/1507.06030v3#page=50). A second construction starts with the [rank-ten rules of Xu](https://arxiv.org/pdf/1608.04119#page=9).
 
-No. 128 is a noncommutative ring of maximum multiplicity 17. [Theorem 209.4](../manuscripts/revised/rank8.pdf#page=1016) realizes it by bimodules over 1 + U₇. It shares its [rank-26 center](../manuscripts/revised/rank8.pdf#page=1020) with Nos. 123 and 127. The [algebra calculation](../manuscripts/revised/verification/rank8/checks/q17.gp) and the [three induction tables](../manuscripts/revised/verification/rank8/rank26.json) give the details. The [correction to v2](../manuscripts/revised/rank8.pdf#page=596) explains why the matrix label must be counted twice.
+No. 128 is a noncommutative ring of maximum multiplicity 17. [Theorem 209.4](../manuscripts/revised/rank8.pdf#page=1015) realizes it by bimodules over 1 + U₇. It shares its [rank-26 center](../manuscripts/revised/rank8.pdf#page=1019) with Nos. 123 and 127. The [algebra calculation](../manuscripts/revised/verification/rank8/checks/q17.gp) and the [three induction tables](../manuscripts/revised/verification/rank8/rank26.json) give the details. The [induction calculation](../manuscripts/revised/rank8.pdf#page=595) explains why the matrix label must be counted twice.
 
-[Table 2](../manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](../manuscripts/revised/rank8.pdf#page=2173) shows that No. 48 is the unique ring with dimension field of degree eight.
+[Table 2](../manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](../manuscripts/revised/rank8.pdf#page=2172) shows that No. 48 is the unique ring with dimension field of degree eight.

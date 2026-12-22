@@ -867,9 +867,9 @@ function renderRingProfile() {
         panel.append(link("Earlier rank-eight census paper ↗","./papers/rank8.pdf"));
       else if (!ring.outside_census)
         panel.append(link((ring.report_label || "Construction")+" ↗",ring.report_url));
-      panel.append(link("Rank-eight classification ↗","https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/rank8.pdf"));
+      panel.append(link("Rank-eight classification ↗","https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/rank8.pdf"));
       if (!ring.outside_census)
-        panel.append(link("Maps to the rank-eight catalogue ↗","https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c/manuscripts/revised/catalogues/rank8-atlas.json"));
+        panel.append(link("Maps to the rank-eight catalogue ↗","https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/catalogues/rank8-atlas.json"));
     } else {
       panel.append(link(ring.report_url ? (ring.report_label || "Rank-nine/ten research report") + " ↗" : `Rank-${ring.rank} manuscript ↗`,ring.report_url || rankPaper(ring)));
     }

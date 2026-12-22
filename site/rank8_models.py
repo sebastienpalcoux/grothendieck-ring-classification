@@ -19,32 +19,32 @@ QUATERNION_CHECK = PAPER + "verification/rank8/checks/a1.py"
 DIGESTS = {
     CATALOGUE: "aa71d6d9815d27c49bdade6018f5d8ed0b022de51cef784478548711d5d7ae42",
     MAPS: "9eec404c0120b2d428cbd2233de6bc1d0576c007f983d407f67bd8f902732742",
-    MANUSCRIPT: "e3aa778400ea4b77758daea207f738031ae53a080ce7be161c50184297626154",
+    MANUSCRIPT: "0404724cb449d88a1dba56d2ce4e0114c5a85886c4bfbe5d9081838cbe399c77",
     QUATERNION_CHECK: "50da67b5fc7e3e778c161af71f5fb90d2cb93bd9a4494a29f5693dc95f8fddc8",
     PREVIOUS: "e3b0df68b248035e27291e29a5d8b0f9b6eb4b3145573a09f8931722c218dfd9",
 }
-EDITION = "f7f21784d40a1fc8363fa0a7bedd4a6c3f35bc4c"
+EDITION = "a2ff0aaefbd8984083e0767589234adbdf7685ec"
 BLOB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/" + EDITION + "/"
 # Label, number and page for the unitary constructions cited in this guide.
 THEOREMS = {
-    "quat": ("quaternionconstruction", "321.1", 1308),
-    "H4": ("hecke", "26.1", 214),
-    "S1": ("silverpair", "217.1", 1047),
-    "AGL8": ("seven", "8.1", 66),
-    "C7m7": ("seven", "8.1", 66),
-    "S3": ("silverthird", "218.1", 1049),
-    "S4": ("silverfourth", "219.1", 1051),
-    "S5": ("silverpair", "217.1", 1047),
-    "thirteen10R": ("q2", "209.1", 1013),
-    "C7m14": ("seven", "8.1", 66),
-    "R15": ("a2", "326.1", 1322),
-    "thirteen16R": ("q4", "208.1", 1009),
-    "H8": ("hecke", "26.1", 214),
-    "R": ("a3", "328.1", 1327),
-    "cubic-pair": ("b27", "184.1", 926),
-    "C7m42": ("a4", "334.1", 1346),
-    "D10P": ("symfour", "59.17", 418),
-    "thirteen17N": ("q17", "209.4", 1016),
+    "quat": ("quaternionconstruction", "321.1", 1307),
+    "H4": ("hecke", "26.1", 213),
+    "S1": ("silverpair", "217.1", 1046),
+    "AGL8": ("seven", "8.1", 65),
+    "C7m7": ("seven", "8.1", 65),
+    "S3": ("silverthird", "218.1", 1048),
+    "S4": ("silverfourth", "219.1", 1050),
+    "S5": ("silverpair", "217.1", 1046),
+    "thirteen10R": ("q2", "209.1", 1012),
+    "C7m14": ("seven", "8.1", 65),
+    "R15": ("a2", "326.1", 1321),
+    "thirteen16R": ("q4", "208.1", 1008),
+    "H8": ("hecke", "26.1", 213),
+    "R": ("a3", "328.1", 1326),
+    "cubic-pair": ("b27", "184.1", 925),
+    "C7m42": ("a4", "334.1", 1345),
+    "D10P": ("symfour", "59.17", 417),
+    "thirteen17N": ("q17", "209.4", 1015),
 }
 UNITARY = "https://doi.org/10.1112/jlms.70532"
 H4 = "R8_3_1154"
