@@ -67,6 +67,7 @@
 .level-1, [data-jump="1"] { --tone: var(--first) }
 .level-2, [data-jump="2"] { --tone: var(--second) }
 .level-3, [data-jump="3"] { --tone: var(--third) }
+.level-4, [data-jump="4"] { --tone: #71436d }
 .level-nav { border-top: 1px solid var(--rule); margin-bottom: 1.6rem }
 .level-nav a {
   display: grid;
@@ -171,7 +172,7 @@
 @media (max-width: 900px) {
   .catalogue-layout { grid-template-columns: 1fr; gap: 1.3rem; margin-top: 1.5rem }
   .sidebar { position: static; max-height: none; overflow: visible; padding: 0; min-width: 0 }
-  .level-nav { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; margin-bottom: 1rem }
+  .level-nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; margin-bottom: 1rem }
   .level-nav a { gap: .5rem }
   .construction-toolbar { grid-template-columns: 2fr 1fr 1fr 1.8fr; align-items: start }
   .construction-toolbar > :is(.keyword, .level-select) { grid-column: auto }
@@ -191,8 +192,9 @@
   .papers span { width: 100% }
   .papers a { line-height: 2.6 }
   .level-nav { gap: .5rem }
-  .level-nav a { display: flex; flex-direction: column; text-align: center; font-size: .77rem }
-  .nav-total { margin-top: auto }
+  .level-nav a { gap: .35rem; font-size: .77rem; line-height: 1.35 }
+  .nav-index { width: 1.5rem; height: 1.5rem; font-size: .96rem }
+  .nav-total { font-size: .7rem }
   .construction-toolbar { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem .75rem }
   .construction-toolbar > :is(.keyword, .level-select) { grid-column: 1/-1 }
   .construction-toolbar .property-grid { grid-template-columns: 1fr }
@@ -217,7 +219,18 @@
   .level { margin-bottom: 1rem }
 }
 
-/* Sources and comparison within the intermediate level. */
+/* Keep the rank series in view, with higher ranks available on demand. */
+.atlas-additions { border-block: 1px solid var(--rule); margin-block: .5rem }
+.atlas-additions > summary {
+  background: color-mix(in srgb, var(--tone) 5%, transparent);
+  color: var(--tone);
+  padding: 1.1rem .95rem;
+  font: 600 .93rem/1.5 var(--sans);
+}
+.more-count { display: inline-block; margin-left: .75rem; font: .8rem var(--mono); color: var(--ink-soft) }
+@media print { .atlas-additions::details-content { display: block; content-visibility: visible } }
+
+/* Known examples have their own heading and a common mathematical question. */
 .entry-metrics .earlier {
   color: var(--tone);
   font-size: .77rem;
@@ -225,34 +238,36 @@
   letter-spacing: .02em;
 }
 .morita-note {
-  background: #f3ebdf;
-  border-inline-start: 3px solid #b56b40;
+  background: #f2eaf0;
+  border-inline-start: 3px solid var(--tone);
   margin: 1.4rem 0 .8rem;
   padding: 1.15rem clamp(1rem, 2vw, 1.55rem);
   font-size: .85rem;
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
-.note-title, .family-index { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; align-items: baseline }
-.note-title { justify-content: space-between; margin-bottom: .55rem }
-.note-title h3 { font: 500 clamp(1.3rem, 2vw, 1.65rem)/1.25 var(--serif); letter-spacing: -.018em }
-.morita-note p { color: #393d49; font-size: .94rem }
+.morita-note h3 { font: 500 clamp(1.3rem, 2vw, 1.65rem)/1.25 var(--serif); letter-spacing: -.018em }
+#construction-main .morita-note p { margin-top: .65rem; color: #393d49; font-size: .94rem }
 .morita-note summary { width: fit-content; padding: .65rem 0 .05rem; font-weight: 600; color: var(--tone) }
 .morita-note details[open] summary { margin-bottom: .5rem }
 .morita-note dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem }
-.morita-note dl div { padding-top: .4rem; border-top: 1px solid #cdbba4 }
+.morita-note dl div { padding-top: .4rem; border-top: 1px solid #d1bccd }
 .morita-note dt { font: 600 1.05rem var(--serif) }
 .morita-note dd { margin: .15rem 0 0; font-variant-numeric: tabular-nums }
-.morita-note a, .family-index a {
+.morita-note a {
   color: var(--tone);
   text-decoration: underline;
   text-underline-offset: .2rem;
-  text-decoration-color: #be987a;
+  text-decoration-color: #b496b1;
 }
-.family-index { margin-top: .9rem; row-gap: 0; font: 600 .81rem/2.35 var(--sans) }
-.family-index .all-two { color: var(--ink-soft); font-weight: 400 }
+@media (min-width: 1100px), (min-width: 760px) and (max-width: 900px) {
+  .level-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.2rem }
+  .level-4 :is(.chapter, .top-link) { grid-column: 1 / -1 }
+  .level-4 .construction-entry { padding-block: 1.25rem }
+  .level-4 .entry-heading h3 { font-size: 1.55rem }
+  .level-4 .construction-description { font-size: .95rem }
+}
 @media (max-width: 560px) {
   .morita-note dl { grid-template-columns: repeat(2, 1fr) }
-  .family-index a { padding-block: .25rem }
+  .more-count { display: block; margin: .35rem 0 0 1.1rem }
 }
-@media print { .family-index, .note-title a { display: none } }

@@ -1,23 +1,28 @@
 {
   "schema": "fusion-category-constructions/v2",
   "updated": "2026-12-22",
-  "meaning": "Fusion rules tell us how simple objects multiply. How do we find an associator satisfying the pentagon identity? The classification series presents new fusion categories alongside earlier examples that still require a special construction. The three levels describe how the categories are built.",
-  "coverage": "The catalogue includes new models from the classification series and the Atlas. Entries marked “Earlier work” highlight constructions already explicit in the literature. A planar algebra or an exact solution of Izumi’s equations can give a complete construction even when a more conceptual description remains elusive. Each entry corresponds to one set of fusion rules. Inequivalent tensor categories with the same rules share an entry.",
+  "meaning": "The classification of Grothendieck rings leads to fusion categories for which we found no earlier explicit construction. Levels 1–3 describe how these examples arise, from solving the pentagon equations to applying familiar models. Level 4 asks whether the known Extended Haagerup categories fit into a larger family.",
+  "coverage": "We looked for an explicit construction of the fusion category before its appearance in the classification project, including the Atlas and companion papers. The fusion rules, the ingredients or the general method may have been known earlier. An earlier realization may still come to light. We group categories with identical fusion rules in one entry. The four known examples in Level 4 are counted separately.",
   "levels": [
     {
-      "title": "New models",
+      "title": "Direct solutions and new models",
       "subtitle": "The construction solves the pentagon equations directly or introduces a new model. Some of these models start from a graph and a connection, others from generators and relations.",
       "nav": "New models"
     },
     {
       "title": "Solutions in established frameworks",
       "nav": "Explicit solutions",
-      "subtitle": "The framework is known, but the essential step is specific to the example. It can be a planar algebra generator, a solution of Izumi’s equations or a module category whose Morita dual gives the desired fusion rules."
+      "subtitle": "A familiar framework leaves a substantial problem to solve. Examples include solving Izumi’s equations for a particular near-group category and finding a module category whose Morita dual has the required fusion rules."
     },
     {
       "title": "New uses of known models",
-      "subtitle": "The building blocks and operations are established. The examples here depend on a specific choice of action, cocycle, subgroup or algebra and the resulting fusion rules.",
+      "subtitle": "The method and the building blocks are known. A specific action, cocycle, subgroup or algebra gives a fusion category for which we found no earlier explicit construction.",
       "nav": "Known models"
+    },
+    {
+      "title": "Known categories in search of a conceptual model",
+      "nav": "Known categories",
+      "subtitle": "All four Extended Haagerup categories have explicit constructions. Is there a uniform construction that produces this Morita class as part of a wider family?"
     }
   ],
   "entries": [
@@ -253,366 +258,6 @@
       "related": []
     },
     {
-      "id": "F_{2,15}",
-      "level": 2,
-      "rank": 4,
-      "multiplicity": 2,
-      "earlier": true,
-      "title": "Haagerup ℋ₁",
-      "dimension": "(39 + 9√13)/2",
-      "construction": "The smaller even part of the Haagerup subfactor has four simples. Starting in ℋ₂, choose a noninvertible simple ξ of dimension (3 + √13)/2. An algebra on 1 ⊕ ξ gives ℋ₁ as its category of bimodules.",
-      "keywords": "original Haagerup family H1 Morita subfactor Q-system",
-      "links": [
-        {
-          "text": "Grossman–Snyder · Lemma 3.18",
-          "url": "https://arxiv.org/pdf/1102.2631#page=22"
-        },
-        {
-          "text": "Rank 4 · Table 1",
-          "url": "https://hexagonmath.org/pdf/2611.00645v3#page=2"
-        }
-      ],
-      "related": [
-        "R6_1_15"
-      ],
-      "row": 11
-    },
-    {
-      "id": "F_{2,2}",
-      "level": 2,
-      "rank": 4,
-      "multiplicity": 2,
-      "earlier": true,
-      "title": "The principal even part of 2D2",
-      "dimension": "20 + 8√5",
-      "construction": "A generator in the graph planar algebra of 2D2 gives a rank-four even part with two invertible objects. A second route starts from the Haagerup–Izumi category on C₄ and de-equivariantizes by C₂.",
-      "keywords": "2D2 planar algebra subfactor Morita principal even part",
-      "links": [
-        {
-          "text": "Morrison–Penneys",
-          "url": "https://arxiv.org/pdf/1406.3401#page=3"
-        },
-        {
-          "text": "Grossman · 2D2 and 4442",
-          "url": "https://arxiv.org/pdf/1612.07185#page=15"
-        },
-        {
-          "text": "Rank 4 · Table 1",
-          "url": "https://hexagonmath.org/pdf/2611.00645v3#page=2"
-        }
-      ],
-      "related": [
-        "R6_2_34",
-        "R8_1_15",
-        "Rank8-116",
-        "R8_2_37"
-      ],
-      "row": 12
-    },
-    {
-      "id": "F_{3,24}",
-      "level": 2,
-      "rank": 4,
-      "multiplicity": 3,
-      "earlier": true,
-      "title": "The near-group category C₃ + 3",
-      "dimension": "(21 + 3√21)/2",
-      "construction": "The even part of the Izumi–Xu subfactor has three invertibles and one simple of dimension (3 + √21)/2. Izumi’s equations give a Cuntz algebra model. The symmetrically self-dual 2221 planar algebra leads to a graded extension of rank eight.",
-      "keywords": "near-group Izumi equations C3+3 2221 planar algebra subfactor",
-      "links": [
-        {
-          "text": "Izumi · Example 9.4",
-          "url": "https://arxiv.org/pdf/1512.04288#page=72"
-        },
-        {
-          "text": "Rank 4 · Table 1",
-          "url": "https://hexagonmath.org/pdf/2611.00645v3#page=2"
-        }
-      ],
-      "related": [
-        "R8_3_448",
-        "F_{6,81}",
-        "R8_3_458",
-        "Rank8-110"
-      ],
-      "row": 13
-    },
-    {
-      "id": "F_{6,81}",
-      "level": 2,
-      "rank": 4,
-      "multiplicity": 6,
-      "earlier": true,
-      "title": "The near-group category C₃ + 6",
-      "dimension": "24 + 12√3",
-      "construction": "The noninvertible object has dimension 3 + 2√3. Izumi’s classification gives two complex-conjugate unitary categories with these rules. Their symmetry is a starting point for several equivariantizations in ranks five and eight.",
-      "keywords": "near-group C3+6 Izumi equations Liu Snyder",
-      "links": [
-        {
-          "text": "Izumi · Thm. 10.19",
-          "url": "https://arxiv.org/pdf/1512.04288#page=90"
-        },
-        {
-          "text": "Rank 4 · Table 1",
-          "url": "https://hexagonmath.org/pdf/2611.00645v3#page=2"
-        }
-      ],
-      "related": [
-        "F_{3,24}",
-        "R5_3_40",
-        "R8_3_334",
-        "R8_3_274",
-        "Rank8-112"
-      ],
-      "row": 15
-    },
-    {
-      "id": "R5_4_55",
-      "level": 2,
-      "rank": 5,
-      "multiplicity": 4,
-      "earlier": true,
-      "title": "The near-group category V₄ + 4",
-      "dimension": "16 + 8√2",
-      "construction": "With the Klein group in place of C₄, Izumi’s equations give a different category of the same dimension. The two fusion rings have the same simple dimensions and maximum multiplicity, but here all five simples are self-dual.",
-      "keywords": "near-group V4+4 C2 x C2 Klein four Izumi equations",
-      "links": [
-        {
-          "text": "Izumi · Example 9.6",
-          "url": "https://arxiv.org/pdf/1512.04288#page=73"
-        },
-        {
-          "text": "Rank 5 · Table 1",
-          "url": "https://hexagonmath.org/pdf/2611.00986v3#page=2"
-        }
-      ],
-      "related": [
-        "R5_4_123",
-        "R6_5_17"
-      ]
-    },
-    {
-      "id": "R5_4_123",
-      "level": 2,
-      "rank": 5,
-      "multiplicity": 4,
-      "earlier": true,
-      "title": "The near-group category C₄ + 4",
-      "dimension": "16 + 8√2",
-      "construction": "A symmetric bicharacter on the cyclic group of order four enters Izumi’s solution. The single noninvertible simple has dimension 2 + 2√2. Two of the invertible objects form a non-self-dual pair.",
-      "keywords": "near-group C4+4 Izumi equations bicharacter",
-      "links": [
-        {
-          "text": "Izumi · Example 9.5",
-          "url": "https://arxiv.org/pdf/1512.04288#page=72"
-        },
-        {
-          "text": "Rank 5 · Table 1",
-          "url": "https://hexagonmath.org/pdf/2611.00986v3#page=2"
-        }
-      ],
-      "related": [
-        "R5_4_55",
-        "R6_5_17"
-      ]
-    },
-    {
-      "id": "R6_1_15",
-      "level": 2,
-      "rank": 6,
-      "multiplicity": 1,
-      "earlier": true,
-      "title": "Haagerup ℋ₂ and ℋ₃",
-      "dimension": "(39 + 9√13)/2",
-      "construction": "The rank-six even part ℋ₂ has three invertible and three noninvertible simples. For α of order three, bimodules over 1 ⊕ α ⊕ α² give ℋ₃. The two categories have identical fusion rules and are inequivalent as tensor categories.",
-      "keywords": "original Haagerup family H2 H3 Morita HI(C3) Haagerup–Izumi subfactor",
-      "links": [
-        {
-          "text": "Grossman–Snyder · Thm. 1.4",
-          "url": "https://arxiv.org/pdf/1102.2631#page=4"
-        },
-        {
-          "text": "Algebra construction",
-          "url": "https://arxiv.org/pdf/1102.2631#page=22"
-        },
-        {
-          "text": "Rank 6 · Catalogue",
-          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=4"
-        }
-      ],
-      "related": [
-        "F_{2,15}",
-        "R8_1_15"
-      ]
-    },
-    {
-      "id": "R6_2_34",
-      "level": 2,
-      "rank": 6,
-      "multiplicity": 2,
-      "earlier": true,
-      "title": "The dual even part of 2D2 · TT₃",
-      "dimension": "20 + 8√5",
-      "construction": "The other side of the 2D2 subfactor has six simples. Two Fibonacci objects generate this category. Their tensor products in the two possible orders give a pair of distinct dual simples.",
-      "keywords": "2D2 TT3 Fibonacci Morita noncommutative subfactor",
-      "links": [
-        {
-          "text": "Edie-Michell · Def. 2.5",
-          "url": "https://arxiv.org/pdf/1904.08909#page=6"
-        },
-        {
-          "text": "Morrison–Penneys",
-          "url": "https://arxiv.org/pdf/1406.3401#page=3"
-        },
-        {
-          "text": "Rank 6 · Catalogue",
-          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=4"
-        }
-      ],
-      "related": [
-        "F_{2,2}",
-        "R6_6_1712",
-        "R8_3_715"
-      ]
-    },
-    {
-      "id": "R6_2_98",
-      "level": 2,
-      "rank": 6,
-      "multiplicity": 2,
-      "earlier": true,
-      "title": "The cyclic Haagerup–Izumi dual for C₄",
-      "dimension": "40 + 16√5",
-      "construction": "Take bimodules over the Q-system on 1 ⊕ ρ in the cyclic order-four model. The dual has rank six and commutative fusion rules. Only two invertibles remain, corresponding to the elements of C₄ killed by doubling.",
-      "keywords": "Haagerup–Izumi HI(C4) Morita Q-system C4 dual subfactor",
-      "links": [
-        {
-          "text": "Grossman · HI(C₄)",
-          "url": "https://arxiv.org/pdf/1612.07185#page=15"
-        },
-        {
-          "text": "Rank 6 · §20.1",
-          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=80"
-        }
-      ],
-      "related": [
-        "R8_1_15",
-        "R6_2_143",
-        "R8_2_535",
-        "R8_2_868"
-      ]
-    },
-    {
-      "id": "R6_2_143",
-      "level": 2,
-      "rank": 6,
-      "multiplicity": 2,
-      "earlier": true,
-      "title": "The cyclic Haagerup–Izumi dual for C₅",
-      "dimension": "(145 + 25√29)/2",
-      "construction": "The cyclic order-five model has ten simples. Passing to bimodules over 1 ⊕ ρ produces a rank-six dual. Here the 2-torsion is trivial, so the unit is its only invertible object.",
-      "keywords": "Haagerup–Izumi HI(C5) Morita Q-system C5 dual subfactor",
-      "links": [
-        {
-          "text": "Grossman–Snyder · §6.6",
-          "url": "https://arxiv.org/pdf/1102.2631#page=35"
-        },
-        {
-          "text": "Rank 6 · §20.1",
-          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=80"
-        }
-      ],
-      "related": [
-        "R6_2_98",
-        "R8_2_535",
-        "R8_2_868"
-      ]
-    },
-    {
-      "id": "R6_5_17",
-      "level": 2,
-      "rank": 6,
-      "multiplicity": 5,
-      "earlier": true,
-      "title": "The near-group category C₅ + 5",
-      "dimension": "(45 + 15√5)/2",
-      "construction": "The rank-six paper revisits Izumi’s fifth-root parameters and corrects the printed dimension of the noninvertible simple to (5 + 3√5)/2. The same group of invertibles also occurs at multiplicity 40.",
-      "keywords": "C5+5 near-group Izumi equations",
-      "links": [
-        {
-          "text": "Izumi · Example 13.8",
-          "url": "https://arxiv.org/pdf/1512.04288#page=124"
-        },
-        {
-          "text": "Rank 6 · §18.1",
-          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=64"
-        }
-      ],
-      "related": [
-        "C5+40",
-        "C6plus6"
-      ]
-    },
-    {
-      "id": "R6_6_1764",
-      "level": 2,
-      "rank": 6,
-      "multiplicity": 6,
-      "earlier": true,
-      "title": "Asaeda–Haagerup AH₁",
-      "dimension": "136 + 32√17",
-      "construction": "The subfactor of index (5 + √17)/2 gives a commutative even part of rank six. Its Morita class also contains the rank-nine categories AH₂ and AH₃ and three rank-eight categories with just two different fusion rings.",
-      "keywords": "Asaeda–Haagerup AH1 AH2 AH3 subfactor Morita",
-      "links": [
-        {
-          "text": "Grossman–Snyder · Tables 1–3",
-          "url": "https://arxiv.org/pdf/1202.4396#page=27"
-        },
-        {
-          "text": "Grossman–Izumi–Snyder",
-          "url": "https://arxiv.org/pdf/1501.07324#page=22"
-        },
-        {
-          "text": "Rank 6 · Catalogue",
-          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=5"
-        }
-      ],
-      "related": [
-        "R8_2_39",
-        "R8_2_484"
-      ]
-    },
-    {
-      "id": "R6_7_2274",
-      "level": 2,
-      "rank": 6,
-      "multiplicity": 7,
-      "earlier": true,
-      "title": "Extended Haagerup EH₁",
-      "dimension": "≈ 570.2468",
-      "construction": "Bigelow, Morrison, Peters and Snyder constructed an 8-box generator in a graph planar algebra and evaluated closed diagrams using jellyfish relations. The dual even part EH₁ is the only rank-six member of this Morita class. All six simples are self-dual.",
-      "keywords": "EH1 extended Haagerup planar algebra subfactor jellyfish Morita BMPS GMPPS",
-      "links": [
-        {
-          "text": "Bigelow–Morrison–Peters–Snyder",
-          "url": "https://arxiv.org/pdf/0909.4099#page=18"
-        },
-        {
-          "text": "Grossman et al. · §2.1",
-          "url": "https://arxiv.org/pdf/1810.06076#page=5"
-        },
-        {
-          "text": "Rank 6 · Catalogue",
-          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=5"
-        }
-      ],
-      "related": [
-        "Rank8-98",
-        "Rank8-114",
-        "Rank8-99"
-      ]
-    },
-    {
       "id": "R6_8_1660",
       "level": 2,
       "rank": 6,
@@ -649,35 +294,8 @@
       ],
       "related": [
         "Rank8-123",
-        "Rank8-C7m42",
-        "R6_5_17"
+        "Rank8-C7m42"
       ]
-    },
-    {
-      "id": "C6plus6",
-      "level": 2,
-      "rank": 7,
-      "multiplicity": 6,
-      "earlier": true,
-      "title": "The near-group category C₆ + 6",
-      "dimension": "30 + 6√15",
-      "construction": "The Evans–Gannon solution for the cyclic group of order six gives a unitary category of rank seven. The sole noninvertible simple has dimension 3 + √15 and occurs six times in its own square.",
-      "keywords": "C6+6 near-group Izumi equations cyclic Evans Gannon",
-      "links": [
-        {
-          "text": "Evans–Gannon · Table 2",
-          "url": "https://arxiv.org/pdf/1208.1500#page=30"
-        },
-        {
-          "text": "Rank 7 · Table 1",
-          "url": "https://hexagonmath.org/pdf/2612.01766v1#page=3"
-        }
-      ],
-      "related": [
-        "R6_5_17",
-        "Rank8-113"
-      ],
-      "row": 29
     },
     {
       "id": "HeckeDual",
@@ -736,223 +354,6 @@
       "row": 33
     },
     {
-      "id": "R8_1_15",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 1,
-      "earlier": true,
-      "title": "Haagerup–Izumi on C₄",
-      "dimension": "40 + 16√5",
-      "construction": "Izumi’s equations give a category with four invertibles and four noninvertible simples. Right tensoring by a generator acts on the noninvertibles as left tensoring by its inverse. This distinguishes the cyclic case from the Klein four case.",
-      "keywords": "Haagerup–Izumi HI(C4) generalized Haagerup Izumi equations 3^C4 2D2",
-      "links": [
-        {
-          "text": "Izumi · Thm. 9.2",
-          "url": "https://arxiv.org/pdf/1609.07604#page=58"
-        },
-        {
-          "text": "Grossman · 2D2 and 4442",
-          "url": "https://arxiv.org/pdf/1612.07185#page=15"
-        },
-        {
-          "text": "Rank 8 · Prop. 22.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=141"
-        }
-      ],
-      "related": [
-        "R8_1_69",
-        "R6_2_98",
-        "F_{2,2}",
-        "R8_1_12"
-      ],
-      "row": 43
-    },
-    {
-      "id": "R8_1_69",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 1,
-      "earlier": true,
-      "title": "Haagerup–Izumi on the Klein group",
-      "dimension": "40 + 16√5",
-      "construction": "Every invertible is its own inverse, so the analogous fusion rules are commutative. The associated subfactor is self-dual. The action cycling the three nonidentity invertibles leads to the 4442 example.",
-      "keywords": "Haagerup–Izumi V4 HI(V4) HI(C2 x C2) generalized Haagerup Izumi equations",
-      "links": [
-        {
-          "text": "Izumi · Thm. 9.4",
-          "url": "https://arxiv.org/pdf/1609.07604#page=60"
-        },
-        {
-          "text": "Grossman · 2D2 and 4442",
-          "url": "https://arxiv.org/pdf/1612.07185#page=15"
-        },
-        {
-          "text": "Rank 8 · Prop. 22.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=141"
-        }
-      ],
-      "related": [
-        "R8_1_15",
-        "Rank8-116",
-        "R8_1_53"
-      ],
-      "row": 45
-    },
-    {
-      "id": "R8_2_535",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 2,
-      "earlier": true,
-      "title": "The cyclic Haagerup–Izumi dual 𝒥₆",
-      "dimension": "120 + 36√10",
-      "construction": "In the order-six model, the Q-system on 1 ⊕ ρ gives a rank-eight category of bimodules. Two invertibles come from the 2-torsion of C₆. All eight simples are self-dual.",
-      "keywords": "Haagerup–Izumi HI(C6) J6 Morita Q-system C6 dual subfactor",
-      "links": [
-        {
-          "text": "Rank 8 · Thm. 74.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=517"
-        },
-        {
-          "text": "Grossman–Izumi · Example 4.5",
-          "url": "https://arxiv.org/abs/1501.07679"
-        },
-        {
-          "text": "Rank 8 · Table 1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=12"
-        }
-      ],
-      "related": [
-        "R6_2_98",
-        "R6_2_143",
-        "R8_2_868",
-        "R8_3_721"
-      ],
-      "row": 72
-    },
-    {
-      "id": "R8_2_39",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 2,
-      "earlier": true,
-      "title": "Asaeda–Haagerup AH₄ and AH₆",
-      "dimension": "136 + 32√17",
-      "construction": "A generalized Haagerup solution for C₄ × C₂ followed by C₂ de-equivariantization gives AH₄. Taking bimodules over an algebra of dimension four gives AH₆. They are inequivalent, with the same noncommutative fusion ring and cyclic group of four invertibles.",
-      "keywords": "Asaeda–Haagerup AH4 AH6 generalized Haagerup Morita subfactor orbifold",
-      "links": [
-        {
-          "text": "Grossman–Izumi–Snyder · Lemma 3.15",
-          "url": "https://arxiv.org/pdf/1501.07324#page=22"
-        },
-        {
-          "text": "Construction",
-          "url": "https://arxiv.org/pdf/1501.07324#page=32"
-        },
-        {
-          "text": "Rank 8 · Prop. 22.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=141"
-        }
-      ],
-      "related": [
-        "R6_6_1764",
-        "R8_2_484"
-      ],
-      "row": 73
-    },
-    {
-      "id": "R8_2_484",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 2,
-      "earlier": true,
-      "title": "Asaeda–Haagerup AH₅",
-      "dimension": "136 + 32√17",
-      "construction": "A two-dimensional algebra in AH₄ gives a different rank-eight Morita dual. The four invertibles now form the Klein group and the fusion rules are commutative. All its simple objects are self-dual.",
-      "keywords": "Asaeda–Haagerup AH5 Morita subfactor Klein V4",
-      "links": [
-        {
-          "text": "Grossman–Izumi–Snyder · Thm. 3.17",
-          "url": "https://arxiv.org/pdf/1501.07324#page=22"
-        },
-        {
-          "text": "Construction",
-          "url": "https://arxiv.org/pdf/1501.07324#page=32"
-        },
-        {
-          "text": "Rank 8 · Prop. 22.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=141"
-        }
-      ],
-      "related": [
-        "R6_6_1764",
-        "R8_2_39"
-      ],
-      "row": 74
-    },
-    {
-      "id": "R8_2_868",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 2,
-      "earlier": true,
-      "title": "The cyclic Haagerup–Izumi dual 𝒥₇",
-      "dimension": "7(53 + 7√53)/2",
-      "construction": "For C₇ the same Q-system construction again gives eight simples. There is just one invertible, and the three inverse pairs of nonidentity elements account for two triples of simples of dimensions d + 1 and d − 1, where d = (7 + √53)/2.",
-      "keywords": "Haagerup–Izumi HI(C7) J7 Morita Q-system C7 dual subfactor",
-      "links": [
-        {
-          "text": "Rank 8 · Thm. 74.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=517"
-        },
-        {
-          "text": "Gannon–Schopieray–Yadav",
-          "url": "https://arxiv.org/abs/2609.25185"
-        },
-        {
-          "text": "Rank 8 · Table 1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=12"
-        }
-      ],
-      "related": [
-        "R6_2_98",
-        "R6_2_143",
-        "R8_2_535",
-        "R8_3_721"
-      ],
-      "row": 77
-    },
-    {
-      "id": "R8_3_448",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 3,
-      "earlier": true,
-      "title": "The Izumi–Xu extension from 2221",
-      "dimension": "21 + 3√21",
-      "construction": "Symmetric self-duality of the 2221 planar algebra gives a C₂-graded fusion category. Its neutral component is C₃ + 3. One odd simple has dimension √3 and the other three have dimension (√3 + √7)/2.",
-      "keywords": "2221 Izumi–Xu graded extension planar algebra subfactor jellyfish C3+3",
-      "links": [
-        {
-          "text": "Morrison–Penneys · §5.1",
-          "url": "https://arxiv.org/pdf/1208.3637#page=25"
-        },
-        {
-          "text": "Grossman–Jordan–Snyder · §4",
-          "url": "https://arxiv.org/pdf/1211.6414#page=9"
-        },
-        {
-          "text": "Rank 8 · Prop. 5.7",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=39"
-        }
-      ],
-      "related": [
-        "F_{3,24}",
-        "Rank8-116"
-      ],
-      "row": 79
-    },
-    {
       "id": "R8_3_941",
       "level": 2,
       "rank": 8,
@@ -1003,157 +404,6 @@
         "Exceptional",
         "HeckeDual"
       ]
-    },
-    {
-      "id": "Rank8-98",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 4,
-      "earlier": true,
-      "title": "Extended Haagerup EH₂",
-      "dimension": "≈ 570.2468",
-      "construction": "The principal even part of the same subfactor has rank eight. It has a unique pair of non-self-dual simples, each of dimension about 3.6511. A Q-system in EH₂ leads to EH₃.",
-      "keywords": "EH2 extended Haagerup subfactor planar algebra BMPS jellyfish Morita GMPPS",
-      "links": [
-        {
-          "text": "Bigelow–Morrison–Peters–Snyder",
-          "url": "https://arxiv.org/pdf/0909.4099#page=18"
-        },
-        {
-          "text": "Grossman et al. · §2.2",
-          "url": "https://arxiv.org/pdf/1810.06076#page=6"
-        },
-        {
-          "text": "Rank 8 · Thm. 77.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=524"
-        }
-      ],
-      "related": [
-        "R6_7_2274",
-        "Rank8-114",
-        "Rank8-99"
-      ],
-      "row": 99
-    },
-    {
-      "id": "Rank8-99",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 4,
-      "earlier": true,
-      "title": "Extended Haagerup EH₄",
-      "dimension": "≈ 570.2468",
-      "construction": "Embedding the Extended Haagerup planar algebra into the graph planar algebra of Γ₄ gives a module category whose dual is EH₄. Like EH₂ it has maximum multiplicity four, but the members of its non-self-dual pair have dimension about 6.3022.",
-      "keywords": "EH4 extended Haagerup subfactor Morita graph planar algebra GMPPS",
-      "links": [
-        {
-          "text": "Grossman et al. · §2.4",
-          "url": "https://arxiv.org/pdf/1810.06076#page=8"
-        },
-        {
-          "text": "Graph embeddings",
-          "url": "https://arxiv.org/pdf/1810.06076#page=45"
-        },
-        {
-          "text": "Rank 8 · Thm. 77.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=524"
-        }
-      ],
-      "related": [
-        "R6_7_2274",
-        "Rank8-98",
-        "Rank8-114"
-      ],
-      "row": 100
-    },
-    {
-      "id": "Rank8-113",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 7,
-      "earlier": true,
-      "title": "The near-group category C₇ + 7",
-      "dimension": "(77 + 7√77)/2",
-      "construction": "The rank-eight paper gives a common Fourier construction for multiplicities 7 and 14. At multiplicity 7 the coefficient is a scalar. At 14 the same calculation requires a two-by-two matrix.",
-      "keywords": "C7+7 near-group Izumi equations cyclic",
-      "links": [
-        {
-          "text": "Evans–Gannon · Table 2",
-          "url": "https://arxiv.org/pdf/1208.1500#page=30"
-        },
-        {
-          "text": "Rank 8 · Thm. 8.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=56"
-        }
-      ],
-      "related": [
-        "C6plus6",
-        "Rank8-123",
-        "Rank8-C7m42"
-      ],
-      "row": 114
-    },
-    {
-      "id": "Rank8-114",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 7,
-      "earlier": true,
-      "title": "Extended Haagerup EH₃",
-      "dimension": "≈ 570.2468",
-      "construction": "The embedding into the graph planar algebra of Γ₃ produces a module category whose dual is EH₃. Equivalently, take bimodules over the Q-system on 1 ⊕ f⁽⁶⁾ in EH₂. The non-self-dual pair has dimension about 2.6511.",
-      "keywords": "EH3 extended Haagerup graph planar algebra subfactor Morita Q-system GMPPS",
-      "links": [
-        {
-          "text": "Grossman et al. · Remark 2.3",
-          "url": "https://arxiv.org/pdf/1810.06076#page=6"
-        },
-        {
-          "text": "Graph embeddings",
-          "url": "https://arxiv.org/pdf/1810.06076#page=45"
-        },
-        {
-          "text": "Rank 8 · Thm. 77.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=524"
-        }
-      ],
-      "related": [
-        "R6_7_2274",
-        "Rank8-98",
-        "Rank8-99"
-      ],
-      "row": 115
-    },
-    {
-      "id": "Rank8-116",
-      "level": 2,
-      "rank": 8,
-      "multiplicity": 9,
-      "earlier": true,
-      "title": "The 4442 even part",
-      "dimension": "120 + 48√5",
-      "construction": "Morrison and Penneys constructed the 4442 planar algebra using one-strand jellyfish relations. The same even part arises by equivariantizing the Klein four Haagerup–Izumi category by the order-three symmetry cycling its nonidentity invertibles.",
-      "keywords": "4442 subfactor planar algebra jellyfish triality Morita",
-      "links": [
-        {
-          "text": "Morrison–Penneys",
-          "url": "https://arxiv.org/pdf/1208.3637#page=1"
-        },
-        {
-          "text": "Grossman · 2D2 and 4442",
-          "url": "https://arxiv.org/pdf/1612.07185#page=15"
-        },
-        {
-          "text": "Rank 8 · Thm. 55.1",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=336"
-        }
-      ],
-      "related": [
-        "R8_1_69",
-        "F_{2,2}",
-        "R8_3_448"
-      ],
-      "row": 117
     },
     {
       "id": "Rank8-118",
@@ -1227,8 +477,7 @@
       ],
       "related": [
         "C5+40",
-        "Rank8-C7m42",
-        "Rank8-113"
+        "Rank8-C7m42"
       ]
     },
     {
@@ -1303,8 +552,7 @@
       ],
       "related": [
         "C5+40",
-        "Rank8-123",
-        "Rank8-113"
+        "Rank8-123"
       ]
     },
     {
@@ -1446,8 +694,7 @@
       "related": [
         "R8_3_334",
         "R8_3_274",
-        "DihedralPlus12",
-        "F_{6,81}"
+        "DihedralPlus12"
       ],
       "row": 14
     },
@@ -1507,8 +754,7 @@
         }
       ],
       "related": [
-        "R6_2_40",
-        "R8_2_557"
+        "R6_2_40"
       ]
     },
     {
@@ -1528,8 +774,7 @@
       ],
       "related": [
         "R8_2_37",
-        "R8_3_715",
-        "R6_2_34"
+        "R8_3_715"
       ]
     },
     {
@@ -1652,8 +897,7 @@
       ],
       "related": [
         "R8_1_53",
-        "R12_1_623",
-        "R8_1_15"
+        "R12_1_623"
       ]
     },
     {
@@ -1674,8 +918,7 @@
       ],
       "related": [
         "R8_1_12",
-        "R12_1_623",
-        "R8_1_69"
+        "R12_1_623"
       ]
     },
     {
@@ -1752,31 +995,9 @@
         }
       ],
       "related": [
-        "R8_3_715",
-        "F_{2,2}"
+        "R8_3_715"
       ],
       "source": "evidence/unified_20261016/rank8/R37_CONSTRUCTION.md"
-    },
-    {
-      "id": "R8_2_557",
-      "level": 3,
-      "rank": 8,
-      "multiplicity": 2,
-      "row": 64,
-      "title": "Two copies of PSU(2)₆",
-      "dimension": "48 + 32√2",
-      "construction": "Identify the order-two invertibles by taking modules over the diagonal boson. Condensing the product of the two central fermions gives a rank-eight quotient.",
-      "keywords": "PSU(2)6 diagonal rank eight",
-      "links": [
-        {
-          "text": "Rank 8 · Thm. 28.3",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=204"
-        }
-      ],
-      "related": [
-        "R8_2_313",
-        "R6_4_322"
-      ]
     },
     {
       "id": "R8_2_313",
@@ -1786,7 +1007,7 @@
       "row": 65,
       "title": "A paired pseudo-PSU(2)₆ quotient",
       "dimension": "48 + 32√2",
-      "construction": "Choose the two pseudo-PSU(2)₆ factors with opposite central self-braidings. The diagonal object is then bosonic, and its condensation gives a different ring of the same dimension.",
+      "construction": "Choose the two pseudo-PSU(2)₆ factors with opposite central self-braidings and condense the diagonal boson. Four simples are self-dual, whereas all eight are self-dual in the previously known quotient of two PSU(2)₆ factors (no. 64).",
       "keywords": "PSU(2)6 diagonal rank eight",
       "links": [
         {
@@ -1794,9 +1015,7 @@
           "url": "https://hexagonmath.org/pdf/2612.04377v2#page=204"
         }
       ],
-      "related": [
-        "R8_2_557"
-      ]
+      "related": []
     },
     {
       "id": "R8_3_715",
@@ -1824,8 +1043,7 @@
       ],
       "related": [
         "R8_2_37",
-        "R6_6_1712",
-        "R6_2_34"
+        "R6_6_1712"
       ],
       "source": "evidence/rank8_m3_20261021/models/TT3_MORITA_PROOF.md"
     },
@@ -1851,8 +1069,7 @@
       ],
       "related": [
         "R8_3_274",
-        "R5_3_40",
-        "F_{6,81}"
+        "R5_3_40"
       ],
       "source": "evidence/rank8_m3_20261021/models/IZUMI_EQUIVARIANT_PROOF.md"
     },
@@ -1878,32 +1095,9 @@
       ],
       "related": [
         "R8_3_334",
-        "R5_3_40",
-        "F_{6,81}"
+        "R5_3_40"
       ],
       "source": "evidence/rank8_m3_20261021/models/IZUMI_EQUIVARIANT_PROOF.md"
-    },
-    {
-      "id": "R8_3_458",
-      "level": 3,
-      "rank": 8,
-      "multiplicity": 3,
-      "row": 87,
-      "title": "Two copies of C₃ + 3 sharing their invertibles",
-      "dimension": "(21 + 3√21)²/12",
-      "construction": "Choose opposite central braidings on the two copies of C₃ and condense the diagonal algebra. The product of the two noninvertible generators splits in three. This gives another route to the ring from the conformal embedding G₂ at level 3 in E₆ at level 1.",
-      "keywords": "near-group shared C3 C3+6 C3+3 diagonal algebra rank eight",
-      "links": [
-        {
-          "text": "Rank 8 · §31.2",
-          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=221"
-        }
-      ],
-      "related": [
-        "Rank8-110",
-        "Rank8-112",
-        "F_{3,24}"
-      ]
     },
     {
       "id": "R8_3_475",
@@ -1944,10 +1138,7 @@
           "url": "https://hexagonmath.org/pdf/2612.04377v2#page=518"
         }
       ],
-      "related": [
-        "R8_2_535",
-        "R8_2_868"
-      ]
+      "related": []
     },
     {
       "id": "R8_3_3342",
@@ -1992,9 +1183,7 @@
         }
       ],
       "related": [
-        "R8_3_458",
-        "Rank8-112",
-        "F_{3,24}"
+        "Rank8-112"
       ]
     },
     {
@@ -2005,7 +1194,7 @@
       "row": 113,
       "title": "Two copies of C₃ + 6 sharing their invertibles",
       "dimension": "(24 + 12√3)²/3",
-      "construction": "Identify the two groups of invertibles by the same diagonal algebra, now with both parameters equal to six. The product of the two distinguished objects splits into an orbit of three, giving eight simples in all.",
+      "construction": "Condense the diagonal algebra of the two groups of invertibles in a product of two C₃ + 6 categories. The product of the distinguished objects splits into an orbit of three, giving eight simples in all.",
       "keywords": "near-group shared C3 C3+6 C3+3 diagonal algebra rank eight",
       "links": [
         {
@@ -2014,9 +1203,7 @@
         }
       ],
       "related": [
-        "R8_3_458",
-        "Rank8-110",
-        "F_{6,81}"
+        "Rank8-110"
       ]
     },
     {
@@ -2459,6 +1646,129 @@
         "R8_1_53"
       ],
       "source": "evidence/rank12_m1_20261026/round5/models/R623_NEAR_GROUP_MODEL.md"
+    },
+    {
+      "id": "R6_7_2274",
+      "level": 4,
+      "rank": 6,
+      "multiplicity": 7,
+      "earlier": true,
+      "title": "Extended Haagerup EH₁",
+      "dimension": "≈ 570.2468",
+      "construction": "The dual even part of the Extended Haagerup subfactor. It is the only member of rank six, and every simple object is self-dual.",
+      "keywords": "EH1 extended Haagerup planar algebra subfactor jellyfish Morita BMPS GMPPS",
+      "links": [
+        {
+          "text": "Bigelow–Morrison–Peters–Snyder",
+          "url": "https://arxiv.org/pdf/0909.4099#page=18"
+        },
+        {
+          "text": "Grossman et al. · §2.1",
+          "url": "https://arxiv.org/pdf/1810.06076#page=5"
+        },
+        {
+          "text": "Rank 6 · Catalogue",
+          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=5"
+        }
+      ],
+      "related": [
+        "Rank8-98",
+        "Rank8-114",
+        "Rank8-99"
+      ]
+    },
+    {
+      "id": "Rank8-98",
+      "level": 4,
+      "rank": 8,
+      "multiplicity": 4,
+      "earlier": true,
+      "title": "Extended Haagerup EH₂",
+      "dimension": "≈ 570.2468",
+      "construction": "The principal even part. Its two non-self-dual simple objects each have dimension approximately 3.6511.",
+      "keywords": "EH2 extended Haagerup subfactor planar algebra BMPS jellyfish Morita GMPPS",
+      "links": [
+        {
+          "text": "Bigelow–Morrison–Peters–Snyder",
+          "url": "https://arxiv.org/pdf/0909.4099#page=18"
+        },
+        {
+          "text": "Grossman et al. · §2.2",
+          "url": "https://arxiv.org/pdf/1810.06076#page=6"
+        },
+        {
+          "text": "Rank 8 · Thm. 77.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=524"
+        }
+      ],
+      "related": [
+        "R6_7_2274",
+        "Rank8-114",
+        "Rank8-99"
+      ],
+      "row": 99
+    },
+    {
+      "id": "Rank8-114",
+      "level": 4,
+      "rank": 8,
+      "multiplicity": 7,
+      "earlier": true,
+      "title": "Extended Haagerup EH₃",
+      "dimension": "≈ 570.2468",
+      "construction": "The Morita dual obtained from the graph Γ₃, equivalently from the Q-system on 1 ⊕ f⁽⁶⁾ in EH₂. The non-self-dual pair has dimension approximately 2.6511 per object.",
+      "keywords": "EH3 extended Haagerup graph planar algebra subfactor Morita Q-system GMPPS",
+      "links": [
+        {
+          "text": "Grossman et al. · Remark 2.3",
+          "url": "https://arxiv.org/pdf/1810.06076#page=6"
+        },
+        {
+          "text": "Graph embeddings",
+          "url": "https://arxiv.org/pdf/1810.06076#page=45"
+        },
+        {
+          "text": "Rank 8 · Thm. 77.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=524"
+        }
+      ],
+      "related": [
+        "R6_7_2274",
+        "Rank8-98",
+        "Rank8-99"
+      ],
+      "row": 115
+    },
+    {
+      "id": "Rank8-99",
+      "level": 4,
+      "rank": 8,
+      "multiplicity": 4,
+      "earlier": true,
+      "title": "Extended Haagerup EH₄",
+      "dimension": "≈ 570.2468",
+      "construction": "The embedding into the graph planar algebra of Γ₄ gives a module category with dual EH₄. Its two non-self-dual simples each have dimension approximately 6.3022.",
+      "keywords": "EH4 extended Haagerup subfactor Morita graph planar algebra GMPPS",
+      "links": [
+        {
+          "text": "Grossman et al. · §2.4",
+          "url": "https://arxiv.org/pdf/1810.06076#page=8"
+        },
+        {
+          "text": "Graph embeddings",
+          "url": "https://arxiv.org/pdf/1810.06076#page=45"
+        },
+        {
+          "text": "Rank 8 · Thm. 77.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=524"
+        }
+      ],
+      "related": [
+        "R6_7_2274",
+        "Rank8-98",
+        "Rank8-114"
+      ],
+      "row": 100
     }
   ]
 }

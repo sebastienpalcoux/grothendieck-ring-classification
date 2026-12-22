@@ -73,7 +73,7 @@ function fixture(url = 'https://example.org/atlas/constructions.html', brokenPro
   }));
   const list = new Element('div');
   const chapters = [], jumps = [];
-  for (const value of ['1','2','3']) {
+  for (const value of ['1','2','3','4']) {
     const chapter = Object.assign(new Element('section'), {id: 'level-' + value, className: 'level', dataset: {level: value}});
     chapter.append(Object.assign(new Element('span'), {className: 'chapter-count'}));
     const jump = Object.assign(new Element('a'), {dataset: {jump: value}});
@@ -83,12 +83,15 @@ function fixture(url = 'https://example.org/atlas/constructions.html', brokenPro
     list.append(chapter);
   }
   // The static page, rather than the filter script, supplies the order.
-  for (const [i, indices] of [[1, 7], [6], [2, 0, 3, 5, 4]].entries()) {
+  for (const [i, indices] of [[1, 7], [6], [2, 0, 3, 4], [5]].entries()) {
     for (const index of indices) {
       entries[index].dataset.level = String(i + 1);
       chapters[i].append(entries[index]);
     }
   }
+  const extra = Object.assign(new Element('details'), {className: 'atlas-additions', open: false});
+  extra.append(Object.assign(new Element('span'), {className: 'more-count'}), entries[4]);
+  chapters[2].append(extra);
   selectors.set('.construction-list', list);
   selectors.set('.construction-toolbar', new Element('form'));
   const location = {};
@@ -115,17 +118,28 @@ function fixture(url = 'https://example.org/atlas/constructions.html', brokenPro
       .find(select => select.id === 'construction-property-' + name)};
 }
 
+const fourth = fixture('https://example.org/atlas/constructions.html?level=4#level-4');
+assert.deepEqual(fourth.visible(), ['R8_12_1']);
+assert(fourth.chapters[3].scrolled);
 const normal = fixture();
-assert.deepEqual(normal.visible(), ['R6_4_3', 'Half-E6-m16', 'C5+40', 'R8_2_1', 'R8_2_11', 'R8_3_2', 'R8_12_1', 'R10_1_2'],
-  'Rank, multiplicity and identifiers must be sorted numerically');
-assert.equal(normal.get('construction-count').textContent, 'Showing 8 of 8 entries');
+const extra = normal.list.querySelector('.atlas-additions');
+assert.equal(extra.open, false);
+normal.get('construction-rank').input('10');
+assert(extra.open && !extra.hidden);
+normal.get('construction-rank').input('8');
+assert(extra.hidden);
+normal.get('construction-reset').events.click();
+assert(!extra.hidden && !extra.open);
+assert.deepEqual(normal.visible(), ['R6_4_3', 'Half-E6-m16', 'C5+40', 'R8_2_1', 'R8_2_11', 'R8_3_2', 'R10_1_2', 'R8_12_1'],
+  'Filtering must preserve the printed order of the levels');
+assert.equal(normal.get('construction-count').textContent, 'Matching 8 of 8 entries');
 assert(normal.get('construction-reset').disabled);
 normal.get('construction-search').input('FERMION');
 assert.deepEqual(normal.visible(), ['R6_4_3']);
 assert.equal(new URL(normal.location.href).searchParams.get('q'), 'FERMION');
 normal.get('construction-rank').input('8');
 assert.deepEqual(normal.visible(), []);
-assert.equal(normal.get('construction-count').textContent, 'Showing 0 of 8 entries');
+assert.equal(normal.get('construction-count').textContent, 'Matching 0 of 8 entries');
 assert.equal(normal.get('construction-empty').hidden, false);
 normal.get('construction-reset').events.click();
 assert.equal(normal.visible().length, 8);
@@ -147,10 +161,10 @@ assert.equal(filtered.list.className, 'is-compact');
 filtered.get('compact').events.click();
 assert.equal(filtered.list.className, '');
 assert.equal(filtered.location.search, '?level=2');
-assert.deepEqual(filtered.chapters.map(c => c.hidden), [true, false, true]);
-assert.deepEqual(filtered.jumps.map(j => j.querySelector('.nav-total').textContent), ['0','1','0']);
+assert.deepEqual(filtered.chapters.map(c => c.hidden), [true, false, true, true]);
+assert.deepEqual(filtered.jumps.map(j => j.querySelector('.nav-total').textContent), ['0','1','0','0']);
 filtered.get('construction-level').input('3');
-assert.equal(filtered.visible().length, 5);
+assert.equal(filtered.visible().length, 4);
 filtered.navigate(filtered.location.href + '#level-1');
 filtered.events.hashchange();
 assert.equal(filtered.visible().length, 8);
@@ -179,13 +193,14 @@ linked.navigate(linked.location.href + '#R10_1_2');
 linked.events.hashchange();
 assert.equal(linked.visible().length, 8);
 assert(linked.entries.find(entry => entry.id === 'R10_1_2').scrolled);
+assert(linked.list.querySelector('.atlas-additions').open);
 
 const fallback = fixture('https://example.org/atlas/constructions.html?rank=6', true);
 assert.equal(fallback.visible().length, 8, 'Failed enhancement must leave every static entry readable');
 assert.equal(fallback.get('construction-empty').hidden, true);
 assert.equal(fallback.get('construction-property-filters').hidden, true);
 assert.equal(fallback.get('construction-count').textContent,
-  '8 entries. All entries are displayed; filtering is unavailable.');
+  '8 entries. Filtering is unavailable.');
 for (const control of ['construction-search', 'construction-rank', 'construction-m', 'construction-reset']) {
   assert(fallback.get(control).disabled, 'Unavailable filter controls must be disabled');
 }
@@ -207,27 +222,31 @@ const html = fs.readFileSync(path.join(site, 'dist/constructions.html'), 'utf8')
 const entries = [...html.matchAll(/<article class="construction-entry" id="([^"]+)"[\s\S]*?<\/article>/g)];
 const shortlist = JSON.parse(fs.readFileSync(path.join(site, 'dist/data/constructions.json'), 'utf8'));
 assert.match(html, /<title>New fusion categories<\/title>/);
-assert.equal(entries.length, 101);
+assert.equal(entries.length, 77);
+assert.match(html, /73 new entries/);
+assert.match(html, /Known categories in search of a conceptual model/);
+assert.equal(shortlist.entries.filter(e => !e.earlier && e.rank <= 8).length, 49);
+assert.equal(html.split('class="atlas-additions"').length, 3);
+assert(!shortlist.entries.some(e => ['R8_2_557','R8_3_458'].includes(e.id)));
+assert(shortlist.entries.every(e => Boolean(e.earlier) === (e.level === 4)));
 const earlier = shortlist.entries.filter(e => e.earlier);
-assert.equal(earlier.length, 26);
-assert(earlier.every(e => e.level === 2 && e.links.length > 0));
+assert.equal(earlier.length, 4);
+assert(earlier.every(e => e.level === 4 && e.links.length > 0));
 assert.equal(entries.filter(e => e[0].includes('class="earlier"')).length, earlier.length);
 const family = earlier.filter(e => e.title.startsWith('Extended Haagerup'));
 assert.deepEqual(family.map(e => [e.id, e.rank, e.multiplicity, e.row]), [
   ['R6_7_2274', 6, 7, undefined], ['Rank8-98', 8, 4, 99],
-  ['Rank8-99', 8, 4, 100], ['Rank8-114', 8, 7, 115],
+  ['Rank8-114', 8, 7, 115], ['Rank8-99', 8, 4, 100],
 ]);
 for (const e of family) {
   assert.deepEqual(e.related.slice().sort(), family.filter(x => x !== e).map(x => x.id).sort());
 }
-assert.match(html, /ring=F_%7B2%2C15%7D/);
-assert.match(html, /id=F_%7B2%2C2%7D/);
-assert.deepEqual([1,2,3].map(n => shortlist.entries.filter(e => e.level === n).length), [10,44,47]);
+assert.deepEqual([1,2,3,4].map(n => shortlist.entries.filter(e => e.level === n).length), [10,18,45,4]);
 assert.deepEqual(entries.map(match => match[1]), shortlist.entries.map(e => e.id));
 for (const [i,e] of shortlist.entries.entries()) {
   const prev = shortlist.entries[i - 1];
   if (prev) assert(prev.level < e.level || (prev.level === e.level &&
-    (prev.rank < e.rank || (prev.rank === e.rank && prev.multiplicity <= e.multiplicity))), e.id);
+    (prev.rank < e.rank || (prev.rank === e.rank && (e.level === 4 || prev.multiplicity <= e.multiplicity)))), e.id);
   for (const related of e.related) assert(shortlist.entries.some(other => other.id === related));
 }
 for (const id of ['C5+40', 'Rank8-123', 'Rank8-C7m42', 'HeckeDual', 'Exceptional', 'R8_3_1154', 'Rank8-125']) {
@@ -258,4 +277,4 @@ for (const entry of entries) {
 }
 assert.match(entries.find(entry=>entry[1]==='C5+40')[0], /id=C5%2B40/);
 
-console.log('Construction catalogue PASS: 101 entries in three levels, chapter navigation, compact mode, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');
+console.log('Construction catalogue PASS: 73 new entries and 4 known categories, higher-rank disclosures, chapter navigation, compact mode, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');

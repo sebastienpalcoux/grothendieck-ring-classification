@@ -34,8 +34,9 @@
         article.querySelector(".entry-metrics")?.textContent].join(" ")),
       properties: JSON.parse(article.dataset.properties || "{}"),
     }));
-    const moritaNote = document.querySelector("#extended-haagerup");
-    const ehModels = entries.filter(entry => entry.search.includes("extended haagerup"));
+    const additions = [...list.querySelectorAll(".atlas-additions")].map(group => ({
+      group, rows: [...group.querySelectorAll(".construction-entry")],
+    }));
     let propertyFilter;
     let compactView = false;
 
@@ -55,7 +56,13 @@
           totals.set(entry.level, totals.get(entry.level) + 1);
         }
       }
-      if (moritaNote) moritaNote.hidden = !ehModels.some(entry => !entry.article.hidden);
+      const filtering = Boolean(query || level.value || rank.value || validM || propertyFilter.size);
+      for (const {group, rows} of additions) {
+        const n = rows.filter(row => !row.hidden).length;
+        group.hidden = !n;
+        group.querySelector(".more-count").textContent = n === 1 ? "1 entry" : n + " entries";
+        if (filtering || clearHash) group.open = filtering && n > 0;
+      }
       for (const chapter of chapters) {
         const n = totals.get(chapter.dataset.level);
         chapter.hidden = !n;
@@ -69,9 +76,9 @@
       compact.hidden = false;
       compact.setAttribute("aria-pressed", String(compactView));
       list.classList.toggle("is-compact", compactView);
-      count.textContent = `Showing ${shown} of ${entries.length} entries`;
+      count.textContent = `Matching ${shown} of ${entries.length} entries`;
       empty.hidden = shown !== 0;
-      reset.disabled = !(query || level.value || rank.value || validM || propertyFilter.size);
+      reset.disabled = !filtering;
       if (writeUrl) {
         const url = new URL(location.href);
         for (const [key, value] of [["q", search.value.trim()], ["level", level.value],
@@ -100,6 +107,9 @@
       let id;
       try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
       if (!id) return;
+      if (id === "extended-haagerup" || (id === "level-2" && normalize(search.value.trim()) === "extended haagerup")) {
+        id = "level-4";
+      }
       const target = entries.find(item => item.article.id === id)?.article ||
         chapters.find(chapter => chapter.id === id);
       if (!target) return;
@@ -107,13 +117,14 @@
         clearFilters();
         render();
       }
+      for (const {group, rows} of additions) if (rows.includes(target)) group.open = true;
       requestAnimationFrame(() => target.scrollIntoView({block: "start", behavior: "auto"}));
     }
 
     function readURL() {
       const params = new URLSearchParams(location.search);
       search.value = (params.get("q") || "").slice(0, 500);
-      level.value = /^[123]$/.test(params.get("level")) ? params.get("level") : "";
+      level.value = /^[1234]$/.test(params.get("level")) ? params.get("level") : "";
       compactView = params.get("view") === "compact";
       const chosenRank = params.get("rank") || "";
       rank.value = [...rank.options].some(option => option.value === chosenRank) ? chosenRank : "";
@@ -144,14 +155,13 @@
     // Failure of an enhancement must never conceal the published catalogue.
     for (const article of articles) article.hidden = false;
     for (const chapter of chapters) chapter.hidden = false;
-    const note = document.querySelector("#extended-haagerup");
-    if (note) note.hidden = false;
+    for (const group of list.querySelectorAll(".atlas-additions")) group.hidden = false;
     list.classList.remove("is-compact");
     if (compact) compact.hidden = true;
     if (empty) empty.hidden = true;
     for (const control of [level, search, rank, multiplicity, reset]) if (control) control.disabled = true;
     if (propertyRoot) propertyRoot.hidden = true;
-    if (count) count.textContent = `${articles.length} entries. All entries are displayed; filtering is unavailable.`;
+    if (count) count.textContent = `${articles.length} entries. Filtering is unavailable.`;
     console.error("Construction catalogue filters:", error);
   }
 })();

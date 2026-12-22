@@ -74,8 +74,9 @@ def render():
     matches = json.loads((directory / "rank8-atlas.json").read_text())["matches"]
     numbers = {r["atlas_id"]: int(r["row"]) for r in matches}
     numbers.update({r["id"]: int(r["number"]) for r in supplement.values() if r["rank"] == 8})
-    groups = {1: [], 2: [], 3: []}
+    groups = {i: [] for i in range(1, len(data["levels"]) + 1)}
     for entry in entries:
+        assert bool(entry.get("earlier")) == (entry["level"] == 4)
         key = entry["id"]
         record = records[key]
         rank, mu = record["rank"], record["multiplicity"]
@@ -138,12 +139,17 @@ def render():
         assert rows, f"Empty level {number}"
         menu.append(MENU.substitute(number=number, total=len(rows), nav=esc(level["nav"])))
         options.append(f'<option value="{number}">{number} · {esc(level["nav"])}</option>')
+        core = sum(e["level"] == number and e["rank"] <= 8 for e in entries)
+        body = "\n".join(rows[:core])
+        if core < len(rows):
+            body += "\n" + MORE.substitute(more_count=len(rows) - core, rows="\n".join(rows[core:]))
         sections.append(SECTION.substitute(number=number, total=len(rows), title=esc(level["title"]),
-                                           subtitle=esc(level["subtitle"]), guide=GUIDE if number == 2 else "",
-                                           rows="\n".join(rows)))
+                                           subtitle=esc(level["subtitle"]), guide=GUIDE if number == 4 else "",
+                                           rows=body))
     ranks = "".join(f'<option value="{r}">{r}</option>' for r in sorted({e["rank"] for e in entries}))
     papers = "".join(link("https://hexagonmath.org/" + slug, f"Rank {r}") for r, slug in PAPERS.items())
     return PAGE.substitute(
+        new_count=sum(not e.get("earlier") for e in entries),
         count=len(entries), menu="".join(menu), sections="\n".join(sections), papers=papers,
         meaning=esc(data["meaning"]), coverage=esc(data["coverage"]), options="".join(options), ranks=ranks,
         base_css=asset("styles.css"), page_css=asset("constructions.css"), responsive_css=asset("responsive.css"),
@@ -165,34 +171,28 @@ ROW = Template('''            <article class="construction-entry" id="$identifie
               </details>
             </article>''')
 
+MORE = Template('''            <details class="atlas-additions">
+              <summary>Further Atlas examples in ranks 9 and 12 <span class="more-count">$more_count entries</span></summary>
+$rows
+            </details>''')
+
 GUIDE = '''
               <aside class="morita-note" id="extended-haagerup" aria-labelledby="eh-title">
-                <div class="note-title">
-                  <h3 id="eh-title">The Extended Haagerup Morita class</h3>
-                  <a href="?q=Extended+Haagerup#level-2">Compare all four ↓</a>
-                </div>
-                <p>One planar algebra gives the two even parts <a href="#R6_7_2274">EH₁</a> and <a href="#Rank8-98">EH₂</a>. Two further graph planar algebra embeddings give module categories with duals <a href="#Rank8-114">EH₃</a> and <a href="#Rank8-99">EH₄</a>.</p>
+                <h3 id="eh-title">The Extended Haagerup Morita class</h3>
+                <p><a href="https://arxiv.org/pdf/0909.4099#page=18">Bigelow, Morrison, Peters and Snyder</a> constructed the planar algebra whose even parts are <a href="#R6_7_2274">EH₁</a> and <a href="#Rank8-98">EH₂</a>. Two further graph planar algebra embeddings yield module categories with duals <a href="#Rank8-114">EH₃</a> and <a href="#Rank8-99">EH₄</a>.</p>
+                <p>For comparison, the Haagerup and Asaeda–Haagerup Morita classes each contain an Izumi quadratic category. <a href="https://arxiv.org/pdf/1810.06076#page=2">Grossman, Morrison, Penneys, Peters and Snyder</a> ask what might play a comparable role here.</p>
                 <details>
-                  <summary>How to tell the four categories apart</summary>
-                  <p>All four have the same FPdim, the largest root of <span>t³ − 585t² + 8450t − 21125</span>. Only EH₁ has rank six. In rank eight, the dimension of either object in the unique non-self-dual pair distinguishes the three rings.</p>
+                  <summary>Distinguish the four fusion rings</summary>
+                  <p>All four have the same FPdim, the largest root of <span>t³ − 585t² + 8450t − 21125</span>. Only EH₁ has rank six. In rank eight, the dimension of either member of the unique non-self-dual pair distinguishes the three rings.</p>
                   <dl>
                     <div><dt>EH₁</dt><dd>All self-dual</dd></div>
                     <div><dt>EH₂</dt><dd>≈ 3.6511</dd></div>
                     <div><dt>EH₃</dt><dd>≈ 2.6511</dd></div>
                     <div><dt>EH₄</dt><dd>≈ 6.3022</dd></div>
                   </dl>
-                  <a href="https://arxiv.org/pdf/1810.06076#page=3">Grossman–Morrison–Penneys–Peters–Snyder ↗</a> · <a href="https://hexagonmath.org/pdf/2612.04377v2#page=524">Rank 8 · Thm. 77.1 ↗</a>
+                  <a href="https://hexagonmath.org/pdf/2612.04377v2#page=524">Rank 8 · Thm. 77.1 ↗</a>
                 </details>
-              </aside>
-              <nav class="family-index" aria-label="Compare constructions at level two">
-                <a href="?level=2&amp;q=Earlier+work#level-2">Earlier work</a>
-                <a href="?level=2&amp;q=original+Haagerup#level-2">Haagerup</a>
-                <a href="?level=2&amp;q=Asaeda-Haagerup#level-2">Asaeda–Haagerup</a>
-                <a href="?level=2&amp;q=Haagerup-Izumi#level-2">Haagerup–Izumi</a>
-                <a href="?level=2&amp;q=near-group#level-2">Near-groups</a>
-                <a href="?level=2&amp;q=Hecke#level-2">Fibonacci–Hecke</a>
-                <a href="?level=2#level-2" class="all-two">All of level 2</a>
-              </nav>'''
+              </aside>'''
 
 SECTION = Template('''          <section class="level level-$number" id="level-$number" data-level="$number" aria-labelledby="level-title-$number">
             <header class="chapter">
@@ -211,7 +211,7 @@ PAGE = Template('''<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1325">
-  <meta name="description" content="New fusion categories and earlier exceptional constructions, including Extended Haagerup, with fusion rules, Morita duals and links to the original papers.">
+  <meta name="description" content="New fusion categories from the Grothendieck ring classification, with fusion rules and original sources. The final section explores the Extended Haagerup Morita class.">
   <title>New fusion categories</title>
   <link rel="canonical" href="https://sebastienpalcoux.github.io/grothendieck-ring-classification/constructions.html">
   <link rel="stylesheet" href="$base_css">
@@ -231,7 +231,7 @@ PAGE = Template('''<!doctype html>
     <section class="category-intro" aria-labelledby="page-title">
       <div class="intro-inner">
         <div>
-          <p class="kicker">Grothendieck ring classification <span>·</span> $count entries</p>
+          <p class="kicker">Grothendieck ring classification <span>·</span> $new_count new entries</p>
           <h1 id="page-title">New <em>fusion categories</em></h1>
           <p class="abstract">$meaning</p>
           <nav class="papers" aria-label="Classification manuscripts on Hexagon"><span>Hexagon series</span>$papers</nav>
@@ -278,14 +278,15 @@ PAGE = Template('''<!doctype html>
           <div><label for="construction-m">Max. mult. μ</label><input id="construction-m" type="number" min="1" step="1" placeholder="Any" aria-label="Exact value of the maximum fusion multiplicity"></div>
           <div class="level-select"><label for="construction-level">Construction level</label><select id="construction-level"><option value="">All levels</option>$options</select></div>
           <div id="construction-property-filters"></div>
-          <div class="filter-foot"><span id="construction-count" aria-live="polite">Showing $count of $count entries</span><button id="construction-reset" type="button" disabled>Clear filters</button></div>
+          <div class="filter-foot"><span id="construction-count" aria-live="polite">Matching $count of $count entries</span><button id="construction-reset" type="button" disabled>Clear filters</button></div>
         </form>
-        <noscript>All entries are shown. Enable JavaScript to filter them.</noscript>
+        <noscript>Expand the Atlas sections to see the higher ranks. Enable JavaScript to filter them.</noscript>
       </aside>
       <div class="category-body">
         <div class="reading-tools">
           <details class="scope" id="meaning-of-new"><summary>What does “new” mean here?</summary>
             <p>$coverage</p>
+            <p>For example, two rank-eight constructions already appear in the literature. <a href="https://arxiv.org/pdf/1909.09843#page=28">Bruillard et al.</a> describe the quotient of two PSU(2)₆ factors (no. 64). <a href="https://orca.cardiff.ac.uk/id/eprint/58819/8/Pugh%20spectral_measures_G2-CMP_submitted.pdf#page=23">Evans and Pugh</a> give the full induced system for the conformal embedding (G₂)₃ ⊂ (E₆)₁ (no. 87). Both remain in the full Atlas.</p>
             <p>The rank counts the simple objects. The number μ is the largest fusion coefficient, and FPdim is the Frobenius–Perron dimension of the category. Here φ = (1 + √5)/2. The ring properties refer to the Grothendieck ring.</p>
             <p>The rank-eight numbers follow Table 1 of <a href="https://hexagonmath.org/2612.04377v2">version 2</a>. The series is complete through rank seven. Rank eight remains open in some simple cases. Examples in ranks nine and twelve come from the bounded Atlas census.</p>
           </details>
@@ -297,10 +298,9 @@ $sections
         </div>
         <section class="reading" id="references" aria-labelledby="sources">
           <p class="kicker">Further reading</p><h2 id="sources">Connections between the papers</h2>
-          <p><strong>One ring, two categories.</strong> Grossman and Snyder show that <a href="#R6_1_15">ℋ₂ and ℋ₃</a> have identical fusion rules. The same phenomenon occurs for <a href="#R8_2_39">AH₄ and AH₆</a> in the Asaeda–Haagerup Morita class. The <a href="?q=Extended+Haagerup#level-2">four Extended Haagerup categories</a> have four distinct rings.</p>
           <p><strong>Fibonacci–Hecke duals.</strong> Starting with <a href="https://arxiv.org/abs/2610.41811">He and Liu’s positive category of type A₃</a>, <a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He, Liu and Palcoux</a> find seven tensor equivalence classes in its Morita class. Modules of ranks 2, 4, 8 and 10 give the four duals of ranks seven and eight in <a href="?q=Hecke#catalogue">this catalogue</a>. The other members have ranks 12, 12 and 24.</p>
           <p><strong>Near-group categories.</strong> In Cₙ + m the invertible simples form Cₙ and the remaining simple X satisfies X² = ∑<sub>g ∈ Cₙ</sub> g + mX. <a href="https://hexagonmath.org/2612.04273v1">Peter Yau</a> obtained the list of possible multiplicities for C₇. The rank-eight paper constructs the cases <a href="#Rank8-123">m = 14</a> and <a href="#Rank8-C7m42">m = 42</a>.</p>
-          <p><strong>Graded categories.</strong> <a href="https://hexagonmath.org/2612.03751v1">Kai Wang</a> classifies all 54 rank-eight rings with a nontrivial faithful grading. The entries for the 2D2 extensions and the dimension-32 Hopf algebra construction link to both treatments.</p>
+          <p><strong>Graded categories.</strong> <a href="https://hexagonmath.org/2612.03751v1">Kai Wang</a> classifies all 54 rank-eight rings with a nontrivial faithful grading. The October Atlas already recorded four of the examples featured here, nos. <a href="#R8_2_575">51</a>, <a href="#R8_2_239">52</a>, <a href="#R8_2_37">62</a> and <a href="#R8_3_715">83</a>. Each entry links to both treatments.</p>
           <a href="#construction-main" class="top-link">Back to the top ↑</a>
         </section>
       </div>
