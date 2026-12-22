@@ -35,6 +35,12 @@ class Element {
     return this.children.flatMap(node => node && typeof node === 'object'
       ? [...(matches(node) ? [node] : []), ...node.querySelectorAll(selector)] : []);
   }
+  setAttribute(name, value) { this[name] = value; }
+  querySelector(key) { return this.querySelectorAll(key)[0]; }
+  classList = {
+    toggle: (name, active) => { this.className = active ? name : ''; },
+    remove: () => { this.className = ''; },
+  };
   get options() { return this.children; }
   focus() { this.focused = true; }
   scrollIntoView() { this.scrolled = true; }
@@ -44,7 +50,7 @@ class Element {
 
 function fixture(url = 'https://example.org/atlas/constructions.html', brokenProperties = false) {
   const selectors = new Map();
-  for (const id of ['construction-search', 'construction-rank', 'construction-m',
+  for (const id of ['compact', 'construction-level', 'construction-search', 'construction-rank', 'construction-m',
     'construction-property-filters', 'construction-count', 'construction-empty', 'construction-reset']) {
     selectors.set('#' + id, new Element('div'));
   }
@@ -66,7 +72,23 @@ function fixture(url = 'https://example.org/atlas/constructions.html', brokenPro
       properties: JSON.stringify({integral, weakly_integral: true, simple: false})},
   }));
   const list = new Element('div');
-  list.append(...entries);
+  const chapters = [], jumps = [];
+  for (const value of ['1','2','3']) {
+    const chapter = Object.assign(new Element('section'), {id: 'level-' + value, className: 'level', dataset: {level: value}});
+    chapter.append(Object.assign(new Element('span'), {className: 'chapter-count'}));
+    const jump = Object.assign(new Element('a'), {dataset: {jump: value}});
+    jump.append(Object.assign(new Element('span'), {className: 'nav-total'}));
+    chapters.push(chapter);
+    jumps.push(jump);
+    list.append(chapter);
+  }
+  // The static page, rather than the filter script, supplies the order.
+  for (const [i, indices] of [[1, 7], [6], [2, 0, 3, 5, 4]].entries()) {
+    for (const index of indices) {
+      entries[index].dataset.level = String(i + 1);
+      chapters[i].append(entries[index]);
+    }
+  }
   selectors.set('.construction-list', list);
   selectors.set('.construction-toolbar', new Element('form'));
   const location = {};
@@ -77,7 +99,7 @@ function fixture(url = 'https://example.org/atlas/constructions.html', brokenPro
   navigate(url);
   const events = {}, errors = [];
   const context = vm.createContext({
-    document: {querySelector: key => selectors.get(key), createElement: tag => new Element(tag)},
+    document: {querySelectorAll: key => key === '.level-nav a' ? jumps : [], querySelector: key => selectors.get(key), createElement: tag => new Element(tag)},
     location, history: {replaceState: (_state, _title, value) => navigate(value.href)},
     URL, URLSearchParams, requestAnimationFrame: callback => callback(),
     window: {addEventListener: (name, callback) => { events[name] = callback; }},
@@ -87,8 +109,8 @@ function fixture(url = 'https://example.org/atlas/constructions.html', brokenPro
   if (brokenProperties) context.RingProperties.mount = () => { throw new Error('Simulated dependency failure'); };
   vm.runInContext(constructionSource, context);
   const get = id => selectors.get('#' + id);
-  return {entries, list, get, location, events, errors, navigate,
-    visible: () => list.children.filter(entry => !entry.hidden).map(entry => entry.id),
+  return {entries, list, chapters, jumps, get, location, events, errors, navigate,
+    visible: () => list.querySelectorAll('.construction-entry').filter(entry => !entry.hidden).map(entry => entry.id),
     property: name => get('construction-property-filters').querySelectorAll('select')
       .find(select => select.id === 'construction-property-' + name)};
 }
@@ -118,6 +140,24 @@ normal.get('construction-reset').events.click();
 assert.equal(normal.property('integral').value, '');
 assert.equal(normal.location.search, '');
 assert.equal(normal.visible().length, 8);
+
+const filtered = fixture('https://example.org/atlas/constructions.html?level=2&view=compact');
+assert.deepEqual(filtered.visible(), ['C5+40']);
+assert.equal(filtered.list.className, 'is-compact');
+filtered.get('compact').events.click();
+assert.equal(filtered.list.className, '');
+assert.equal(filtered.location.search, '?level=2');
+assert.deepEqual(filtered.chapters.map(c => c.hidden), [true, false, true]);
+assert.deepEqual(filtered.jumps.map(j => j.querySelector('.nav-total').textContent), ['0','1','0']);
+filtered.get('construction-level').input('3');
+assert.equal(filtered.visible().length, 5);
+filtered.navigate(filtered.location.href + '#level-1');
+filtered.events.hashchange();
+assert.equal(filtered.visible().length, 8);
+assert(filtered.chapters[0].scrolled);
+filtered.get('construction-search').input('C₅ + 40');
+assert.deepEqual(filtered.visible(), ['C5+40']);
+assert.equal(filtered.errors.length, 0);
 
 const shared = fixture('https://example.org/atlas/constructions.html?rank=8&m=2&q=orbifold&p_integral=no&p_simple=no');
 assert.deepEqual(shared.visible(), ['R8_2_11'], 'URL filters combine on initial load');
@@ -166,11 +206,32 @@ assert.equal(plus.errors.length, 0);
 const html = fs.readFileSync(path.join(site, 'dist/constructions.html'), 'utf8');
 const entries = [...html.matchAll(/<article class="construction-entry" id="([^"]+)"[\s\S]*?<\/article>/g)];
 const shortlist = JSON.parse(fs.readFileSync(path.join(site, 'dist/data/constructions.json'), 'utf8'));
-assert.equal(entries.length, 39);
+assert.match(html, /<title>New fusion categories<\/title>/);
+assert.equal(entries.length, 75);
+assert.deepEqual([1,2,3].map(n => shortlist.entries.filter(e => e.level === n).length), [10,18,47]);
+assert.deepEqual(entries.map(match => match[1]), shortlist.entries.map(e => e.id));
+for (const [i,e] of shortlist.entries.entries()) {
+  const prev = shortlist.entries[i - 1];
+  if (prev) assert(prev.level < e.level || (prev.level === e.level &&
+    (prev.rank < e.rank || (prev.rank === e.rank && prev.multiplicity <= e.multiplicity))), e.id);
+  for (const related of e.related) assert(shortlist.entries.some(other => other.id === related));
+}
+for (const id of ['C5+40', 'Rank8-123', 'Rank8-C7m42', 'HeckeDual', 'Exceptional', 'R8_3_1154', 'Rank8-125']) {
+  assert.equal(shortlist.entries.find(e => e.id === id)?.level, 2);
+}
+const additional = new Set([7,8].flatMap(rank => JSON.parse(fs.readFileSync(
+  path.join(site, 'dist/data/rank' + rank + '_models.json'), 'utf8')).records.filter(r => r.outside_census).map(r => r.id)));
 assert(!entries.some(([,id])=>["R7_4_35","R7_4_2665"].includes(id)), "Withdrawn models in construction shortlist");
 assert.deepEqual(entries.map(match=>match[1]).sort(), shortlist.entries.map(entry=>entry.id).sort());
 for (const entry of entries) {
   const href = /href="(\.\/case\.html\?[^"]+)"/.exec(entry[0])?.[1];
+  const rules = /href="(\.\/index\.html\?ring=[^"]+)"/.exec(entry[0])?.[1];
+  assert.equal(new URL(rules, 'https://example.org/atlas/').searchParams.get('ring'), entry[1]);
+  if (additional.has(entry[1])) {
+    assert.equal(href, undefined, 'Supplementary models have no case page');
+    assert.match(entry[0], /Supplementary model/);
+    continue;
+  }
   assert(href, `Missing complete case link: ${entry[1]}`);
   const url = new URL(href.replaceAll('&amp;', '&'), 'https://example.org/atlas/');
   assert.equal(url.searchParams.get('id'), entry[1]);
@@ -183,4 +244,4 @@ for (const entry of entries) {
 }
 assert.match(entries.find(entry=>entry[1]==='C5+40')[0], /id=C5%2B40/);
 
-console.log('Construction catalogue PASS: 39 static model links, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');
+console.log('Construction catalogue PASS: 75 models in three levels, chapter navigation, compact mode, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');

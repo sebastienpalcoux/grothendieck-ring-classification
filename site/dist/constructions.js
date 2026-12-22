@@ -10,10 +10,16 @@
   const count = document.querySelector("#construction-count");
   const empty = document.querySelector("#construction-empty");
   const reset = document.querySelector("#construction-reset");
+  const level = document.querySelector("#construction-level");
+  const compact = document.querySelector("#compact");
+  const chapters = [...list.querySelectorAll(".level")];
+  const jumps = [...document.querySelectorAll(".level-nav a")];
   const articles = [...list.querySelectorAll(".construction-entry")];
 
+  const normalize = value => value.normalize("NFKC").toLowerCase().replace(/[‐‑–−]/g, "-").replace(/\s*\+\s*/g, "+").replace(/\s+/g, " ");
+
   try {
-    if (![search, rank, multiplicity, propertyRoot, count, empty, reset].every(Boolean)) {
+    if (![level, compact, search, rank, multiplicity, propertyRoot, count, empty, reset].every(Boolean)) {
       throw new Error("Missing construction controls");
     }
     const entries = articles.map(article => ({
@@ -21,30 +27,52 @@
       id: article.dataset.id || article.id,
       rank: Number(article.dataset.rank),
       multiplicity: Number(article.dataset.multiplicity),
-      search: `${article.dataset.id || article.id} ${article.dataset.search || article.textContent}`.toLocaleLowerCase("en"),
+      level: article.dataset.level,
+      search: normalize([article.id, article.dataset.search,
+        article.querySelector("h3")?.textContent,
+        article.querySelector(".construction-description")?.textContent,
+        article.querySelector(".entry-metrics")?.textContent].join(" ")),
       properties: JSON.parse(article.dataset.properties || "{}"),
-    })).sort((a, b) => a.rank - b.rank || a.multiplicity - b.multiplicity || a.id.localeCompare(b.id, "en", {numeric: true}));
-    for (const entry of entries) list.append(entry.article);
+    }));
     let propertyFilter;
+    let compactView = false;
 
     function render({writeUrl = true, clearHash = false} = {}) {
-      const query = search.value.trim().toLocaleLowerCase("en");
+      const query = normalize(search.value.trim());
       const exactM = Number(multiplicity.value);
       const validM = Number.isSafeInteger(exactM) && exactM > 0;
+      const totals = new Map(chapters.map(chapter => [chapter.dataset.level, 0]));
       let shown = 0;
       for (const entry of entries) {
-        const matches = (!query || entry.search.includes(query)) &&
+        const matches = (!level.value || entry.level === level.value) && (!query || entry.search.includes(query)) &&
           (!rank.value || entry.rank === Number(rank.value)) &&
           (!validM || entry.multiplicity === exactM) && propertyFilter.matches(entry);
         entry.article.hidden = !matches;
-        if (matches) shown++;
+        if (matches) {
+          shown++;
+          totals.set(entry.level, totals.get(entry.level) + 1);
+        }
       }
+      for (const chapter of chapters) {
+        const n = totals.get(chapter.dataset.level);
+        chapter.hidden = !n;
+        chapter.querySelector(".chapter-count").textContent = n === 1 ? "1 example" : n + " examples";
+      }
+      for (const jump of jumps) {
+        const n = totals.get(jump.dataset.jump);
+        jump.querySelector(".nav-total").textContent = String(n);
+        jump.title = n ? "Jump to level " + jump.dataset.jump : "Clear filters and jump to level " + jump.dataset.jump;
+      }
+      compact.hidden = false;
+      compact.setAttribute("aria-pressed", String(compactView));
+      list.classList.toggle("is-compact", compactView);
       count.textContent = `Showing ${shown} of ${entries.length} examples`;
       empty.hidden = shown !== 0;
-      reset.disabled = !(query || rank.value || validM || propertyFilter.size);
+      reset.disabled = !(query || level.value || rank.value || validM || propertyFilter.size);
       if (writeUrl) {
         const url = new URL(location.href);
-        for (const [key, value] of [["q", search.value.trim()], ["rank", rank.value], ["m", validM ? String(exactM) : ""]]) {
+        for (const [key, value] of [["q", search.value.trim()], ["level", level.value],
+          ["view", compactView ? "compact" : ""], ["rank", rank.value], ["m", validM ? String(exactM) : ""]]) {
           if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
         }
         propertyFilter.applyParams(url.searchParams);
@@ -59,6 +87,7 @@
 
     function clearFilters() {
       search.value = "";
+      level.value = "";
       rank.value = "";
       multiplicity.value = "";
       mountProperties(new URLSearchParams());
@@ -68,18 +97,21 @@
       let id;
       try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
       if (!id) return;
-      const entry = entries.find(item => item.article.id === id);
-      if (!entry) return;
-      if (entry.article.hidden) {
+      const target = entries.find(item => item.article.id === id)?.article ||
+        chapters.find(chapter => chapter.id === id);
+      if (!target) return;
+      if (target.hidden) {
         clearFilters();
         render();
       }
-      requestAnimationFrame(() => entry.article.scrollIntoView({block: "start", behavior: "auto"}));
+      requestAnimationFrame(() => target.scrollIntoView({block: "start", behavior: "auto"}));
     }
 
     function readURL() {
       const params = new URLSearchParams(location.search);
       search.value = (params.get("q") || "").slice(0, 500);
+      level.value = /^[123]$/.test(params.get("level")) ? params.get("level") : "";
+      compactView = params.get("view") === "compact";
       const chosenRank = params.get("rank") || "";
       rank.value = [...rank.options].some(option => option.value === chosenRank) ? chosenRank : "";
       const chosenM = Number(params.get("m"));
@@ -89,7 +121,11 @@
       revealHash();
     }
 
-    for (const control of [search, rank, multiplicity]) {
+    compact.addEventListener("click", () => {
+      compactView = !compactView;
+      render();
+    });
+    for (const control of [level, search, rank, multiplicity]) {
       control.addEventListener("input", () => render({clearHash: true}));
     }
     reset.addEventListener("click", () => {
@@ -104,8 +140,11 @@
   } catch (error) {
     // Failure of an enhancement must never conceal the published catalogue.
     for (const article of articles) article.hidden = false;
+    for (const chapter of chapters) chapter.hidden = false;
+    list.classList.remove("is-compact");
+    if (compact) compact.hidden = true;
     if (empty) empty.hidden = true;
-    for (const control of [search, rank, multiplicity, reset]) if (control) control.disabled = true;
+    for (const control of [level, search, rank, multiplicity, reset]) if (control) control.disabled = true;
     if (propertyRoot) propertyRoot.hidden = true;
     if (count) count.textContent = `${articles.length} examples. All entries are displayed; filtering is unavailable.`;
     console.error("Construction catalogue filters:", error);

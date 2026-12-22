@@ -1,369 +1,1693 @@
 {
-  "schema": "construction-shortlist/v1",
-  "updated": "2026-12-13",
-  "meaning": "Here, “new” refers to examples whose specific realizations have not, to our knowledge, been explicitly described in the literature. The proposed realizations use known constructions; the project checks the required hypotheses and computes the resulting fusion rules. These arguments and computations await independent verification. No novelty up to tensor equivalence or exoticness is claimed.",
-  "coverage": "Curated explicit realizations through rank twelve, ordered by rank, exact multiplicity and census ID. The list concerns specific constructions, not a tensor-equivalence classification.",
+  "schema": "fusion-category-constructions/v2",
+  "updated": "2026-12-22",
+  "meaning": "How do we pass from fusion rules to a fusion category? The missing ingredient is an associator satisfying the pentagon identity. These examples from the Grothendieck ring classification and the Atlas are grouped by how the associator is obtained, from direct solutions to constructions using known categories.",
+  "coverage": "Each entry describes a particular fusion category realizing a selected Grothendieck ring. In some cases the ring was already known and the contribution is an explicit model. The levels describe the method of construction. Establishing priority up to tensor equivalence is a separate question.",
+  "levels": [
+    {
+      "title": "New models",
+      "subtitle": "Here the essential step is to solve the pentagon equations directly or to build a new model from a graph, a connection or a system of generators and relations.",
+      "nav": "New models"
+    },
+    {
+      "title": "New solutions in known frameworks",
+      "subtitle": "A known framework leaves a substantial system of equations to solve. Izumi’s near-group equations encode the pentagon. For the Fibonacci–Hecke duals, the key step is to construct the module category.",
+      "nav": "New solutions"
+    },
+    {
+      "title": "New uses of known models",
+      "subtitle": "The building blocks and operations are established. The examples here depend on a specific choice of action, cocycle, subgroup or algebra and the resulting fusion rules.",
+      "nav": "Known models"
+    }
+  ],
   "entries": [
     {
-      "id": "R6_4_249",
-      "title": "Sign-swap equivariantization",
-      "construction": "Condense the diagonal central boson in the product of two identical half-E₆ categories, then equivariantize the factor-swap action with a sign on the condensed algebra.",
-      "inputs": "The half-E₆ category; condensation of the diagonal central boson and equivariantization.",
-      "source": "manuscripts/rank6/papers/chapters/06.tex",
-      "source_label": "Construction proof · sign-swap theorem",
-      "selection": "Original seven-construction shortlist"
-    },
-    {
-      "id": "R6_4_322",
-      "title": "Mixed diagonal-fermion quotient",
-      "construction": "Take the category of modules over the diagonal central boson in the product of half-E₆ and PSU(2)₆.",
-      "inputs": "The known half-E₆ and PSU(2)₆ categories and their central fermions.",
-      "source": "manuscripts/rank6/papers/chapters/06.tex",
-      "source_label": "Construction proof · mixed-fermion proposition",
-      "selection": "Original seven-construction shortlist"
-    },
-    {
-      "id": "R6_6_1712",
-      "title": "Relative Fibonacci center of TT₃",
-      "construction": "Form the relative center Z_Fib(TT₃), using the Fibonacci subcategory of the dual even part of the 2D2 subfactor.",
-      "inputs": "The known category TT₃ and the standard relative-center construction.",
-      "source": "manuscripts/rank6/papers/chapters/06.tex",
-      "source_label": "Construction proof · relative-center corollary",
-      "selection": "Original seven-construction shortlist"
-    },
-    {
-      "id": "R8_2_37",
-      "title": "Nonsplit C₂-extension of 2D2",
-      "construction": "Transport an odd automorphism through a crossed product to obtain an extension in which the odd invertible a satisfies a² = g, with g the nontrivial invertible in the neutral 2D2 category.",
-      "inputs": "The known unitary 2D2 category and the Grossman–Izumi–Snyder construction framework.",
-      "source": "evidence/unified_20261016/rank8/R37_CONSTRUCTION.md",
-      "source_label": "Construction proof",
-      "selection": "Original seven-construction shortlist"
-    },
-    {
-      "id": "R8_2_575",
-      "title": "Davydov–Runkel extension of a 16-dimensional Hopf algebra",
-      "construction": "Use an explicit Davydov–Runkel extension of Kashina’s self-dual 16-dimensional Hopf algebra. The resulting simple dimensions are 1, 1, 1, 1, 2, 2, 2, 4.",
-      "inputs": "Kashina’s Hopf algebra and the general Davydov–Runkel extension construction.",
-      "source": "evidence/upper_residual_20261002b/r8_integral/r575/PROOF.md",
-      "source_label": "Construction proof",
-      "selection": "Original seven-construction shortlist"
-    },
-    {
-      "id": "R8_3_274",
-      "title": "Phase-rotation equivariantization of NG(C₃, 6)",
-      "construction": "Equivariantize the coherent order-two phase-rotation action on Izumi’s unitary near-group category. Its sign on the unit-output channels distinguishes this construction from the reflection variant.",
-      "inputs": "Izumi’s NG(C₃, 6) solution and its explicit tensor automorphisms.",
-      "source": "evidence/rank8_m3_20261021/models/IZUMI_EQUIVARIANT_PROOF.md",
-      "source_label": "Construction proof · phase-rotation specialization",
-      "selection": "Explicit project-derived action and specialization"
-    },
-    {
-      "id": "R8_3_334",
-      "title": "Reflection equivariantization of NG(C₃, 6)",
-      "construction": "Equivariantize the coherent order-two reflection action on the same near-group category. The reflection and phase-rotation actions yield different complete fusion tensors.",
-      "inputs": "Izumi’s NG(C₃, 6) solution and its explicit tensor automorphisms.",
-      "source": "evidence/rank8_m3_20261021/models/IZUMI_EQUIVARIANT_PROOF.md",
-      "source_label": "Construction proof · reflection specialization",
-      "selection": "Explicit project-derived action and specialization"
-    },
-    {
-      "id": "R8_3_475",
-      "title": "Cyclic permutation of three Fibonacci factors",
-      "construction": "Equivariantize Fib ⊠ Fib ⊠ Fib by the canonical C₃ action that cyclically permutes its factors. Character averaging on the fusion spaces determines the complete tensor.",
-      "inputs": "The Fibonacci category and the standard permutation action on a tensor power.",
-      "source": "evidence/rank8_m3_20261021/models/FIBONACCI_CYCLIC_PROOF.md",
-      "source_label": "Construction proof",
-      "selection": "Explicit project-derived construction"
-    },
-    {
-      "id": "R8_3_715",
-      "title": "Morita dual of the nonsplit 2D2 extension",
-      "construction": "Take bimodules over the inherited Q-system 1 + r in the nonsplit C₂-extension represented by R8_2_37. The neutral component is TT₃; the odd component and its products determine this rank-eight ring.",
-      "inputs": "The nonsplit extension above, the known Q-system 1 + r, and the category TT₃.",
-      "source": "evidence/rank8_m3_20261021/models/TT3_MORITA_PROOF.md",
-      "source_label": "Construction proof",
-      "selection": "Explicit project-derived Morita construction"
-    },
-    {
-      "id": "R8_3_3342",
-      "title": "A twisted alternating-group construction",
-      "construction": "Construct C(A₆, ω, A₅, ψ) from a specified relative μ₂-cocycle class. Stable-element and projective-stabilizer calculations determine the twisting and the full fusion tensor.",
-      "inputs": "The alternating groups A₆ and A₅, the stable-elements theorem, and the standard group-theoretical category construction.",
-      "source": "evidence/rank8_m3_20261021/models/psl2_11/r360/proof.md",
-      "source_label": "Construction proof and relative-cocycle specification",
-      "selection": "Explicit project-derived cocycle and construction"
-    },
-    {
-      "id": "R9_2_746",
-      "title": "Cyclic generalized TY orbifold · identity coherence",
-      "construction": "An explicit central C₃ condensation produces a generalized Tambara–Yamagami category with invertible group C₉. Equivariantize its inversion action with the identity square coherence.",
-      "inputs": "TY(C₃), a specified pointed C₉ category, and central condensation. R9_2_1209 is the other parity-coherence variant.",
-      "source": "evidence/rank9_m2_20261024/proofs/phase4/weak_a/CYCLIC_TY_MODELS.md",
-      "source_label": "Construction proof · identity-coherence variant",
-      "selection": "Explicit new construction in the fourth rank-nine continuation"
-    },
-    {
-      "id": "R9_2_1209",
-      "title": "Cyclic generalized TY orbifold · parity coherence",
-      "construction": "Use the same central C₃ condensation and coherent inversion action, with the negative square coherence on the odd component. This yields the second cyclic generalized Tambara–Yamagami orbifold.",
-      "inputs": "The same TY(C₃) and pointed C₉ inputs as R9_2_746; the parity natural automorphism changes the coherence.",
-      "source": "evidence/rank9_m2_20261024/proofs/phase4/weak_a/CYCLIC_TY_MODELS.md",
-      "source_label": "Construction proof · parity-coherence variant",
-      "selection": "Explicit new construction in the fourth rank-nine continuation"
-    },
-    {
-      "id": "R9_2_1254",
-      "title": "Order-four descent to a Moore–Read equivariantization",
-      "construction": "A mixed order-four tensor functor on a covering category descends, after central boson condensation, to a coherent C₂ action on a generalized Moore–Read category. Equivariantization gives the recorded rank-nine model.",
-      "inputs": "An Ising category, a specified pointed C₁₆ category, and the generalized Moore–Read construction.",
-      "source": "evidence/rank9_m2_20261024/proofs/phase4/weak_a/MR_1254_MODEL.md",
-      "source_label": "Construction proof and coherent descent",
-      "selection": "Explicit new action in the fourth rank-nine continuation"
-    },
-    {
-      "id": "R9_2_1396",
-      "title": "Dihedral pullback of the LPR-24 action · C₉",
-      "construction": "Recover a coherent S₃ action from the known LPR-24 category by Tannakian descent, pull it back along Dih(C₉) → S₃, and equivariantize.",
-      "inputs": "The known LPR-24 category and coherent equivariantization. The project derives the central-lift argument and this specific pullback model.",
-      "source": "evidence/rank9_m2_20261024/proofs/phase2/group_models/PULLBACK_MODELS.md",
-      "source_label": "Construction proof · cyclic pullback",
-      "selection": "The proof explicitly distinguishes these project deductions from the cited literature"
-    },
-    {
-      "id": "R9_2_1397",
-      "title": "Dihedral pullback of the LPR-24 action · C₃ × C₃",
-      "construction": "Pull back the same coherent S₃ action along Dih(C₃ × C₃) → S₃ and equivariantize. The different covering group gives a second rank-nine fusion tensor.",
-      "inputs": "The known LPR-24 category and the same Tannakian descent as R9_2_1396, with an elementary-abelian covering group.",
-      "source": "evidence/rank9_m2_20261024/proofs/phase2/group_models/PULLBACK_MODELS.md",
-      "source_label": "Construction proof · elementary-abelian pullback",
-      "selection": "The proof explicitly distinguishes these project deductions from the cited literature"
-    },
-    {
-      "id": "R12_1_142",
-      "title": "Group-theoretical category on A5 x C2 with graph D10 and relative binary cocycle",
-      "construction": "Group-theoretical category on A5 x C2 with graph D10 and relative binary cocycle. This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d120/theory.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_156",
-      "title": "C2 Morita dual of Liptrap feudal category 'group': 'F20', 'sigma': [0, 3, 2, 1], 'p': 0",
-      "construction": "C2 Morita dual of Liptrap feudal category 'group': 'F20', 'sigma': [0, 3, 2, 1], 'p': 0. This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_240",
-      "title": "C2-algebra Morita dual of the matched-grading subcategory of Ising x Vec(D16,omega)",
-      "construction": "C2-algebra Morita dual of the matched-grading subcategory of Ising x Vec(D16,omega). This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d32/theory.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_263",
-      "title": "C2 Morita dual of D8-twisted F20-Liptrap category [cocycle 2]",
-      "construction": "C2 Morita dual of D8-twisted F20-Liptrap category [cocycle 2]. This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_320",
-      "title": "S3-algebra dual of a (C3^2 semidirect C4)-extension of Vec(V4)",
-      "construction": "S3-algebra dual of a (C3^2 semidirect C4)-extension of Vec(V4). This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/round4/d144/new_morita_reduction.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_322",
-      "title": "S3 triality gauging with bosonic C2 zest (bosonic zest)",
-      "construction": "S3 triality gauging with bosonic C2 zest (bosonic zest). This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_323",
-      "title": "S3 triality gauging with bosonic C2 zest (bosonic zest)",
-      "construction": "S3 triality gauging with bosonic C2 zest (bosonic zest). This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_361",
-      "title": "Group-theoretical category on A5 x C2 with graph D10 and relative binary cocycle",
-      "construction": "Group-theoretical category on A5 x C2 with graph D10 and relative binary cocycle. This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d120/theory.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_408",
-      "title": "C2-algebra Morita dual of the matched-grading subcategory of Ising x Vec(SD16,omega)",
-      "construction": "C2-algebra Morita dual of the matched-grading subcategory of Ising x Vec(SD16,omega). This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d32/theory.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_414",
-      "title": "Relative-cocycle subgroup-bimodule category: S4 x C2 with V4",
-      "construction": "Relative-cocycle subgroup-bimodule category: S4 x C2 with V4. This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d48/theory.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_419",
-      "title": "Nonsplit generalized-Ising extension, rotation-cocycle twist, and C2 algebra dual",
-      "construction": "Nonsplit generalized-Ising extension, rotation-cocycle twist, and C2 algebra dual. This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/round4/d32/theory.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_428",
-      "title": "C(A4 x C2, relative invariant cocycle, diagonal C2)",
-      "construction": "C(A4 x C2, relative invariant cocycle, diagonal C2). This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_444",
-      "title": "Group-theoretical category on A5 x C2 with graph D10 and relative binary cocycle",
-      "construction": "Group-theoretical category on A5 x C2 with graph D10 and relative binary cocycle. This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d120/theory.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_449",
-      "title": "TY(C5, chi)^C4, inversion with odd parity coherence",
-      "construction": "TY(C5, chi)^C4, inversion with odd parity coherence. This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_513",
-      "title": "C(A4 x C2, relative invariant cocycle, diagonal C2)",
-      "construction": "C(A4 x C2, relative invariant cocycle, diagonal C2). This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_530",
-      "title": "Nonsplit generalized-Ising extension, rotation-cocycle twist, and C2 algebra dual",
-      "construction": "Nonsplit generalized-Ising extension, rotation-cocycle twist, and C2 algebra dual. This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/round4/d32/theory.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_531",
-      "title": "Relative-cocycle subgroup-bimodule category: S4 x_C2 C4 with C4",
-      "construction": "Relative-cocycle subgroup-bimodule category: S4 x_C2 C4 with C4. This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d48/theory.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_597",
-      "title": "C(A4 x C2, relative invariant cocycle, diagonal C2)",
-      "construction": "C(A4 x C2, relative invariant cocycle, diagonal C2). This supplies a unitary model with the full rank-twelve tensor identified exactly.",
-      "inputs": "Known tensor-category constructions, with the specified coherence, cocycle or separable algebra checked in the linked proof.",
-      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
-    },
-    {
-      "id": "R12_1_623",
-      "title": "Cyclic near-group condensation with a shifted square",
-      "construction": "Condense the central regular C6 in the algebraically reconstructed C36+36 near-group category. The quotient has inversion mixed action and the nontrivial pointed square term g³. This supplies a complex and pseudo-unitary model; unitarity remains unproved. The same construction works for k congruent to 2 modulo 4.",
-      "inputs": "The cyclic near-group existence theorem, a Lagrangian subgroup H = 6Z/36Z, explicit central half-braidings, and character idempotents. No unitary classification premise is used.",
-      "source": "evidence/rank12_m1_20261026/round5/models/R623_NEAR_GROUP_MODEL.md",
-      "source_label": "Construction proof and exact identification",
-      "selection": "Specific project-derived realization; no claim of novelty up to tensor equivalence."
+      "id": "R6_4_155",
+      "level": 1,
+      "rank": 6,
+      "multiplicity": 4,
+      "title": "The Klein four category R′(4)",
+      "dimension": "72 + 48√2",
+      "construction": "A solution of the pentagon equations over Ising ⊠ Semion gives a rank-twelve category. Its even part has four invertibles forming the Klein group and two noninvertible simples dual to one another.",
+      "keywords": "Klein four V4 C2² pentagon associator semion rank six",
+      "links": [
+        {
+          "text": "Rank 6 · Thm. 21.1",
+          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=84"
+        }
+      ],
+      "related": []
     },
     {
       "id": "Half-E6-m16",
+      "level": 1,
       "rank": 6,
       "multiplicity": 16,
-      "title": "Half-E6 extension of multiplicity sixteen",
-      "construction": "Categorical realization proved in the merged rank-six manuscript, thm:r9-half-realized.",
-      "inputs": "Exact constructions and based-ring identifications; see the theorem and its stated hypotheses.",
-      "source": "manuscripts/rank6.tex",
-      "source_label": "thm:r9-half-realized",
-      "selection": "December rank-six merged edition"
+      "title": "An extension of half-E₆",
+      "dimension": "144 + 96√2 + 80√3 + 56√6",
+      "construction": "Solving two pentagons in the Drinfeld center of half-E₆ gives a unitary extension. Its generator y satisfies y² = 1 + (1 + g + 2ρ)y. Two different algebra structures in this category lead to the Ising extension and to a rank-eight dual.",
+      "keywords": "quartic half E6 associator rank six",
+      "links": [
+        {
+          "text": "Rank 6 · Thm. 22.1",
+          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=87"
+        }
+      ],
+      "related": [
+        "R6_8_1660",
+        "R8_3_941"
+      ]
     },
     {
-      "id": "C5+40",
-      "rank": 6,
-      "multiplicity": 40,
-      "title": "Unitary near-group category C5+40",
-      "construction": "Categorical realization proved in the merged rank-six manuscript, thm:r12-near40-realized.",
-      "inputs": "Exact constructions and based-ring identifications; see the theorem and its stated hypotheses.",
-      "source": "manuscripts/rank6.tex",
-      "source_label": "thm:r12-near40-realized",
-      "selection": "December rank-six merged edition"
+      "id": "Rank40",
+      "level": 1,
+      "rank": 7,
+      "multiplicity": 10,
+      "title": "Two near-group actions on a five-vertex star",
+      "dimension": "560 + 392√2",
+      "construction": "Two actions of Klein four near-group categories share the same translations. A mixed braid relation lets them generate a rank-fifteen category whose dual has rank seven. A second construction uses an A₂ spider.",
+      "keywords": "star rank 40 A2 spider V4 rank seven",
+      "links": [
+        {
+          "text": "Rank 7 · Thm. 17.5",
+          "url": "https://hexagonmath.org/pdf/2612.01766v1#page=196"
+        },
+        {
+          "text": "Spider construction",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank7-spider.pdf"
+        }
+      ],
+      "related": [],
+      "row": 31
     },
     {
-      "id": "R6_4_155",
-      "rank": 6,
+      "id": "R8_3_928",
+      "level": 1,
+      "rank": 8,
+      "multiplicity": 3,
+      "row": 94,
+      "title": "The quaternion category",
+      "dimension": "144 + 96√2 + 80√3 + 56√6",
+      "construction": "A quantitative correction of an approximate associator gives an exact unitary solution of the pentagon equations. In the quotient g = −1, the two anticommuting generators square to −1. In the matrix example they square to +1.",
+      "keywords": "A1 quat Rquat pentagon quaternion ring rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 321.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1243"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/a1.py"
+        }
+      ],
+      "related": [
+        "R8_3_941"
+      ]
+    },
+    {
+      "id": "Rank8-100",
+      "level": 1,
+      "rank": 8,
       "multiplicity": 4,
-      "title": "Dual-pair Klein category R-prime(4)",
-      "construction": "Categorical realization proved in the merged rank-six manuscript, thm:r9-klein-realized.",
-      "inputs": "Exact constructions and based-ring identifications; see the theorem and its stated hypotheses.",
-      "source": "manuscripts/rank6.tex",
-      "source_label": "thm:r9-klein-realized",
-      "selection": "December rank-six merged edition"
+      "row": 101,
+      "title": "The first even part 𝒮₁",
+      "dimension": "560 + 392√2",
+      "construction": "A biunitary connection at index 4 + √2 gives two rank-eight even parts. On this side the largest fusion coefficient is 4. The other side has the same global dimension and reaches 10.",
+      "keywords": "silver S1 graph subfactor rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 217.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1001"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/silverpair.py"
+        }
+      ],
+      "related": [
+        "Rank8-120",
+        "Rank8-118",
+        "Rank8-119"
+      ]
+    },
+    {
+      "id": "Rank8-119",
+      "level": 1,
+      "rank": 8,
+      "multiplicity": 10,
+      "row": 120,
+      "title": "The signed cup category 𝒮₄",
+      "dimension": "560 + 392√2",
+      "construction": "A sign in the cup and a half-turn on paths of length two give a fourth rank-eight model at this dimension. Its fusion rules distinguish it from both even parts and their bimodule example.",
+      "keywords": "silver S4 signed cup rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 219.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1005"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/silverfourth.py"
+        }
+      ],
+      "related": [
+        "Rank8-100",
+        "Rank8-118",
+        "Rank8-120"
+      ]
+    },
+    {
+      "id": "Rank8-120",
+      "level": 1,
+      "rank": 8,
+      "multiplicity": 10,
+      "row": 121,
+      "title": "The second even part 𝒮₅",
+      "dimension": "560 + 392√2",
+      "construction": "Reading the connection of index 4 + √2 from the other side produces 𝒮₅. An algebra in this even part yields a third member of the Morita class, 𝒮₃.",
+      "keywords": "silver S5 graph subfactor rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 217.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1001"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/silverpair.py"
+        }
+      ],
+      "related": [
+        "Rank8-100",
+        "Rank8-118",
+        "Rank8-119"
+      ]
+    },
+    {
+      "id": "Rank8-R15",
+      "level": 1,
+      "rank": 8,
+      "multiplicity": 15,
+      "row": 125,
+      "title": "A graph model for ℛ₁₅",
+      "dimension": "2(2 + φ)(1 + x²),  x = φ⁶ + 3√2 φ³",
+      "construction": "The construction starts with approximate intertwiners on a graph. Quantitative estimates turn them into a unitary category with commutative fusion rules and maximum multiplicity 15. Its Morita dual contains a Fibonacci object.",
+      "keywords": "A2 R15 correction rank eight golden ratio",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 326.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1256"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/a2.py"
+        }
+      ],
+      "related": [
+        "Rank8-R"
+      ]
+    },
+    {
+      "id": "Rank8-124",
+      "level": 1,
+      "rank": 8,
+      "multiplicity": 16,
+      "row": 126,
+      "title": "A connection at index 4 + √13",
+      "dimension": "2340 + 648√13",
+      "construction": "A graph connection produces the rank-eight category 𝒬₁₆,ᴿ. Its opposite even part has rank twelve and provides the intermediate category for a second rank-eight model, 𝒬₁₀,ᴿ.",
+      "keywords": "Q16 Q16R discriminant thirteen graph subfactor rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 208.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=968"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/q4.py"
+        }
+      ],
+      "related": [
+        "Rank8-121"
+      ]
+    },
+    {
+      "id": "Rank8-127",
+      "level": 1,
+      "rank": 8,
+      "multiplicity": 27,
+      "row": 130,
+      "title": "The graph model ℬ₂₇",
+      "dimension": "≈ 4,635.1534",
+      "construction": "A connection of index 8 cos²(π/7) on a graph with eight even and six odd vertices gives a simple rank-eight category. Its Drinfeld center has rank 42. The global dimension is the largest root of z³ − 4648z² + 59584z − 175616.",
+      "keywords": "B27 cubic-pair modular data rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 184.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=887"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/b27.py"
+        }
+      ],
+      "related": []
     },
     {
       "id": "R6_8_1660",
+      "level": 2,
       "rank": 6,
       "multiplicity": 8,
-      "title": "Ising extension, Morita dual of the half-E6 extension",
-      "construction": "Categorical realization proved in the merged rank-six manuscript, thm:r9-ising-bridge.",
-      "inputs": "Exact constructions and based-ring identifications; see the theorem and its stated hypotheses.",
-      "source": "manuscripts/rank6.tex",
-      "source_label": "thm:r9-ising-bridge",
-      "selection": "December rank-six merged edition"
+      "title": "The Ising extension dual to half-E₆",
+      "dimension": "144 + 96√2 + 80√3 + 56√6",
+      "construction": "Solving associativity for an algebra on 1 ⊕ y ⊕ ρy in the half-E₆ extension gives a rank-six category of bimodules. Its largest multiplicity drops from 16 to 8. A second algebra produces a noncommutative rank-eight dual.",
+      "keywords": "quartic Morita half E6 rank six",
+      "links": [
+        {
+          "text": "Rank 6 · Prop. 22.4",
+          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=91"
+        }
+      ],
+      "related": [
+        "Half-E6-m16",
+        "R8_3_941"
+      ]
+    },
+    {
+      "id": "C5+40",
+      "level": 2,
+      "rank": 6,
+      "multiplicity": 40,
+      "title": "The near-group category C₅ + 40",
+      "dimension": "810 + 360√5",
+      "construction": "An order-six Fourier rotation and a grading by 𝔽₃² reduce Izumi’s equations to an exact finite calculation. The resulting unitary model attains both the dimension and multiplicity bounds in rank six.",
+      "keywords": "near-group Izumi pentagon C5+40 Izumi equations rank six",
+      "links": [
+        {
+          "text": "Rank 6 · Thm. 23.1",
+          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=92"
+        }
+      ],
+      "related": [
+        "Rank8-123",
+        "Rank8-C7m42"
+      ]
+    },
+    {
+      "id": "HeckeDual",
+      "level": 2,
+      "rank": 7,
+      "multiplicity": 10,
+      "title": "The Fibonacci–Hecke dual H₁₀",
+      "dimension": "540 + 240√5",
+      "construction": "In the positive Fibonacci–Hecke category of type A₃, an algebra on 1 ⊕ [2132] ⊕ [12321] gives a module category of rank ten. Its dual has rank seven and commutative fusion rules.",
+      "keywords": "Hecke family H10 Morita He–Liu–Palcoux A3 rank seven",
+      "links": [
+        {
+          "text": "Rank 7 · Thm. 17.2",
+          "url": "https://hexagonmath.org/pdf/2612.01766v1#page=179"
+        },
+        {
+          "text": "He–Liu–Palcoux · Table 1",
+          "url": "https://hexagonmath.org/pdf/2612.01445v2#page=2"
+        }
+      ],
+      "related": [
+        "Exceptional",
+        "R8_3_1154",
+        "Rank8-125"
+      ],
+      "row": 30
+    },
+    {
+      "id": "Exceptional",
+      "level": 2,
+      "rank": 7,
+      "multiplicity": 19,
+      "title": "The exceptional Fibonacci–Hecke dual H₂",
+      "dimension": "540 + 240√5",
+      "construction": "The two even parts of a subfactor of index (7 + 3√5)/2 are tensor equivalent. The same category occurs as the dual of the Fibonacci–Hecke category of type A₃ on a rank-two module. Its fusion ring is noncommutative.",
+      "keywords": "Hecke family H2 Morita He–Liu–Palcoux A3 flat connection rank seven",
+      "links": [
+        {
+          "text": "Rank 7 · Thm. 17.3",
+          "url": "https://hexagonmath.org/pdf/2612.01766v1#page=183"
+        },
+        {
+          "text": "He–Liu–Palcoux · Table 1",
+          "url": "https://hexagonmath.org/pdf/2612.01445v2#page=2"
+        },
+        {
+          "text": "Subfactor · Thm. 7.1",
+          "url": "https://hexagonmath.org/pdf/2612.01122v1#page=23"
+        }
+      ],
+      "related": [
+        "HeckeDual",
+        "R8_3_1154",
+        "Rank8-125"
+      ],
+      "row": 33
     },
     {
       "id": "R8_3_941",
+      "level": 2,
       "rank": 8,
       "multiplicity": 3,
-      "title": "Rank-eight Morita dual of the half-E6 extension at 1+g*y",
-      "construction": "Categorical realization proved in the merged rank-six manuscript, thm:r9-rank-eight-realization.",
-      "inputs": "Exact constructions and based-ring identifications; see the theorem and its stated hypotheses.",
-      "source": "manuscripts/rank6.tex",
-      "source_label": "thm:r9-rank-eight-realization",
-      "selection": "December rank-six merged edition"
+      "row": 93,
+      "title": "The matrix category from half-E₆",
+      "dimension": "144 + 96√2 + 80√3 + 56√6",
+      "construction": "The algebra on 1 ⊕ gy in the half-E₆ extension has a rank-eight category of bimodules. In the quotient g = −1 the two anticommuting generators square to +1, distinguishing this ring from the quaternion example.",
+      "keywords": "Rmat quartic half E6 Morita rank eight",
+      "links": [
+        {
+          "text": "Rank 6 · Prop. 22.4",
+          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=91"
+        },
+        {
+          "text": "Rank 8 · §51",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=316"
+        }
+      ],
+      "related": [
+        "Half-E6-m16",
+        "R6_8_1660",
+        "R8_3_928"
+      ]
+    },
+    {
+      "id": "R8_3_1154",
+      "level": 2,
+      "rank": 8,
+      "multiplicity": 3,
+      "row": 96,
+      "title": "The Fibonacci–Hecke dual H₄",
+      "dimension": "540 + 240√5",
+      "construction": "Bimodules over 1 ⊕ X₅ in the exceptional rank-seven category give a rank-eight dual with two invertible simples. The subscript 4 counts simples of the corresponding module over the original Hecke category.",
+      "keywords": "Hecke family Morita A3 He–Liu–Palcoux H4 rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 26.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=196"
+        },
+        {
+          "text": "He–Liu–Palcoux · Table 1",
+          "url": "https://hexagonmath.org/pdf/2612.01445v2#page=2"
+        }
+      ],
+      "related": [
+        "Rank8-125",
+        "Exceptional",
+        "HeckeDual"
+      ]
+    },
+    {
+      "id": "Rank8-118",
+      "level": 2,
+      "rank": 8,
+      "multiplicity": 10,
+      "row": 119,
+      "title": "The Morita dual 𝒮₃",
+      "dimension": "560 + 392√2",
+      "construction": "An explicit multiplication on 1 ⊕ X₆ in 𝒮₅ gives an algebra of dimension 8 + 5√2. Its bimodules yield a third rank-eight category Morita equivalent to both even parts at index 4 + √2.",
+      "keywords": "silver S3 Morita rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 218.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1003"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/silverthird.py"
+        }
+      ],
+      "related": [
+        "Rank8-100",
+        "Rank8-120",
+        "Rank8-119"
+      ]
+    },
+    {
+      "id": "Rank8-121",
+      "level": 2,
+      "rank": 8,
+      "multiplicity": 10,
+      "row": 122,
+      "title": "The Morita partner 𝒬₁₀,ᴿ",
+      "dimension": "2340 + 648√13",
+      "construction": "Start with the rank-twelve even part at index 4 + √13. Solving for an algebra of dimension 12 + 3√13 gives a rank-eight dual of maximum multiplicity 10, in the Morita class of 𝒬₁₆,ᴿ.",
+      "keywords": "Q10 Q10R discriminant thirteen rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 209.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=972"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/q4.py"
+        }
+      ],
+      "related": [
+        "Rank8-124"
+      ]
+    },
+    {
+      "id": "Rank8-123",
+      "level": 2,
+      "rank": 8,
+      "multiplicity": 14,
+      "row": 124,
+      "title": "The near-group category C₇ + 14",
+      "dimension": "112 + 28√14",
+      "construction": "An exact solution of Izumi’s equations in Fourier coordinates realizes the first of the two higher multiplicities on C₇. Its unique noninvertible simple has dimension 7 + 2√14.",
+      "keywords": "near-group Izumi pentagon C7+14 Izumi equations rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 8.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=56"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/seven.py"
+        }
+      ],
+      "related": [
+        "C5+40",
+        "Rank8-C7m42"
+      ]
+    },
+    {
+      "id": "Rank8-125",
+      "level": 2,
+      "rank": 8,
+      "multiplicity": 19,
+      "row": 127,
+      "title": "The Fibonacci–Hecke dual H₈",
+      "dimension": "540 + 240√5",
+      "construction": "Inducing a rank-two module from a parabolic subcategory of type A₂ gives an eight-simple module over the Hecke category of type A₃. Its dual also has rank eight, with just one invertible simple.",
+      "keywords": "Hecke family Morita He–Liu–Palcoux A3 H8 rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 26.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=196"
+        },
+        {
+          "text": "He–Liu–Palcoux · Table 1",
+          "url": "https://hexagonmath.org/pdf/2612.01445v2#page=2"
+        }
+      ],
+      "related": [
+        "R8_3_1154",
+        "HeckeDual",
+        "Exceptional"
+      ]
+    },
+    {
+      "id": "Rank8-R",
+      "level": 2,
+      "rank": 8,
+      "multiplicity": 21,
+      "row": 128,
+      "title": "The Fibonacci object in ℛ",
+      "dimension": "2(2 + φ)(1 + x²),  x = φ⁶ + 3√2 φ³",
+      "construction": "An algebra on 1 ⊕ Y ⊕ Y* ⊕ Z ⊕ Z* in ℛ₁₅ produces a Morita dual with a Fibonacci object. The two rank-eight categories have maximum multiplicities 21 and 15 and a common center of rank 36.",
+      "keywords": "A3 R15 Morita rank eight golden ratio",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 328.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1261"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/a3.py"
+        }
+      ],
+      "related": [
+        "Rank8-R15"
+      ]
+    },
+    {
+      "id": "Rank8-C7m42",
+      "level": 2,
+      "rank": 8,
+      "multiplicity": 42,
+      "row": 131,
+      "title": "The near-group category C₇ + 42",
+      "dimension": "896 + 336√7",
+      "construction": "Izumi’s coordinates give an approximate solution. A quantitative correction produces a unitary associator, completing the list of possible multiplicities over C₇. The noninvertible simple has dimension 21 + 8√7.",
+      "keywords": "A4 near-group Izumi pentagon C7+42 Izumi equations rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 334.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=1278"
+        },
+        {
+          "text": "Verification",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/a4.py"
+        }
+      ],
+      "related": [
+        "C5+40",
+        "Rank8-123"
+      ]
+    },
+    {
+      "id": "R9_2_1254",
+      "level": 2,
+      "rank": 9,
+      "multiplicity": 2,
+      "title": "Order-four descent to a Moore–Read category",
+      "dimension": "32",
+      "construction": "A tensor functor of order four on an Ising–pointed cover descends to a C₂ action after condensing a central boson. Solving the tensorator and square-coherence equations makes the equivariantization possible.",
+      "keywords": "generalized Moore Read Ising pointed C16",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank9_m2_20261024/proofs/phase4/weak_a/MR_1254_MODEL.md"
+        }
+      ],
+      "related": [],
+      "source": "evidence/rank9_m2_20261024/proofs/phase4/weak_a/MR_1254_MODEL.md"
+    },
+    {
+      "id": "R12_1_156",
+      "level": 2,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "A Morita dual from Liptrap’s equations",
+      "dimension": "40",
+      "construction": "Liptrap’s scalar pentagon equations on the F₂₀ data admit a unitary Fourier solution over C₅. Taking the dual at a C₂ algebra gives a multiplicity-free category.",
+      "keywords": "F20 Liptrap feudal Morita",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+        }
+      ],
+      "related": [
+        "R12_1_263"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+    },
+    {
+      "id": "R12_1_263",
+      "level": 2,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "A dihedral twist of the F₂₀ construction",
+      "dimension": "40",
+      "construction": "A D₈ cocycle twists the F₂₀ solution of Liptrap’s equations. Bimodules over a C₂ algebra give a second rank-twelve fusion ring of dimension 40.",
+      "keywords": "F20 Liptrap feudal Morita",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+        }
+      ],
+      "related": [
+        "R12_1_156"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+    },
+    {
+      "id": "R12_1_320",
+      "level": 2,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "An S₃ algebra in an extension of Vec(V₄)",
+      "dimension": "144",
+      "construction": "A graded extension by (C₃ × C₃) ⋊ C₄ supplies a new ambient model. The S₃ algebra and its bimodules give a multiplicity-free category of rank twelve. The proof identifies all fusion coefficients.",
+      "keywords": "Morita Klein group extension C4",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/round4/d144/new_morita_reduction.md"
+        }
+      ],
+      "related": [
+        "R12_1_322",
+        "R12_1_323"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/round4/d144/new_morita_reduction.md"
+    },
+    {
+      "id": "R12_1_419",
+      "level": 2,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "A nonsplit dihedral Ising extension",
+      "dimension": "32",
+      "construction": "A nonsplit solution of Liptrap’s equations gives a generalized Ising category with dihedral data of order 16. A rotation cocycle changes the associator before passage to the C₂ algebra dual.",
+      "keywords": "Morita D16 rotation twist",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/round4/d32/theory.md"
+        }
+      ],
+      "related": [
+        "R12_1_530",
+        "R12_1_240"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/round4/d32/theory.md"
+    },
+    {
+      "id": "R12_1_530",
+      "level": 2,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "A nonsplit semidihedral Ising extension",
+      "dimension": "32",
+      "construction": "A nonsplit solution of Liptrap’s equations gives a generalized Ising category with semidihedral data of order 16. A rotation cocycle changes the associator before passage to the C₂ algebra dual.",
+      "keywords": "Morita D16 rotation twist",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/round4/d32/theory.md"
+        }
+      ],
+      "related": [
+        "R12_1_419",
+        "R12_1_408"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/round4/d32/theory.md"
+    },
+    {
+      "id": "R5_3_40",
+      "level": 3,
+      "rank": 5,
+      "multiplicity": 3,
+      "title": "Inversion on the C₃ + 6 category",
+      "dimension": "48 + 24√3",
+      "construction": "Combine inversion on C₃ in the Liu–Snyder category with a reflection in Izumi’s multiplicity space. The involution has trace zero on the six-dimensional fusion space, splitting it into two spaces of dimension three. Equivariantization gives rank five.",
+      "keywords": "Izumi Liu Snyder near-group C3+6",
+      "links": [
+        {
+          "text": "Rank 5 · §10",
+          "url": "https://hexagonmath.org/pdf/2611.00986v3#page=20"
+        }
+      ],
+      "related": [
+        "R8_3_334",
+        "R8_3_274",
+        "DihedralPlus12"
+      ],
+      "row": 14
+    },
+    {
+      "id": "R6_2_40",
+      "level": 3,
+      "rank": 6,
+      "multiplicity": 2,
+      "title": "Two identical half-E₆ factors",
+      "dimension": "24 + 12√3",
+      "construction": "Condense the product of the two central fermions in half-E₆ ⊠ half-E₆. The fixed simple splits into a dual pair. Conjugating one factor instead gives the two self-dual summands familiar from the 3311 example.",
+      "keywords": "fermion half E6 rank six",
+      "links": [
+        {
+          "text": "Rank 6 · §20.1",
+          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=80"
+        }
+      ],
+      "related": [
+        "R6_4_249",
+        "R6_4_322"
+      ]
+    },
+    {
+      "id": "R6_4_249",
+      "level": 3,
+      "rank": 6,
+      "multiplicity": 4,
+      "title": "The signed swap of two half-E₆ factors",
+      "dimension": "48 + 24√3",
+      "construction": "After diagonal fermion condensation, interchange the two factors with a minus sign on the bosonic summand of the algebra. This swaps the two modules over the fixed simple. Equivariantization leaves four invertibles.",
+      "keywords": "equivariantization fermion half E6 rank six",
+      "links": [
+        {
+          "text": "Rank 6 · Lemma 20.1",
+          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=81"
+        }
+      ],
+      "related": [
+        "R6_2_40",
+        "R6_4_322"
+      ]
+    },
+    {
+      "id": "R6_4_322",
+      "level": 3,
+      "rank": 6,
+      "multiplicity": 4,
+      "title": "A mixed fermion quotient",
+      "dimension": "(6 + 2√3)(8 + 4√2)/2",
+      "construction": "Pair the central fermion of half-E₆ with the one in PSU(2)₆. The product is a central boson acting freely on twelve simples, so condensation gives exactly six.",
+      "keywords": "mixed fermion half E6 rank six",
+      "links": [
+        {
+          "text": "Rank 6 · §20.1",
+          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=81"
+        }
+      ],
+      "related": [
+        "R6_2_40",
+        "R8_2_557"
+      ]
+    },
+    {
+      "id": "R6_6_1712",
+      "level": 3,
+      "rank": 6,
+      "multiplicity": 6,
+      "title": "The relative Fibonacci center of TT₃",
+      "dimension": "70 + 30√5",
+      "construction": "Take the relative center of the dual even part of 2D2 with respect to Fibonacci. The four simples of the Fibonacci center sit inside it. Induction from TT₃ gives the remaining two.",
+      "keywords": "relative center 2D2 subfactor rank six",
+      "links": [
+        {
+          "text": "Rank 6 · §20.1",
+          "url": "https://hexagonmath.org/pdf/2611.01078v3#page=80"
+        }
+      ],
+      "related": [
+        "R8_2_37",
+        "R8_3_715"
+      ]
+    },
+    {
+      "id": "R7_2_1",
+      "level": 3,
+      "rank": 7,
+      "multiplicity": 2,
+      "title": "The parity-shift equivariantization 𝒰₀",
+      "dimension": "24",
+      "construction": "Combine inversion on TY(C₃) with a parity shift on a C₂ factor. The untwisted crossed product gives the Klein four-group as the group of invertibles. The unique exterior simple has dimension 2√3.",
+      "keywords": "Tambara Yamagami TY(C3) Chern rank seven",
+      "links": [
+        {
+          "text": "Rank 7 · Prop. 6.3",
+          "url": "https://hexagonmath.org/pdf/2612.01766v1#page=45"
+        }
+      ],
+      "related": [
+        "R7_2_195"
+      ],
+      "row": 16
+    },
+    {
+      "id": "R7_2_195",
+      "level": 3,
+      "rank": 7,
+      "multiplicity": 2,
+      "title": "The parity-shift equivariantization 𝒰₁",
+      "dimension": "24",
+      "construction": "Combine inversion on TY(C₃) with a parity shift on a C₂ factor. The twist by a Chern class gives C₄ as the group of invertibles. The unique exterior simple has dimension 2√3.",
+      "keywords": "Tambara Yamagami TY(C3) Chern rank seven",
+      "links": [
+        {
+          "text": "Rank 7 · Prop. 6.3",
+          "url": "https://hexagonmath.org/pdf/2612.01766v1#page=45"
+        }
+      ],
+      "related": [
+        "R7_2_1"
+      ],
+      "row": 17
+    },
+    {
+      "id": "R7_4_2",
+      "level": 3,
+      "rank": 7,
+      "multiplicity": 4,
+      "title": "Permuting the quaternion axes",
+      "dimension": "48",
+      "construction": "Let S₃ act by signed permutations of the axes of Q₈. Equivariantizing the pointed category gives a simple of dimension six from the orbit of all six noncentral elements.",
+      "keywords": "Q8 S3 subgroup bimodules rank seven",
+      "links": [
+        {
+          "text": "Rank 7 · Prop. 6.3",
+          "url": "https://hexagonmath.org/pdf/2612.01766v1#page=45"
+        }
+      ],
+      "related": [
+        "R7_4_2019"
+      ],
+      "row": 26
+    },
+    {
+      "id": "R7_4_2019",
+      "level": 3,
+      "rank": 7,
+      "multiplicity": 4,
+      "title": "The Chern twist of the quaternion action",
+      "dimension": "48",
+      "construction": "A relative second Chern class changes the associator on Q₈ ⋊ S₃ while keeping the S₃ algebra available. Its bimodules give the second rank-seven ring with this dimension and multiplicity.",
+      "keywords": "Q8 S3 group theoretical rank seven",
+      "links": [
+        {
+          "text": "Rank 7 · Prop. 6.3",
+          "url": "https://hexagonmath.org/pdf/2612.01766v1#page=45"
+        }
+      ],
+      "related": [
+        "R7_4_2"
+      ],
+      "row": 27
+    },
+    {
+      "id": "DihedralPlus12",
+      "level": 3,
+      "rank": 7,
+      "multiplicity": 12,
+      "title": "A dihedral extension of Rep(D₁₂)",
+      "dimension": "96 + 48√3",
+      "construction": "Use the subgroup ⟨r², rs⟩ of order eight acting on Izumi’s C₃ + 6 category. Selecting the prescribed central sign gives Rep(D₁₂) together with one further simple of dimension 6 + 4√3.",
+      "keywords": "Izumi D12 near-group C3+6 rank seven",
+      "links": [
+        {
+          "text": "Rank 7 · Thm. 17.1",
+          "url": "https://hexagonmath.org/pdf/2612.01766v1#page=178"
+        }
+      ],
+      "related": [
+        "R5_3_40",
+        "R8_3_334",
+        "R8_3_274"
+      ],
+      "row": 32
+    },
+    {
+      "id": "R8_1_12",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 1,
+      "row": 44,
+      "title": "The shifted cyclic orbifold",
+      "dimension": "40 + 16√5",
+      "construction": "Apply Izumi’s orbifold construction to Budinski’s C₁₆ + 16 category with isotropic subgroup 4C₁₆. The shift by the element of order two changes the square of a noninvertible simple.",
+      "keywords": "Budinski C16 near-group condensation rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Prop. 22.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=141"
+        }
+      ],
+      "related": [
+        "R8_1_53",
+        "R12_1_623"
+      ]
+    },
+    {
+      "id": "R8_1_53",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 1,
+      "row": 46,
+      "title": "An orbifold over the Klein group",
+      "dimension": "40 + 16√5",
+      "construction": "For G = C₄ × C₄, the isotropic subgroup 2G gives an orbifold of the Yu–Zhang near-group category. A nonzero shift changes the fusion rules while preserving the four invertibles.",
+      "keywords": "Izumi C4 near-group condensation rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Prop. 22.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=141"
+        }
+      ],
+      "related": [
+        "R8_1_12",
+        "R12_1_623"
+      ]
+    },
+    {
+      "id": "R8_2_575",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 2,
+      "row": 51,
+      "title": "A Davydov–Runkel extension",
+      "dimension": "32",
+      "construction": "An extension of the representation category of Kashina’s self-dual Hopf algebra of dimension 16 adds a single object of dimension four. The eight simple dimensions are 1, 1, 1, 1, 2, 2, 2, 4.",
+      "keywords": "Hopf extension Wang rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · §4.5",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=33"
+        },
+        {
+          "text": "Atlas proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/upper_residual_20261002b/r8_integral/r575/PROOF.md"
+        },
+        {
+          "text": "Wang · graded cases",
+          "url": "https://hexagonmath.org/pdf/2612.03751v1#page=19"
+        }
+      ],
+      "related": [],
+      "source": "evidence/upper_residual_20261002b/r8_integral/r575/PROOF.md"
+    },
+    {
+      "id": "R8_2_239",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 2,
+      "row": 52,
+      "title": "An S₃ extension over C₇",
+      "dimension": "42",
+      "construction": "An S₃ action in the Brauer–Picard group of Vec(C₇) gives a graded extension. Taking the dual at the order-three complement yields three exterior simples of dimension √7 over Rep(C₇ ⋊ C₃).",
+      "keywords": "S3 C7 C3 Morita Wang rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · §3",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=27"
+        },
+        {
+          "text": "Wang · graded cases",
+          "url": "https://hexagonmath.org/pdf/2612.03751v1#page=1"
+        }
+      ],
+      "related": []
+    },
+    {
+      "id": "R8_2_37",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 2,
+      "row": 62,
+      "title": "The nonsplit C₂ extension of 2D2",
+      "dimension": "40 + 16√5",
+      "construction": "Transport an odd automorphism through a crossed product in the Grossman–Izumi–Snyder construction. An odd invertible squares to the nontrivial invertible g of the neutral category.",
+      "keywords": "Wang 2D2 extension rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · §5",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=34"
+        },
+        {
+          "text": "Atlas proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/unified_20261016/rank8/R37_CONSTRUCTION.md"
+        },
+        {
+          "text": "Wang · graded cases",
+          "url": "https://hexagonmath.org/pdf/2612.03751v1#page=29"
+        }
+      ],
+      "related": [
+        "R8_3_715"
+      ],
+      "source": "evidence/unified_20261016/rank8/R37_CONSTRUCTION.md"
+    },
+    {
+      "id": "R8_2_557",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 2,
+      "row": 64,
+      "title": "Two copies of PSU(2)₆",
+      "dimension": "48 + 32√2",
+      "construction": "Identify the order-two invertibles by taking modules over the diagonal boson. Condensing the product of the two central fermions gives a rank-eight quotient.",
+      "keywords": "PSU(2)6 diagonal rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 28.3",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=204"
+        }
+      ],
+      "related": [
+        "R8_2_313",
+        "R6_4_322"
+      ]
+    },
+    {
+      "id": "R8_2_313",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 2,
+      "row": 65,
+      "title": "A paired pseudo-PSU(2)₆ quotient",
+      "dimension": "48 + 32√2",
+      "construction": "Choose the two pseudo-PSU(2)₆ factors with opposite central self-braidings. The diagonal object is then bosonic, and its condensation gives a different ring of the same dimension.",
+      "keywords": "PSU(2)6 diagonal rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 28.3",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=204"
+        }
+      ],
+      "related": [
+        "R8_2_557"
+      ]
+    },
+    {
+      "id": "R8_3_715",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 3,
+      "row": 83,
+      "title": "The nonsplit 2D2 extension seen from TT₃",
+      "dimension": "40 + 16√5",
+      "construction": "Take bimodules over the inherited Q-system 1 ⊕ r in the nonsplit extension. TT₃ becomes the neutral component. The odd products give the noncommutative ring of multiplicity three.",
+      "keywords": "Wang Morita subfactor rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Prop. 6.9",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=49"
+        },
+        {
+          "text": "Atlas proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank8_m3_20261021/models/TT3_MORITA_PROOF.md"
+        },
+        {
+          "text": "Wang · graded cases",
+          "url": "https://hexagonmath.org/pdf/2612.03751v1#page=29"
+        }
+      ],
+      "related": [
+        "R8_2_37",
+        "R6_6_1712"
+      ],
+      "source": "evidence/rank8_m3_20261021/models/TT3_MORITA_PROOF.md"
+    },
+    {
+      "id": "R8_3_334",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 3,
+      "row": 85,
+      "title": "Reflection on C₃ + 6",
+      "dimension": "48 + 24√3",
+      "construction": "Izumi’s reflection fixes the three invertibles. In the equivariantization, the two lifts of the noninvertible simple are each self-dual. Both occur with multiplicity three in their products.",
+      "keywords": "Izumi near-group C3+6 equivariantization rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Prop. 21.5",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=133"
+        },
+        {
+          "text": "Atlas proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank8_m3_20261021/models/IZUMI_EQUIVARIANT_PROOF.md"
+        }
+      ],
+      "related": [
+        "R8_3_274",
+        "R5_3_40"
+      ],
+      "source": "evidence/rank8_m3_20261021/models/IZUMI_EQUIVARIANT_PROOF.md"
+    },
+    {
+      "id": "R8_3_274",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 3,
+      "row": 86,
+      "title": "Phase rotation on C₃ + 6",
+      "dimension": "48 + 24√3",
+      "construction": "Using a quarter-turn with phase i reverses the sign on the unit channel. The two noninvertible lifts now form a dual pair, although the group of invertibles is still C₆.",
+      "keywords": "Izumi near-group C3+6 equivariantization rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Prop. 21.5",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=133"
+        },
+        {
+          "text": "Atlas proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank8_m3_20261021/models/IZUMI_EQUIVARIANT_PROOF.md"
+        }
+      ],
+      "related": [
+        "R8_3_334",
+        "R5_3_40"
+      ],
+      "source": "evidence/rank8_m3_20261021/models/IZUMI_EQUIVARIANT_PROOF.md"
+    },
+    {
+      "id": "R8_3_458",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 3,
+      "row": 87,
+      "title": "Two copies of C₃ + 3 sharing their invertibles",
+      "dimension": "(21 + 3√21)²/12",
+      "construction": "Choose opposite central braidings on the two copies of C₃ and condense the diagonal algebra. The product of the two noninvertible generators splits in three. This gives another route to the ring from the conformal embedding G₂ at level 3 in E₆ at level 1.",
+      "keywords": "near-group shared C3 C3+6 C3+3 diagonal algebra rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · §31.2",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=221"
+        }
+      ],
+      "related": [
+        "Rank8-110",
+        "Rank8-112"
+      ]
+    },
+    {
+      "id": "R8_3_475",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 3,
+      "row": 89,
+      "title": "Cycling three Fibonacci factors",
+      "dimension": "3(2 + φ)³",
+      "construction": "Equivariantize the triple product of Fibonacci categories by cyclically permuting its factors. Averaging characters on the fusion spaces gives the rank-eight fusion rules.",
+      "keywords": "Fib C3 cyclic permutation rank eight golden ratio",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 55.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=336"
+        },
+        {
+          "text": "Atlas proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank8_m3_20261021/models/FIBONACCI_CYCLIC_PROOF.md"
+        }
+      ],
+      "related": [],
+      "source": "evidence/rank8_m3_20261021/models/FIBONACCI_CYCLIC_PROOF.md"
+    },
+    {
+      "id": "R8_3_721",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 3,
+      "row": 90,
+      "title": "A cyclic Haagerup–Izumi dual",
+      "dimension": "136 + 32√17",
+      "construction": "Take bimodules over 1 ⊕ ρ in a cyclic Haagerup–Izumi category on C₈ and condense the central involution. Two fixed points split with different duality behavior, producing the noncommutative category 𝒥′₈.",
+      "keywords": "J8 Haagerup Izumi C8 rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 74.2",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=518"
+        }
+      ],
+      "related": []
+    },
+    {
+      "id": "R8_3_3342",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 3,
+      "row": 91,
+      "title": "A relative cocycle on A₆ and A₅",
+      "dimension": "360",
+      "construction": "Choose a relative μ₂ cocycle on A₆ with a trivialization on A₅. The projective stabilizers in the bimodule construction give three exterior simples of dimension ten.",
+      "keywords": "twisted group theoretical alternating group A6 A5 rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 19.4",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=120"
+        },
+        {
+          "text": "Atlas proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank8_m3_20261021/models/psl2_11/r360/proof.md"
+        }
+      ],
+      "related": [
+        "Rank8-117",
+        "Rank8-122"
+      ],
+      "source": "evidence/rank8_m3_20261021/models/psl2_11/r360/proof.md"
+    },
+    {
+      "id": "Rank8-110",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 6,
+      "row": 111,
+      "title": "A shared C₃ at levels 3 and 6",
+      "dimension": "(21 + 3√21)(24 + 12√3)/6",
+      "construction": "The categories C₃ + 3 and C₃ + 6 share their invertibles after diagonal condensation. Their distinguished objects Y and P have different dimensions and YP is the sum of the three objects in a free C₃ orbit.",
+      "keywords": "near-group shared C3 C3+6 C3+3 diagonal algebra rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · §31.2",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=221"
+        }
+      ],
+      "related": [
+        "R8_3_458",
+        "Rank8-112"
+      ]
+    },
+    {
+      "id": "Rank8-112",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 6,
+      "row": 113,
+      "title": "Two copies of C₃ + 6 sharing their invertibles",
+      "dimension": "(24 + 12√3)²/3",
+      "construction": "Identify the two groups of invertibles by the same diagonal algebra, now with both parameters equal to six. The product of the two distinguished objects splits into an orbit of three, giving eight simples in all.",
+      "keywords": "near-group shared C3 C3+6 C3+3 diagonal algebra rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · §31.2",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=221"
+        }
+      ],
+      "related": [
+        "R8_3_458",
+        "Rank8-110"
+      ]
+    },
+    {
+      "id": "Rank8-115",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 8,
+      "row": 116,
+      "title": "Two even parts of E₈ sharing Fibonacci",
+      "dimension": "(2 + φ)(1 + t²)²,  t² = 1 + φ²t,  t > 0",
+      "construction": "Pair the even part of E₈ with its reverse and condense 1 ⊕ (f ⊠ f), where f is the Fibonacci generator. The two copies now share f. The eight square-free monomials in the three generators label the simples.",
+      "keywords": "Fibonacci E8 shared rank eight golden ratio",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 36.1",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=241"
+        }
+      ],
+      "related": []
+    },
+    {
+      "id": "Rank8-117",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 10,
+      "row": 118,
+      "title": "A twisted A₄ dual in GL₃(2)",
+      "dimension": "168",
+      "construction": "Transfer a cocycle from S₄ using parity and the double cover GL₂(3). The A₄ bimodules have three exterior simples of dimension two and one of dimension twelve.",
+      "keywords": "subgroup GL3(2) bimodule group theoretical rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · §7.6",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=55"
+        }
+      ],
+      "related": [
+        "R8_3_3342",
+        "Rank8-122"
+      ]
+    },
+    {
+      "id": "Rank8-122",
+      "level": 3,
+      "rank": 8,
+      "multiplicity": 12,
+      "row": 123,
+      "title": "An A₅ dual in PSL₂(11)",
+      "dimension": "660",
+      "construction": "The A₅ subgroup gives a category of bimodules in the pointed category on PSL₂(11). An S₃ stabilizer contributes three exterior simples of dimensions 10, 10 and 20. This distinguishes the dual from Rep(PSL₂(11)).",
+      "keywords": "PSL2(11) subgroup group theoretical rank eight",
+      "links": [
+        {
+          "text": "Rank 8 · Thm. 19.4",
+          "url": "https://hexagonmath.org/pdf/2612.04377v2#page=120"
+        }
+      ],
+      "related": [
+        "R8_3_3342",
+        "Rank8-117"
+      ]
+    },
+    {
+      "id": "R9_2_746",
+      "level": 3,
+      "rank": 9,
+      "multiplicity": 2,
+      "title": "Inversion on C₉ with trivial coherence",
+      "dimension": "36",
+      "construction": "Central C₃ condensation yields a generalized Tambara–Yamagami category with invertible group C₉. The identity identifies the square of inversion with the identity functor. Equivariantization records this choice in the fusion rules.",
+      "keywords": "generalized TY cyclic orbifold C9",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank9_m2_20261024/proofs/phase4/weak_a/CYCLIC_TY_MODELS.md"
+        }
+      ],
+      "related": [
+        "R9_2_1209"
+      ],
+      "source": "evidence/rank9_m2_20261024/proofs/phase4/weak_a/CYCLIC_TY_MODELS.md"
+    },
+    {
+      "id": "R9_2_1209",
+      "level": 3,
+      "rank": 9,
+      "multiplicity": 2,
+      "title": "Inversion on C₉ with parity coherence",
+      "dimension": "36",
+      "construction": "Central C₃ condensation yields a generalized Tambara–Yamagami category with invertible group C₉. The parity automorphism identifies the square of inversion with the identity functor. Equivariantization records this choice in the fusion rules.",
+      "keywords": "generalized TY cyclic orbifold C9",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank9_m2_20261024/proofs/phase4/weak_a/CYCLIC_TY_MODELS.md"
+        }
+      ],
+      "related": [
+        "R9_2_746"
+      ],
+      "source": "evidence/rank9_m2_20261024/proofs/phase4/weak_a/CYCLIC_TY_MODELS.md"
+    },
+    {
+      "id": "R9_2_1396",
+      "level": 3,
+      "rank": 9,
+      "multiplicity": 2,
+      "title": "The LPR-24 action lifted to Dih(C₉)",
+      "dimension": "72",
+      "construction": "Tannakian descent recovers an S₃ action from LPR-24. Pull it back along Dih(C₉) → S₃ and take the equivariantization. The cyclic group of order nine determines which of the two fusion tensors occurs.",
+      "keywords": "dihedral pullback C9 C3",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank9_m2_20261024/proofs/phase2/group_models/PULLBACK_MODELS.md"
+        }
+      ],
+      "related": [
+        "R9_2_1397"
+      ],
+      "source": "evidence/rank9_m2_20261024/proofs/phase2/group_models/PULLBACK_MODELS.md"
+    },
+    {
+      "id": "R9_2_1397",
+      "level": 3,
+      "rank": 9,
+      "multiplicity": 2,
+      "title": "The LPR-24 action lifted to Dih(C₃ × C₃)",
+      "dimension": "72",
+      "construction": "Tannakian descent recovers an S₃ action from LPR-24. Pull it back along Dih(C₃ × C₃) → S₃ and take the equivariantization. The elementary abelian group of order nine determines which of the two fusion tensors occurs.",
+      "keywords": "dihedral pullback C9 C3",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank9_m2_20261024/proofs/phase2/group_models/PULLBACK_MODELS.md"
+        }
+      ],
+      "related": [
+        "R9_2_1396"
+      ],
+      "source": "evidence/rank9_m2_20261024/proofs/phase2/group_models/PULLBACK_MODELS.md"
+    },
+    {
+      "id": "R12_1_142",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "The graph of D₁₀ with twist (0, 1)",
+      "dimension": "120",
+      "construction": "Use the graph of the sign character of D₁₀ in A₅ × C₂. The relative cocycle has coordinates (0, 1) in the basis (u + v, w + v) of the construction proof. The resulting fusion ring is noncommutative.",
+      "keywords": "group theoretical bimodules A5 D10",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/round3/d120/theory.md"
+        }
+      ],
+      "related": [
+        "R12_1_361",
+        "R12_1_444"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d120/theory.md"
+    },
+    {
+      "id": "R12_1_240",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "Matching Ising parity with D₁₆",
+      "dimension": "32",
+      "construction": "Inversion on C₈ and an eighth-root carry cocycle specify the pointed factor. Match rotation parity with the Ising grading, then take bimodules over a reflection subgroup of order two.",
+      "keywords": "matched grading split Morita D16",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/round3/d32/theory.md"
+        }
+      ],
+      "related": [
+        "R12_1_408",
+        "R12_1_419"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d32/theory.md"
+    },
+    {
+      "id": "R12_1_322",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "A bosonic zest of triality at m = 0",
+      "dimension": "144",
+      "construction": "Start with the S₃ triality gauging R12_1_79. Tensoring every odd–odd product by the sign boson turns the four self-dual odd simples into two dual pairs. The parameter m = 0 specifies the original gauging.",
+      "keywords": "zesting gauging triality S3",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+        },
+        {
+          "text": "Original gauging",
+          "url": "https://arxiv.org/pdf/1503.06812#page=49"
+        }
+      ],
+      "related": [
+        "R12_1_323"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+    },
+    {
+      "id": "R12_1_323",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "A bosonic zest of triality at m = 1",
+      "dimension": "144",
+      "construction": "Start with the S₃ triality gauging R12_1_80. Tensoring every odd–odd product by the sign boson turns the four self-dual odd simples into two dual pairs. The parameter m = 1 specifies the original gauging.",
+      "keywords": "zesting gauging triality S3",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+        },
+        {
+          "text": "Original gauging",
+          "url": "https://arxiv.org/pdf/1510.03475#page=20"
+        }
+      ],
+      "related": [
+        "R12_1_322"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+    },
+    {
+      "id": "R12_1_361",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "The graph of D₁₀ with twist (1, 0)",
+      "dimension": "120",
+      "construction": "Use the graph of the sign character of D₁₀ in A₅ × C₂. The relative cocycle has coordinates (1, 0) in the basis (u + v, w + v) of the construction proof. This is the commutative member of the three twists.",
+      "keywords": "group theoretical bimodules A5 D10",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/round3/d120/theory.md"
+        }
+      ],
+      "related": [
+        "R12_1_142",
+        "R12_1_444"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d120/theory.md"
+    },
+    {
+      "id": "R12_1_408",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "Matching Ising parity with SD₁₆",
+      "dimension": "32",
+      "construction": "The action a ↦ 3a on C₈ and a lift modulo 16 specify the pointed factor. Match rotation parity with the Ising grading, then take bimodules over a reflection subgroup of order two.",
+      "keywords": "matched grading split Morita D16",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/round3/d32/theory.md"
+        }
+      ],
+      "related": [
+        "R12_1_240",
+        "R12_1_530"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d32/theory.md"
+    },
+    {
+      "id": "R12_1_414",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "A Klein subgroup of S₄ × C₂",
+      "dimension": "48",
+      "construction": "The subgroup generated by ((34), 0) and ((12), 1) is a Klein four-group. Correct a fourth-root cocycle by pulling back its restriction along a retraction. The resulting relative class gives the subgroup bimodules.",
+      "keywords": "relative cocycle group theoretical S4 V4",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/round3/d48/theory.md"
+        }
+      ],
+      "related": [
+        "R12_1_531"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d48/theory.md"
+    },
+    {
+      "id": "R12_1_428",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "The diagonal C₂ dual with invertibles D₈",
+      "dimension": "24",
+      "construction": "Take bimodules at a diagonal C₂ in the pointed category on A₄ × C₂. A relative invariant cocycle gives D₈ as the group of invertible objects.",
+      "keywords": "A4 group theoretical",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+        }
+      ],
+      "related": [
+        "R12_1_513",
+        "R12_1_597"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+    },
+    {
+      "id": "R12_1_444",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "The graph of D₁₀ with twist (1, 1)",
+      "dimension": "120",
+      "construction": "Use the graph of the sign character of D₁₀ in A₅ × C₂. The relative cocycle has coordinates (1, 1) in the basis (u + v, w + v) of the construction proof. The resulting fusion ring is noncommutative.",
+      "keywords": "group theoretical bimodules A5 D10",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/round3/d120/theory.md"
+        }
+      ],
+      "related": [
+        "R12_1_142",
+        "R12_1_361"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d120/theory.md"
+    },
+    {
+      "id": "R12_1_449",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "An order-four action on TY(C₅)",
+      "dimension": "40",
+      "construction": "Inversion has order two on the simple labels, yet the coherence for the C₄ action carries a minus sign on the odd simple when the exponents cross four. The equivariantization retains this sign.",
+      "keywords": "Tambara Yamagami C5 parity",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+        }
+      ],
+      "related": [
+        "R9_2_1209"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+    },
+    {
+      "id": "R12_1_513",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "The diagonal C₂ dual with invertibles C₄ × C₂",
+      "dimension": "24",
+      "construction": "Take bimodules at a diagonal C₂ in the pointed category on A₄ × C₂. A relative invariant cocycle gives C₄ × C₂ as the group of invertible objects.",
+      "keywords": "A4 group theoretical",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+        }
+      ],
+      "related": [
+        "R12_1_428",
+        "R12_1_597"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+    },
+    {
+      "id": "R12_1_531",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "A cyclic subgroup of the S₄ pullback",
+      "dimension": "48",
+      "construction": "In the fiber product of S₄ and C₄ over C₂, the element ((1324), 1) generates a cyclic group of order four. A retraction corrects the fourth-root cocycle so that this subgroup supports the algebra.",
+      "keywords": "C4 relative cocycle group theoretical S4",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/round3/d48/theory.md"
+        }
+      ],
+      "related": [
+        "R12_1_414"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/round3/d48/theory.md"
+    },
+    {
+      "id": "R12_1_597",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "The diagonal C₂ dual with invertibles Q₈",
+      "dimension": "24",
+      "construction": "Take bimodules at a diagonal C₂ in the pointed category on A₄ × C₂. A relative invariant cocycle gives Q₈ as the group of invertible objects. A second model uses the subgroup C₄ in SL₂(3).",
+      "keywords": "A4 group theoretical",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+        }
+      ],
+      "related": [
+        "R12_1_428",
+        "R12_1_513"
+      ],
+      "source": "evidence/rank12_m1_20261026/baseline/prior_round/prior_round/report.pdf"
+    },
+    {
+      "id": "R12_1_623",
+      "level": 3,
+      "rank": 12,
+      "multiplicity": 1,
+      "title": "A shifted square from C₃₆ + 36",
+      "dimension": "120 + 36√10",
+      "construction": "Condense the central C₆ in a cyclic near-group category on C₃₆. The noninvertible square retains the term g³. The Atlas proof establishes a pseudo-unitary model. Chen’s Theorem A addresses unitarizability of the near-group input.",
+      "keywords": "near-group C36+36 He Liu Lu Palcoux Ren Izumi",
+      "links": [
+        {
+          "text": "Construction proof",
+          "url": "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank12_m1_20261026/round5/models/R623_NEAR_GROUP_MODEL.md"
+        },
+        {
+          "text": "Chen · Thm. A",
+          "url": "https://hexagonmath.org/pdf/2612.02966v1#page=1"
+        }
+      ],
+      "related": [
+        "R8_1_12",
+        "R8_1_53"
+      ],
+      "source": "evidence/rank12_m1_20261026/round5/models/R623_NEAR_GROUP_MODEL.md"
     }
   ]
 }

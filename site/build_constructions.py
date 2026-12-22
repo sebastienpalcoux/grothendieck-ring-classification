@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
-"""Render the curated construction catalogue against current accepted records."""
+"""Build the static fusion category catalogue, including the manuscript models."""
 import argparse
 import hashlib
 import html
 import json
 import re
 from pathlib import Path
+from string import Template
 from urllib.parse import quote, urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "site/dist"
-SOURCE = DIST / "data/constructions.json"
+DATA = DIST / "data"
 OUTPUT = DIST / "constructions.html"
+PAPERS = {2: "2611.00641v2", 3: "2611.00642v2", 4: "2611.00645v3",
+          5: "2611.00986v3", 6: "2611.01078v3", 7: "2612.01766v1", 8: "2612.04377v2"}
 GITHUB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/"
+esc = html.escape
 
 
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def escape(value):
-    return html.escape(str(value), quote=True)
+def read(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
 def asset(name):
@@ -28,100 +28,251 @@ def asset(name):
     return f"./{name}?v={digest}"
 
 
-def render():
-    data = read_json(SOURCE)
-    assert data["schema"] == "construction-shortlist/v1"
-    models = read_json(DIST / "data/realized_rings.json")["records"]
+def models():
+    records = {r["id"]: r for r in read("realized_rings.json")["records"]}
     for filename in ("rank9_rank10_m1.json", "rank11_m1.json", "rank9_m2.json", "rank12_m1.json"):
-        models += [r for r in read_json(DIST / "data" / filename)["cases"]
-                   if r.get("status") in ("realized", "unitarily_realized", "pseudo_unitarily_realized")]
-    records = {r["id"]: r for r in models}
-    flags = read_json(DIST / "data/ring_property_flags.json")["records"]
+        for r in read(filename)["cases"]:
+            if r.get("status") in ("realized", "unitarily_realized", "pseudo_unitarily_realized"):
+                records[r["id"]] = r
+    # Printed row numbers move between editions. Link by stable model ID.
+    supplement = {}
+    for rank in (7, 8):
+        for r in read(f"rank{rank}_models.json")["records"]:
+            assert r["rank"] == rank and r["status"] in ("unitarily_realized", "realized")
+            assert r["id"] not in records
+            records[r["id"]] = r
+            if r.get("outside_census"):
+                supplement[r["id"]] = r
+    return records, supplement
+
+
+def ring_facts(props):
+    facts = ["Commutative" if props["commutative"] else "Noncommutative",
+             "integral" if props["integral"] else
+             "strictly weakly integral" if props["weakly_integral"] else "nonintegral FPdim",
+             "simple" if props["simple"] else "nonsimple"]
+    for key, word in (("perfect", "perfect"), ("pointed", "pointed"), ("self_dual", "self-dual"),
+                      ("multiplicity_free", "multiplicity-free")):
+        if props[key]:
+            facts.append(word)
+    return " · ".join(facts)
+
+
+def link(url, text):
+    return f'<a href="{esc(url)}">{esc(text)}</a>'
+
+
+def render():
+    data = read("constructions.json")
+    assert data["schema"] == "fusion-category-constructions/v2"
     entries = data["entries"]
-    assert len({e["id"] for e in entries}) == len(entries), "Duplicate construction ID"
-    def key(entry):
-        record = records[entry["id"]]
-        return (record["rank"], record["multiplicity"],
-                tuple(int(part) if part.isdigit() else part for part in re.split(r"(\d+)", entry["id"])))
-    entries = sorted(entries, key=key)
-    cards = []
+    names = {e["id"]: e["title"] for e in entries}
+    assert len(names) == len(entries), "Duplicate construction ID"
+    records, supplement = models()
+    flags = read("ring_property_flags.json")["records"]
+    directory = ROOT / "manuscripts/revised/catalogues"
+    matches = json.loads((directory / "rank8-atlas.json").read_text())["matches"]
+    numbers = {r["atlas_id"]: int(r["row"]) for r in matches}
+    numbers.update({r["id"]: int(r["number"]) for r in supplement.values() if r["rank"] == 8})
+    groups = {1: [], 2: [], 3: []}
     for entry in entries:
-        identifier = entry["id"]
-        record = records[identifier]
-        rank, multiplicity = record["rank"], record["multiplicity"]
-        assert record["existence"] in ("unitary", "realized", "unitarily_realized", "pseudo-unitary"), identifier
-        assert entry.get("rank", rank) == rank and entry.get("multiplicity", multiplicity) == multiplicity, identifier
-        census_name = re.fullmatch(r"R(\d+)_(\d+)_(\d+)", identifier)
+        key = entry["id"]
+        record = records[key]
+        rank, mu = record["rank"], record["multiplicity"]
+        assert (rank, mu) == (entry["rank"], entry["multiplicity"]), key
+        assert record["existence"] in ("unitary", "realized", "unitarily_realized", "pseudo-unitary", "complex"), key
+        census_name = re.fullmatch(r"R(\d+)_(\d+)_(\d+)", key)
         if census_name:
-            assert tuple(map(int, census_name.groups()[:2])) == (rank, multiplicity), identifier
-        assert flags[identifier]["tensor_sha256"] == record["tensor_sha256"], identifier
-        props = flags[identifier]["properties"]
-        assert len(props) == 8 and all(type(v) is bool for v in props.values()), identifier
-        source = (ROOT / entry["source"]).resolve()
-        assert source.is_relative_to(ROOT) and source.is_file(), entry["source"]
-        search = " ".join(entry[field] for field in ("title", "construction", "inputs"))
-        identifier_html = escape(identifier)
-        case_url = "./case.html?" + urlencode({"rank": rank, "m": multiplicity, "id": identifier})
-        scope = f'\n        <p class="case-small-note">Census scope: {escape(record["census_membership"])}. No census identifier is assigned.</p>' if record.get("census_membership") else ""
-        cards.append(f'''      <article class="construction-entry" id="{identifier_html}" data-id="{identifier_html}" data-rank="{rank}" data-multiplicity="{multiplicity}" data-search="{escape(search)}" data-properties="{escape(json.dumps(props, separators=(',', ':')))}" aria-labelledby="title-{identifier_html}">
-        <p class="construction-meta"><a href="#{quote(identifier, safe='')}" aria-label="Link to {identifier_html}">{identifier_html}</a><span>Rank {rank}</span><span>Multiplicity {multiplicity}</span></p>
-        <h2 id="title-{identifier_html}">{escape(entry['title'])}</h2>
-        <p class="construction-description">{escape(entry['construction'])}</p>
-        <p class="construction-inputs"><strong>Ingredients and context.</strong> {escape(entry['inputs'])}</p>{scope}
-        <div class="construction-links"><a href="{escape(case_url)}">Complete case record →</a><a href="{escape(GITHUB + entry['source'])}">{escape(entry['source_label'])} ↗</a></div>
-      </article>''')
-    options = "".join(f'<option value="{r}">{r}</option>' for r in sorted({key(e)[0] for e in entries}))
-    return f'''<!doctype html>
-<!-- Generated by site/build_constructions.py from the curated shortlist and current records. -->
+            assert tuple(map(int, census_name.groups()[:2])) == (rank, mu), key
+        if rank == 8:
+            assert entry["row"] == numbers[key], key
+        if key in supplement:
+            tensor = record["fusion_tensor"]
+            encoded = json.dumps(tensor, separators=(",", ":")).encode()
+            assert hashlib.sha256(encoded).hexdigest() == record["tensor_sha256"], key
+            assert max(x for m in tensor for v in m for x in v) == mu
+            props = record["properties"]
+        else:
+            assert flags[key]["tensor_sha256"] == record["tensor_sha256"], key
+            props = flags[key]["properties"]
+        assert len(props) == 8 and all(type(v) is bool for v in props.values()), key
+        assert not props["integral"] or props["weakly_integral"]
+        links = [link("./index.html?" + urlencode({"ring": key}), "Fusion rules")]
+        if key not in supplement:
+            url = "./case.html?" + urlencode({"rank": rank, "m": mu, "id": key})
+            links.append(link(url, "Case record"))
+        if entry.get("source"):
+            path = (ROOT / entry["source"]).resolve()
+            assert path.is_relative_to(ROOT) and path.is_file(), path
+        for ref in entry["links"]:
+            assert ref["url"].startswith("https://")
+            if ref["url"].startswith(GITHUB):
+                path = (ROOT / ref["url"][len(GITHUB):].split("#")[0]).resolve()
+                assert path.is_relative_to(ROOT) and path.is_file(), path
+            links.append(link(ref["url"], ref["text"] + " ↗"))
+        scope = ""
+        if key in supplement:
+            scope = '<p>Supplementary model outside the bounded Atlas census.</p>'
+        elif record.get("census_membership"):
+            scope = f'<p>Atlas coverage · {esc(record["census_membership"])}. No census identifier is assigned.</p>'
+        related = [link("#" + quote(k, safe=""), names[k]) for k in entry["related"]]
+        related_html = '<div class="related">Compare ' + " · ".join(related) + "</div>" if related else ""
+        row = f'<span>Paper no. {entry["row"]}</span>' if entry.get("row") else ""
+        search = " ".join([entry["keywords"], *[ref["text"] for ref in entry["links"]]])
+        groups[entry["level"]].append(ROW.substitute(
+            identifier=esc(key), fragment=quote(key, safe=""), number=entry["level"], rank=rank, mu=mu,
+            title=esc(entry["title"]), dimension=esc(entry["dimension"]), row=row,
+            search=esc(search), properties=esc(json.dumps(props, sort_keys=True, separators=(",", ":"))),
+            construction=esc(entry["construction"]), links="".join(links), scope=scope,
+            facts=esc(ring_facts(props)), related=related_html,
+            related_label=" and related categories" if related else ""))
+    menu, sections, options = [], [], []
+    for number, level in enumerate(data["levels"], 1):
+        rows = groups[number]
+        assert rows, f"Empty level {number}"
+        menu.append(MENU.substitute(number=number, total=len(rows), nav=esc(level["nav"])))
+        options.append(f'<option value="{number}">{number} · {esc(level["nav"])}</option>')
+        sections.append(SECTION.substitute(number=number, total=len(rows), title=esc(level["title"]),
+                                           subtitle=esc(level["subtitle"]), rows="\n".join(rows)))
+    ranks = "".join(f'<option value="{r}">{r}</option>' for r in sorted({e["rank"] for e in entries}))
+    papers = "".join(link("https://hexagonmath.org/" + slug, f"Rank {r}") for r, slug in PAPERS.items())
+    return PAGE.substitute(
+        count=len(entries), menu="".join(menu), sections="\n".join(sections), papers=papers,
+        meaning=esc(data["meaning"]), coverage=esc(data["coverage"]), options="".join(options), ranks=ranks,
+        base_css=asset("styles.css"), page_css=asset("constructions.css"), responsive_css=asset("responsive.css"),
+        properties_js=asset("properties.js"), page_js=asset("constructions.js"), responsive_js=asset("responsive.js"))
+
+
+MENU = Template('''<a href="#level-$number" data-jump="$number"><span class="nav-index">$number</span><span>$nav</span><span class="nav-total">$total</span></a>''')
+
+ROW = Template('''            <article class="construction-entry" id="$identifier" data-id="$identifier" data-level="$number" data-rank="$rank" data-multiplicity="$mu" data-search="$search" data-properties="$properties" aria-labelledby="title-$identifier">
+              <div class="entry-heading">
+                <h3 id="title-$identifier"><a href="#$fragment">$title</a></h3>
+                <a class="permalink" href="#$fragment" aria-label="Link to $identifier">$identifier</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>$rank</b></span><span>μ <b>$mu</b></span><span>FPdim <b>$dimension</b></span>$row</p>
+              <p class="construction-description">$construction</p>
+              <div class="construction-links">$links</div>
+              <details class="more"><summary>Ring properties$related_label</summary>
+                <p>$facts</p>$scope$related
+              </details>
+            </article>''')
+
+SECTION = Template('''          <section class="level level-$number" id="level-$number" data-level="$number" aria-labelledby="level-title-$number">
+            <header class="chapter">
+              <div class="level-line"><span>Level $number</span><span class="chapter-count">$total examples</span></div>
+              <h2 id="level-title-$number">$title</h2>
+              <p>$subtitle</p>
+            </header>
+$rows
+            <a class="top-link" href="#catalogue">Back to the catalogue ↑</a>
+          </section>''')
+
+PAGE = Template('''<!doctype html>
+<!-- Generated from the curated examples by site/build_constructions.py. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1325">
-  <meta name="description" content="Documented constructions whose specific form has not, to our knowledge, been explicitly recorded in the literature. No claim of novelty up to tensor equivalence or of exoticness.">
-  <title>“New” constructions · Fusion &amp; Grothendieck Ring Atlas</title>
+  <meta name="description" content="New fusion categories from the Grothendieck ring classification. Explore direct pentagon solutions, new models and constructions from known categories, with fusion rules and proofs.">
+  <title>New fusion categories</title>
   <link rel="canonical" href="https://sebastienpalcoux.github.io/grothendieck-ring-classification/constructions.html">
-  <link rel="stylesheet" href="{asset('styles.css')}">
-  <link rel="stylesheet" href="{asset('cases.css')}">
-  <link rel="stylesheet" href="{asset('constructions.css')}">
-  <script src="{asset('properties.js')}" defer></script>
-  <script src="{asset('constructions.js')}" defer></script>
-  <link rel="stylesheet" href="{asset('responsive.css')}">
-  <script src="{asset('responsive.js')}" defer></script>
+  <link rel="stylesheet" href="$base_css">
+  <link rel="stylesheet" href="$responsive_css">
+  <link rel="stylesheet" href="$page_css">
+  <script src="$properties_js" defer></script>
+  <script src="$page_js" defer></script>
+  <script src="$responsive_js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#construction-main">Skip to the constructions catalogue</a>
+  <a class="skip-link" href="#catalogue">Skip to the catalogue</a>
   <header class="site-header">
     <a class="brand" href="./index.html" aria-label="Fusion and Grothendieck Ring Atlas home"><span class="brand-symbol" aria-hidden="true"><span>FG</span></span><span class="brand-name">FUSION &amp; GROTHENDIECK<span class="brand-sub">RING ATLAS</span></span></a>
-    <nav class="top-nav" aria-label="Main navigation"><a href="./index.html#atlas">Explore</a><a href="./records.html">Case records</a><a href="./constructions.html" class="nav-active" aria-current="page">New constructions</a><a href="./unresolved.html">Unresolved cases</a><a href="./index.html#papers">Papers</a><a href="./theory.html">Theory &amp; definitions</a></nav>
+    <nav class="top-nav" aria-label="Main navigation"><a href="./index.html#atlas">Explore</a><a href="./records.html">Case records</a><a href="./constructions.html" class="nav-active" aria-current="page">Constructions</a><a href="./unresolved.html">Unresolved cases</a><a href="./index.html#papers">Papers</a><a href="./theory.html">Theory &amp; definitions</a></nav>
   </header>
   <main id="construction-main">
-    <section class="case-hero"><p class="eyebrow">RING ATLAS / CONSTRUCTIONS CATALOGUE</p><h1>“New” <em>constructions</em></h1><p class="case-hero-description">Specific constructions, their known ingredients, and the proofs that identify their fusion rings.</p></section>
-    <section class="case-content-section" aria-label="Documented construction examples">
-      <aside class="construction-scope" aria-labelledby="meaning-of-new">
-        <h2 id="meaning-of-new">What does “new” mean here?</h2>
-        <p>{escape(data['meaning'])}</p>
-      </aside>
-      <form class="construction-toolbar" role="search" aria-label="Filter construction examples">
-        <div><label for="construction-search">Find a construction</label><input id="construction-search" type="search" placeholder="Identifier, construction or ingredient"></div>
-        <div><label for="construction-rank">Rank</label><select id="construction-rank"><option value="">All ranks</option>{options}</select></div>
-        <div><label for="construction-m">Exact multiplicity</label><input id="construction-m" type="number" min="1" step="1" placeholder="Any"></div>
-        <button id="construction-reset" type="button" disabled>Clear filters</button>
-      </form>
-      <div id="construction-property-filters"></div>
-      <p id="construction-count" aria-live="polite">{len(entries)} examples · ordered by rank, multiplicity and identifier</p>
-      <p id="construction-empty" hidden>No constructions match these filters. Clear the filters to see all examples.</p>
-      <noscript><p>All entries appear below. Filtering requires JavaScript.</p></noscript>
-      <div class="construction-list">
-{chr(10).join(cards)}
+    <section class="category-intro" aria-labelledby="page-title">
+      <div class="intro-inner">
+        <div>
+          <p class="kicker">Grothendieck ring classification <span>·</span> $count examples</p>
+          <h1 id="page-title">New <em>fusion categories</em></h1>
+          <p class="abstract">$meaning</p>
+          <nav class="papers" aria-label="Classification manuscripts on Hexagon"><span>Hexagon series</span>$papers</nav>
+        </div>
+        <svg viewBox="0 0 356 222" class="pentagon" role="img" aria-labelledby="pentagon-title pentagon-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="pentagon-title">The pentagon identity</title>
+          <desc id="pentagon-desc">The five binary trees on four objects. The two paths from the left-associated product to the right-associated product agree.</desc>
+          <defs>
+            <g id="leaves"><circle cx="0" cy="0" r="3"/><circle cx="18" cy="0" r="3"/><circle cx="36" cy="0" r="3"/><circle cx="54" cy="0" r="3"/></g>
+            <g id="leftTree"><path d="M0 0 9 14 18 0M9 14 19 28 36 0M19 28 31 44 54 0"/></g>
+            <g id="innerTree"><path d="M18 0 27 14 36 0M27 14 17 28 0 0M17 28 31 44 54 0"/></g>
+            <marker id="gold-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#efc789"/></marker>
+            <marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#93d7c5"/></marker>
+          </defs>
+          <g fill="none" stroke-width="1.5">
+            <path stroke="#efc789" marker-end="url(#gold-arrow)" d="M74 77 136 42"/>
+            <path stroke="#efc789" marker-end="url(#gold-arrow)" d="M220 42 282 77"/>
+            <path stroke="#93d7c5" marker-end="url(#green-arrow)" d="M51 130 78 165"/>
+            <path stroke="#93d7c5" marker-end="url(#green-arrow)" d="M128 188H228"/>
+            <path stroke="#93d7c5" marker-end="url(#green-arrow)" d="M278 165 305 130"/>
+          </g>
+          <g fill="none" stroke="#f2ecdf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#leftTree" transform="translate(10 75)"/>
+            <path transform="translate(151 9)" d="M0 0 9 18 18 0M36 0 45 18 54 0M9 18 27 44 45 18"/>
+            <use href="#leftTree" transform="translate(346 75) scale(-1 1)"/>
+            <use href="#innerTree" transform="translate(59 172)"/>
+            <use href="#innerTree" transform="translate(297 172) scale(-1 1)"/>
+          </g>
+          <g fill="#efc789"><use href="#leaves" x="10" y="75"/><use href="#leaves" x="151" y="9"/><use href="#leaves" x="292" y="75"/></g>
+          <g fill="#93d7c5"><use href="#leaves" x="59" y="172"/><use href="#leaves" x="243" y="172"/></g>
+          <text x="178" y="106" text-anchor="middle" fill="#efe8da" font-size="21" font-family="Georgia,serif" font-style="italic">The pentagon</text>
+          <text x="178" y="127" text-anchor="middle" fill="#b4c2d1" font-size="10" letter-spacing="2">IDENTITY</text>
+        </svg>
       </div>
     </section>
+    <div class="catalogue-layout" id="catalogue">
+      <aside class="sidebar" aria-label="Catalogue navigation and filters">
+        <nav class="level-nav" aria-label="Jump to a level">$menu</nav>
+        <form class="construction-toolbar" role="search" aria-label="Filter fusion categories">
+          <div class="keyword"><label for="construction-search">Search the catalogue</label>
+            <input id="construction-search" type="search" placeholder="Name, method or ID" maxlength="500" autocomplete="off">
+          </div>
+          <div><label for="construction-rank">Rank</label><select id="construction-rank"><option value="">All ranks</option>$ranks</select></div>
+          <div><label for="construction-m">Max. mult. μ</label><input id="construction-m" type="number" min="1" step="1" placeholder="Any" aria-label="Exact value of the maximum fusion multiplicity"></div>
+          <div class="level-select"><label for="construction-level">Construction level</label><select id="construction-level"><option value="">All levels</option>$options</select></div>
+          <div id="construction-property-filters"></div>
+          <div class="filter-foot"><span id="construction-count" aria-live="polite">Showing $count of $count examples</span><button id="construction-reset" type="button" disabled>Clear filters</button></div>
+        </form>
+        <noscript>All examples are shown. Enable JavaScript to filter them.</noscript>
+      </aside>
+      <div class="category-body">
+        <div class="reading-tools">
+          <details class="scope" id="meaning-of-new"><summary>What does “new” mean here?</summary>
+            <p>$coverage</p>
+            <p>The rank counts the simple objects. The number μ is the largest fusion coefficient, and FPdim is the Frobenius–Perron dimension of the category. Here φ = (1 + √5)/2. The ring properties refer to the Grothendieck ring.</p>
+            <p>The rank-eight numbers follow Table 1 of <a href="https://hexagonmath.org/2612.04377v2">version 2</a>. The series is complete through rank seven. Rank eight remains open in some simple cases. Examples in ranks nine and twelve come from the bounded Atlas census.</p>
+          </details>
+          <button id="compact" type="button" aria-pressed="false" hidden>Compact view</button>
+        </div>
+        <p id="construction-empty" hidden>No categories match these filters. Try a different rank or clear the filters.</p>
+        <div class="construction-list">
+$sections
+        </div>
+        <section class="reading" id="references" aria-labelledby="sources">
+          <p class="kicker">Further reading</p><h2 id="sources">Connections between the papers</h2>
+          <p><strong>Fibonacci–Hecke duals.</strong> Starting with <a href="https://arxiv.org/abs/2610.41811">He and Liu’s positive category of type A₃</a>, <a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He, Liu and Palcoux</a> find seven tensor equivalence classes in its Morita class. Modules of ranks 2, 4, 8 and 10 give the four duals of ranks seven and eight in <a href="?q=Hecke#catalogue">this catalogue</a>. The other members have ranks 12, 12 and 24.</p>
+          <p><strong>Near-group categories.</strong> In Cₙ + m the invertible simples form Cₙ and the remaining simple X satisfies X² = ∑<sub>g ∈ Cₙ</sub> g + mX. <a href="https://hexagonmath.org/2612.04273v1">Peter Yau</a> obtained the list of possible multiplicities for C₇. The rank-eight paper constructs the cases <a href="#Rank8-123">m = 14</a> and <a href="#Rank8-C7m42">m = 42</a>.</p>
+          <p><strong>Graded categories.</strong> <a href="https://hexagonmath.org/2612.03751v1">Kai Wang</a> classifies all 54 rank-eight rings with a nontrivial faithful grading. The entries for the 2D2 extensions and the dimension-32 Hopf algebra construction link to both treatments.</p>
+          <a href="#construction-main" class="top-link">Back to the top ↑</a>
+        </section>
+      </div>
+    </div>
   </main>
-  <footer class="site-footer"><div class="footer-main"><span class="footer-brand">FUSION &amp; GROTHENDIECK RING ATLAS</span><a href="./index.html">Research atlas ↑</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification">GitHub source ↗</a></div><p class="footer-caution">AI-generated research · Independent human verification and Lean formalization pending. <a href="./review.html">Research status &amp; verification</a></p></footer>
+  <footer class="site-footer"><div class="footer-main"><span class="footer-brand">FUSION &amp; GROTHENDIECK RING ATLAS</span><a href="./index.html">Research atlas ↑</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification">GitHub source ↗</a></div><p class="footer-caution">These AI-assisted manuscripts and computations await complete human verification. <a href="./review.html">Research status &amp; verification</a></p></footer>
 </body>
 </html>
-'''
-
+''')
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -129,7 +280,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     output = render()
     if args.check:
-        assert OUTPUT.read_text(encoding="utf-8") == output, "Rebuild with python site/build_constructions.py"
+        committed = OUTPUT.read_text(encoding="utf-8")
+        if committed != output:
+            i = next((i for i, (a, b) in enumerate(zip(committed, output)) if a != b), min(len(committed), len(output)))
+            raise AssertionError(f"Rebuild with python site/build_constructions.py at character {i}. "
+                                 f"Found {committed[i:i + 100]!r}, expected {output[i:i + 100]!r}")
         print("Construction catalogue: curated IDs, accepted models, tensor-bound properties, sources and generated page verified")
     else:
         OUTPUT.write_text(output, encoding="utf-8")
