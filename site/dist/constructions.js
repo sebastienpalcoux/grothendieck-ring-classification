@@ -34,6 +34,8 @@
         article.querySelector(".entry-metrics")?.textContent].join(" ")),
       properties: JSON.parse(article.dataset.properties || "{}"),
     }));
+    const moritaNote = document.querySelector("#extended-haagerup");
+    const ehModels = entries.filter(entry => entry.search.includes("extended haagerup"));
     let propertyFilter;
     let compactView = false;
 
@@ -53,10 +55,11 @@
           totals.set(entry.level, totals.get(entry.level) + 1);
         }
       }
+      if (moritaNote) moritaNote.hidden = !ehModels.some(entry => !entry.article.hidden);
       for (const chapter of chapters) {
         const n = totals.get(chapter.dataset.level);
         chapter.hidden = !n;
-        chapter.querySelector(".chapter-count").textContent = n === 1 ? "1 example" : n + " examples";
+        chapter.querySelector(".chapter-count").textContent = n === 1 ? "1 entry" : n + " entries";
       }
       for (const jump of jumps) {
         const n = totals.get(jump.dataset.jump);
@@ -66,7 +69,7 @@
       compact.hidden = false;
       compact.setAttribute("aria-pressed", String(compactView));
       list.classList.toggle("is-compact", compactView);
-      count.textContent = `Showing ${shown} of ${entries.length} examples`;
+      count.textContent = `Showing ${shown} of ${entries.length} entries`;
       empty.hidden = shown !== 0;
       reset.disabled = !(query || level.value || rank.value || validM || propertyFilter.size);
       if (writeUrl) {
@@ -141,12 +144,14 @@
     // Failure of an enhancement must never conceal the published catalogue.
     for (const article of articles) article.hidden = false;
     for (const chapter of chapters) chapter.hidden = false;
+    const note = document.querySelector("#extended-haagerup");
+    if (note) note.hidden = false;
     list.classList.remove("is-compact");
     if (compact) compact.hidden = true;
     if (empty) empty.hidden = true;
     for (const control of [level, search, rank, multiplicity, reset]) if (control) control.disabled = true;
     if (propertyRoot) propertyRoot.hidden = true;
-    if (count) count.textContent = `${articles.length} examples. All entries are displayed; filtering is unavailable.`;
+    if (count) count.textContent = `${articles.length} entries. All entries are displayed; filtering is unavailable.`;
     console.error("Construction catalogue filters:", error);
   }
 })();

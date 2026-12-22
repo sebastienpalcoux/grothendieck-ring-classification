@@ -216,3 +216,43 @@
   .chapter { break-after: avoid; margin-top: 1rem }
   .level { margin-bottom: 1rem }
 }
+
+/* Sources and comparison within the intermediate level. */
+.entry-metrics .earlier {
+  color: var(--tone);
+  font-size: .77rem;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+.morita-note {
+  background: #f3ebdf;
+  border-inline-start: 3px solid #b56b40;
+  margin: 1.4rem 0 .8rem;
+  padding: 1.15rem clamp(1rem, 2vw, 1.55rem);
+  font-size: .85rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.note-title, .family-index { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; align-items: baseline }
+.note-title { justify-content: space-between; margin-bottom: .55rem }
+.note-title h3 { font: 500 clamp(1.3rem, 2vw, 1.65rem)/1.25 var(--serif); letter-spacing: -.018em }
+.morita-note p { color: #393d49; font-size: .94rem }
+.morita-note summary { width: fit-content; padding: .65rem 0 .05rem; font-weight: 600; color: var(--tone) }
+.morita-note details[open] summary { margin-bottom: .5rem }
+.morita-note dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem }
+.morita-note dl div { padding-top: .4rem; border-top: 1px solid #cdbba4 }
+.morita-note dt { font: 600 1.05rem var(--serif) }
+.morita-note dd { margin: .15rem 0 0; font-variant-numeric: tabular-nums }
+.morita-note a, .family-index a {
+  color: var(--tone);
+  text-decoration: underline;
+  text-underline-offset: .2rem;
+  text-decoration-color: #be987a;
+}
+.family-index { margin-top: .9rem; row-gap: 0; font: 600 .81rem/2.35 var(--sans) }
+.family-index .all-two { color: var(--ink-soft); font-weight: 400 }
+@media (max-width: 560px) {
+  .morita-note dl { grid-template-columns: repeat(2, 1fr) }
+  .family-index a { padding-block: .25rem }
+}
+@media print { .family-index, .note-title a { display: none } }

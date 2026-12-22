@@ -118,14 +118,14 @@ function fixture(url = 'https://example.org/atlas/constructions.html', brokenPro
 const normal = fixture();
 assert.deepEqual(normal.visible(), ['R6_4_3', 'Half-E6-m16', 'C5+40', 'R8_2_1', 'R8_2_11', 'R8_3_2', 'R8_12_1', 'R10_1_2'],
   'Rank, multiplicity and identifiers must be sorted numerically');
-assert.equal(normal.get('construction-count').textContent, 'Showing 8 of 8 examples');
+assert.equal(normal.get('construction-count').textContent, 'Showing 8 of 8 entries');
 assert(normal.get('construction-reset').disabled);
 normal.get('construction-search').input('FERMION');
 assert.deepEqual(normal.visible(), ['R6_4_3']);
 assert.equal(new URL(normal.location.href).searchParams.get('q'), 'FERMION');
 normal.get('construction-rank').input('8');
 assert.deepEqual(normal.visible(), []);
-assert.equal(normal.get('construction-count').textContent, 'Showing 0 of 8 examples');
+assert.equal(normal.get('construction-count').textContent, 'Showing 0 of 8 entries');
 assert.equal(normal.get('construction-empty').hidden, false);
 normal.get('construction-reset').events.click();
 assert.equal(normal.visible().length, 8);
@@ -185,7 +185,7 @@ assert.equal(fallback.visible().length, 8, 'Failed enhancement must leave every 
 assert.equal(fallback.get('construction-empty').hidden, true);
 assert.equal(fallback.get('construction-property-filters').hidden, true);
 assert.equal(fallback.get('construction-count').textContent,
-  '8 examples. All entries are displayed; filtering is unavailable.');
+  '8 entries. All entries are displayed; filtering is unavailable.');
 for (const control of ['construction-search', 'construction-rank', 'construction-m', 'construction-reset']) {
   assert(fallback.get(control).disabled, 'Unavailable filter controls must be disabled');
 }
@@ -207,8 +207,22 @@ const html = fs.readFileSync(path.join(site, 'dist/constructions.html'), 'utf8')
 const entries = [...html.matchAll(/<article class="construction-entry" id="([^"]+)"[\s\S]*?<\/article>/g)];
 const shortlist = JSON.parse(fs.readFileSync(path.join(site, 'dist/data/constructions.json'), 'utf8'));
 assert.match(html, /<title>New fusion categories<\/title>/);
-assert.equal(entries.length, 75);
-assert.deepEqual([1,2,3].map(n => shortlist.entries.filter(e => e.level === n).length), [10,18,47]);
+assert.equal(entries.length, 101);
+const earlier = shortlist.entries.filter(e => e.earlier);
+assert.equal(earlier.length, 26);
+assert(earlier.every(e => e.level === 2 && e.links.length > 0));
+assert.equal(entries.filter(e => e[0].includes('class="earlier"')).length, earlier.length);
+const family = earlier.filter(e => e.title.startsWith('Extended Haagerup'));
+assert.deepEqual(family.map(e => [e.id, e.rank, e.multiplicity, e.row]), [
+  ['R6_7_2274', 6, 7, undefined], ['Rank8-98', 8, 4, 99],
+  ['Rank8-99', 8, 4, 100], ['Rank8-114', 8, 7, 115],
+]);
+for (const e of family) {
+  assert.deepEqual(e.related.slice().sort(), family.filter(x => x !== e).map(x => x.id).sort());
+}
+assert.match(html, /ring=F_%7B2%2C15%7D/);
+assert.match(html, /id=F_%7B2%2C2%7D/);
+assert.deepEqual([1,2,3].map(n => shortlist.entries.filter(e => e.level === n).length), [10,44,47]);
 assert.deepEqual(entries.map(match => match[1]), shortlist.entries.map(e => e.id));
 for (const [i,e] of shortlist.entries.entries()) {
   const prev = shortlist.entries[i - 1];
@@ -244,4 +258,4 @@ for (const entry of entries) {
 }
 assert.match(entries.find(entry=>entry[1]==='C5+40')[0], /id=C5%2B40/);
 
-console.log('Construction catalogue PASS: 75 models in three levels, chapter navigation, compact mode, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');
+console.log('Construction catalogue PASS: 101 entries in three levels, chapter navigation, compact mode, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');

@@ -119,7 +119,13 @@ def render():
         related_html = '<div class="related">Compare ' + " · ".join(related) + "</div>" if related else ""
         row = f'<span>Paper no. {entry["row"]}</span>' if entry.get("row") else ""
         search = " ".join([entry["keywords"], *[ref["text"] for ref in entry["links"]]])
+        credit = ""
+        if entry.get("earlier"):
+            assert entry["links"], f"Missing source for {key}"
+            search = "Earlier work " + search
+            credit = '<span class="earlier">Earlier work</span>'
         groups[entry["level"]].append(ROW.substitute(
+            credit=credit,
             identifier=esc(key), fragment=quote(key, safe=""), number=entry["level"], rank=rank, mu=mu,
             title=esc(entry["title"]), dimension=esc(entry["dimension"]), row=row,
             search=esc(search), properties=esc(json.dumps(props, sort_keys=True, separators=(",", ":"))),
@@ -133,7 +139,8 @@ def render():
         menu.append(MENU.substitute(number=number, total=len(rows), nav=esc(level["nav"])))
         options.append(f'<option value="{number}">{number} · {esc(level["nav"])}</option>')
         sections.append(SECTION.substitute(number=number, total=len(rows), title=esc(level["title"]),
-                                           subtitle=esc(level["subtitle"]), rows="\n".join(rows)))
+                                           subtitle=esc(level["subtitle"]), guide=GUIDE if number == 2 else "",
+                                           rows="\n".join(rows)))
     ranks = "".join(f'<option value="{r}">{r}</option>' for r in sorted({e["rank"] for e in entries}))
     papers = "".join(link("https://hexagonmath.org/" + slug, f"Rank {r}") for r, slug in PAPERS.items())
     return PAGE.substitute(
@@ -150,7 +157,7 @@ ROW = Template('''            <article class="construction-entry" id="$identifie
                 <h3 id="title-$identifier"><a href="#$fragment">$title</a></h3>
                 <a class="permalink" href="#$fragment" aria-label="Link to $identifier">$identifier</a>
               </div>
-              <p class="entry-metrics"><span>Rank <b>$rank</b></span><span>μ <b>$mu</b></span><span>FPdim <b>$dimension</b></span>$row</p>
+              <p class="entry-metrics"><span>Rank <b>$rank</b></span><span>μ <b>$mu</b></span><span>FPdim <b>$dimension</b></span>$row$credit</p>
               <p class="construction-description">$construction</p>
               <div class="construction-links">$links</div>
               <details class="more"><summary>Ring properties$related_label</summary>
@@ -158,11 +165,40 @@ ROW = Template('''            <article class="construction-entry" id="$identifie
               </details>
             </article>''')
 
+GUIDE = '''
+              <aside class="morita-note" id="extended-haagerup" aria-labelledby="eh-title">
+                <div class="note-title">
+                  <h3 id="eh-title">The Extended Haagerup Morita class</h3>
+                  <a href="?q=Extended+Haagerup#level-2">Compare all four ↓</a>
+                </div>
+                <p>One planar algebra gives the two even parts <a href="#R6_7_2274">EH₁</a> and <a href="#Rank8-98">EH₂</a>. Two further graph planar algebra embeddings give module categories with duals <a href="#Rank8-114">EH₃</a> and <a href="#Rank8-99">EH₄</a>.</p>
+                <details>
+                  <summary>How to tell the four categories apart</summary>
+                  <p>All four have the same FPdim, the largest root of <span>t³ − 585t² + 8450t − 21125</span>. Only EH₁ has rank six. In rank eight, the dimension of either object in the unique non-self-dual pair distinguishes the three rings.</p>
+                  <dl>
+                    <div><dt>EH₁</dt><dd>All self-dual</dd></div>
+                    <div><dt>EH₂</dt><dd>≈ 3.6511</dd></div>
+                    <div><dt>EH₃</dt><dd>≈ 2.6511</dd></div>
+                    <div><dt>EH₄</dt><dd>≈ 6.3022</dd></div>
+                  </dl>
+                  <a href="https://arxiv.org/pdf/1810.06076#page=3">Grossman–Morrison–Penneys–Peters–Snyder ↗</a> · <a href="https://hexagonmath.org/pdf/2612.04377v2#page=524">Rank 8 · Thm. 77.1 ↗</a>
+                </details>
+              </aside>
+              <nav class="family-index" aria-label="Compare constructions at level two">
+                <a href="?level=2&amp;q=Earlier+work#level-2">Earlier work</a>
+                <a href="?level=2&amp;q=original+Haagerup#level-2">Haagerup</a>
+                <a href="?level=2&amp;q=Asaeda-Haagerup#level-2">Asaeda–Haagerup</a>
+                <a href="?level=2&amp;q=Haagerup-Izumi#level-2">Haagerup–Izumi</a>
+                <a href="?level=2&amp;q=near-group#level-2">Near-groups</a>
+                <a href="?level=2&amp;q=Hecke#level-2">Fibonacci–Hecke</a>
+                <a href="?level=2#level-2" class="all-two">All of level 2</a>
+              </nav>'''
+
 SECTION = Template('''          <section class="level level-$number" id="level-$number" data-level="$number" aria-labelledby="level-title-$number">
             <header class="chapter">
-              <div class="level-line"><span>Level $number</span><span class="chapter-count">$total examples</span></div>
+              <div class="level-line"><span>Level $number</span><span class="chapter-count">$total entries</span></div>
               <h2 id="level-title-$number">$title</h2>
-              <p>$subtitle</p>
+              <p>$subtitle</p>$guide
             </header>
 $rows
             <a class="top-link" href="#catalogue">Back to the catalogue ↑</a>
@@ -175,7 +211,7 @@ PAGE = Template('''<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1325">
-  <meta name="description" content="New fusion categories from the Grothendieck ring classification. Explore direct pentagon solutions, new models and constructions from known categories, with fusion rules and proofs.">
+  <meta name="description" content="New fusion categories and earlier exceptional constructions, including Extended Haagerup, with fusion rules, Morita duals and links to the original papers.">
   <title>New fusion categories</title>
   <link rel="canonical" href="https://sebastienpalcoux.github.io/grothendieck-ring-classification/constructions.html">
   <link rel="stylesheet" href="$base_css">
@@ -195,7 +231,7 @@ PAGE = Template('''<!doctype html>
     <section class="category-intro" aria-labelledby="page-title">
       <div class="intro-inner">
         <div>
-          <p class="kicker">Grothendieck ring classification <span>·</span> $count examples</p>
+          <p class="kicker">Grothendieck ring classification <span>·</span> $count entries</p>
           <h1 id="page-title">New <em>fusion categories</em></h1>
           <p class="abstract">$meaning</p>
           <nav class="papers" aria-label="Classification manuscripts on Hexagon"><span>Hexagon series</span>$papers</nav>
@@ -242,9 +278,9 @@ PAGE = Template('''<!doctype html>
           <div><label for="construction-m">Max. mult. μ</label><input id="construction-m" type="number" min="1" step="1" placeholder="Any" aria-label="Exact value of the maximum fusion multiplicity"></div>
           <div class="level-select"><label for="construction-level">Construction level</label><select id="construction-level"><option value="">All levels</option>$options</select></div>
           <div id="construction-property-filters"></div>
-          <div class="filter-foot"><span id="construction-count" aria-live="polite">Showing $count of $count examples</span><button id="construction-reset" type="button" disabled>Clear filters</button></div>
+          <div class="filter-foot"><span id="construction-count" aria-live="polite">Showing $count of $count entries</span><button id="construction-reset" type="button" disabled>Clear filters</button></div>
         </form>
-        <noscript>All examples are shown. Enable JavaScript to filter them.</noscript>
+        <noscript>All entries are shown. Enable JavaScript to filter them.</noscript>
       </aside>
       <div class="category-body">
         <div class="reading-tools">
@@ -261,6 +297,7 @@ $sections
         </div>
         <section class="reading" id="references" aria-labelledby="sources">
           <p class="kicker">Further reading</p><h2 id="sources">Connections between the papers</h2>
+          <p><strong>One ring, two categories.</strong> Grossman and Snyder show that <a href="#R6_1_15">ℋ₂ and ℋ₃</a> have identical fusion rules. The same phenomenon occurs for <a href="#R8_2_39">AH₄ and AH₆</a> in the Asaeda–Haagerup Morita class. The <a href="?q=Extended+Haagerup#level-2">four Extended Haagerup categories</a> have four distinct rings.</p>
           <p><strong>Fibonacci–Hecke duals.</strong> Starting with <a href="https://arxiv.org/abs/2610.41811">He and Liu’s positive category of type A₃</a>, <a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He, Liu and Palcoux</a> find seven tensor equivalence classes in its Morita class. Modules of ranks 2, 4, 8 and 10 give the four duals of ranks seven and eight in <a href="?q=Hecke#catalogue">this catalogue</a>. The other members have ranks 12, 12 and 24.</p>
           <p><strong>Near-group categories.</strong> In Cₙ + m the invertible simples form Cₙ and the remaining simple X satisfies X² = ∑<sub>g ∈ Cₙ</sub> g + mX. <a href="https://hexagonmath.org/2612.04273v1">Peter Yau</a> obtained the list of possible multiplicities for C₇. The rank-eight paper constructs the cases <a href="#Rank8-123">m = 14</a> and <a href="#Rank8-C7m42">m = 42</a>.</p>
           <p><strong>Graded categories.</strong> <a href="https://hexagonmath.org/2612.03751v1">Kai Wang</a> classifies all 54 rank-eight rings with a nontrivial faithful grading. The entries for the 2D2 extensions and the dimension-32 Hopf algebra construction link to both treatments.</p>
@@ -269,7 +306,7 @@ $sections
       </div>
     </div>
   </main>
-  <footer class="site-footer"><div class="footer-main"><span class="footer-brand">FUSION &amp; GROTHENDIECK RING ATLAS</span><a href="./index.html">Research atlas ↑</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification">GitHub source ↗</a></div><p class="footer-caution">These AI-assisted manuscripts and computations await complete human verification. <a href="./review.html">Research status &amp; verification</a></p></footer>
+  <footer class="site-footer"><div class="footer-main"><span class="footer-brand">FUSION &amp; GROTHENDIECK RING ATLAS</span><a href="./index.html">Research atlas ↑</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification">GitHub source ↗</a></div><p class="footer-caution">The AI-assisted Hexagon manuscripts and Atlas computations await complete human verification. <a href="./review.html">Research status &amp; verification</a></p></footer>
 </body>
 </html>
 ''')

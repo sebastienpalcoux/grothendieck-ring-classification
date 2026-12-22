@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1325">
-  <meta name="description" content="New fusion categories from the Grothendieck ring classification. Explore direct pentagon solutions, new models and constructions from known categories, with fusion rules and proofs.">
+  <meta name="description" content="New fusion categories and earlier exceptional constructions, including Extended Haagerup, with fusion rules, Morita duals and links to the original papers.">
   <title>New fusion categories</title>
   <link rel="canonical" href="https://sebastienpalcoux.github.io/grothendieck-ring-classification/constructions.html">
   <link rel="stylesheet" href="./styles.css?v=71b7d617aa5b">
   <link rel="stylesheet" href="./responsive.css?v=185b6fcb0e04">
-  <link rel="stylesheet" href="./constructions.css?v=c0a8ec67ca29">
+  <link rel="stylesheet" href="./constructions.css?v=60a690a10c08">
   <script src="./properties.js?v=5c1751fb0801" defer></script>
-  <script src="./constructions.js?v=6cb67fb3e359" defer></script>
+  <script src="./constructions.js?v=68e2c277bbfb" defer></script>
   <script src="./responsive.js?v=845cf00dd2f7" defer></script>
 </head>
 <body>
@@ -25,9 +25,9 @@
     <section class="category-intro" aria-labelledby="page-title">
       <div class="intro-inner">
         <div>
-          <p class="kicker">Grothendieck ring classification <span>·</span> 75 examples</p>
+          <p class="kicker">Grothendieck ring classification <span>·</span> 101 entries</p>
           <h1 id="page-title">New <em>fusion categories</em></h1>
-          <p class="abstract">How do we pass from fusion rules to a fusion category? The missing ingredient is an associator satisfying the pentagon identity. These examples from the Grothendieck ring classification and the Atlas are grouped by how the associator is obtained, from direct solutions to constructions using known categories.</p>
+          <p class="abstract">Fusion rules tell us how simple objects multiply. How do we find an associator satisfying the pentagon identity? The classification series presents new fusion categories alongside earlier examples that still require a special construction. The three levels describe how the categories are built.</p>
           <nav class="papers" aria-label="Classification manuscripts on Hexagon"><span>Hexagon series</span><a href="https://hexagonmath.org/2611.00641v2">Rank 2</a><a href="https://hexagonmath.org/2611.00642v2">Rank 3</a><a href="https://hexagonmath.org/2611.00645v3">Rank 4</a><a href="https://hexagonmath.org/2611.00986v3">Rank 5</a><a href="https://hexagonmath.org/2611.01078v3">Rank 6</a><a href="https://hexagonmath.org/2612.01766v1">Rank 7</a><a href="https://hexagonmath.org/2612.04377v2">Rank 8</a></nav>
         </div>
         <svg viewBox="0 0 356 222" class="pentagon" role="img" aria-labelledby="pentagon-title pentagon-desc" xmlns="http://www.w3.org/2000/svg">
@@ -63,23 +63,23 @@
     </section>
     <div class="catalogue-layout" id="catalogue">
       <aside class="sidebar" aria-label="Catalogue navigation and filters">
-        <nav class="level-nav" aria-label="Jump to a level"><a href="#level-1" data-jump="1"><span class="nav-index">1</span><span>New models</span><span class="nav-total">10</span></a><a href="#level-2" data-jump="2"><span class="nav-index">2</span><span>New solutions</span><span class="nav-total">18</span></a><a href="#level-3" data-jump="3"><span class="nav-index">3</span><span>Known models</span><span class="nav-total">47</span></a></nav>
+        <nav class="level-nav" aria-label="Jump to a level"><a href="#level-1" data-jump="1"><span class="nav-index">1</span><span>New models</span><span class="nav-total">10</span></a><a href="#level-2" data-jump="2"><span class="nav-index">2</span><span>Explicit solutions</span><span class="nav-total">44</span></a><a href="#level-3" data-jump="3"><span class="nav-index">3</span><span>Known models</span><span class="nav-total">47</span></a></nav>
         <form class="construction-toolbar" role="search" aria-label="Filter fusion categories">
           <div class="keyword"><label for="construction-search">Search the catalogue</label>
             <input id="construction-search" type="search" placeholder="Name, method or ID" maxlength="500" autocomplete="off">
           </div>
-          <div><label for="construction-rank">Rank</label><select id="construction-rank"><option value="">All ranks</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="12">12</option></select></div>
+          <div><label for="construction-rank">Rank</label><select id="construction-rank"><option value="">All ranks</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="12">12</option></select></div>
           <div><label for="construction-m">Max. mult. μ</label><input id="construction-m" type="number" min="1" step="1" placeholder="Any" aria-label="Exact value of the maximum fusion multiplicity"></div>
-          <div class="level-select"><label for="construction-level">Construction level</label><select id="construction-level"><option value="">All levels</option><option value="1">1 · New models</option><option value="2">2 · New solutions</option><option value="3">3 · Known models</option></select></div>
+          <div class="level-select"><label for="construction-level">Construction level</label><select id="construction-level"><option value="">All levels</option><option value="1">1 · New models</option><option value="2">2 · Explicit solutions</option><option value="3">3 · Known models</option></select></div>
           <div id="construction-property-filters"></div>
-          <div class="filter-foot"><span id="construction-count" aria-live="polite">Showing 75 of 75 examples</span><button id="construction-reset" type="button" disabled>Clear filters</button></div>
+          <div class="filter-foot"><span id="construction-count" aria-live="polite">Showing 101 of 101 entries</span><button id="construction-reset" type="button" disabled>Clear filters</button></div>
         </form>
-        <noscript>All examples are shown. Enable JavaScript to filter them.</noscript>
+        <noscript>All entries are shown. Enable JavaScript to filter them.</noscript>
       </aside>
       <div class="category-body">
         <div class="reading-tools">
           <details class="scope" id="meaning-of-new"><summary>What does “new” mean here?</summary>
-            <p>Each entry describes a particular fusion category realizing a selected Grothendieck ring. In some cases the ring was already known and the contribution is an explicit model. The levels describe the method of construction. Establishing priority up to tensor equivalence is a separate question.</p>
+            <p>The catalogue includes new models from the classification series and the Atlas. Entries marked “Earlier work” highlight constructions already explicit in the literature. A planar algebra or an exact solution of Izumi’s equations can give a complete construction even when a more conceptual description remains elusive. Each entry corresponds to one set of fusion rules. Inequivalent tensor categories with the same rules share an entry.</p>
             <p>The rank counts the simple objects. The number μ is the largest fusion coefficient, and FPdim is the Frobenius–Perron dimension of the category. Here φ = (1 + √5)/2. The ring properties refer to the Grothendieck ring.</p>
             <p>The rank-eight numbers follow Table 1 of <a href="https://hexagonmath.org/2612.04377v2">version 2</a>. The series is complete through rank seven. Rank eight remains open in some simple cases. Examples in ranks nine and twelve come from the bounded Atlas census.</p>
           </details>
@@ -89,9 +89,9 @@
         <div class="construction-list">
           <section class="level level-1" id="level-1" data-level="1" aria-labelledby="level-title-1">
             <header class="chapter">
-              <div class="level-line"><span>Level 1</span><span class="chapter-count">10 examples</span></div>
+              <div class="level-line"><span>Level 1</span><span class="chapter-count">10 entries</span></div>
               <h2 id="level-title-1">New models</h2>
-              <p>Here the essential step is to solve the pentagon equations directly or to build a new model from a graph, a connection or a system of generators and relations.</p>
+              <p>The construction solves the pentagon equations directly or introduces a new model. Some of these models start from a graph and a connection, others from generators and relations.</p>
             </header>
             <article class="construction-entry" id="R6_4_155" data-id="R6_4_155" data-level="1" data-rank="6" data-multiplicity="4" data-search="Klein four V4 C2² pentagon associator semion rank six Rank 6 · Thm. 21.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R6_4_155">
               <div class="entry-heading">
@@ -217,10 +217,193 @@
           </section>
           <section class="level level-2" id="level-2" data-level="2" aria-labelledby="level-title-2">
             <header class="chapter">
-              <div class="level-line"><span>Level 2</span><span class="chapter-count">18 examples</span></div>
-              <h2 id="level-title-2">New solutions in known frameworks</h2>
-              <p>A known framework leaves a substantial system of equations to solve. Izumi’s near-group equations encode the pentagon. For the Fibonacci–Hecke duals, the key step is to construct the module category.</p>
+              <div class="level-line"><span>Level 2</span><span class="chapter-count">44 entries</span></div>
+              <h2 id="level-title-2">Solutions in established frameworks</h2>
+              <p>The framework is known, but the essential step is specific to the example. It can be a planar algebra generator, a solution of Izumi’s equations or a module category whose Morita dual gives the desired fusion rules.</p>
+              <aside class="morita-note" id="extended-haagerup" aria-labelledby="eh-title">
+                <div class="note-title">
+                  <h3 id="eh-title">The Extended Haagerup Morita class</h3>
+                  <a href="?q=Extended+Haagerup#level-2">Compare all four ↓</a>
+                </div>
+                <p>One planar algebra gives the two even parts <a href="#R6_7_2274">EH₁</a> and <a href="#Rank8-98">EH₂</a>. Two further graph planar algebra embeddings give module categories with duals <a href="#Rank8-114">EH₃</a> and <a href="#Rank8-99">EH₄</a>.</p>
+                <details>
+                  <summary>How to tell the four categories apart</summary>
+                  <p>All four have the same FPdim, the largest root of <span>t³ − 585t² + 8450t − 21125</span>. Only EH₁ has rank six. In rank eight, the dimension of either object in the unique non-self-dual pair distinguishes the three rings.</p>
+                  <dl>
+                    <div><dt>EH₁</dt><dd>All self-dual</dd></div>
+                    <div><dt>EH₂</dt><dd>≈ 3.6511</dd></div>
+                    <div><dt>EH₃</dt><dd>≈ 2.6511</dd></div>
+                    <div><dt>EH₄</dt><dd>≈ 6.3022</dd></div>
+                  </dl>
+                  <a href="https://arxiv.org/pdf/1810.06076#page=3">Grossman–Morrison–Penneys–Peters–Snyder ↗</a> · <a href="https://hexagonmath.org/pdf/2612.04377v2#page=524">Rank 8 · Thm. 77.1 ↗</a>
+                </details>
+              </aside>
+              <nav class="family-index" aria-label="Compare constructions at level two">
+                <a href="?level=2&amp;q=Earlier+work#level-2">Earlier work</a>
+                <a href="?level=2&amp;q=original+Haagerup#level-2">Haagerup</a>
+                <a href="?level=2&amp;q=Asaeda-Haagerup#level-2">Asaeda–Haagerup</a>
+                <a href="?level=2&amp;q=Haagerup-Izumi#level-2">Haagerup–Izumi</a>
+                <a href="?level=2&amp;q=near-group#level-2">Near-groups</a>
+                <a href="?level=2&amp;q=Hecke#level-2">Fibonacci–Hecke</a>
+                <a href="?level=2#level-2" class="all-two">All of level 2</a>
+              </nav>
             </header>
+            <article class="construction-entry" id="F_{2,15}" data-id="F_{2,15}" data-level="2" data-rank="4" data-multiplicity="2" data-search="Earlier work original Haagerup family H1 Morita subfactor Q-system Grossman–Snyder · Lemma 3.18 Rank 4 · Table 1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:true,&quot;weakly_integral&quot;:false}" aria-labelledby="title-F_{2,15}">
+              <div class="entry-heading">
+                <h3 id="title-F_{2,15}"><a href="#F_%7B2%2C15%7D">Haagerup ℋ₁</a></h3>
+                <a class="permalink" href="#F_%7B2%2C15%7D" aria-label="Link to F_{2,15}">F_{2,15}</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>4</b></span><span>μ <b>2</b></span><span>FPdim <b>(39 + 9√13)/2</b></span><span>Paper no. 11</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The smaller even part of the Haagerup subfactor has four simples. Starting in ℋ₂, choose a noninvertible simple ξ of dimension (3 + √13)/2. An algebra on 1 ⊕ ξ gives ℋ₁ as its category of bimodules.</p>
+              <div class="construction-links"><a href="./index.html?ring=F_%7B2%2C15%7D">Fusion rules</a><a href="./case.html?rank=4&amp;m=2&amp;id=F_%7B2%2C15%7D">Case record</a><a href="https://arxiv.org/pdf/1102.2631#page=22">Grossman–Snyder · Lemma 3.18 ↗</a><a href="https://hexagonmath.org/pdf/2611.00645v3#page=2">Rank 4 · Table 1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · simple · perfect · self-dual</p><div class="related">Compare <a href="#R6_1_15">Haagerup ℋ₂ and ℋ₃</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="F_{2,2}" data-id="F_{2,2}" data-level="2" data-rank="4" data-multiplicity="2" data-search="Earlier work 2D2 planar algebra subfactor Morita principal even part Morrison–Penneys Grossman · 2D2 and 4442 Rank 4 · Table 1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-F_{2,2}">
+              <div class="entry-heading">
+                <h3 id="title-F_{2,2}"><a href="#F_%7B2%2C2%7D">The principal even part of 2D2</a></h3>
+                <a class="permalink" href="#F_%7B2%2C2%7D" aria-label="Link to F_{2,2}">F_{2,2}</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>4</b></span><span>μ <b>2</b></span><span>FPdim <b>20 + 8√5</b></span><span>Paper no. 12</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">A generator in the graph planar algebra of 2D2 gives a rank-four even part with two invertible objects. A second route starts from the Haagerup–Izumi category on C₄ and de-equivariantizes by C₂.</p>
+              <div class="construction-links"><a href="./index.html?ring=F_%7B2%2C2%7D">Fusion rules</a><a href="./case.html?rank=4&amp;m=2&amp;id=F_%7B2%2C2%7D">Case record</a><a href="https://arxiv.org/pdf/1406.3401#page=3">Morrison–Penneys ↗</a><a href="https://arxiv.org/pdf/1612.07185#page=15">Grossman · 2D2 and 4442 ↗</a><a href="https://hexagonmath.org/pdf/2611.00645v3#page=2">Rank 4 · Table 1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple · self-dual</p><div class="related">Compare <a href="#R6_2_34">The dual even part of 2D2 · TT₃</a> · <a href="#R8_1_15">Haagerup–Izumi on C₄</a> · <a href="#Rank8-116">The 4442 even part</a> · <a href="#R8_2_37">The nonsplit C₂ extension of 2D2</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="F_{3,24}" data-id="F_{3,24}" data-level="2" data-rank="4" data-multiplicity="3" data-search="Earlier work near-group Izumi equations C3+3 2221 planar algebra subfactor Izumi · Example 9.4 Rank 4 · Table 1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-F_{3,24}">
+              <div class="entry-heading">
+                <h3 id="title-F_{3,24}"><a href="#F_%7B3%2C24%7D">The near-group category C₃ + 3</a></h3>
+                <a class="permalink" href="#F_%7B3%2C24%7D" aria-label="Link to F_{3,24}">F_{3,24}</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>4</b></span><span>μ <b>3</b></span><span>FPdim <b>(21 + 3√21)/2</b></span><span>Paper no. 13</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The even part of the Izumi–Xu subfactor has three invertibles and one simple of dimension (3 + √21)/2. Izumi’s equations give a Cuntz algebra model. The symmetrically self-dual 2221 planar algebra leads to a graded extension of rank eight.</p>
+              <div class="construction-links"><a href="./index.html?ring=F_%7B3%2C24%7D">Fusion rules</a><a href="./case.html?rank=4&amp;m=3&amp;id=F_%7B3%2C24%7D">Case record</a><a href="https://arxiv.org/pdf/1512.04288#page=72">Izumi · Example 9.4 ↗</a><a href="https://hexagonmath.org/pdf/2611.00645v3#page=2">Rank 4 · Table 1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#R8_3_448">The Izumi–Xu extension from 2221</a> · <a href="#F_%7B6%2C81%7D">The near-group category C₃ + 6</a> · <a href="#R8_3_458">Two copies of C₃ + 3 sharing their invertibles</a> · <a href="#Rank8-110">A shared C₃ at levels 3 and 6</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="F_{6,81}" data-id="F_{6,81}" data-level="2" data-rank="4" data-multiplicity="6" data-search="Earlier work near-group C3+6 Izumi equations Liu Snyder Izumi · Thm. 10.19 Rank 4 · Table 1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-F_{6,81}">
+              <div class="entry-heading">
+                <h3 id="title-F_{6,81}"><a href="#F_%7B6%2C81%7D">The near-group category C₃ + 6</a></h3>
+                <a class="permalink" href="#F_%7B6%2C81%7D" aria-label="Link to F_{6,81}">F_{6,81}</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>4</b></span><span>μ <b>6</b></span><span>FPdim <b>24 + 12√3</b></span><span>Paper no. 15</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The noninvertible object has dimension 3 + 2√3. Izumi’s classification gives two complex-conjugate unitary categories with these rules. Their symmetry is a starting point for several equivariantizations in ranks five and eight.</p>
+              <div class="construction-links"><a href="./index.html?ring=F_%7B6%2C81%7D">Fusion rules</a><a href="./case.html?rank=4&amp;m=6&amp;id=F_%7B6%2C81%7D">Case record</a><a href="https://arxiv.org/pdf/1512.04288#page=90">Izumi · Thm. 10.19 ↗</a><a href="https://hexagonmath.org/pdf/2611.00645v3#page=2">Rank 4 · Table 1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#F_%7B3%2C24%7D">The near-group category C₃ + 3</a> · <a href="#R5_3_40">Inversion on the C₃ + 6 category</a> · <a href="#R8_3_334">Reflection on C₃ + 6</a> · <a href="#R8_3_274">Phase rotation on C₃ + 6</a> · <a href="#Rank8-112">Two copies of C₃ + 6 sharing their invertibles</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R5_4_55" data-id="R5_4_55" data-level="2" data-rank="5" data-multiplicity="4" data-search="Earlier work near-group V4+4 C2 x C2 Klein four Izumi equations Izumi · Example 9.6 Rank 5 · Table 1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R5_4_55">
+              <div class="entry-heading">
+                <h3 id="title-R5_4_55"><a href="#R5_4_55">The near-group category V₄ + 4</a></h3>
+                <a class="permalink" href="#R5_4_55" aria-label="Link to R5_4_55">R5_4_55</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>5</b></span><span>μ <b>4</b></span><span>FPdim <b>16 + 8√2</b></span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">With the Klein group in place of C₄, Izumi’s equations give a different category of the same dimension. The two fusion rings have the same simple dimensions and maximum multiplicity, but here all five simples are self-dual.</p>
+              <div class="construction-links"><a href="./index.html?ring=R5_4_55">Fusion rules</a><a href="./case.html?rank=5&amp;m=4&amp;id=R5_4_55">Case record</a><a href="https://arxiv.org/pdf/1512.04288#page=73">Izumi · Example 9.6 ↗</a><a href="https://hexagonmath.org/pdf/2611.00986v3#page=2">Rank 5 · Table 1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple · self-dual</p><div class="related">Compare <a href="#R5_4_123">The near-group category C₄ + 4</a> · <a href="#R6_5_17">The near-group category C₅ + 5</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R5_4_123" data-id="R5_4_123" data-level="2" data-rank="5" data-multiplicity="4" data-search="Earlier work near-group C4+4 Izumi equations bicharacter Izumi · Example 9.5 Rank 5 · Table 1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R5_4_123">
+              <div class="entry-heading">
+                <h3 id="title-R5_4_123"><a href="#R5_4_123">The near-group category C₄ + 4</a></h3>
+                <a class="permalink" href="#R5_4_123" aria-label="Link to R5_4_123">R5_4_123</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>5</b></span><span>μ <b>4</b></span><span>FPdim <b>16 + 8√2</b></span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">A symmetric bicharacter on the cyclic group of order four enters Izumi’s solution. The single noninvertible simple has dimension 2 + 2√2. Two of the invertible objects form a non-self-dual pair.</p>
+              <div class="construction-links"><a href="./index.html?ring=R5_4_123">Fusion rules</a><a href="./case.html?rank=5&amp;m=4&amp;id=R5_4_123">Case record</a><a href="https://arxiv.org/pdf/1512.04288#page=72">Izumi · Example 9.5 ↗</a><a href="https://hexagonmath.org/pdf/2611.00986v3#page=2">Rank 5 · Table 1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#R5_4_55">The near-group category V₄ + 4</a> · <a href="#R6_5_17">The near-group category C₅ + 5</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R6_1_15" data-id="R6_1_15" data-level="2" data-rank="6" data-multiplicity="1" data-search="Earlier work original Haagerup family H2 H3 Morita HI(C3) Haagerup–Izumi subfactor Grossman–Snyder · Thm. 1.4 Algebra construction Rank 6 · Catalogue" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:true,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R6_1_15">
+              <div class="entry-heading">
+                <h3 id="title-R6_1_15"><a href="#R6_1_15">Haagerup ℋ₂ and ℋ₃</a></h3>
+                <a class="permalink" href="#R6_1_15" aria-label="Link to R6_1_15">R6_1_15</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>6</b></span><span>μ <b>1</b></span><span>FPdim <b>(39 + 9√13)/2</b></span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The rank-six even part ℋ₂ has three invertible and three noninvertible simples. For α of order three, bimodules over 1 ⊕ α ⊕ α² give ℋ₃. The two categories have identical fusion rules and are inequivalent as tensor categories.</p>
+              <div class="construction-links"><a href="./index.html?ring=R6_1_15">Fusion rules</a><a href="./case.html?rank=6&amp;m=1&amp;id=R6_1_15">Case record</a><a href="https://arxiv.org/pdf/1102.2631#page=4">Grossman–Snyder · Thm. 1.4 ↗</a><a href="https://arxiv.org/pdf/1102.2631#page=22">Algebra construction ↗</a><a href="https://hexagonmath.org/pdf/2611.01078v3#page=4">Rank 6 · Catalogue ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Noncommutative · nonintegral FPdim · nonsimple · multiplicity-free</p><div class="related">Compare <a href="#F_%7B2%2C15%7D">Haagerup ℋ₁</a> · <a href="#R8_1_15">Haagerup–Izumi on C₄</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R6_2_34" data-id="R6_2_34" data-level="2" data-rank="6" data-multiplicity="2" data-search="Earlier work 2D2 TT3 Fibonacci Morita noncommutative subfactor Edie-Michell · Def. 2.5 Morrison–Penneys Rank 6 · Catalogue" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R6_2_34">
+              <div class="entry-heading">
+                <h3 id="title-R6_2_34"><a href="#R6_2_34">The dual even part of 2D2 · TT₃</a></h3>
+                <a class="permalink" href="#R6_2_34" aria-label="Link to R6_2_34">R6_2_34</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>6</b></span><span>μ <b>2</b></span><span>FPdim <b>20 + 8√5</b></span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The other side of the 2D2 subfactor has six simples. Two Fibonacci objects generate this category. Their tensor products in the two possible orders give a pair of distinct dual simples.</p>
+              <div class="construction-links"><a href="./index.html?ring=R6_2_34">Fusion rules</a><a href="./case.html?rank=6&amp;m=2&amp;id=R6_2_34">Case record</a><a href="https://arxiv.org/pdf/1904.08909#page=6">Edie-Michell · Def. 2.5 ↗</a><a href="https://arxiv.org/pdf/1406.3401#page=3">Morrison–Penneys ↗</a><a href="https://hexagonmath.org/pdf/2611.01078v3#page=4">Rank 6 · Catalogue ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Noncommutative · nonintegral FPdim · nonsimple · perfect</p><div class="related">Compare <a href="#F_%7B2%2C2%7D">The principal even part of 2D2</a> · <a href="#R6_6_1712">The relative Fibonacci center of TT₃</a> · <a href="#R8_3_715">The nonsplit 2D2 extension seen from TT₃</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R6_2_98" data-id="R6_2_98" data-level="2" data-rank="6" data-multiplicity="2" data-search="Earlier work Haagerup–Izumi HI(C4) Morita Q-system C4 dual subfactor Grossman · HI(C₄) Rank 6 · §20.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R6_2_98">
+              <div class="entry-heading">
+                <h3 id="title-R6_2_98"><a href="#R6_2_98">The cyclic Haagerup–Izumi dual for C₄</a></h3>
+                <a class="permalink" href="#R6_2_98" aria-label="Link to R6_2_98">R6_2_98</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>6</b></span><span>μ <b>2</b></span><span>FPdim <b>40 + 16√5</b></span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">Take bimodules over the Q-system on 1 ⊕ ρ in the cyclic order-four model. The dual has rank six and commutative fusion rules. Only two invertibles remain, corresponding to the elements of C₄ killed by doubling.</p>
+              <div class="construction-links"><a href="./index.html?ring=R6_2_98">Fusion rules</a><a href="./case.html?rank=6&amp;m=2&amp;id=R6_2_98">Case record</a><a href="https://arxiv.org/pdf/1612.07185#page=15">Grossman · HI(C₄) ↗</a><a href="https://hexagonmath.org/pdf/2611.01078v3#page=80">Rank 6 · §20.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple · self-dual</p><div class="related">Compare <a href="#R8_1_15">Haagerup–Izumi on C₄</a> · <a href="#R6_2_143">The cyclic Haagerup–Izumi dual for C₅</a> · <a href="#R8_2_535">The cyclic Haagerup–Izumi dual 𝒥₆</a> · <a href="#R8_2_868">The cyclic Haagerup–Izumi dual 𝒥₇</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R6_2_143" data-id="R6_2_143" data-level="2" data-rank="6" data-multiplicity="2" data-search="Earlier work Haagerup–Izumi HI(C5) Morita Q-system C5 dual subfactor Grossman–Snyder · §6.6 Rank 6 · §20.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:true,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R6_2_143">
+              <div class="entry-heading">
+                <h3 id="title-R6_2_143"><a href="#R6_2_143">The cyclic Haagerup–Izumi dual for C₅</a></h3>
+                <a class="permalink" href="#R6_2_143" aria-label="Link to R6_2_143">R6_2_143</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>6</b></span><span>μ <b>2</b></span><span>FPdim <b>(145 + 25√29)/2</b></span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The cyclic order-five model has ten simples. Passing to bimodules over 1 ⊕ ρ produces a rank-six dual. Here the 2-torsion is trivial, so the unit is its only invertible object.</p>
+              <div class="construction-links"><a href="./index.html?ring=R6_2_143">Fusion rules</a><a href="./case.html?rank=6&amp;m=2&amp;id=R6_2_143">Case record</a><a href="https://arxiv.org/pdf/1102.2631#page=35">Grossman–Snyder · §6.6 ↗</a><a href="https://hexagonmath.org/pdf/2611.01078v3#page=80">Rank 6 · §20.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · simple · perfect · self-dual</p><div class="related">Compare <a href="#R6_2_98">The cyclic Haagerup–Izumi dual for C₄</a> · <a href="#R8_2_535">The cyclic Haagerup–Izumi dual 𝒥₆</a> · <a href="#R8_2_868">The cyclic Haagerup–Izumi dual 𝒥₇</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R6_5_17" data-id="R6_5_17" data-level="2" data-rank="6" data-multiplicity="5" data-search="Earlier work C5+5 near-group Izumi equations Izumi · Example 13.8 Rank 6 · §18.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R6_5_17">
+              <div class="entry-heading">
+                <h3 id="title-R6_5_17"><a href="#R6_5_17">The near-group category C₅ + 5</a></h3>
+                <a class="permalink" href="#R6_5_17" aria-label="Link to R6_5_17">R6_5_17</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>6</b></span><span>μ <b>5</b></span><span>FPdim <b>(45 + 15√5)/2</b></span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The rank-six paper revisits Izumi’s fifth-root parameters and corrects the printed dimension of the noninvertible simple to (5 + 3√5)/2. The same group of invertibles also occurs at multiplicity 40.</p>
+              <div class="construction-links"><a href="./index.html?ring=R6_5_17">Fusion rules</a><a href="./case.html?rank=6&amp;m=5&amp;id=R6_5_17">Case record</a><a href="https://arxiv.org/pdf/1512.04288#page=124">Izumi · Example 13.8 ↗</a><a href="https://hexagonmath.org/pdf/2611.01078v3#page=64">Rank 6 · §18.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#C5%2B40">The near-group category C₅ + 40</a> · <a href="#C6plus6">The near-group category C₆ + 6</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R6_6_1764" data-id="R6_6_1764" data-level="2" data-rank="6" data-multiplicity="6" data-search="Earlier work Asaeda–Haagerup AH1 AH2 AH3 subfactor Morita Grossman–Snyder · Tables 1–3 Grossman–Izumi–Snyder Rank 6 · Catalogue" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:true,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R6_6_1764">
+              <div class="entry-heading">
+                <h3 id="title-R6_6_1764"><a href="#R6_6_1764">Asaeda–Haagerup AH₁</a></h3>
+                <a class="permalink" href="#R6_6_1764" aria-label="Link to R6_6_1764">R6_6_1764</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>6</b></span><span>μ <b>6</b></span><span>FPdim <b>136 + 32√17</b></span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The subfactor of index (5 + √17)/2 gives a commutative even part of rank six. Its Morita class also contains the rank-nine categories AH₂ and AH₃ and three rank-eight categories with just two different fusion rings.</p>
+              <div class="construction-links"><a href="./index.html?ring=R6_6_1764">Fusion rules</a><a href="./case.html?rank=6&amp;m=6&amp;id=R6_6_1764">Case record</a><a href="https://arxiv.org/pdf/1202.4396#page=27">Grossman–Snyder · Tables 1–3 ↗</a><a href="https://arxiv.org/pdf/1501.07324#page=22">Grossman–Izumi–Snyder ↗</a><a href="https://hexagonmath.org/pdf/2611.01078v3#page=5">Rank 6 · Catalogue ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · simple · perfect · self-dual</p><div class="related">Compare <a href="#R8_2_39">Asaeda–Haagerup AH₄ and AH₆</a> · <a href="#R8_2_484">Asaeda–Haagerup AH₅</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R6_7_2274" data-id="R6_7_2274" data-level="2" data-rank="6" data-multiplicity="7" data-search="Earlier work EH1 extended Haagerup planar algebra subfactor jellyfish Morita BMPS GMPPS Bigelow–Morrison–Peters–Snyder Grossman et al. · §2.1 Rank 6 · Catalogue" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:true,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R6_7_2274">
+              <div class="entry-heading">
+                <h3 id="title-R6_7_2274"><a href="#R6_7_2274">Extended Haagerup EH₁</a></h3>
+                <a class="permalink" href="#R6_7_2274" aria-label="Link to R6_7_2274">R6_7_2274</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>6</b></span><span>μ <b>7</b></span><span>FPdim <b>≈ 570.2468</b></span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">Bigelow, Morrison, Peters and Snyder constructed an 8-box generator in a graph planar algebra and evaluated closed diagrams using jellyfish relations. The dual even part EH₁ is the only rank-six member of this Morita class. All six simples are self-dual.</p>
+              <div class="construction-links"><a href="./index.html?ring=R6_7_2274">Fusion rules</a><a href="./case.html?rank=6&amp;m=7&amp;id=R6_7_2274">Case record</a><a href="https://arxiv.org/pdf/0909.4099#page=18">Bigelow–Morrison–Peters–Snyder ↗</a><a href="https://arxiv.org/pdf/1810.06076#page=5">Grossman et al. · §2.1 ↗</a><a href="https://hexagonmath.org/pdf/2611.01078v3#page=5">Rank 6 · Catalogue ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · simple · perfect · self-dual</p><div class="related">Compare <a href="#Rank8-98">Extended Haagerup EH₂</a> · <a href="#Rank8-114">Extended Haagerup EH₃</a> · <a href="#Rank8-99">Extended Haagerup EH₄</a></div>
+              </details>
+            </article>
             <article class="construction-entry" id="R6_8_1660" data-id="R6_8_1660" data-level="2" data-rank="6" data-multiplicity="8" data-search="quartic Morita half E6 rank six Rank 6 · Prop. 22.4" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R6_8_1660">
               <div class="entry-heading">
                 <h3 id="title-R6_8_1660"><a href="#R6_8_1660">The Ising extension dual to half-E₆</a></h3>
@@ -242,7 +425,19 @@
               <p class="construction-description">An order-six Fourier rotation and a grading by 𝔽₃² reduce Izumi’s equations to an exact finite calculation. The resulting unitary model attains both the dimension and multiplicity bounds in rank six.</p>
               <div class="construction-links"><a href="./index.html?ring=C5%2B40">Fusion rules</a><a href="./case.html?rank=6&amp;m=40&amp;id=C5%2B40">Case record</a><a href="https://hexagonmath.org/pdf/2611.01078v3#page=92">Rank 6 · Thm. 23.1 ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Commutative · nonintegral FPdim · nonsimple</p><p>Atlas coverage · outside the historical multiplicity-nine census. No census identifier is assigned.</p><div class="related">Compare <a href="#Rank8-123">The near-group category C₇ + 14</a> · <a href="#Rank8-C7m42">The near-group category C₇ + 42</a></div>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><p>Atlas coverage · outside the historical multiplicity-nine census. No census identifier is assigned.</p><div class="related">Compare <a href="#Rank8-123">The near-group category C₇ + 14</a> · <a href="#Rank8-C7m42">The near-group category C₇ + 42</a> · <a href="#R6_5_17">The near-group category C₅ + 5</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="C6plus6" data-id="C6plus6" data-level="2" data-rank="7" data-multiplicity="6" data-search="Earlier work C6+6 near-group Izumi equations cyclic Evans Gannon Evans–Gannon · Table 2 Rank 7 · Table 1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-C6plus6">
+              <div class="entry-heading">
+                <h3 id="title-C6plus6"><a href="#C6plus6">The near-group category C₆ + 6</a></h3>
+                <a class="permalink" href="#C6plus6" aria-label="Link to C6plus6">C6plus6</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>7</b></span><span>μ <b>6</b></span><span>FPdim <b>30 + 6√15</b></span><span>Paper no. 29</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The Evans–Gannon solution for the cyclic group of order six gives a unitary category of rank seven. The sole noninvertible simple has dimension 3 + √15 and occurs six times in its own square.</p>
+              <div class="construction-links"><a href="./index.html?ring=C6plus6">Fusion rules</a><a href="https://arxiv.org/pdf/1208.1500#page=30">Evans–Gannon · Table 2 ↗</a><a href="https://hexagonmath.org/pdf/2612.01766v1#page=3">Rank 7 · Table 1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#R6_5_17">The near-group category C₅ + 5</a> · <a href="#Rank8-113">The near-group category C₇ + 7</a></div>
               </details>
             </article>
             <article class="construction-entry" id="HeckeDual" data-id="HeckeDual" data-level="2" data-rank="7" data-multiplicity="10" data-search="Hecke family H10 Morita He–Liu–Palcoux A3 rank seven Rank 7 · Thm. 17.2 He–Liu–Palcoux · Table 1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:true,&quot;weakly_integral&quot;:false}" aria-labelledby="title-HeckeDual">
@@ -269,6 +464,90 @@
                 <p>Noncommutative · nonintegral FPdim · simple · perfect</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#HeckeDual">The Fibonacci–Hecke dual H₁₀</a> · <a href="#R8_3_1154">The Fibonacci–Hecke dual H₄</a> · <a href="#Rank8-125">The Fibonacci–Hecke dual H₈</a></div>
               </details>
             </article>
+            <article class="construction-entry" id="R8_1_15" data-id="R8_1_15" data-level="2" data-rank="8" data-multiplicity="1" data-search="Earlier work Haagerup–Izumi HI(C4) generalized Haagerup Izumi equations 3^C4 2D2 Izumi · Thm. 9.2 Grossman · 2D2 and 4442 Rank 8 · Prop. 22.1" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:true,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_1_15">
+              <div class="entry-heading">
+                <h3 id="title-R8_1_15"><a href="#R8_1_15">Haagerup–Izumi on C₄</a></h3>
+                <a class="permalink" href="#R8_1_15" aria-label="Link to R8_1_15">R8_1_15</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>1</b></span><span>FPdim <b>40 + 16√5</b></span><span>Paper no. 43</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">Izumi’s equations give a category with four invertibles and four noninvertible simples. Right tensoring by a generator acts on the noninvertibles as left tensoring by its inverse. This distinguishes the cyclic case from the Klein four case.</p>
+              <div class="construction-links"><a href="./index.html?ring=R8_1_15">Fusion rules</a><a href="./case.html?rank=8&amp;m=1&amp;id=R8_1_15">Case record</a><a href="https://arxiv.org/pdf/1609.07604#page=58">Izumi · Thm. 9.2 ↗</a><a href="https://arxiv.org/pdf/1612.07185#page=15">Grossman · 2D2 and 4442 ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=141">Rank 8 · Prop. 22.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Noncommutative · nonintegral FPdim · nonsimple · multiplicity-free</p><div class="related">Compare <a href="#R8_1_69">Haagerup–Izumi on the Klein group</a> · <a href="#R6_2_98">The cyclic Haagerup–Izumi dual for C₄</a> · <a href="#F_%7B2%2C2%7D">The principal even part of 2D2</a> · <a href="#R8_1_12">The shifted cyclic orbifold</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R8_1_69" data-id="R8_1_69" data-level="2" data-rank="8" data-multiplicity="1" data-search="Earlier work Haagerup–Izumi V4 HI(V4) HI(C2 x C2) generalized Haagerup Izumi equations Izumi · Thm. 9.4 Grossman · 2D2 and 4442 Rank 8 · Prop. 22.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:true,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_1_69">
+              <div class="entry-heading">
+                <h3 id="title-R8_1_69"><a href="#R8_1_69">Haagerup–Izumi on the Klein group</a></h3>
+                <a class="permalink" href="#R8_1_69" aria-label="Link to R8_1_69">R8_1_69</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>1</b></span><span>FPdim <b>40 + 16√5</b></span><span>Paper no. 45</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">Every invertible is its own inverse, so the analogous fusion rules are commutative. The associated subfactor is self-dual. The action cycling the three nonidentity invertibles leads to the 4442 example.</p>
+              <div class="construction-links"><a href="./index.html?ring=R8_1_69">Fusion rules</a><a href="./case.html?rank=8&amp;m=1&amp;id=R8_1_69">Case record</a><a href="https://arxiv.org/pdf/1609.07604#page=60">Izumi · Thm. 9.4 ↗</a><a href="https://arxiv.org/pdf/1612.07185#page=15">Grossman · 2D2 and 4442 ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=141">Rank 8 · Prop. 22.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple · self-dual · multiplicity-free</p><div class="related">Compare <a href="#R8_1_15">Haagerup–Izumi on C₄</a> · <a href="#Rank8-116">The 4442 even part</a> · <a href="#R8_1_53">An orbifold over the Klein group</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R8_2_535" data-id="R8_2_535" data-level="2" data-rank="8" data-multiplicity="2" data-search="Earlier work Haagerup–Izumi HI(C6) J6 Morita Q-system C6 dual subfactor Rank 8 · Thm. 74.1 Grossman–Izumi · Example 4.5 Rank 8 · Table 1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_2_535">
+              <div class="entry-heading">
+                <h3 id="title-R8_2_535"><a href="#R8_2_535">The cyclic Haagerup–Izumi dual 𝒥₆</a></h3>
+                <a class="permalink" href="#R8_2_535" aria-label="Link to R8_2_535">R8_2_535</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>2</b></span><span>FPdim <b>120 + 36√10</b></span><span>Paper no. 72</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">In the order-six model, the Q-system on 1 ⊕ ρ gives a rank-eight category of bimodules. Two invertibles come from the 2-torsion of C₆. All eight simples are self-dual.</p>
+              <div class="construction-links"><a href="./index.html?ring=R8_2_535">Fusion rules</a><a href="./case.html?rank=8&amp;m=2&amp;id=R8_2_535">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=517">Rank 8 · Thm. 74.1 ↗</a><a href="https://arxiv.org/abs/1501.07679">Grossman–Izumi · Example 4.5 ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=12">Rank 8 · Table 1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple · self-dual</p><div class="related">Compare <a href="#R6_2_98">The cyclic Haagerup–Izumi dual for C₄</a> · <a href="#R6_2_143">The cyclic Haagerup–Izumi dual for C₅</a> · <a href="#R8_2_868">The cyclic Haagerup–Izumi dual 𝒥₇</a> · <a href="#R8_3_721">A cyclic Haagerup–Izumi dual</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R8_2_39" data-id="R8_2_39" data-level="2" data-rank="8" data-multiplicity="2" data-search="Earlier work Asaeda–Haagerup AH4 AH6 generalized Haagerup Morita subfactor orbifold Grossman–Izumi–Snyder · Lemma 3.15 Construction Rank 8 · Prop. 22.1" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_2_39">
+              <div class="entry-heading">
+                <h3 id="title-R8_2_39"><a href="#R8_2_39">Asaeda–Haagerup AH₄ and AH₆</a></h3>
+                <a class="permalink" href="#R8_2_39" aria-label="Link to R8_2_39">R8_2_39</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>2</b></span><span>FPdim <b>136 + 32√17</b></span><span>Paper no. 73</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">A generalized Haagerup solution for C₄ × C₂ followed by C₂ de-equivariantization gives AH₄. Taking bimodules over an algebra of dimension four gives AH₆. They are inequivalent, with the same noncommutative fusion ring and cyclic group of four invertibles.</p>
+              <div class="construction-links"><a href="./index.html?ring=R8_2_39">Fusion rules</a><a href="./case.html?rank=8&amp;m=2&amp;id=R8_2_39">Case record</a><a href="https://arxiv.org/pdf/1501.07324#page=22">Grossman–Izumi–Snyder · Lemma 3.15 ↗</a><a href="https://arxiv.org/pdf/1501.07324#page=32">Construction ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=141">Rank 8 · Prop. 22.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Noncommutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#R6_6_1764">Asaeda–Haagerup AH₁</a> · <a href="#R8_2_484">Asaeda–Haagerup AH₅</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R8_2_484" data-id="R8_2_484" data-level="2" data-rank="8" data-multiplicity="2" data-search="Earlier work Asaeda–Haagerup AH5 Morita subfactor Klein V4 Grossman–Izumi–Snyder · Thm. 3.17 Construction Rank 8 · Prop. 22.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_2_484">
+              <div class="entry-heading">
+                <h3 id="title-R8_2_484"><a href="#R8_2_484">Asaeda–Haagerup AH₅</a></h3>
+                <a class="permalink" href="#R8_2_484" aria-label="Link to R8_2_484">R8_2_484</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>2</b></span><span>FPdim <b>136 + 32√17</b></span><span>Paper no. 74</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">A two-dimensional algebra in AH₄ gives a different rank-eight Morita dual. The four invertibles now form the Klein group and the fusion rules are commutative. All its simple objects are self-dual.</p>
+              <div class="construction-links"><a href="./index.html?ring=R8_2_484">Fusion rules</a><a href="./case.html?rank=8&amp;m=2&amp;id=R8_2_484">Case record</a><a href="https://arxiv.org/pdf/1501.07324#page=22">Grossman–Izumi–Snyder · Thm. 3.17 ↗</a><a href="https://arxiv.org/pdf/1501.07324#page=32">Construction ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=141">Rank 8 · Prop. 22.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple · self-dual</p><div class="related">Compare <a href="#R6_6_1764">Asaeda–Haagerup AH₁</a> · <a href="#R8_2_39">Asaeda–Haagerup AH₄ and AH₆</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R8_2_868" data-id="R8_2_868" data-level="2" data-rank="8" data-multiplicity="2" data-search="Earlier work Haagerup–Izumi HI(C7) J7 Morita Q-system C7 dual subfactor Rank 8 · Thm. 74.1 Gannon–Schopieray–Yadav Rank 8 · Table 1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:true,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_2_868">
+              <div class="entry-heading">
+                <h3 id="title-R8_2_868"><a href="#R8_2_868">The cyclic Haagerup–Izumi dual 𝒥₇</a></h3>
+                <a class="permalink" href="#R8_2_868" aria-label="Link to R8_2_868">R8_2_868</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>2</b></span><span>FPdim <b>7(53 + 7√53)/2</b></span><span>Paper no. 77</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">For C₇ the same Q-system construction again gives eight simples. There is just one invertible, and the three inverse pairs of nonidentity elements account for two triples of simples of dimensions d + 1 and d − 1, where d = (7 + √53)/2.</p>
+              <div class="construction-links"><a href="./index.html?ring=R8_2_868">Fusion rules</a><a href="./case.html?rank=8&amp;m=2&amp;id=R8_2_868">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=517">Rank 8 · Thm. 74.1 ↗</a><a href="https://arxiv.org/abs/2609.25185">Gannon–Schopieray–Yadav ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=12">Rank 8 · Table 1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · simple · perfect · self-dual</p><div class="related">Compare <a href="#R6_2_98">The cyclic Haagerup–Izumi dual for C₄</a> · <a href="#R6_2_143">The cyclic Haagerup–Izumi dual for C₅</a> · <a href="#R8_2_535">The cyclic Haagerup–Izumi dual 𝒥₆</a> · <a href="#R8_3_721">A cyclic Haagerup–Izumi dual</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="R8_3_448" data-id="R8_3_448" data-level="2" data-rank="8" data-multiplicity="3" data-search="Earlier work 2221 Izumi–Xu graded extension planar algebra subfactor jellyfish C3+3 Morrison–Penneys · §5.1 Grossman–Jordan–Snyder · §4 Rank 8 · Prop. 5.7" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_3_448">
+              <div class="entry-heading">
+                <h3 id="title-R8_3_448"><a href="#R8_3_448">The Izumi–Xu extension from 2221</a></h3>
+                <a class="permalink" href="#R8_3_448" aria-label="Link to R8_3_448">R8_3_448</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>3</b></span><span>FPdim <b>21 + 3√21</b></span><span>Paper no. 79</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">Symmetric self-duality of the 2221 planar algebra gives a C₂-graded fusion category. Its neutral component is C₃ + 3. One odd simple has dimension √3 and the other three have dimension (√3 + √7)/2.</p>
+              <div class="construction-links"><a href="./index.html?ring=R8_3_448">Fusion rules</a><a href="./case.html?rank=8&amp;m=3&amp;id=R8_3_448">Case record</a><a href="https://arxiv.org/pdf/1208.3637#page=25">Morrison–Penneys · §5.1 ↗</a><a href="https://arxiv.org/pdf/1211.6414#page=9">Grossman–Jordan–Snyder · §4 ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=39">Rank 8 · Prop. 5.7 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Noncommutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#F_%7B3%2C24%7D">The near-group category C₃ + 3</a> · <a href="#Rank8-116">The 4442 even part</a></div>
+              </details>
+            </article>
             <article class="construction-entry" id="R8_3_941" data-id="R8_3_941" data-level="2" data-rank="8" data-multiplicity="3" data-search="Rmat quartic half E6 Morita rank eight Rank 6 · Prop. 22.4 Rank 8 · §51" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_3_941">
               <div class="entry-heading">
                 <h3 id="title-R8_3_941"><a href="#R8_3_941">The matrix category from half-E₆</a></h3>
@@ -291,6 +570,66 @@
               <div class="construction-links"><a href="./index.html?ring=R8_3_1154">Fusion rules</a><a href="./case.html?rank=8&amp;m=3&amp;id=R8_3_1154">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=196">Rank 8 · Thm. 26.1 ↗</a><a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He–Liu–Palcoux · Table 1 ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
                 <p>Noncommutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#Rank8-125">The Fibonacci–Hecke dual H₈</a> · <a href="#Exceptional">The exceptional Fibonacci–Hecke dual H₂</a> · <a href="#HeckeDual">The Fibonacci–Hecke dual H₁₀</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="Rank8-98" data-id="Rank8-98" data-level="2" data-rank="8" data-multiplicity="4" data-search="Earlier work EH2 extended Haagerup subfactor planar algebra BMPS jellyfish Morita GMPPS Bigelow–Morrison–Peters–Snyder Grossman et al. · §2.2 Rank 8 · Thm. 77.1" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:true,&quot;weakly_integral&quot;:false}" aria-labelledby="title-Rank8-98">
+              <div class="entry-heading">
+                <h3 id="title-Rank8-98"><a href="#Rank8-98">Extended Haagerup EH₂</a></h3>
+                <a class="permalink" href="#Rank8-98" aria-label="Link to Rank8-98">Rank8-98</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>4</b></span><span>FPdim <b>≈ 570.2468</b></span><span>Paper no. 99</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The principal even part of the same subfactor has rank eight. It has a unique pair of non-self-dual simples, each of dimension about 3.6511. A Q-system in EH₂ leads to EH₃.</p>
+              <div class="construction-links"><a href="./index.html?ring=Rank8-98">Fusion rules</a><a href="https://arxiv.org/pdf/0909.4099#page=18">Bigelow–Morrison–Peters–Snyder ↗</a><a href="https://arxiv.org/pdf/1810.06076#page=6">Grossman et al. · §2.2 ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=524">Rank 8 · Thm. 77.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Noncommutative · nonintegral FPdim · simple · perfect</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#R6_7_2274">Extended Haagerup EH₁</a> · <a href="#Rank8-114">Extended Haagerup EH₃</a> · <a href="#Rank8-99">Extended Haagerup EH₄</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="Rank8-99" data-id="Rank8-99" data-level="2" data-rank="8" data-multiplicity="4" data-search="Earlier work EH4 extended Haagerup subfactor Morita graph planar algebra GMPPS Grossman et al. · §2.4 Graph embeddings Rank 8 · Thm. 77.1" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:true,&quot;weakly_integral&quot;:false}" aria-labelledby="title-Rank8-99">
+              <div class="entry-heading">
+                <h3 id="title-Rank8-99"><a href="#Rank8-99">Extended Haagerup EH₄</a></h3>
+                <a class="permalink" href="#Rank8-99" aria-label="Link to Rank8-99">Rank8-99</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>4</b></span><span>FPdim <b>≈ 570.2468</b></span><span>Paper no. 100</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">Embedding the Extended Haagerup planar algebra into the graph planar algebra of Γ₄ gives a module category whose dual is EH₄. Like EH₂ it has maximum multiplicity four, but the members of its non-self-dual pair have dimension about 6.3022.</p>
+              <div class="construction-links"><a href="./index.html?ring=Rank8-99">Fusion rules</a><a href="https://arxiv.org/pdf/1810.06076#page=8">Grossman et al. · §2.4 ↗</a><a href="https://arxiv.org/pdf/1810.06076#page=45">Graph embeddings ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=524">Rank 8 · Thm. 77.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Noncommutative · nonintegral FPdim · simple · perfect</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#R6_7_2274">Extended Haagerup EH₁</a> · <a href="#Rank8-98">Extended Haagerup EH₂</a> · <a href="#Rank8-114">Extended Haagerup EH₃</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="Rank8-113" data-id="Rank8-113" data-level="2" data-rank="8" data-multiplicity="7" data-search="Earlier work C7+7 near-group Izumi equations cyclic Evans–Gannon · Table 2 Rank 8 · Thm. 8.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-Rank8-113">
+              <div class="entry-heading">
+                <h3 id="title-Rank8-113"><a href="#Rank8-113">The near-group category C₇ + 7</a></h3>
+                <a class="permalink" href="#Rank8-113" aria-label="Link to Rank8-113">Rank8-113</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>7</b></span><span>FPdim <b>(77 + 7√77)/2</b></span><span>Paper no. 114</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The rank-eight paper gives a common Fourier construction for multiplicities 7 and 14. At multiplicity 7 the coefficient is a scalar. At 14 the same calculation requires a two-by-two matrix.</p>
+              <div class="construction-links"><a href="./index.html?ring=Rank8-113">Fusion rules</a><a href="https://arxiv.org/pdf/1208.1500#page=30">Evans–Gannon · Table 2 ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=56">Rank 8 · Thm. 8.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#C6plus6">The near-group category C₆ + 6</a> · <a href="#Rank8-123">The near-group category C₇ + 14</a> · <a href="#Rank8-C7m42">The near-group category C₇ + 42</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="Rank8-114" data-id="Rank8-114" data-level="2" data-rank="8" data-multiplicity="7" data-search="Earlier work EH3 extended Haagerup graph planar algebra subfactor Morita Q-system GMPPS Grossman et al. · Remark 2.3 Graph embeddings Rank 8 · Thm. 77.1" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:true,&quot;weakly_integral&quot;:false}" aria-labelledby="title-Rank8-114">
+              <div class="entry-heading">
+                <h3 id="title-Rank8-114"><a href="#Rank8-114">Extended Haagerup EH₃</a></h3>
+                <a class="permalink" href="#Rank8-114" aria-label="Link to Rank8-114">Rank8-114</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>7</b></span><span>FPdim <b>≈ 570.2468</b></span><span>Paper no. 115</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">The embedding into the graph planar algebra of Γ₃ produces a module category whose dual is EH₃. Equivalently, take bimodules over the Q-system on 1 ⊕ f⁽⁶⁾ in EH₂. The non-self-dual pair has dimension about 2.6511.</p>
+              <div class="construction-links"><a href="./index.html?ring=Rank8-114">Fusion rules</a><a href="https://arxiv.org/pdf/1810.06076#page=6">Grossman et al. · Remark 2.3 ↗</a><a href="https://arxiv.org/pdf/1810.06076#page=45">Graph embeddings ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=524">Rank 8 · Thm. 77.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Noncommutative · nonintegral FPdim · simple · perfect</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#R6_7_2274">Extended Haagerup EH₁</a> · <a href="#Rank8-98">Extended Haagerup EH₂</a> · <a href="#Rank8-99">Extended Haagerup EH₄</a></div>
+              </details>
+            </article>
+            <article class="construction-entry" id="Rank8-116" data-id="Rank8-116" data-level="2" data-rank="8" data-multiplicity="9" data-search="Earlier work 4442 subfactor planar algebra jellyfish triality Morita Morrison–Penneys Grossman · 2D2 and 4442 Rank 8 · Thm. 55.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-Rank8-116">
+              <div class="entry-heading">
+                <h3 id="title-Rank8-116"><a href="#Rank8-116">The 4442 even part</a></h3>
+                <a class="permalink" href="#Rank8-116" aria-label="Link to Rank8-116">Rank8-116</a>
+              </div>
+              <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>9</b></span><span>FPdim <b>120 + 48√5</b></span><span>Paper no. 117</span><span class="earlier">Earlier work</span></p>
+              <p class="construction-description">Morrison and Penneys constructed the 4442 planar algebra using one-strand jellyfish relations. The same even part arises by equivariantizing the Klein four Haagerup–Izumi category by the order-three symmetry cycling its nonidentity invertibles.</p>
+              <div class="construction-links"><a href="./index.html?ring=Rank8-116">Fusion rules</a><a href="https://arxiv.org/pdf/1208.3637#page=1">Morrison–Penneys ↗</a><a href="https://arxiv.org/pdf/1612.07185#page=15">Grossman · 2D2 and 4442 ↗</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=336">Rank 8 · Thm. 55.1 ↗</a></div>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#R8_1_69">Haagerup–Izumi on the Klein group</a> · <a href="#F_%7B2%2C2%7D">The principal even part of 2D2</a> · <a href="#R8_3_448">The Izumi–Xu extension from 2221</a></div>
               </details>
             </article>
             <article class="construction-entry" id="Rank8-118" data-id="Rank8-118" data-level="2" data-rank="8" data-multiplicity="10" data-search="silver S3 Morita rank eight Rank 8 · Thm. 218.1 Verification" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:true,&quot;weakly_integral&quot;:false}" aria-labelledby="title-Rank8-118">
@@ -326,7 +665,7 @@
               <p class="construction-description">An exact solution of Izumi’s equations in Fourier coordinates realizes the first of the two higher multiplicities on C₇. Its unique noninvertible simple has dimension 7 + 2√14.</p>
               <div class="construction-links"><a href="./index.html?ring=Rank8-123">Fusion rules</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=56">Rank 8 · Thm. 8.1 ↗</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/seven.py">Verification ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Commutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#C5%2B40">The near-group category C₅ + 40</a> · <a href="#Rank8-C7m42">The near-group category C₇ + 42</a></div>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#C5%2B40">The near-group category C₅ + 40</a> · <a href="#Rank8-C7m42">The near-group category C₇ + 42</a> · <a href="#Rank8-113">The near-group category C₇ + 7</a></div>
               </details>
             </article>
             <article class="construction-entry" id="Rank8-125" data-id="Rank8-125" data-level="2" data-rank="8" data-multiplicity="19" data-search="Hecke family Morita He–Liu–Palcoux A3 H8 rank eight Rank 8 · Thm. 26.1 He–Liu–Palcoux · Table 1" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-Rank8-125">
@@ -362,7 +701,7 @@
               <p class="construction-description">Izumi’s coordinates give an approximate solution. A quantitative correction produces a unitary associator, completing the list of possible multiplicities over C₇. The noninvertible simple has dimension 21 + 8√7.</p>
               <div class="construction-links"><a href="./index.html?ring=Rank8-C7m42">Fusion rules</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=1278">Rank 8 · Thm. 334.1 ↗</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/checks/a4.py">Verification ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Commutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#C5%2B40">The near-group category C₅ + 40</a> · <a href="#Rank8-123">The near-group category C₇ + 14</a></div>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#C5%2B40">The near-group category C₅ + 40</a> · <a href="#Rank8-123">The near-group category C₇ + 14</a> · <a href="#Rank8-113">The near-group category C₇ + 7</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R9_2_1254" data-id="R9_2_1254" data-level="2" data-rank="9" data-multiplicity="2" data-search="generalized Moore Read Ising pointed C16 Construction proof" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:true}" aria-labelledby="title-R9_2_1254">
@@ -441,7 +780,7 @@
           </section>
           <section class="level level-3" id="level-3" data-level="3" aria-labelledby="level-title-3">
             <header class="chapter">
-              <div class="level-line"><span>Level 3</span><span class="chapter-count">47 examples</span></div>
+              <div class="level-line"><span>Level 3</span><span class="chapter-count">47 entries</span></div>
               <h2 id="level-title-3">New uses of known models</h2>
               <p>The building blocks and operations are established. The examples here depend on a specific choice of action, cocycle, subgroup or algebra and the resulting fusion rules.</p>
             </header>
@@ -454,7 +793,7 @@
               <p class="construction-description">Combine inversion on C₃ in the Liu–Snyder category with a reflection in Izumi’s multiplicity space. The involution has trace zero on the six-dimensional fusion space, splitting it into two spaces of dimension three. Equivariantization gives rank five.</p>
               <div class="construction-links"><a href="./index.html?ring=R5_3_40">Fusion rules</a><a href="./case.html?rank=5&amp;m=3&amp;id=R5_3_40">Case record</a><a href="https://hexagonmath.org/pdf/2611.00986v3#page=20">Rank 5 · §10 ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Commutative · nonintegral FPdim · nonsimple · self-dual</p><div class="related">Compare <a href="#R8_3_334">Reflection on C₃ + 6</a> · <a href="#R8_3_274">Phase rotation on C₃ + 6</a> · <a href="#DihedralPlus12">A dihedral extension of Rep(D₁₂)</a></div>
+                <p>Commutative · nonintegral FPdim · nonsimple · self-dual</p><div class="related">Compare <a href="#R8_3_334">Reflection on C₃ + 6</a> · <a href="#R8_3_274">Phase rotation on C₃ + 6</a> · <a href="#DihedralPlus12">A dihedral extension of Rep(D₁₂)</a> · <a href="#F_%7B6%2C81%7D">The near-group category C₃ + 6</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R6_2_40" data-id="R6_2_40" data-level="3" data-rank="6" data-multiplicity="2" data-search="fermion half E6 rank six Rank 6 · §20.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R6_2_40">
@@ -502,7 +841,7 @@
               <p class="construction-description">Take the relative center of the dual even part of 2D2 with respect to Fibonacci. The four simples of the Fibonacci center sit inside it. Induction from TT₃ gives the remaining two.</p>
               <div class="construction-links"><a href="./index.html?ring=R6_6_1712">Fusion rules</a><a href="./case.html?rank=6&amp;m=6&amp;id=R6_6_1712">Case record</a><a href="https://hexagonmath.org/pdf/2611.01078v3#page=80">Rank 6 · §20.1 ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Commutative · nonintegral FPdim · nonsimple · perfect · self-dual</p><div class="related">Compare <a href="#R8_2_37">The nonsplit C₂ extension of 2D2</a> · <a href="#R8_3_715">The nonsplit 2D2 extension seen from TT₃</a></div>
+                <p>Commutative · nonintegral FPdim · nonsimple · perfect · self-dual</p><div class="related">Compare <a href="#R8_2_37">The nonsplit C₂ extension of 2D2</a> · <a href="#R8_3_715">The nonsplit 2D2 extension seen from TT₃</a> · <a href="#R6_2_34">The dual even part of 2D2 · TT₃</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R7_2_1" data-id="R7_2_1" data-level="3" data-rank="7" data-multiplicity="2" data-search="Tambara Yamagami TY(C3) Chern rank seven Rank 7 · Prop. 6.3" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:true}" aria-labelledby="title-R7_2_1">
@@ -574,7 +913,7 @@
               <p class="construction-description">Apply Izumi’s orbifold construction to Budinski’s C₁₆ + 16 category with isotropic subgroup 4C₁₆. The shift by the element of order two changes the square of a noninvertible simple.</p>
               <div class="construction-links"><a href="./index.html?ring=R8_1_12">Fusion rules</a><a href="./case.html?rank=8&amp;m=1&amp;id=R8_1_12">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=141">Rank 8 · Prop. 22.1 ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Noncommutative · nonintegral FPdim · nonsimple · multiplicity-free</p><div class="related">Compare <a href="#R8_1_53">An orbifold over the Klein group</a> · <a href="#R12_1_623">A shifted square from C₃₆ + 36</a></div>
+                <p>Noncommutative · nonintegral FPdim · nonsimple · multiplicity-free</p><div class="related">Compare <a href="#R8_1_53">An orbifold over the Klein group</a> · <a href="#R12_1_623">A shifted square from C₃₆ + 36</a> · <a href="#R8_1_15">Haagerup–Izumi on C₄</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R8_1_53" data-id="R8_1_53" data-level="3" data-rank="8" data-multiplicity="1" data-search="Izumi C4 near-group condensation rank eight Rank 8 · Prop. 22.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:true,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_1_53">
@@ -586,7 +925,7 @@
               <p class="construction-description">For G = C₄ × C₄, the isotropic subgroup 2G gives an orbifold of the Yu–Zhang near-group category. A nonzero shift changes the fusion rules while preserving the four invertibles.</p>
               <div class="construction-links"><a href="./index.html?ring=R8_1_53">Fusion rules</a><a href="./case.html?rank=8&amp;m=1&amp;id=R8_1_53">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=141">Rank 8 · Prop. 22.1 ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Commutative · nonintegral FPdim · nonsimple · multiplicity-free</p><div class="related">Compare <a href="#R8_1_12">The shifted cyclic orbifold</a> · <a href="#R12_1_623">A shifted square from C₃₆ + 36</a></div>
+                <p>Commutative · nonintegral FPdim · nonsimple · multiplicity-free</p><div class="related">Compare <a href="#R8_1_12">The shifted cyclic orbifold</a> · <a href="#R12_1_623">A shifted square from C₃₆ + 36</a> · <a href="#R8_1_69">Haagerup–Izumi on the Klein group</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R8_2_575" data-id="R8_2_575" data-level="3" data-rank="8" data-multiplicity="2" data-search="Hopf extension Wang rank eight Rank 8 · §4.5 Atlas proof Wang · graded cases" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:true,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:true}" aria-labelledby="title-R8_2_575">
@@ -622,7 +961,7 @@
               <p class="construction-description">Transport an odd automorphism through a crossed product in the Grossman–Izumi–Snyder construction. An odd invertible squares to the nontrivial invertible g of the neutral category.</p>
               <div class="construction-links"><a href="./index.html?ring=R8_2_37">Fusion rules</a><a href="./case.html?rank=8&amp;m=2&amp;id=R8_2_37">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=34">Rank 8 · §5 ↗</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/unified_20261016/rank8/R37_CONSTRUCTION.md">Atlas proof ↗</a><a href="https://hexagonmath.org/pdf/2612.03751v1#page=29">Wang · graded cases ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Noncommutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#R8_3_715">The nonsplit 2D2 extension seen from TT₃</a></div>
+                <p>Noncommutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#R8_3_715">The nonsplit 2D2 extension seen from TT₃</a> · <a href="#F_%7B2%2C2%7D">The principal even part of 2D2</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R8_2_557" data-id="R8_2_557" data-level="3" data-rank="8" data-multiplicity="2" data-search="PSU(2)6 diagonal rank eight Rank 8 · Thm. 28.3" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_2_557">
@@ -658,7 +997,7 @@
               <p class="construction-description">Take bimodules over the inherited Q-system 1 ⊕ r in the nonsplit extension. TT₃ becomes the neutral component. The odd products give the noncommutative ring of multiplicity three.</p>
               <div class="construction-links"><a href="./index.html?ring=R8_3_715">Fusion rules</a><a href="./case.html?rank=8&amp;m=3&amp;id=R8_3_715">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=49">Rank 8 · Prop. 6.9 ↗</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank8_m3_20261021/models/TT3_MORITA_PROOF.md">Atlas proof ↗</a><a href="https://hexagonmath.org/pdf/2612.03751v1#page=29">Wang · graded cases ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Noncommutative · nonintegral FPdim · nonsimple · perfect</p><div class="related">Compare <a href="#R8_2_37">The nonsplit C₂ extension of 2D2</a> · <a href="#R6_6_1712">The relative Fibonacci center of TT₃</a></div>
+                <p>Noncommutative · nonintegral FPdim · nonsimple · perfect</p><div class="related">Compare <a href="#R8_2_37">The nonsplit C₂ extension of 2D2</a> · <a href="#R6_6_1712">The relative Fibonacci center of TT₃</a> · <a href="#R6_2_34">The dual even part of 2D2 · TT₃</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R8_3_334" data-id="R8_3_334" data-level="3" data-rank="8" data-multiplicity="3" data-search="Izumi near-group C3+6 equivariantization rank eight Rank 8 · Prop. 21.5 Atlas proof" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_3_334">
@@ -670,7 +1009,7 @@
               <p class="construction-description">Izumi’s reflection fixes the three invertibles. In the equivariantization, the two lifts of the noninvertible simple are each self-dual. Both occur with multiplicity three in their products.</p>
               <div class="construction-links"><a href="./index.html?ring=R8_3_334">Fusion rules</a><a href="./case.html?rank=8&amp;m=3&amp;id=R8_3_334">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=133">Rank 8 · Prop. 21.5 ↗</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank8_m3_20261021/models/IZUMI_EQUIVARIANT_PROOF.md">Atlas proof ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Commutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#R8_3_274">Phase rotation on C₃ + 6</a> · <a href="#R5_3_40">Inversion on the C₃ + 6 category</a></div>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#R8_3_274">Phase rotation on C₃ + 6</a> · <a href="#R5_3_40">Inversion on the C₃ + 6 category</a> · <a href="#F_%7B6%2C81%7D">The near-group category C₃ + 6</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R8_3_274" data-id="R8_3_274" data-level="3" data-rank="8" data-multiplicity="3" data-search="Izumi near-group C3+6 equivariantization rank eight Rank 8 · Prop. 21.5 Atlas proof" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_3_274">
@@ -682,7 +1021,7 @@
               <p class="construction-description">Using a quarter-turn with phase i reverses the sign on the unit channel. The two noninvertible lifts now form a dual pair, although the group of invertibles is still C₆.</p>
               <div class="construction-links"><a href="./index.html?ring=R8_3_274">Fusion rules</a><a href="./case.html?rank=8&amp;m=3&amp;id=R8_3_274">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=133">Rank 8 · Prop. 21.5 ↗</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/evidence/rank8_m3_20261021/models/IZUMI_EQUIVARIANT_PROOF.md">Atlas proof ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Commutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#R8_3_334">Reflection on C₃ + 6</a> · <a href="#R5_3_40">Inversion on the C₃ + 6 category</a></div>
+                <p>Commutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#R8_3_334">Reflection on C₃ + 6</a> · <a href="#R5_3_40">Inversion on the C₃ + 6 category</a> · <a href="#F_%7B6%2C81%7D">The near-group category C₃ + 6</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R8_3_458" data-id="R8_3_458" data-level="3" data-rank="8" data-multiplicity="3" data-search="near-group shared C3 C3+6 C3+3 diagonal algebra rank eight Rank 8 · §31.2" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_3_458">
@@ -694,7 +1033,7 @@
               <p class="construction-description">Choose opposite central braidings on the two copies of C₃ and condense the diagonal algebra. The product of the two noninvertible generators splits in three. This gives another route to the ring from the conformal embedding G₂ at level 3 in E₆ at level 1.</p>
               <div class="construction-links"><a href="./index.html?ring=R8_3_458">Fusion rules</a><a href="./case.html?rank=8&amp;m=3&amp;id=R8_3_458">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=221">Rank 8 · §31.2 ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Noncommutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#Rank8-110">A shared C₃ at levels 3 and 6</a> · <a href="#Rank8-112">Two copies of C₃ + 6 sharing their invertibles</a></div>
+                <p>Noncommutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#Rank8-110">A shared C₃ at levels 3 and 6</a> · <a href="#Rank8-112">Two copies of C₃ + 6 sharing their invertibles</a> · <a href="#F_%7B3%2C24%7D">The near-group category C₃ + 3</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R8_3_475" data-id="R8_3_475" data-level="3" data-rank="8" data-multiplicity="3" data-search="Fib C3 cyclic permutation rank eight golden ratio Rank 8 · Thm. 55.1 Atlas proof" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-R8_3_475">
@@ -717,8 +1056,8 @@
               <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>3</b></span><span>FPdim <b>136 + 32√17</b></span><span>Paper no. 90</span></p>
               <p class="construction-description">Take bimodules over 1 ⊕ ρ in a cyclic Haagerup–Izumi category on C₈ and condense the central involution. Two fixed points split with different duality behavior, producing the noncommutative category 𝒥′₈.</p>
               <div class="construction-links"><a href="./index.html?ring=R8_3_721">Fusion rules</a><a href="./case.html?rank=8&amp;m=3&amp;id=R8_3_721">Case record</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=518">Rank 8 · Thm. 74.2 ↗</a></div>
-              <details class="more"><summary>Ring properties</summary>
-                <p>Noncommutative · nonintegral FPdim · simple · perfect</p>
+              <details class="more"><summary>Ring properties and related categories</summary>
+                <p>Noncommutative · nonintegral FPdim · simple · perfect</p><div class="related">Compare <a href="#R8_2_535">The cyclic Haagerup–Izumi dual 𝒥₆</a> · <a href="#R8_2_868">The cyclic Haagerup–Izumi dual 𝒥₇</a></div>
               </details>
             </article>
             <article class="construction-entry" id="R8_3_3342" data-id="R8_3_3342" data-level="3" data-rank="8" data-multiplicity="3" data-search="twisted group theoretical alternating group A6 A5 rank eight Rank 8 · Thm. 19.4 Atlas proof" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:true,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:true}" aria-labelledby="title-R8_3_3342">
@@ -742,7 +1081,7 @@
               <p class="construction-description">The categories C₃ + 3 and C₃ + 6 share their invertibles after diagonal condensation. Their distinguished objects Y and P have different dimensions and YP is the sum of the three objects in a free C₃ orbit.</p>
               <div class="construction-links"><a href="./index.html?ring=Rank8-110">Fusion rules</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=221">Rank 8 · §31.2 ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Noncommutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#R8_3_458">Two copies of C₃ + 3 sharing their invertibles</a> · <a href="#Rank8-112">Two copies of C₃ + 6 sharing their invertibles</a></div>
+                <p>Noncommutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#R8_3_458">Two copies of C₃ + 3 sharing their invertibles</a> · <a href="#Rank8-112">Two copies of C₃ + 6 sharing their invertibles</a> · <a href="#F_%7B3%2C24%7D">The near-group category C₃ + 3</a></div>
               </details>
             </article>
             <article class="construction-entry" id="Rank8-112" data-id="Rank8-112" data-level="3" data-rank="8" data-multiplicity="6" data-search="near-group shared C3 C3+6 C3+3 diagonal algebra rank eight Rank 8 · §31.2" data-properties="{&quot;commutative&quot;:false,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:false,&quot;pointed&quot;:false,&quot;self_dual&quot;:false,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-Rank8-112">
@@ -754,7 +1093,7 @@
               <p class="construction-description">Identify the two groups of invertibles by the same diagonal algebra, now with both parameters equal to six. The product of the two distinguished objects splits into an orbit of three, giving eight simples in all.</p>
               <div class="construction-links"><a href="./index.html?ring=Rank8-112">Fusion rules</a><a href="https://hexagonmath.org/pdf/2612.04377v2#page=221">Rank 8 · §31.2 ↗</a></div>
               <details class="more"><summary>Ring properties and related categories</summary>
-                <p>Noncommutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#R8_3_458">Two copies of C₃ + 3 sharing their invertibles</a> · <a href="#Rank8-110">A shared C₃ at levels 3 and 6</a></div>
+                <p>Noncommutative · nonintegral FPdim · nonsimple</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#R8_3_458">Two copies of C₃ + 3 sharing their invertibles</a> · <a href="#Rank8-110">A shared C₃ at levels 3 and 6</a> · <a href="#F_%7B6%2C81%7D">The near-group category C₃ + 6</a></div>
               </details>
             </article>
             <article class="construction-entry" id="Rank8-115" data-id="Rank8-115" data-level="3" data-rank="8" data-multiplicity="8" data-search="Fibonacci E8 shared rank eight golden ratio Rank 8 · Thm. 36.1" data-properties="{&quot;commutative&quot;:true,&quot;integral&quot;:false,&quot;multiplicity_free&quot;:false,&quot;perfect&quot;:true,&quot;pointed&quot;:false,&quot;self_dual&quot;:true,&quot;simple&quot;:false,&quot;weakly_integral&quot;:false}" aria-labelledby="title-Rank8-115">
@@ -1014,6 +1353,7 @@
         </div>
         <section class="reading" id="references" aria-labelledby="sources">
           <p class="kicker">Further reading</p><h2 id="sources">Connections between the papers</h2>
+          <p><strong>One ring, two categories.</strong> Grossman and Snyder show that <a href="#R6_1_15">ℋ₂ and ℋ₃</a> have identical fusion rules. The same phenomenon occurs for <a href="#R8_2_39">AH₄ and AH₆</a> in the Asaeda–Haagerup Morita class. The <a href="?q=Extended+Haagerup#level-2">four Extended Haagerup categories</a> have four distinct rings.</p>
           <p><strong>Fibonacci–Hecke duals.</strong> Starting with <a href="https://arxiv.org/abs/2610.41811">He and Liu’s positive category of type A₃</a>, <a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He, Liu and Palcoux</a> find seven tensor equivalence classes in its Morita class. Modules of ranks 2, 4, 8 and 10 give the four duals of ranks seven and eight in <a href="?q=Hecke#catalogue">this catalogue</a>. The other members have ranks 12, 12 and 24.</p>
           <p><strong>Near-group categories.</strong> In Cₙ + m the invertible simples form Cₙ and the remaining simple X satisfies X² = ∑<sub>g ∈ Cₙ</sub> g + mX. <a href="https://hexagonmath.org/2612.04273v1">Peter Yau</a> obtained the list of possible multiplicities for C₇. The rank-eight paper constructs the cases <a href="#Rank8-123">m = 14</a> and <a href="#Rank8-C7m42">m = 42</a>.</p>
           <p><strong>Graded categories.</strong> <a href="https://hexagonmath.org/2612.03751v1">Kai Wang</a> classifies all 54 rank-eight rings with a nontrivial faithful grading. The entries for the 2D2 extensions and the dimension-32 Hopf algebra construction link to both treatments.</p>
@@ -1022,6 +1362,6 @@
       </div>
     </div>
   </main>
-  <footer class="site-footer"><div class="footer-main"><span class="footer-brand">FUSION &amp; GROTHENDIECK RING ATLAS</span><a href="./index.html">Research atlas ↑</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification">GitHub source ↗</a></div><p class="footer-caution">These AI-assisted manuscripts and computations await complete human verification. <a href="./review.html">Research status &amp; verification</a></p></footer>
+  <footer class="site-footer"><div class="footer-main"><span class="footer-brand">FUSION &amp; GROTHENDIECK RING ATLAS</span><a href="./index.html">Research atlas ↑</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification">GitHub source ↗</a></div><p class="footer-caution">The AI-assisted Hexagon manuscripts and Atlas computations await complete human verification. <a href="./review.html">Research status &amp; verification</a></p></footer>
 </body>
 </html>
