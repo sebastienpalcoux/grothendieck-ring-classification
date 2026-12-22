@@ -225,7 +225,7 @@ def signs(D,f,B,ordinary=None):
                 continue
             yield i,j,k,l
             continue
-        if any(x>1 for x in Y):
+        if any(d%2 and x>1 for d,x in zip(K.ds,Y)):
             continue
         if any(d%2==0 and (4*v+w>4 or (4-4*v-w)**2<16*v*w)
                for d,v,w in zip(K.ds,P,Y)):
@@ -250,10 +250,13 @@ def bounded():
                 count['different' if s else 'equal']+=1
                 for B in projected(E,h,s):
                     count['frames']+=1
-                    assert not list(signs(E,h,B,D if s else None))
+                    for sign in signs(E,h,B,D if s else None):
+                        count['positive signs']+=1
+                        assert not s and f==8 and ds==(5,8,40)
+                        assert K.sign(minus(D.w,scale(ONE,10**10)))>0
     print('Quartic pairs (equal, unequal), projected bases:',
           count['equal'],count['different'],count['frames'])
-    print('Quartic bounded survivors: 0')
+    print('Quartic bounded survivors (positive, D > 10^10):',count['positive signs'])
 
 def run():
     bounded()

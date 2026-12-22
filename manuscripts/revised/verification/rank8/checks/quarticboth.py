@@ -412,9 +412,9 @@ def bounds():
     # Tables with a discriminant eight.
     check(2,root(F(10))/2,418)
     check(F('2.425'),F(7,4)*h(5)+root(4-2*F(4,5)**2)*h(8)+4*h(40),426)
-    for R in (F(3,4),F(5,12)):
+    for R in (F(19,36),F(5,12)):
         p=F(7,4)**2-(R==F(5,12))*F(8,9)
-        check(3*F(19,36)+F(3,4)*F(5,18)+R,root(p)*h(5)+F(1,2)+4*h(40),416)
+        check(3*F(19,36)+F(3,4)*F(5,18)+R,root(p)*h(5)+F(1,2)+4*h(40),404)
     # Discriminant five twice.
     for D in ((5,8,40),(5,20,20)):
         p=next(p for p in high() if ds(p)==D)
@@ -425,14 +425,13 @@ def bounds():
     check(F('2.425'),F(3,2)*h(5)+H,414)
     assert root(1-2*(F(1,4)**2+F(11,36)**2))<F('.830')
     check(3*F(11,18)+F(1,3)+F(1,2),(F('.830')+F(3,4)+F(4,9))*h(5)+H,421)
+    check(3*F(11,18)+F(1,3)+F(17,36),(F('.830')+F(3,4)+F(15,36))*h(5)+H,406)
     assert root(1-2*(F(1,4)**2+F(4,9)**2))<F('.693')
     t=1-2*(F(1,5)**2+F(4,9)**2)
     assert root(t)<F('.725') and 3*t/2<F('.788')
-    for u in (0,1):
-        alpha=F(u,3)
-        a3=F(4,9)-alpha
-        check(3*F(19,36)+F(5,18)+F(3,4)-alpha,(F('.693')+F(1,4)+a3)*h(5)+H,466)
-        check(4*F(26,45)+F(4,5)-alpha,(F('.725')+F('.788')+a3)*h(5)+H,711)
+    for alpha,a3 in ((F(2,9),F(4,9)),(F(1,3),F(1,9))):
+        check(3*F(19,36)+F(5,18)+F(3,4)-alpha,(F('.693')+F(1,4)+a3)*h(5)+H,428)
+        check(4*F(26,45)+F(4,5)-alpha,(F('.725')+F('.788')+a3)*h(5)+H,673)
 
 
 if __name__=='__main__':

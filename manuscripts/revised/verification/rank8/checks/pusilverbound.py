@@ -126,6 +126,26 @@ def saturated(f, x, b):
     yield f, tuple(map(int, b)), s, w
 
 
+def equality_rows(f, x, means):
+    # Equality after separating rational rows leaves no variance within
+    # any orbit. All evaluations are then integers, even at even lengths.
+    # Use the same total on each length as in the coarse projection.
+    if len(set(f)) == len(f):
+        if 2*sum((v/g)**2 for v, g in zip(means, f)) == 1:
+            yield from saturated(f, x, means)
+        return
+    choices = [single(g) if f.count(g) > 1 else (a,) for g, a in zip(f, means)]
+    for b in product(*choices):
+        if any(f[i] == f[i+1] and b[i] > b[i+1] for i in range(3)):
+            continue
+        if any(sum(a for g, a in zip(f, b) if g == h) != f.count(h)*v
+               for h, v in zip(f, means)):
+            continue
+        z = [Q(a, g) for a, g in zip(b, f)]
+        if sum(z) == 1 and 2*dot(z, z) == 1 and dot(z, b) <= 8:
+            yield from saturated(f, x, tuple(map(Q, b)))
+
+
 def zero(f, x, b, G):
     for w in G:
         F = next(((g, j) for g, j in w if j != 1), None)
@@ -159,10 +179,10 @@ def run():
             nofour.add((f, tuple(map(int, b))))
         elif b[0]:
             pos.extend(opposite(f, x, b))
-        elif 2*sum((v/g)**2 for v, g in zip(b, f)) == 1:
-            sat.extend(saturated(f, x, b))
         else:
-            seen.update(zero(f, x, b, G))
+            sat.extend(equality_rows(f, x, b))
+            if 2*sum((v/g)**2 for v, g in zip(b, f)) < 1:
+                seen.update(zero(f, x, b, G))
     print("Two large pairs at discriminant eight, coarse records", total)
     print("  without four", sorted(nofour))
     print("  opposite signs", sorted(pos))

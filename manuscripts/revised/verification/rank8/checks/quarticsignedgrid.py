@@ -1,4 +1,4 @@
-"""Scalar signed complement of four rational lengths. Scaled integer intervals."""
+"""Scalar signed complement with rational lengths or evaluations. Scaled integer intervals."""
 from fractions import Fraction as F
 from math import isqrt, lcm, prod
 from functools import lru_cache
@@ -231,13 +231,33 @@ def lengths(offset, T):
     yield from visit(4, F(1), 3, 1)
 
 
+def evaluations(alpha, offset, add, T):
+    # Rational supplementary evaluations give integral traces of X_0 (X_0 - X_j).
+    tests = []
+    for j in (1, 2, 3):
+        w = [alpha[i]*(alpha[i]-alpha[add(i,j)]) for i in range(4)]
+        tests.append((sum(w), 4*sum(x*y for x,y in zip(w,offset))))
+    m, u = tests[0]
+    assert up(m.l,S) == m.h//S > 0
+    M = m.h//S
+    lo = max(F(1,4), F(-4*offset[0].h,S),
+             max(F(-500*x.h,118*S) for x in offset[1:]))
+    for k in range(up((m*lo+u).l,4*S), (m*T+u).h//(4*S)+1):
+        t = (4*k-u)/M
+        if t.h <= -4*offset[0].h or t.h < lo*S or t.l > T*S:
+            continue
+        if any(not ((a*t+b)/4).integer() for a,b in tests):
+            continue
+        yield [x+t/4 for x in offset]
+
+
 def faithful_sq(x):
     h, k = x[0]-x[2], x[1]-x[3]
     return h*h+k*k
 
 
 def check():
-    counts = [0]*6
+    counts = [0]*7
     for A, B, C, D, roots in polynomials():
         counts[0] += 1
         cyc = len(roots) == 1
@@ -255,10 +275,10 @@ def check():
                     continue
                 counts[3] += 1
                 assert T <= F(2, 3)
-                for t, q in lengths(offset, T):
-                    counts[4] += 1
+                for t, q in [*lengths(offset,T), *((None,q) for q in evaluations(alpha,offset,add,T))]:
+                    counts[4+(t is None)] += 1
                     p = [x*y for x,y in zip(q,alpha)]
-                    if (A-4)*t == N:
+                    if t is not None and (A-4)*t == N:
                         if any(not (sum(p[i]*alpha[add(i,j)] for i in range(4))-t).integer() for j in range(4)):
                             continue
                     if cyc:
@@ -268,8 +288,8 @@ def check():
                         if (d%4 != 1 or 15*Q.l > S) and max(16,4*d)*(Q+2*faithful_sq(p)).l > 4*S:
                             continue
                     print('remaining', A,B,C,D,roots,N,t)
-                    counts[5] += 1
-    assert counts == [345, 8517, 166, 14, 35, 0]
+                    counts[6] += 1
+    assert counts == [345, 8517, 166, 14, 35, 3, 0]
     return counts
 
 

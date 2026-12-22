@@ -5,6 +5,7 @@ from itertools import product, combinations
 from math import prod, isqrt, gcd
 from collections import Counter, defaultdict
 from quarticthird import high, H2, indicators, joint, R, root
+from octthird import rootinv
 
 EPS = F(1,10**7)
 CUT = 10000
@@ -116,6 +117,27 @@ def split(ph):
     return any(d%8==1 for d in ((a,b,c) if b!=c else (a,)))
 
 
+@cache
+def single9(ph):
+    # Upper bound on 2s+Q from the unramified modes at three.
+    a,b,c=ds(ph)
+    S=[root(H2(i,2,1)) for i in ph]
+    if a*b*c%3:
+        zero=S[0] if b==c else min(S)
+        return EPS+F(5,6)*sum(S)-zero/3
+    if b!=c:
+        return EPS+sum(v/2 if d%3 else v for d,v in zip(ds(ph),S))
+    return EPS+sum(S)
+
+
+@cache
+def two9(ph):
+    # Upper bound on 3s+Q+R_h with h=+3 or -3, unramified at three.
+    assert prod(ds(ph))%3
+    return EPS+F(2,5)+F(sum(max(2*rootinv(c[0]),joint(*c,3,1,1))
+                              for c in ph),R)
+
+
 def moment(n,w,t):
     s=mass(n)
     q=1-sum(F(i,r) for i,r in zip(w,n))
@@ -127,7 +149,7 @@ def moment(n,w,t):
     if q*q/s+sum(F(i*i,r) for i,r in zip(w,n))>8:return
     r=max(5*s-2*q-2+F(2,t),s+(q-1)/2,4*L-1-s-q,12*L-5*s-3*q-3)
     if all(a%3 or a==9 for a in n):
-        r=max(r,s+F(n.count(9),9)) if n.count(9)<3 else r
+        r=max(r,s-F(n.count(9),18)) if n.count(9)<3 else r
     return s,q,r
 
 
@@ -170,6 +192,7 @@ def elig(s,t):
 
 
 def fixed(n):
+    j=n.count(9) if all(a%3 or a==9 for a in n) else 0
     phs=[ph for ph in elig(mass(n),2) if arithmetic_at(ph,n)]
     if not phs:return
     for w in product(*(indicators(k,1) for k in n)):
@@ -179,6 +202,9 @@ def fixed(n):
             if M is None:continue
             for ph in phs:
                 if mass(n)>bound(ph,t) or not prices(ph,*M):continue
+                s,q,r=M
+                if j==1 and 2*s+q>single9(ph):continue
+                if j==2 and prod(ds(ph))%3 and 4*s+q+F(2,9)>two9(ph):continue
                 assert not all(d%2 and z==0 for d,z,_ in ph)
                 for I,O in blocks(ph,n,w,t):
                     yield ph,n,w,t,I,O
@@ -245,9 +271,10 @@ def bounds89():
     def choices(h):
         s=F(37,72)-F(1,h)
         for ph in high():
-            if prices(ph,s,2*s-F(7,18),s+F(1,9)):
+            q=2*s-F(7,18)
+            if prices(ph,s,q,s-F(1,18)) and 2*s+q<=single9(ph):
                 yield ph
-    assert not list(choices(64))
+    assert [ds(ph) for ph in choices(64)]==[(5,15,15)]
     short={(h,ds(ph)) for h in range(9,64) if h%3 for ph in choices(h)
            if arithmetic_at(ph,(8,9,h))}
     # Two poles of valuation two
@@ -256,24 +283,65 @@ def bounds89():
         if cyclic(ph)%3!=2 or ds(ph)[1]%3==0:continue
         c,d,e=(root(H2(i,2,1)) for i in ph)
         assert 2*c/3+d+e+EPS<a
-    # A pole of larger order, first with V_BB >= -1/2
-    s=F(37,72)-F(1,324)
-    q=2*s-F(5,12)
-    r=s+F(7,36)+(q-1)/2
-    assert [ds(ph) for ph in high() if prices(ph,s,q,r)]==[(8,16,16)]
-    # Now V_BB >= 0
-    for h in (360,324,81):
+    # A pole of larger order. Project also on B when j is nonzero.
+    s=F(37,72)-F(1,648)
+    rows=[]
+    for j,r,k in product((-1,1),range(-8,9),range(-2,3)):
+        if (r-j)%2 or (k-j)%2:continue
+        if 4+4*j*j+r*r+(4-2*j-r)**2>16+4*r+4*k:continue
+        den=1+F(k-r,4)-F(1,8)
+        if den<=0:continue
+        rows.append((j,r,k))
+        q=2*s-F(23,54)+F(1,16)/den
+        u=s+(q-1)/2+F(1,8-2*k)
+        assert not any(prices(ph,s,q,u) for ph in high())
+    assert rows==[(-1,3,1),(1,1,-1),(1,1,1),(1,3,1)]
+    K=(8,16,16)
+    # When j=v=0. The last h is the endpoint for the entire tail.
+    for h in (81,324,405,486,567,648):
         s=F(37,72)-F(1,h)
-        q=2*s-F(5,12)
-        if h==324:
-            w=[i for i in indicators(h,1)
-               if F(23,36)-F(i,h)>=q]
-            assert max(w)==10
-            q=F(23,36)-F(10,h)
+        q=2*s-F(23,54)
         if h==81:q=F(23,36)-F(1,h)
-        r=s+F(17,72)+(q-1)/2
-        cap=F(2,5) if h!=81 else F(3936,10000)
-        assert not any(prices(ph,s,q,r,cap) for ph in high())
+        u=s+(q-1)/2+F(1,8)
+        fields={ds(ph) for ph in high() if prices(ph,s,q,u)
+                and (h==648 or arithmetic_at(ph,(8,9,h)))}
+        assert fields==({K} if h in (81,324) else set() if h<648 else
+                        {K,(5,15,15),(5,8,40),(8,12,24)})
+    # Real part different from 3/2. At the infinite endpoint only
+    # the field of conductor 16 can need the extra test below.
+    for h in (81,324,648,729,1296):
+        s=F(37,72)-F(1,h)
+        q=2*s-F(23,54)
+        if h in (81,729):q=F(23,36)-F(1,h)
+        if h==324:
+            w=[i for i in indicators(h,1) if i%4==0 and i%3==1
+               and F(23,36)-F(i,h)>=q]
+            assert max(w)==4
+            q=F(23,36)-F(4,h)
+        u=s+(q-1)/2+F(17,72)
+        if h==648:
+            assert not any(prices(ph,s,q,u) for ph in high()
+                           if ds(ph) in ((5,8,40),(8,12,24)))
+        else:
+            cap=F(2,5) if h!=81 else F(3936,10000)
+            assert not any(prices(ph,s,q,u,cap) for ph in high() if ds(ph)==K)
+    # Two positive forms on the trivial upper triangular type.
+    for a,b in [(1,1),(-F(1,2),1),(0,-1),(0,0)]:
+        for c,d,e in [(1,1,0),(-F(1,3),1,0),(0,-F(1,2),F(1,2)),
+                      (0,-F(1,2),-F(1,2)),(0,0,0)]:
+            for z in (-F(1,5),1):
+                A,B,C,Y=a*c*z,b*c*z,a*d*z,a*e*z
+                assert F(7,6)-2*A+B+C>=0
+                assert 2+3*A+B+C-3*Y>=0
+            assert (F(3,16)*(3*c+d+2*e))**2<=(1+3*c)*(F(7,6)-c+d)/8
+            assert (F(1,10)*(-1+30*c+11*d+13*e))**2<=F(4,7)*(1+3*c)*(2+4*c+d-3*e)
+    from octthird import rootinv
+    for ph in high():
+        if ds(ph)==(8,12,24):
+            assert EPS+F(2,5)+F(sum(joint(*i,3,1,1) for i in ph),R)<F(2586,1000)
+        if ds(ph) in (K,(5,8,40)):
+            total=sum(max(joint(*i,3,1,1),2*rootinv(i[0])) for i in ph)
+            assert EPS+F(2,5)+F(total,R)<F(2689,1000)
     return sorted(short)
 
 
@@ -459,7 +527,9 @@ def run():
     A=small()
     assert all(t>1 for _,_,_,t,_,_ in A)
     print("  finite profiles",len(A),len({e[1] for e in A}))
-    U=[z for e in A if e[1][:2]!=(8,16) for z in square(e)]
+    L=[e for e in A if e[1]==(9,9,16)]
+    assert [(ds(p),w) for p,n,w,t,I,O in L]==[((8,12,24),(1,1,2))]
+    U=[z for e in A if e[1][:2]!=(8,16) and e not in L for z in square(e)]
     print("  matrices before and after trace congruence",len(U),sum(U))
     assert not any(U)
     K=(8,16,16)
@@ -468,10 +538,10 @@ def run():
     print("  eight and sixteen",sorted(B))
     two_eights()
     short=bounds89()
-    assert short==[(16,K),(25,K),(32,(5,8,40)),(49,K)]
+    assert short==[(40,(5,15,15))]
     print("  single nine",short)
     assert [ds(ph) for ph in high() if arithmetic_at(ph,(8,9,9))
-            and prices(ph,F(29,72),F(19,36),F(5,8))]==[K]
+            and prices(ph,F(29,72),F(19,36),F(7,24))]==[K]
     s=F(325,648)
     q=s+F(1,8)
     assert [ds(ph) for ph in high() if arithmetic_at(ph,(8,9,81))

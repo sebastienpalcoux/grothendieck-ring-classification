@@ -42,7 +42,7 @@ def moving():
         p=quotient((1,0),J)
         w=trace(p)
         if not Q(21,100)<w<1:continue
-        if 5*max(0,Q(3,4)-w)**2/2+25*p[1]**2>1:continue
+        if 5*max(Q(0),Q(3,4)-w)**2/2+25*p[1]**2>1:continue
         if (i,k)==(1,2):continue
         tested.append((i,k))
         for a,b in product(range(-22,23),range(-20,21)):

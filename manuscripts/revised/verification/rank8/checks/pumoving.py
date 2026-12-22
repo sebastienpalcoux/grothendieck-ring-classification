@@ -99,7 +99,7 @@ def run():
             cases['five'] += 1
             if h % 2 and a % 5 and H != H3:
                 assert H in ((1, 4), (1, 6), (1, 8))
-                assert 8*lcm(a, f, g)//5 <= 192
+                assert f in (4, 5)
         elif f == 5:
             cases['five with larger partner'] += 1
             if H != H3:
@@ -139,6 +139,43 @@ def run():
     assert sorted(set(g for g, B in short[2])) == [16, 20, 25, 64, 80, 100, 196]
     print("  short pair, fours of evaluation zero and two", len(short[0]), len(short[2]))
     bound3()
+    five_cutoff()
+
+
+def five_cutoff():
+    """Check the finite cases in the five-column lemma, using only mass and divisibility."""
+    from math import isqrt
+
+    @cache
+    def divisors(m):
+        return tuple(q for d in range(1, isqrt(m)+1) if m%d == 0
+                     for q in {d, m//d})
+
+    kept = 0
+    bounds = []
+    for n in range(2, 49, 2):
+        for i in range(1, n, 2):
+            if n > 24 and (n%4 == 0 or 2*i != n):
+                continue
+            F = unit(i)[1]
+            for a in (4, 6, 8):
+                for f in (4, 5):
+                    L = lcm(a, f, 5)
+                    r = Q(4,5)-Q(1,f)-Q(1,a)
+                    C = r.denominator*lucas(n)
+                    for q in divisors(C):
+                        b, rem = divmod(C//q + r.denominator*F, r.numerator)
+                        if rem or b%5 == 0 or q*b%L or q*b%25 == 0:
+                            continue
+                        if L*F*lucas(n-i)*lucas(n+i)%b:
+                            continue
+                        kept += 1
+                        T, U = lucas(2*n), lucas(2*i)
+                        assert T-U == lucas(n-i)*lucas(n+i) == lucas(n)**2-5*F**2
+                        tau = (2-T)*(Q(1,f)+Q(1,5))+Q(3-T,a)+Q((U-T)*F,b)
+                        if tau.denominator == 1:
+                            bounds.append(5*b*F)  # I < 5 b F_i for odd i.
+    assert (kept, len(bounds), max(bounds)) == (95, 12, 2860)
 
 
 if __name__ == '__main__':

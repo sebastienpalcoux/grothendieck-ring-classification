@@ -25,7 +25,7 @@ def small(both):
             for g,h,a,b,x,z,n,c in opts:
                 y=x-w
                 lo=G*y*y
-                if y<=0 or 2*lo+d+max(0,y-2*P)**2/2>=Q(1,2):continue
+                if y<=0 or 2*lo+d+max(Q(0),y-2*P)**2/2>=Q(1,2):continue
                 if abs(z)>root((8-c)*y)+root((8-c)*w):continue
                 cost=Q(1,2)-2*lo
                 for A,D,q,v,ci,u in indicators(i,k):
@@ -33,7 +33,7 @@ def small(both):
                     d0=8-c-ci
                     if (z-q)**2>y*d0:continue
                     err=2*P+2*root(d0*P)
-                    upper=min((Q(1,2)-2*(u+sg*v)**2-max(0,abs(y+sg*(z-q))-err)**2/2)/2 for sg in (-1,1))
+                    upper=min((Q(1,2)-2*(u+sg*v)**2-max(Q(0),abs(y+sg*(z-q))-err)**2/2)/2 for sg in (-1,1))
                     if upper<=lo:continue
                     yield g,h,a,b,i,k,A,D,y,w,q,upper
 
@@ -48,7 +48,7 @@ def tail():
                 v=1-r*r
                 L=x-Q(15,10**6)
                 H=Q(582,100)+v/2
-                if v*H*L*L/(H+v)+max(0,z-Q(15,1000)+r*L)**2/3>Q(1,2):
+                if v*H*L*L/(H+v)+max(Q(0),z-Q(15,1000)+r*L)**2/3>Q(1,2):
                     break
             else:
                 yield g,h,a,b

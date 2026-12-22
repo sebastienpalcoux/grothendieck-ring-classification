@@ -16,7 +16,7 @@ def one(t=t,H=H):
             if (2*w+q-1)**2>H or q*q+(1-q)**2/3>1 or p+(1-q)**2/(1-w)>8:
                 continue
             err=t+Q(4,Y)+root((t+Q(8,Y))*(8-p))
-            if all(2*(z+sg*e)**2+max(0,abs(1-w+sg*(1-q))-err)**2/2<Q(1,2)
+            if all(2*(z+sg*e)**2+max(Q(0),abs(1-w+sg*(1-q))-err)**2/2<Q(1,2)
                    for sg in (1,-1)):
                 yield i,k,a,b
 

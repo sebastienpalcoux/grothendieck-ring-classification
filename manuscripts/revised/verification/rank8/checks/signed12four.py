@@ -57,7 +57,7 @@ def one():
             if q*q+(1-q)**2/3>1 or cost+(1-q)**2/(1-w)>8:
                 continue
             err=Q(6,Y)+2*root(3*(8-cost)/Y)
-            if all(3*(v+sg*e)**2+max(0,abs(1-w+sg*(1-q))-err)**2/3<Q(1,3)
+            if all(3*(v+sg*e)**2+max(Q(0),abs(1-w+sg*(1-q))-err)**2/3<Q(1,3)
                    for sg in (1,-1)):
                 yield i,k,a,d,q
 

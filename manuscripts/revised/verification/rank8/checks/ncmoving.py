@@ -45,10 +45,11 @@ def gaps(c,T,B,n):
 
 def signed(c):
     T,B,C=units(c)
-    assert C[-1]>4*2500**4
+    # C_n increases separately on the two parities.
+    assert min(C[-2:])>4*2500**4
     for n in range(3,len(T)-1):
         if C[n]>4*2500**4:
-            break
+            continue
         for e,q,d in gaps(c,T,B,n):
             # L=1 in the signed determinant calculation.
             assert d%B[e]==0

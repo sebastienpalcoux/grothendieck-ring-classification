@@ -18,7 +18,7 @@ def cases():
                 if y<=Q(49,1000) or O>=Q(1,5) or D*D+Q(5,2)*(y-2*P)**2>1:
                     continue
                 for q,b,cost,_ in opts((i,k)):
-                    t = max(0,minimum-q)
+                    t = max(Q(0),minimum-q)
                     if q*q+t*t/2>1 or cost+t*t/y>8:
                         continue
                     r=2*root((8-cost)*P)

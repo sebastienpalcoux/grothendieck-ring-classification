@@ -1,7 +1,7 @@
 """Supplementary character orbits of size three and four, rational lengths."""
 from fractions import Fraction as F
-from quarticfour import (high, ds, cyclic, oddpart, indicators, prices)
-from quarticrat import upper
+from quarticfour import (high, ds, cyclic, oddpart, ordp, indicators, prices)
+from quarticrat import upper, tilted
 
 CAP=F(4,7)
 
@@ -11,7 +11,15 @@ def test(p,f,m,u,h=0,z=0):
     q=1-F(u,f)-z
     if h==100:q=max(q,2*s-1)
     if q<2*s-1 or q>1:return False
-    r=s+(q-1)/2+F(f==9,3)
+    r=s+(q-1)/2
+    if f==9:
+        if ds(p)==(5,15,15):return False
+        if h==100:
+            q=max(q,2*s-F(7,9));r=s+(q-1)/2
+        elif q<2*s-F(7,9):return False
+        if h<100 and (cyclic(p)*(h//3**ordp(h,3)))%3!=1:return False
+        if h==9 and all(d%3 for d in ds(p)):
+            if not tilted(p,s,q,F(2,3),CAP):return False
     if h!=100:
         a=F((u-2*m)**2,m*f*f)
         if h:a+=(z-F(2,h))**2
@@ -45,8 +53,12 @@ def run():
     print("Rational lengths on a cubic orbit and a singleton",b)
     assert a and all((f==10 and u==6 and d in
                       ((5,15,15),(5,20,20),(8,16,16))) or
-                     (f==12 and d==(5,15,15)) for d,f,u in a)
-    assert b and all(f==9 and h==18 for d,f,h,u,w in b)
+                     (f==12 and d==(5,15,15) and u==6) for d,f,u in a)
+    assert len(a)==4 and len(b)==5
+    assert set(b)=={((5,12,60),9,9,3,1), ((8,12,24),9,9,3,1),
+                    ((8,16,16),9,18,3,4), ((5,20,20),9,18,3,2),
+                    ((5,20,20),9,18,3,4)}
+
 
 
 if __name__=="__main__":run()

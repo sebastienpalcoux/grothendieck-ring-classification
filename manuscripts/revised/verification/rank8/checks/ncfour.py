@@ -121,6 +121,32 @@ def signs(params):
             if k>0 and k.denominator==1:
                 yield eps,nu,nv,int(k)
 
+def quadratic17():
+    """Character inversion at D=2340+648 sqrt(13), in increasing dimension."""
+    # Twice the simple dimensions, as pairs (constant, coefficient of sqrt(13)).
+    d=[(2,0),(12,4),(17,5),(17,5),(19,5),(19,5),(36,10),(44,12)]
+    a=(1,2,-1,-1,0,0,-1,1)
+    b=(1,1,0,0,1,1,1,-2)
+    M=[(1,0,0,1),(0,0,0,0),(1,1,1,0),(1,-1,-1,0),
+       (0,1,-1,-1),(0,-1,1,-1),(-1,0,0,1),(0,0,0,0)]
+    def mult(x,y):
+        return (x[0]*y[0]+13*x[1]*y[1], x[0]*y[1]+x[1]*y[0])
+    def mat(x,y):
+        return tuple(x[2*i]*y[j]+x[2*i+1]*y[2+j]
+                     for i in range(2) for j in range(2))
+    def coefficient(i,j,k):
+        h,l=mult(mult(d[i],d[j]),d[k])
+        v=Q(5*h-18*l,144)  # Trace in the quadratic field after division by 8D.
+        v+=Q(a[i]*a[j]*a[k]+b[i]*b[j]*b[k],9)
+        v+=Q(sum(x*y for x,y in zip(mat(M[i],M[j]),M[k])),4)
+        assert v.denominator==1 and v>=0
+        return int(v)
+    I=range(8)
+    N=[[[coefficient(i,j,k) for k in I]for j in I]for i in I]
+    assert N[4][5]!=N[5][4] and max(x for R in N for row in R for x in row)==17
+    return N
+
+
 def run():
     # The conjugate case. The projection bounds r above since c*s^2>1.
     possible = set()
@@ -145,6 +171,7 @@ def run():
     assert residues == {(4,-1)}
 
     final = set()
+    last = set()
     for row in rational():
         for eps,nu,nv,k in signs(row):
             assert k is not None
@@ -158,6 +185,13 @@ def run():
             if t%1 or n%1:
                 continue
             final.add((c,f,g,int(r),int(t),int(n)))
+            if (t,n)==(36,-1):
+                if w[1]<w[2]:
+                    a,b,w=[(v[0],v[2],v[1]) for v in (a,b,w)]
+                    nu,nv=nv,nu
+                last.add((eps,nu,nv,k,tuple(sorted((a,b))),w))
+    assert last=={(-1,1,1,1,((-1,1,2),(1,-2,1)),(10,12,4))}
+    quadratic17()
     print('  Four, rational: (c,f,g,r,Tr z,N z)',sorted(final))
     assert final == {(13,5,45,1296,20,-17),(13,9,9,1296,20,-17),
                      (13,9,9,1296,36,-1)}

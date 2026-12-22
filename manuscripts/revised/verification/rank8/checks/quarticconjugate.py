@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from itertools import product
 from math import isqrt
 from quarticfour import (F, high, prices, bound, split, ds, cyclic, factors,
-                         ordp, oddpart, indicators)
+                         ordp, oddpart, indicators, single9)
 from quartic_field import Field, integral_basis
 
 
@@ -51,7 +51,9 @@ def allowed(f,d,h,p):
         if q<2*s-F(1,2):continue
         rr=max(s+(q-1)/2,5*s-2*q-1)
         if f*h%3:rr=max(rr,s)
-        if f%3 and h==9:rr=max(rr,s+F(1,9))
+        if f%3 and h==9:
+            if 2*s+q>single9(p):continue
+            rr=max(rr,s-F(1,18))
         if prices(p,s,q,rr):
             if (f,d,h)==(12,8,10):
                 assert ds(p)==(5,15,15) and 5*i+6*j!=16

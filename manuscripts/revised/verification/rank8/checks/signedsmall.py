@@ -34,16 +34,18 @@ class Small(Field):
     def dimensions(self,L):
         # Maximal signed dimension E at most L.
         c,T,B,C = self.c,self.T,self.B,self.C
+        # C_i and B_i*C_i increase on each parity separately.
+        # Consecutive indices can decrease at discriminants 5 and 12.
         for e in range(len(T)):
             x=C[e]*B[e]
             if x>2*L:
-                break
+                continue
             for k in range(self.Hn[e],2*L//x+1,self.Hn[e]):
                 if self.big(e,k,L) or 4*C[e]>k:
                     continue
                 for n in range(max(3,e+1),len(T)):
                     if 2*C[n]>k:
-                        break
+                        continue
                     for q in divs(k):
                         if 2*q*C[n]>k:
                             break
@@ -150,14 +152,15 @@ class Small(Field):
         # t>1/tt, s<=sn/100, clearing multiplier <=lim.
         # In this application R|L, where N/R = t+w_J in lowest terms.
         c,T,B,C=self.c,self.T,self.B,self.C
-        assert C[-2]>4*lim**3*(2*tt)**8
+        assert min(C[-2:])>4*lim**3*(2*tt)**8
         for e in range(len(T)-1):
             ce,be=C[e],B[e]
             X=tt*sn*ce
             for n in range(max(3,e+1),len(T)):
                 cn=C[n]
+                # C[n+1] can be smaller than C[n].
                 if 100*cn>=X:
-                    break
+                    continue
                 b=B[n]
                 step=b//gcd(b,be)
                 for q in range(step,(X-1)//(100*cn)+1,step):

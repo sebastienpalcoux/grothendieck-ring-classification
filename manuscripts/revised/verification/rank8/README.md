@@ -1,16 +1,34 @@
 # Rank eight · Verification files
 
-The [revised manuscript](../../rank8.pdf) gives 131 realized rings, including all 114 nonsimple rings. The remaining issue is exhaustiveness for simple commutative rings of even norm in degrees four and eight. No rank-eight census is required for the proofs.
+Sébastien Palcoux and Kai Wang
 
-Download the [reproduction archive](../rank8-reproduction.zip) and extract it into an empty directory, or use this directory directly. Run the commands below from the directory containing this file. The fragments [models.tex](models.tex) and [pending.tex](pending.tex) supply Tables 1 and 2. The [catalogue](rank8-rings.json) gives all 131 multiplication tensors in Table 1 order. The [standalone TeX source](../../rank8.tex) incorporates both tables.
+**Review in progress.** The mathematical audit and the full computational replay are unfinished. This GitHub revision follows [Hexagon v2](https://hexagonmath.org/2612.04377v2).
+
+The [manuscript](../../rank8.pdf) gives a proposed classification of 133 Grothendieck rings of complex fusion categories of rank eight up to based isomorphism. The list contains 98 commutative and 35 noncommutative rings. There are 115 nonsimple rings and 18 simple rings. The proof uses no rank-eight census. Complete human verification is pending.
+
+Download and extract the [reproduction archive](../rank8-reproduction.zip) or use this directory directly. Run the commands below from the directory containing this file. The [calculation index](checks/index.md) links each of the 582 calculations to the corresponding part of the [transcript](checks/expected.txt).
+
+The [catalogue](rank8-rings.json) gives all 133 multiplication tensors in the order of Table 1. The [models](models.tex) and the [thirteen octic fields](pending.tex) supply Tables 1 and 2. The filename of the second table is retained for continuity. Every field in that table now has an exclusion proof. The [standalone TeX source](../../rank8.tex) incorporates both tables.
 
 ## Replaying the exact checks
 
-Use Python 3.10 or later with its standard library. Nos. 94, 125, 128 and 131 also use a C++17 compiler with signed 128-bit integers (__int128), invoked as c++ or selected via CXX. For Nos. 125 and 128 the compiler should support either long double with at least 64 bits of significand or __float128. The graph constructions at multiplicities 4, 10, 16 and 27, the checks at ranks 20, 26 and 36 and the quartic Thue equations and the primality checks on Fibonacci and Lucas divisors also use PARI/GP (tested with 2.17.3) with gp on PATH. No internet access or external database is needed for the replay.
+Use Python 3.10 or later with its standard library. Use a C++17 compiler with signed 128-bit integers (`__int128`), invoked as `c++` or selected via `CXX`. It is needed at conductors 40, 48, 60, 80, 105, 120 and 165, for Nos. 94, 126, 130 and 133, and in [checks/quarticgeneratorunits.py](checks/quarticgeneratorunits.py), [checks/quarticsignedunits.py](checks/quarticsignedunits.py) and [checks/quarticinvolutionheight.py](checks/quarticinvolutionheight.py). The last two require GMP with C++ headers and libraries (`gmpxx`, `gmp`). For Nos. 126 and 130 the compiler should support either long double with at least 64 bits of significand or __float128. The Haagerup–Izumi matrix for No. 77, the graph constructions at multiplicities 4, 10, 16, 17 and 27, the checks at ranks 20, 26 and 36 and the quartic Thue equations and the primality checks on Fibonacci and Lucas divisors also use PARI/GP (tested with 2.17.3) with gp on PATH. No internet access or external database is needed for the replay.
 
     python3 -B checks/run.py
 
-The checks halt on a failed equality or inequality. The driver disallows disabled assertions, compares the transcript to [checks/expected.txt](checks/expected.txt) and reports success only if they agree. The expected transcript is used for comparison at the end. It supplies no mathematical inputs. Individual calculation files can also be run directly with Python. Section “Exact calculations supplied with the manuscript” explains how to audit the checks and where each enters the proofs.
+The full calculation can take many hours and use several gigabytes of memory. It keeps intermediate results in memory or in temporary files shared between related calculations. To free the memory used by completed groups before starting the next one, run
+
+    python3 -B checks/replay.py --batch all
+
+This checks the same 582 calculations in 26 successive processes. The last three groups bring together interleaved arguments that share intermediate results. Add `--list` to see the group numbers without running any checks. Replace `all` by a group number to repeat just that group. Each group compares its output with the corresponding transcript lines after the calculations finish.
+
+The checks halt on a failed equality or inequality. The common header [checks/verification.hpp](checks/verification.hpp) rejects C++ builds with disabled assertions and enables container bounds checks with libstdc++. The driver disallows disabled assertions, compares the transcript to [checks/expected.txt](checks/expected.txt) and reports success only if they agree. The expected transcript is used for comparison at the end. It supplies no mathematical inputs. The [index of the 582 calculations](checks/index.md) links each program to the exact lines it produces in the full transcript.
+
+To check just the catalogue and the discriminant-eight trace test, run
+
+    python3 -B checks/replay.py inventory pueight
+
+The [selective driver](checks/replay.py) accepts any of the names in the index. Run `python3 -B checks/replay.py --list` to print them with their transcript lines. Shared preliminary calculations can be substantial even when only one item is selected. The selective driver reports which entries it compares. Section “Exact calculations supplied with the manuscript” explains how to audit the checks and where each enters the proofs.
 
 * [checks/exact.py](checks/exact.py) implements the triangular polynomial quotients.
 * [checks/seven.py](checks/seven.py) verifies Izumi's equations for C7+7 and C7+14 over the full sets of indices.
@@ -74,7 +92,7 @@ The checks halt on a failed equality or inequality. The driver disallows disable
 * [checks/fibdual.py](checks/fibdual.py) excludes a supplementary nonreal pair over Fibonacci in degree four by interval bounds and an exact norm calculation.
 * [checks/fibequal.py](checks/fibequal.py) excludes repeated residual signed lengths in the even-norm quartic Fibonacci case.
 * [checks/fibstatic.py](checks/fibstatic.py) bounds two fixed unequal lengths over Fibonacci by integer intervals and completes the enumeration using relative norms.
-* [checks/inventory.py](checks/inventory.py) reconstructs the 131 multiplication tables with [checks/model_rules.py](checks/model_rules.py) and verifies the two introductory tables, including exact dimensions from [checks/table_dimensions.py](checks/table_dimensions.py).
+* [checks/inventory.py](checks/inventory.py) reconstructs the 133 multiplication tables with [checks/model_rules.py](checks/model_rules.py) and verifies the two introductory tables, including exact dimensions from [checks/table_dimensions.py](checks/table_dimensions.py). For No. 77 it calls [checks/inventory.gp](checks/inventory.gp) to verify the Hermitian matrix, the boundary equation and all Haagerup–Izumi identities at order seven.
 * [checks/fibmoving.py](checks/fibmoving.py) rules out the positive-conjugate case with two moving pairs over Fibonacci using two simultaneous Fourier estimates and integral Gram matrices.
 * [checks/fibcross.py](checks/fibcross.py) verifies the linear combinations in [checks/fibcross.json](checks/fibcross.json) for the two signed quotients at opposite places.
 * [checks/fibheight.py](checks/fibheight.py) bounds the smaller dimension ratio by testing the residual Gram matrices.
@@ -107,7 +125,7 @@ The checks halt on a failed equality or inequality. The driver disallows disable
 * [checks/cubichigh.py](checks/cubichigh.py) checks the large cubic conductors with five rational supplementary codegrees.
 * [checks/cubicsmall.py](checks/cubicsmall.py) bounds the cubic height and reconstructs two simple candidate rings by a ternary trace form.
 * [checks/cubicsigns.py](checks/cubicsigns.py) checks signed multiplication and second indicators on both cubic tables.
-* [checks/cubiccenter.py](checks/cubiccenter.py) recovers dimensions, twists and forgotten images for the positive center of No. 130.
+* [checks/cubiccenter.py](checks/cubiccenter.py) recovers dimensions, twists and forgotten images for the positive center of No. 132.
 * [checks/cubicdata.py](checks/cubicdata.py) determines the modular matrix and verifies its identities and Verlinde coefficients in the seventh cyclotomic field.
 * [checks/cubictails.py](checks/cubictails.py) bounds two cubic orbits using the second indicator and local logarithms.
 * [checks/cubicdouble.py](checks/cubicdouble.py) enumerates and tests the five remaining positive double cubic spectra.
@@ -135,9 +153,9 @@ The checks halt on a failed equality or inequality. The driver disallows disable
 * [checks/qmodules.py](checks/qmodules.py) computes the possible actions on four pairs for A2 and A3.
 * [checks/rotdata.py](checks/rotdata.py) recovers the common rank-36 modular data with rotdata.gp and checks both restriction matrices.
 * [checks/sphgold.py](checks/sphgold.py) checks the two ranges of intrinsic dimension in the spherical descent theorem for simple commutative quadratic rings.
-* [checks/pueight.py](checks/pueight.py) checks the three moving pairs at discriminant eight, including the dimension plane and cube obstruction.
+* [checks/pueight.py](checks/pueight.py) checks the three moving pairs at discriminant eight, including the dimension plane, the relative trace from the real quartic field and the cube obstruction.
 * [checks/pularge.py](checks/pularge.py) checks the explicit bound on two rational codegrees over the golden field.
-* [checks/pumoving.py](checks/pumoving.py) bounds both supplementary pairs over the golden field when exactly two codegrees are rational.
+* [checks/pumoving.py](checks/pumoving.py) bounds both supplementary pairs over the golden field when exactly two codegrees are rational. Its five_cutoff function tests the unit coefficient on the 95 tuples of Lemma 192.2.
 * [checks/pufinal.py](checks/pufinal.py) excludes three moving pairs over the golden field in the spherical problem.
 * [checks/puseparated.py](checks/puseparated.py) excludes separated Perron residues at two fours, using the general quadratic dimension lists from [checks/puquadratic.py](checks/puquadratic.py).
 * [checks/pucommon.py](checks/pucommon.py) excludes two formal codegrees four with coincident Perron residues in the simple spherical quadratic problem.
@@ -146,13 +164,13 @@ The checks halt on a failed equality or inequality. The driver disallows disable
 * [checks/pumidmove.py](checks/pumidmove.py) bounds the supplementary pair and tests the remaining spectra with four static lengths at discriminants 13 through 37.
 * [checks/pumidsymbol.py](checks/pumidsymbol.py) bounds the last two lengths at discriminants 13 through 37. Its final step uses [checks/pumidproduct.py](checks/pumidproduct.py) for the common divisors of the dimensions.
 * [checks/pumidfinite.py](checks/pumidfinite.py) handles the bounded lengths with [checks/pumidrows.py](checks/pumidrows.py). The four tables over the field of discriminant thirteen are reconstructed by [checks/thirteenrows.py](checks/thirteenrows.py).
-* [checks/thirteendata.py](checks/thirteendata.py) checks the two modular data of rank 26 and the restrictions for Q2 and Q4.
-* [checks/q4.py](checks/q4.py) checks the index 4+sqrt(13) construction by exact path bases on the sixteen positions. It computes the block at a primitive third root with [checks/q4tube.gp](checks/q4tube.gp). It then runs [checks/q2.gp](checks/q2.gp) on the opposite sector, verifies the coproduct and the commutator, and checks the bimodule restrictions.
+* [checks/thirteendata.py](checks/thirteendata.py) checks the two modular data of rank 26, the restrictions for Q2 and Q4, and that for Q17 in the realized common center.
+* [checks/q4.py](checks/q4.py) checks the index 4+sqrt(13) construction by exact path bases on the sixteen positions. It computes the block at a primitive third root with [checks/q4tube.gp](checks/q4tube.gp). It then runs [checks/q2.gp](checks/q2.gp) on the opposite sector, verifies the coproduct and the commutator, then runs [checks/q17.gp](checks/q17.gp) to solve the second coalgebra problem by exact linear systems on the symmetric square and on the minors. The first multiplication matrix has four distinct eigenvalues. It checks both bimodule Gram matrices and the free module calculation for Q17. Use `python3 -B checks/q4.py --alternatives` for the two other choices of reduction and the reversed order of the arrows. These additional comparisons are optional.
 * [checks/pudozen.py](checks/pudozen.py) tests the four rational codegrees and corresponding character frames at discriminant twelve.
 * [checks/pudozenstatic.py](checks/pudozenstatic.py) bounds the last lengths at discriminant twelve and tests the six rational codegrees through the character tables.
 * [checks/pusilverstatic.py](checks/pusilverstatic.py) tests the six rational codegrees at discriminant eight with the two exterior labels and the product bound.
 * [checks/pusilverlong.py](checks/pusilverlong.py) bounds the fourth static length at discriminant eight by two column tests and a product argument.
-* [checks/pusilverbound.py](checks/pusilverbound.py) bounds the second irrational pair at discriminant eight using the local Weyl coefficient at two.
+* [checks/pusilverbound.py](checks/pusilverbound.py) bounds the second irrational pair at discriminant eight using the local Weyl coefficient at two. The equality test separates the indicator evaluations at repeated lengths.
 * [checks/pusilverend.py](checks/pusilverend.py) recovers the five character tables at discriminant eight and tests the second indicators.
 * [checks/silverpair.py](checks/silverpair.py) checks both even categories at index 4+sqrt(2) with silverpair.gp, using two primes for basis selection.
 * [checks/silverthird.py](checks/silverthird.py) checks two coalgebras in the second category using silverthird.gp and finds the possible module and bimodule dimensions.
@@ -224,7 +242,7 @@ The checks halt on a failed equality or inequality. The driver disallows disable
 * [checks/quarticdyadic.py](checks/quarticdyadic.py) uses a local column at two to bound the larger quadratic codegree when a rational character has dyadic valuation one.
 * [checks/quarticsix.py](checks/quarticsix.py) checks the scalar bounds and remaining lengths after the two local columns at six.
 * [checks/quarticrat.py](checks/quarticrat.py) tests the four rational supplementary rows up to the two triples beginning with two eights in Theorem 294.1.
-* [checks/quarticeightnine.py](checks/quarticeightnine.py) tests two eights and a nine using the positive form on a sum of two labels and a third label.
+* [checks/quarticeightnine.py](checks/quarticeightnine.py) tests two eights and a nine using the sum of the two eights, the local Weyl element and both parts of the third rotation.
 * [checks/quarticthreeeight.py](checks/quarticthreeeight.py) checks the three-eights argument with a longer row, including the minimum one-norm for each remaining array.
 * [checks/quarticequal.py](checks/quarticequal.py) checks the primitive dyadic trace forms and the possible Fourier modes for four eights.
 * [checks/quarticlong.py](checks/quarticlong.py) checks the estimates for orbits of three and four characters with rational codegrees.
@@ -233,30 +251,376 @@ The checks halt on a failed equality or inequality. The driver disallows disable
 * [checks/quarticrationalend.py](checks/quarticrationalend.py) excludes the last rational supplementary lengths by a trace test, three convex hulls, the indicator signs and the two orbit matrices.
 * [checks/quarticlarger.py](checks/quarticlarger.py) bounds a quadratic pair next to a four using two rotations and a projection off induction.
 * [checks/quarticbigpole.py](checks/quarticbigpole.py) bounds the last rational codegree in the presence of a four by an interval test and local partners.
-* [checks/quarticfourbound.py](checks/quarticfourbound.py) reduces the bounded case of a supplementary four and a genuine quadratic pair to eighteen sets of lengths.
+* [checks/quarticfourbound.py](checks/quarticfourbound.py) reduces the bounded case of a supplementary four and a genuine quadratic pair to seventeen sets of lengths.
 * [checks/quarticfifteen.py](checks/quarticfifteen.py) checks the three rational bounds on the simultaneous spectral estimates at conductor fifteen.
+* [checks/quarticfifteencomplex.py](checks/quarticfifteencomplex.py) checks the complex third rotation, separation and thirteen rational inequalities at conductor fifteen.
 * [checks/quarticfortybound.py](checks/quarticfortybound.py) checks the joint spectrum bounds at conductor forty and the estimate on the product of the other three reciprocals.
 * [checks/a1.py](checks/a1.py) builds [checks/a1.cc](checks/a1.cc) and tests the quaternion associator from [checks/a1.txt](checks/a1.txt) by integer arithmetic.
 * [checks/quartictwogenuine.py](checks/quartictwogenuine.py) bounds both genuine quadratic pairs, using two difference projections on the same spectral type.
 * [checks/quarticeightsixteen.py](checks/quarticeightsixteen.py) checks the dyadic Fourier entries against seven inequalities at conductor sixteen.
 * [checks/quarticotherorbit.py](checks/quarticotherorbit.py) treats the supplementary orbit of size four with repeated quadratic lengths.
-* [checks/a2.py](checks/a2.py) generates and checks the graph intertwiners for No. 125 from a2.cc and a2.txt.
-* [checks/a3.py](checks/a3.py) checks the algebra, both cup rotations and the convolution estimate using a3.cc and a3.txt in addition to the inputs for No. 125.
+* [checks/a2.py](checks/a2.py) generates and checks the graph intertwiners for No. 126 from a2.cc and a2.txt.
+* [checks/a3.py](checks/a3.py) checks the algebra, both cup rotations and the convolution estimate using a3.cc and a3.txt in addition to the inputs for No. 126.
 * [checks/quarticsigned.py](checks/quarticsigned.py) excludes a signed matrix block by testing the symmetric functions of four simultaneous induction classes.
 * [checks/quarticonegenuine.py](checks/quarticonegenuine.py) bounds both rational formal codegrees when the other two are quadratic conjugates.
 * [checks/quarticboth.py](checks/quarticboth.py) excludes two orbits of unequal quadratic lengths by local tests and rotational estimates.
 * [checks/quarticsignedgrid.py](checks/quarticsignedgrid.py) bounds the mass for a signed complement with rational lengths or rational evaluations.
-* [checks/a4.py](checks/a4.py) certifies No. 131 using [checks/a4.cc](checks/a4.cc) and the integer table [checks/a4.txt](checks/a4.txt) for the near-group category on seven invertibles at level 42.
+* [checks/a4.py](checks/a4.py) certifies No. 133 using [checks/a4.cc](checks/a4.cc) and the integer table [checks/a4.txt](checks/a4.txt) for the near-group category on seven invertibles at level 42.
+* [checks/quarticlargesingle.py](checks/quarticlargesingle.py) checks the large quadratic pair beside two rational lengths, including the last joint spectral estimates.
+* [checks/quarticsmallend.py](checks/quarticsmallend.py) finishes the spherical quartic case by computing the three rotation columns and checking the bounds from four short rows and joint spectral estimates. It uses twice the real part of the third trace.
+* [checks/oct85.py](checks/oct85.py) tests the local Weyl compression at two and its joint bounds at conductor 85.
+* [checks/quarticsignedlength.py](checks/quarticsignedlength.py) bounds the rational signed lengths at an involution.
+* [checks/quarticsignedratio.py](checks/quarticsignedratio.py) tests quadratic ratios by the two quadratic unit recurrences.
+* [checks/quarticsignedcycle.py](checks/quarticsignedcycle.py) tests the scalar ranges, supplementary lengths and indicators at a generator of the cyclic group.
+* [checks/quarticsignedsame.py](checks/quarticsignedsame.py) tests equal signed pairs using the local and projected rotation conditions.
+* [checks/quartictracedual.py](checks/quartictracedual.py) enumerates primitive quartic rays and the trace dual for the difference of the dimension reciprocals.
+* [checks/oct140base.py](checks/oct140base.py) and [checks/oct140sign.py](checks/oct140sign.py) restrict the square classes at conductor 140 and bound the valuation at two.
+* [checks/oct48.py](checks/oct48.py) invokes [checks/oct48.cc](checks/oct48.cc) and reads the rational multipliers in [checks/oct48.txt](checks/oct48.txt) for the exclusion at conductor 48.
+* [checks/quarticsignednorm.py](checks/quarticsignednorm.py) bounds the ordinary supplementary quartic orbit and the smaller conjugates of the Perron dimension.
+* [checks/quarticsignedheight.py](checks/quarticsignedheight.py) tests large Perron dimensions by valuations of differences of induction units.
+* [checks/quarticsignedrange.py](checks/quarticsignedrange.py) uses the trace divisibilities for smaller Perron dimensions.
+* [checks/quarticmovingratio.py](checks/quarticmovingratio.py) uses the joint twist-one projection at a moving quadratic pair and tests the two trace lists.
+* [checks/quarticsignedescape.py](checks/quarticsignedescape.py) bounds the irrational signed supplement using joint projections and a subdivision into rational intervals.
+* [checks/oct60base.py](checks/oct60base.py) checks the two local primes and the dyadic orders at conductor 60 with oct60base.cc and oct60base.txt.
+* [checks/quarticsignedrows.py](checks/quarticsignedrows.py) bounds the rational signed lengths and the fields at a small involution without assuming the two reciprocals equal.
+* [checks/quarticsignedunits.py](checks/quarticsignedunits.py) tests the quadratic and relative units in the remaining 45 cases. The helper quarticsignedunits.cc uses GMP for the products and remainders.
+* [checks/oct60low.py](checks/oct60low.py) checks the three dyadic layers of oct60low.cc and the two energy estimates of oct60low.txt at conductor 60.
+* [checks/quarticsignedgenerator.py](checks/quarticsignedgenerator.py) excludes a small pair at a cyclic generator when the complementary signed lengths are rational.
+* [checks/quarticsignedequalnorm.py](checks/quarticsignedequalnorm.py) verifies the integer separating inequalities stored in quarticsignedequalnorm.json. To search again, the optional quarticsignedequalnorm_find.py uses SciPy and NumPy.
+* [checks/oct60half.py](checks/oct60half.py) checks the fourth rotation at conductor 60 with oct60half.cc and the rational weights of oct60half.txt.
+* [checks/quarticsignedfinite.py](checks/quarticsignedfinite.py) bounds the quartic intrinsic dimension, enumerates its primitive rays and solves the signed reciprocal equation for rational complementary codegrees.
+* [checks/quarticsignedfinish.py](checks/quarticsignedfinish.py) completes the two lists by exact matrix tests, dimension quotients, products and residues.
+* [checks/quarticsignedjoint.py](checks/quarticsignedjoint.py) pairs the rays in the two quartic projections when the ordinary mass is at least the signed mass. The 58 bounds in quarticsignedjoint.json have exact linear certificates.
+* [checks/oct60polar.py](checks/oct60polar.py) checks two local Verlinde coefficients at conductor 60 on the 18 possible orbits of mixed rows.
+* [checks/quarticsignedspread.py](checks/quarticsignedspread.py) verifies the 264 certificates of quarticsignedspread.json for large complementary codegrees when the ordinary mass is smaller.
+* [checks/quarticsignedmixed.py](checks/quarticsignedmixed.py) tests dimension quotients for the quadratic and rational supplementary lengths. The field and list calculations in quarticsignedmixedfields.py and quarticsignedmixedlists.py are run as part of this check.
+* [checks/oct80.py](checks/oct80.py) runs the C++17 calculation in [checks/oct80.cc](checks/oct80.cc) for the octic field of conductor 80.
+* [checks/quarticsignedbalance.py](checks/quarticsignedbalance.py) checks the 1109 linear certificates in quarticsignedbalance.json for the case of equal norms and the three smaller complementary lengths.
+* [checks/quarticsignedpaired.py](checks/quarticsignedpaired.py) pairs the two projections using the 70 additional bounds in quarticsignedpaired.json when the signed mass is larger.
+* [checks/quarticplus.py](checks/quarticplus.py) uses quarticplusfields.py and quarticpluslists.py for the two final moments at rational and quadratic lengths when the ordinary sum is at least the signed sum.
+* [checks/quarticlowerdegree.py](checks/quarticlowerdegree.py) checks the lower degree dimension rays, the seven lists and the bounds for a large quadratic length.
+* [checks/quarticsignedbounded.py](checks/quarticsignedbounded.py) pairs two quartic orbits of signed characters and tests the strict Perron inequalities on the dimension quotient.
+* [checks/oct60axis.py](checks/oct60axis.py) verifies the inequalities from oct60axis.txt for five further spectra at conductor 60.
+* [checks/oct60three.py](checks/oct60three.py) checks multiplicity three and the row sums of the two rotation congruences at conductor 60.
+* [checks/quarticsignedupper.py](checks/quarticsignedupper.py) generates the signed supplementary list first to force a second large conjugate.
+* [checks/quarticboundedunits.py](checks/quarticboundedunits.py) runs the group and unit calculations for quadratic intrinsic dimension using quarticbounded.py and quarticboundedbeta.py.
+* [checks/quarticfar.py](checks/quarticfar.py) uses the same indicator coordinates with intervals to exclude a large rational singleton.
+* [checks/oct60gram.py](checks/oct60gram.py) uses oct60gram.cc and oct60gram.txt to test the Gram matrices and the local residues at conductor 60.
+* [checks/oct105165.py](checks/oct105165.py) runs oct105165.cc and verifies the linear and quadratic bounds for the octic fields of conductors 105 and 165.
+* [checks/quarticordinarylarge.py](checks/quarticordinarylarge.py) verifies the certificates in quarticordinarylarge.json for the ordinary supplementary lengths when both signed orbits have a large entry.
+* [checks/quarticfarpair.py](checks/quarticfarpair.py) verifies the interval calculation on the two shorter positions beside a long quadratic pair.
+* [checks/quarticfarplaces.py](checks/quarticfarplaces.py) checks the three ordered pairs of conductors involving twelve outside (5,12).
+* [checks/quartictransitive.py](checks/quartictransitive.py) checks 95 of 98 initial height bounds for the transitive signed supplement by direct Fourier estimates. For the remaining bounds and the finite calculation it uses quartictransitivecuts.py and 502 exact certificates in quartictransitive.json. The optional search program quartictransitive_find.py uses NumPy and SciPy. Run it on a copy if regenerating the certificate file.
+* [checks/octpair120.py](checks/octpair120.py) runs octpair120.cc on the two degree-eight fields of conductor 120 containing the cyclic quartic of conductor 15. It uses octpair120.txt for the final rational bounds.
+* [checks/quarticlong60.py](checks/quarticlong60.py) excludes the conductor pair (5,12) using quarticlongcuts.py and 151 exact certificates in quarticlong60.json. The optional quarticlong_find.py uses SciPy and NumPy to regenerate certificates. Run it on a copy.
+* [checks/quarticgeneratorlarge.py](checks/quarticgeneratorlarge.py) checks the signed quadratic pair at a cyclic generator of the quartic field.
+* [checks/quarticlong85.py](checks/quarticlong85.py) excludes (8,5) with 223 certificates in quarticlong85.json. In both this test and the moving case below, the isolated nine can occur beside an ordinary eight. Use quarticlong_find.py for optional regeneration.
+* [checks/quarticinvolutionfixed.py](checks/quarticinvolutionfixed.py) tests the involution fixing every signed supplementary length when the intrinsic dimension has degree four.
+* [checks/quarticinvolutionfar.py](checks/quarticinvolutionfar.py) checks the long supplementary lengths and the conductor intervals at a moving involution.
+* [checks/quarticinvolutionfarther.py](checks/quarticinvolutionfarther.py) tests the 374 exact certificates in quarticinvolutionfarther.json at those two conductor pairs. Use quarticinvolutionfarther_find.py for optional regeneration.
+* [checks/quarticgeneratorunits.py](checks/quarticgeneratorunits.py) uses quarticgeneratormatrix.py and quarticgeneratorunits.cc for the last cyclic quartic test. It needs a C++17 compiler.
+* [checks/quarticlongresidue.py](checks/quarticlongresidue.py) checks the common dyadic residue for the long pair at eight with either degree of the intrinsic dimension.
+* [checks/quarticinvolutionheight.py](checks/quarticinvolutionheight.py) uses quarticinvolutionheight.cc and GMP to bound the three unit traces in six orientations.
+* [checks/quarticinvolutionratios.py](checks/quarticinvolutionratios.py) generates the short signed tables in quarticinvolutionlists.py and checks the unit equations when an involution moves a pair.
+* [checks/quarticlongordinary.py](checks/quarticlongordinary.py) checks the remaining ordinary orbits with supporting inequalities in quarticlongordinary.json.
+* [checks/octmultibase.py](checks/octmultibase.py) builds octmultibase.cc in a temporary directory and verifies the dyadic bound for the multiquadratic field of conductor 120.
+* [checks/quarticlongfour.py](checks/quarticlongfour.py) proves the bound beside an ordinary four using quarticlongfour.json.
+* [checks/quarticlongtwo.py](checks/quarticlongtwo.py) checks the two ordinary rational lengths beside a quadratic pair using quarticlongtwo.json.
+* [checks/quarticlonggrid.py](checks/quarticlonggrid.py) excludes the signed eight and sixteen without an ordinary four using quarticlonggrid.json.
+* [checks/quarticlongcross.py](checks/quarticlongcross.py) checks the ordinary plus and minus columns at four and eight with quarticlongcross.json.
+* [checks/octmultiunits.py](checks/octmultiunits.py) verifies the global square classes and the upper precision bound. It compiles [checks/octmultiunits.cc](checks/octmultiunits.cc) using [checks/octmultibase.cc](checks/octmultibase.cc).
+* [checks/quarticlongrational.py](checks/quarticlongrational.py) checks the rational supplementary lengths against quarticlongrational.json.
+* [checks/quarticlongsixteen.py](checks/quarticlongsixteen.py) checks the two ordinary sixteens case at position 10 with quarticlongsixteen.json.
+* [checks/quarticlongtriple.py](checks/quarticlongtriple.py) checks the three ordinary eights using quarticlongtriple.json.
+* [checks/octmultinext.py](checks/octmultinext.py) runs octmultinext.cc with octmultinext.txt to exclude the next dyadic level in the multiquadratic case.
+* [checks/octmultianti.py](checks/octmultianti.py) runs octmultianti.cc to combine dyadic and odd-prime unit residues in conductor 120.
+* [checks/octmultiseven.py](checks/octmultiseven.py) runs octmultiseven.cc to check residues of center dimensions in the multiquadratic field of conductor 120.
+* [checks/oct140real.py](checks/oct140real.py) tests the real subfield, unit ratios and dyadic Weyl entries at conductor 140.
+* [checks/octmultisix.py](checks/octmultisix.py) runs octmultisix.cc to check the Verlinde moments and induction parity at dyadic valuation eight for the multiquadratic field of conductor 120.
+* [checks/oct60gain.py](checks/oct60gain.py) checks the signed orbit and quartic norm tests at three using oct60gain.cc and oct60base.cc.
+* [checks/oct140seven.py](checks/oct140seven.py) checks the trace lattices and the real signs for the exclusion of conductor 140.
+* [checks/octforty.py](checks/octforty.py) runs the unit, order and center moment calculations at conductor 40 in octforty.cc with octforty.hpp.
+* [checks/oct60pack.py](checks/oct60pack.py) excludes two orders of conductor sixty by the integral supports of the mode at five.
+* [checks/octmultisecond.py](checks/octmultisecond.py) checks the upper list of forty orders at conductor 120 and dyadic valuation 15/2.
+* [checks/oct40lower.py](checks/oct40lower.py) checks the dyadic orders, the rotations, and the exact bounds leaving forty-eight choices at conductor forty.
+* [checks/oct40local.py](checks/oct40local.py) tests the cubic moments on the geometric vacuum block at two, at conductor forty.
+* [checks/oct40angles.py](checks/oct40angles.py) checks the short list of directions for the primitive dyadic phases at forty.
+* [checks/oct40two.py](checks/oct40two.py) verifies the direction bounds for simultaneous dyadic phases of order eight and sixteen at forty.
+* [checks/oct40frames.py](checks/oct40frames.py) checks the common supports of the two local matrices on the twist-one positions at forty.
+* [checks/oct40joint.py](checks/oct40joint.py) determines the sign restrictions on the remaining short orbits at forty.
+* [checks/oct60cross.py](checks/oct60cross.py) tests the regular orbit on the two other orders H(a,b) at conductor sixty.
+* [checks/oct60moments.py](checks/oct60moments.py) excludes class 1791 at valuation six using separating polynomials on eight orders.
+* [checks/oct60fixed.py](checks/oct60fixed.py) excludes the fixed mode at fifteen and eight further orders at valuation five in square class 1791.
+* [checks/oct60pairs.py](checks/oct60pairs.py) excludes fifteen of the sixteen orders for square classes 1201 and 1224 at conductor sixty.
+* [checks/oct60sixend.py](checks/oct60sixend.py) finishes valuation six at conductor sixty by signed orbits and two trace lattices.
+* [checks/oct60seven.py](checks/oct60seven.py) reduces the 73 dyadic orders for class 1670 to seven. It shares [checks/oct60scan.hpp](checks/oct60scan.hpp) with the calculation for classes 1201 and 1224.
+* [checks/octmultiunittrace.py](checks/octmultiunittrace.py) tests the trace equation in seven quadratic units and the remaining moments at conductor 120 and valuation 15/2.
+* [checks/oct60root.py](checks/oct60root.py) checks the obstruction from a global square root of five for class 1791 at conductor 60.
+* [checks/oct60nonzero.py](checks/oct60nonzero.py) tests the two possible missing Fourier modes in class 1670 by a simultaneous trace calculation.
+* [checks/octmultitop.py](checks/octmultitop.py) bounds the dyadic twist order by sixteen on the nine remaining orders at conductor 120 and valuation 15/2.
+* [checks/octmultispectral.py](checks/octmultispectral.py) reduces the valuation 15/2 case at conductor 120 to five orders with seven equal signs and dyadic twist order sixteen.
+* [checks/oct60angle.py](checks/oct60angle.py) verifies examples of the two weighted rotation tests on paired vectors in class 1791.
+* [checks/oct60regular.py](checks/oct60regular.py) checks the norm and parity test on four pure rows, with the 512 projective residues.
+* [checks/oct60wide.py](checks/oct60wide.py) uses the joint vacuum, a signed transfer and both paired tests to retain at most 48 orders in class 1791.
+* [checks/oct60res.py](checks/oct60res.py) uses monomials, weighted rotations and exact phase costs in class 1670, leaving only order 59.
+* [checks/octmultifour.py](checks/octmultifour.py) excludes valuation 11/2 at conductor 120 by joint Gram matrices, orbit sums and unit equations.
+* [checks/octmultifivecase.py](checks/octmultifivecase.py) forces positive mass at eight at valuation six and conductor 120.
+* [checks/octmultislope.py](checks/octmultislope.py) tests two radical coefficients of a regular orbit at precision 64.
+* [checks/octmultishift.py](checks/octmultishift.py) uses a quadratic unit shift and the trace at 128 for the exceptional orbit.
+* [checks/oct60quint.py](checks/oct60quint.py) excludes class 1670 at conductor 60 by exact phase costs and monomials up to degree five.
+* [checks/oct60span.py](checks/oct60span.py) applies the character and rotation congruences in class 1791.
+* [checks/octmultipair.py](checks/octmultipair.py) tests paired supports at precision 64 against a symmetric integral matrix.
+* [checks/oct60energy.py](checks/oct60energy.py) tests second and third indicators at conductor 60. All seven signs agree.
+* [checks/oct60top.py](checks/oct60top.py) determines the exact dyadic level at conductor 60.
+* [checks/oct60separate.py](checks/oct60separate.py) uses the bounds on the mode of conductor five at dyadic level eight.
+* [checks/oct60eighth.py](checks/oct60eighth.py) checks the directions on primitive eighth roots for pure support at conductor twenty.
+* [checks/octmultifiveplus.py](checks/octmultifiveplus.py) excludes single active modes at valuation six by the joint replay with [checks/octmultifivecase.py](checks/octmultifivecase.py).
+* [checks/oct60direction.py](checks/oct60direction.py) uses a second direction for the same conductor-twenty modes.
+* [checks/octmulticross.py](checks/octmulticross.py) checks the odd matrix element at three at valuation 15/2.
+* [checks/octmultisignpair.py](checks/octmultisignpair.py) tests the two real sign characters and the possible induction blocks at three and five.
+* [checks/oct60contact.py](checks/oct60contact.py) tests the support of the fourth rotation against the geometric blocks at three.
+* [checks/oct60miss.py](checks/oct60miss.py) uses the joint bound for the mode of conductor twelve.
+* [checks/oct60twosupport.py](checks/oct60twosupport.py) checks the disjoint supports and their signatures for the complex pair at twenty.
+* [checks/oct60twobound.py](checks/oct60twobound.py) applies the bound from the two real modes to the complex one.
+* [checks/oct60twofive.py](checks/oct60twofive.py) uses the vanishing matrix coefficient at five.
+* [checks/octmultifivepair.py](checks/octmultifivepair.py) couples the two active modes at valuation six by the local order, the angular bounds and the two rotation columns.
+* [checks/oct60realpair.py](checks/oct60realpair.py) uses a common signature on the support of the two real modes.
+* [checks/oct60squaremix.py](checks/oct60squaremix.py) checks the square of the odd inverse on a regular orbit.
+* [checks/octmultifivecontact.py](checks/octmultifivecontact.py) checks which supports can meet induction at three, and tests the primitive phases at sixteen.
+* [checks/octmultiparity.py](checks/octmultiparity.py) uses Frobenius–Schur signs to exclude the pair (2,3) at valuation 15/2.
+* [checks/octmultigamma.py](checks/octmultigamma.py) compares the two support valuations for the pair (2,7).
+* [checks/oct60fiveorbit.py](checks/oct60fiveorbit.py) tests the four entries at twist minus one and the resulting angular bounds.
+* [checks/oct60positive.py](checks/oct60positive.py) excludes seven negative indicators by divisibility at three.
+* [checks/oct60pairedcost.py](checks/oct60pairedcost.py) compares both phases at five and checks the rational thresholds.
+* [checks/octmultirows.py](checks/octmultirows.py) checks the two auxiliary columns of conductor twelve at valuation 15/2.
+* [checks/oct60tilt.py](checks/oct60tilt.py) tests the two angle bounds on the four positions at each twist.
+* [checks/octmultiangles.py](checks/octmultiangles.py) checks 111 dual inequalities for the two orbits at valuation 15/2.
+* [checks/oct60absorb.py](checks/oct60absorb.py) compares the two projections away from the block at three.
+* [checks/oct60quarter.py](checks/oct60quarter.py) compares the two imaginary phases at five and tests the real ones for two more profiles.
+* [checks/octmultigrid.py](checks/octmultigrid.py) excludes mixed signs at valuations 13/2 and 7 for conductor 120.
+* [checks/oct60shared.py](checks/oct60shared.py) separates the last two supports of level eight on the pair at twenty.
+* [checks/octmultipositive.py](checks/octmultipositive.py) tests the induction and vacuum congruences at precision 16 and doubles the off-induction moment lattice at precision 32.
+* [checks/oct60fifthcontact.py](checks/oct60fifthcontact.py) combines the separation at five and the degree-four multiset test.
+* [checks/oct60fourth.py](checks/oct60fourth.py) eliminates the first profile at conductor sixty using the regular orbit of the fourth rotation.
+* [checks/octmultifiveodd.py](checks/octmultifiveodd.py) tests saturation at eight and twenty-four.
+* [checks/octmultifivephase.py](checks/octmultifivephase.py) tests parity and projection on the two active supports.
+* [checks/octmultifiveblocks.py](checks/octmultifiveblocks.py) checks the two exceptional profiles at order sixteen.
+* [checks/octmultihigh.py](checks/octmultihigh.py) bounds the dyadic twist order at valuation thirteen halves.
+* [checks/oct60fourphase.py](checks/oct60fourphase.py) tests simultaneous congruences at four dyadic phases at conductor sixty.
+* [checks/oct60sixnorm.py](checks/oct60sixnorm.py) tests parity at the second rotation and four columns of squared norm six at conductor sixty.
+* [checks/octmulticommon.py](checks/octmulticommon.py) checks the two valuations used to prove a common support for two primitive modes at conductor 120.
+* [checks/oct60secondpair.py](checks/oct60secondpair.py) tests the four labels for the remaining half mass at conductor sixty.
+* [checks/oct60period.py](checks/oct60period.py) checks the period-two row at conductor twelve and the resulting angular bound.
+* [checks/octmultinonzero.py](checks/octmultinonzero.py) proves nonvanishing of four vacuum coefficients at dyadic valuation 13/2 in conductor 120.
+* [checks/octmultithreeone.py](checks/octmultithreeone.py) checks the eight inequalities for a block of four induction labels at three.
+* [checks/oct60twoangles.py](checks/oct60twoangles.py) checks the joint bounds for two further profiles with four positions on each support.
+* [checks/octmultiallcoeff.py](checks/octmultiallcoeff.py) checks the remaining three vacuum coefficients and the resulting biquadratic norm.
+* [checks/oct60dichotomy.py](checks/oct60dichotomy.py) checks the support dichotomy at three and the cost at five.
+* [checks/octmultifiveangular.py](checks/octmultifiveangular.py) checks the angular inequalities at twelve and eight and the possible joint supports.
+* [checks/oct60ynorm.py](checks/oct60ynorm.py) checks the norm and parity restrictions on the second rotation at twelve.
+* [checks/octmultifiveone.py](checks/octmultifiveone.py) verifies the common angular bound at the three modes unramified at five.
+* [checks/octmultiupper.py](checks/octmultiupper.py) verifies the upper bound on the order of the dyadic twist at valuation seven.
+* [checks/octmultinormal.py](checks/octmultinormal.py) verifies the normal basis at valuation seven, including the final norm obstruction.
+* [checks/oct60contactpair.py](checks/oct60contactpair.py) verifies the three pairs of residues in the remaining norm-six test.
+* [checks/oct60fullorbit.py](checks/oct60fullorbit.py) verifies the regular orbit and the integral second rotation at order index 61.
+* [checks/octmultilow.py](checks/octmultilow.py) computes the joint projection and signed lifts at dyadic order sixteen.
+* [checks/octmultiwave.py](checks/octmultiwave.py) tests induction at three on the common support for twenty-four and one hundred and twenty.
+* [checks/octmultilight.py](checks/octmultilight.py) checks the additional energy bounds at dyadic order sixteen.
+* [checks/oct60transitive.py](checks/oct60transitive.py) compares two orthogonal columns restricted to a transitive orbit.
+* [checks/octmultisparse.py](checks/octmultisparse.py) applies the center moment equations to the projected lattices at order sixteen.
+* [checks/octmultifivenorm.py](checks/octmultifivenorm.py) applies the ratio tests to the joint supports at valuation six.
+* [checks/octmultifivetriple.py](checks/octmultifivetriple.py) checks the three columns of the eighth rotation at valuation six.
+* [checks/oct60doublebudget.py](checks/oct60doublebudget.py) checks the last involution at two scales at order index 32.
+* [checks/octmultiedge.py](checks/octmultiedge.py) checks the evenness criterion and the primitive entries at valuation seven.
+* [checks/octmultiwavepeak.py](checks/octmultiwavepeak.py) tests the sharp primitive coefficients for modes 24 and 120.
+* [checks/octmultisection.py](checks/octmultisection.py) checks both families of moment congruences on proper supports at valuation seven.
+* [checks/oct60contactcost.py](checks/oct60contactcost.py) checks the two compressed columns and the costs at order index 59.
+* [checks/octmultifiveseven.py](checks/octmultifiveseven.py) tests four equal masses on the last dyadic level at valuation six.
+* [checks/octmultilift.py](checks/octmultilift.py) restores the signed coefficients at valuation seven and tests three rotations together.
+* [checks/octmultialone.py](checks/octmultialone.py) excludes the single primitive mode of conductor eight at valuation seven.
+* [checks/oct60quantum.py](checks/oct60quantum.py) checks the quantized contact norms at order index 38.
+* [checks/oct60halfstep.py](checks/oct60halfstep.py) tests the half-mass contact at order indices 32 and 38.
+* [checks/octmultiwaverows.py](checks/octmultiwaverows.py) checks the rows of the common support at 24 and 120 and their sign characters.
+* [checks/octmultiwavefull.py](checks/octmultiwavefull.py) tests the last full orbit of eight on the common support at 24 and 120.
+* [checks/octmultiwaveblock.py](checks/octmultiwaveblock.py) tests the geometric block at three and the signs at twenty-four.
+* [checks/octmultifork.py](checks/octmultifork.py) checks the support at eight and its companions at valuation seven.
+* [checks/octmultiregular.py](checks/octmultiregular.py) checks orbit constraints at four further pairs of conductors.
+* [checks/octmultiwaveend.py](checks/octmultiwaveend.py) excludes the pair 24,120 by the two additional columns at 8 and 40.
+* [checks/oct60imaginary.py](checks/oct60imaginary.py) excludes the remaining thirty tuples with zero first mass at five.
+* [checks/octmultitriple.py](checks/octmultitriple.py) bounds the orbit sizes at eight with two other half masses at valuation seven.
+* [checks/octmultiextra.py](checks/octmultiextra.py) checks the remaining case with a primitive mass at sixty at dyadic valuation thirteen halves.
+* [checks/oct60twopure.py](checks/oct60twopure.py) applies the odd Weyl product to the short supports at five.
+* [checks/octmultishortgroups.py](checks/octmultishortgroups.py) restricts short orbits for the three pairs involving conductor eight.
+* [checks/oct60twotype.py](checks/oct60twotype.py) uses the same local character on the two four-entry supports.
+* [checks/oct60jointsecond.py](checks/oct60jointsecond.py) excludes the remaining order of index thirty-two by two simultaneous bounds.
+* [checks/octmultisplit.py](checks/octmultisplit.py) uses a stable input of support four on the second and fourth rotations.
+* [checks/octmultieightgroup.py](checks/octmultieightgroup.py) rules out nonunit dimensions on the common supports of the three pairs involving eight.
+* [checks/oct60project.py](checks/oct60project.py) uses the geometric blocks at three and five to bound the spectral weights.
+* [checks/octmultifiveequal.py](checks/octmultifiveequal.py) checks the common primitive masses at valuation six, for conductors 24 and 120.
+* [checks/octmultifiveend.py](checks/octmultifiveend.py) excludes the final mass profile at valuation six by summing the contact estimates.
+* [checks/octmultimirror.py](checks/octmultimirror.py) restricts two half masses by their common support at valuation seven.
+* [checks/octmultimirrorbound.py](checks/octmultimirrorbound.py) bounds the contribution of a regular orbit at valuation seven.
+* [checks/octmultieightunit.py](checks/octmultieightunit.py) excludes regular orbits of units at the three pairs involving eight.
+* [checks/oct60indicator.py](checks/oct60indicator.py) uses the second indicators of the center to eliminate the remaining tuples on order 18.
+* [checks/octmultiquarter.py](checks/octmultiquarter.py) tests the unequal primitive masses at eight and sixty and checks the remaining real inequality.
+* [checks/octmultidual.py](checks/octmultidual.py) classifies the possible signatures on the smaller groups at valuation seven.
+* [checks/octmulticode.py](checks/octmulticode.py) combines the blocks at three and the angular tests at valuation seven.
+* [checks/octmultiquarters.py](checks/octmultiquarters.py) tests two quarter masses and the necessary contact at three.
+* [checks/octmultieightshort.py](checks/octmultieightshort.py) excludes the pair of conductors eight and forty at valuation thirteen halves.
+* [checks/octmultisymmetric.py](checks/octmultisymmetric.py) checks symmetry and the projected column at twelve for the two remaining common supports at valuation seven.
+* [checks/octmultihalfpair.py](checks/octmultihalfpair.py) uses the two vacuum columns and the contact at three for the half masses at eight and sixty.
+* [checks/octmultihalfentry.py](checks/octmultihalfentry.py) tests the remaining first minimum and contact with induction at three for half masses at eight and sixty.
+* [checks/octmultieightthree.py](checks/octmultieightthree.py) excludes the pair eight and one hundred twenty by three simultaneous coefficient equations.
+* [checks/octmulticlip.py](checks/octmulticlip.py) uses the denominator of the vacuum column to tighten the order at valuation seven.
+* [checks/oct60split.py](checks/oct60split.py) uses two four-element orbits and the cost at fifteen to exclude order index 38.
+* [checks/octmultieightangle.py](checks/octmultieightangle.py) checks the two projections on the orbits at eight and twenty-four and eight angular bounds.
+* [checks/octmultitag.py](checks/octmultitag.py) tests the projective signatures of the remaining groups on the common support at valuation seven.
+* [checks/octmultiweights.py](checks/octmultiweights.py) applies indicator, signature and angular restrictions to the common supports at valuation seven.
+* [checks/oct60unitary.py](checks/oct60unitary.py) uses positivity on eight coordinates to exclude both last tuples and settle conductor sixty.
+* [checks/octmultiscale.py](checks/octmultiscale.py) uses the coefficient at five and weighted angular tests at valuation seven.
+* [checks/octmultiunequal.py](checks/octmultiunequal.py) excludes the last forty unequal masses 3/4 and 1/4 at eight and sixty.
+* [checks/octmultiquartersigned.py](checks/octmultiquartersigned.py) excludes the remaining two quarter masses at eight and sixty by integral row and scalar congruences.
+* [checks/octmultihalfjoint.py](checks/octmultihalfjoint.py) excludes the 488 remaining half masses at eight and sixty using two projections and a scalar congruence.
+* [checks/octmultifourmasses.py](checks/octmultifourmasses.py) excludes the four positive masses with primitive contributions at both twelve and sixty.
+* [checks/octmultieightprime.py](checks/octmultieightprime.py) uses the leading characters at five for the two orbits at eight and twenty-four.
+* [checks/octmultimixed.py](checks/octmultimixed.py) excludes three patterns with positive primitive masses at both sixty and one hundred twenty.
+* [checks/octmultiproper.py](checks/octmultiproper.py) checks the proper supports at saturation of the first coefficient at eight.
+* [checks/octmultithreecontact.py](checks/octmultithreecontact.py) tests contact at three and excludes the two remaining patterns involving twenty-four with positive primitive mass at sixty.
+* [checks/octmultieightfinish.py](checks/octmultieightfinish.py) excludes the last row for eight and twenty-four on two energy intervals.
+* [checks/octmultithreehalves.py](checks/octmultithreehalves.py) excludes the three half masses and completes the exclusion at valuation 13/2.
+* [checks/octmultisolitary.py](checks/octmultisolitary.py) excludes the isolated primitive mode at twenty-four.
+* [checks/octmultipairsieve.py](checks/octmultipairsieve.py) treats the denominators for three more pairs of half masses.
+* [checks/octmultimatchangle.py](checks/octmultimatchangle.py) uses [checks/octmultimatchangle.txt](checks/octmultimatchangle.txt) to check the angular bounds on the common support at valuation seven.
+* [checks/octmultipartial.py](checks/octmultipartial.py) checks the two mixed sums and completes the second column at valuation seven.
+* [checks/octmultibranches.py](checks/octmultibranches.py) combines the alternatives at valuation seven and checks the overlap.
+* [checks/octmultipairorbit.py](checks/octmultipairorbit.py) checks regular groups for the three further pairs with [checks/octmultipairorbit.cc](checks/octmultipairorbit.cc) and [checks/octmultipairorbit.txt](checks/octmultipairorbit.txt).
+* [checks/octmultithreehalf.py](checks/octmultithreehalf.py) checks the three half masses at valuation seven with [checks/octmultithreehalf.cc](checks/octmultithreehalf.cc).
+* [checks/octmultiadjoint.py](checks/octmultiadjoint.py) restores the coordinates on the first support and checks the adjoint at rotation two with [checks/octmultiadjoint.cc](checks/octmultiadjoint.cc).
+* [checks/octmultipairrows.py](checks/octmultipairrows.py) applies second rotations to regular groups with [checks/octmultipairrows.cc](checks/octmultipairrows.cc).
+* [checks/octmultimatchgram.py](checks/octmultimatchgram.py) checks the two rotations and adjoints on common supports with [checks/octmultimatchgram.cc](checks/octmultimatchgram.cc).
+* [checks/octmultibalance.py](checks/octmultibalance.py) checks the radical coefficient and signatures on the first support with [checks/octmultibalance.cc](checks/octmultibalance.cc).
+* [checks/octmultithreegram.py](checks/octmultithreegram.py) checks the rotations and global ratios at the three half masses with [checks/octmultithreegram.cc](checks/octmultithreegram.cc).
+* [checks/octmultipairtags.py](checks/octmultipairtags.py) checks signatures and energy for the further pairs with [checks/octmultipairtags.cc](checks/octmultipairtags.cc) and [checks/octmultipairtags.txt](checks/octmultipairtags.txt).
+* [checks/octmulticoordtest.py](checks/octmulticoordtest.py) checks coordinate parity on the first support with [checks/octmulticoordtest.cc](checks/octmulticoordtest.cc).
+* [checks/octmultithreefinish.py](checks/octmultithreefinish.py) excludes the three half masses with [checks/octmultithreefinish.cc](checks/octmultithreefinish.cc).
+* [checks/octmultimatchmix.py](checks/octmultimatchmix.py) checks mixed moments and coordinates on common supports with [checks/octmultimatchmix.cc](checks/octmultimatchmix.cc).
+* [checks/octmultiscalar.py](checks/octmultiscalar.py) checks mixed moments on the first support with [checks/octmultiscalar.cc](checks/octmultiscalar.cc).
+* [checks/octmultimatchend.py](checks/octmultimatchend.py) excludes the first denominator case by the local difference and energy tests with [checks/octmultimatchend.cc](checks/octmultimatchend.cc).
+* [checks/octmultipairsmall.py](checks/octmultipairsmall.py) excludes smaller groups for the further pairs with [checks/octmultipairsmall.cc](checks/octmultipairsmall.cc).
+* [checks/octmultipairregular.py](checks/octmultipairregular.py) excludes the regular groups for the further pairs with [checks/octmultipairregular.cc](checks/octmultipairregular.cc).
+* [checks/octmultiexception.py](checks/octmultiexception.py) checks the exceptional lists on the first support with [checks/octmultiexception.cc](checks/octmultiexception.cc).
+* [checks/octmultirational.py](checks/octmultirational.py) checks the two coefficients in the rationality argument for disjoint supports.
+* [checks/octmultilosspair.py](checks/octmultilosspair.py) checks two half masses with a loss at five using [checks/octmultilosspair.cc](checks/octmultilosspair.cc).
+* [checks/octmultilossangle.py](checks/octmultilossangle.py) checks the angle bounds in [checks/octmultilossangle.txt](checks/octmultilossangle.txt) for single groups of eight with a loss at five.
+* [checks/octmultipairsaturate.py](checks/octmultipairsaturate.py) verifies Gram equalities for the three further pairs with [checks/octmultipairsaturate.cc](checks/octmultipairsaturate.cc).
+* [checks/octmultilosstags.py](checks/octmultilosstags.py) checks the smaller groups with a loss at five using [checks/octmultilosstags.cc](checks/octmultilosstags.cc) and [checks/octmultilosstags.txt](checks/octmultilosstags.txt).
+* [checks/octmultipairwhole.py](checks/octmultipairwhole.py) checks both supports on the further pairs using [checks/octmultipairwhole.cc](checks/octmultipairwhole.cc).
+* [checks/octmultilossclose.py](checks/octmultilossclose.py) checks the last common supports with a loss at five in [checks/octmultilossclose.cc](checks/octmultilossclose.cc).
+* [checks/octmultihalfsigns.py](checks/octmultihalfsigns.py) checks the difference at eight for nonintegral columns with [checks/octmultihalfsigns.cc](checks/octmultihalfsigns.cc).
+* [checks/octmultipairnine.py](checks/octmultipairnine.py) excludes the integral further pair at binary indices two and seven with [checks/octmultipairnine.cc](checks/octmultipairnine.cc).
+* [checks/octmultidisjoint.py](checks/octmultidisjoint.py) checks the second disjoint support using [checks/octmultidisjoint.cc](checks/octmultidisjoint.cc).
+* [checks/octmultiintegralpair.py](checks/octmultiintegralpair.py) excludes integral first columns with companion seven in [checks/octmultiintegralpair.cc](checks/octmultiintegralpair.cc).
+* [checks/octmultilossadj.py](checks/octmultilossadj.py) checks denominator eight with loss at five using [checks/octmultilossadj.cc](checks/octmultilossadj.cc).
+* [checks/octmultilossq.py](checks/octmultilossq.py) checks the estimates for two half masses with loss using [checks/octmultilossq.txt](checks/octmultilossq.txt).
+* [checks/octmultidisjointangle.py](checks/octmultidisjointangle.py) checks the odd residues and signed estimates using [checks/octmultidisjointangle.cc](checks/octmultidisjointangle.cc) and [checks/octmultidisjointangle.txt](checks/octmultidisjointangle.txt).
+* [checks/octmultipairmixed.py](checks/octmultipairmixed.py) checks the weighted mixed powers in [checks/octmultipairmixed.cc](checks/octmultipairmixed.cc).
+* [checks/octmultisevenrows.py](checks/octmultisevenrows.py) verifies the seven certificates in [checks/octmultisevenrows.txt](checks/octmultisevenrows.txt).
+* [checks/octmultiflat.py](checks/octmultiflat.py) checks the second support modulo four with [checks/octmultiflat.cc](checks/octmultiflat.cc).
+* [checks/octmultihalfrow.py](checks/octmultihalfrow.py) checks the shape of the nonintegral support with [checks/octmultihalfrow.cc](checks/octmultihalfrow.cc).
+* [checks/octmultipairjoint.py](checks/octmultipairjoint.py) matches the local supports with [checks/octmultipairjoint.cc](checks/octmultipairjoint.cc).
+* [checks/octmultihalfclose.py](checks/octmultihalfclose.py) checks the 36 products with [checks/octmultihalfclose.cc](checks/octmultihalfclose.cc).
+* [checks/octmultidifference.py](checks/octmultidifference.py) checks the seven difference bounds in [checks/octmultidifference.txt](checks/octmultidifference.txt).
+* [checks/octmultipairpeak.py](checks/octmultipairpeak.py) checks the primitive phases with [checks/octmultipairpeak.cc](checks/octmultipairpeak.cc) and [checks/octmultipairpeak.txt](checks/octmultipairpeak.txt).
+* [checks/octmultifixedphase.py](checks/octmultifixedphase.py) tests the diagonal at five with [checks/octmultifixedphase.cc](checks/octmultifixedphase.cc) and counts the union.
+* [checks/octmultitwins.py](checks/octmultitwins.py) tests the four active modes with [checks/octmultitwins.cc](checks/octmultitwins.cc) and [checks/octmultitwins.txt](checks/octmultitwins.txt).
+* [checks/octmultipairedshift.py](checks/octmultipairedshift.py) tests the shift by four on primitive phases and counts the union.
+* [checks/octmultifourmodes.py](checks/octmultifourmodes.py) checks common parity in [checks/octmultifourmodes.cc](checks/octmultifourmodes.cc) and counts the four lists.
+* [checks/octmultiphaseangle.py](checks/octmultiphaseangle.py) checks the two losses with [checks/octmultiphaseangle.txt](checks/octmultiphaseangle.txt) and counts the four lists.
+* [checks/octmultisevencontact.py](checks/octmultisevencontact.py) checks contact and the four lists with [checks/octmultisevencontact.cc](checks/octmultisevencontact.cc) and [checks/octmultisevencontact.txt](checks/octmultisevencontact.txt).
+* [checks/octmultisevenlead.py](checks/octmultisevenlead.py) checks the leading coefficient with [checks/octmultisevenlead.cc](checks/octmultisevenlead.cc) and [checks/octmultisevenlead.txt](checks/octmultisevenlead.txt).
+* [checks/octmultiphaseorbits.py](checks/octmultiphaseorbits.py) checks the two paired orbits and counts the remaining lifts.
+* [checks/octmultipairbalanced.py](checks/octmultipairbalanced.py) checks the balanced pair with [checks/octmultipairbalanced.cc](checks/octmultipairbalanced.cc) and counts the four lists.
+* [checks/octmultifourparity.py](checks/octmultifourparity.py) checks parity using [checks/octmultifourparity.cc](checks/octmultifourparity.cc) and [checks/octmultifourparity.txt](checks/octmultifourparity.txt).
+* [checks/octmultifourpure.py](checks/octmultifourpure.py) checks the four-mode primitive label and excludes regular common support.
+* [checks/octmultiphasesplit.py](checks/octmultiphasesplit.py) counts the two disjoint profiles after separating the primitive columns.
+* [checks/octmultiphaseclose.py](checks/octmultiphaseclose.py) verifies the three lines of residues at five using [checks/octmultiphaseclose.cc](checks/octmultiphaseclose.cc).
+* [checks/octmultisevenshift.py](checks/octmultisevenshift.py) checks the quarter mass at eight using [checks/octmultisevenshift.cc](checks/octmultisevenshift.cc).
+* [checks/octmultifourjoint.py](checks/octmultifourjoint.py) verifies the joint residue test with [checks/octmultifourjoint.cc](checks/octmultifourjoint.cc).
+* [checks/octmultisevenbits.py](checks/octmultisevenbits.py) verifies the joint coordinate test with [checks/octmultisevenbits.cc](checks/octmultisevenbits.cc).
+* [checks/octmultipairtransport.py](checks/octmultipairtransport.py) verifies transport with [checks/octmultipairtransport.cc](checks/octmultipairtransport.cc) and [checks/octmultipairtransport.txt](checks/octmultipairtransport.txt).
+* [checks/octmultifouravoid.py](checks/octmultifouravoid.py) matches signatures with [checks/octmultifouravoid.cc](checks/octmultifouravoid.cc).
+* [checks/octmultifourmesh.py](checks/octmultifourmesh.py) checks the primitive entries with [checks/octmultifourmesh.cc](checks/octmultifourmesh.cc).
+* [checks/octmultifourgroups.py](checks/octmultifourgroups.py) checks two groups with [checks/octmultifourgroups.cc](checks/octmultifourgroups.cc).
+* [checks/octmultifourfinish.py](checks/octmultifourfinish.py) tests two signed sums with [checks/octmultifourfinish.cc](checks/octmultifourfinish.cc) and [checks/octmultifourfinish.txt](checks/octmultifourfinish.txt).
+* [checks/octmultiquarterloss.py](checks/octmultiquarterloss.py) verifies the small loss for three quarter profiles.
+* [checks/octmultipairdefects.py](checks/octmultipairdefects.py) applies the vacuum row test with [checks/octmultipairdefects.cc](checks/octmultipairdefects.cc).
+* [checks/octmultisevenpeak.py](checks/octmultisevenpeak.py) matches off-induction rows with [checks/octmultisevenpeak.cc](checks/octmultisevenpeak.cc).
+* [checks/octmultiquarterframe.py](checks/octmultiquarterframe.py) verifies divisibilities and the type counts with [checks/octmultiquarterframe.cc](checks/octmultiquarterframe.cc).
+* [checks/octmultiquarterthird.py](checks/octmultiquarterthird.py) checks the loss with a half mass at sixty.
+* [checks/octmultisevenlow.py](checks/octmultisevenlow.py) checks the bounds and the contact test with [checks/octmultisevenlow.cc](checks/octmultisevenlow.cc).
+* [checks/octmultisevenhigh.py](checks/octmultisevenhigh.py) checks two high-phase estimates with [checks/octmultisevenhigh.txt](checks/octmultisevenhigh.txt) and [checks/octmultisevenhigh.cc](checks/octmultisevenhigh.cc).
+* [checks/octmultiquarterpropagate.py](checks/octmultiquarterpropagate.py) checks the hypotheses for propagation with [checks/octmultiquarterpropagate.cc](checks/octmultiquarterpropagate.cc).
+* [checks/octmultiquarterfour.py](checks/octmultiquarterfour.py) verifies the induction congruences and denominator-four groups with [checks/octmultiquarterfour.cc](checks/octmultiquarterfour.cc).
+* [checks/octmultisevenpieces.py](checks/octmultisevenpieces.py) checks the angular bounds and partial Weyl columns with [checks/octmultisevenpieces.txt](checks/octmultisevenpieces.txt) and [checks/octmultisevenpieces.cc](checks/octmultisevenpieces.cc).
+* [checks/octmultisevenlastx.py](checks/octmultisevenlastx.py) checks three profiles with [checks/octmultisevenlastx.txt](checks/octmultisevenlastx.txt) and [checks/octmultisevenlastx.cc](checks/octmultisevenlastx.cc).
+* [checks/octmultiquarterlink.py](checks/octmultiquarterlink.py) matches the three parts of a short column with [checks/octmultiquarterlink.cc](checks/octmultiquarterlink.cc).
+* [checks/octmultisevenforty.py](checks/octmultisevenforty.py) checks the half unit at forty with [checks/octmultisevenforty.cc](checks/octmultisevenforty.cc).
+* [checks/octmultiquarterglobal.py](checks/octmultiquarterglobal.py) verifies the global ratios on the regular groups with [checks/octmultiquarterglobal.cc](checks/octmultiquarterglobal.cc).
+* [checks/octmultipairisolate.py](checks/octmultipairisolate.py) separates the mixed pair at three with [checks/octmultipairisolate.cc](checks/octmultipairisolate.cc).
+* [checks/octmultipairfive.py](checks/octmultipairfive.py) checks contact at five on the pair (3,7) with [checks/octmultipairfive.cc](checks/octmultipairfive.cc).
+* [checks/octmultisevenloss.py](checks/octmultisevenloss.py) checks three half masses using [checks/octmultisevenloss.cc](checks/octmultisevenloss.cc) and [checks/octmultisevenloss.txt](checks/octmultisevenloss.txt).
+* [checks/octmultisevenend.py](checks/octmultisevenend.py) checks the first rotation coordinates on the last profiles with losses.
+* [checks/octmultiquartermatch.py](checks/octmultiquartermatch.py) matches the three groups at denominator four with [checks/octmultiquartermatch.cc](checks/octmultiquartermatch.cc).
+* [checks/octmultipairtwoshift.py](checks/octmultipairtwoshift.py) tests the shift at five with [checks/octmultipairtwoshift.cc](checks/octmultipairtwoshift.cc) and [checks/octmultipairtwoshift.txt](checks/octmultipairtwoshift.txt).
+* [checks/octmultiquarterequal.py](checks/octmultiquarterequal.py) checks the equal positive valuations at denominator four with [checks/octmultiquarterequal.cc](checks/octmultiquarterequal.cc).
+* [checks/octmultiquarterlarge.py](checks/octmultiquarterlarge.py) excludes the primitive mass three quarters by the angular and energy bounds.
+* [checks/octmultiquarterouter.py](checks/octmultiquarterouter.py) checks the pairings in the eighth and second rotations with [checks/octmultiquarterouter.cc](checks/octmultiquarterouter.cc).
+* [checks/octmultipairtworanks.py](checks/octmultipairtworanks.py) uses [checks/octmultipairtworanks.cc](checks/octmultipairtworanks.cc) for the fixed rows and [checks/octmultipairtworanks.txt](checks/octmultipairtworanks.txt) for the bounds.
+* [checks/octmultiquartergram.py](checks/octmultiquartergram.py) tests compressions on the three regular groups with [checks/octmultiquartergram.cc](checks/octmultiquartergram.cc).
+* [checks/octmultiquarterfull.py](checks/octmultiquarterfull.py) tests saturation and the odd coefficients on the three regular groups with [checks/octmultiquarterfull.cc](checks/octmultiquarterfull.cc).
+* [checks/octmultiquarterdouble.py](checks/octmultiquarterdouble.py) excludes denominator four with the doubled norm test in [checks/octmultiquarterdouble.cc](checks/octmultiquarterdouble.cc).
+* [checks/octmultiquarterapart.py](checks/octmultiquarterapart.py) checks the leading coefficient at three on groups of mask 150 with [checks/octmultiquarterapart.cc](checks/octmultiquarterapart.cc).
+* [checks/octmultipairtrace.py](checks/octmultipairtrace.py) tests the primitive quadratic moment with [checks/octmultipairtrace.cc](checks/octmultipairtrace.cc).
+* [checks/octmultiquarternear.py](checks/octmultiquarternear.py) checks the lower bound at five used for the first two coordinates.
+* [checks/octmultiquartercommon.py](checks/octmultiquartercommon.py) checks the fourth rotation used in the common parity argument.
+* [checks/octmultiquartereight.py](checks/octmultiquartereight.py) excludes valuation zero on each group of eight for the four quarter masses.
+* [checks/octmultiquarterangle.py](checks/octmultiquarterangle.py) bounds the sum of the squared errors of six columns outside induction.
+* [checks/octmultiquarterzero.py](checks/octmultiquarterzero.py) rules out all four short columns being even by the local moments and the leading term at three.
+* [checks/octmultiquarterminus.py](checks/octmultiquarterminus.py) rules out signature one at valuation zero by halving rows at negative indicators.
+* [checks/octmultiquartercost.py](checks/octmultiquartercost.py) bounds the weighted squared errors and the simultaneous cost at eight and twenty-four.
+* [checks/octmultiquarterpartner.py](checks/octmultiquarterpartner.py) identifies the possible negative partners of an active signature.
+* [checks/octmultiquarterrealcost.py](checks/octmultiquarterrealcost.py) bounds the joint cost on the columns at conductors eight and forty.
+* [checks/octmultiquarterreal.py](checks/octmultiquarterreal.py) checks the two residues at valuation four and the mixed product on the first real column.
+* [checks/octmultiquartercharge.py](checks/octmultiquartercharge.py) bounds the remaining support at forty under the signature at twelve.
+* [checks/octmultipairbudget.py](checks/octmultipairbudget.py) checks nine pairs of errors with [checks/octmultipairbudget.cc](checks/octmultipairbudget.cc) and [checks/octmultipairbudget.txt](checks/octmultipairbudget.txt).
+* [checks/octmultiquarterclose.py](checks/octmultiquarterclose.py) matches the four supports against the vacuum with [checks/octmultiquarterclose.cc](checks/octmultiquarterclose.cc).
+* [checks/octmultipairhigh.py](checks/octmultipairhigh.py) checks the shift with [checks/octmultipairhigh.cc](checks/octmultipairhigh.cc) and counts the remaining lifts with [checks/octmultipairlists.py](checks/octmultipairlists.py).
+* [checks/octmultipairfinaleight.py](checks/octmultipairfinaleight.py) extracts the last profile at (2,3).
+* [checks/octmultipaircontact.py](checks/octmultipaircontact.py) checks the normalized cubes at three with [checks/octmultipaircontact.cc](checks/octmultipaircontact.cc).
+* [checks/octmultipairhalf.py](checks/octmultipairhalf.py) excludes nonzero Y120 at (2,7) with [checks/octmultipairhalf.cc](checks/octmultipairhalf.cc).
+* [checks/octmultipairweak.py](checks/octmultipairweak.py) excludes integral supports on the last profile of (2,3), using [checks/octmultipairweak.cc](checks/octmultipairweak.cc) and [checks/octmultipairweak.txt](checks/octmultipairweak.txt).
+* [checks/octmultipairshapes.py](checks/octmultipairshapes.py) checks the 63 shared group lists at (2,7), using [checks/octmultipairshapes.cc](checks/octmultipairshapes.cc) and [checks/octmultipairshapes.txt](checks/octmultipairshapes.txt).
+* [checks/octmultipairlimits.py](checks/octmultipairlimits.py) checks the nine bounds on the last profile of (2,3).
+* [checks/octmultipairweights.py](checks/octmultipairweights.py) counts the 14 lists remaining after the discrepancy square test.
+* [checks/octmultipairresidue.py](checks/octmultipairresidue.py) checks the common residues on (2,3) with [checks/octmultipairresidue.cc](checks/octmultipairresidue.cc).
+* [checks/octmultipairsigncost.py](checks/octmultipairsigncost.py) restricts the signed groups at (2,7) by angular costs with [checks/octmultipairsigncost.cc](checks/octmultipairsigncost.cc).
+* [checks/octmultipairlocalsets.py](checks/octmultipairlocalsets.py) checks local rows and signatures at (2,3) with [checks/octmultipairlocalsets.cc](checks/octmultipairlocalsets.cc).
+* [checks/octmultipairquartercost.py](checks/octmultipairquartercost.py) bounds two sums of squared errors at (2,3).
+* [checks/octmultipairglobal.py](checks/octmultipairglobal.py) checks global moments and duality on (2,3) with [checks/octmultipairglobal.cc](checks/octmultipairglobal.cc).
+* [checks/octmultipairtwocost.py](checks/octmultipairtwocost.py) verifies the two angular bounds on the double group at (2,3).
+* [checks/octmultipaircodes.py](checks/octmultipaircodes.py) determines the unit classes and leading residues on the final common support using [checks/octmultipaircodes.cc](checks/octmultipaircodes.cc).
+* [checks/octmultipairlastangle.py](checks/octmultipairlastangle.py) checks the four weighted errors and the final strict inequality for conductor 120.
+* [checks/octmultifamilies.py](checks/octmultifamilies.py) verifies the affine sign conditions on all 54,517 families at valuation seven and tests the same partition against 84 lists.
 
 The replay tests the specified finite calculations. The structural arguments, uses of cited results and conclusions of the manuscript need separate mathematical review.
 
 ## Using the catalogue
 
-The original candidates A1, A2, A3 and A4 are now Nos. 94, 125, 128 and 131. Former Nos. 94–123, 124–125 and 126–127 are now Nos. 95–124, 126–127 and 129–130. The realized array of [rank8-rings.json](rank8-rings.json) follows Table 1. The unresolved array is now empty. Table 2 describes the remaining cases for exhaustiveness.
+The original candidates A1, A2, A3 and A4 are now Nos. 94, 126, 130 and 133. The first version’s Nos. 94–96, 97–123, 124, 125 and 126–127 are now Nos. 95–97, 99–125, 127, 129 and 131–132. Compared with the second version, Nos. 98 and 128 are new. Its Nos. 98–126 and 127–131 become 99–127 and 129–133. No. 128, with key thirteen17N, is noncommutative. [Theorem 209.4](../../rank8.pdf#page=1016) constructs it by bimodules over 1 + U7. [Theorem 83.4](../../rank8.pdf#page=594) corrects its exclusion in the second version, which arose from counting the matrix label only once in unit induction. No. 98 has key D10P and dimension 100 + 40√5. The identification from [Liu’s fixed point graph, Theorem 9.8](https://arxiv.org/pdf/1507.06030v3#page=50) and a second construction from the symmetric square embedding of SU(4) at level 6 into SU(10) at level 1 are given in [Theorem 59.17](../../rank8.pdf#page=418). The rank-ten rules and the connection with equivariantization by complex conjugation appear in [Xu, §3.2](https://arxiv.org/pdf/1608.04119#page=9). The correction of the odd-norm indicator test and the determination of duality include [Lemma 59.15](../../rank8.pdf#page=414). The realized array of [rank8-rings.json](rank8-rings.json) follows Table 1. The unresolved array is now empty. Table 2 gives the thirteen fields of degree eight at even norm and points to the proof excluding each one.
 
 Each grading record gives the components of the universal grading and its group table, both indexed from zero. C2_neutral_ranks lists the neutral rank for each surjection to the group of order two, with repetitions. An empty list means no such grading.
 
-Each N[i][j][k] is the multiplicity of basis element k in i times j, with indices 0 through 7 and unit 0. The array dual is the involution. The lists invertibles and adjoint give basis indices, with the latter closed under products. The integer recognition is the invariant kappa in the introduction. It is injective on this file. An arbitrary ring with the same kappa still requires a based isomorphism check. The value D is the largest real root of dimension_polynomial with coefficients in ascending order. The field scale is an integer satisfying abs(scale - 10^8 D) < 1. The three TeX fields transcribe the dimension, model and source columns, with cross-reference labels from the LaTeX source.
+Each N[i][j][k] is the multiplicity of basis element k in i times j, with indices 0 through 7 and unit 0. The array dual is the involution. The lists invertibles and adjoint give basis indices, with the latter closed under products. The integer recognition is the invariant kappa in the introduction. It is injective on this file. An arbitrary ring with the same kappa still requires a based isomorphism check. The value D is the largest real root of dimension_polynomial. Its monic irreducible factor is minimal_polynomial. Both coefficient lists are in ascending order. The fields degree and norm give the degree and the absolute field norm of D. The field scale is an integer satisfying abs(scale - 10^8 D) < 1. The three TeX fields transcribe the dimension, model and source columns, with cross-reference labels from the LaTeX source.
 
 For example, to extract the multiplication matrix of the second basis element in ring 41, run the following from the extracted source folder.
 
@@ -266,22 +630,21 @@ The numerical columns are recomputed from the model constructors and compared wi
 
     python3 -B checks/inventory.py
 
-## The center of the ring of multiplicity 27
+## Centers and modular data
 
-[B2-center.json](B2-center.json) contains the unique possible positive center data in Sections 138 and 139. Theorem 184.1 constructs the category of No. 130, called B2 in earlier drafts. The algebra of Theorem 138.1 is given by unit induction in its center. The first eight entries of labels specify the induction of the unit. The two plus and minus labels in each pair are dual. Each entry of S56 gives the coefficients of 56 times the normalized modular matrix in the basis of powers 0 through 5 of exp(2 pi i / 7). Each T14 entry is an exponent of exp(2 pi i / 14). The row F[i] gives the multiplicities in the forgotten image in the basis order of No. 130. The multiplication convention for N is the same as in [rank8-rings.json](rank8-rings.json). Run python3 -B [checks/cubicdata.py](checks/cubicdata.py) to reconstruct and compare all these entries.
+[B2-center.json](B2-center.json) contains the unique possible positive center data in Sections 138 and 139. Theorem 184.1 constructs the category of No. 132, called B2 in earlier drafts. The algebra of Theorem 138.1 is given by unit induction in its center. The first eight entries of labels specify the induction of the unit. The two plus and minus labels in each pair are dual. Each entry of S56 gives the coefficients of 56 times the normalized modular matrix in the basis of powers 0 through 5 of exp(2 pi i / 7). Each T14 entry is an exponent of exp(2 pi i / 14). The row F[i] gives the multiplicities in the forgotten image in the basis order of No. 132. The multiplication convention for N is the same as in [rank8-rings.json](rank8-rings.json). Run python3 -B [checks/cubicdata.py](checks/cubicdata.py) to reconstruct and compare all these entries.
 
 [A1-centralizer.json](A1-centralizer.json) gives the modular matrices and the fusion rules forced in the rank-twenty problem of Theorem 185.1. The quaternion construction (No. 94, formerly A1) realizes these data and the connected algebra. The convention is described in the file.
 
-[A23-centralizer.json](A23-centralizer.json) gives the common modular data forced by Theorem 187.1. Both restriction matrices are in the corresponding bases of [rank8-rings.json](rank8-rings.json). Nos. 125 and 128 realize both algebra conditions on B in one Morita class. The labels A2 and A3 identify the original candidates.
+[A23-centralizer.json](A23-centralizer.json) gives the common modular data forced by Theorem 187.1. Both restriction matrices are in the corresponding bases of [rank8-rings.json](rank8-rings.json). Nos. 126 and 130 realize both algebra conditions on B in one Morita class. The labels A2 and A3 identify the original candidates.
 
-[Q24-center.json](Q24-center.json) gives the two possibilities of rank 26 with three choices of marked induction, in the notation of Section 207. All give nonnegative integral restriction maps to both Q2 and Q4, realized as Nos. 122 and 126.
+[Q24-center.json](Q24-center.json) gives the two possibilities of rank 26 with three choices of marked induction, in the notation of Section 207. All give nonnegative integral restriction maps to both Q2 and Q4, realized as Nos. 123 and 127.
 
-Optional comparison with the Anyon Atlas
-------------------------------------------
+[rank26.json](rank26.json) gives the realized L0 datum and all three restriction maps with the simultaneous ordering of Theorem 210.1. Q2 and Q4 share P, Pprime, A, B, H0 and H2. Induction of the unit for Q17 is P + Pprime + 2A + H1 + E1. For exact S entries use the coefficients in the indicated basis divided by 468. All exponents are modulo 156.
 
-The classification and its main verification need no data from this catalogue. To reproduce just the independent comparison, use [checks/compare_anyon.py](checks/compare_anyon.py) with the command `python3 checks/compare_anyon.py --online` with network access. It requests public bosonic records from anyonatlas.org, checks the November 2026 edition by SHA-256 and compares the exact S and T entries in the two matches. The program also accepts a directory of saved inputs as explained in its docstring. It is deliberately separate from checks/run.py.
+## Optional comparison with the Anyon Atlas
 
-[rank26.json](rank26.json) gives the realized L0 datum and both restriction maps with the simultaneous ordering of Theorem 210.1. The common labels in induction are P, Pprime, A, B, H0 and H2. For exact S entries use the coefficients in the indicated basis divided by 468. All exponents are modulo 156.
+The classification and its main verification need no data from this catalogue. To reproduce just the independent comparison, use [checks/compare_anyon.py](checks/compare_anyon.py) with the command `python3 checks/compare_anyon.py --online` with network access. It requests public bosonic records from anyonatlas.org, checks the November 2026 edition by SHA-256 and compares the exact S and T entries in the two matches. The program also accepts a directory of saved inputs as explained in its docstring. It is deliberately separate from [checks/run.py](checks/run.py).
 
 ## Algebra presentations over positive Fibonacci Hecke categories
 

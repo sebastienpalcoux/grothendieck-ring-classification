@@ -21,7 +21,7 @@ def checks(x,z,m,cap,u=None):
                 c=(1-a)*Q(678,10)*t*t+2*a*cap
                 c+=v*((Q(1,2)-t)**2-M+t*t+p*p+(x-t-p)**2)-Q(14,10**6)
                 if u is None:
-                    return c+max(0,z+r*x-eps)**2/3
+                    return c+max(Q(0),z+r*x-eps)**2/3
                 y=(1+r)*p-u
                 return c+Q(98,100)*(y*y+(z+r*x-y)**2/2)-49*eps**2
             if minimum(cost)>Q(1,2):

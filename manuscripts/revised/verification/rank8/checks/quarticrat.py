@@ -5,7 +5,7 @@ from math import prod, isqrt
 from fractions import Fraction as F
 from collections import Counter
 from quarticfour import (ds, cyclic, windows, prices, high, indicators,
-                         factors, ordp, oddpart, CUT)
+                         factors, ordp, oddpart, CUT, THREE, EPS, joint, R, root)
 
 FIFTEEN=(5,15,15)
 
@@ -87,6 +87,16 @@ def possible(p,n):
     return True
 
 
+@cache
+def tilted(p,s,q,r,cap):
+    """One favorable sign for the third rotation, away from conductor three."""
+    assert all(d%3 for d in ds(p))
+    for l,m in THREE:
+        loss=sum(max(F(joint(*c,l,m,20),R),40*root(F(1,c[0]))) for c in p)
+        if l*s+m*q+20*r>loss+20*(cap+EPS):return False
+    return True
+
+
 def weights(p,n,cap):
     s=lower(n)
     j=[t for t in n if t%3==0]
@@ -97,9 +107,12 @@ def weights(p,n,cap):
         if lam<0 or q>1:continue
         if lam*(3-lam)<4*sum(F(i-2,t)**2 for i,t in zip(w,n)):continue
         r=max(s+(q-1)/2,5*s-2*q-2)
-        if j in ([],[9],[9,9]):r=max(r,s+F(len(j),9))
-        if j==[9]*4:r=max(r,F(2,3))
-        if prices(p,s,q,r,cap):yield w
+        if not j:r=max(r,s)
+        if not prices(p,s,q,r,cap):continue
+        if all(d%3 for d in ds(p)) and j in ([9],[9,9],[9]*4):
+            rt=s+F(len(j),9) if len(j)<4 else F(2,3)
+            if not tilted(p,s,q,rt,cap):continue
+        yield w
 
 
 def finite():
@@ -126,7 +139,7 @@ def run():
     detail={(d,n,tuple(sorted(zip(n,w)))) for d,n,w in b}
     print("  up to permutation of equal lengths")
     for d,n,v in sorted(detail):print("   ",d,n,tuple(w for t,w in v))
-    assert len(b)==20 and len(detail)==12
+    assert len(b)==27 and len(detail)==18
     for p in high():
         if ds(p)==(8,16,16):
             assert not prices(p,F(5,8),F(1,4),F(5,8),F(2,5))

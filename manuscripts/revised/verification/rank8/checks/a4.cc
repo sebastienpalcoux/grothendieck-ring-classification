@@ -1,5 +1,6 @@
 // Verify a4.txt together with the elementary constants supplied by a4.py.
 // All entries are complex integer numerators at denominator q.
+#include "verification.hpp"
 #include <algorithm>
 #include <array>
 #include <cstdlib>

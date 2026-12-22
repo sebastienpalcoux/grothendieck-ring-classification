@@ -46,7 +46,7 @@ def data():
     C={R['key']:R['N'] for R in parts['realized']+parts['unresolved']}
     check_products(N,FA,C['R15'])
     check_products(N,FB,C['R'])
-    return dict(description="Common rank-36 modular data and both restrictions realized for Nos. 125 and 128 (formerly A2 and A3). "
+    return dict(description="Common rank-36 modular data and both restrictions realized for Nos. 126 and 130 (formerly A2 and A3). "
         "z=exp(2*pi*i/120). Each matrix entry of S_times_120 gives coefficients "
         "in increasing powers 0 to 31 of z. Twists are powers of z. "
         "N[i][j][k] is the multiplicity of k in i times j. Restriction rows "

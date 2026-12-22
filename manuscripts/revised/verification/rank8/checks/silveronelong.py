@@ -72,7 +72,7 @@ def long():
             def bound(h):
                 B=Q(999,1000)*(1-Q(h*h,10000))
                 A=23+B
-                return A*B*x*x/(A+B)+max(0,z+Q(h,100)*x-err)**2/2
+                return A*B*x*x/(A+B)+max(Q(0),z+Q(h,100)*x-err)**2/2
             if all(bound(h)<Q(1,2) for h in range(101)):
                 yield a,g,r,s
 

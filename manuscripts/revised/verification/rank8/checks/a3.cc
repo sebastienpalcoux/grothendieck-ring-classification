@@ -1,5 +1,6 @@
 // Algebra in the category of a2.cc. Run
 // g++ -O3 -std=c++17 a3.cc -o a3 && ./a3 a2.txt a3.txt
+#include "verification.hpp"
 #include <fstream>
 #define A2_LIBRARY
 #include "a2.cc"

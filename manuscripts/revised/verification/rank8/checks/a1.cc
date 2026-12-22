@@ -1,5 +1,6 @@
 // Exact integer certificate for the quaternion ring. Compile e.g.
 // c++ -O3 -std=c++17 a1.cc -o a1 && ./a1 < a1.txt
+#include "verification.hpp"
 #include <algorithm>
 #include <array>
 #include <cstdlib>

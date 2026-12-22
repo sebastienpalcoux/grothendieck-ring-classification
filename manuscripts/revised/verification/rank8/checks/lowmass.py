@@ -23,7 +23,7 @@ def square(x):
     return isqrt(x)**2==x
 
 def plus(x):
-    return max(x,0)
+    return max(x,Q(0))
 
 class Field:
     def __init__(self,c):

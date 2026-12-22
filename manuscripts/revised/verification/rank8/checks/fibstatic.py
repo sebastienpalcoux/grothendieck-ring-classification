@@ -128,11 +128,13 @@ def possible(p,n,m,second=None,entry=None):
         hh=rad(3*h*(A+1-l))
         kk=rad(3*k*(B+1-j))
         w0=(B*(l-hh))//(A+1) if l>=hh else ((B+1)*(l-hh))//A
-        w=max(w,w0,u-82*E,-184*E-q-2-U)
-        W=min(W,up((B+1)*(h+hh),A),U+306*E,684*E-q-u)
+        # The interval [-.184,.684] bounds the sum for M alone.
+        # Its joint constraint with the first sum q is tested by ell below.
+        w=max(w,w0,u-82*E,-184*E-U)
+        W=min(W,up((B+1)*(h+hh),A),U+306*E,684*E-u)
         u0=(A*(j-kk))//(B+1) if j>=kk else ((A+1)*(j-kk))//B
-        u=max(u,u0,w-306*E,-184*E-q-2-W)
-        U=min(U,up((A+1)*(k+kk),B),W+82*E,684*E-q-w)
+        u=max(u,u0,w-306*E,-184*E-W)
+        U=min(U,up((A+1)*(k+kk),B),W+82*E,684*E-w)
         if w>W or u>U:
             return False
         if not (ell(dv,w-U,W-u) and ell(q+1,w+u,W+U,H)):
@@ -495,7 +497,7 @@ def run():
     print('First length and second cutoff',max(x[0] for x in data),max(x[4] for x in data))
     axes,left=verify(data,cnt)
     print('Distinct fixed lengths',dict(cnt))
-    assert (len(data),max(x[4] for x in data),cnt['dyadic'],cnt['independent'])==(614,4096,716,165)
+    assert (len(data),max(x[4] for x in data),cnt['dyadic'],cnt['independent'])==(614,4096,731,170)
     print('Fixed coordinate products',axes)
     print('Last relative norm test',left)
     assert sorted(axes)==[

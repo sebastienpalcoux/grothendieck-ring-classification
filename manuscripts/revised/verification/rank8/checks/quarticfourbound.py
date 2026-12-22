@@ -135,7 +135,6 @@ def scalar(M,ph,i,H):
                     if Q*Q+4*w*w+2*b*b>1 or Q*Q/s+w*c+E>8:continue
                     R=max(5*s-2*Q-1,s+(Q-1)/2,4*L-s-Q-1,12*L-5*s-3*Q-3)
                     if m%3 and h%3:R=max(R,s)
-                    if h==9 and m%3:R=max(R,s+F(1,9))
                     if prices(ph,s,Q,R):yield (M,ph,i,h,c,a,j)
 
 
@@ -277,13 +276,17 @@ def eight(row,L):
     return True
 
 
-def unramified_nine(row):
+def single_nine(row):
     M,ph,i,h,c,a,j=row
     d,v,X,Y,m=M
-    if h!=9 or not m%3 or prod(ds(ph))%3==0:return True
+    if h!=9 or not m%3:return True
     z,b=poles(M,a,j)
     s=F(23,36)-z
     q=F(8,9)-b
+    if prod(ds(ph))%3==0:
+        assert cyclic(ph)==1 and (v%3 or (d%3==0 and v%9))
+        return 2*s+q<=F(1,10**7)+sum(root(H2(a,2,1))*(F(1,2) if a[0]%3 else 1)
+                                      for a in ph)
     # Local eigenvalues in ninths, on the three nontrivial modes.
     for n in product(range(-7,9,3),repeat=3):
         r=8-sum(n)
@@ -311,9 +314,9 @@ def finals():
     Z=first()
     M=[(r,L) for r in Z for L in matrices(r)]
     E=[(r,L) for r,L in M if r[3]!=8 or eight(r,L)]
-    W=[(r,L) for r,L in E if unramified_nine(r)]
+    W=[(r,L) for r,L in E if single_nine(r)]
     print('Four, bounded quadratic pair',len(Z),len(M),len(E),len(W))
-    assert (len(Z),len(M),len(E),len(W))==(16339,145,54,36)
+    assert (len(Z),len(M),len(E),len(W))==(16373,181,90,35)
     return W
 
 
@@ -323,7 +326,7 @@ def run():
     for (M,ph,i,h,c,a,j),(u,l,r,x,U,L,R,y) in W:
         assert (u,l,r,U,L,R)==(0,0,0,4,0,0)
         O.setdefault((ds(ph),h,c,M),[]).append((a,j,x,y))
-    assert len(O)==18
+    assert len(O)==17
     for (fields,h,c,M) in sorted(O):
         print('Bounded',fields,h,c,M,sorted(O[fields,h,c,M]))
 

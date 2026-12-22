@@ -60,7 +60,7 @@ coords(y)={my(P0=lift(120*y),c=vector(32,i,polcoef(P0,i-1)));if(denominator(c)!=
 print(t);
 print(row(apply(coords,S)));
 print(apply(row,N));
-\\ Characters of the two based rings. Basis order as printed in JSON.
+\\ Characters of the two based rings. A3 begins 1,f,X,fX. The Python wrapper reorders it for the JSON file.
 neg(f,j,m0)={my(X=if(m0==2,[1,f,f*j,j],[1,f,j,f*j]));concat(X,-X)};
 pos(f,w,m0)={my(y=f^6+3*w*f^3,X=if(m0==2,[1,(-f+2*(f-1)*y)/3,(-2*f+(2+f)*y)/3,(2*f+(1+2*f)*y)/3],[1,f,y,f*y]));concat(X,X)};
 characters(m0,s0)=Mat([pos(a,r,m0),pos(a,-r,m0),pos(am,r,m0),pos(am,-r,m0),neg(a,ii,m0),neg(a,-ii,m0),neg(am,s0*ii,m0),neg(am,-s0*ii,m0)]~);

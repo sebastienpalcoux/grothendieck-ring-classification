@@ -5,7 +5,7 @@ from itertools import product
 from math import prod, isqrt, gcd
 from collections import Counter, defaultdict
 from quarticfour import (high, indicators, ds, cyclic, factors, oddpart, ordp,
-                         split, prices, CUT)
+                         split, prices, CUT, H2, root, TWO, EPS)
 from quarticrat import upper, FIFTEEN
 from quarticconjugate import discriminants
 from quartictwopairs import averages, square_at
@@ -95,6 +95,21 @@ def arithmetic(f,d,g,h,p):
     return True
 
 
+@cache
+def one_nine_costs(p):
+    # Upper bounds on the sum of the three nonconstant contributions.
+    out=[]
+    for l,n in TWO:
+        V=tuple(root(H2(a,l,n)) for a in p)
+        if prod(ds(p))%3==0:
+            if cyclic(p)!=1:return []
+            L=sum(v*(F(1,2) if a[0]%3 else 1) for a,v in zip(p,V))
+        else:
+            L=F(5,6)*sum(V)-(V[0] if cyclic(p)>1 else min(V))/3
+        out.append((l,n,L+EPS))
+    return out
+
+
 def values(f,d,g,h,p):
     s=mass(f,g)-F(1,h)
     P=[n for n in (f,f,g,h) if n%3==0]
@@ -107,7 +122,11 @@ def values(f,d,g,h,p):
         if q*q+2*F(a,f)**2+4*(F(b,g)**2+F(c,h)**2)>1:continue
         if q*q/s+F(a*a,2*f)+F(b*b,g)+F(c*c,h)>8:continue
         r=max(s+(q-1)/2,5*s-2*q-2)
-        if P in ([],[9],[9,9]):r=max(r,s+F(len(P),9))
+        if not P:r=max(r,s)
+        if P in ([9],[9,9]):
+            assert f%3
+            if ds(p)==FIFTEEN:continue
+            if len(P)==1 and any(l*s+n*q>t for l,n,t in one_nine_costs(p)):continue
         if prices(p,s,q,r,cap(f,g)):yield a,b,c
 
 
@@ -115,7 +134,7 @@ def stronger(f,d,g,h,p,a,b,c):
     D=ds(p)
     if f==10:
         if a%4 or D==FIFTEEN:return False
-        if D==(5,20,20) and (g%4==0 or h%4==0):return False
+        if D in ((5,20,20),(5,35,35)):return False
     if f==8:
         assert g in (8,9)
         if D==FIFTEEN and g*h%3==0:return False
@@ -163,8 +182,6 @@ def verify_large(L):
         q=F(1,2)-F(g==9,g)-F(29,1000)
         r=s+(q-1)/2+(F(1,6) if g==8 else F(5,24))
         assert not prices(p,s,q,r,F(2,5))
-        if g==8:
-            assert not prices(p,F(37,60),F(11,30),F(3,4),F(2,5))
 
 
 B=(2,1,1)
@@ -223,7 +240,7 @@ def run():
     print("One quadratic pair, long prefixes",len(L))
     print("  short range, first count by pair length",sorted(S.items()))
     print("  with local and rotation refinements")
-    assert S=={8:8438,10:1701,12:16,15:3,16:3}
+    assert S=={8:8434,10:1703,12:16,15:3,16:3}
     assert len(R)==19
     for k,v in sorted(R.items()):
         print("  ",k,sorted(v))

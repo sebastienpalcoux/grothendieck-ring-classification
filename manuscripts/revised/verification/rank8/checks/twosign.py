@@ -43,7 +43,7 @@ def intervals():
                 yield c,N,i
                 assert c==8 and N==6 and 45<=i<=65
                 # Extra pairs of index >=2, with possibly a small omitted pair
-                P = (Q(1,2)-u)/35
+                P = (Q(1,2)-u)/34
                 norm = 6-R*R/t
                 assert norm>=0
                 for a,m in ((2,0),(1,Q(1,50))):

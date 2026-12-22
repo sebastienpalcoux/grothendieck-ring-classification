@@ -22,7 +22,7 @@ def cases():
                 if y<=0 or O>=Q(1,5) or D*D+Q(5,2)*y*y>1:
                     continue
                 for q,b,cost,_ in indicators((i,k)):
-                    t = max(0,minimum-q)
+                    t = max(Q(0),minimum-q)
                     if q*q+t*t/2>1 or cost+t*t/y>8:
                         continue
                     if any(10*h*h*O+(h*D+b)**2+

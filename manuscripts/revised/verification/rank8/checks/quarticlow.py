@@ -126,7 +126,8 @@ Pair=namedtuple('Pair','i m v u r X Y')
 def pair_values(K,z):
     for sign in (-1,1):
         a=[8*z.X*z.m,0,0,0]
-        a[z.i]=8*z.Y*z.m*sign
+        # At conductor 80 over Q(sqrt(10)), the field basis uses sqrt(10).
+        a[z.i]=8*z.Y*z.m*sign*(2 if K.ds==(40,80,80) else 1)
         yield tuple(a)
 
 

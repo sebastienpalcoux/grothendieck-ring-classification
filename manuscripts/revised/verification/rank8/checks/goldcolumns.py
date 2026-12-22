@@ -23,7 +23,7 @@ def split(fs,field,b,test=scalar):
         if h==1:
             A.append(single(f) if fs.count(f)>1 else (int(b[t]),))
         elif h==2 and not f%2:
-            if d%4==0 and f%4==0:A.append(tuple(v for v in range(-isqrt(4*f),isqrt(4*f)+1,2)))
+            if d%4==0 and f%4==0:A.append(tuple(range(-2*isqrt(f),2*isqrt(f)+1,2)))
             else:A.append(tuple(range(-isqrt(4*f),isqrt(4*f)+1)))
         else:A.append((1,))
         t+=h

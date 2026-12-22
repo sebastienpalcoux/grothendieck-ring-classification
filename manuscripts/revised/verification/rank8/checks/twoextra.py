@@ -223,8 +223,9 @@ def moving():
                         n=1-v-2*r
                         if (2-n*Q(f,4))*lcm(l,h)%f:
                             continue
-                        if r and Q(v,l)+Q(v,h)+Q(n,f)+r*z!=Q(1,4):
-                            continue
+                        # The sharper pairing applies only at equality
+                        # in the column norm. Here the two entries r agree.
+                        assert 2*v*v+n*n+2*r*r < 4
                         B=isqrt(f*(3*h-j*j)//h)
                         for a in ([1] if f%2 else range(-B+B%2,B+1,2)):
                             A=3-Q(j*j,h)-Q(a*a,f)
@@ -359,8 +360,8 @@ def run():
             small.append(key)
         if a or b:
             assert not list(extend(data))
-    print("One extra label, moving pair above 32",big)
-    print("One extra label, moving pair at most 32",small)
+    print("One extra label, moving pair above 32",sorted(set(big)))
+    print("One extra label, moving pair at most 32",sorted(set(small)))
 
 
 if __name__=="__main__":

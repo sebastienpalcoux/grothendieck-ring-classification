@@ -33,9 +33,9 @@ def initial(a, x):
     for b in static_data(a):
         if 5 in a and a[0] == 4 and b[0]:
             continue
-        if 2*sum((r/v)**2 for v, r in zip(a, b)) > 1 or sum(r*r/v for v, r in zip(a, b)) > 8:
+        if 2*sum((Q(r, v))**2 for v, r in zip(a, b)) > 1 or sum(Q(r*r, v) for v, r in zip(a, b)) > 8:
             continue
-        yield 4*x+1-sum(r/v for v, r in zip(a, b)), b
+        yield 4*x+1-sum(Q(r, v) for v, r in zip(a, b)), b
 
 
 def heads(five):
@@ -53,12 +53,12 @@ def heads(five):
 
 
 def valid(fs, x, b):
-    t = 1-sum(r/v for v, r in zip(fs, b))
+    t = 1-sum(Q(r, v) for v, r in zip(fs, b))
     if 5 in fs and fs[0] == 4 and b[0]:
         return False
-    if 4*x+t > Y or 2*sum((r/v)**2 for v, r in zip(fs, b))+t*t/2 > 1:
+    if 4*x+t > Y or 2*sum((Q(r, v))**2 for v, r in zip(fs, b))+t*t/2 > 1:
         return False
-    if sum(r*r/v for v, r in zip(fs, b))+t*t/x > 8:
+    if sum(Q(r*r, v) for v, r in zip(fs, b))+t*t/x > 8:
         return False
     return all(abs(h*x+t) <= C*root(Q(2, 5))+E for h, C in LIMITS)
 

@@ -30,8 +30,8 @@ ROWS=[
  ('A1^3','8',37,'01121223','02134657 01234567 04152637',[0]),
  ('A2+A1','8',67,'01011212','01234567 03124756 04152637',[0]),
  ('A3','4',96,'0101','0123 0312 0123',[-40,40]),
- ('A3','8a',127,'01122334','01234567 01243657 02134657',[0]),
- ('A3','8b',127,'01122334','01234567 02143567 02134657',[0]),
+ ('A3','8a',129,'01122334','01234567 01243657 02134657',[0]),
+ ('A3','8b',129,'01122334','01234567 02143567 02134657',[0]),
 ]
 
 @lru_cache(None)
@@ -151,12 +151,12 @@ def dimension_test(L):
                 all5[d].add(k)
                 break
         else:raise AssertionError(r['key'])
-    assert dict(all5)=={1:{4,6,10,12},2:{10},3:{5,8,15,24},4:{20,45},6:{60}}
+    assert dict(all5)=={1:{4,6,10,12},2:{10},3:{5,8,15,20,24},4:{20,45},6:{60}}
 
 def output():
     targets={37:('Fib3',tensor(tensor(fib,fib),fib)),
              67:('Fib2D2',tensor(fib,D2)),
-             96:('H4',h4()),127:('H8',hecke_extension(5,7))}
+             96:('H4',h4()),129:('H8',hecke_extension(5,7))}
     R0=json.loads((BASE/'rank8-rings.json').read_text())
     rings=R0['realized']
     dimension_test(rings+R0['unresolved'])
@@ -184,8 +184,8 @@ def output():
                                 for p in S.split()],root_orbit=vertices,
                 phase_exponents=ph,
                 internal_end={w or 'e':b for w,b in zip(words,B) if b}))
-    assert Counter(seen.values())=={37:22,67:4,96:2,127:16}
-    assert byring=={37:24,67:4,96:4,127:16}
+    assert Counter(seen.values())=={37:22,67:4,96:2,129:16}
+    assert byring=={37:24,67:4,96:4,129:16}
     return dict(title='Rank-eight Morita duals of positive Fibonacci Hecke categories',
         source_convention='Fixed labelled sources. Colours 1,2,3 in order. The edge of A2+A1 is 12.',
         graph_convention='Vertices start at 0. Each matching exchanges its endpoints and adds a loop at the higher one.',
@@ -198,7 +198,7 @@ def run():
     o=output()
     assert o==json.loads(TARGET.read_text())
     print('ADE, fixed sources. Dual numbers, objects and algebra classes')
-    for n in (37,67,96,127):
+    for n in (37,67,96,129):
         L=[x for x in o['objects'] if x['ring_number']==n]
         print(n,len(L),sum(len(x['phase_exponents']) for x in L))
 

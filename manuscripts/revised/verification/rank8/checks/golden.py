@@ -177,7 +177,7 @@ def triples():
         assert pos((c-x,d-y))
     for z in small:
         w,e,_=data(z)
-        if e*e+5*max(0,1-w-Q(6,1200))**2/3>1:continue
+        if e*e+5*max(Q(0),1-w-Q(6,1200))**2/3>1:continue
         assert 4*(1-w)>root(Q(27,5))+Q(24,1200)+2*root(Q(24,1200))
     assert 5>root(Q(36,5))+Q(32,1200)+2*root(Q(32,1200))
     prefixes=0

@@ -402,9 +402,9 @@ Static remainder (8, 6, 2, 32, 16, 4, (8, 16, 16, 16), 2)
 One moving pair, prior to dimensions [((5, 4, 6, 160, 3, 16, 5, 16), 1), ((8, 4, 2, 48, 1, 8, 12, 24), 2), ((8, 4, 2, 48, 1, 8, 16, 16), 3), ((8, 4, 3, 80, 1, 16, 8, 8), 2), ((8, 6, 2, 96, 1, 8, 6, 48), 1), ((8, 6, 2, 96, 1, 8, 8, 16), 2)]
 After dimensions and rational rows [(5, 16, 6, 160, 132)]
 Shortest indices [((5, 1), 70), ((5, 2), 55), ((8, 1), 70), ((12, 1), 14)]
-Two quadratic orbits, first pair 45
-Two quadratic orbits, both pairs [(3, 12, 1, 1, 4, 12)]
-Single quartic orbit [(5, 3, 16, 2, 16, 0), (8, 3, 60, 1, 12, 0)]
+Two quadratic orbits, first pair 54
+Two quadratic orbits, both pairs [(5, 6, 3, 20, 1, 1, 5, 5), (5, 8, 3, 12, 1, 1, 4, 12), (5, 8, 3, 20, 1, 1, 5, 5)]
+Single quartic orbit [(5, 6, 3, 20, 1, 5, 0), (5, 8, 3, 16, 2, 16, 0), (5, 8, 3, 20, 1, 5, 0), (8, 6, 3, 60, 1, 12, 0)]
 Two fixed points, cubic negative orbit: 33007 18 [(3, 21, (42, -21, 21), '34/3'), (5, 5, (30, 15, 5), '56/5'), (7, 7, (14, -21, -35), '60/7'), (21, 21, (42, -21, -63), '40')]
 Two fixed points, cubic conductor 31: no polynomials
 Two fixed points, rational complement: 7 5 []
@@ -413,7 +413,7 @@ Two fixed points, rational complement: 13 1 []
 Two fixed points, rational complement: 19 0 []
 Quartic positive projection, fields, rays and scales: 319 58 167485 64
 Quartic pairs (equal, unequal), projected bases: 12 2 43
-Quartic bounded survivors: 0
+Quartic bounded survivors (positive, D > 10^10): 2
 two fixed, local 0 ((0, 0, 0), (0, 0, 0), (128, 128, 128))
 two fixed, local 1 ((0, 0, 0), (0, 0, 0), (128, 0, 0))
 two fixed, local -1 ((0, 0, 0), (32, 32, 0), (512, 256, 0))
@@ -433,7 +433,7 @@ Positive rows (17, 2, 272, ((66, 1), (16, -4), (64, -64), (68, 68)), ((8, -1, 0,
 Positive rows (105, 2, 840, ((82, 1), (80, -80), (120, -180), (168, 336)), ((5, 1, 0, 0, -1), (6, -1, 1, 0, 0), (28, -1, -2, 4, 0)))
 Two fixed points, shared negative four, moving pair [('angle', 205), ('bound', 1106), ('index', 63), ('mass', 599), ('norms', 34), ('planes', 2256), ('signs', 380), ('window', 278)]
 After exchanging fixed positions ((8, 1, 8, 16, 2, 32), ((6, 4, 4, 8), (1, -4, -4, 8), (2, 0, 0, -4), (1, 0, -1, -1), (-1, 2, -2, 0)))
-Two shared negative labels, missed four, fields other than five [(8, 1, 16, 0, 0, 8, 8, 8), (8, 2, 32, 0, 0, 8, 8, 16), (8, 2, 32, 1, 8, 16, 0, 0), (12, 2, 24, 1, 4, 12, 0, 0)]
+Two shared negative labels, missed four, fields other than five [(8, 1, 16, 0, 0, 8, 8, 8), (8, 2, 32, 0, 0, 8, 8, 16), (8, 2, 32, 1, 8, 16, 0, 0), (8, 3, 48, 1, 12, 8, 0, 0), (12, 2, 24, 1, 4, 12, 0, 0)]
 Discriminant five 204 32 [(6, 80, (1, 0, 0, 8, 8, 40), 6)]
 Fixed multiplicities (2, 32, 16) []
 Fixed multiplicities (2, 96, 64) [((3, 2, 2, 4), (2, 2, 2, 2))]
@@ -522,12 +522,12 @@ Equal Fibonacci lengths {'labels': 77, 'sums': 134, 'planes': 133, 'axes': 12, '
 Joint Fourier tests [((3, 0), ((0, 0), (-1, 0), (1, 0)), ((1, 0), (1, 0), (1, 0)), (2, 0)), ((8, 0), ((-2, 0), (2, 0), (2, 0)), ((2, 0), (1, 0), (1, 0)), (2, 0))]
 Both norms large, boxes 179
 First length and second cutoff 10580 4096
-Distinct fixed lengths {'first': 287480, 'rows': 614, 'pairs': 3340, 'sums': 23155, 'planes': 1048, 'dyadic': 716, 'congruences': 167, 'independent': 165, 'parameters': 41}
+Distinct fixed lengths {'first': 287480, 'rows': 614, 'pairs': 3343, 'sums': 23244, 'planes': 1068, 'dyadic': 731, 'congruences': 172, 'independent': 170, 'parameters': 41}
 Fixed coordinate products [((2, 0), ((-1, 0), (0, 0), (0, 0)), (3, 0), ((1, 0), (-1, 0), (0, 0))), ((2, 0), ((-1, 0), (0, 0), (0, 0)), (6, 0), ((1, 0), (0, 0), (2, 0)))]
 Last relative norm test [((4, 0), ((-1, 0), (1, 0), (1, 0)), (12, 0), ((1, 0), (1, -2), (-1, 2)), (-1, 2))]
-Inventory: 131 realized (97 commutative, 34 noncommutative), 0 unresolved listed candidates
-All 131 based tensors, dimensions, order and distinct kappa values verified.
-Realized by maximum multiplicity: [(1, 48), (2, 29), (3, 19), (4, 5), (5, 1), (6, 11), (7, 2), (8, 1), (9, 1), (10, 5), (12, 1), (14, 1), (15, 1), (16, 1), (19, 1), (21, 1), (23, 1), (27, 1), (42, 1)]
+Inventory: 133 realized (98 commutative, 35 noncommutative), 0 unresolved listed candidates
+All 133 based tensors, dimensions, order and distinct kappa values verified.
+Realized by maximum multiplicity: [(1, 48), (2, 29), (3, 19), (4, 6), (5, 1), (6, 11), (7, 2), (8, 1), (9, 1), (10, 5), (12, 1), (14, 1), (15, 1), (16, 1), (17, 1), (19, 1), (21, 1), (23, 1), (27, 1), (42, 1)]
 Moving lengths with positive conjugate {'shapes': 135, 'lengths': 3197, 'reciprocals': 2385, 'traces': 49, 'Gram': 550, 'all coordinates': 272, 'moments': 145} survivors 0
 Fibonacci opposite pairs (xi, after cuts, delta): [[124, 1, 0], [119, 3, 0], [216, 0, 0], [218, 0, 0], [32, 0, 0], [25, 0, 0], [252, 1, 0], [267, 14, 5], [197, 1, 0], [197, 2, 0]]
 Fibonacci opposite pairs, totals: [1647, 22, 5]
@@ -679,7 +679,7 @@ After dyadic tests: 16
 Possible initial triples above 1024: [(4, 6, 6), (4, 6, 7), (4, 6, 8), (4, 6, 9), (4, 6, 10), (4, 6, 12), (4, 6, 14), (4, 6, 18), (4, 6, 22), (4, 7, 10), (4, 8, 10)]
 Static lists with means and fields: 2886 224
 Special lists with one or two static orbits: [(4, 9, 9, 9), (6, 6, 6, 6), (6, 6, 9, 9), (6, 6, 12, 12), (6, 6, 18, 18), (8, 8, 8, 8)]
-Dyadic stages (lists with fields, records): [(216, 2538), (174, 976), (52, 557), (51, 435), (17, 167)]
+Dyadic stages (lists with fields, records): [(245, 2783), (202, 1220), (66, 797), (65, 555), (17, 167)]
 After the four-column: 167
 Nonrational orbits at this stage: [(10, 5), (12, -3), (12, 8)]
 After the auxiliary columns: [((4, 8, 8, 16), 6), ((4, 9, 9, 9), 4), ((4, 9, 9, 16), 7)]
@@ -913,7 +913,7 @@ Three pairs at eight, high static and high index 10 8
   i, raw, progressions, indicators 6 3140 3 0
   i, raw, progressions, indicators 7 11181 50 154
   finite spectra before and after bounding n 45 165
-  spectra, lists, rows, unit equations 12 72 402 392
+  spectra, lists, rows, unit equations, relative traces 12 72 398 398 392
   distinct coordinate lists 40
   first cube -7/12 (2) 5/12 (2) 1/2 (192) 7/4 (2) 11/6 (192) 19/4 (2)
 Large static five, one large moving codegree 2
@@ -1026,7 +1026,7 @@ Quadratic, six static positions at 13 through 37, bounded lengths
   products by lengths [((4, 5, 5, 12, 24, 48), 4), ((4, 5, 5, 12, 32, 32), 6), ((4, 5, 5, 16, 24, 24), 6), ((4, 9, 9, 9, 9, 36), 8), ((5, 5, 8, 8, 12, 16), 6)]
   discriminant thirteen, records [('thirteen10C', 2), ('thirteen10R', 4), ('thirteen16C', 2), ('thirteen16R', 4)]
   remaining at twenty-four 2 [(4, ((5, 1), (5, 1), (12, 1), (8, -8), (16, 1)))]
-Rank 26: modular relations, second indicators, Vafa and both restrictions
+Rank 26: modular relations, second indicators, Vafa and all three restrictions
   L0 100 441578
   H2-H3 100 441578
   E1-E2 100 441578
@@ -1034,8 +1034,8 @@ Q4: duality, unitarity and 16 cyclic decompositions over Q(z)
 Fiber totals [16, 71, 69, 69, 82, 346, 359, 412, 39, 173, 209, 209, 39, 463, 463, 173]
 All 512 even coefficients agree with character inversion.
 Q2: other even category, 20 cyclic decompositions, coalgebra identities
-Nonzero commutator and restriction matrix verified.
-Rank 26: tube algebra gives L0 and six common induction summands.
+Q2 commutator, Q17 commuting matrices and four eigenlines, both restriction Gram matrices checked.
+Rank 26: tube algebra gives L0, Q2 and Q4 share six induction summands.
 Four static positions, discriminant twelve
   at large last [((4, 6, 6), 1, 4), ((4, 6, 6), 1, 6), ((4, 6, 6), 2, 18), ((4, 6, 6), 2, 24), ((4, 6, 6), 3, 14), ((4, 6, 7), 1, 4), ((4, 6, 8), 1, 4), ((4, 6, 9), 1, 4), ((4, 6, 10), 1, 4), ((4, 6, 11), 1, 4), ((4, 6, 12), 1, 4), ((4, 7, 7), 1, 4), ((4, 7, 8), 1, 4), ((4, 7, 9), 1, 4), ((4, 8, 8), 1, 4), ((6, 6, 6), 1, 4)]
   prefix, short rows, signs (4, 6, 10) 0 0
@@ -1085,7 +1085,7 @@ Four static codegrees at discriminant eight, last at least 21000
 Two large pairs at discriminant eight, coarse records 10984
   without four [((6, 7, 7, 12), (0, 1, 1, 8)), ((6, 7, 7, 12), (2, 1, 1, 4)), ((6, 7, 7, 12), (4, 1, 1, 0)), ((7, 7, 7, 8), (1, 1, 1, 4)), ((7, 7, 8, 8), (1, 1, 3, 3))]
   opposite signs [((4, 6, 12, 16), (2, 0, 0, 8), 16), ((4, 8, 8, 16), (2, 0, 0, 8), 16)]
-  sum equality [((4, 6, 8, 12), (0, 0, 4, 6), Fraction(5, 24), Fraction(1, 6)), ((4, 6, 12, 16), (0, 0, 6, 8), Fraction(7, 48), Fraction(7, 24)), ((4, 6, 12, 72), (0, 4, 2, 12), Fraction(55, 216), Fraction(25, 108)), ((4, 6, 12, 144), (0, 4, 2, 24), Fraction(109, 432), Fraction(13, 54))]
+  sum equality [((4, 6, 8, 12), (0, 0, 4, 6), Fraction(5, 24), Fraction(1, 6)), ((4, 6, 12, 16), (0, 0, 6, 8), Fraction(7, 48), Fraction(7, 24)), ((4, 6, 12, 72), (0, 4, 2, 12), Fraction(55, 216), Fraction(25, 108)), ((4, 6, 12, 144), (0, 4, 2, 24), Fraction(109, 432), Fraction(13, 54)), ((4, 8, 8, 16), (0, 0, 4, 8), Fraction(3, 16), Fraction(1, 4)), ((4, 8, 12, 12), (0, 4, 0, 6), Fraction(5, 24), Fraction(1, 4))]
   columns before extension [((4, 6, 8, 48), 7), ((4, 7, 7, 16), 39), ((4, 7, 8, 14), 4), ((4, 7, 14, 16), 5), ((4, 8, 8, 8), 133), ((4, 8, 8, 16), 178), ((4, 8, 8, 32), 184), ((4, 8, 9, 16), 68), ((4, 8, 12, 12), 58), ((4, 9, 12, 12), 3), ((4, 10, 10, 10), 1)]
   after extension [(((4, 6, 8, 48), (0, 2, 2, 14), 10), 3), (((4, 7, 8, 14), (0, 1, 2, 6), 8), 2), (((4, 8, 8, 8), (0, 2, 2, 2), 8), 344), (((4, 8, 8, 16), (0, 2, 2, 6), 10), 6)]
   lengths, scales, spectra, dimension tests 88211 6975573 1390 1259
@@ -1146,7 +1146,7 @@ Golden field with a five, even m masses [Fraction(11, 45), Fraction(43, 160), Fr
   mixed parity congruences 7722
   short index trials, survivors of the unit coefficient 12706 [((5, 5, 22, 22), 54, 19, 1001558430, 8591), ((5, 8, 12, 12), 48, 21, 36531345, 22112)]
 Golden field, H at least 10^8 without five
-Dyadic stages (lists with fields, records): [(217, 2583), (176, 1013), (53, 609), (52, 488), (20, 237)]
+Dyadic stages (lists with fields, records): [(248, 2848), (206, 1277), (69, 869), (68, 618), (20, 237)]
   nonrational pairs [((10, 5), 67), ((12, -3), 8), ((12, 8), 6)]
   final records [((4, 8, 8, 16), (0, 2, 2, 6), 6), ((4, 8, 8, 16), (2, 0, 0, 8), 54), ((4, 9, 9, 9), (2, 1, 1, 1), 4), ((4, 9, 9, 16), (2, 1, 1, 4), 7), ((4, 9, 9, 20), (2, 1, 1, 6), 6), ((4, 9, 9, 36), (2, 1, 1, 14), 2)]
 Golden field, two finite versions of the last-length bound
@@ -1322,7 +1322,7 @@ ADE, fixed sources. Dual numbers, objects and algebra classes
 37 22 24
 67 4 4
 96 2 4
-127 16 16
+129 16 16
   static records 49
 Five, two supplementary pairs, medium mass 100000 1200000 600 12 60 0
   static records 118
@@ -1355,13 +1355,13 @@ Quartic prime, two places, quadratic partner 7 5 0 0
   repeated seven, positions after the scalar tests [((8, 28, 56), 'singles', 4, 9, 0, 1), ((8, 28, 56), 'singles', 8, 8, 2, 2), ((8, 28, 56), 8, 8, 32, 8, 8, 2)]
   indicator on J, frames and minimum one-norm [(0, 3, '19/2'), (2, 4, '19/2')]
 Four in degree four, tail 8 [(6, 6), (8, 11), (8, 12)]
-  finite profiles 54 17
+  finite profiles 67 24
   matrices before and after trace congruence 311 0
   eight and sixteen [(16, (2, 2, 2), (8, 16, 16)), (25, (2, 2, 1), (8, 16, 16)), (32, (2, 2, 2), (8, 16, 16)), (36, (2, 2, 0), (8, 16, 16))]
-  single nine [(16, (8, 16, 16)), (25, (8, 16, 16)), (32, (5, 8, 40)), (49, (8, 16, 16))]
+  single nine [(40, (5, 15, 15))]
   rows and sign patterns at 81 (2, 10, 10)
   traces divided by four at conductor 16 [(1, 1, 1), (3, 3, 1), (3, 1, 3), (1, 3, 3)]
-Four and a conjugate pair, (f, discriminant, h), field counts [((8, -8, 8), 3), ((8, 8, 8), 3), ((10, 5, 9), 3), ((10, 5, 16), 3), ((10, 5, 36), 2), ((10, 5, 144), 1), ((12, 8, 8), 4), ((12, 8, 10), 1), ((16, -4, 8), 1), ((16, 8, 8), 5)]
+Four and a conjugate pair, (f, discriminant, h), field counts [((8, -8, 8), 3), ((8, 8, 8), 3), ((10, 5, 9), 1), ((10, 5, 16), 3), ((10, 5, 36), 2), ((10, 5, 144), 1), ((12, 8, 8), 4), ((12, 8, 10), 1), ((16, -4, 8), 1), ((16, 8, 8), 5)]
   biquadratic residues by valuation [(8192, 3072), (16384, 2048)]
   cyclic positive representatives and unit residues [(4, 240), (4, 192)]
 Dyadic quadratic partner at four, before parity [(8, 1, 6, 2, 28, 14, 2), (8, 1, 6, 2, 36, 6, 0), (12, 6, 6, 1, 6, 6, 0), (12, 6, 18, 5, 18, 6, 0), (24, 3, 6, 1, 12, 6, 0)]
@@ -1369,12 +1369,15 @@ Dyadic quadratic partner at four, before parity [(8, 1, 6, 2, 28, 14, 2), (8, 1,
   before and after pairing 46 [((5, 8, 40), (8, 1, 6, 2, 36, 6, 0), 48, 12)]
 Quartic six: fields, ramified with square residue, rational tests 9 3 [((6, 90, 12, 9), (5, 15, 15)), ((6, 90, 12, 9), (5, 20, 20))]
 Rational quartic rows, h >= 10000, prefixes and counts [((8, 8, 10), 6), ((8, 8, 11), 1), ((8, 8, 12), 3), ((8, 8, 13), 1), ((8, 8, 14), 3), ((8, 8, 15), 1), ((8, 9, 9), 1), ((8, 9, 10), 2), ((8, 9, 12), 1), ((8, 10, 10), 2), ((9, 9, 10), 2), ((9, 9, 12), 1), ((9, 10, 10), 3)]
-  h < 10000, counts by length [((8, 8, 10, 10), 6), ((8, 8, 16, 16), 10), ((8, 8, 16, 20), 1), ((8, 9, 9, 72), 1), ((9, 9, 9, 36), 1), ((9, 9, 12, 15), 1)]
+  h < 10000, counts by length [((8, 8, 10, 10), 6), ((8, 8, 16, 16), 10), ((8, 8, 16, 20), 1), ((8, 9, 9, 32), 3), ((8, 9, 9, 72), 1), ((9, 9, 9, 9), 2), ((9, 9, 9, 36), 1), ((9, 9, 12, 15), 1), ((9, 10, 10, 16), 2)]
   up to permutation of equal lengths
     (5, 8, 40) (8, 8, 10, 10) (2, 2, 0, 2)
     (5, 8, 40) (8, 9, 9, 72) (2, 1, 1, 8)
     (5, 8, 40) (9, 9, 9, 36) (1, 1, 1, 8)
     (5, 12, 60) (8, 8, 10, 10) (2, 2, 0, 2)
+    (5, 12, 60) (8, 9, 9, 32) (2, 1, 1, 4)
+    (5, 12, 60) (9, 9, 9, 9) (1, 1, 1, 1)
+    (5, 12, 60) (9, 10, 10, 16) (1, 0, 2, 4)
     (5, 13, 65) (8, 8, 10, 10) (2, 2, 0, 2)
     (5, 15, 15) (8, 8, 16, 16) (0, 2, 2, 4)
     (5, 15, 15) (8, 8, 16, 16) (2, 2, -2, 4)
@@ -1382,8 +1385,12 @@ Rational quartic rows, h >= 10000, prefixes and counts [((8, 8, 10), 6), ((8, 8,
     (5, 15, 15) (8, 8, 16, 16) (2, 2, 2, 2)
     (5, 15, 15) (8, 8, 16, 20) (2, 2, 2, 2)
     (5, 20, 20) (9, 9, 12, 15) (1, 1, 4, 1)
+    (8, 12, 24) (8, 9, 9, 32) (2, 1, 1, 4)
+    (8, 12, 24) (8, 9, 9, 32) (2, 1, 1, 6)
+    (8, 12, 24) (9, 9, 9, 9) (1, 1, 1, 1)
     (8, 16, 16) (8, 8, 16, 16) (2, 2, 2, 2)
-Two rational eights and a nine, endpoint tests 531 finite field and length choices 1217 before last bound 6
+Two rational eights and a nine, endpoint tests 531 finite field and length choices 2250 before last bound 16
+  after the last bound [((5, 8, 40), 9, (2, 2, 1, 1)), ((5, 12, 60), 9, (2, 2, 1, 1)), ((8, 12, 24), 9, (2, 2, 1, 1)), ((12, 17, 204), 9, (2, 2, 1, 1)), ((12, 21, 28), 9, (2, 2, 1, 1)), ((12, 33, 44), 9, (2, 2, 1, 1))]
 Three rational eights, h >= 648 [((5, 15, 15), 3), ((8, 16, 16), 3)]
   fields and (h, evaluation) (5, 8, 40) [(32, 2)]
   fields and (h, evaluation) (5, 15, 15) [(32, 2), (40, -2), (128, 2), (512, 2)]
@@ -1413,21 +1420,21 @@ Three rational eights, h >= 648 [((5, 15, 15), 3), ((8, 16, 16), 3)]
 Four rational eights after the local test [(5, 13, 65), (5, 17, 85), (5, 21, 105), (5, 33, 165), (13, 17, 221), (17, 17, 17)]
   biquadratic modes [((5, 13, 65), '010'), ((5, 13, 65), '01X'), ((5, 17, 85), '001')]
 Rational lengths on a quartic orbit [((5, 15, 15), 10, 6), ((5, 15, 15), 12, 6), ((8, 16, 16), 10, 6), ((5, 20, 20), 10, 6)]
-Rational lengths on a cubic orbit and a singleton [((5, 15, 15), 9, 18, 3, 4)]
+Rational lengths on a cubic orbit and a singleton [((5, 12, 60), 9, 9, 3, 1), ((8, 12, 24), 9, 9, 3, 1), ((8, 16, 16), 9, 18, 3, 4), ((5, 20, 20), 9, 18, 3, 2), ((5, 20, 20), 9, 18, 3, 4)]
 Two quadratic orbits with rational lengths [((8, 8), 144), ((8, 12), 4), ((8, 16), 5)]
   different lengths [((8, 12), (5, 8, 40), (4, 0)), ((8, 12), (8, 12, 24), (4, 0)), ((8, 16), (5, 15, 15), (4, 4))]
   four eights and a split quadratic subfield at two [(5, 13, 65), (5, 17, 85), (5, 21, 105), (8, 17, 136), (12, 17, 204), (12, 33, 44), (12, 57, 76), (13, 17, 221), (17, 17, 17)]
 One quadratic pair, long prefixes 14
-  short range, first count by pair length [(8, 8438), (10, 1701), (12, 16), (15, 3), (16, 3)]
+  short range, first count by pair length [(8, 8434), (10, 1703), (12, 16), (15, 3), (16, 3)]
   with local and rotation refinements
    (8, -8, 8, 8) [((8, 16, 16), 0, 2, 2), ((8, 16, 16), 4, 0, 0)]
-   (8, -8, 8, 9) [((5, 8, 40), 4, 0, 1), ((5, 13, 65), 4, 2, 1), ((8, 12, 24), 4, 0, 1)]
+   (8, -8, 8, 9) [((5, 8, 40), 4, 0, 1), ((5, 17, 85), 4, 2, 1), ((8, 17, 136), 4, 2, 1), ((12, 33, 44), 4, 2, 1)]
    (8, -8, 8, 16) [((5, 8, 40), 4, 0, 4), ((5, 13, 65), 4, 2, 2), ((5, 15, 15), 4, 0, 4), ((5, 20, 20), 4, 0, 4), ((8, 12, 24), 4, 0, 4), ((8, 16, 16), 4, 0, 4), ((12, 21, 28), 4, 0, 4)]
    (8, -8, 8, 20) [((5, 15, 15), 4, 0, 2)]
    (8, -8, 9, 9) [((8, 16, 16), 4, 1, 1)]
    (8, -8, 9, 36) [((8, 16, 16), 4, 1, 2)]
    (8, 8, 8, 8) [((8, 16, 16), 0, 2, 2), ((8, 16, 16), 4, 0, 0)]
-   (8, 8, 8, 9) [((5, 8, 40), 4, 0, 1), ((5, 13, 65), 4, 2, 1), ((8, 12, 24), 4, 0, 1)]
+   (8, 8, 8, 9) [((5, 8, 40), 4, 0, 1), ((5, 17, 85), 4, 2, 1), ((8, 17, 136), 4, 2, 1), ((12, 33, 44), 4, 2, 1)]
    (8, 8, 8, 16) [((5, 8, 40), 4, 0, 4), ((5, 13, 65), 4, 2, 2), ((5, 15, 15), 4, 0, 4), ((5, 20, 20), 4, 0, 4), ((8, 12, 24), 4, 0, 4), ((8, 16, 16), 4, 0, 4), ((12, 21, 28), 4, 0, 4)]
    (8, 8, 8, 20) [((5, 15, 15), 4, 0, 2)]
    (8, 8, 9, 9) [((8, 16, 16), 4, 1, 1)]
@@ -1497,7 +1504,7 @@ Four with a large quadratic member, coarse bound 30
   remaining [(((5, 8, 40), 8), 8, 2), (((5, 15, 15), 5), 9, 1)]
 Four with rational pole at least 10000 36 300 546 358 40 24
   exclusions [('inert', 2), ('odd', 6), ('parity', 2), ('saturation', 14)]
-Four, bounded quadratic pair 16339 145 54 36
+Four, bounded quadratic pair 16373 181 90 35
 Bounded (5, 8, 40) 16 2 (5, 5, 5, 1, 5) [(3, 1, 0, 0)]
 Bounded (5, 8, 40) 16 2 (5, 5, 10, 4, 8) [(8, 4, 0, 0), (8, 4, 4, 0), (8, 4, 4, 4)]
 Bounded (5, 8, 40) 16 2 (5, 5, 10, 4, 9) [(18, 8, 0, 0)]
@@ -1507,7 +1514,6 @@ Bounded (5, 8, 40) 16 2 (8, 2, 4, 1, 10) [(4, 1, 0, 0), (8, 3, 0, 0)]
 Bounded (5, 8, 40) 25 1 (5, 5, 10, 4, 9) [(18, 8, 0, 0)]
 Bounded (5, 8, 40) 32 6 (8, 1, 6, 2, 24) [(16, 6, 8, 0)]
 Bounded (5, 20, 20) 16 2 (5, 5, 10, 4, 9) [(18, 8, 0, 0)]
-Bounded (8, 12, 24) 9 1 (8, 1, 6, 2, 32) [(36, 12, 0, 0)]
 Bounded (8, 16, 16) 8 2 (8, 2, 4, 1, 8) [(0, 0, 0, 0), (4, 2, 0, 0)]
 Bounded (8, 16, 16) 8 2 (8, 2, 4, 1, 16) [(4, 0, 0, 0), (8, 2, 0, 0), (12, 4, 0, 0), (16, 6, 0, 0)]
 Bounded (8, 16, 16) 8 2 (8, 2, 4, 1, 18) [(4, 1, 0, 0), (8, 3, 0, 0), (12, 5, 0, 0)]
@@ -1519,6 +1525,20 @@ Bounded (8, 16, 16) 16 2 (8, 1, 6, 2, 32) [(36, 12, 0, 0), (36, 12, 2, 0), (36, 
 lambda 0 margin > 1/500 4W + lambda u > 291/500
 lambda 2 margin > 1/250 4W + lambda u > 981/1000
 lambda 4 margin > 9/1000 4W + lambda u > 767/1000
+2s-Q exclusion margin > 9/10000
+Bound 1 > 99/200
+Bound 2 > 83141/100000
+Bound 3 > 87097/100000
+Bound 4 > 88589/50000
+Bound 5 > -50841/20000
+Bound 6 > 749/50000
+Bound 7 > 503/25000
+Bound 8 > 1247/50000
+Bound 9 > 2033/100000
+Bound 10 > 923/50000
+Bound 11 > 1673/100000
+Bound 12 > 1509/100000
+Bound 13 > 623/50000
 lambda 0 margin > 17/25000 value before pair errors > 1081/2000
 lambda 4/3 margin > 53/100000 value before pair errors > 7673/10000
 lambda 4 margin > 11/5000 value before pair errors > 4011/5000
@@ -1545,6 +1565,837 @@ Large rational length, smaller one below 500 453 177
 Counter({'evaluations': 727267, 'moments': 388622, 'lengths': 47487, 'determinant': 35593, 'third': 13081, 'partners': 9104, 'first': 3022, 'second': 2467, 'sums': 1588, 'heavy': 90})
 Cases with discriminant eight after applying the condition at two 12
 Cases of discriminants five and five after applying local tests 16
-Quartic signed reciprocals [345, 8517, 166, 14, 35, 0]
+Quartic signed reciprocals [345, 8517, 166, 14, 35, 3, 0]
 C7+42 passed 3584 unitarity rows, 42410578 direct pentagon
 entries and 2286144 reduced cubic tests.
+  dyadic grid and eleven joint spectral bounds verified
+Two rational lengths and a large quadratic pair
+  profiles, including eights and bounded tests 35 9 7
+  g,h, lengths, indicators, third, retained 8 8 7 691 67 62
+  g,h, lengths, indicators, third, retained 8 9 24 4902 968 0
+  g,h, lengths, indicators, third, retained 8 16 12 887 186 0
+  g,h, lengths, indicators, third, retained 8 32 52 2985 1381 0
+  g,h, lengths, indicators, third, retained 9 9 90 14157 5281 0
+  g,h, lengths, indicators, third, retained 9 16 33 1247 1202 2
+  g,h, lengths, indicators, third, retained 10 10 30 3790 910 0
+  totals [('indicators', 28659), ('lengths', 248), ('retained', 64), ('third', 9995)]
+One quadratic pair, bounded lengths
+  lengths, indicators, third entries [('columns', 5196), ('lengths', 23871), ('pairs', 411), ('rows', 262), ('second', 636)]
+  after matrix tests 78
+  local tests [('8-9', 2), ('9-9-3', 3), ('9-9-ramified', 2), ('9-9-unramified', 8), ('eight', 4), ('eleven', 3), ('five', 1), ('half difference', 9), ('half sum', 17), ('inertia', 8), ('last', 16), ('three', 2), ('three-difference', 2), ('trace-90', 1)]
+  two nines, d X m conductors a lower bound [(5, 5, 4, (5, 8, 40), 4, 639), (5, 5, 4, (5, 8, 40), 6, 377), (5, 5, 4, (5, 13, 65), 6, 512), (5, 10, 8, (5, 8, 40), 14, 763), (5, 10, 8, (5, 8, 40), 20, 639), (5, 10, 10, (5, 8, 40), 20, 833), (5, 10, 10, (5, 8, 40), 22, 886), (8, 4, 8, (5, 8, 40), 8, 584)]
+  extra trace-90 rotation choices 7
+  d,X,m,a 5 5 3 3 middle conductor, lower and upper in thousandths [(12, 312, 308)]
+  d,X,m,a 5 5 5 3 middle conductor, lower and upper in thousandths [(13, 497, 485)]
+  d,X,m,a 5 10 8 8 middle conductor, lower and upper in thousandths [(8, 681, 167), (20, 1026, 167)]
+  d,X,m,a 5 10 8 20 middle conductor, lower and upper in thousandths [(8, 257, 167), (15, 235, 167), (20, 295, 167)]
+  d,X,m,a 5 10 9 18 middle conductor, lower and upper in thousandths [(8, 418, 400), (13, 554, 485), (20, 427, 400)]
+  d,X,m,a 5 10 10 22 middle conductor, lower and upper in thousandths [(8, 572, 400), (13, 708, 485)]
+  d,X,m,a 5 10 16 20 middle conductor, lower and upper in thousandths [(15, 401, 400)]
+  d,X,m,a 5 18 80 80 middle conductor, lower and upper in thousandths [(15, 426, 400)]
+  d,X,m,a 8 6 32 36 middle conductor, lower and upper in thousandths [(12, 475, 223), (16, 316, 223)]
+Binary caps at conductor 85 134 987578
+Signed fourth length at least 2000 0
+Small signed pair with quadratic ratio 5554 0
+Cyclic signed pair, scalar ranges 6753 355
+  shorter supplementary spectra (609, 7, 4)
+Equal signed pair (577, 1253, 239, 11)
+((4, 6, 10, 27), (1, 1, 1, 1), 5, (0, 2, 2, 1), (1, 1, 1, 2))
+((6, 36), (3, 1), 8, (4, 4), (3, 3))
+((6, 36), (3, 1), 8, (4, 6), (3, 3))
+((6, 9, 12), (2, 1, 1), 8, (2, 1, 4), (2, 1, 2))
+((6, 9, 12), (2, 1, 1), 8, (2, 1, 4), (2, 2, 1))
+((6, 10, 12), (1, 2, 1), 8, (2, 4, 2), (1, 3, 1))
+((8, 16), (3, 1), 8, (6, 2), (4, 1))
+((8, 16), (3, 1), 8, (6, 2), (4, 2))
+((8, 10), (2, 2), 8, (4, 4), (2, 3))
+((8, 10), (2, 2), 8, (4, 4), (2, 4))
+((8, 10), (2, 2), 8, (4, 4), (3, 2))
+  faithful mode (8, 16, 16) 29/8 17/8
+  faithful mode (5, 20, 20) 17/8 5/8
+Quartic trace dual {'D': 2, 'cases': 1861, 'delta': 1247, 'fdisc': 1861, 'fields': 54, 'gdisc': 3058, 'hdisc': 1902, 'lat': 31014, 'minimal': 9, 'mult': 1607, 'norm': 2, 'positive': 289, 'pt': 81028, 'rays': 2990245, 'real': 198346, 'shape': 212146, 'trace': 2657}
+Positive classes and Hasse survivors 16 10
+Modulus, paired classes, classes lifting through the derivative test 8 [(64, 0), (64, 0), (64, 0), (64, 0), (64, 0), (32, 0), (12, 0), (12, 0), (12, 0), (12, 0)]
+Modulus, paired classes, classes lifting through the derivative test 16 [(0, 0), (0, 0), (1024, 256), (1024, 256), (1024, 1024), (1024, 0), (384, 0), (384, 0), (384, 0), (384, 0)]
+Conductor 140 requires an integral valuation at least six
+Positive classes and Hasse survivors 16 10
+Dyadic signs, critical residues 32768 16
+Conductor 140 requires class 4 and integral valuation from 6 through 8
+Conductor 48: 533 local orders, rotation pairs 377868, 113715
+27 patterns, spectral tests 16 + 8 + 3, final counts 22058, 524, 8.
+Quartic ordinary complementary orbit, intervals 414308 0
+Ordinary height, fields with distinguished involution [(8, 12, 24), (12, 8, 24), (8, 16, 16), (5, 8, 40), (8, 5, 40), (5, 12, 60), (5, 20, 20), (5, 40, 40), (5, 15, 15)]
+Large ordinary dimension, quadratic units (8, 12, 24) 385603
+Large ordinary dimension, quadratic units (5, 8, 40) 332621
+Large ordinary dimension, quadratic units (5, 12, 60) 784722
+Large ordinary dimension, relative units (8, 16, 16) 50041
+Large ordinary dimension, relative units (5, 15, 15) 110867
+Large ordinary dimension, relative units (5, 20, 20) 70525
+Large ordinary dimension, relative units (5, 40, 40) 30727
+Ordinary complementary orbits, counts [3, 2, 2, 4, 6, 6, 2]
+Ordinary dimension, bounded range {'big': 134073, 'fit': 59709, 'mode': 1876, 'multiples': 5707, 'norm': 4398, 'rays': 140914, 'scale': 215, 'tryF': 18}
+  ordinary mass and indices (8, 12, 24) 8 137483/407680 1 3
+  ordinary mass and indices (5, 8, 40) 5 122107/352800 1 3
+Quadratic ratio, residue test 120 0
+Signed quartic lengths (8, 12, 24) 161
+Signed quartic lengths (5, 8, 40) 68
+Signed quartic lengths (5, 12, 60) 68
+Quadratic ratio, residue test 2 0
+Quadratic supplementary pair 145 80 0
+signed complement interval cells [102047, 31387, 34921, 97121]
+Conductor 60: nine secants, ten classes, 1138 local orders.
+By index exponent: {4: 2, 6: 5, 8: 50, 10: 11, 12: 490, 14: 10, 16: 456, 20: 86, 24: 28}
+Rational signed rows 3045 21138 5265 174
+Involution, possible fields [(5, 8, 40), (5, 12, 60), (5, 13, 65), (5, 15, 15), (5, 17, 85), (5, 20, 20), (5, 21, 105), (5, 24, 120), (5, 28, 140), (5, 29, 145), (5, 33, 165), (5, 35, 35), (5, 37, 185), (5, 40, 40), (5, 41, 205), (5, 44, 220), (5, 53, 265), (5, 55, 55), (5, 56, 280), (5, 57, 285), (5, 61, 305), (5, 69, 345), (5, 76, 380), (5, 88, 440), (5, 92, 460), (5, 95, 95), (5, 104, 520), (5, 115, 115), (5, 120, 120), (5, 155, 155), (8, 5, 40), (8, 12, 24), (8, 13, 104), (8, 16, 16), (8, 17, 136), (8, 21, 168), (8, 28, 56), (8, 29, 232), (8, 33, 264), (8, 37, 296), (8, 44, 88), (8, 48, 48), (8, 60, 120), (8, 76, 152), (8, 80, 80)]
+Quadratic field, primitive norm, traces, maximum bit length 8 2 4312 113
+Quadratic field, primitive norm, traces, maximum bit length 8 1 4311 766
+Quadratic field, primitive norm, traces, maximum bit length 5 1 7897 664
+Biquadratic cases, paired traces, triples, before trace test 34 344393 4980685 983
+Cyclic relative units and norm test 362893 294 [((5, 95, 95), 553)]
+Conductor 60, h = 8 : [298, 130, 476, 152, 33] and 2 energy tests
+Conductor 60, h = 10 : [212, 112, 32, 32, 2] and 0 energy tests
+Conductor 60, h = 24 : [245700, 0, 0, 0, 0] and 0 energy tests
+Cyclic lengths, columns, residues and completions 3689 4563 1819 94
+Cyclic remaining rows by conductor [(16, 20), (20, 1)]
+Generator, initial rectangles and successive survivors 34832 16 32 0
+(8, 12, 24) {'fields': 1, 'tests': 58, 'Z': 40, 'open': 1, 'alpha': 2, 'pair': 6}
+(8, 13, 104) {'fields': 1, 'tests': 7, 'pair': 6}
+(8, 16, 16) {'fields': 1, 'tests': 147, 'Z': 64, 'open': 5, 'alpha': 60, 'pair': 1}
+(5, 8, 40) {'fields': 1, 'tests': 705, 'Z': 429, 'open': 8, 'alpha': 136, 'pair': 6, 'other': 98}
+(5, 12, 60) {'fields': 1, 'tests': 30, 'Z': 14, 'open': 1, 'pair': 6}
+(5, 24, 120) {'fields': 1, 'tests': 13, 'pair': 6}
+(5, 28, 140) {'fields': 1, 'tests': 7, 'pair': 6}
+(5, 13, 65) {'fields': 1, 'tests': 13, 'pair': 6}
+(5, 17, 85) {'fields': 1, 'tests': 13, 'pair': 6}
+(5, 21, 105) {'fields': 1, 'tests': 13, 'pair': 6}
+(5, 29, 145) {'fields': 1, 'tests': 7, 'pair': 6}
+(5, 20, 20) {'fields': 1, 'tests': 91, 'Z': 58, 'open': 5, 'alpha': 10, 'pair': 1}
+(5, 40, 40) {'fields': 1, 'tests': 8, 'pair': 1}
+(5, 15, 15) {'fields': 1, 'tests': 755, 'Z': 552, 'open': 39, 'alpha': 78, 'pair': 1}
+(17, 17, 17) {'fields': 1, 'tests': 2, 'pair': 1}
+{'fields': 15, 'tests': 1869, 'Z': 1157, 'open': 59, 'alpha': 286, 'pair': 65, 'other': 98}
+Conductor 60, h=14: 58 patterns, 17 for the fourth rotation.
+37 refined patterns: 17 isolated, 14 direct, 6 energy.
+Signed quartic dimension, fields and rays 768 1386163 294384 168318 2613 2583
+Signed quartic dimension, scales through discriminant (1234, 2043, 516, 336)
+Signed quadratic dimension, scales through discriminant (21587, 4084, 541, 314)
+Remaining length lists and columns 34 2191
+Remaining length lists and columns 28 214
+Dimension quotients, fields and tests 20 72681 44035 19 15 13 8
+Last complementary evaluation ((5, 40, 40), 80, Fraction(13, 40), Fraction(3, 40), (4, 8, 8, 20), (1, 3, 1))
+Last complementary evaluation ((5, 40, 40), 80, Fraction(13, 40), Fraction(3, 40), (5, 8, 8, 10), (1, 3, 1))
+lower bounds 58
+(8, 12, 24) raw {'generated': 14694, 'scale': 7970, 'order': 7970, 'height': 3514} {'generated': 8603, 'scale': 4489}
+(8, 12, 24) {'generated': 14694, 'scale': 7970, 'order': 7970, 'height': 3514, 'pairs': 824927, 'pre': 171, 'extended': 144} {'generated': 8603, 'scale': 4489}
+(8, 16, 16) raw {'generated': 9095, 'scale': 4400, 'order': 4400, 'height': 1062} {'generated': 5683, 'scale': 3293}
+(8, 16, 16) {'generated': 9095, 'scale': 4400, 'order': 4400, 'height': 1062, 'pairs': 140547, 'pre': 9, 'extended': 3} {'generated': 5683, 'scale': 3293}
+(5, 8, 40) raw {'generated': 12697, 'scale': 8416, 'order': 8416, 'height': 3698} {'generated': 17276, 'scale': 7398}
+(5, 8, 40) {'generated': 12697, 'scale': 8416, 'order': 8416, 'height': 3698, 'pairs': 1455165, 'pre': 237, 'extended': 206, 'match': 1} {'generated': 17276, 'scale': 7398}
+(5, 12, 60) raw {'generated': 29961, 'scale': 13142, 'order': 13142, 'height': 4769} {'generated': 13026, 'scale': 3274}
+(5, 12, 60) {'generated': 29961, 'scale': 13142, 'order': 13142, 'height': 4769, 'pairs': 727154, 'pre': 154, 'extended': 141} {'generated': 13026, 'scale': 3274}
+(5, 24, 120) raw {'generated': 3049, 'scale': 442, 'order': 442, 'height': 309} {'generated': 402, 'scale': 19}
+(5, 24, 120) {'generated': 3049, 'scale': 442, 'order': 442, 'height': 309, 'pairs': 424} {'generated': 402, 'scale': 19}
+(5, 13, 65) raw {'generated': 4224, 'scale': 1120, 'order': 933, 'height': 506} {'generated': 1064, 'scale': 85}
+(5, 13, 65) {'generated': 4224, 'scale': 1120, 'order': 933, 'height': 506, 'pairs': 2388, 'pre': 1, 'extended': 1} {'generated': 1064, 'scale': 85}
+(5, 17, 85) raw {'generated': 663, 'scale': 134, 'order': 113, 'height': 97} {'generated': 323, 'scale': 14}
+(5, 17, 85) {'generated': 663, 'scale': 134, 'order': 113, 'height': 97, 'pairs': 195} {'generated': 323, 'scale': 14}
+(5, 21, 105) raw {'generated': 765, 'scale': 70, 'order': 62, 'height': 57} {'generated': 325, 'scale': 2}
+(5, 21, 105) {'generated': 765, 'scale': 70, 'order': 62, 'height': 57, 'pairs': 15} {'generated': 325, 'scale': 2}
+(5, 20, 20) raw {'generated': 23776, 'scale': 11467, 'order': 11467, 'height': 2152} {'generated': 12202, 'scale': 6806}
+(5, 20, 20) {'generated': 23776, 'scale': 11467, 'order': 11467, 'height': 2152, 'pairs': 500218, 'pre': 5, 'extended': 5} {'generated': 12202, 'scale': 6806}
+(5, 40, 40) raw {'generated': 4110, 'scale': 1380, 'order': 1380, 'height': 452} {'generated': 562, 'scale': 73}
+(5, 40, 40) {'generated': 4110, 'scale': 1380, 'order': 1380, 'height': 452, 'pairs': 1081} {'generated': 562, 'scale': 73}
+(5, 15, 15) raw {'generated': 37829, 'scale': 18834, 'order': 8631, 'height': 1858} {'generated': 38448, 'scale': 16985}
+(5, 15, 15) {'generated': 37829, 'scale': 18834, 'order': 8631, 'height': 1858, 'pairs': 1232640, 'pre': 3} {'generated': 38448, 'scale': 16985}
+E {'generated': 140863, 'scale': 67375, 'order': 56956, 'height': 18474, 'pairs': 4884754, 'pre': 580, 'extended': 500, 'match': 1} F {'generated': 97914, 'scale': 42438}
+(5, 8, 40) raw {'generated': 162988, 'scale': 34787, 'order': 34787, 'height': 5076} {'generated': 8770, 'scale': 1822}
+(5, 8, 40) {'generated': 162988, 'scale': 34787, 'order': 34787, 'height': 5076, 'pairs': 158393, 'pre': 17, 'extended': 17} {'generated': 8770, 'scale': 1822}
+(5, 8, 40) raw {'generated': 121334, 'scale': 25398, 'order': 25398, 'height': 3738} {'generated': 7497, 'scale': 2395}
+(5, 8, 40) {'generated': 121334, 'scale': 25398, 'order': 25398, 'height': 3738, 'pairs': 176647, 'pre': 11, 'extended': 10} {'generated': 7497, 'scale': 2395}
+(5, 12, 60) raw {'generated': 259227, 'scale': 46559, 'order': 46559, 'height': 5952} {'generated': 9129, 'scale': 1843}
+(5, 12, 60) {'generated': 259227, 'scale': 46559, 'order': 46559, 'height': 5952, 'pairs': 189843, 'pre': 10, 'extended': 9} {'generated': 9129, 'scale': 1843}
+(5, 13, 65) raw {'generated': 45631, 'scale': 7365, 'order': 6122, 'height': 1042} {'generated': 1068, 'scale': 56}
+(5, 13, 65) {'generated': 45631, 'scale': 7365, 'order': 6122, 'height': 1042, 'pairs': 1128} {'generated': 1068, 'scale': 56}
+(5, 20, 20) raw {'generated': 260693, 'scale': 58042, 'order': 58042, 'height': 3066} {'generated': 5004, 'scale': 1669}
+(5, 20, 20) {'generated': 260693, 'scale': 58042, 'order': 58042, 'height': 3066, 'pairs': 123621, 'pre': 1, 'extended': 1} {'generated': 5004, 'scale': 1669}
+(5, 15, 15) raw {'generated': 272636, 'scale': 52265, 'order': 23949, 'height': 1569} {'generated': 2537, 'scale': 374}
+(5, 15, 15) {'generated': 272636, 'scale': 52265, 'order': 23949, 'height': 1569, 'pairs': 22543} {'generated': 2537, 'scale': 374}
+E {'generated': 1122509, 'scale': 224416, 'order': 194857, 'height': 20443, 'pairs': 672175, 'pre': 39, 'extended': 37} F {'generated': 34005, 'scale': 8159}
+Conductor 60, mixed rows: 18 orbits, 2465 multisets, none integral.
+Large complementary lengths below the signed mass, certificates, cases, two alpha counts 264 105 5 49
+Quartic and quadratic signed lengths, cyclic tests 335 7262 3117 413 218 132
+Biquadratic polynomial fields, principal and additional field lists 131 1054 34
+Quartic signed dimension rays, tests and scales 2032517 348572 255626 15964 66227
+Supplementary quadratic pairs, common mode 1 True 6345 6014
+Supplementary quadratic pairs, common mode 2 True 3516 3159
+Supplementary quadratic pairs, common mode 2 False 1942 1776
+Lists of signed lengths through the discriminant 10949 10860 8408 8408 4945
+Signed mixed lengths, fields and dimensions 72 1260
+Quotient rays through dimensions 565691 204530 160821 8369 195
+Projection and discriminant 27 20 20 2 2
+Last pairs and rational codegrees [(16, (6, 48)), (96, (4, 4))]
+moment 0 16 524288 49152 16384
+moment 1 8 8192 4096 0
+moment 2 16 524288 65536 65536
+moment 3 8 8192 8192 1024
+orders 0 1 3 1
+rows 0 1 1 0 0 0 0 0
+orders 0 2 7 4
+rows 0 2 14 22 0 0 0 0
+orders 0 3 20 56
+rows 0 3 3813 18198 20 16 2 0
+orders 0 4 92 81
+rows 0 4 71982 1019448 1834 3167 193 64
+orders 0 5 192 20
+rows 0 5 95040 7788736 5957 219912 120 10
+orders 1 2 6 5
+rows 1 2 0 0 0 0 0 0
+orders 1 3 40 14
+rows 1 3 144 472 6 0 0 0
+orders 1 4 96 44
+rows 1 4 8088 33360 90 2 0 0
+orders 1 5 0 0
+rows 1 5 0 0 0 0 0 0
+orders 2 2 12 1
+rows 2 2 0 0 0 0 0 0
+orders 2 3 40 10
+rows 2 3 60 472 0 0 0 0
+orders 2 4 232 66
+rows 2 4 14652 95592 174 456 0 0
+orders 2 5 600 64
+rows 2 5 49920 1207424 1220 435406 112 0
+orders 3 2 6 1
+rows 3 2 0 0 0 0 0 0
+orders 3 3 96 9
+rows 3 3 16 32 0 0 0 0
+orders 3 4 256 58
+rows 3 4 4760 12128 43 28 0 0
+orders 3 5 96 20
+rows 3 5 8640 113536 24 40 0 0
+terminal 64 4 4 2
+Large signed orbit, conditional bounds and equal norms 40 755 274 207 64 250 1109
+lower bounds 70
+(8, 12, 24) raw {'generated': 11076, 'scale': 6716, 'order': 6716, 'height': 3194} {'generated': 4461, 'scale': 2289}
+(8, 12, 24) {'generated': 11076, 'scale': 6716, 'order': 6716, 'height': 3194, 'pairs': 498101, 'pre': 97, 'extended': 81} {'generated': 4461, 'scale': 2289}
+(8, 13, 104) raw {'generated': 217, 'scale': 57, 'order': 57, 'height': 55} {'generated': 265, 'scale': 146}
+(8, 13, 104) {'generated': 217, 'scale': 57, 'order': 57, 'height': 55, 'pairs': 1462, 'pre': 1, 'extended': 1} {'generated': 265, 'scale': 146}
+(8, 16, 16) raw {'generated': 8385, 'scale': 4795, 'order': 4795, 'height': 1153} {'generated': 2424, 'scale': 1238}
+(8, 16, 16) {'generated': 8385, 'scale': 4795, 'order': 4795, 'height': 1153, 'pairs': 71940, 'pre': 5, 'extended': 1} {'generated': 2424, 'scale': 1238}
+(5, 8, 40) raw {'generated': 12697, 'scale': 8419, 'order': 8419, 'height': 3681} {'generated': 5570, 'scale': 3227}
+(5, 8, 40) {'generated': 12697, 'scale': 8419, 'order': 8419, 'height': 3681, 'pairs': 850594, 'pre': 161, 'extended': 133} {'generated': 5570, 'scale': 3227}
+(5, 12, 60) raw {'generated': 29961, 'scale': 13872, 'order': 13872, 'height': 5058} {'generated': 8315, 'scale': 4658}
+(5, 12, 60) {'generated': 29961, 'scale': 13872, 'order': 13872, 'height': 5058, 'pairs': 1520387, 'pre': 250, 'extended': 231, 'match': 4} {'generated': 8315, 'scale': 4658}
+(5, 24, 120) raw {'generated': 2681, 'scale': 829, 'order': 829, 'height': 598} {'generated': 1343, 'scale': 814}
+(5, 24, 120) {'generated': 2681, 'scale': 829, 'order': 829, 'height': 598, 'pairs': 48978, 'pre': 13, 'extended': 12} {'generated': 1343, 'scale': 814}
+(5, 28, 140) raw {'generated': 309, 'scale': 35, 'order': 35, 'height': 34} {'generated': 580, 'scale': 55}
+(5, 28, 140) {'generated': 309, 'scale': 35, 'order': 35, 'height': 34, 'pairs': 414} {'generated': 580, 'scale': 55}
+(5, 13, 65) raw {'generated': 4224, 'scale': 1296, 'order': 1083, 'height': 602} {'generated': 1079, 'scale': 682}
+(5, 13, 65) {'generated': 4224, 'scale': 1296, 'order': 1083, 'height': 602, 'pairs': 29730, 'pre': 8, 'extended': 8} {'generated': 1079, 'scale': 682}
+(5, 17, 85) raw {'generated': 714, 'scale': 249, 'order': 210, 'height': 173} {'generated': 463, 'scale': 128}
+(5, 17, 85) {'generated': 714, 'scale': 249, 'order': 210, 'height': 173, 'pairs': 2451, 'pre': 1, 'extended': 1} {'generated': 463, 'scale': 128}
+(5, 21, 105) raw {'generated': 1162, 'scale': 289, 'order': 256, 'height': 216} {'generated': 990, 'scale': 231}
+(5, 21, 105) {'generated': 1162, 'scale': 289, 'order': 256, 'height': 216, 'pairs': 7012, 'pre': 3, 'extended': 3} {'generated': 990, 'scale': 231}
+(5, 29, 145) raw {'generated': 109, 'scale': 6, 'order': 5, 'height': 5} {'generated': 184}
+(5, 29, 145) {'generated': 109, 'scale': 6, 'order': 5, 'height': 5} {'generated': 184}
+(5, 20, 20) raw {'generated': 28434, 'scale': 16987, 'order': 16987, 'height': 2944} {'generated': 7591, 'scale': 4389}
+(5, 20, 20) {'generated': 28434, 'scale': 16987, 'order': 16987, 'height': 2944, 'pairs': 622317, 'pre': 4, 'extended': 3} {'generated': 7591, 'scale': 4389}
+(5, 40, 40) raw {'generated': 3498, 'scale': 1479, 'order': 1479, 'height': 526} {'generated': 1501, 'scale': 786}
+(5, 40, 40) {'generated': 3498, 'scale': 1479, 'order': 1479, 'height': 526, 'pairs': 24573} {'generated': 1501, 'scale': 786}
+(5, 15, 15) raw {'generated': 33514, 'scale': 16208, 'order': 7407, 'height': 1696} {'generated': 7715, 'scale': 4147}
+(5, 15, 15) {'generated': 33514, 'scale': 16208, 'order': 7407, 'height': 1696, 'pairs': 356424, 'pre': 1} {'generated': 7715, 'scale': 4147}
+(17, 17, 17) raw {'generated': 214, 'scale': 61, 'order': 22, 'height': 20} {'generated': 381, 'scale': 103}
+(17, 17, 17) {'generated': 214, 'scale': 61, 'order': 22, 'height': 20, 'pairs': 347} {'generated': 381, 'scale': 103}
+E {'generated': 137195, 'scale': 71298, 'order': 62172, 'height': 19955, 'pairs': 4034730, 'pre': 544, 'extended': 474, 'match': 4} F {'generated': 42862, 'scale': 22893}
+(5, 8, 40) raw {'generated': 162988, 'scale': 32102, 'order': 32102, 'height': 4704} {'generated': 9880, 'scale': 1771}
+(5, 8, 40) {'generated': 162988, 'scale': 32102, 'order': 32102, 'height': 4704, 'pairs': 142057, 'pre': 16, 'extended': 16} {'generated': 9880, 'scale': 1771}
+(5, 8, 40) raw {'generated': 109956, 'scale': 23656, 'order': 23656, 'height': 3516} {'generated': 10054, 'scale': 3850}
+(5, 8, 40) {'generated': 109956, 'scale': 23656, 'order': 23656, 'height': 3516, 'pairs': 265775, 'pre': 15, 'extended': 13} {'generated': 10054, 'scale': 3850}
+(5, 12, 60) raw {'generated': 211042, 'scale': 32534, 'order': 32534, 'height': 4320} {'generated': 11293, 'scale': 2081}
+(5, 12, 60) {'generated': 211042, 'scale': 32534, 'order': 32534, 'height': 4320, 'pairs': 153118, 'pre': 7, 'extended': 7} {'generated': 11293, 'scale': 2081}
+(5, 13, 65) raw {'generated': 43275, 'scale': 6637, 'order': 5521, 'height': 953} {'generated': 982, 'scale': 53}
+(5, 13, 65) {'generated': 43275, 'scale': 6637, 'order': 5521, 'height': 953, 'pairs': 998} {'generated': 982, 'scale': 53}
+(5, 20, 20) raw {'generated': 225126, 'scale': 48027, 'order': 48027, 'height': 2656} {'generated': 8243, 'scale': 2129}
+(5, 20, 20) {'generated': 225126, 'scale': 48027, 'order': 48027, 'height': 2656, 'pairs': 139060, 'pre': 1, 'extended': 1} {'generated': 8243, 'scale': 2129}
+(5, 15, 15) raw {'generated': 219801, 'scale': 36472, 'order': 16673, 'height': 1133} {'generated': 3549, 'scale': 343}
+(5, 15, 15) {'generated': 219801, 'scale': 36472, 'order': 16673, 'height': 1133, 'pairs': 15166} {'generated': 3549, 'scale': 343}
+E {'generated': 972188, 'scale': 179428, 'order': 158513, 'height': 17282, 'pairs': 716174, 'pre': 39, 'extended': 37} F {'generated': 44001, 'scale': 10227}
+Quartic signed dimension rays, tests and scales 3330516 1215535 895250 80755 175214
+Supplementary quadratic pairs, common mode 1 True 7799 7459
+Supplementary quadratic pairs, common mode 2 True 4154 3794
+Supplementary quadratic pairs, common mode 2 False 2525 2354
+Lists of signed lengths through the discriminant 13607 13607 10795 10795 6360
+Signed mixed lengths, fields and dimensions 94 1763
+Quotient rays through dimensions 620274 223297 314612 24315 563
+Projection and discriminant 161 130 129 126 83
+Last pairs and rational codegrees 83
+Pair, beta, translated coefficients, squares 48 176 21 0
+No long pair at the conductor of the dimension.
+Possible conductors [5, 8, 12, 13, 17, 21, 24, 28, 29, 40, 44, 56, 60, 77, 140]
+Scales, length lists, divisibility, scalar and discriminant 322453 5059 4627 3215 1675
+Dimensions before and after the trace inequalities 693 504
+Signed mixed lengths, fields and dimensions 61 504
+Quotient rays through dimensions 271448 110758 19815 20533 6613
+Projection and discriminant 6613 6586 6586 440 306
+Last pairs and rational codegrees 306
+Pair, beta, translated coefficients, Perron and products 245 6423 2063 1864 28
+((5, 8, 40), (160, 0, 56, 0), 40, (256, -112, 88, -40), Fraction(3, 10), Fraction(1, 2), ((1, 8, 2, 5), (2, 40, 10, 2)), ())
+((5, 8, 40), (160, 0, 56, 0), 40, (256, -112, 88, -40), Fraction(3, 10), Fraction(1, 2), ((2, 8, 2, 2), (2, 40, 10, 2)), ())
+((5, 8, 40), (160, 0, 56, 0), 40, (256, -112, 88, -40), Fraction(3, 10), Fraction(1, 2), ((2, 40, 10, 2),), (5, 20))
+((5, 8, 40), (160, 0, 56, 0), 40, (256, -112, 88, -40), Fraction(3, 10), Fraction(1, 2), ((2, 40, 10, 2),), (8, 8))
+((8, 12, 24), (48, 0, 0, 8), 16, (64, -16, -16, 8), Fraction(1, 2), Fraction(1, 4), ((1, 16, 6, 1), (1, 16, 6, 1)), ())
+((8, 12, 24), (48, 16, 0, 0), 96, (560, 192, -160, -112), Fraction(3, 8), Fraction(1, 8), ((1, 16, 6, 1),), (4, 4))
+((8, 16, 16), (16, 0, 0, 0), 16, (32, 0, -8, 0), Fraction(1, 2), Fraction(1, 4), ((1, 16, 6, 1), (1, 16, 6, 1)), ())
+Projected indicator choices [(10, -8, 4, 0), (12, -8, 2, 0)] []
+Signed quartic pairs, conductor lists 1618 185 624
+Fields and primary rays 186 513003 94906
+Supplementary rays and scales 2099267 305888 58827021
+Pairing and moments 14975 5299 1137 1043 848
+Quotient rays and matches 527540 227480 97187 16780 19555
+Joint projections, integral, strict 68 68 4
+Index or conductor eight [(1, 'pair'), (1, 'pair'), (324, 'index'), (10673289, 'index')]
+Conductor 60, vanishing entry at twenty: all five energy tests verified.
+Multiplicity rows and bounds in eighths [(6, 18), (4, 18), (4, 14), (3, 16), (2, 12)]
+Rows and residue lists [(12, 74), (16, 11), (26, 7), (8, 4)]
+Conductor 60, multiplicity three: both checks passed.
+Signed quartic pairs, conductor lists 1618 185 624
+Fields, support and supplementary rays 129 29 278848 60423 60329
+Primary rays and bounds 2685560 1773723 283836 89297
+Scales, congruences and moments 16160628 1255 465 106 104 104 99
+Quotient rays, scales and projections 888145 396836 123730 3807 5582 0 0 0
+Conductor 5 {'lists': 96869, 'lengths': 33608, 'moments': 31746, 'scales': 1725, 'sums': 5790, 'columns': 284, 'indicator': 270, 'constant': 93936, 'beta': 1199574, 'position': 837266, 'product': 190841}
+(5, 8, 40) 6557 6 [Fraction(25, 23), Fraction(361, 321), Fraction(2, 1), Fraction(289, 46), Fraction(2401, 321), Fraction(9, 1)]
+(5, 12, 60) 61 0 []
+(5, 24, 120) 2 0 []
+Modular survivors at unequal axes, total after completion 90 79
+Counter({'different': 79})
+Conductor 8 {'lists': 968182, 'lengths': 137855, 'moments': 113196, 'scales': 7337, 'sums': 15562, 'columns': 143, 'indicator': 139, 'constant': 933, 'beta': 2629, 'position': 1775, 'product': 527}
+(8, 5, 40) 70 4 [Fraction(5, 4), Fraction(2, 1), Fraction(9, 4), Fraction(5, 1)]
+(8, 12, 24) 38 4 [Fraction(49, 34), Fraction(2, 1), Fraction(50, 17), Fraction(3, 1)]
+Modular survivors at unequal axes, total after completion 92 117
+Counter({'different': 84, 'same': 33})
+Conductor 12 {'lists': 41005, 'lengths': 889, 'moments': 747, 'scales': 163, 'sums': 41, 'columns': 16, 'indicator': 16, 'constant': 40, 'beta': 115, 'position': 88, 'product': 41}
+(12, 8, 24) 19 2 [Fraction(2, 1), Fraction(32, 7)]
+Modular survivors at unequal axes, total after completion 5 8
+Counter({'different': 5, 'same': 3})
+Large rational singleton, mass and moment tests 144 1713 508
+Two failed congruences [(8, 20, 196, 16, 6, 4, 0), (8, 68, 1152, 14, 6, 8, 0)]
+Conductor 60, h=12: 490 orders, 7473 tuples, 16 energy tests.
+The last 1490 tuples all fail the local residue tests.
+row 21 4 48 309 510 48 2206 2208 627 617 7
+row 21 5 64 2416 9616 3040 1024 9680 4344 688 35
+row 21 6 144 0 0 0 0 0 0 0 0
+row 33 4 104 116 156 1 128 128 23 23 1
+row 33 5 128 1415 2274 751 2968 10917 2431 57 5
+row 33 6 248 2042 9695 5186 2565 17600 8442 178 49
+row 33 7 384 11017 98676 2638 288 2638 2638 44 4
+d = 21 spectra 42 energy below 3189/1000
+d = 33 spectra 59 energy below 2481/1000
+Both profiles excluded.
+60 certificates. Quartic supplementary ordinary orbits: 0.
+Other conductors beside the long quadratic pair [(5, 24, 'five'), (5, 24, 'sixes'), (5, 28, 'sixes'), (5, 40, 'sixes'), (8, 13, 'quadratic'), (8, 13, 'sixes'), (8, 17, 'sixes'), (8, 21, 'sixes'), (8, 24, 'sixes')]
+Conductor twelve, two short lengths and first indicator sum [(8, 12, 0, 12, 8), (8, 12, 6, 8, 2), (8, 12, 6, 12, 2), (8, 12, 6, 18, 2), (8, 12, 6, 50, 2), (12, 5, 6, 24, 2), (12, 5, 6, 30, 2), (12, 5, 8, 10, 2), (12, 5, 10, 10, 6), (12, 8, 6, 12, 2)]
+Signed quartic pairs, conductor lists 1618 185 624
+[('direct', 95), ('final', 18), ('finalc', 56), ('half', 9), ('indicators', 75), ('individual', 44), ('interval', 37), ('odd', 1), ('ordinary', 7), ('orientations', 98), ('rays', 25026), ('reciprocal', 178), ('scales', 538), ('third', 1)]
+Exact linear certificates 502
+* 2 0 1 2 0 0 0 0 0
+* 2 0 2 4 3 0 0 0 0
+* 2 0 3 12 15 6 0 0 0
+* 2 0 4 48 51 38 8 8 4
+* 2 1 2 2 0 0 0 0 0
+* 2 1 3 6 0 0 0 0 0
+* 2 1 4 28 219 292 126 68 13
+* 2 1 5 96 449 5215 1503 801 206
+* 2 1 6 144 40 20892 19622 10472 9464
+* 6 0 1 2 0 0 0 0 0
+* 6 0 2 7 3 0 0 0 0
+* 6 0 3 14 17 6 0 0 0
+* 6 0 4 64 51 36 12 12 6
+* 6 0 5 32 0 0 0 0 0
+* 6 1 2 2 0 0 0 0 0
+* 6 1 3 10 0 0 0 0 0
+* 6 1 4 8 143 292 120 120 32
+* 6 1 5 48 229 3938 1162 1162 460
+* 6 1 6 72 20 17308 20280 20280 19176
+2 1012 cost vectors, mixed upper bound below 3273/1000 pure planes 20
+6 493 cost vectors, mixed upper bound below 3447/1000 pure planes 9
+Long pair at twelve, supporting inequalities 151 [('block', 34), ('four', 16), ('last', 14), ('mass', 4), ('one pair', 24), ('quartic', 4), ('signed', 31), ('two pairs', 24)]
+Quadratic conductor, preliminary lists, survivors 5 33 4
+Quadratic conductor, preliminary lists, survivors 8 32 8
+Long pair at five, supporting inequalities 223 [('blocks', 43), ('mass', 8), ('one pair', 48), ('quartic', 8), ('rational', 15), ('separate four', 6), ('separate pair', 12), ('separate rational', 2), ('signed', 33), ('two pairs', 48)]
+Fixed pair at 5 (1273, 19, 16, 12, 17) Quadratic cases []
+Conductors [(5, 8, 40), (5, 12, 60), (5, 13, 65), (5, 15, 15), (5, 17, 85), (5, 20, 20), (5, 21, 105), (5, 24, 120), (5, 28, 140), (5, 35, 35), (5, 40, 40), (5, 44, 220), (5, 55, 55), (5, 56, 280), (5, 76, 380), (5, 95, 95), (5, 120, 120)]
+Fixed pair at 8 (101805, 48, 112, 112, 14) Quadratic cases [(1, 2), (3, 8), (5, 12), (36, 96), (40, 96), (72, 192)]
+Conductors [(8, 5, 40), (8, 12, 24), (8, 13, 104), (8, 16, 16), (8, 17, 136), (8, 21, 168), (8, 28, 56), (8, 29, 232), (8, 33, 264), (8, 44, 88), (8, 48, 48), (8, 60, 120), (8, 76, 152), (8, 80, 80)]
+Fixed pair at 12 (358, 2, 3, 0, 0) Quadratic cases []
+Conductors []
+Large rational singleton, mass and moment tests 1085 9265 3095
+(8, 20, 196, 16, 6, 4, 0) A,B 760 482
+(8, 68, 1152, 14, 6, 8, 0) A,B 1097 272
+Other conductors [(5, 24, 'five'), (5, 24, 'sixes'), (5, 28, 'sixes'), (5, 40, 'quadratic'), (5, 40, 'sixes'), (8, 13, 'quadratic'), (8, 13, 'sixes'), (8, 17, 'sixes'), (8, 21, 'sixes'), (8, 24, 'sixes')]
+Two short positions, previous rows and additions [(5, 8, 1061, 1), (8, 5, 138, 0), (5, 12, 82, 0), (8, 12, 5, 1), (12, 5, 4, 0), (12, 8, 1, 0)]
+Moving dimension certificates 374 [('5,12 block', 34), ('5,12 four', 16), ('5,12 last', 14), ('5,12 mass', 4), ('5,12 one pair', 24), ('5,12 quartic', 4), ('5,12 signed', 31), ('5,12 two pairs', 24), ('8,5 blocks', 43), ('8,5 mass', 8), ('8,5 one pair', 48), ('8,5 quartic', 8), ('8,5 rational', 15), ('8,5 separate four', 6), ('8,5 separate pair', 12), ('8,5 separate rational', 2), ('8,5 signed', 33), ('8,5 two pairs', 48)]
+5 Counter({'lists': 67284, 'boxes': 34759, 'table': 2167, 'cap': 2142, 'mom0': 1558, 'constant': 519, 'indicator': 518, 'nonconstant': 130, 'preliminary': 127, 'constant sums': 64, 'progressions': 48, 'tuples': 5})
+Remaining modular classes 5 180 180 {}
+8 Counter({'boxes': 150749, 'lists': 134568, 'cap': 46251, 'mom0': 41836, 'table': 24635, 'constant': 5968, 'indicator': 5878, 'preliminary': 2350, 'nonconstant': 777, 'constant sums': 379, 'progressions': 216, 'tuples': 41})
+Remaining modular classes 8 384 384 {((4, 4, 12, 4, 8), 1): 4, ((4, 4, 12, 4, 8), -1): 4, ((6, 6, 6, 2, 16), 1): 4, ((6, 6, 6, 2, 16), -1): 4}
+Common residue at five and eight 1023 [('divided group', 7), ('nine and eight', 6), ('nine and four', 4), ('nine pair', 36), ('nine without four', 16), ('residue', 352), ('short', 589), ('short six mass', 1), ('short six pair', 6), ('six', 3), ('unramified', 3)]
+Fields, main terms, gcd bits, pairs, maximum pair gcd, bit limit
+5 8 40 21604 785 15471 496936496473873548675660 750
+5 12 60 21604 785 36507 2615108734387529823300 750
+8 5 40 11795 876 28340 24852003996454440808860 855
+8 12 24 11795 876 32860 292285179499681878675 687
+12 5 60 15788 928 49950 5241999947085936219913817502132720 890
+12 8 24 15788 928 24543 4373035692011361061047601940700 890
+Fields, triples, surviving triples, minimum denominator
+5 8 40 263153 61 32623377
+5 12 60 622082 141 1040659
+8 5 40 349958 70 3105211
+8 12 24 252976 107 8436683
+12 5 60 898424 149 1690309
+12 8 24 441192 97 8527397
+5 Counter({'sums': 135130, 'lists': 114041, 'indicators': 55618, 'lengths': 34493, 'tables': 1536, 'kept': 1238})
+8 Counter({'lists': 258636, 'sums': 29374, 'lengths': 19466, 'indicators': 2361, 'tables': 348, 'kept': 320})
+12 Counter({'lists': 89085, 'lengths': 965, 'sums': 320, 'indicators': 46, 'tables': 31, 'kept': 30})
+Fields and tables Counter({((5, 8, 40), 1): 1151, ((8, 5, 40), 1): 280, ((5, 12, 60), 1): 87, ((8, 12, 24), 1): 30, ((12, 5, 60), 1): 14, ((12, 8, 24), 1): 12, ((8, 24, 12), 1): 10, ((12, 24, 8), 1): 4})
+Maximum M 8712
+Fields [(5, 8, 40), (5, 12, 60), (8, 5, 40), (8, 12, 24), (12, 5, 60), (12, 8, 24)]
+Counter({'evaluations': 10764292}) quadratic tuples 280
+Exceptional tuples by type Counter({3: 2478, 2: 13, 1: 13})
+Quadratic ratio: fraction (0), projection (1), trace modulus Counter({1: 169, 0: 57, 16: 38, 7: 10, 21: 2, 8: 1, 15: 1, 35: 1, 23: 1})
+Constant product: final modulus Counter({3: 586, 9: 300, 5: 296, 7: 235, 13: 229, 11: 204, 19: 188, 15: 165, 27: 77, 31: 72, 21: 40, 29: 40, 17: 11, 8: 8, 35: 6, 33: 5, 23: 5, 32: 3, 41: 2, 39: 2, 59: 1, 25: 1, 37: 1, 51: 1})
+Other types: last prime Counter({29: 9, 19: 7, 71: 5, 17: 4, 23: 1})
+Ordinary supplement at five and eight 610 [('four', 108), ('four column', 65), ('last', 12), ('pair', 116), ('quartic', 40), ('rational', 26), ('small', 3), ('two pairs', 240)]
+Signed indices, rational ordinary lengths (1, 7, 10, 13, 17, 20, 25, 36, 37, 40, 59, 69, 72, 77)
+Signed indices and conductor, one pair without four ((7, 8), (10, 8), (10, 40), (37, 8))
+With four, signed indices, conductor, entries and bound ((1, 8, (0, 0), 8), (7, 8, (0,), 8), (7, 8, (0,), 16), (7, 8, (0,), 36), (7, 8, (2,), 8), (7, 8, (2,), 16), (7, 8, (2,), 36), (13, 8, (0, 0), 8), (13, 8, (0, 0), 16), (13, 8, (0, 0), 36), (17, 8, (0, 0), 8), (17, 8, (0, 0), 16), (17, 8, (0, 0), 36), (25, 8, (0, 0), 8), (25, 8, (1, -1), 8), (40, 8, (0, 0), 8), (72, 8, (0,), 8), (72, 8, (0,), 16), (72, 8, (2,), 8), (72, 8, (2,), 16), (77, 8, (2,), 8))
+e j pairs preliminary orders masses survivors
+1 0 122 0 0 0 0
+1 1 0 0 0 0 0
+1 2 0 0 0 0 0
+1 3 0 0 0 0 0
+2 0 20415 71 72 185884 0
+2 1 2976 8 0 0 0
+2 2 704 4 0 0 0
+2 3 64 0 0 0 0
+An ordinary four at five and eight 311 [('column', 124), ('diagonal', 122), ('eight', 4), ('high sixteen', 15), ('higher ray', 13), ('large scale', 14), ('small scale', 4), ('twice square', 4), ('weight', 11)]
+Two rational lengths without four 208 [('columns', 183), ('forty', 3), ('higher ray', 3), ('lengths', 9), ('scale', 2), ('twelves', 2), ('two eights', 3), ('weight at 32', 1), ('weights', 2)]
+Signed grid at 8 and 16 [73, 92, 470, 152] 787
+Ordinary columns beside four 170 plus alternatives 2
+q 8 unit subgroup 512
+j 0 projective 1664 spans 174
+j 2 projective 2560 spans 198
+q 16 unit subgroup 32768
+j 0 projective 34816 spans 410 1442 1692 8 0
+j 2 projective 65536 spans 878 3696 7088 1440 0
+Rational ordinary lengths [('last length', 10), ('lengths', 339)]
+Two ordinary sixteens [73, 44, 249, 18] 384
+Three ordinary eights 463 [('bound', 3), ('large fourth', 9), ('large two', 7), ('mode', 5), ('one entry', 27), ('three columns', 375), ('traces', 8), ('two entries', 29)]
+q 8 unit subgroup 512
+j 0 orders 1630 pairs 7306722 preliminary 47374 types 4990
+mass 1868788 spectral 96978 signed 401080 R4 5873 R8 3280 R16 3254
+shapes 12 32 284 0
+j 2 orders 696 pairs 427496 preliminary 3136 types 454
+mass 10479 spectral 730 signed 3162 R4 1024 R8 922 R16 914
+shapes 0 0 0 52
+q 16 unit subgroup 32768
+j 0 spans at 128 8 spans at 16 4 residues at 16 64
+dyadic 32 with 3 32 with 3 and 5 32
+j 2 spans at 128 1440 spans at 16 24 residues at 16 768
+dyadic 384 with 3 128 with 3 and 5 0
+q 16 unit subgroup 32768
+span 1 projective 16 matches 16 pairs 21
+span 2 projective 16 matches 16 pairs 21
+span 3 projective 16 matches 16 pairs 21
+span 4 projective 16 matches 16 pairs 21
+span 5 projective 16 matches 16 pairs 21
+span 6 projective 16 matches 16 pairs 21
+span 7 projective 16 matches 16 pairs 21
+span 8 projective 16 matches 16 pairs 21
+Positive classes and Hasse survivors 16 10
+Signs modulo 128, retained 32768 4096
+k 5 before and after the odd triple 2048 128 256 1024 128 0
+k 6 before and after the odd triple 2048 0 128 1024 0 128
+k 7 before and after the odd triple 4096 0 0 0 0 0
+unit classes 32768 with odd projections 32768 reduction at eight 512
+q 16 unit subgroup 32768
+j 0 after odd tests 17280 spans 184 556 268
+orders 1320
+spans 472 exclusions 211 259 2
+Conductor 60, class 1791, signed orbits at three.
+Excluded 304 of 379 orders at h=16 and 66 of 78 at h=20.
+Positive classes and Hasse survivors 16 10
+Conductor 140, sign calculation at seven 4096 2
+Conductor 140, trace lattice at k = 5 checked 1024
+Conductor 140, trace lattice at k = 6 checked 1024
+j=0 classes at 16,32,64: 180 0 0
+j=1 classes at 16,32,64: 0 0 0
+j=2 classes at 16,32,64: 232 480 0
+j=3 classes at 16,32,64: 0 0 0
+orders j,e=2,5 480 208
+minimal translate spans 112, total nodes 1789816, survivors 0
+Conductor 60, H(0,0) and H(1,1), no surviving pairs.
+unit classes 32768 with odd projections 32768 reduction at eight 512
+q 16 unit subgroup 32768
+j 2 after odd tests 35840 spans 462 1872 2840
+orders 1781
+Order 217 class 286 signed 1
+Order 225 class 286 signed 1
+Order 233 class 286 signed 1
+Order 241 class 286 signed 1
+Order 249 class 0 signed 1
+Order 255 class 0 signed 1
+Order 261 class 0 signed 1
+Order 267 class 0 signed 1
+Order 742 class 280 signed 1
+Order 744 class 280 signed 1
+Order 745 class 280 signed 1
+Order 746 class 280 signed 1
+Order 755 class 280 signed 1
+Order 757 class 280 signed 1
+Order 768 class 280 signed 1
+Order 770 class 280 signed 1
+Order 779 class 280 signed 1
+Order 780 class 280 signed 1
+Order 849 class 280 signed 1
+Order 850 class 280 signed 1
+Order 853 class 280 signed 1
+Order 854 class 280 signed 0
+Order 857 class 280 signed 1
+Order 858 class 280 signed 0
+Order 861 class 280 signed 1
+Order 862 class 280 signed 0
+Order 1095 class 286 signed 1
+Order 1103 class 286 signed 1
+Order 1120 class 286 signed 1
+Order 1123 class 286 signed 1
+Order 1144 class 286 signed 1
+Order 1145 class 286 signed 0
+Order 1146 class 286 signed 1
+Order 1147 class 286 signed 0
+Order 1148 class 286 signed 1
+Order 1149 class 286 signed 0
+Order 1150 class 286 signed 1
+Order 1151 class 286 signed 0
+Order 1154 class 286 signed 1
+Order 1159 class 286 signed 1
+Order 1194 class 286 signed 1
+Order 1195 class 286 signed 1
+Order 1196 class 286 signed 1
+Order 1197 class 286 signed 1
+Status 0 count 4
+Status 1 count 601
+Status 2 count 721
+Status 3 count 67
+Status 280 count 18
+Status 286 count 22
+orders j,e=0,1 3 4
+counts 1 0 0 0 0 0 0 0 0
+orders j,e=0,2 14 44
+counts 2 0 462 18 10 0 0 0 0
+orders j,e=0,3 48 128
+counts 3 0 12180 3584 1936 0 0 0 0
+orders j,e=2,1 4 1
+counts 1 2 0 0 0 0 0 0 0
+orders j,e=2,2 10 35
+counts 2 2 24 4 0 0 0 0 0
+orders j,e=2,3 60 280
+counts 3 2 11760 2428 1522 49 40 40 10
+orders j,e=2,4 232 502
+counts 4 2 354900 902097 809345 10423 10228 2776 734
+Remaining cases [(2, 3), (8, 15), (10, 15), (12, 15)] 48
+orders j,e=2,4 232 502
+order 60 rows 2206 tests 8 survivors 0
+order 105 allows a nonconstant sign
+order 144 rows 2206 tests 8 survivors 0
+order 228 rows 4598 tests 8 survivors 0
+order 229 allows a nonconstant sign
+order 243 rows 2206 tests 8 survivors 0
+order 255 rows 2206 tests 8 survivors 0
+No mixed directions.
+Directions checked 421 961
+orders j,e=2,4 232 502
+order 105 line 8 c 0 -8 rows 125 leaves 4535 counts 16 8 0
+order 105 line 8 c 0 8 rows 125 leaves 4535 counts 16 8 0
+order 105 line 12 c -16 -8 rows 52 leaves 145 counts 4 4 4
+order 105 line 12 c -16 8 rows 52 leaves 145 counts 4 4 4
+order 105 line 12 c 0 -8 rows 84 leaves 289 counts 12 4 4
+order 105 line 12 c 0 8 rows 84 leaves 289 counts 12 4 4
+order 105 line 12 c 16 -8 rows 52 leaves 145 counts 4 4 4
+order 105 line 12 c 16 8 rows 52 leaves 145 counts 4 4 4
+order 229 line 8 c 0 -16 rows 77 leaves 1514 counts 8 0 0
+order 229 line 8 c 0 0 rows 193 leaves 8618 counts 44 8 0
+order 229 line 8 c 0 16 rows 77 leaves 1514 counts 8 0 0
+order 229 line 12 c -16 0 rows 68 leaves 195 counts 8 4 4
+order 229 line 12 c 0 0 rows 112 leaves 375 counts 20 4 4
+order 229 line 12 c 16 0 rows 68 leaves 195 counts 8 4 4
+orders j,e=2,4 232 502
+order 105 case 1 cells 256 kept 0
+order 105 case 2 cells 1024 kept 64
+order 105 case 3 cells 8192 kept 256
+order 229 case 1 cells 64 kept 0
+order 229 case 2 cells 256 kept 0
+order 229 case 3 cells 4096 kept 256
+Conductor 60, H(0,1) and H(1,0): 433 patterns, 13 energy tests.
+Conductor 60, h=20, class 1791. All eight remaining orders excluded.
+Conductor 60, h=16, class 1791. The mode at fifteen is not fixed at two.
+Eight more orders excluded, leaving 67.
+Conductor 60, classes 1201 and 1224. No order at h=16 and at most one at h=20.
+Conductor 60, valuation six. Both codes have 32 targets. No signed orbit survives.
+Conductor 60, class 1670. Seven of 73 orders, 3993 tuples, 126 with partial even mass.
+Conductor 120, valuation 15/2. The unit trace and moments leave at most nine orders.
+Conductor 60, h=16, class 1791. The order cannot contain the square root of five.
+Conductor 60, class 1670. All Fourier modes are nonzero. At most six orders, 2164 tuples.
+Conductor 120, valuation 15/2. The last rotation excludes dyadic levels above sixteen.
+Conductor 120, valuation 15/2. Five possible orders, seven equal signs and dyadic twist order sixteen.
+Conductor 60. Verified the paired test on four individual rows.
+Conductor 60. Verified the 512 residues and the additional test on four individual rows.
+Conductor sixty, class 1791 at h=16. Joint vacuum and transfer leave 14106 tuples in 48 orders.
+Conductor 60, class 1670. Only order 59, at most 181 tuples.
+Conductor 120. The three rotations, local rows and unit equations exclude valuation 11/2.
+Conductor 120, valuation six. Positive mass at eight, at most 48358 assignments on 345 orders.
+Conductor 120, valuation 15/2. The common regular signed orbit is excluded for the four pairs.
+Conductor 120, valuation 15/2. Shifting by a quadratic unit excludes the exceptional orbit.
+Conductor 60. Energy and exact phase costs exclude class 1670.
+Conductor sixty, class 1791 at h=16. The span test leaves 10754 tuples in 47 orders.
+Conductor 120, valuation 15/2. Two equal primitive masses require two orbits of size four.
+Conductor 60, class 1791. All seven signs agree, at most 6536 tuples in 46 orders.
+Conductor 60. The dyadic twist has order eight, at most 2880 tuples.
+Conductor 60, class 1791. The two separation tests leave 2086 tuples in 43 orders.
+Conductor 60, class 1791. Pure support at twenty leaves 1926 tuples in 42 orders.
+Conductor 120, valuation six. Excluded 628 single-mode assignments, at most 47730 remain.
+Conductor 60, class 1791. A second direction leaves 1820 tuples in 42 orders.
+Conductor 120, valuation 15/2. Outside the vacuum block at three, at most three projections for (2,7).
+Conductor 120, valuation 15/2. The pair (2,3) requires index 1120 and two sign characters 3.
+Conductor 60, class 1791. Separation at three in 746 of the 786 tuples with two real active modes.
+Conductor 60, class 1791. The joint cost leaves 1524 tuples in 39 orders.
+Conductor 60, class 1791. Two disjoint supports of four in 500 tuples. Separation at three and five in 470.
+Conductor 60, class 1791. The two real modes leave 1362 tuples in 39 orders.
+Conductor 60, class 1791. Separation at five leaves 1162 tuples in 31 orders.
+Conductor 120, valuation six. The paired test leaves 14092 assignments on 194 orders.
+Conductor 60, class 1791. The common sign at sixty excludes 56 tuples.
+Conductor 60, class 1791. The mixed square leaves 126 tuples for the pair at twenty, 1094 tuples in 29 orders in total.
+Conductor 120, valuation six. The contact and second-rotation tests leave 5030 assignments on 69 orders.
+Conductor 120, valuation 15/2. Rotation parity excludes the pair (2,3).
+Conductor 120, valuation 15/2. The adjoint test for (2,7) leaves nine projected tuples.
+Conductor 60, class 1791. The conductor-twenty pair leaves 30 tuples in eight orders.
+Conductor 60. The ten orders passing the negative sign test all violate the congruence at three.
+Conductor 60, class 1791. Both phases at five remove 258 tuples, leaving 740 in 29 orders.
+Conductor 120, valuation 15/2. The conductor-twelve columns pass the span test on all five orders.
+Conductor 60, class 1791. The conductor-twenty pair leaves six tuples in two orders.
+Conductor 120, valuation 15/2. The 111 dual certificates for 56 cases leave one projected tuple.
+Conductor 60, class 1791. The conductor-twenty pair leaves two tuples in one order.
+Conductor 60, class 1791. The imaginary and real phases leave 594 tuples on 28 orders.
+Conductor 120, precision 32. Both valuations have seven equal signs and z_0 > 0.0944.
+Conductor 60, class 1791. The last two with level eight on the conductor-twenty pair alone are excluded.
+Conductor 120, valuations 6, 13/2 and 7. The induction congruences and 109 center moments leave only positive signs.
+Conductor 60. Separation at five leaves eight of the 142 tuples.
+Conductor 60. The regular orbit rules out eight more tuples.
+Conductor 120, valuation six. Saturation at eight and twenty-four leaves 2858 assignments on 68 orders.
+Conductor 120, valuation six. The parity and projection tests leave 1564 assignments on 38 orders.
+Conductor 120, valuation six. The two exceptional profiles are excluded, leaving 728 assignments on 33 orders.
+Conductor 120, valuation 13/2. The dyadic twist order divides sixteen.
+Conductor 60. Joint congruences on four phases leave 260 tuples in 22 orders.
+Conductor 60. Parity and four columns of squared norm six leave 220 tuples in 21 orders.
+Conductor 120, valuation 13/2. The two primitive half-masses have a common support of size eight.
+Conductor 60. The four-label argument leaves 204 tuples in 21 orders.
+Conductor 60. The period-two argument leaves 202 tuples in 21 orders.
+Conductor 120, valuation 13/2. Nonzero vacuum coefficients at 8, 12, 40 and 120.
+Conductor 120. Eight bounds exclude valuation one at three.
+Conductor 60. The two angular tests leave 190 tuples in 19 orders.
+Conductor 120, valuation 13/2. All seven vacuum coefficients are nonzero.
+Conductor 60. The support dichotomy leaves 188 tuples in 19 orders.
+Conductor 120, valuation six. The angular tests leave at most 632 assignments on 33 orders.
+Conductor 60. The contact norm leaves 172 tuples in 11 orders.
+Conductor 120. Six bounds exclude valuation one at five.
+Conductor 120, valuation seven. The dyadic twist order divides sixteen.
+Conductor 120, valuation seven. The vacuum conjugates form a normal basis.
+Conductor 60. The pair test leaves 166 tuples in ten orders.
+Conductor 60. The regular orbit test leaves 160 tuples in nine orders.
+Conductor 120 at q=32. Checked both lists of signed lifts.
+Conductor 120. At 24 and 120 nine profiles remain. Every dyadic unit on the common support misses induction at three.
+Conductor 120 at q=32. Checked the additional real bounds.
+Conductor 60. The transitive orbit test leaves 152 tuples in nine orders.
+Conductor 120 at q=32. Checked the moment tests at order sixteen.
+Conductor 120, valuation six. The ratio tests leave at most 232 assignments.
+Conductor 120, valuation six. The three-column tests leave at most 208 assignments.
+Conductor 60. The two scales leave 148 tuples in nine orders.
+Conductor 120. Checked the orbit test at dyadic valuation seven.
+Conductor 120. At 24 and 120 the sharp coefficients leave 581258 assignments in seven profiles.
+Conductor 120. Checked the proper supports at dyadic valuation seven.
+Conductor 60. Contact costs leave 138 tuples in nine orders.
+Conductor 120, valuation six. The four-column tests leave at most 196 assignments.
+Conductor 120. Checked the signed lifts at dyadic valuation seven.
+Conductor 120. Excluded the isolated primitive mode of conductor eight.
+Conductor 60. Quantized contact norms leave 132 tuples in nine orders.
+Conductor 60. The half-mass case leaves 118 tuples in nine orders.
+Conductor 120. The common support at 24 and 120 leaves 85272 assignments in four profiles.
+Conductor 120. At 24 and 120 the full orbit test leaves 84132 assignments on 63 orders.
+Conductor 120. At 24 and 120 the block and sign tests leave 21864 assignments on 24 orders.
+Conductor 120. Checked the two- and three-mode support test at valuation seven.
+Conductor 120. Checked 440 orbit bounds and the four pairs at order sixteen.
+Conductor 120. The two further columns exclude the pair 24,120 at valuation 13/2.
+Conductor 60. The remaining imaginary phases at five leave 88 tuples.
+Conductor 120. Checked the three half masses at valuation seven.
+Conductor 120. Positive mass at sixty leaves 77544 signed lifts on 592 projections.
+Conductor 60. Short supports leave 50 tuples in five orders.
+Conductor 120. Checked the short groups at the three pairs involving eight.
+Conductor 60. The common character leaves 20 tuples in four orders.
+Conductor 60. The two second-rotation bounds leave 12 tuples in three orders.
+Conductor 120. Checked the stable input of size four at valuation seven.
+Conductor 120. Excluded nonunits on the three regular pairs involving eight.
+Conductor 60. Local spectral projections leave six tuples in three orders.
+Conductor 120, valuation six. At most 180 assignments remain.
+Conductor 120. The final profile excludes dyadic valuation six.
+Conductor 120. Checked the common supports at valuation seven.
+Conductor 120. Checked the angular certificates for groups of eight.
+Conductor 120. Excluded regular orbits of units at all three pairs involving eight.
+Conductor 60. Four central indicators leave four tuples in two orders.
+Conductor 120. At most 40 lifts at primitive masses 3/4 at eight and 1/4 at sixty.
+Conductor 120. Checked signatures on the smaller groups at valuation seven.
+Conductor 120. Checked the block and angular reductions at valuation seven.
+Conductor 120. Two quarter masses at eight and sixty leave at most 240 lifts.
+Conductor 120. Checked the nine profiles for the short orbits.
+Conductor 120. Checked symmetric weights and the column at twelve.
+Conductor 120. The parity and moment tests at eight and sixty exclude 17532 signed lifts.
+Conductor 120. The remaining first minimum at eight and sixty leaves at most 488 signed lifts.
+Conductor 120. The three coefficient equations exclude the pair (8,120).
+Conductor 120. Checked the two denominators at valuation seven.
+Conductor 60. A split support leaves two tuples in one order.
+Conductor 120. Checked eight angular exclusions at (8,24).
+Conductor 120. Checked the common support groups at valuation seven.
+Conductor 120. Checked indicators and angular bounds on common supports.
+Conductor 60. The last two tuples in class 1791 are excluded.
+Conductor 120. Checked the coefficient at five and weighted angular bounds.
+Conductor 120. All forty lifts with masses 3/4 and 1/4 at eight and sixty are excluded.
+Conductor 120. Both quarter masses at eight and sixty exclude all 240 remaining signed lifts.
+Conductor 120. All 488 remaining lifts with half masses at eight and sixty are excluded.
+Conductor 120. Four positive masses at order sixteen exclude 432 lifts, in two sets of 144 and 288.
+Conductor 120. Checked the leading characters at five on the two orbits at (8,24).
+Conductor 120. Excluded three patterns with positive primitive masses at sixty and one hundred twenty.
+Conductor 120. Checked the proper supports at saturation.
+Conductor 120. The two patterns with masses at eight, twenty-four and sixty exclude 1320 lifts.
+Conductor 120. Both energy intervals exclude row four at (8,24).
+Conductor 120. The three half masses are impossible. Excluded valuation 13/2.
+Conductor 120. Excluded the isolated primitive mode at 24.
+Conductor 120. Checked the further pairs at valuation seven.
+Conductor 120. Checked angular bounds on the common supports.
+Conductor 120. Checked completions for the second denominator at valuation seven.
+Conductor 120. Merged the four lists at valuation seven.
+Conductor 120. Checked the regular groups in the three further pairs.
+Conductor 120. Three half masses force X8 = 0 and Y8 = -1/2.
+Conductor 120. Checked the adjoint at the second rotation.
+Conductor 120. Checked second rotations on the regular groups.
+Conductor 120. Checked common supports by the Gram and local moment tests.
+Conductor 120. Checked radical sums and indicators on the first support.
+Conductor 120. Three half masses force two groups of four.
+Conductor 120. Checked the smaller groups in the further pairs.
+Conductor 120. Checked coordinate parity on proper supports.
+Conductor 120. No three half masses at valuation seven.
+Conductor 120. Checked common supports by coordinate and mixed moment tests.
+Conductor 120. Checked mixed moments on the first support.
+Conductor 120. Excluded the matched pairs at valuation seven.
+Conductor 120. Excluded the smaller groups in the further pairs.
+Conductor 120. Excluded the regular groups in the further pairs.
+Conductor 120. Checked the exceptional lists with companion three.
+Conductor 120. Excluded the two small groups with companion three.
+Conductor 120. Two half masses with loss, 184666 signed lifts in all.
+Conductor 120. No common group of eight with loss.
+Conductor 120. Checked Gram equalities on the three further pairs.
+Conductor 120. Smaller groups with loss, 143086 signed lifts in all.
+Conductor 120. Matched both integral supports on the three further pairs.
+Conductor 120. No common supports with loss, 139708 signed lifts in all.
+Conductor 120. Bounded nonintegral first columns.
+Conductor 120. Excluded the two groups at active indices (2,7).
+Conductor 120. At most 15802 lifts remain for disjoint supports at (2,3).
+Conductor 120. Companion seven forces nonintegral first columns.
+Conductor 120. Two half masses with loss, 912 left, 125372 signed lifts in all.
+Conductor 120. No such pairs with loss, 124460 signed lifts in all.
+Conductor 120. Disjoint supports at (2,3), 12468 lifts after the signed estimates.
+Conductor 120. Weighted mixed powers leave 15974 lifts.
+Conductor 120. Seven pure bounds remove 3436 signed lifts at valuation seven.
+Conductor 120. Uniformity modulo four leaves at most 11920 lifts for the disjoint pair.
+Conductor 120. The nonintegral pair has groups of four, eight and eight.
+Conductor 120. Joint local moments leave 13494 lifts.
+Conductor 120. The remaining 18 lifts with companion seven are excluded.
+Conductor 120. The difference vector leaves at most 11080 lifts for the disjoint pair.
+Conductor 120. Bounds on primitive phases leave 10498 lifts.
+Conductor 120. The primitive phase test leaves 6556 lifts on disjoint supports.
+Conductor 120. Two supports of size two are impossible on 51764 signed lifts.
+Conductor 120. The shifted phases leave 1790 lifts on disjoint supports.
+Conductor 120. Four active modes leave 19692 signed lifts.
+Conductor 120. The two losses at a moved pair leave 458 signed lifts.
+Conductor 120. Contact at three excludes 39570 signed lifts at valuation seven.
+Conductor 120. A leading radical excludes 4360 signed lifts at valuation seven.
+Conductor 120. The paired orbit bound leaves 198 lifts on disjoint supports.
+Conductor 120. The balanced profiles leave 9334 lifts.
+Conductor 120. The unequal parity test leaves 16048 lifts in all.
+Conductor 120. The regular common support is impossible in the four-mode branch.
+Conductor 120. Separating the primitive columns leaves 102 lifts on disjoint supports.
+Conductor 120. Isolation at five excludes the last 102 disjoint lifts.
+Conductor 120. A shift at two and a coordinate at five exclude 6070 signed lifts at valuation seven.
+Conductor 120. The joint adjoint test leaves 13724 four-mode lifts.
+Conductor 120. Joint coordinates exclude 246 signed lifts at valuation seven.
+Conductor 120. Transport of the primitive phases leaves 8314 lifts.
+Conductor 120. The disjoint groups test leaves 13484 four-mode lifts.
+Conductor 120. Four odd quarters leave 8044 lifts.
+Conductor 120. The common support leaves 708 lifts with two half masses.
+Conductor 120. Four primitive modes with two half masses are excluded.
+Conductor 120. A loss below .00205 excludes 1248 quarter lifts.
+The 48 lifts with unequal norms in the pair (2,7) pass the vacuum row restriction.
+Conductor 120. Primitive phase defects and coordinate congruences exclude 648 signed lifts at valuation seven.
+Conductor 120. The primitive support balance leaves 4576 lifts.
+Conductor 120. A half mass at sixty is excluded on the primitive quarter list.
+Conductor 120. Two low phases and contact exclude 480 signed lifts at valuation seven.
+Conductor 120. A high phase and contact exclude 140 signed lifts at valuation seven.
+Conductor 120. Dyadic congruence on the 4576 quarter lifts.
+Conductor 120. Denominator-four profiles and support sizes verified.
+Conductor 120. The two pieces of the Weyl column exclude 192 signed lifts at valuation seven.
+Conductor 120. Single labels in the first-level column at eight exclude 86 signed lifts at valuation seven.
+Conductor 120. All local induction ratios propagate on the four odd quarter columns.
+Conductor 120. Primitive phases at forty exclude 12 signed lifts at valuation seven.
+Conductor 120. The global induction ratios propagate on the four odd quarter columns.
+Conductor 120. Separation at three leaves 4858 lifts on the paired list.
+Conductor 120. Contact at five leaves 2586 lifts on the paired list.
+Conductor 120. Three half masses exclude 3060 signed lifts at valuation seven.
+Conductor 120. Parity excludes the last 3456 lifts in the branch with losses.
+Conductor 120. At most 3424 denominator-four lifts remain.
+Conductor 120. The shift at five leaves 1506 lifts on the paired list.
+Conductor 120. At denominator four only (0,4,4) and (0,8,8) remain.
+Conductor 120. The primitive mass three quarters at 120 excludes all 192 lifts.
+Conductor 120. The second-rotation columns are paired at both denominators.
+Conductor 120. The two negative types leave 966 lifts.
+Conductor 120. At most 1556 denominator-four lifts remain on 13 projections.
+Conductor 120. At most 704 denominator-four lifts remain on six projections.
+Conductor 120. No denominator-four lift remains.
+Conductor 120. No group of mask 150 at valuation zero can give contact at three on the list of 2324.
+Conductor 120. The odd Weyl compression leaves 672 lifts.
+Conductor 120. The quarter estimate at five is strictly above -219/1000.
+Conductor 120. The four active columns have a common parity.
+Conductor 120. No regular group has valuation zero.
+Conductor 120. The simultaneous norm bounds are 56, 106 and 72 per thousand.
+Conductor 120. At least one group has eight positions.
+Conductor 120. No group at valuation zero has signature one.
+Conductor 120. The two weighted estimates at the quarter masses hold.
+Conductor 120. Negative partners use two columns.
+Conductor 120. The bound combining signatures four and five holds.
+Conductor 120. The unique group of eight has signature one.
+Conductor 120. The residual support bound at forty holds.
+Conductor 120. Nine pairs of possibilities at eight and twenty-four.
+Conductor 120. One group of eight cannot occur.
+Conductor 120. Local denominators leave 144 lifts at (2,3).
+Conductor 120. The last profile at (2,3) comprises 108 lifts.
+Conductor 120. Two classes on groups of four at three.
+Conductor 120. All 48 pairs (2,7) with nonzero Y120 are excluded.
+Conductor 120. Only the nonintegral option remains at (2,3).
+Conductor 120. All 180 lifts have the same 63 lists.
+Conductor 120. Nine endpoint estimates on the last profile of (2,3).
+Conductor 120. Every half entry at (2,7) has n=4, leaving 14 lists.
+Conductor 120. Common residues at the nonintegral pair (2,3).
+Conductor 120. Angular costs leave three signed lists at (2,7).
+Conductor 120. Local rows at the nonintegral pair (2,3).
+Conductor 120. Joint squared errors below .00209 and .00585 at (2,3).
+Conductor 120. Two equal groups of eight leave thirteen lists at (2,3).
+Conductor 120. Two costs on the doubled group below .0403 and .0157.
+Conductor 120. The final support of signature four misses induction at three and five.
+Conductor 120. The final (2,3) angular cost is below .0451.
+Conductor 120. The 1596662 lifts form 54517 sign families, of which 52 split in the later lists.

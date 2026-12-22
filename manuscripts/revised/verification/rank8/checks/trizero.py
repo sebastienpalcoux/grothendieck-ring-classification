@@ -44,7 +44,7 @@ def tail_h():
                 L=(s-Q(1,30000))**2+Q(2,f*f)+Q(2,l*l)+Q(3,16)+Q(2,3)*(z-Q(1,30000))**2
                 low=max(3*L-Q(5,6)-s,2*s-Q(1,3)-Q(1,15000),Q(5,21)-2*s)
                 for b in F:
-                    r=max(0,Q(abs(b),f)-e)
+                    r=max(Q(0),Q(abs(b),f)-e)
                     if Q(b*b,f)+r*r/z>E:continue
                     for x in X:
                         q=1-Q(x,l)-Q(b,f)

@@ -22,6 +22,7 @@ B = 10**8
 
 def root(x, n=2):
     """Least strict upper bound on x^(1/n) on the 1/B grid."""
+    assert isinstance(x,(int,Q))
     x = int(x*B**n)
     if n == 2:
         return Q(isqrt(x)+1,B)
@@ -303,7 +304,7 @@ def cost(mode,l,m,three):
     d,g,h=mode
     def norm(x,y,z):
         u=x+(g*y if abs(g)==1 else 0)+(h*z if abs(h)==1 else 0)
-        v=(g*y/2 if abs(g)==2 else 0)+(h*z/2 if abs(h)==2 else 0)
+        v=(Q(g*y,2) if abs(g)==2 else 0)+(Q(h*z,2) if abs(h)==2 else 0)
         return u*u+v*v
     def two(t,z):
         if not d%2:

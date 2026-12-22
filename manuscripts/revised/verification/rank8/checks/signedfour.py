@@ -91,7 +91,7 @@ def far():
             # Since L>1154, the error in replacing delta_L +/- epsilon_L
             # by w_L +/- Q_L is < 17/100.
             upper=min((Q(1,2)-2*(v+sg*e)**2-
-                       max(0,abs(1-w+sg*(1-q))-Q(17,100))**2/3)/2
+                       max(Q(0),abs(1-w+sg*(1-q))-Q(17,100))**2/3)/2
                       for sg in (-1,1))
             if upper>=Q(1,288):yield i,k,a,d
 

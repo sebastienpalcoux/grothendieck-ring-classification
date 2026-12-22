@@ -20,8 +20,12 @@ def comparison():
     paper = json.loads((HERE / "rank8.json").read_bytes())
     entries = paper["realized"]
     if (paper["rank"] != 8 or paper["unit"] != 0 or paper["unresolved"] != []
-            or [row["number"] for row in entries] != [str(n) for n in range(1, 132)]):
+            or [row["number"] for row in entries] != [str(n) for n in range(1, 134)]):
         raise ValueError("Unexpected manuscript inventory")
+    if entries[97]["key"] != "D10P" or entries[97]["mu"] != 4:
+        raise ValueError("The symmetric square model must be No. 98 at multiplicity four")
+    if entries[127]["key"] != "thirteen17N" or entries[127]["mu"] != 17:
+        raise ValueError("The noncommutative model at discriminant 13 must be No. 128")
     small = [row for row in entries if row["mu"] <= 3]
     if Counter(row["mu"] for row in small) != {1: 48, 2: 29, 3: 19}:
         raise ValueError("Expected 96 realized rings through multiplicity three")

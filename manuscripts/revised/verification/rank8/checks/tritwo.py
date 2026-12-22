@@ -61,7 +61,8 @@ def bounded():
             for k in range(4,1+min(8*C,isqrt(12800//B)),4):
                 if 2*C>=k or k*k*B%c or k*B*C%c:continue
                 if 2*ord2(k)+ord2(B)<5:continue
-                if k*t*B>1600*C:continue
+                # D = k (1 + u^n)/C > k T_n/C, for either norm class B.
+                if k*t>=1600*C:continue
                 s=Q(C,k)
                 if c*s*s*rho(t)>1:continue
                 p=s/t
@@ -186,10 +187,12 @@ def traces(d,a,b):
     # D=a+b*sqrt(d). Omit the unit pair in the loops.
     m=(2,2,1,1)
     out=set()
-    for t in product(range(1,6,2),*[range(0,8,2)]*3):
+    xbounds=[range(int(i==0),isqrt((a//2-2)//w)+1,2) for i,w in enumerate(m)]
+    ybounds=[range(0,isqrt((a//(2*d))//w)+1,2) for w in m]
+    for t in product(*xbounds):
         if sum(x*y*y for x,y in zip(m,t))!=a//2-2:
             continue
-        for y in product(range(0,6,2),repeat=4):
+        for y in product(*ybounds):
             if sum(x*z*z for x,z in zip(m,y))!=a//(2*d):
                 continue
             if sum(x*w*z for x,w,z in zip(m,t,y))!=b//2:
@@ -205,7 +208,15 @@ def run():
     small=sorted(bounded())
     print('Two shared negative labels, missed four, fields other than five',small)
     assert small==[(8,1,16,0,0,8,8,8),(8,2,32,0,0,8,8,16),
-                   (8,2,32,1,8,16,0,0),(12,2,24,1,4,12,0,0)]
+                   (8,2,32,1,8,16,0,0),(8,3,48,1,12,8,0,0),
+                   (12,2,24,1,4,12,0,0)]
+    # The extra index-three row has D=480+336 sqrt(2)>950.
+    # Rotation parity puts Q_0 on the lattice (1/12) Z.
+    T,B,C=seq(8)[3]
+    assert (T,B,C)==(198,2,10) and 2*336**2>(950-480)**2
+    s=Q(C,48)
+    lo,hi=lower(s),upper(8,s,Q(1,950))
+    assert Q(5,12)<lo<=hi<Q(1,2)
     last=sorted({(n,k,z[:6],z[9]) for n,k,z in fifth()})
     print('Discriminant five',len(groups()),len(list(angle())),last)
     assert last==[(6,80,(1,0,0,8,8,40),6)]

@@ -20,10 +20,8 @@ def rational():
             continue
         w,T = F(1,f)+F(1,g),F(u,f)+F(v,g)
         R = w if f*g%3 else min(w+T/2,5*w-2*T)
-        if f==9 and g%3:
-            R = F(1,g)
         assert 2-w-T>=F(152,100)
-        assert 13694-1000*(18*w+9*T+10*R)>60*(145 if f==9 else 136)
+        assert 13694-1000*(18*w+9*T+10*R)>60*(144 if f==9 else 136)
     assert sorted(counts.items()) == [
         ((8,0),293), ((8,2),46), ((9,1),9), ((16,0),1), ((16,2),1)]
     print("Conductors 5 and 9, equal",eq)

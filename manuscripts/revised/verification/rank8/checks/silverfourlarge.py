@@ -27,7 +27,7 @@ def large(i,b,rep,r):
     x=eta+Q(2,r)
     for a,d,q,e,p,v in rows(i,b,rep):
         err=2*x+2*root(p*x)
-        if all(2*(v+sg*e)**2+max(0,abs(1-w+sg*(1-q))-err)**2/3<half
+        if all(2*(v+sg*e)**2+max(Q(0),abs(1-w+sg*(1-q))-err)**2/3<half
                for sg in (1,-1)):
             out.append((a,d,q,e,p,v))
     return out
@@ -39,12 +39,12 @@ def preliminary():
             # w_H<=1/100 would give H,J>682.
             for a,y,q,e,p,v in rows(i,b,False):
                 L=eta+Q(1,682)
-                assert 2*(v+e)**2+max(0,2-w-q-Q(1,100)-2*L-
+                assert 2*(v+e)**2+max(Q(0),2-w-q-Q(1,100)-2*L-
                                              root(p*(Q(1,100)+4*L)))**2/2>=half
         # For H>2000 we must have t>1/200.
         t=Q(1,200)
         for a,y,q,e,p,v in rows(i,b,False):
-            assert 2*(v+e)**2+max(0,2-w-q-t-Q(4,2000)-root(p*(t+Q(8,2000))))**2/2>=half
+            assert 2*(v+e)**2+max(Q(0),2-w-q-t-Q(4,2000)-root(p*(t+Q(8,2000))))**2/2>=half
         for a,y,q,e,p,v in large(i,b,False,Y):
             yield i,b,a,y
 
@@ -71,7 +71,7 @@ def shortlisted():
             L0=z+eta
             for a,y0,q,e,p,v in options:
                 err=2*(L0+z)+2*root(p*(L0+z))
-                if any(2*(v+sg*e)**2+max(0,abs(1-w+sg*(1-q))-err)**2/3>=half
+                if any(2*(v+sg*e)**2+max(Q(0),abs(1-w+sg*(1-q))-err)**2/3>=half
                        for sg in (1,-1)):
                     continue
                 U=half-2*(v+e)**2
@@ -98,7 +98,7 @@ def equal(L):
             p=Q(1,10000)+Q(1,100000)+eta
             for a,d,q,e,bud,v in rows(i,b,False):
                 err=2*p+2*root(p*bud)
-                if all(2*(v+sg*e)**2+max(0,abs(1-w+sg*(1-q))-err)**2/3+O<=half
+                if all(2*(v+sg*e)**2+max(Q(0),abs(1-w+sg*(1-q))-err)**2/3+O<=half
                        for sg in (1,-1)):
                     yield i,b,h,c
         else:
@@ -113,7 +113,7 @@ def equal(L):
                     continue
                 err=2*p+2*root(p*cost)
                 if all(2*((v+sg*e)**2+(v1+sg*e1)**2)+O+
-                       max(0,abs(y+sg*z)-err)**2/2<=half for sg in (1,-1)):
+                       max(Q(0),abs(y+sg*z)-err)**2/2<=half for sg in (1,-1)):
                     yield i,b,h,c
 
 

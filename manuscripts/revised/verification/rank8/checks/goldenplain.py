@@ -23,12 +23,12 @@ def tens(row):
     if W != 1 or t[1] != t[2+p[0]] or t.count(t[1]) != 3 or b[p[0]] % 2:
         return
     x = 1-sum(Q(1, g) for g in f)
-    q = 1-sum(y/g for y, g in zip(b, f))
-    w = (b[p[0]]-1)/10
+    q = 1-sum(Q(y, g) for y, g in zip(b, f))
+    w = Q(b[p[0]]-1, 10)
     e, s, a = -w, x-w, q+w
     h = Q(3, 10000)
     # At the centers in this calculation each of s,w,d,e may vary by h.
-    if (2*sum((y/g)**2 for y, g in zip(b, f))+
+    if (2*sum((Q(y, g))**2 for y, g in zip(b, f))+
             max(0, abs(a)-h)**2+max(0, abs(e)-h)**2 > 1):
         return
     assert any(max(0, abs(i*s+a)-(i+1)*h)**2+max(0, abs(i*w+e)-(i+1)*h)**2 >

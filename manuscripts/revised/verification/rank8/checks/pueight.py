@@ -462,8 +462,8 @@ def vec(n, x):
     return tuple(((a,) + y for a in range(-isqrt(x), isqrt(x) + 1) for y in vec(n - 1, x - a * a)))
 
 def short(z, k, t=1):
-    assert t in (0, 1)
-    for w in vec(7, k - t):
+    assert t in (0, 1, 2)
+    for w in vec(7, k - t * t):
         if dot(w, [q[2] for q in z]) + t == 0 and (not dot(w, [q[3] for q in z])):
             yield ((t,) + w)
 
@@ -490,7 +490,7 @@ def lookupfull(z, y):
         r = [v + (p, q) for v in r for p, q in b if all((dot(a, c) == 0 for a in v for c in (p, q)))]
     if l > 1:
         k = H[1]
-        b = [(p, q) for p in short(z, 2 * k) for q in short(z, k, 0) if dot(p, q) == k]
+        b = [(p, q) for p in short(z, 2 * k, 2) for q in short(z, k, 0) if dot(p, q) == k]
         r = [v + (p, q) for v in r for p, q in b if all((dot(a, c) == 0 for a in v for c in (p, q)))]
     if l == 3:
         r = [v for v in r if sum((x // 2 for x in Counter(zip(z, *[a[1:] for a in v])).values())) >= 2]
@@ -601,14 +601,14 @@ def run():
     records = {(y, P) for y, P, z in get(S)}
     N = sum((len(list(nrange(y, P))) for y, P in records))
     print('  finite spectra before and after bounding n', len(records), N)
-    count = [0, 0, 0, 0]
+    count = [0, 0, 0, 0, 0]
     values = Counter()
     unique = set()
     for y, P, n, Z in driver(S):
         H, I, f, g, t, l, j, s, K, u = y
         assert H[0] == 1 and I[0] in (1, 3) and (t == 1 or (t in (8, -8) and f == g == 8))
         if l > 1:
-            assert H == I
+            assert H == I and t == 1
         count[0] += 1
         for z in Z:
             count[1] += 1
@@ -617,13 +617,20 @@ def run():
                 count[2] += 1
                 if coordok(z, y, r):
                     count[3] += 1
+                    if l == 2:
+                        # Relative trace from the real quartic of conductor 16
+                        # lies in 2 Z[sqrt(2)]. Each remaining q fails this.
+                        assert (H, f, g, n) == ((1, 8), 4, 72, 4)
+                        assert any(a % 2 for a in r[-1])
+                        continue
+                    count[4] += 1
                     assert n == 2 and H == (1, 6) and (I == (1, 12))
                     w = cube(z, y, r)
                     values[w] += 1
                     assert w.denominator != 1
-    print('  spectra, lists, rows, unit equations', *count)
+    print('  spectra, lists, rows, unit equations, relative traces', *count)
     print('  distinct coordinate lists', len(unique))
     print('  first cube', *(str(k) + ' (' + str(v) + ')' for k, v in sorted(values.items())))
-    assert count == [12, 72, 402, 392]
+    assert count == [12, 72, 398, 398, 392]
 if __name__ == '__main__':
     run()

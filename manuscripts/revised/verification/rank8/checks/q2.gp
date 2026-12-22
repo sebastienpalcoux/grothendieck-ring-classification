@@ -131,4 +131,3 @@ comm();
  print("Marked induction: rank six, both rectangular factorizations");}
 marks();
 print("Q2 ok");
-quit

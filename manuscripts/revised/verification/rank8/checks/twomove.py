@@ -223,7 +223,7 @@ def repeated(x,t,i):
         W=z*(R-loss)/2-U*U
         if W<0 or not square(m*W/c) or not square(W*(T-2)):
             continue
-        if b*m%2 and (U!=z or W):
+        if b*m%2 and U!=z:
             continue
         xi=Q(isqrt(W.numerator*W.denominator*(T-2)),W.denominator)
         for y in sorted({xi,-xi}):
@@ -261,16 +261,21 @@ def first(x,t,i):
         if B2 not in (1,FT[c][1]):
             continue
         t0=isqrt(int(b*b*m*z*R/c))
-        for l in ([0] if b*m%2 else range(-t0,t0+1)):
+        # At odd norm the second evaluation is F/sigma(F), not
+        # necessarily one. At inert two this is u^i on the larger
+        # codegree. Keeping just the necessary mean U=z is enough.
+        for l in range(-t0,t0+1):
             W=Q(c*l*l,b*b*m)
             q0=l*c*L//m
             ub=isqrt(int((z*R-W)*4*b*b))
             ll=(q0-ub+C-1)//C
             rr=(q0+ub)//C
-            for p in ([2] if b*m%2 else range(ll+ll%2,rr+1,2)):
+            for p in (range(ll,rr+1) if b*m%2 else range(ll+ll%2,rr+1,2)):
                 if (p*p-c*l*l)%(4 if b*m%2 else (8 if c%2==0 else 16)):
                     continue
                 U=Q(C*p-q0,2*b)
+                if b*m%2 and U!=z:
+                    continue
                 V=1-q-U
                 if G*U%1 or G*V%1:
                     continue
@@ -406,19 +411,27 @@ def run():
     remainders=set()
     for x,t,i,b in L:
         for j,B2 in second(x,t,i,*b):
-            assert x[:7]==(5,5,4,3,12,4,4)
-            assert (i,j)==(1,1) and tuple(sorted((b[0],B2)))==(4,12)
-            assert t[:2]==(3,12)
-            remainders.add((t[0],t[1],i,j,min(b[0],B2),max(b[0],B2)))
+            assert t[:2] in ((3,12),(3,20)) and (i,j)==(1,1)
+            if t[1]==12:
+                assert x[:7]==(5,5,4,3,12,4,4)
+                assert tuple(sorted((b[0],B2)))==(4,12)
+            else:
+                assert x[:5] in ((5,5,4,3,20),(5,5,6,3,20))
+                assert (b[0],B2)==(5,5)
+            remainders.add((x[0],12-x[2],t[0],t[1],i,j,min(b[0],B2),max(b[0],B2)))
     print("Two quadratic orbits, both pairs",sorted(remainders))
     assert dimensions(5,3,12)==[((2,4,2,2,6,6),(0,2,2,2,2,2))]
+    assert dimensions(5,3,20)==[((2,4,4,4,8,8),(0,2,0,0,4,4))]
     quartets=[]
     for x,t,i in z:
         for _,_,_,b,loss,U,W in repeated(x,t,i):
             n,k=t[:2]
-            quartets.append((x[0],n,k,i,b,loss))
+            quartets.append((x[0],12-x[2],n,k,i,b,loss))
             assert not loss and n
-            if x[0]==8:
+            if (x[0],n,k)==(5,3,20):
+                assert x[:5] in ((5,5,4,3,20),(5,5,6,3,20))
+                assert (i,b)==(1,5)
+            elif x[0]==8:
                 assert not list(signs(x,n,k))
             else:
                 assert x[0]==5 and dimensions(5,n,k)==[((2,4,2,4,6,8),(0,2,2,0,2,4))]

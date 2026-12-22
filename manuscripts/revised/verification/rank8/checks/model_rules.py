@@ -795,6 +795,7 @@ def ungraded_irrational():
     for tag, R in [("D10", dihedral(5)), ("P6", P6), ("Sp", Sp),
                    ("2D2", D2), ("E", E), ("P7", P(7)), ("H1", haagerup())]:
         yield "Fib"+tag, tensor(fib, R)
+    yield "D10P", quadratic(dihedral(5), [1], [2, 3])
     yield "commonP6", common_line(0)
     yield "commonSp", common_line(1)
     yield "H4", h4()
@@ -822,6 +823,8 @@ def ungraded_irrational():
     from thirteenrows import candidates as disc13
     yield "thirteen10R",dict(disc13())["thirteen10R"]
     yield "thirteen16R",dict(disc13())["thirteen16R"]
+    from ncfour import quadratic17
+    yield "thirteen17N",quadratic17()
     yield from silver_models((1, 3, 4, 5))
     yield "C7m42", near(7, 42)
 

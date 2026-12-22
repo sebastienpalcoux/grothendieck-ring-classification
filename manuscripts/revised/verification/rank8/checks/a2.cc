@@ -1,6 +1,7 @@
 // Integer certificate for R_15. Build e.g.
 // g++ -std=c++17 -O3 a2.cc -o a2 && ./a2 < a2.txt
 // The first part generates proposals. All tests are integer tests.
+#include "verification.hpp"
 #include <algorithm>
 #include <array>
 #include <cfloat>

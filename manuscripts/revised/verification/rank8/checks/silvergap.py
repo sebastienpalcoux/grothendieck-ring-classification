@@ -33,7 +33,7 @@ def tail(x,z):
         v=1-r*r
         L=x-Q(1,100000)
         H=Q(582,100)+v/2
-        bound=v*H*L**2/(H+v)+max(0,z-Q(11,1000)+r*L)**2/3
+        bound=v*H*L**2/(H+v)+max(Q(0),z-Q(11,1000)+r*L)**2/3
         if bound>Q(1,2):return False
     return True
 
