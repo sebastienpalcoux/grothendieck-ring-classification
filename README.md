@@ -10,7 +10,7 @@ Which based fusion rings occur as Grothendieck rings of complex fusion categorie
 
 The seven papers give **266 Grothendieck rings in ranks 2–8** up to based-ring isomorphism. The rank-eight manuscript by Sébastien Palcoux and Kai Wang gives **133 rings in rank eight** without a census, a bound on the fusion coefficients or a pivotality assumption. See the [main theorem](manuscripts/revised/rank8.pdf#page=3) and the [conclusion](manuscripts/revised/rank8.pdf#page=2172).
 
-**Rank eight · 23 December 2026.** The [GitHub revision](manuscripts/revised/rank8.pdf) is under review. The mathematical audit and the full [computational replay](manuscripts/revised/verification/rank8/checks/index.md) are unfinished. The previous public release is [Hexagon v2](https://hexagonmath.org/2612.04377v2). See the [changes and corrections since v2](docs/RANK8_CHANGES.md).
+**Rank eight · 23 December 2026.** The [GitHub revision](manuscripts/revised/rank8.pdf) is under review. The mathematical audit and the full [computational replay](manuscripts/revised/verification/rank8/checks/index.md) are unfinished. The current public release is [Hexagon v3](https://hexagonmath.org/2612.04377v3). See the [changes and corrections since v2](docs/RANK8_CHANGES.md).
 
 | Rank | Rings | Classification | Companion papers and data |
 |---:|---:|---|---|
@@ -20,7 +20,7 @@ The seven papers give **266 Grothendieck rings in ranks 2–8** up to based-ring
 | 5 | 17 | [PDF · 30 pages](manuscripts/revised/rank5.pdf) | [Catalogue](manuscripts/revised/catalogues/rank5.json) |
 | 6 | 61 | [PDF · 98 pages](manuscripts/revised/rank6.pdf) | [Braidings, Morita equivalences and arithmetic](manuscripts/revised/rank6-companion.pdf) · [Catalogue](manuscripts/revised/catalogues/rank6.json) |
 | 7 | 33 | [PDF · 200 pages](manuscripts/revised/rank7.pdf) | [Hecke duals](manuscripts/revised/rank7-hecke.pdf) · [Spider](manuscripts/revised/rank7-spider.pdf) · [Two exclusions at multiplicity four](manuscripts/revised/rank7-obstruction.pdf) · [Catalogue](manuscripts/revised/catalogues/rank7.json) |
-| **8** | **133** | [PDF · 2,222 pages](manuscripts/revised/rank8.pdf) | [TeX](manuscripts/revised/rank8.tex) · [Previous Hexagon v2](https://hexagonmath.org/2612.04377v2) · [Catalogue](manuscripts/revised/catalogues/rank8.json) · [Code and certificates](manuscripts/revised/verification/rank8/README.md) · [Replay ZIP](manuscripts/revised/verification/rank8-reproduction.zip) |
+| **8** | **133** | [PDF · 2,222 pages](manuscripts/revised/rank8.pdf) | [TeX](manuscripts/revised/rank8.tex) · [Current Hexagon v3](https://hexagonmath.org/2612.04377v3) · [Catalogue](manuscripts/revised/catalogues/rank8.json) · [Code and certificates](manuscripts/revised/verification/rank8/README.md) · [Replay ZIP](manuscripts/revised/verification/rank8-reproduction.zip) |
 
 The rank-six classification contains all four new constructions, including the quartic Morita pair and the near-group model C₅+40. The rank-seven classification includes three noncommutative rings. [LaTeX, submission ZIPs and verification packages](manuscripts/revised/README.md).
 
