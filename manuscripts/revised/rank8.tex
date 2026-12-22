@@ -159,48 +159,49 @@
 We classify the Grothendieck rings of complex fusion categories
 of rank eight up to based isomorphism. There are exactly
 $133$ rings, of which $98$ are commutative and $35$ are
-noncommutative. The counts by degree of the global
-Frobenius--Perron dimension $D$, from one through eight,
-are $46,62,6,16,0,2,0,1$. The largest fusion multiplicity
-is $42$, attained only by the near-group ring $C_7+42$.
-Table~\ref{tab:realized} gives a construction for each ring.
+noncommutative. Table~\ref{tab:realized} gives a construction
+for each ring.
+The largest fusion multiplicity is $42$, attained only by
+the near-group ring $C_7+42$.
 
-Exactly $115$ rings have a proper nontrivial fusion
+Of the $133$ rings, $115$ have a proper nontrivial fusion
 subcategory, $104$ have a nonidentity invertible object
 and $54$ admit a nontrivial faithful grading.
-There are $39$ integral and seven strictly weakly
-integral rings. The field norm of $D$ is odd in
-exactly $17$ cases.
+There are $39$ integral and seven strictly weakly integral
+rings. The numbers of rings for which the global
+Frobenius--Perron dimension $D$ has degree one through
+eight are $46,62,6,16,0,2,0,1$, respectively.
+The field norm of $D$ is odd in exactly $17$ cases.
 
 The proof uses no rank-eight census, multiplicity cutoff or
 pivotality assumption. We compare the two character orders of
 the sphericalization and use the modular action on induction.
 We prove that the prime-to-$p$ part of the twist is constant
-on geometric $p$-blocks. An independent finiteness argument
-uses common divisors of differences of units. For
-exhaustiveness we combine the structural reductions with
-exact finite calculations. In degree eight the last possible
-field at even norm is $\Q(\sqrt2,\sqrt3,\sqrt5)$.
-Residues at three and five force vanishing on a common
-support, contradicting a joint bound on four squared errors.
+on geometric $p$-blocks. The structural reductions lead to
+exact finite calculations. In degree eight, for example,
+we exclude $\Q(\sqrt2,\sqrt3,\sqrt5)$ at even norm by
+combining congruences at three and five with a bound on
+a sum of four squares. An independent proof of finiteness
+uses common divisors of differences of units.
 
-We identify the same ring of dimension $100+40\sqrt5$
-in the even part of Liu's fixed point construction at $N=4$
-and in an equivariantization from the symmetric square
-embedding $\SU(4)_6\subset\SU(10)_1$.
-We construct the near-group categories $C_7+14$ and
-$C_7+42$ and recover two rank-eight duals of the
-Fibonacci Hecke category of type $A_3$.
-A quantitative correction of approximate unitary associators
-gives the quaternion ring and a commutative ring of maximum
-multiplicity $15$. A Morita dual of the latter realizes the
-ring of maximum multiplicity $21$ with a Fibonacci object.
-At quadratic discriminant thirteen we construct three Morita
-equivalent unitary examples of maximum multiplicities
+The even part of Liu's fixed point construction at $N=4$
+and an equivariantization from the symmetric square embedding
+$\SU(4)_6\subset\SU(10)_1$ realize the same ring of dimension
+$100+40\sqrt5$. We construct the near-group categories
+$C_7+14$ and $C_7+42$ and identify two rank-eight duals
+of the Fibonacci Hecke category of type $A_3$.
+A stability estimate for the pentagon equation yields
+unitary categorifications of the quaternion ring and a
+commutative ring of maximum multiplicity $15$. A Morita
+dual of the latter category contains a Fibonacci object
+and has maximum multiplicity $21$.
+
+At quadratic discriminant thirteen we construct three
+Morita equivalent unitary categories of maximum multiplicities
 $10$, $16$ and $17$ and determine the modular data of their
-common center of rank $26$. In cubic degree we construct a
-unitary category of maximum multiplicity $27$ by a connection
-on a graph with eight even and six odd vertices. Its center
+common center of rank $26$. In cubic degree a connection
+on a graph with eight even and six odd vertices gives a
+unitary category of maximum multiplicity $27$. Its center
 has rank $42$ and uniquely determined modular data.
 \end{abstract}
 \rankoverview
@@ -376,18 +377,9 @@ multiplicities or dimensions enters an exhaustiveness argument.
 \paragraph{Tables and finite calculations.}
 The file \rankfile{rank8-rings.json}{\nolinkurl{rank8-rings.json}} on GitHub
 gives all $133$ multiplication tables in the order of
-Table~\ref{tab:realized}. The four candidates A1, A2, A3
-and A4 of the \href{https://hexagonmath.org/2612.04377v1}{first version}
-are realized as Nos.~94, 126, 130 and~133, respectively.
-Its Nos.~94--96, 97--123, 124, 125 and~126--127 now
-have numbers 95--97, 99--125, 127, 129 and~131--132.
-Compared with the \href{https://hexagonmath.org/2612.04377v2}{second version}
-and its \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/b21a117a1793efbee902f9c89c8fc74146fe4634/manuscripts/revised/catalogues/rank8.json}{GitHub catalogue},
-the new entries are Nos.~98 and~128. Its Nos.~98--126
-and~127--131 now have numbers 99--127 and~129--133.
-The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/b21a117a1793efbee902f9c89c8fc74146fe4634/manuscripts/revised/verification/rank8/pending.tex}{cases left open there}
-are now excluded. In particular the sole ring of degree
-eight is No.~48, the adjoint ring of $\SU(2)_{15}$.
+Table~\ref{tab:realized}. The unique ring with dimension
+field of degree eight is No.~48, the adjoint ring of
+$\SU(2)_{15}$.
 
 The source rows of \rankfile{models.tex}{Table~\ref*{tab:realized}}
 and \rankfile{pending.tex}{Table~\ref*{tab:evenoctic}} are in the
@@ -397,7 +389,7 @@ certificates and expected output for the exact calculations.
 See the \rankfile{README.md}{instructions} and
 Section~\ref{sec:checks} for a complete or selective replay.
 
-For comparison with the earlier \href{https://github.com/sebastienpalcoux/fusion-ring-census/blob/1b8494093de41c3ca23bb8e4b836fe5be649944e/results/rank8/tables.txt.gz}{rank-eight census through multiplicity three}
+For comparison with the \href{https://github.com/sebastienpalcoux/fusion-ring-census/blob/1b8494093de41c3ca23bb8e4b836fe5be649944e/results/rank8/tables.txt.gz}{rank-eight census through multiplicity three}
 and its \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/90005183660f7cf2480acffc97fd548dd6da327f/supplements/rank8}{verification files},
 the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/90005183660f7cf2480acffc97fd548dd6da327f/manuscripts/revised/catalogues/compare_rank8.py}{comparison program}
 checks the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/90005183660f7cf2480acffc97fd548dd6da327f/manuscripts/revised/catalogues/rank8-atlas.json}{changes of basis}
@@ -689,10 +681,10 @@ No.&$\mu$&$D$&$\kappa$&$\ell,b$&Model or construction&Reference\\\midrule
 \endgroup
 
 \clearpage
-\subsection{New constructions and exclusions in full degree}\label{sec:pending}
-No.~98 is new to the list. For $A=K_0(\Rep(D_{10}))$,
-write $g$ for its nonidentity line and $X,Y$ for
-its two-dimensional classes. The ring is
+\subsection{Selected constructions and exclusions in degree eight}\label{sec:pending}
+For No.~98 let $A=K_0(\Rep(D_{10}))$. Write $g$ for
+its nonidentity line and $X,Y$ for its two-dimensional
+classes. The ring is
 \[
  R_{\mathrm{sym}}=A[P]/(P^2-g-(X+Y)P),\qquad P^*=gP.
 \]
@@ -711,16 +703,16 @@ Besides the lines and the two simples of dimension two
 there are a dual pair $P,gP$ of dimension $2+\sqrt5$
 and the two simples $PX,PY$ of twice this dimension.
 
-The four individual existence questions of the first version
-are settled in Theorems~\ref{thm:quaternionconstruction},
-\ref{thm:a2}, \ref{thm:a3} and~\ref{thm:a4}.
+Theorems~\ref{thm:quaternionconstruction}, \ref{thm:a2},
+\ref{thm:a3} and~\ref{thm:a4} give
+categorifications of Nos.~94, 126, 130 and~133, respectively.
 In particular No.~133 realizes the modular data of
 rank $22$ with the connected \'etale algebra $\one+y$
 of Theorem~\ref{thm:fortytwo}.
 Theorem~\ref{thm:candidateactions} restricts the
 module categories in all four cases.
 
-Nos.~126 and~130 (formerly A2 and A3) have the same
+Nos.~126 and~130 have the same
 dimension. By Theorems~\ref{thm:a2} and~\ref{thm:a3}
 they occur in the same Morita class. In the rank-$36$
 centralizer of the semion the sum $B$ of the four vacuum
@@ -731,10 +723,10 @@ Theorem~\ref{thm:rotdata} determines the common
 modular data and the two restriction maps.
 
 At discriminant thirteen the two rational triples
-give Nos.~123 and~127. A third ring in the same Morita
-class is No.~128, new to this list. It is noncommutative.
-Theorem~\ref{thm:ncqs4} corrects its exclusion in the
-second version and Theorem~\ref{thm:q17} constructs it.
+give Nos.~123 and~127. The same Morita class contains
+the noncommutative ring No.~128. Theorem~\ref{thm:ncqs4}
+determines its products and Theorem~\ref{thm:q17}
+constructs its categorification.
 The four possibilities at discriminant eight in
 Theorem~\ref{thm:pusilverend} are Nos.~102, 120, 121 and~122.
 Section~\ref{sec:status}
@@ -811,136 +803,7 @@ and \rankfile{checks/inventory.py}{\nolinkurl{checks/inventory.py}} perform the 
 and the comparisons as explained in Section~\ref{sec:checks}.
 The file \rankfile{rank8-rings.json}{\nolinkurl{rank8-rings.json}} gives all the products
 in the order of Table~\ref{tab:realized}.
-\end{proof}
-
-\paragraph{Corrections to the second version.}\label{sec:v2changes}
-We use the numbering of the present paper.
-
-\emph{The two additional rings.}
-In Theorem~\ref{thm:twoallfixed} the second indicator at
-a moving codegree $F$ of odd norm is $F/\sigma(F)$,
-where $\sigma$ is inverse Frobenius at two.
-The earlier calculation imposed the value one on
-the shorter of two moving pairs and on a repeated pair.
-At discriminant five, two is inert. Keeping the correct
-mean allows $54$ first choices in place of $45$.
-The additional dimension at $(n,k)=(3,20)$ gives
-precisely No.~98. Lemma~\ref{lem:symdual} determines the
-duality and Theorem~\ref{thm:symfour} gives its model.
-
-For No.~128 the matrix label $B$ occurs twice in
-induction of the unit. The diagonal entry $S_{B,B}$
-is therefore $3/4$, as explained after the proof of
-Theorem~\ref{thm:ncqs4}. This removes the earlier
-obstruction. Theorem~\ref{thm:q17} realizes the ring.
-The remaining corrections below do not change the list.
-
-\emph{Integral cases.}
-In Lemma~\ref{lem:fp13} we include the prefix
-$9,11,15$. In Proposition~\ref{prop:twoneeded}
-we finish the last three tables directly by
-character inversion. In Theorem~\ref{thm:twos}
-the dimension $816$ fails divisibility, and in the
-four-line quotient the endpoint choices $M=145,625$
-are excluded by solvability.
-
-\emph{Subcategories and stabilizers.}
-For the distinct stabilizers in Theorem~\ref{thm:fourirr},
-invariance of a product allows whole orbit sums. We give
-a new proof using overlaps in induction and reduction of
-spherical dimensions at two. At $b=14$ in
-Lemma~\ref{lem:pairsregular}, the difference $u-2/u$ is
-$2\sqrt2$. Comparing constant coefficients gives the
-contradiction directly. In Theorem~\ref{thm:pairfinish}
-we give the crossing argument for both multiplicities
-of $r$ in $r^2$ and explain how the copy of the unit
-removes the twist. For the two surviving rows of the
-small-exponent calculation in Section~\ref{sec:threebase}
-the square-free radicands are $70$ and $34$.
-In Theorem~\ref{thm:hfour} we include both complementary
-rows in the Fourier norm, doubling their stated contribution.
-For six lines in Section~\ref{sec:six}, conductor $21$
-allows both parities of $m$. In particular $18^2+12=21\cdot4^2$.
-We exclude $m=18$ using the relative center at the involution.
-In Proposition~\ref{prop:gridlift} the full Fourier pairing
-with $W_{10}$ determines both overlaps of $W_{01}$.
-In Theorem~\ref{thm:fibstatic}, applying the bounds on
-the two sums separately gives $731$ planes in place of
-$716$, with $172$ left after the congruences.
-
-\emph{Involutions.}
-In Theorem~\ref{thm:q24} the initial length test includes
-$2(2\pm\sqrt2)$. When $U=a$, the coefficient of $b_Q$ in
-$Sw$ is $i/4$. The former comparison with $60$ gives no
-contradiction. A second vector $w'$ and duality at each
-primitive eighth root give the impossible inequality $16\le8$.
-In Theorem~\ref{thm:q20} we take the Galois parameter $37$
-in the dyadic argument to fix the ternary factor.
-At the free central involution two negative
-eigenvalues of duality allow two transpositions on
-the four additional scalar labels. We treat that
-case in Lemmas~\ref{lem:pskew}--\ref{lem:pskewfive}
-and Proposition~\ref{prop:pskewimpossible}.
-In Theorem~\ref{thm:twosign} we use the lower bound $34$
-for $1+(3+2\sqrt2)^2$. The interval test still leaves the
-same $21$ intervals. In Theorem~\ref{thm:twoextra}
-the moving pair need not satisfy \eqref{eq:twoexact}.
-We test the additional columns individually before
-listing the distinct tuples.
-In Proposition~\ref{prop:trifourfinite} we apply the
-unit bound on the indicator difference only at odd
-conductors. Two positive choices at $(5,8,40)$ remain
-in the bounded calculation. Both have $D>10^{10}$,
-enough for the subsequent exclusions.
-
-\emph{The quintic field of conductor eleven.}
-For $(12,12,396)$ the valuation at three of $329/396$
-is $-2$, so the valuation test in Proposition~\ref{prop:q5high}
-allows this triple. We exclude a quadratic pair by the
-determinant and character orthogonality. For rational
-twelves the local partner condition fails at three.
-
-\emph{Cubic and quadratic fields.}
-In Theorem~\ref{thm:cubicend} we exclude the exceptional
-cubic shape by the moment inequality, since the mass bound of
-\cite[Lemma~2.10]{R7} assumes rational complementary codegrees.
-In Lemma~\ref{lem:vanprimitive} a constant $s$ forces a
-supplementary ordinary index of order at least $n$.
-The contradiction in the application uses the absence
-of such an index.
-In Theorem~\ref{thm:pueight} the relative trace of two rows
-starts with $2$. The $402$ choices before the unit equation
-become $398$. Six fail a relative trace test, leaving the
-same $392$ choices for the final cube test.
-In Theorem~\ref{thm:thirteencenter} we retain one further
-distribution of twists, with one additional twist-one label,
-until the third indicator excludes it.
-In Theorem~\ref{thm:pusilverbound} the lattice exponent
-is $1+\lceil v_2(D)\rceil$, giving the same endpoint test
-at $x=1/2$. In Lemma~\ref{lem:goldensource} we exclude the
-last line of Theorem~\ref{thm:pufives} over $\Q(\sqrt5)$
-when the two negative entries are on the second moving pair.
-This justifies using source entry three in
-Theorems~\ref{thm:goldenjoin}, \ref{thm:goldenproduct}
-and~\ref{thm:goldenfivebound}.
-
-For discriminants five and twelve, the coefficients $C_i$
-in the unit recurrence grow separately on the two parities.
-The corrected loops retain both parities. Eight more dimension
-tuples in the four-pair calculation all fail the next test.
-We also give the full expression for the moments in
-\eqref{eq:12threeW}. In Theorem~\ref{thm:tritwo} the revised
-dimension bound retains $D=480+336\sqrt2$. Rotation
-parity gives $Q_0\in\tfrac1{12}\Z$, incompatible with
-the trace bounds. In Lemma~\ref{lem:pufive}, for $n$ even
-and $i$ odd the correct factorization is
-$T_n-T_i=L_{n-i}L_{n+i}$. We give the resulting
-divisibility argument in full.
-
-\emph{The pentagon.}
-In Lemma~\ref{lem:smallpentagon} we correct the order
-of the two factors from the inverse short path.
-The linear term and the norm estimate are unchanged.%
+\end{proof}%
 
 \subsection{Noncommutative rings in irrational dimension}
 \begin{theorem}\label{thm:noncommoverview}
@@ -970,9 +833,9 @@ Theorems~\ref{thm:nccubic}, \ref{thm:ncquartic}.
 At two lines use Theorem~\ref{thm:paulicomplete}
 and the unitary realization in
 Theorem~\ref{thm:quaternionconstruction}.
-For the latter we prove a quantitative correction
-lemma for approximate associators and use it on
-a set of rational matrices. This also realizes
+For the latter we apply a stability estimate for the
+pentagon equation (Lemma~\ref{lem:smallpentagon})
+to a family of rational matrices. This also realizes
 the rank-twenty modular data of
 Theorem~\ref{thm:qcompletion}.
 In this case Proposition~\ref{prop:pdiscrete} bounds
@@ -2544,8 +2407,9 @@ Section~\ref{sec:sixjoint}.
 \paragraph{The quadratic classification.}
 Corollary~\ref{cor:quadraticend} gives exactly
 $62$ rings. For $C_7+42$ we use the spectrum of a
-half-braiding to find an approximate associator,
-then certify it by the correction lemma.
+half-braiding to find an approximate associator.
+Lemma~\ref{lem:smallpentagon} gives a unitary
+associator within an explicit distance of it.
 Exactly nine of the $62$ are simple and commutative.
 In odd norm they are Nos.~75 and~76 at discriminant
 five and No.~77 at discriminant fifty-three, by
@@ -54022,9 +53886,7 @@ This determines every product. The function
 checks nonnegativity, integrality and maximum $17$.
 \end{proof}
 
-\paragraph{Correction to the second version.}
-In that version the last row was excluded using an
-incorrect diagonal entry of the modular matrix.
+\paragraph{Multiplicity of the matrix label in induction.}
 Write $B$ for the matrix label and $A,A'$ for the
 two nine-labels in the positive center. Then
 $4S_{B,Y}$ and $9S_{A,Y},9S_{A',Y}$ are integers.
@@ -71582,7 +71444,7 @@ section.
 
 We adapt the calculation of
 Section~\ref{sec:signedfives} to the positive
-center, including a new case with one rational
+center, including the case with one rational
 five-label. We give details since in this case
 the two differences interchange.
 
@@ -85908,8 +85770,9 @@ and count the degree-three entries in Table~\ref{tab:realized}.
 \section{The modular data and the algebra in the quaternion problem}
 \label{sec:qcompletion}
 
-We return to the quaternion ring and Nos.~126 and~130
-(formerly A2 and A3). The conditions on the algebras
+Write A2 and A3 for Nos.~126 and~130, respectively.
+We consider these two rings and the quaternion ring.
+The conditions on the algebras
 can be weakened if we ask only for existence. For the
 quaternion ring we also recover the whole Verlinde ring.
 
@@ -86131,8 +85994,8 @@ objects besides the unit.
 The construction of Section~\ref{sec:b27} started with
 a rectangular matrix having only six columns. We ask
 whether a reduction of the same kind is possible for
-$R_{\rm quat}$ and Nos.~126, 130 and~133, retaining
-the original labels A2, A3 and A4 for the last three.
+$R_{\rm quat}$ and Nos.~126, 130 and~133. We denote
+the last three rings by A2, A3 and A4, respectively.
 
 \begin{theorem}\label{thm:candidateactions}
 Every indecomposable semisimple module category of a
@@ -122098,7 +121961,7 @@ and~\ref{thm:quarticfifteen}.
 \label{sec:quatreplay}
 
 \begin{theorem}\label{thm:quaternionconstruction}
-The ring $R_{\rm quat}$ (No.~94, formerly A1) of Theorem~\ref{thm:q24} is the
+The ring $R_{\rm quat}$ (No.~94) of Theorem~\ref{thm:q24} is the
 Grothendieck ring of a unitary fusion category.
 In particular the rank-twenty modular data of
 Theorem~\ref{thm:qcompletion} are realized, with the connected
@@ -123381,7 +123244,7 @@ This contradiction proves the theorem.
 
 \begin{theorem}\label{thm:a2}
 The ring $\mathcal R_{15}$ of \eqref{eq:rot15}
-(No.~126, formerly A2) is the Grothendieck ring of a
+(No.~126) is the Grothendieck ring of a
 unitary fusion category. In particular the modular category
 with the first algebra condition of Theorem~\ref{thm:rot36}
 exists.
@@ -123820,7 +123683,7 @@ $31<\FPdim_{\cD}(\operatorname{im}\Phi_p)<41$.
 
 \begin{theorem}\label{thm:a3}
 The ring $\mathcal R$ of \eqref{eq:frcandidate}
-(No.~130, formerly A3) is realized by a Morita dual of the
+(No.~130) is realized by a Morita dual of the
 unitary category constructed for $\mathcal R_{15}$.
 In particular the rank-thirty-six problem of
 Theorem~\ref{thm:fib36} has a solution.
@@ -159243,7 +159106,7 @@ Apply tag five when this subgroup is in $\ker\eta_4$.
 Also, when it is in $\ker\eta_2$, the same argument
 fixes $W_8$ at three. Then take only $(j',k')=(1,1)$
 for this mode in \eqref{eq:mbrays}. This is tag eight
-in the \rankfile{checks/octmultifivecase.txt}{new file}, which uses the same format and rounding.
+in the \rankfile{checks/octmultifivecase.txt}{data file}, which uses the same format and rounding.
 These three steps leave
 \[
                 206245,\qquad154969,\qquad 76858
@@ -159358,7 +159221,7 @@ $p,z$ on this mode lies in the convex hull of
 \]
 Indeed intersect the polygon from \eqref{eq:mbrays}
 with the bound just proved. The $y$ coordinate is zero.
-Tag $340$ in the \rankfile{checks/octmultifivecase.txt}{new file} applies this polygon,
+Tag $340$ in the \rankfile{checks/octmultifivecase.txt}{data file} applies this polygon,
 excluding every remaining assignment at index $6$
 with $a_8=0$. The survivors with $a_8>0$ have the
 counts stated, with $59$ distinct tuples of the
@@ -175585,11 +175448,10 @@ coefficient at three. None passes.
 \section{A stable vector of support four}
 \label{sec:octmultisplit}
 
-We continue Proposition~\ref{prop:octmultitriple}.
-The lattice $E$ of Section~\ref{sec:octmultilow}
-was computed before all the $Y_d$ were known.
-For part of the list a single further stable vector
-suffices to improve it.
+The construction of $E$ in Section~\ref{sec:octmultilow}
+does not use all the $Y_d$. For some of the lifts in
+Proposition~\ref{prop:octmultitriple}, a single additional
+stable vector gives a larger lattice.
 
 \begin{proposition}\label{prop:octmultisplit}
 At valuation seven we may retain $3565603$ signed lifts
@@ -175652,8 +175514,8 @@ trace dual at $32$, as at the end of
 Section~\ref{sec:octmultilow}. Indeed
 $\gamma/\beta$ is a unit of $R$ by the unramified
 retraction, so $\gamma R'=\beta R'$.
-Check $\gamma',g(\gamma)\in\gamma R'$ and containment
-of the old $E$ in the new one.
+Check $\gamma',g(\gamma)\in\gamma R'$ and verify that
+the resulting lattice contains the initial lattice $E$.
 Among $1963805$ signed lifts tested, $1378265$
 change lattice. Apply first the projective test for
 $\beta$ at sixteen, with $T(\beta)\equiv32\pmod{64}$,
@@ -175671,7 +175533,7 @@ The counts on these $1605$ lattices are
 \]
 The verifier \rankfile{checks/octmultisplit.cc}{\nolinkurl{checks/octmultisplit.cc}} retains
 the second and last rows and all lifts outside this test.
-Its projection records keep the old index and the number
+Its projection records store the input index and the number
 of retained lifts in the two count positions, splitting
 a projection when the resulting $E$ varies.
 \end{proof}
@@ -179520,8 +179382,8 @@ of absolute value two on $U_2$ are impossible.
 For the counts, at $b=4$ use the common support tests
 of Sections~\ref{sec:octmultimirror}
 and~\ref{sec:octmultisymmetric}, allowing all stabilizers,
-with the above row changes and the corrected $t$ on
-the square sum at five. At $b=8$ use the proper
+with the row changes and the value of $t$ specified
+above for the sum of squares at five. At $b=8$ use the proper
 support tests in Section~\ref{sec:octmulticlip} with
 the same row changes. Here we can omit the extra
 saturation equations after proving integrality.
@@ -203939,9 +203801,9 @@ outputs before the final arguments of the theorem.
 The program \rankfile{checks/quartic.py}{\texttt{quartic.py}} uses the quartic field
 and lattice arithmetic in \rankfile{checks/quartic_field.py}{\texttt{quartic\_field.py}},
 adapted from the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/b21a117a1793efbee902f9c89c8fc74146fe4634/manuscripts/revised/verification/rank7-reproduction.zip}{verification files} of \cite{R7}.
-The data shared with the earlier paper include witnesses
-for generators of relative units, which are verified
-again. The field selection, scale tests, signed
+The program verifies the witnesses for generators
+of relative units supplied in~\cite{R7}.
+The field selection, scale tests, signed
 computation and rotation bounds for rank eight
 are specified in Section~\ref{sec:ncquartic}.
 
@@ -204264,8 +204126,8 @@ the \rankfile{checks/trilocal.py}{program} keeps all triples for the additional
 residue checks in \eqref{eq:triparities}.
 
 For Theorem~\ref{thm:tridescent}, \rankfile{checks/tridescent.py}{\texttt{tridescent.py}}
-uses the unit recurrences of \rankfile{checks/twosign.py}{\texttt{twosign.py}} with
-new field and index ranges. It records the number
+uses the unit recurrences of \rankfile{checks/twosign.py}{\texttt{twosign.py}} over the
+field and index ranges of that theorem. It records the number
 of possibilities before the last projection bound
 as well as the count after it. For the column test
 the sign of the polynomial of $\beta$ at $\alpha$
@@ -208768,8 +208630,8 @@ categories. The construction of
 Theorem~\ref{thm:b27} supplies the category
 independently.%
 \section*{Acknowledgments}
-Kai Wang's independent study of the second version led to
-the trace argument at conductor sixteen in
+Kai Wang independently developed the trace argument
+at conductor sixteen in
 Theorem~\ref{thm:quarticdyadpair}, the signed mass bound
 in Lemma~\ref{lem:qsignedmass}, the Fourier estimate in
 Proposition~\ref{prop:quartictransitive} and the treatment
