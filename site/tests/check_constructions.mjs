@@ -131,7 +131,7 @@ assert(extra.hidden);
 normal.get('construction-reset').events.click();
 assert(!extra.hidden && !extra.open);
 assert.deepEqual(normal.visible(), ['R6_4_3', 'Half-E6-m16', 'C5+40', 'R8_2_1', 'R8_2_11', 'R8_3_2', 'R10_1_2', 'R8_12_1'],
-  'Filtering must preserve the printed order of the levels');
+  'Filtering must preserve the printed order of the sections');
 assert.equal(normal.get('construction-count').textContent, 'Matching 8 of 8 entries');
 assert(normal.get('construction-reset').disabled);
 normal.get('construction-search').input('FERMION');
@@ -222,6 +222,13 @@ const html = fs.readFileSync(path.join(site, 'dist/constructions.html'), 'utf8')
 const entries = [...html.matchAll(/<article class="construction-entry" id="([^"]+)"[\s\S]*?<\/article>/g)];
 const shortlist = JSON.parse(fs.readFileSync(path.join(site, 'dist/data/constructions.json'), 'utf8'));
 assert.match(html, /<title>New fusion categories<\/title>/);
+assert.match(html, /aria-label="Jump to a section"/);
+assert.match(html, /<label for="construction-level">Section<\/label>/);
+assert.match(html, /<option value="">All sections<\/option>/);
+for (const n of [1,2,3,4]) assert(html.includes('<span>Section ' + n + '</span>'));
+assert(!/<span>Level [1-4]<\/span>/.test(html));
+assert(!html.includes('All levels'));
+assert.equal(fourth.jumps[3].title, 'Jump to section 4');
 assert.equal(entries.length, 78);
 assert.match(html, /74 new entries/);
 assert.match(html, /Known categories in search of a conceptual model/);

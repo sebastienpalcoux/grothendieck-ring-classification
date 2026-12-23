@@ -136,7 +136,7 @@ def render():
     menu, sections, options = [], [], []
     for number, level in enumerate(data["levels"], 1):
         rows = groups[number]
-        assert rows, f"Empty level {number}"
+        assert rows, f"Empty section {number}"
         menu.append(MENU.substitute(number=number, total=len(rows), nav=esc(level["nav"])))
         options.append(f'<option value="{number}">{number} · {esc(level["nav"])}</option>')
         core = sum(e["level"] == number and e["rank"] <= 8 for e in entries)
@@ -196,7 +196,7 @@ GUIDE = '''
 
 SECTION = Template('''          <section class="level level-$number" id="level-$number" data-level="$number" aria-labelledby="level-title-$number">
             <header class="chapter">
-              <div class="level-line"><span>Level $number</span><span class="chapter-count">$total entries</span></div>
+              <div class="level-line"><span>Section $number</span><span class="chapter-count">$total entries</span></div>
               <h2 id="level-title-$number">$title</h2>
               <p>$subtitle</p>$guide
             </header>
@@ -269,14 +269,14 @@ PAGE = Template('''<!doctype html>
     </section>
     <div class="catalogue-layout" id="catalogue">
       <aside class="sidebar" aria-label="Catalogue navigation and filters">
-        <nav class="level-nav" aria-label="Jump to a level">$menu</nav>
+        <nav class="level-nav" aria-label="Jump to a section">$menu</nav>
         <form class="construction-toolbar" role="search" aria-label="Filter fusion categories">
           <div class="keyword"><label for="construction-search">Search the catalogue</label>
             <input id="construction-search" type="search" placeholder="Name, method or ID" maxlength="500" autocomplete="off">
           </div>
           <div><label for="construction-rank">Rank</label><select id="construction-rank"><option value="">All ranks</option>$ranks</select></div>
           <div><label for="construction-m">Max. mult. μ</label><input id="construction-m" type="number" min="1" step="1" placeholder="Any" aria-label="Exact value of the maximum fusion multiplicity"></div>
-          <div class="level-select"><label for="construction-level">Construction level</label><select id="construction-level"><option value="">All levels</option>$options</select></div>
+          <div class="level-select"><label for="construction-level">Section</label><select id="construction-level"><option value="">All sections</option>$options</select></div>
           <div id="construction-property-filters"></div>
           <div class="filter-foot"><span id="construction-count" aria-live="polite">Matching $count of $count entries</span><button id="construction-reset" type="button" disabled>Clear filters</button></div>
         </form>

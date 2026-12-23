@@ -71,7 +71,7 @@
       for (const jump of jumps) {
         const n = totals.get(jump.dataset.jump);
         jump.querySelector(".nav-total").textContent = String(n);
-        jump.title = n ? "Jump to level " + jump.dataset.jump : "Clear filters and jump to level " + jump.dataset.jump;
+        jump.title = n ? "Jump to section " + jump.dataset.jump : "Clear filters and jump to section " + jump.dataset.jump;
       }
       compact.hidden = false;
       compact.setAttribute("aria-pressed", String(compactView));
