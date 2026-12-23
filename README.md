@@ -2,7 +2,7 @@
 
 Which based fusion rings occur as Grothendieck rings of complex fusion categories? The project records categorical realizations, exclusion proofs and open cases.
 
-[**Explore the Atlas**](https://sebastienpalcoux.github.io/grothendieck-ring-classification/) · [Read the papers](manuscripts/revised/README.md) · [Browse census records](https://sebastienpalcoux.github.io/grothendieck-ring-classification/records.html) · [Reproduce the checks](docs/VERIFY.md)
+[**Explore the Atlas**](https://sebastienpalcoux.github.io/grothendieck-ring-classification/) · [Read the papers](manuscripts/revised/README.md) · [Extracted manuscripts](#extracted-manuscripts) · [Browse census records](https://sebastienpalcoux.github.io/grothendieck-ring-classification/records.html) · [Reproduce the checks](docs/VERIFY.md)
 
 <a id="classification--what-is-decided"></a>
 
@@ -28,12 +28,6 @@ The rank-six classification contains all four new constructions, including the q
 
 [Table 1](manuscripts/revised/verification/rank8/models.tex) lists **98 commutative and 35 noncommutative rings**. Exactly 115 rings have a proper nontrivial fusion subcategory, 104 have a nonidentity invertible object and 54 admit a nontrivial faithful grading. The largest fusion coefficient is 42, attained only by the near-group ring C₇ + 42.
 
-> **[New rank-eight fusion categories from new supertransitive subfactors](manuscripts/revised/rank8-subfactors/Four_subfactors.pdf)** · 20 pages
->
-> Four finite-depth subfactors yield five rank-eight fusion categories with distinct fusion rules. Two of the subfactors are exactly 5-supertransitive. The paper displays all four principal graph pairs and gives the five fusion tables.
->
-> [Graph drawings](manuscripts/revised/rank8-subfactors/figures/) · [Verification code and data](manuscripts/revised/rank8-subfactors/verification/README.md) · [Complete ZIP](manuscripts/revised/rank8-subfactors/Four_subfactors.zip) · [Source manuscript](https://hexagonmath.org/2612.04377)
-
 No. 98 has dimension 100 + 40√5 and maximum multiplicity four. [Theorem 59.17](manuscripts/revised/rank8.pdf#page=417) identifies its ring in the unitary even part of [Liu’s fixed point planar algebra at N = 4](https://arxiv.org/pdf/1507.06030v3#page=50). A second construction starts with the [rank-ten rules of Xu](https://arxiv.org/pdf/1608.04119#page=9).
 
 No. 128 is a noncommutative ring of maximum multiplicity 17. [Theorem 209.4](manuscripts/revised/rank8.pdf#page=1015) realizes it by bimodules over 1 + U₇. It shares its [rank-26 center](manuscripts/revised/rank8.pdf#page=1019) with Nos. 123 and 127. The [algebra calculation](manuscripts/revised/verification/rank8/checks/q17.gp) and the [three induction tables](manuscripts/revised/verification/rank8/rank26.json) give the details. The [induction calculation](manuscripts/revised/rank8.pdf#page=595) explains why the matrix label must be counted twice.
@@ -50,6 +44,22 @@ All four candidates in the [first Hexagon submission](https://hexagonmath.org/26
 | A4 | 133 | 42 | [Near-group category C₇ + 42](manuscripts/revised/verification/rank8/checks/a4.py) |
 
 [Table 2](manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](manuscripts/revised/rank8.pdf#page=2172) shows that No. 48 is the unique ring with dimension field of degree eight.
+
+### Extracted manuscripts
+
+These two papers develop results from the [rank-eight classification by Sébastien Palcoux and Kai Wang](https://hexagonmath.org/2612.04377v3).
+
+#### [New rank-eight fusion categories from new supertransitive subfactors](manuscripts/revised/rank8-subfactors/Four_subfactors.pdf)
+
+Four finite-depth subfactors yield five rank-eight fusion categories with distinct fusion rules. Two of the subfactors are exactly 5-supertransitive. The paper displays all four principal graph pairs and gives the five fusion tables.
+
+20 pages · [Hexagon 2612.06441](https://hexagonmath.org/2612.06441) · [LaTeX](manuscripts/revised/rank8-subfactors/Four_subfactors.tex) · [Graph drawings](manuscripts/revised/rank8-subfactors/figures/) · [Verification code and data](manuscripts/revised/rank8-subfactors/verification/README.md) · [Complete ZIP](manuscripts/revised/rank8-subfactors/Four_subfactors.zip)
+
+#### [Local integrality and Brauer theory for modular categories](manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf)
+
+For any complex modular category, the geometric *p*-blocks are the connected components of a graph determined by the *p*-local modular action. The paper gives a direct proof, develops a theory of defects and heights, and proves that a refined counting conjecture for height-zero labels is equivalent, prime by prime, to the Alperin–McKay conjecture.
+
+50 pages · [LaTeX](manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.tex) · [Computational supplement](manuscripts/revised/local-integrality-brauer/README.md#computational-supplement) · [Complete ZIP](manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.zip)
 
 ## Census and open cases
 
