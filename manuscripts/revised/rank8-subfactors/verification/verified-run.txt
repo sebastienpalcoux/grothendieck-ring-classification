@@ -1,0 +1,38 @@
+python3 verify.py --jobs 4
+
+silverpair | index 4 + sqrt(2) | odd duality [0, 1, 2, 3, 4, 5]
+  S1 rank 8, mu 4, dual [0, 1, 2, 3, 4, 5, 7, 6], fibres [14, 38, 50, 110, 146, 158, 170, 170, 28, 84, 252, 140, 140, 84]
+  S5 rank 8, mu 10, dual [0, 1, 3, 2, 5, 4, 6, 7], fibres [14, 50, 98, 98, 110, 110, 146, 230, 28, 84, 252, 140, 140, 84]
+  PASS (5.8s)
+q4 | index 4 + sqrt(13) | odd duality [0, 1, 2, 3, 4, 5, 6, 7]
+  Q16R rank 8, mu 16, dual [0, 1, 2, 3, 4, 5, 6, 7], fibres [16, 71, 69, 69, 82, 346, 359, 412, 39, 173, 209, 209, 39, 463, 463, 173]
+  opposite rank 12, mu 10, dual [0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 11, 10], fibres [20, 20, 91, 91, 91, 91, 456, 456, 281, 281, 281, 281, 39, 173, 209, 209, 39, 463, 463, 173]
+  PASS (70.1s)
+silverfourth | index 11 + 6 sqrt(2) | odd duality [0, 1, 3, 2, 5, 4, 6, 7]
+  S4 rank 8, mu 10, dual [0, 1, 3, 2, 5, 4, 6, 7], fibres [8, 28, 56, 56, 64, 64, 84, 132, 8, 28, 56, 56, 64, 64, 84, 132]
+  S4 rank 8, mu 10, dual [0, 1, 3, 2, 5, 4, 6, 7], fibres [8, 28, 56, 56, 64, 64, 84, 132, 8, 28, 56, 56, 64, 64, 84, 132]
+  PASS (159.9s)
+b27 | index 8 cos^2(pi/7) | odd duality [0, 1, 2, 3, 4, 5]
+  B27 rank 8, mu 27, dual [0, 1, 2, 3, 4, 6, 5, 7], fibres [14, 456, 288, 218, 174, 84, 84, 54, 28, 108, 444, 292, 212, 212]
+  B27 rank 8, mu 27, dual [0, 1, 2, 3, 4, 6, 5, 7], fibres [14, 456, 288, 218, 174, 84, 84, 54, 28, 108, 444, 292, 212, 212]
+  PASS (163.2s)
+
+python3 -B check_exposition.py
+
+b27-principal 8 6 14 edges PASS
+b27-dual 8 6 14 edges PASS
+q16r-principal 8 8 17 edges PASS
+q16r-dual 12 8 22 edges PASS
+s1 8 6 14 edges PASS
+s5 8 6 14 edges PASS
+s4 8 8 28 edges PASS
+s4 8 8 28 edges PASS
+b27 supertransitivity 5 both shadings PASS
+q4 supertransitivity 4 both shadings PASS
+silverpair supertransitivity 5 both shadings PASS
+silverfourth supertransitivity 1 both shadings PASS
+B27 512 fusion coefficients PASS
+Q16R 512 fusion coefficients PASS
+S1 512 fusion coefficients PASS
+S5 512 fusion coefficients PASS
+S4 512 fusion coefficients PASS

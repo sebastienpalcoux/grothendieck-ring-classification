@@ -1,0 +1,1504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,graphicx,etoolbox}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\cC}{\mathcal C}\newcommand{\cB}{\mathcal B}\newcommand{\cD}{\mathcal D}\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}\newcommand{\cM}{\mathcal M}\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\FPdim}{FPdim}\DeclareMathOperator{\Rep}{Rep}\renewcommand{\Vec}{\operatorname{Vec}}
+\DeclareMathOperator{\Irr}{Irr}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Gal}{Gal}\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\Aut}{Aut}\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\SU}{SU}\DeclareMathOperator{\SO}{SO}\DeclareMathOperator{\TY}{TY}
+\DeclareMathOperator{\Fib}{Fib}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.3em}
+\renewcommand{\@tocrmarg}{3.3em}
+\makeatother
+\numberwithin{equation}{section}
+\hypersetup{bookmarksnumbered=true,bookmarksdepth=2}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks[2]
+\definecolor{deep}{HTML}{12344A}
+\definecolor{teal}{HTML}{086960}
+\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={New rank-eight fusion categories from new supertransitive subfactors}}
+
+\newcommand{\Bxx}{\mathcal B_{27}}
+\newcommand{\Qx}{\mathcal Q_{16,\mathrm R}}
+\newcommand{\Sx}[1]{\mathcal S_{#1}}
+\newcommand{\diagfigure}[2]{\begin{center}\includegraphics[width=0.81\linewidth,height=42mm,keepaspectratio]{figures/#1}\\[-2pt]{\small\sffamily\color{deep}#2}\end{center}}
+\newcommand{\pcap}[1]{\par\smallskip{\small\noindent #1\par}}
+\title{\color{deep}New rank-eight fusion categories\\from new supertransitive subfactors}
+\newcommand{\ghbase}{https://github.com/sebastienpalcoux/grothendieck-ring-classification}
+\newcommand{\ghrev}{main}
+\newcommand{\ghdir}{manuscripts/revised/rank8-subfactors}
+\newcommand{\supp}[2]{\href{\ghbase/blob/\ghrev/\ghdir/verification/#1}{#2}}
+\newcommand{\codefile}[1]{\supp{#1}{\texttt{#1}}}
+\newcommand{\sourcecheck}[2]{\href{\ghbase/blob/\ghrev/manuscripts/revised/verification/rank8/checks/#1}{#2}}
+\author{\normalsize Extracted from \href{https://hexagonmath.org/2612.04377}{hexagon:2612.04377} by GPT-6.3 Astra}
+\date{\small 23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct four irreducible finite-depth subfactors whose even parts
+include five rank-eight unitary fusion categories with pairwise
+nonisomorphic Grothendieck rings. Two subfactors have supertransitivity
+$5$ and the other two have supertransitivities $4$ and $1$.
+We display the principal and dual principal graphs, give the fusion
+rules and prove closure by a calculation on paths. Three constructions
+use explicit interchange coefficients. In the fourth, a signed cup
+and a rotation on paths of length two reduce the construction to
+linear systems. We verify the matrix identities in both shadings by
+exact computation. The proof uses no classification of fusion rings.
+\end{abstract}
+
+\section{Four inclusions}
+The smallest index here is $4+\sqrt2$. At this index the two even
+categories have the same rank and global dimension, but the largest
+multiplicity rises from four on one side to ten on the other. How can
+one see this difference directly from a construction? A graph describes
+tensoring by one generating bimodule. We put maps on its path spaces and
+split the resulting tensor products. The sizes of the individual spaces
+in each simple summand then give \emph{all} fusion coefficients.
+
+\begin{theorem}\label{thm:main}
+There are irreducible finite-index inclusions of $\mathrm{II}_1$ factors
+with the principal graph pairs of Figures~\ref{fig:b}--\ref{fig:d}
+and the following data. The symbols name the based rings in
+Appendix~\ref{sec:tables}. The odd rank counts simple bimodules of one
+orientation.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cl r cccc@{}}
+\toprule
+Figure & Jones index & Approx. & Principal side & Dual side & Odd rank & Supertransitivity\\
+\midrule
+\ref{fig:b} & $8\cos^2(\pi/7)$ & 6.493959 & $\Bxx$ & $\Bxx$ & 6 & 5\\
+\ref{fig:q} & $4+\sqrt{13}$ & 7.605551 & $\Qx$ & rank 12 & 8 & 4\\
+\ref{fig:s} & $4+\sqrt2$ & 5.414214 & $\Sx1$ & $\Sx5$ & 6 & 5\\
+\ref{fig:d} & $11+6\sqrt2$ & 19.485281 & $\Sx4$ & $\Sx4$ & 8 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All four inclusions have finite depth. Among their even parts there are
+at least five pairwise tensor-inequivalent rank-eight unitary fusion
+categories.
+\end{theorem}
+
+The last column gives the largest $r$ for which the inclusion is
+$r$-supertransitive. A repeated symbol records equality of fusion rules.
+We leave open whether the corresponding even parts are tensor equivalent
+and make no uniqueness claim for the standard invariants.
+
+\paragraph{Relation to the classification.}
+The constructions appear in Palcoux and Wang~\cite[\S\S184, 208--209,
+217, 219]{PW}. We retain their notation, coefficient tables, and
+substantial parts of their proofs. Here we isolate the existence
+arguments, give the graphs with a fixed convention for right tensoring,
+and check the two starting sectors separately. The appendix replaces
+the classification's character-table conventions with explicit
+integer coefficients. Neither the exclusions in that work nor its
+assertions about centers enter the proof.
+
+\section{From a connection to an inclusion}\label{sec:criterion}
+\subsection{Reading the pictures}
+A star marks the unit. Open vertices are even and filled vertices are odd.
+The hat on an odd label merely distinguishes it from an even label.
+Crossings without a vertex carry no incidence. For a generating
+$1$-morphism $L_p$ from sector $p$ to sector $1-p$ put
+$L_{1-p}=\overline{L_p}$. Products are written in path order.
+For fixed starting sector $p$, the rectangular matrix
+\[
+ D_p(i,u)=[F_iL_p:F_u]
+\]
+runs over the even simples at $p$ and the odd simples from $p$ to
+$1-p$. Frobenius reciprocity gives $D_p^{\mathsf T}$ on the return
+step. In particular $D_pD_p^{\mathsf T}$ is the matrix for right
+multiplication by $L_p L_{1-p}$. This is a useful way to find a
+candidate graph before one knows the connection. Existence requires
+the extra steps below.
+
+\paragraph{An example.}
+In Figure~\ref{fig:s}, start with the starred vertex on the first
+side. The first step goes to $\widehat0$. From there the two possible
+returns end at $0$ and $2$, giving $\one+X_2$. On the opposite side
+the return gives $\one+X_1$. At $\widehat2$ on the first graph one
+sees all of $3,4,6,7$. The test in Section~\ref{sec:silverpair}
+realizes these four summands by four sets of independent path vectors.
+Counting paths alone would give no such splitting.
+
+\subsection{The closure test}
+We work with finite matrices of Hilbert spaces, equipped with unitary
+interchanges with a fixed auxiliary graph on each sector. The block
+description is given in Section~\ref{sec:b27}. It gives a
+$C^*$-category of intertwiners in each corner, closed under
+orthogonal summands. We use the following test in all four cases.
+
+\begin{lemma}\label{lem:test}
+The root row of a matrix $F$ is $F(0,-)$ in its starting sector.
+Suppose that both units are simple and that $L_0,L_1$ are dual.
+For each starting sector $p$, take a finite list of matrices
+$F_j^{pq}$ from $p$ to $q$, including the identity at $p$.
+Require that the root row of $F_j^{pq}$ consist of one line
+in column $j$, with distinct columns for distinct matrices of the
+same type $(p,q)$. Suppose its images under paths of interchange blocks
+span every fiber, and that the products $F_j^{pq}L_q$ split according
+to a connected bipartite graph on the list, with multiplicities.
+Then the list gives exactly the simple summands of alternating words
+from $p$. For composable matrices,
+\begin{equation}\label{eq:root}
+           [F_i^{pq}F_j^{qr}:F_k^{pr}]=\dim F_j^{qr}(i,k).
+\end{equation}
+We omit sector labels when they are clear.
+\end{lemma}
+\begin{proof}
+An intertwiner acts on the root line and commutes with the path maps.
+Its values on the path vectors are thus determined. The endomorphisms
+are scalar, and between different positions the root line must map to
+zero. The listed decompositions give the conclusion on all words by
+induction. Connectivity makes every position occur. Passing to sums
+and projections introduces no new simple types, because the endomorphism
+algebras of these sums are direct sums of full matrix algebras.
+In the root row of $F_i F_j$, only the column $i$ of $F_i$
+contributes. The dimension at $k$ gives \eqref{eq:root}.
+\end{proof}
+
+There are two points about this test that matter in a computer-assisted
+proof. First, a direct sum of invariant subspaces is verified with
+\emph{every} arrow, including arrows not used to choose the bases.
+The restricted interchange is an isometry for the induced metric.
+Since the total map is onto and carries each direct summand into the
+corresponding summand, each restriction is onto. An invertible
+intertwiner can be made unitary by polar decomposition. Second, a
+nonzero minor after reduction at a good prime certifies a nonzero minor
+in characteristic zero. We use reduction to choose paths. All
+intertwining identities are tested in the number field itself.
+
+\subsection{Subfactor reconstruction}
+In each corner take the full subcategory of sums and summands
+of alternating words in $L_0,L_1$, including the empty words.
+Dualize each letter in reverse order and extend duality to summands.
+By Lemma~\ref{lem:test} there are finitely many simple types.
+The direct sum of the corners is a unitary multifusion category
+with unit $\one_0\oplus\one_1$, generated by $L_0=\one_0 L_0\one_1$
+and its dual. The cups below establish rigidity. For reconstruction
+we use the canonical spherical dual functor~\cite{Penneys}.
+By \cite[Corollary~3.53]{EH} we obtain a finite-depth subfactor
+planar algebra. Its modulus exceeds one since $L_0 L_1$ has a
+nonunit summand in every case. Thus \cite[Theorem~8]{GJS} gives
+a subfactor. Its first relative commutant is
+$\operatorname{End}(L_0)=\C$, since the root has a single
+neighbor of multiplicity one. Thus the inclusion is irreducible.
+Equivalently, it is $1$-supertransitive. Indeed, $P_{1,+}=N'\cap M$
+and $P_{1,-}=\operatorname{End}(L_1)$ are both one-dimensional
+since $L_1$ is dual to $L_0$.
+
+The projection category recovers the four corners with this generator.
+Thus the diagrams given by the closure test are the principal graphs
+in the specified order. The two-step dimension is the index
+$[M:N]=\dim(L_0)^2=\rho(D_0 D_0^{\mathsf T})$ by the positive
+dimension equations. Here $\rho$ denotes the spectral radius.
+Odd duality follows from
+$[F_i^{pq}F_j^{qp}:\one_p]=\dim F_j^{qp}(i,0)$ by \eqref{eq:root}.
+
+\paragraph{How to reproduce the proof.}
+The \supp{README.md}{computational supplement on GitHub} is part
+of the proof. In its \href{\ghbase/tree/\ghrev/\ghdir/verification}{verification directory},
+run \supp{verify.py}{\texttt{python3 verify.py}} to check all four
+constructions in PARI/GP. Each program computes the even products
+before the driver compares them with \codefile{fusion.json}.
+The command \supp{check_exposition.py}{\texttt{python3 check\_exposition.py}}
+checks the \href{\ghbase/tree/\ghrev/\ghdir/figures}{graph drawings}
+in Figures~\ref{fig:b}--\ref{fig:d}, the supertransitivities and
+all $2{,}560$ fusion coefficients in Appendix~\ref{sec:tables}.
+The \supp{verified-run.txt}{verification log} records the results.
+Section~\ref{sec:b27} gives the path algorithm used throughout.
+
+\section{A unitary construction at multiplicity twenty-seven}
+\label{sec:b27}
+
+\begin{theorem}\label{thm:b27}
+The based ring $\mathcal B_{27}$ of
+Appendix~\ref{sec:tables} is the Grothendieck ring of a
+unitary fusion category. It is generated by the
+nontrivial summand of a product $L\overline L$ with
+\[
+                \dim(L\overline L)=8\cos^2(\pi/7).
+\]
+Before orthonormalization, the interchange matrices and the
+splitting maps can be taken over $\Q(\zeta_7)$.
+\end{theorem}
+
+Here $L$ goes between two objects of a linear
+$2$-category. The starting observation is the small
+size of the matrix $I+N_7$, where $N_i$ denotes
+multiplication by $X_i$ in Appendix~\ref{sec:tables}.
+It admits the factorization
+\begin{equation}\label{eq:b27graph}
+  I+N_7=HH^{\mathsf T},\qquad
+  \begin{array}{c|rrrrrr}
+    u& a& b& c& d& e& f\\\hline
+    \operatorname{supp} H_{\bullet u}&07&37&1234&12&15&16
+  \end{array}
+\end{equation}
+with entries zero and one. For instance, multiplication
+by $X_7$ takes both $X_5$ and $X_6$ to $X_1$.
+The last two vertices in the table separate these
+two objects. The graph suggests a connection in the
+sense of Ocneanu. For background on such constructions
+see \cite{KawaFlat,LittleDesert}. We give the category
+and the verification of closure directly. In particular
+the categorical construction does not require a separate flatness criterion.
+
+
+\begin{figure}[!htbp]
+\centering
+\diagfigure{b27-principal}{Principal graph $\cdot$ $\Bxx$}\diagfigure{b27-dual}{Dual principal graph $\cdot$ $\Bxx$}
+\caption{Index $8\cos^2(\pi/7)$. Even duality interchanges $5,6$. In the first graph $e$ meets $6$, in the second it meets $5$. Identically labeled odd vertices are dual.}\label{fig:b}
+\end{figure}
+\subsection{Matrices of spaces}
+
+Use two copies of the fourteen positions, called
+sectors $p=0,1$. In either copy $0,\ldots,7$ are
+even and $a,\ldots,f$ are odd. On the even positions
+write $i^*$ for the transposition $(5,6)$.
+In sector zero let $R_0$ have an arrow in each
+direction on every edge of $H$. For $R_1$ do the
+same after interchanging $5,6$. Use these also
+as matrices of Hilbert spaces with one
+basis vector per arrow. In what follows, matrix
+multiplication is by direct sum and tensor product,
+in path order from left to right. We specify
+the lengths of the chosen basis vectors below.
+
+A $1$-morphism from $p$ to $q$ consists of a matrix
+$X$ of finite dimensional Hilbert spaces together
+with a unitary map
+\[
+                     A_X:XR_q\longrightarrow R_pX .
+\]
+For arrows $s=(l,m)$ in $R_p$ and $t=(n,o)$ in
+$R_q$ write $A_X(s,t):X(l,n)\to X(m,o)$ for
+the corresponding block. A morphism between such
+matrices is a family of maps on the spaces
+intertwining all blocks. The identity matrix has
+the evident identification of the two products.
+To compose $X$ with $Y$ pass the arrow first
+through $Y$ and then through $X$. Thus
+\begin{equation}\label{eq:b27tensor}
+       [A_{XY}(s,t)]_{k',k}=A_X(s,r)\otimes A_Y(r,t)
+\end{equation}
+for
+$r=(k,k')$, and is zero if the arrow is absent.
+If there are parallel arrows from $k$ to $k'$, sum the right
+side over their basis labels. This is ordinary composition in a
+chosen basis, so the intermediate coordinate functional is the
+algebraic dual basis vector even when the basis is not orthonormal.
+This description makes associativity with the usual
+rebracketing maps immediate. Adjoints of intertwiners
+are intertwiners by unitarity. A projection splits
+by taking its images, since the unitary carries the
+range of the source projection onto the range of
+the target projection. The identity at either sector
+is simple by connectedness.
+
+\subsection{The two generating matrices}
+
+Let $L_0=L$ go from sector zero to sector one. Its
+nonzero spaces are lines, on
+\[
+        i\longrightarrow u\quad(i^*\in u),\qquad
+        v\longrightarrow j\quad(j\in v),
+\]
+using the supports in \eqref{eq:b27graph} as sets.
+Let $L_1=\overline L$ be its transpose in support.
+We give one basis vector on each line. To specify
+the inner products, put
+\[
+\begin{gathered}
+ \zeta=\exp(2\pi\mathrm i/7),\quad
+ A=\zeta+\zeta^{-1},\quad J=1+2(\zeta+\zeta^2+\zeta^4),
+ \quad J^2=-7,\\
+ x=3+2A,\qquad h=1+x,\qquad \delta=\sqrt h,\\
+ d_0=1,\qquad d_7=x,\qquad d_3=x^2-x-1,\qquad
+ d_4=d_3-x+1,\\
+ d_5=d_6=(d_4-1)/2,\qquad d_1=xd_5,\qquad
+ d_2=xd_4-d_1-d_3,\\
+ (s_u)=(1,x-1,d_4,(d_1+d_2)/h,d_5,d_5),\\
+ (\epsilon_u)=(0,1,0,1,1,1),\qquad
+ w_u=s_u h^{\epsilon_u}.
+\end{gathered}
+\]
+The $d_i$ are the positive dimensions of
+$\Bxx$ in Appendix~\ref{sec:tables}, as one verifies by multiplication.
+Put $\lambda_i=d_i$, $\lambda_u=\delta s_u$.
+These are the positive weights on either graph,
+satisfying the adjacency equation at $\delta$.
+Write $[P]$ for the truth value of $P$. On an
+arrow $(l,m)$ of $R_p$ use squared norm
+\[
+         (\lambda_l\lambda_m)^{1/2}h^{p[l\ {\rm even}]} .
+\]
+On a line of $L_p$ use this same expression,
+multiplied by $h^{\epsilon_u}$ for the odd endpoint
+$u$. The choice of arrow lengths is part of the
+choice of bases on $R_p$.
+
+Write $K_p=A_{L_p}$. A square is described by
+$u,v$ and $i,j$ with $i^*,j^*\in u$, $i,j\in v$.
+For each such choice use the following four entries,
+where $b=b_{ij;uv}$ and the bar denotes complex
+conjugation.
+\begin{equation}\label{eq:b27four}
+\begin{array}{r|cc|c}
+ p & \text{first arrow}&\text{second arrow}&K_p\\\hline
+ 0&(i,v)&(u,j)&b\\
+ 1&(j,u)&(v,i)&b w_v/w_u\\
+ 0&(v,i)&(j,u)&\overline b\, d_j h^{\epsilon_v}/w_u\\
+ 1&(u,j)&(i,v)&\overline b\,d_i/(h s_u)
+\end{array}
+\end{equation}
+All unlisted blocks vanish.
+
+Here is the complete list of scalars. Use
+\[
+ b_{ji;uv}=b_{ij;uv},\qquad
+ b_{i^*j^*;vu}=b_{ij;uv}w_v/w_u .
+\]
+In a row with more than one pair the entries
+follow the order of the pairs. Write
+\[
+\begin{aligned}
+ m&=A-1,\quad q=9-3A-4A^2,\\
+ P&=(10+11A-15A^2+J(-2-A+A^2))/7,\\
+ Q&=(10-3A-8A^2+J(2-A))/14 .
+\end{aligned}
+\]
+\begin{equation}\label{eq:b27table}
+\begin{array}{c|l|l}
+ uv&ij&b_{ij;uv}\\\hline
+ aa&00,07,77&-1,\ 1,\ 1/x\\
+ ab&77&1/x\\
+ bb&77,37,33&-1/x,\ 1,\ 1/d_3\\
+ bc&33&h s_b/d_3\\
+ cc&11,12,22&m,\ m,\ q\\
+   &13,14,23,24&1,\ -1,\ 1,\ 1\\
+   &33,34,44&-1/d_3,\ 1,\ 1\\
+ cd&11,12,22&
+  (-2-2A+3A^2)/2,\ (2A-A^2)/2,\ (10-2A-5A^2)/2\\
+ dd&11,12,22&(-3-11A+8A^2)/7,\ -m,\ -q\\
+ ce,cf&11&s_c/d_1\text{ for both}\\
+ de,df&11&P,\ \overline P\text{ respectively}\\
+ ee,ff&11&Q,\ \overline Q\text{ respectively}\\
+ ef&11,16,66&1/x,\ 1,\ -1
+\end{array}
+\end{equation}
+In particular the two ends $e,f$ use conjugate
+entries on the diagonal.
+
+\begin{lemma}\label{lem:b27dual}
+The interchanges are unitary and $L_0,L_1$ are two-sided duals.
+\end{lemma}
+\begin{proof}
+For clarity we give the identities used for
+the short calculation. Fix the starting position
+$l$ and the ending position $o$ of a square.
+Write $K_{nm}=K_p((l,m),(n,o))$, with input path through $n$
+and output path through $m$. The two path counts agree.
+For $l,o$ even one has
+\[
+          \sum_m K_{nm}\overline{K_{n'm}}w_m
+                         =[n=n']w_n .
+\]
+For $l,o$ odd the identity is
+\[
+          \sum_m K_{nm}\overline{K_{n'm}}d_m
+              =[n=n']d_n h^{1-2p+\epsilon_l-\epsilon_o}.
+\]
+These are the column inner products with the
+chosen metrics. For instance the first column at
+$l=o=0$, $p=0$ gives just $|-1|^2w_a=w_a$.
+Both identities follow by substituting
+\eqref{eq:b27four}--\eqref{eq:b27table} and
+reducing by $1+\zeta+\cdots+\zeta^6=0$.
+
+For the coevaluation into $L_p L_{1-p}$ put
+the following coefficients on the two-step loops
+from $l$ through $n$ back to $l$. We use zero for an absent loop.
+\[
+ c_p(l,n)=
+ \begin{cases}
+     1/(d_l h^{\epsilon_n})&l\text{ even},\\
+     h^{p-1}/w_l&l\text{ odd}.
+ \end{cases}
+\]
+For evaluation take $e_p(l,n)=1/c_{1-p}(n,l)$,
+and zero off the loops. The two triangle identities
+follow. The coevaluation is an intertwiner by
+\[
+ \sum_{n\to r} c_p(l,n)
+     K_p((l,m),(n,r))K_{1-p}((n,r),(l,m'))
+                  =[m=m'] c_p(m,r)
+\]
+for arrows out of $l$ and each admissible $m\to r$
+in $L_p$. This again follows by substitution.
+The adjoint of the coevaluation is $\delta$ times
+the evaluation by the specified metrics, so evaluation
+is also an intertwiner. These checks on the $58$
+choices of square and their orientations are
+\supp{b27.gp\#L71}{\texttt{kcheck}}, \supp{b27.gp\#L94}{\texttt{cupcheck}} and
+\supp{b27.gp\#L110}{\texttt{capcheck}} in \codefile{b27.gp}.
+\end{proof}
+
+\subsection{Checking closure on fourteen matrices}
+
+We describe the larger calculation. For $X$ from
+sector zero to sector $p$, call $X(0,-)$ its root
+row. We use the blocks $A_X(s,t)$ as arrows from
+the space at $(l,n)$ to the space at $(m,o)$.
+Suppose the root row consists of a single line,
+at $j$, and the images of one nonzero vector on
+this line under paths of arrows span every space.
+Then every intertwiner from $X$ is determined by
+its value on that vector. In particular $X$ has
+scalar endomorphisms. Two such matrices with
+different root positions have no nonzero intertwiners.
+
+\begin{lemma}\label{lem:b27closure}
+There are matrices $F_j$ with the preceding
+properties, one per position, with $F_0$ the
+identity. They go from sector zero to sector
+$p=[j\in\{a,b,c,d,e,f\}]$, and their products
+with $L_p$ have the decompositions
+\begin{equation}\label{eq:b27dec}
+           F_j L_p\simeq\bigoplus_{k:L_p(j,k)\ne0}F_k .
+\end{equation}
+On the eight even positions
+$\dim F_j(i,k)=N_{ij}^k$ for the ring $\Bxx$ in
+Appendix~\ref{sec:tables}.
+\end{lemma}
+\begin{proof}
+We specify an exact calculation that constructs
+the isomorphisms, including the identifications on
+revisiting a position. Start with the identity and
+use the positions $j$ in order
+\[
+             0,a,7,b,3,c,4,2,1,d,e,f,5,6 .
+\]
+At each step form $G=F_j L_p$ by
+\eqref{eq:b27tensor}. The root row has one line
+at each indicated $k$. For every such $k$ perform
+the following operations.
+\begin{enumerate}
+\item Start with the coordinate vector in the root
+line at $k$. Apply arrows of $G$ in breadth-first
+order, retaining a vector when it is independent
+of those already retained at its destination.
+For an old $k$ use exactly the paths by which
+$F_k$ was originally constructed, including the
+empty path. For $F_0$ take the paths in the
+identity matrix.
+\item Write $U_{k,z}$ for the matrix of these
+columns at a pair of positions $z$. Each column
+is the value of its path on the original vector,
+without row operations. At every $z$ the
+concatenation over $k$ is square and invertible.
+\item If $k$ is new use these columns as the
+basis for the proposed summand. For every arrow
+$\alpha:z\to z'$ compute its matrix on that
+summand using independent rows of $U_{k,z'}$.
+In every case check the entire identity
+\[
+           A_G(\alpha) U_{k,z}
+                        = U_{k,z'} A_{F_k}(\alpha).
+\]
+For an old summand the rightmost matrix is
+already given. This verifies that the isomorphism
+in \eqref{eq:b27dec} intertwines every arrow.
+\end{enumerate}
+All path choices can be made after specialization
+to $\zeta=768062$ modulo the prime $1000133$.
+Independence after this specialization suffices
+for independence over $\Q(\zeta)$. No assertion
+of dependence is inferred from reduction.
+Spanning follows from the square sizes and
+independence in step two. The intertwining
+identities in step three are checked over
+$\Q(\zeta)$. Thus the column procedure constructs
+invariant subspaces, which are given the induced
+metrics.
+
+The sums of the dimensions of the spaces of
+each $F_j$, in position order, are
+\[
+\begin{array}{c|rrrrrrrr}
+ j&0&1&2&3&4&5&6&7\\\hline
+ \sum\dim&14&456&288&218&174&84&84&54\\[2pt]
+ j&a&b&c&d&e&f\\\cline{1-7}
+ \sum\dim&28&108&444&292&212&212
+\end{array}
+\]
+For example, the step at $c$ uses $1136$
+dimensions in total, split as
+$456+288+218+174$. The step at $1$ produces
+a second copy of the summand $d$ already found
+at $2$. The same list of paths gives the intertwiner
+for $d$ in each occurrence.
+
+The file \codefile{b27.gp} takes the scalar
+table and the supports as its input. It also checks
+generation from the root directly in each final
+basis. It outputs the eight even matrices of
+dimensions. The same calculation with the two sectors exchanged
+starts at the opposite root. The two lists of $512$ structure constants agree
+entry by entry with the column for $\Bxx$ in Appendix~\ref{sec:tables}.
+In both runs the two odd terminal columns are tracked separately.
+The driver \codefile{verify.py} compares the two odd pairings with
+the identity matrix.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:b27}]
+Take at sector zero the full category generated
+by $L_0L_1$ under tensor products, finite sums
+and summands. By Lemma~\ref{lem:b27dual} it is
+rigid, since the generator is self-dual and a
+dual projection splits. By Lemma~\ref{lem:b27closure}
+every power is a sum of the eight even $F_i$.
+These have scalar endomorphisms and zero
+intertwiners between distinct ones, and each occurs
+by the connected graph of \eqref{eq:b27dec}.
+Thus the category is finite semisimple with
+simple unit. All its operations are those of
+unitary matrices of spaces and their intertwiners.
+In particular any invertible intertwiner in the
+calculation can be made unitary by polar
+decomposition.
+
+The root row of $F_iF_j$ has dimension
+$\dim F_j(i,k)$ at $k$, which therefore gives its
+multiplicity of $F_k$. This proves the required
+fusion rules. In particular $L_0L_1=F_0+F_7$
+has dimension $1+x=h$. The construction and
+all the intertwiner equations used to split
+the powers were over $\Q(\zeta)$.
+\end{proof}
+
+
+
+\section{A unitary construction at index \texorpdfstring{$4+\sqrt{13}$}{4+sqrt(13)}}
+\label{sec:q4}
+
+\begin{theorem}\label{thm:q4}
+There is a unitary fusion category with
+Grothendieck ring $\mathcal Q_{16,\mathrm R}$
+of Appendix~\ref{sec:tables}. It is the even category
+of a pair of dual $1$-morphisms $L,\overline L$
+with
+\[
+          L\overline L=\one+X_1,\qquad
+          \dim(L\overline L)=4+\sqrt{13}.
+\]
+Before orthonormalization one can use the field
+$\Q(z)$, where $|z|=1$ and
+$z^4-3z^3+z^2-3z+1=0$.
+\end{theorem}
+
+The opposite even part has rank twelve.
+
+
+\begin{figure}[!htbp]
+\centering
+\diagfigure{q16r-principal}{Principal graph $\cdot$ $\Qx$}\diagfigure{q16r-dual}{Dual principal graph $\cdot$ rank twelve}
+\caption{Index $4+\sqrt{13}$. All even vertices on the principal side are self-dual. On the dual side the even involution is $(3\,4)(10\,11)$. Odd labels match.}\label{fig:q}
+\end{figure}
+\subsection{Finding the graphs}
+
+The ring has three nonunits of dimension
+$3+\sqrt{13}$, with products
+\[
+ X_i^2=\one+X_i+X_5,\qquad X_i X_j=X_k+X_6
+                 \quad(\{i,j,k\}=\{1,2,3\}).
+\]
+This suggests looking at $\one+X_1$.
+Multiplication by it has the factorization
+$I+N_1=H H^t$, with $H$ the zero-one matrix
+of the sets $U_p$ below. The first column is
+forced by the unit row. The two remaining
+entries of row five must both occur in rows
+six and seven. Rows two and three share a
+column with row six. These requirements give
+the graph directly.
+\begin{equation}\label{eq:q4graphs}
+\begin{array}{c|rrrrrrrrrrrr}
+ p\text{ or }q&0&1&2&3&4&5&6&7&8&9&10&11\\\hline
+ U_p&0&01&2&2&34&156&256&3567\\
+ V_q&0&4&01&47&3&2&156&567&25&26&35&36
+\end{array}
+\end{equation}
+Digits in a word are individual neighbors.
+To motivate the second graph, use $G$ with
+rows $V_q$ and $\tau=(3,4)(10,11)$ on the
+twelve row indices. It satisfies
+\[
+            G^t\tau G=H^tH,\qquad
+                  H G^t=H G^t\tau .
+\]
+These are the two equalities of path counts
+needed for the squares below. No existence or
+uniqueness of a module category is assumed.
+
+Use the matrices of Hilbert spaces with unitary
+interchange maps of Section~\ref{sec:b27}.
+In sector zero the even vertices are $p=0,\ldots,7$.
+In sector one they are $q=0,\ldots,11$.
+Each sector has eight odd vertices $\widehat i$
+indexed by $0\le i\le7$. The arrows of $R_0,R_1$
+run in both directions on the edges of $H,G$
+respectively. The matrix $L=L_0$ from zero to
+one has lines on
+\[
+       p\to\widehat i \quad(i\in U_p),\qquad
+       \widehat j\to q\quad(j\in V_{\tau q})
+\]
+and is zero elsewhere. Take $L_1=\overline L$
+on the reversed arrows. Write
+\[
+ \begin{aligned}
+ r&=\sqrt{13},\qquad x=3+r,\qquad h=4+r,\qquad
+ z+z^{-1}=(3-r)/2,\qquad \eta=-1-z,\\
+ (d_p)&=(1,x,x,x,h,18+5r,19+5r,21+6r),\\
+ (t_i)&=(1,2+r,x,x,1,8+2r,8+2r,2+r),\qquad
+                  f_q=\sum_{i\in V_q}t_i .
+ \end{aligned}
+\]
+The positive graph weights are $d_p,f_q$ at the
+even vertices and $\sqrt h\,t_i$ at the odd vertices
+with adjacency eigenvalue $\sqrt h$.
+
+\subsection{The coefficients}
+
+For each line choose a basis vector. The squared
+norms, in each direction for an edge, are
+\[
+\begin{array}{c|cc}
+ \text{edge in the indicated direction}
+                 &\text{forward}&\text{reverse}\\\hline
+ L_0(p,\widehat i)&w_{pi}&h d_p t_i/w_{pi}\\
+ R_0(p,\widehat i)&a_{pi}&d_p t_i/a_{pi}\\
+ R_1(\widehat i,q)&g_{qi}&h f_q t_i/g_{qi}\\
+ L_0(\widehat i,q)&u_{\tau q,i}&f_q t_i/u_{\tau q,i}
+\end{array}
+\]
+The reverses of the $L_0$-lines are in $L_1$.
+The parameters are one except as follows, using
+$\mathrm a,\mathrm b$ for $10,11$ in two-digit
+indices and $b_*=(2241-621r)/4$. In particular $b_*>0$ since
+$2241^2-13\cdot621^2=8748$.
+\[
+\begin{array}{c|ccccc}
+ & 2+r& (1+r)/2&3+r&1+r&b_*\\\hline
+ w&44,55,65\\
+ a&43,55,65\\
+ g&14,65,92,\mathrm a5,\mathrm b6&20&61&75,76&
+                      \mathrm a3,\mathrm b3\\
+ u&65,92&20&61&75,76,\mathrm a3,\mathrm b3
+\end{array}
+\]
+
+For each $p,q$ take the row indices
+$i\in U_p\cap V_q$ and column indices
+$j\in U_p\cap V_{\tau q}$, both increasing.
+In this table and in Section~\ref{sec:silverpair}, rows $i$ index
+input paths and columns $j$ index output paths. Thus the block acting
+on column vectors is the transpose of $(b_{pqij})_{i,j}$.
+Each continuation line gives the next row. Omitted nonempty
+blocks are singletons with entry one.
+{\small
+\[
+ \begin{array}{cc|l}p&q&(b_{pqij})\text{ in row order}\\\hline
+1&2&(3-r)/4,\quad 3/2\\
+&&(-1+r)/4,\quad (-3+r)/4\\
+3&8&z\\
+3&9&z^{-1}\\
+4&1&2+r\\
+4&10&(33-9r)/4\\
+4&11&(33-9r)/4\\
+5&6&18-5r,\quad (19-5r)/3,\quad -9+3r\\
+&&(-51+15r)/2,\quad (-17+5r)/2,\quad (27-9r)/2\\
+&&(33-9r)/2,\quad (103-29r)/18,\quad (-17+5r)/2\\
+5&7&(5-r)/2,\quad (7-r)/2\\
+&&(-3+r)/2,\quad (-5+r)/2\\
+5&10&2+r\\
+6&6&1,\quad 0\\
+&&0,\quad 1\\
+6&7&(2-r)/3,\quad 2\\
+&&(-4+2r)/9,\quad (-2+r)/3\\
+6&8&\eta((-2+r)/9),\quad (11-r)/18\\
+&&\eta((7+r)/6),\quad (-5+r)/6\\
+6&9&\bar\eta((-2+r)/9),\quad (1+r)/2\\
+&&\bar\eta((-1+5r)/54),\quad (-5+r)/6\\
+6&10&-2-r\\
+6&11&-1\\
+7&6&(5-r)/6,\quad (1+r)/2\\
+&&(11-r)/18,\quad (-5+r)/6\\
+7&7&(5-r)/2,\quad (-3+r)/2,\quad 5-r\\
+&&(-3+r)/2,\quad (5-r)/2,\quad -5+r\\
+&&(-3+r)/2,\quad (3-r)/2,\quad -4+r\\
+7&8&-1\\
+7&10&(33-9r)/4,\quad -21+6r\\
+&&-1,\quad 1\\
+7&11&(-33+9r)/4,\quad -21+6r\\
+&&1,\quad 1\\
+\end{array}
+\]
+}
+For example the two indices at $(p,q)=(7,10)$
+are $3,5$ on the rows and $3,6$ on the columns.
+For the oriented blocks put
+\[
+          b=b_{pqij},\qquad
+          c=\bar b\,\frac{a_{pj}u_{\tau q,j}}
+                               {t_j w_{pi}g_{qi}} .
+\]
+The two interchange maps $K_e=A_{L_e}$ are
+specified as follows in the notation of
+\eqref{eq:b27tensor}.
+\begin{equation}\label{eq:q4blocks}
+\begin{array}{c|cc|c}
+ e&\text{first arrow}&\text{second arrow}&K_e\\\hline
+ 0&(p,\widehat j)&(\widehat i,q)& b\\
+ 1&(q,\widehat i)&(\widehat j,p)& b t_j/(h t_i)\\
+ 0&(\widehat j,p)&(q,\widehat i)& c f_q\\
+ 1&(\widehat i,q)&(p,\widehat j)& c d_p
+\end{array}
+\end{equation}
+All other entries vanish. In particular the
+only nonreal parameters in the first orientation
+are in the four blocks $(3,8),(3,9),(6,8),(6,9)$.
+
+\subsection{Verification}
+
+\begin{lemma}\label{lem:q4dual}
+The interchange maps are unitary. The two
+$1$-morphisms are two-sided duals.
+\end{lemma}
+\begin{proof}
+There are $81$ admissible squares in the
+first orientation, of which $79$ have nonzero
+entry. For an edge $l\to n$ of $L_e$ use
+the coevaluation coefficient
+\[
+ c_e(l,n)=
+ \begin{cases}
+       1/t_i&l=\widehat i,\\
+       1/d_p&e=0,\ l=p,\\
+       h/f_q&e=1,\ l=q .
+ \end{cases}
+\]
+As before use $1/c_{1-e}(n,l)$ for evaluation.
+This gives the triangle identities and the
+adjoint of the coevaluation is $h$ times the
+evaluation.
+
+Here are the precise finite tests. Write
+$W_X(l,n)$ for the squared norm in $X(l,n)$,
+and $K_{nm}=K_e((l,m),(n,o))$ for fixed $l,o$.
+With $n,n'$ on admissible source paths check
+\[
+ \sum_m K_{nm}\overline{K_{n'm}}\,
+             W_{R_e}(l,m) W_{L_e}(m,o)
+     =[n=n'] W_{L_e}(l,n) W_{R_{1-e}}(n,o).
+\]
+Path counts agree by \eqref{eq:q4graphs} and
+the two product identities there. This proves
+unitarity. For every pair of arrows $(l,m),(l,m')$
+of $R_e$ and edge $(m,o)$ of $L_e$ check
+\[
+ \sum_n c_e(l,n)K_e((l,m),(n,o))
+              K_{1-e}((n,o),(l,m'))
+          =[m=m']c_e(m,o).
+\]
+This is exactly the intertwiner condition.
+Both tests use substitution in \eqref{eq:q4blocks}
+with $\bar z=z^{-1}$, reducing by the defining
+quartic of $z$. See \supp{q4.gp\#L154}{\texttt{kcheck}},
+\supp{q4.gp\#L173}{\texttt{cupcheck}} and the additional reverse
+test \supp{q4.gp\#L189}{\texttt{capcheck}} of \codefile{q4.gp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q4}]
+Apply the path-basis calculation of
+Lemma~\ref{lem:b27closure}. Use the eight even
+positions of sector zero and the eight odd
+positions of sector one in the order
+\[
+         0,\widehat0,1,\widehat1,5,\widehat5,\widehat6,
+          6,7,\widehat2,\widehat3,\widehat7,2,3,4,\widehat4 .
+\]
+These label the matrices $F_j$ from sector
+zero to sector $e$, the parity of $j$.
+For each $j$ form $F_j L_e$. In its root row
+there is one line at each neighbor $k$ of $j$
+in $H$. Take their individual path spans and
+check the intertwiner identities and direct sums
+as in that lemma. The totals of the resulting
+fiber dimensions are
+\[
+\begin{array}{c|rrrrrrrr}
+ j&0&1&2&3&4&5&6&7\\\hline
+ \sum\dim F_j&16&71&69&69&82&346&359&412\\
+ \sum\dim F_{\widehat j}&39&173&209&209&39&463&463&173
+\end{array}
+\]
+For instance at $\widehat5$ and $\widehat6$ one
+obtains the same three even summands $5,6,7$
+of total dimension $1117$. At $\widehat2$ one
+obtains $2,3,6$, of total dimension $497$.
+
+In \codefile{q4.gp} the search for paths uses
+$z=468380$ modulo $1000037$. Every column is
+then evaluated over $\Q(z)$. In particular when
+the same summand is reached along a second edge
+the program uses the paths of its first occurrence
+and checks every intertwiner identity anew in
+characteristic zero. Independence of the resulting
+square matrices is verified by reduction.
+The final root and path tests show that every
+$F_j$ has scalar endomorphisms and distinct
+positions give disjoint simples. Thus
+\[
+                   F_j L_e\simeq\bigoplus_{k\sim j} F_k .
+\]
+By Lemma~\ref{lem:q4dual} and the argument concluding
+Section~\ref{sec:b27}, the full even category
+generated by $L_0 L_1$ is unitary fusion with
+these eight even simples. The root row gives
+$[F_i F_j:F_k]=\dim F_j(i,k)$. The $512$ coefficients agree with the column for $\Qx$
+in Appendix~\ref{sec:tables}. Reading $L_0L_1=F_0+F_1$ gives the index.
+
+For the reverse shading start at $0$ in sector one, keeping the same
+interchange data. The path test in \supp{q4.gp\#L333}{\texttt{dualtest}} of
+\codefile{q4.gp} gives twelve even summands and eight odd ones.
+The fiber totals in label order are
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+\text{even}&20&20&91&91&91&91&456&456&281&281&281&281\\
+\text{odd}&39&173&209&209&39&463&463&173
+\end{array}
+\]
+The even dual pairs are $(3,4)$ and $(10,11)$, as read from the unit
+coefficients. The odd pairings are the identity. This gives the second
+graph in Figure~\ref{fig:q}.
+\end{proof}
+
+
+\section{Two even parts at index \texorpdfstring{$4+\sqrt2$}{4+sqrt(2)}}
+\label{sec:silverpair}
+
+\begin{theorem}\label{thm:silverpair}
+The rings $\mathcal S_1$ and $\mathcal S_5$ of
+Appendix~\ref{sec:tables} are realized by Morita
+equivalent unitary fusion categories. They are the
+two even parts of a pair of dual $1$-morphisms
+$L_0,L_1$ with
+\[
+ L_0L_1=\one+X_2,\qquad L_1L_0=\one+X_1,
+ \qquad \dim(L_0 L_1)=4+\sqrt2 .
+\]
+The first equality uses the numbering of $\mathcal S_1$
+and the second that of $\mathcal S_5$.
+\end{theorem}
+
+
+\begin{figure}[!htbp]
+\centering
+\diagfigure{s1}{Principal graph $\cdot$ $\Sx1$}\diagfigure{s5}{Dual principal graph $\cdot$ $\Sx5$}
+\caption{Index $4+\sqrt2$. Even dualities are $(6\,7)$ and $(2\,3)(4\,5)$, respectively. Matching odd labels are dual.}\label{fig:s}
+\end{figure}
+\subsection{Pairing the graphs}
+
+Each ring has a simple $X$ of dimension $3+\sqrt2$,
+with $X^2=\one+X+Y$ for a simple $Y$. In the order
+$\mathcal S_1,\mathcal S_5$ the pairs $(X,Y)$ are
+$(X_2,X_4)$ and $(X_1,X_6)$. This suggests testing
+$\one+X$. The two matrices $I+N_X$ admit
+factorizations $U U^t,V V^t$, respectively, where
+the rows of $U,V$ have the following supports.
+\begin{equation}\label{eq:silvergraphs}
+\begin{array}{c|cccccccc}
+ p\text{ or }q&0&1&2&3&4&5&6&7\\\hline
+ U_p&0&5&01&2&12&345&23&24\\
+ V_q&0&01&35&45&2&2&12&234
+\end{array}
+\end{equation}
+As in Section~\ref{sec:q4} a digit denotes one
+neighbor. What allows us to pair these two graphs
+is that the two dualities
+$\sigma=(6\,7)$, $\tau=(2\,3)(4\,5)$ satisfy
+\[
+       U V^t=\sigma U V^t\tau,\qquad
+                U^t\sigma U=V^t\tau V .
+\]
+Both identities follow by intersecting the supports.
+
+Use the convention of \eqref{eq:b27tensor}.
+Each sector has eight even vertices $0,\ldots,7$
+and six odd vertices $\widehat0,\ldots,\widehat5$.
+Take $R_0,R_1$ in both directions on $\sigma U,V$.
+The lines of $L_0$ are
+\[
+    p\to\widehat i\quad(i\in U_p),\qquad
+    \widehat j\to q\quad(j\in V_{\tau q}),
+\]
+and $L_1$ uses the reversed lines. Put
+\[
+ r=\sqrt2,\quad h=4+r,\quad z=(\sqrt2+\mathrm i\sqrt{14})/4,\qquad
+                (t_i)=(1,2+r,5+4r,3+2r,3+2r,2+r).
+\]
+The even dimensions are $d=Ut$, $f=Vt$. The odd
+weights on both graphs are $\sqrt h\,t_i$.
+
+\subsection{A connection with fifty entries}
+
+Use the edge metrics of Section~\ref{sec:q4},
+replacing $R_0(p,\widehat i)$ there by
+$R_0(\sigma p,\widehat i)$. Thus the forward
+squared norms are $w_{pi},a_{pi},g_{qi},u_{qi}$
+on $L_0(p,\widehat i)$, $R_0(\sigma p,\widehat i)$,
+$R_1(\widehat i,q)$ and $L_0(\widehat i,\tau q)$,
+respectively. Their products with the reverse squared
+norms are $hd_p t_i,d_p t_i,h f_q t_i,f_q t_i$.
+The following are the exceptions to value one, with
+indices joined in pairs.
+\[
+\begin{array}{c|rrrrrrrr}
+ &3+r&2r-1&1+r&3-r&2+3r&4-r&7r-7&2+r\\\hline
+ w&15,54&53\\
+ a&&&54\\
+ g&&72&&10&25&35&61\\
+ u&&72&&10&&&61&25
+\end{array}
+\qquad u_{35}=r .
+\]
+For each $p,q$ form a matrix $b_{pq}$ with increasing
+indices
+\[
+           i\in U_p\cap V_q,\qquad
+           j\in U_{\sigma p}\cap V_{\tau q}.
+\]
+All nonempty matrices are singletons of value one
+except the following. Write $\lambda=1-r/2$.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ pq&b_{pq}&pq&b_{pq}\\\hline
+ 12&3+r &13&2r-1\\
+ 21&\frac17\begin{pmatrix}r-3&10-r\\4+r&3-r\end{pmatrix}
+ &46&\begin{pmatrix}7-5r&21r-28\\2-r&5r-7\end{pmatrix}\\[4pt]
+ 47&-1&57&\begin{pmatrix}1&2-r\\r&-1\end{pmatrix}\\[4pt]
+ 52&\begin{pmatrix}r-1&1\\r&-1\end{pmatrix}
+ &53&\begin{pmatrix}1&1\\-r&r-1\end{pmatrix}\\[4pt]
+ 65&z^2&75&z^{-2}\\
+ 66&-z&76&-z^{-1}\\
+ 67&\begin{pmatrix}\lambda z&1+\lambda\\rz/2&-\lambda\end{pmatrix}
+ &77&\begin{pmatrix}\lambda/z&1+\lambda\\r/(2z)&-\lambda\end{pmatrix}
+\end{array}
+\]
+For $b=b_{pqij}$ put
+\[
+                 c=\overline b\,
+       \frac{a_{\sigma p,j}u_{\tau q,j}}{t_j w_{pi}g_{qi}} .
+\]
+Use exactly \eqref{eq:q4blocks} for the four
+orientations. Thus $b$ itself takes the path
+$p\to\widehat i\to q$ to the path through
+$\widehat j$ in the interchange $L_0R_1\to R_0L_0$.
+
+\subsection{Closure on both sides}
+
+\begin{proof}[Proof of Theorem~\ref{thm:silverpair}]
+First check the metric and the cup and cap
+identities in the proof of Lemma~\ref{lem:q4dual},
+with the same coefficients $1/t_i,1/d_p,h/f_q$
+for the coevaluations. The block counts in the
+two directions are
+\[
+   22\cdot1^2+7\cdot2^2=50,\qquad
+   14\cdot1^2+5\cdot2^2+1\cdot4^2=50 .
+\]
+The block of order four occurs at $i=j=2$.
+The identities are evaluated in \codefile{silverpair.gp}
+over $\Q(z)$, using $(2z)^4+6(2z)^2+16=0$
+and $\bar z=z^{-1}$. This gives unitary
+interchanges and two-sided duals.
+
+For completeness we specify the path calculations
+of Lemma~\ref{lem:b27closure} starting from each of
+the two sectors. Label the odd positions by $8+i$.
+Start with the identity, multiply by the successive
+$L_e$ on the right, and take the cyclic subspaces
+from the root coordinates of the neighbors.
+Process the vertices in the orders
+\[
+\begin{array}{c|l}
+ 0&0,8,2,9,4,10,3,6,7,11,12,5,13,1\\
+ 1&0,8,1,9,6,10,4,5,7,11,12,2,3,13 .
+\end{array}
+\]
+The totals of the fiber dimensions for the resulting
+simple matrices are
+\[
+\begin{array}{c|rrrrrrrr|rrrrrr}
+ &0&1&2&3&4&5&6&7&8&9&10&11&12&13\\\hline
+ 0&14&38&50&110&146&158&170&170&28&84&252&140&140&84\\
+ 1&14&50&98&98&110&110&146&230&28&84&252&140&140&84 .
+\end{array}
+\]
+For example, multiplying position $10$ on
+side zero gives $3,4,6,7$, of total size $596$,
+and on side one gives $4,5,6,7$, also of size $596$.
+
+Use $2z=450569\bmod1000183$ to select paths.
+Every intertwiner equality is checked over the
+number field, including the equality in the old
+path basis whenever a summand recurs. The determinants
+of the concatenated inclusions are nonzero by
+reduction. The single root lines and generation by the path
+vectors give simplicity and disjointness on each
+side. The neighbor rule proves closure, as in
+Section~\ref{sec:b27}.
+
+For the even positions read the products at
+the root by $[F_i F_j:F_k]=\dim F_j(i,k)$.
+The $512$ coefficients on each side are precisely
+those of $\Sx1$ and $\Sx5$ in Appendix~\ref{sec:tables},
+respectively. Positions $8$ on the two sides
+are the given duals. Thus the even parts are
+unitary fusion categories with the stated rings
+and the intervening six simples give the Morita
+equivalence.
+\end{proof}
+
+\section{A signed cup and a double edge}
+\label{sec:silverfourth}
+
+\begin{theorem}\label{thm:silverfourth}
+There is a unitary realization of $\mathcal S_4$.
+It has an indecomposable module category of rank eight
+with a simple object of internal end
+$\one+X_2+X_3$.
+\end{theorem}
+
+
+\begin{figure}[!htbp]
+\centering
+\diagfigure{s4}{Common principal and dual principal graph $\cdot$ $\Sx4$}
+\caption{Index $11+6\sqrt2$. In the common drawing the even and odd involutions are both $(2\,3)(4\,5)$. The two copies of vertex $7$ are joined by two edges.}\label{fig:d}
+\end{figure}
+\subsection{The choice of a generator}
+
+Write $A=N_1$ for the matrix of multiplication by $X_1$
+in $\mathcal S_4$, with the input indexing rows.
+Put $r=\sqrt2$, $h=\sqrt7$. We have
+\[
+\begin{split}
+ d&=(1,3+r,5+3r,5+3r,5+4r,5+4r,7+5r,11+8r),\\
+ X_1^2&=\one+X_2+X_3,\qquad
+ X_1^3=3X_1+2X_6+2X_7 .
+\end{split}
+\]
+Here $X_1$ is self-dual and $X_2^*=X_3$. This
+suggests looking for the difference of the two
+projections onto the dual summands. It should vanish
+on the cup and change sign on a half turn. A quarter
+turn should therefore have eigenvalue $\mathrm i$
+or $-\mathrm i$. We use this observation to give a
+small set of coefficients from which a connection can
+be recovered by linear equations.
+
+Use two sectors with the same vertices $0,\ldots,7$.
+Use $A$ for each of the matrices $R_p$ within a
+sector and $L_p$ from sector $p$ to sector $1-p$,
+in the notation of \eqref{eq:b27tensor}. The outgoing
+lists, in order, are
+\begin{equation}\label{eq:s4adj}
+       1,\quad023,\quad167,\quad167,\quad567,\quad467,
+       \quad23457,\quad2345677 .
+\end{equation}
+Use one basis vector per arrow, orthogonal on $L_p$.
+The two $7\to7$ arrows are loops on $R_p$ and parallel edges
+between the two copies of $7$ on $L_p$. Their $2\times2$ Gram
+matrix on $R_p$ is determined below. Order the $28$ arrows
+lexicographically. Reversal $e\mapsto\bar e$ exchanges the last
+two. Put $\epsilon_e=1$ for $e<\bar e$ and $-1$ otherwise.
+Write $s(e),t(e)$ for source and target.
+
+\paragraph{Metrics.}
+On $L_p$ the squared norm of the vector $e:a\to b$ is
+$H_p(e)=d_b m_p(e)$, where $m_p(e)m_{1-p}(\bar e)=1$.
+For $e<\bar e$ put $m_p(e)=1$ except in the following
+table, with $\rho=(2r-1)/8$.
+\[
+\begin{array}{c|cc}
+ ab & m_0(e)&m_1(e)\\\hline
+ 36&\multicolumn{2}{c}{(10r-2)/49}\\
+ 37&\multicolumn{2}{c}{(40-4r)/49}\\
+ 47&\multicolumn{2}{c}{(7+35r+25h-22rh)/24}\\
+ 57&\multicolumn{2}{c}{(7+35r-25h+22rh)/24}\\
+ 45&u&u/\rho\\
+ 67&v/\rho&v\\
+ 77&1/\rho&1
+\end{array}
+\qquad
+ u=\frac{35+28r-h-5rh}{96},\quad v=\frac{28-7r}8 .
+\]
+Positivity follows by substituting
+$1.41<r<1.42$ and $2.64<h<2.65$ as bounds in these expressions.
+For $L_pL_{1-p}$ use the cup
+\begin{equation}\label{eq:s4cup}
+           c_a=\sum_{s(e)=a}\frac{\epsilon_e}{d_a}
+                       |e\bar e\rangle .
+\end{equation}
+Then $c_a^*c_a=d_1$. In each zigzag the two
+signs are opposite and
+$H_p(e)H_{1-p}(\bar e)=d_a d_b$. Taking the negative
+adjoint for the cap therefore gives the duality identities.
+
+\subsection{A matrix on paths of length two}
+
+Let $T_{ac}$ be the ordered list of paths of length two
+from $a$ to $c$, keeping both loop choices. Use the
+same matrices $Q_{ac}$ on these paths for either
+starting sector. For paths $vw,ef$ in $T_{ac}$ with
+$b=t(e)$ the rotation rule is
+\begin{equation}\label{eq:s4rot}
+ (Q_{b,t(v)})_{\bar e v,f\bar w}
+     =-\mathrm i\,\epsilon_e\epsilon_{\bar w}
+             \frac{d_c}{d_b}(Q_{ac})_{vw,ef}.
+\end{equation}
+The coefficients are in $E=\Q(r,h,\mathrm i)$. The
+list \supp{silverfourth.gp\#L43}{\texttt{Seeds}} in \codefile{silverfourth.gp}
+gives one coefficient for each of $89$ nonzero orbits.
+All other entries vanish. The program adds one to each vertex
+label. Each record starts with the arrow numbers $v,w,e,f$ in
+$\{1,\ldots,28\}$, followed by two blocks of five integers. A block $(a,b,c,d,m)$
+denotes $(a+br+ch+drh)/m$, for the real and imaginary
+parts respectively. For instance $Q_{02}=1$,
+$Q_{03}=-1$, and
+\[
+ Q_{16}=\begin{pmatrix}
+          (1-5r)/7&(10r-2)/49\\
+          1&(5r-1)/7
+        \end{pmatrix}.
+\]
+With the indicated metrics the checks on paths of
+length two are
+\[
+ Q^*=Q,\qquad Qc=0,\qquad
+ Q^2=I-cc^*/d_1,\qquad
+               \Tr Q_{ab}=(N_2-N_3)_{ab}.
+\]
+The two projections suggested above are thus
+$(Q^2\pm Q)/2$. We verify the full fusion rules
+independently by closure below.
+
+\subsection{Linear recovery of the connection}
+
+Write $K_p$ for the interchange $L_p R_{1-p}\to R_p L_p$.
+On paths of length three starting in sector $p$, put
+\[
+     B_p=(K_p\otimes I)(I\otimes K_{1-p}).
+\]
+Here the tensor product means concatenation, as in
+\eqref{eq:b27tensor}. We impose
+\begin{equation}\label{eq:s4slides}
+        B_p(Q\otimes I)=(I\otimes Q)B_p,\qquad
+        B_p(c\otimes I)=I\otimes c.
+\end{equation}
+The first equation propagates the connection from the
+root. We describe the computation to specify the
+coefficients without listing two arrays of $422$ entries.
+
+Set $U_n=\{a:(A^n)_{0a}>0\}$, taking $U_{-1}=\varnothing$.
+Set the three blocks of $K_0$ starting at $0$ equal
+to one. For $n=1,\ldots,7$ the blocks of $K_p$ on
+$U_{n-1}$ are known, where $p\equiv n-1\bmod2$.
+Use the first equation of \eqref{eq:s4slides} there
+as a linear system for $K_{1-p}$ on $U_n$.
+Indeed, for fixed $a,b$, hold the final arrow
+$f:a\to b$ of the input fixed. Only columns indexed
+by $ef$ with $s(e)\in U_n$ occur. The equations have
+the same matrix for each choice of $f$. The columns
+with $s(e)\in U_{n-2}$ are already assigned and are
+retained. In a new homogeneous system choose the free
+coordinates as the identity of order $A_{ab}$.
+In the system $n=1,a=0,b=1$ normalize instead by
+taking the first column of $(K_1)_{11}$ equal to $c_1$.
+This is the cup equation at the root.
+
+The routine \supp{silverfourth.gp\#L172}{\texttt{step}} makes these choices using
+independent minors, then tests all equations of each
+system over $E$. The last two sets $U_6,U_7$ both
+contain every vertex. Check both identities
+\eqref{eq:s4slides} everywhere, including at the last
+vertices. To recover the metrics on $R_p$ start with
+the line $0\to1$ in $R_0$ of squared norm one.
+Successively for $a\in U_n$, $p\equiv n\bmod2$, pull
+the metric of $R_pL_p$ back by each $(K_p)_{ab}$.
+For a fixed first arrow $e$ of the input divide the
+corresponding principal block by $H_p(e)$. This gives
+the metric of the second arrow space in $R_{1-p}$,
+a matrix of order two at the loops. Check the full
+metric equality for every block with the resulting
+assignments. All blocks of $K_p$ are invertible, so
+positivity follows from the root by pullback. This
+proves unitarity. The second equation of
+\eqref{eq:s4slides} now also gives the cap equation
+by adjunction.
+
+\subsection{Closure with a double edge}
+
+\begin{proof}[Proof of Theorem~\ref{thm:silverfourth}]
+Use \eqref{eq:b27tensor} with the verified interchanges.
+For a multiple intermediate arrow one sums over its
+individual labels. From sector zero use the procedure
+of Lemma~\ref{lem:b27closure}, now recording the
+position $j$ of a root line in sector $p$ as $8p+j$.
+The order of the steps is
+\[
+        0,9,2,3,14,15,4,5,6,7,10,11,12,13,1,8 .
+\]
+There is one modification. On multiplying from $7$ or
+$15$, two coordinates at the same position are reached
+in the root row. Use both coordinate vectors, in turn,
+to start the path calculation. Require that the same
+arrow matrices are obtained from the two inclusions
+using the same list of paths. Include both sets of
+columns in the test of independence and spanning.
+
+The total sizes of the fibers are, for each sector,
+\[
+             8,\ 28,\ 56,\ 56,\ 64,\ 64,\ 84,\ 132 .
+\]
+In particular multiplication out of $7$ gives a total
+$56+56+64+64+84+2\cdot132=588$.
+The intertwiners give the decompositions
+\[
+      F_{8p+j}L_p\simeq
+          \bigoplus_{k=0}^7 A_{jk}F_{8(1-p)+k}.
+\]
+Here $F_0$ is the identity. Simplicity and pairwise
+disjointness in each sector follow from generation by
+the single root vector. All indicated equalities are
+checked in $E$. For selecting independent rows and path
+vectors one can reduce $z=\mathrm i-r_0$ modulo
+$1000273$ to $284781$, where $r_0$ is the root of
+$y^4-18y^2+25$ with
+$r=(13r_0-r_0^3)/10$ and $h=(23r_0-r_0^3)/10$.
+The polynomial of $z$ is
+\[
+           z^8-32z^6+344z^4-512z^2+1936 .
+\]
+The even words and their summands therefore form a
+unitary fusion category, and the odd positions give the
+asserted module category. The two-step return from $0$
+through $9$ gives $L_0L_1=F_0+F_2+F_3$, the internal end.
+Evaluating $F_i F_j$ in the root row gives
+$\dim F_j(i,k)$ as the coefficient of $F_k$,
+for $0\le i,j,k\le7$. These $512$ coefficients
+coincide with the rules of $\Sx4$ in Appendix~\ref{sec:tables}.
+Repeating the calculation with the sectors exchanged gives the same
+table and the same matrix $A$ on the opposite side. The odd pairing
+is the permutation matrix of $(2\,3)(4\,5)$.
+\end{proof}
+
+\section{Indices and comparison of the even parts}\label{sec:indices}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The four constructions satisfy Lemma~\ref{lem:test}. Reading the even
+rows of $L_p$ gives $D_p$ in each shading. For $\Bxx$, swap rows
+$5,6$ of $H$ on the principal side and keep $H$ on the dual side.
+For $\Qx$ the matrices are $H,\tau G$, for $\Sx1,\Sx5$ they are
+$U,\tau V$, and for $\Sx4$ both are $A$. By \eqref{eq:root}, odd duality
+preserves labels in the first three cases and acts by $(2\,3)(4\,5)$
+in the last. These are the graphs in Figures~\ref{fig:b}--\ref{fig:d}.
+
+Direct multiplication gives the following characteristic polynomials
+of $D_p D_p^{\mathsf T}$ after removing powers of $x$.
+\[
+\begin{array}{c|l}
+\Bxx\text{ (both)} &(x-1)^2(x-2)(x^3-10x^2+24x-8)\\
+\Qx &(x-1)(x-2)(x-3)^2(x^2-8x+3)\\
+\text{rank 12 opposite} &(x-1)(x-2)^2(x-3)^3(x^2-8x+3)\\
+\Sx1,\Sx5 &(x-1)^2(x^2-4x+2)(x^2-8x+14)\\
+\Sx4\text{ (both)} &(x-1)^2(x^2-6x+1)(x^2-22x+49)
+\end{array}
+\]
+For the cubic, put $x=4+2u$ and use
+$u^3+u^2-2u-1=0$ for $u=2\cos(2\pi/7)$. The other
+two roots of the cubic in $u$ are $2\cos(4\pi/7)$ and
+$2\cos(6\pi/7)$. The largest $x$ is $8\cos^2(\pi/7)$.
+The remaining largest roots follow from the quadratic formula.
+The reconstruction in Section~\ref{sec:criterion} now gives the
+four inclusions and their indices.
+
+By definition, $r$-supertransitivity means that the $r$-box spaces
+$P_{r,\pm}$ coincide with their Temperley--Lieb subspaces
+\cite[Definition~3.2.1]{Jones}. For our graphs the largest such $r$
+is the depth of the first branch point
+\cite[Definition~2.2]{MS}. Counting edges from the root in
+Figures~\ref{fig:b}--\ref{fig:d} gives $5,4,5,1$ in order, in both
+shadings. The first branch points have degrees $4,3,4,3$, respectively.
+
+The maximum fusion coefficients, in the order of the columns of
+Appendix~\ref{sec:tables}, are $27,16,4,10,10$. To distinguish
+$\Sx4$ from $\Sx5$, count the labels $i$ with $N_{ii}^{i}=0$.
+There is one in $\Sx4$ and there are two in $\Sx5$.
+Both statistics are invariant under based isomorphisms.
+Thus the five categories are pairwise tensor inequivalent.
+\end{proof}
+\appendix
+\section{Fusion rules}\label{sec:tables}
+Use $X_0=\one$ and write $N_{ij}^k=[X_i X_j:X_k]$.
+The tables are commutative. To keep all five on one page we list
+$T_{ijk}=N_{ij}^{k^*}$, the multiplicity of $\one$ in $X_i X_j X_k$.
+This tensor is symmetric in all three indices. A row $ij$ lists
+$T_{ijj},T_{ij,j+1},\ldots,T_{ij7}$ in order. Sort a triple of
+positive indices to look it up. Use $T_{0jk}=[j=k^*]$ at the unit.
+For example, the first entry of row $11$ for $\Bxx$ gives
+$N_{11}^{1}=27$. Numbers in parentheses are the labels in~\cite{PW}.
+
+
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.02}
+\resizebox{.96\linewidth}{!}{$
+\begin{array}{c|ccccc}
+ ij&\Bxx&\Qx&\Sx1&\Sx5&\Sx4\\
+ & (132)&(127)&(102)&(122)&(121)\\
+ *&(5\,6)&\mathrm{id}&(6\,7)&(2\,3)(4\,5)&(2\,3)(4\,5)\\
+ \max N & 27 & 16 & 4 & 10 & 10\\\hline
+11 & 27,17,13,10,5,5,3 & 1,0,0,0,1,0,0 & 0,0,1,0,0,0,0 & 1,0,0,0,0,1,0 & 0,1,1,0,0,0,0\\
+12 & 11,8,7,3,3,2 & 0,1,0,0,1,0 & 0,0,0,1,0,0 & 1,1,0,0,0,1 & 0,0,0,0,1,1\\
+13 & 6,5,2,2,1 & 0,0,0,1,0 & 0,0,0,1,1 & 1,0,0,0,1 & 0,0,0,1,1\\
+14 & 4,2,2,1 & 1,0,0,1 & 0,1,1,1 & 1,0,1,1 & 1,0,1,1\\
+15 & 1,1,1 & 2,2,2 & 0,1,1 & 1,1,1 & 1,1,1\\
+16 & 1,1 & 2,2 & 1,0 & 1,1 & 0,1\\
+17 & 0 & 3 & 1 & 2 & 2\\\hline
+22 & 7,5,4,2,2,1 & 1,0,0,1,0,0 & 1,0,1,0,0,0 & 1,0,1,1,2,1 & 2,1,1,1,1,1\\
+23 & 4,3,2,2,1 & 0,0,0,1,0 & 0,1,0,1,1 & 0,1,1,1,2 & 1,1,1,0,2\\
+24 & 2,1,1,1 & 1,0,0,1 & 1,0,1,1 & 1,1,1,2 & 1,1,1,2\\
+25 & 0,1,0 & 2,2,2 & 2,1,1 & 1,1,2 & 1,1,2\\
+26 & 0,0 & 2,2 & 1,1 & 1,3 & 2,3\\
+27 & 0 & 3 & 1 & 4 & 4\\\hline
+33 & 3,2,1,1,1 & 1,0,1,0,0 & 2,2,2,1,1 & 1,1,1,2,1 & 2,1,1,1,1\\
+34 & 2,1,1,1 & 1,0,0,1 & 2,2,2,2 & 1,1,1,2 & 1,1,1,2\\
+35 & 1,0,0 & 2,2,2 & 3,2,2 & 1,1,2 & 1,1,2\\
+36 & 1,0 & 2,2 & 3,3 & 1,3 & 2,3\\
+37 & 1 & 3 & 3 & 4 & 4\\\hline
+44 & 2,1,1,0 & 0,0,1,0 & 3,2,3,3 & 2,1,1,2 & 2,1,1,2\\
+45 & 0,0,0 & 2,2,3 & 4,3,3 & 1,2,2 & 1,2,2\\
+46 & 0,0 & 2,3 & 4,3 & 2,3 & 2,3\\
+47 & 0 & 2 & 4 & 5 & 5\\\hline
+55 & 1,0,0 & 10,10,12 & 2,3,3 & 2,1,2 & 2,1,2\\
+56 & 0,0 & 11,12 & 4,4 & 2,3 & 2,3\\
+57 & 0 & 14 & 4 & 5 & 5\\\hline
+66 & 1,0 & 11,12 & 3,4 & 3,4 & 2,4\\
+67 & 0 & 15 & 4 & 6 & 6\\\hline
+77 & 1 & 16 & 3 & 10 & 10\\
+\end{array}$}
+\end{center}
+
+\clearpage
+\section{Two other uses of graphs in rank eight}\label{sec:compare}
+A graph may also organize a search for an associator. These two
+examples explain the scope of Theorem~\ref{thm:main}. We include the
+graphs for comparison. The existence proofs for the underlying
+categories use quantitative estimates in~\cite[\S\S321,326]{PW}
+and are independent of our four constructions.
+
+\subsection{The quaternion ring}
+The \sourcecheck{a1.py}{quaternion calculation} treats the associators on $(c,i,c)$ as a
+connection between two fusion graphs. Each blue line joining distinct
+vertices represents one arrow in each direction. Orange marks additional
+arrows. Each loop counts once. The green arrows form the same directed
+cycle in both panels. The two diagrams encode multiplication inside a
+single fusion ring.
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\includegraphics[width=.465\linewidth]{figures/quat-left}&
+\includegraphics[width=.465\linewidth]{figures/quat-right}\\
+\small Left multiplication by $c$ &\small Right multiplication by $c$
+\end{tabular}
+\end{center}
+For instance $ca$ contains $gb$ twice and $b$ once, while $ac$
+contains $gb$ once and $b$ twice. Thus the direction of
+multiplication is visible in the extra arrows.
+
+\subsection{The construction of \texorpdfstring{$\mathcal R_{15}$}{R15}}
+Take the order $1,X,Y,Z,g,gX,gY,gZ$. A zero-one
+factorization $I+N_X=BB^{\mathsf T}$ suggests the object $\one+X$.
+The two auxiliary graphs have upper right blocks $B$ and
+$(B_{i^*,j})_{i,j}$, respectively. The filled labels run from $8$ to
+$15$ as in the construction.
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\includegraphics[width=.477\linewidth]{figures/r15-k}&
+\includegraphics[width=.477\linewidth]{figures/r15-h}\\
+\small Construction graph $K$ & \small Construction graph $H$
+\end{tabular}
+\end{center}
+The row change exchanges $Y$ with $gY$ and $Z$ with $gZ$.
+The \sourcecheck{a2.py}{calculation for $\mathcal R_{15}$} bounds defects of
+intertwiners and corrects an approximate associator. It leaves the
+proposed algebra structure on $\one+X$ undecided. Consequently
+$K,H$ are candidate graphs only, and we assign no subfactor index to
+them.
+\clearpage
+
+\begin{thebibliography}{99}
+\bibitem{EH} P. Grossman, S. Morrison, D. Penneys, E. Peters and N. Snyder,
+The Extended Haagerup fusion categories, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.}
+(4) \textbf{56} (2023), 589--664. We use the numbering in
+\href{https://arxiv.org/pdf/1810.06076\#page=31}{arXiv:1810.06076}.
+\bibitem{GJS} A. Guionnet, V. F. R. Jones and D. Shlyakhtenko,
+Random matrices, free probability, planar algebras and subfactors,
+\href{https://arxiv.org/abs/0712.2904}{arXiv:0712.2904}.
+\bibitem{Jones} V. F. R. Jones, Quadratic tangles in planar algebras,
+\href{https://arxiv.org/abs/1007.1158}{arXiv:1007.1158}.
+\bibitem{KawaFlat} Y. Kawahigashi, On flatness of Ocneanu's connections on the Dynkin diagrams and classification of subfactors, \emph{J. Funct. Anal.} (1995),
+\href{https://doi.org/10.1006/jfan.1995.1003}{doi:10.1006/jfan.1995.1003}.
+\bibitem{LittleDesert} S. Morrison and E. Peters, The little desert?
+Some subfactors with index in the interval $(5,3+\sqrt5)$,
+\href{https://arxiv.org/abs/1205.2742}{arXiv:1205.2742}.
+\bibitem{MS} K. Morrison and N. Snyder,
+Subfactors of index less than 5, part 1: the principal graph odometer,
+\href{https://arxiv.org/abs/1007.1730}{arXiv:1007.1730}.
+\bibitem{PW} S. Palcoux and K. Wang,
+Grothendieck rings of complex fusion categories: rank 8,
+\href{https://hexagonmath.org/2612.04377v3}{Hexagon 2612.04377, v3} (2026).
+\href{\ghbase/blob/\ghrev/manuscripts/revised/rank8.pdf}{Archived manuscript} and \href{\ghbase/tree/\ghrev/manuscripts/revised/verification/rank8}{verification files}.
+\bibitem{Penneys} D. Penneys, Unitary dual functors for unitary
+multitensor categories, \emph{Higher Structures} \textbf{4} (2020),
+\href{https://arxiv.org/abs/1808.00323}{arXiv:1808.00323}.
+\end{thebibliography}
+\end{document}
