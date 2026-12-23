@@ -32,7 +32,7 @@ def rank6_review_body(inventory, rank5_section):
     if len(papers) != 1 or type(papers[0]["pages"]) is not int or papers[0]["pages"] < 1:
         raise ValueError("Expected one current canonical rank-six page count")
     body = '''
-    <nav class="review-nav" aria-label="Research navigation"><a href="./">← Ring atlas</a><a href="./unresolved.html">Open cases</a><a href="./#papers">Manuscripts</a><a href="./constructions.html">New constructions</a><a href="./theory.html">Theory &amp; definitions</a></nav>
+    <nav class="review-nav" aria-label="Research navigation"><a href="./">← Ring atlas</a><a href="./unresolved.html">Open cases</a><a href="./#papers">Manuscripts</a><a href="./constructions.html">New fusion categories</a><a href="./theory.html">Theory &amp; definitions</a></nav>
     <p class="review-meta">Research status · RANK6_DATE · edition RANK6_REVISION</p>
     <h1>Research status<br><em>&amp; verification</em></h1>
     <p class="lead">One current account of the classification, its remaining questions, and what the available checks establish.</p>
@@ -85,7 +85,7 @@ def review_body(inventory):
     if inventory.get("rank6_edition"):
         return rank6_review_body(inventory, rank5_section)
     body = '''
-    <nav class="review-nav" aria-label="Research navigation"><a href="./">← Ring atlas</a><a href="./unresolved.html">Open cases</a><a href="./#papers">Manuscripts</a><a href="./constructions.html">New constructions</a><a href="./theory.html">Theory &amp; definitions</a></nav>
+    <nav class="review-nav" aria-label="Research navigation"><a href="./">← Ring atlas</a><a href="./unresolved.html">Open cases</a><a href="./#papers">Manuscripts</a><a href="./constructions.html">New fusion categories</a><a href="./theory.html">Theory &amp; definitions</a></nav>
     <p class="review-meta">Research status · 29 October 2026</p>
     <h1>Research status<br><em>&amp; verification</em></h1>
     <p class="lead">One current account of the classification, its remaining questions, and what the available checks establish.</p>

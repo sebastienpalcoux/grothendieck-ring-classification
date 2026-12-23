@@ -117,7 +117,8 @@ def home_page(source, papers):
     )
     source = source.replace('href="#classification">Classification</a>', 'href="#classification">Coverage</a>')
     source = source.replace('href="#rings">Ring catalogue</a>', 'href="#rings">Models</a>')
-    source = source.replace('href="./constructions.html">New constructions</a>', 'href="./constructions.html">Constructions</a>')
+    for label in ('New constructions', 'Constructions'):
+        source = source.replace(f'href="./constructions.html">{label}</a>', 'href="./constructions.html">New fusion categories</a>')
     source = source.replace('href="./unresolved.html">Unresolved cases</a>', 'href="./unresolved.html">Open cases</a>')
     source = source.replace('href="./theory.html">Theory &amp; definitions</a>', 'href="./theory.html">Theory</a>')
     band_note = (
