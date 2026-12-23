@@ -271,3 +271,67 @@
   .morita-note dl { grid-template-columns: repeat(2, 1fr) }
   .more-count { display: block; margin: .35rem 0 0 1.1rem }
 }
+
+/* Each graph pair can be opened independently, even without JavaScript. */
+.graph-disclosure { margin-top: .7rem }
+.graph-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  width: fit-content;
+  padding: .52rem .85rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 52%, white);
+  border-radius: 5px;
+  color: var(--tone);
+  background: var(--white);
+  font: 600 .85rem/1.35 var(--sans);
+  list-style: none;
+}
+.graph-disclosure > summary::-webkit-details-marker { display: none }
+.graph-disclosure > summary::after {
+  content: "";
+  width: .46rem;
+  height: .46rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.12rem) rotate(45deg);
+}
+.graph-disclosure[open] > summary::after { transform: translateY(.12rem) rotate(225deg) }
+.graph-disclosure > summary:hover, .graph-disclosure[open] > summary {
+  color: white;
+  background: var(--tone);
+  border-color: var(--tone);
+}
+.graph-disclosure:not([open]) > summary span:last-child,
+.graph-disclosure[open] > summary span:first-child { display: none }
+.graph-panel {
+  margin-block: .7rem;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: white;
+  padding: .75rem clamp(.65rem, 2vw, 1.25rem);
+  font: .85rem/1.55 var(--sans);
+  color: var(--ink-soft);
+}
+.graph-key, .graph-panel figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: .15rem .75rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.graph-key { font-size: .79rem }
+.graph-key > span:first-child { color: #076760; font-weight: 600 }
+.graph-root { color: #b64e12 }
+.graph-panel figure { margin: .65rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line) }
+.graph-panel figcaption strong { font: 600 .93rem/1.5 var(--sans); color: var(--ink) }
+.graph-panel a { display: block; cursor: zoom-in; margin: .55rem auto; max-width: 43rem }
+.graph-panel img { display: block; width: 100%; height: auto }
+.graph-panel p { border-top: 1px solid var(--line); padding-top: .65rem }
+@media (max-width: 700px) {
+  .graph-disclosure > summary { min-height: 44px }
+}
+@media print {
+  .graph-disclosure > summary, .graph-key > span:last-child, .graph-disclosure:not([open]) { display: none }
+  .graph-panel figure { break-inside: avoid }
+}

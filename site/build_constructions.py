@@ -62,6 +62,77 @@ def link(url, text):
     return f'<a href="{esc(url)}">{esc(text)}</a>'
 
 
+# Right tensor actions in rank 8, §§184, 208–209 and 217. Put the current
+# category first when two entries share the same pair of graphs.
+GRAPH_PAIRS = {
+    "Rank8-124": ("q16r-principal", "q16r-dual"),
+    "Rank8-127": ("b27-principal", "b27-dual"),
+    "Rank8-R15": ("r15-k", "r15-h"),
+    "Rank8-100": ("s1", "s5"),
+    "Rank8-120": ("s5", "s1"),
+    "R6_7_2274": ("eh1", "eh2"),
+    "Rank8-98": ("eh2", "eh1"),
+    "Rank8-114": ("eh3", "eh4"),
+    "Rank8-99": ("eh4", "eh3"),
+}
+
+GRAPH_CAPTIONS = {
+    "q16r-principal": ("Principal graph · 𝒬₁₆,ᴿ", "Rank 8 · All even vertices are self-dual"),
+    "q16r-dual": ("Dual principal graph · 𝒰", "Rank 12 · Even duality (3 4)(10 11)"),
+    "b27-principal": ("Principal graph · ℬ₂₇", "e joins 1 and 6, f joins 1 and 5"),
+    "b27-dual": ("Dual principal graph · ℬ₂₇", "e joins 1 and 5, f joins 1 and 6"),
+    "s1": ("Principal graph · 𝒮₁", "Even duality (6 7)"),
+    "s5": ("Dual principal graph · 𝒮₅", "Even duality (2 3)(4 5)"),
+    "r15-k": ("Construction graph K", "Incidence matrix B"),
+    "r15-h": ("Construction graph H", "Exchange Y with gY and Z with gZ"),
+    "eh1": ("Γ₁ · Dual principal graph", "EH₁ · All even vertices are self-dual"),
+    "eh2": ("Γ₂ · Principal graph", "EH₂ · A and B are dual"),
+    "eh3": ("Γ₃ · Module graph", "Dual category EH₃"),
+    "eh4": ("Γ₄ · Module graph", "Dual category EH₄"),
+}
+
+
+def graph_disclosure(key):
+    if key not in GRAPH_PAIRS:
+        return ""
+    pair = GRAPH_PAIRS[key]
+    figures = []
+    for name in pair:
+        heading, detail = GRAPH_CAPTIONS[name]
+        path = f"graphs/{name}.svg"
+        url = asset(path)
+        svg = (DIST / path).read_text(encoding="utf-8")
+        description = re.search(r'<desc id="description">(.+?)</desc>', svg)[1]
+        figures.append(f'''                  <figure>
+                    <figcaption><strong>{esc(heading)}</strong> <span>{esc(detail)}</span></figcaption>
+                    <a href="{url}" target="_blank" rel="noopener" aria-label="Enlarge {esc(heading)} (opens in a new tab)">
+                      <img loading="lazy" src="{url}" alt="{esc(html.unescape(description))}">
+                    </a>
+                  </figure>''')
+    legend = '<span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd'
+    if pair[0] in ("eh3", "eh4"):
+        legend = "○ EH₂ₖ &nbsp; ● EH₁ₖ"
+    notes = {
+        "q16r-principal": "Index 4 + √13. Matching odd labels denote dual objects. Crossings are not vertices.",
+        "b27-principal": "Index 8 cos²(π/7). Even duality exchanges 5 and 6 on each side. Odd labels match across the pair.",
+        "r15-k": "These graphs come from the candidate algebra 1 ⊕ X. Section 326 leaves the existence of this algebra open.",
+        "s1": "Index 4 + √2. Matching odd labels denote dual objects.",
+        "eh2": "The Extended Haagerup subfactor has index approximately 4.377203.",
+        "eh3": "The two graph planar algebra embeddings give module categories with duals EH₃ and EH₄.",
+    }
+    note = next(notes[name] for name in pair if name in notes)
+    body = "\n".join(figures)
+    return f'''
+              <details class="graph-disclosure">
+                <summary><span>Show graphs</span><span>Hide graphs</span></summary>
+                <div class="graph-panel">
+                  <div class="graph-key"><span>{legend}</span> <span>Select a graph to enlarge</span></div>
+{body}
+                  <p>{esc(note)}</p>
+                </div>
+              </details>'''
+
+
 def render():
     data = read("constructions.json")
     assert data["schema"] == "fusion-category-constructions/v2"
@@ -126,7 +197,7 @@ def render():
             search = "Earlier work " + search
             credit = '<span class="earlier">Earlier work</span>'
         groups[entry["level"]].append(ROW.substitute(
-            credit=credit,
+            credit=credit, graphs=graph_disclosure(key),
             identifier=esc(key), fragment=quote(key, safe=""), number=entry["level"], rank=rank, mu=mu,
             title=esc(entry["title"]), dimension=esc(entry["dimension"]), row=row,
             search=esc(search), properties=esc(json.dumps(props, sort_keys=True, separators=(",", ":"))),
@@ -165,7 +236,7 @@ ROW = Template('''            <article class="construction-entry" id="$identifie
               </div>
               <p class="entry-metrics"><span>Rank <b>$rank</b></span><span>μ <b>$mu</b></span><span>FPdim <b>$dimension</b></span>$row$credit</p>
               <p class="construction-description">$construction</p>
-              <div class="construction-links">$links</div>
+              <div class="construction-links">$links</div>$graphs
               <details class="more"><summary>Ring properties$related_label</summary>
                 <p>$facts</p>$scope$related
               </details>

@@ -287,4 +287,26 @@ for (const entry of entries) {
 }
 assert.match(entries.find(entry=>entry[1]==='C5+40')[0], /id=C5%2B40/);
 
+// Only the appropriate entries get a closed graph disclosure.
+const graphPairs = {
+  'Rank8-124': ['q16r-principal', 'q16r-dual'],
+  'Rank8-127': ['b27-principal', 'b27-dual'],
+  'Rank8-R15': ['r15-k', 'r15-h'],
+  'Rank8-100': ['s1', 's5'], 'Rank8-120': ['s5', 's1'],
+  R6_7_2274: ['eh1', 'eh2'], 'Rank8-98': ['eh2', 'eh1'],
+  'Rank8-114': ['eh3', 'eh4'], 'Rank8-99': ['eh4', 'eh3'],
+};
+assert.equal(html.split('class="graph-disclosure"').length - 1, Object.keys(graphPairs).length);
+for (const [id, names] of Object.entries(graphPairs)) {
+  const row = entries.find(e => e[1] === id)[0];
+  const panel = /<details class="graph-disclosure">([\s\S]*?)<\/details>/.exec(row)?.[1];
+  assert(panel && panel.includes('Show graphs') && panel.includes('Hide graphs'), id);
+  const images = [...panel.matchAll(/<img [^>]*src="(\.\/graphs\/([\w-]+)\.svg\?v=[a-f0-9]+)" alt="[^"]+"/g)];
+  assert.deepEqual(images.map(m => m[2]), names, id);
+  for (const [,url,name] of images) {
+    assert(panel.includes('href="' + url + '"'));
+    assert(fs.existsSync(path.join(site, 'dist/graphs', name + '.svg')));
+  }
+}
+
 console.log('Construction catalogue PASS: 74 new entries and 4 known categories, higher-rank disclosures, chapter navigation, compact mode, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');
