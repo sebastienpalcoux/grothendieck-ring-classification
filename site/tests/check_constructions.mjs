@@ -289,13 +289,22 @@ assert.match(entries.find(entry=>entry[1]==='C5+40')[0], /id=C5%2B40/);
 
 // Only the appropriate entries get a closed graph disclosure.
 const entryGraphs = {
+  'Rank40': ['rank40-star', 'rank40-spider'],
+  'R8_3_928': ['quat-left', 'quat-right'],
   'Rank8-124': ['q16r-principal', 'q16r-dual'],
   'Rank8-127': ['b27-principal', 'b27-dual'],
   'Rank8-R15': ['r15-k', 'r15-h'],
+  'Rank8-100': ['s1', 's5'],
   'Rank8-119': ['s4'],
-  'Rank8-100': ['s1', 's5'], 'Rank8-120': ['s5', 's1'],
-  R6_7_2274: ['eh1', 'eh2'], 'Rank8-98': ['eh2', 'eh1'],
-  'Rank8-114': ['eh3', 'eh4'], 'Rank8-99': ['eh4', 'eh3'],
+  'Rank8-120': ['s5', 's1'],
+  'Exceptional': ['h2-principal', 'h2-module'],
+  'R8_3_1154': ['h4-induction', 'h4-module'],
+  'Rank8-125': ['h8-module'],
+  'HeckeDual': ['h10-module', 'h10-auxiliary'],
+  'R6_7_2274': ['eh1', 'eh2'],
+  'Rank8-98': ['eh2', 'eh1', 'eh22', 'eh23', 'eh32'],
+  'Rank8-114': ['eh3', 'eh4', 'eh33', 'eh34', 'eh43', 'eh32', 'eh23'],
+  'Rank8-99': ['eh4', 'eh3', 'eh43', 'eh34'],
 };
 assert.equal(html.split('class="graph-disclosure"').length - 1, Object.keys(entryGraphs).length);
 for (const [id, names] of Object.entries(entryGraphs)) {
@@ -303,6 +312,10 @@ for (const [id, names] of Object.entries(entryGraphs)) {
   const panel = /<details class="graph-disclosure">([\s\S]*?)<\/details>/.exec(row)?.[1];
   const noun = names.length === 1 ? 'graph' : 'graphs';
   assert(panel && panel.includes('<span>Show ' + noun + '</span><span>Hide ' + noun + '</span>'), id);
+  const indexed = ['Rank8-100', 'Rank8-119', 'Rank8-120', 'Rank8-124', 'Rank8-127',
+                   'Exceptional', 'R8_3_1154', 'R6_7_2274', 'Rank8-98', 'Rank8-114', 'Rank8-99'];
+  assert.equal(panel.includes('Index '), indexed.includes(id), id);
+  assert.equal(/<strong>[^<]*principal graph/i.test(panel), indexed.includes(id), id);
   const images = [...panel.matchAll(/<img [^>]*src="(\.\/graphs\/([\w-]+)\.svg\?v=[a-f0-9]+)" alt="[^"]+"/g)];
   assert.deepEqual(images.map(m => m[2]), names, id);
   for (const [,url,name] of images) {

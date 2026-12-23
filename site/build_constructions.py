@@ -62,28 +62,104 @@ def link(url, text):
     return f'<a href="{esc(url)}">{esc(text)}</a>'
 
 
-# Right tensor actions in rank 8, §§184, 208–209, 217 and 219. Put the current
-# category first when two entries share the same pair of graphs.
+# One disclosure can contain several inclusions and auxiliary graphs.
+# Keep each index, key and reference with the corresponding diagram(s).
+ROOT_KEY = "★ Root   ○ Even   ● Odd"
+HLP = "https://hexagonmath.org/pdf/2612.01445v2#page="
+R7 = "https://hexagonmath.org/pdf/2612.01766v1#page="
+EH = "https://arxiv.org/pdf/1810.06076#page="
+
+GRAPH_GROUPS = {
+    "q16": ("Subfactor · Index 4 + √13 ≈ 7.605551", ROOT_KEY,
+            "The even parts have ranks 8 and 12. Matching odd labels denote dual objects.", None),
+    "b27": ("Subfactor · Index 8 cos²(π/7) ≈ 6.493959", ROOT_KEY,
+            "Even duality exchanges 5 and 6 on each side. Odd labels match across the pair.", None),
+    "silver": ("Subfactor · Index 4 + √2 ≈ 5.414214", ROOT_KEY,
+               "The two even parts are 𝒮₁ and 𝒮₅. Matching odd labels denote dual objects.", None),
+    "cup": ("Subfactor · Index 11 + 6√2 ≈ 19.485281", ROOT_KEY,
+            "Both sectors have incidence matrix N₁. In this common drawing odd duality exchanges 2 with 3 and 4 with 5. The two copies of 7 share a double edge.", None),
+    "candidate": ("Construction graphs · Candidate principal pair", ROOT_KEY,
+                  "These graphs enter the construction of ℛ₁₅. Realizing them as a subfactor principal pair would require the proposed algebra 1 ⊕ X. Its existence remains open in §326.", None),
+    "quat": ("Fusion graphs · Left and right multiplication", "Blue lines carry one arrow each way. Orange adds the indicated arrows. Each loop counts once.",
+             "The search for an associator used a connection between these directed graphs. They are not subfactor principal graphs.",
+             (GITHUB + "manuscripts/revised/rank8.tex#L122262-L122274", "Rank 8 · §321")),
+    "star": ("Action and fusion graphs", "A double-headed edge carries one arrow each way. Each loop counts once.",
+             "The two near-group actions share the star. The A₂ spider gives a second construction of the same category. Neither diagram is a subfactor principal graph.",
+             (R7 + "189", "Rank 7 · §17.4")),
+    "h2": ("Subfactor · Index (7 + 3√5)/2 ≈ 6.854102", ROOT_KEY,
+           "The orange arc pairs x₅ with x₆. When the two rooted graphs are identified, odd duality exchanges m₂ and m₅ and fixes the other positions.",
+           ("https://hexagonmath.org/pdf/2612.01122v1#page=23", "Noncommutative rank 7 · Fig. 1")),
+    "h4": ("Subfactor · Index 7 + 3√5 ≈ 13.708204", "★ Root   ○ Simples of H₂   ● Right B-modules",
+           "For B = 1 ⊕ X₅, the connected induction graph gives the principal graph on the H₂ side by Q-system reconstruction. The six filled vertices label simple B-modules. H₄ is the dual even part.",
+           (HLP + "18", "He–Liu–Palcoux · Props. 8.1–8.2")),
+    "hecke": ("Fibonacci–Hecke module action", "Each coloured arrow i → j represents an undirected edge and a loop at j in that colour.",
+              "This is a module action. The arrows do not represent a subfactor principal graph.",
+              (HLP + "12", "He–Liu–Palcoux · Thm. 6.1")),
+    "aux": ("Auxiliary graph · Commutation with X", "Undirected edges with explicit loops",
+            "The graph of X uses the same ten vertices as the module action above. Its adjacency matrix commutes with all three generators. It is not a principal graph.",
+            (R7 + "179", "Rank 7 · §17.2")),
+    "eh12": ("Extended Haagerup subfactor · Index ≈ 4.377203", ROOT_KEY,
+             "The principal even part is EH₂. The dual even part is EH₁.", (EH + "5", "Extended Haagerup · §2")),
+    "ehmods": ("Graph planar algebra embeddings", "○ EH₂ₖ   ● EH₁ₖ",
+               "These module graphs yield EH₃ and EH₄ as dual categories. The corresponding subfactor principal graphs appear separately below.",
+               (EH + "45", "Extended Haagerup · §4")),
+    "eh22": ("Subfactor · Index ≈ 13.330483", ROOT_KEY,
+             "Both even parts are EH₂. In this identification, even duality exchanges A and B, and odd duality exchanges P and Q.",
+             (EH + "6", "Extended Haagerup · (2.1)")),
+    "eh33": ("Subfactor · Index ≈ 7.028296", ROOT_KEY,
+             "Both even parts are EH₃. In this identification, even duality exchanges X and X̄, and odd duality exchanges Y₁ and Y₂.",
+             (EH + "7", "Extended Haagerup · (2.2)")),
+    "eh23": ("Subfactor · Index ≈ 14.330483", ROOT_KEY,
+             "The Q-system on 1 ⊕ f⁽⁶⁾ in EH₂ gives EH₃ as the dual even part. Odd labels match across the pair. The double edge at W has multiplicity two.",
+             (EH + "8", "Extended Haagerup · (2.3)")),
+    "eh34": ("Subfactor · Index ≈ 8.028296", ROOT_KEY,
+             "The Q-system on 1 ⊕ U in EH₃ gives EH₄ as the dual even part. Matching odd labels denote dual objects.",
+             (EH + "9", "Extended Haagerup · (2.4)")),
+}
+
 ENTRY_GRAPHS = {
-    "Rank8-124": ("q16r-principal", "q16r-dual"),
-    "Rank8-127": ("b27-principal", "b27-dual"),
-    "Rank8-R15": ("r15-k", "r15-h"),
-    "Rank8-100": ("s1", "s5"),
-    "Rank8-119": ("s4",),
-    "Rank8-120": ("s5", "s1"),
-    "R6_7_2274": ("eh1", "eh2"),
-    "Rank8-98": ("eh2", "eh1"),
-    "Rank8-114": ("eh3", "eh4"),
-    "Rank8-99": ("eh4", "eh3"),
+    "Rank40": (("star", "rank40-star", "rank40-spider"),),
+    "R8_3_928": (("quat", "quat-left", "quat-right"),),
+    "Rank8-124": (("q16", "q16r-principal", "q16r-dual"),),
+    "Rank8-127": (("b27", "b27-principal", "b27-dual"),),
+    "Rank8-R15": (("candidate", "r15-k", "r15-h"),),
+    "Rank8-100": (("silver", "s1", "s5"),),
+    "Rank8-119": (("cup", "s4"),),
+    "Rank8-120": (("silver", "s5", "s1"),),
+    "Exceptional": (("h2", "h2-principal"), ("hecke", "h2-module")),
+    "R8_3_1154": (("h4", "h4-induction"), ("hecke", "h4-module")),
+    "Rank8-125": (("hecke", "h8-module"),),
+    "HeckeDual": (("hecke", "h10-module"), ("aux", "h10-auxiliary")),
+    "R6_7_2274": (("eh12", "eh1", "eh2"),),
+    "Rank8-98": (("eh12", "eh2", "eh1"), ("eh22", "eh22"), ("eh23", "eh23", "eh32")),
+    "Rank8-114": (("ehmods", "eh3", "eh4"), ("eh33", "eh33"), ("eh34", "eh34", "eh43"), ("eh23", "eh32", "eh23")),
+    "Rank8-99": (("ehmods", "eh4", "eh3"), ("eh34", "eh43", "eh34")),
 }
 
 GRAPH_CAPTIONS = {
+    "rank40-star": ("Action graph · Five-vertex star", "Four loops at o"),
+    "rank40-spider": ("Fusion graph · A₂ spider", "Right multiplication by Y"),
+    "quat-left": ("Left fusion graph", "i ↦ c ⊗ i"),
+    "quat-right": ("Right fusion graph", "i ↦ i ⊗ c"),
+    "h2-principal": ("Common principal and dual principal graph · H₂", "Root x₀"),
+    "h4-induction": ("Principal graph · Induction from H₂", "Xᵢ ↦ Xᵢ ⊗ B"),
+    "h2-module": ("Module graph · H₂", "2 simple objects"),
+    "h4-module": ("Module graph · H₄", "4 simple objects"),
+    "h8-module": ("Module graph · H₈", "Up to exchanging Y₁ and Y₃"),
+    "h10-module": ("Module graph · H₁₀", "10 simple objects"),
+    "h10-auxiliary": ("Auxiliary graph X", "13 edges and 3 loops"),
+    "eh22": ("Common principal and dual principal graph · EH₂", "1 ⊕ P"),
+    "eh33": ("Common principal and dual principal graph · EH₃", "1 ⊕ Y₂"),
+    "eh23": ("Principal graph · EH₂", "1 ⊕ f⁽⁶⁾"),
+    "eh32": ("Dual principal graph · EH₃", "1 ⊕ V"),
+    "eh34": ("Principal graph · EH₃", "1 ⊕ U"),
+    "eh43": ("Dual principal graph · EH₄", "1 ⊕ G"),
     "q16r-principal": ("Principal graph · 𝒬₁₆,ᴿ", "Rank 8 · All even vertices are self-dual"),
     "q16r-dual": ("Dual principal graph · 𝒰", "Rank 12 · Even duality (3 4)(10 11)"),
     "b27-principal": ("Principal graph · ℬ₂₇", "e joins 1 and 6, f joins 1 and 5"),
     "b27-dual": ("Dual principal graph · ℬ₂₇", "e joins 1 and 5, f joins 1 and 6"),
     "s1": ("Principal graph · 𝒮₁", "Even duality (6 7)"),
-    "s4": ("Signed cup · 𝒮₄", "Even duality (2 3)(4 5)"),
+    "s4": ("Common principal and dual principal graph · 𝒮₄", "Even duality (2 3)(4 5)"),
     "s5": ("Dual principal graph · 𝒮₅", "Even duality (2 3)(4 5)"),
     "r15-k": ("Construction graph K", "Incidence matrix B"),
     "r15-h": ("Construction graph H", "Exchange Y with gY and Z with gZ"),
@@ -94,47 +170,47 @@ GRAPH_CAPTIONS = {
 }
 
 
+def graph_figure(name):
+    heading, detail = GRAPH_CAPTIONS[name]
+    path = f"graphs/{name}.svg"
+    url = asset(path)
+    svg = (DIST / path).read_text(encoding="utf-8")
+    description = re.search(r'<desc id="description">(.+?)</desc>', svg)[1]
+    return f'''                    <figure>
+                      <figcaption><strong>{esc(heading)}</strong> <span>{esc(detail)}</span></figcaption>
+                      <a href="{url}" target="_blank" rel="noopener" aria-label="Enlarge {esc(heading)} (opens in a new tab)">
+                        <img loading="lazy" src="{url}" alt="{esc(html.unescape(description))}">
+                      </a>
+                    </figure>'''
+
+
+def graph_group(group, *names):
+    heading, legend, note, source = GRAPH_GROUPS[group]
+    legend = esc(legend).replace("★", '<span class="graph-root">★</span>')
+    figures = "\n".join(graph_figure(name) for name in names)
+    citation = " " + link(*source) if source else ""
+    return f'''                  <div class="graph-group" data-graph="{group}">
+                    <div class="graph-key"><strong>{esc(heading)}</strong> <span>{legend}</span></div>
+{figures}
+                    <p>{esc(note)}{citation}</p>
+                  </div>'''
+
+
 def graph_disclosure(key):
-    if key not in ENTRY_GRAPHS:
+    groups = ENTRY_GRAPHS.get(key)
+    if not groups:
         return ""
-    graphs = ENTRY_GRAPHS[key]
-    noun = "graph" if len(graphs) == 1 else "graphs"
-    figures = []
-    for name in graphs:
-        heading, detail = GRAPH_CAPTIONS[name]
-        path = f"graphs/{name}.svg"
-        url = asset(path)
-        svg = (DIST / path).read_text(encoding="utf-8")
-        description = re.search(r'<desc id="description">(.+?)</desc>', svg)[1]
-        figures.append(f'''                  <figure>
-                    <figcaption><strong>{esc(heading)}</strong> <span>{esc(detail)}</span></figcaption>
-                    <a href="{url}" target="_blank" rel="noopener" aria-label="Enlarge {esc(heading)} (opens in a new tab)">
-                      <img loading="lazy" src="{url}" alt="{esc(html.unescape(description))}">
-                    </a>
-                  </figure>''')
-    legend = '<span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd'
-    if graphs[0] in ("eh3", "eh4"):
-        legend = "○ EH₂ₖ &nbsp; ● EH₁ₖ"
-    notes = {
-        "q16r-principal": "Index 4 + √13. Matching odd labels denote dual objects. Crossings are not vertices.",
-        "b27-principal": "Index 8 cos²(π/7). Even duality exchanges 5 and 6 on each side. Odd labels match across the pair.",
-        "r15-k": "These graphs come from the candidate algebra 1 ⊕ X. Section 326 leaves the existence of this algebra open.",
-        "s1": "Index 4 + √2. Matching odd labels denote dual objects.",
-        "s4": "Index 11 + 6√2 ≈ 19.485281. Both sectors use the same incidence matrix N₁. The two copies of vertex 7 are joined by a double edge.",
-        "eh2": "The Extended Haagerup subfactor has index approximately 4.377203.",
-        "eh3": "The two graph planar algebra embeddings give module categories with duals EH₃ and EH₄.",
-    }
-    note = next(notes[name] for name in graphs if name in notes)
-    body = "\n".join(figures)
+    noun = "graph" if sum(len(g) - 1 for g in groups) == 1 else "graphs"
+    body = "\n".join(graph_group(*g) for g in groups)
     return f'''
               <details class="graph-disclosure">
                 <summary><span>Show {noun}</span><span>Hide {noun}</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span>{legend}</span> <span>Select a graph to enlarge</span></div>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
 {body}
-                  <p>{esc(note)}</p>
                 </div>
               </details>'''
+
 
 
 def render():

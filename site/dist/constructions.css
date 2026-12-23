@@ -272,7 +272,7 @@
   .more-count { display: block; margin: .35rem 0 0 1.1rem }
 }
 
-/* Each graph pair can be opened independently, even without JavaScript. */
+/* Each group of graphs can be opened independently, even without JavaScript. */
 .graph-disclosure { margin-top: .7rem }
 .graph-disclosure > summary {
   display: flex;
@@ -320,18 +320,23 @@
   flex-wrap: wrap;
   align-items: baseline;
 }
-.graph-key { font-size: .79rem }
-.graph-key > span:first-child { color: #076760; font-weight: 600 }
+.graph-help { color: var(--ink-soft); font-size: .78rem; margin-bottom: .75rem }
+.graph-group + .graph-group { margin-top: 1.3rem; border-top: 2px solid var(--rule); padding-top: 1rem }
+.graph-key { font-size: .81rem; white-space: pre-wrap }
+.graph-key strong { color: #076760; font: 650 .95rem/1.5 var(--sans) }
+.graph-group p a { color: #076760; text-underline-offset: .16em; font-weight: 600 }
+.graph-group[data-graph="quat"] figure a { max-width: 33rem }
+.graph-group[data-graph="star"] figure:first-of-type a { max-width: 23rem }
 .graph-root { color: #b64e12 }
 .graph-panel figure { margin: .65rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line) }
 .graph-panel figcaption strong { font: 600 .93rem/1.5 var(--sans); color: var(--ink) }
-.graph-panel a { display: block; cursor: zoom-in; margin: .55rem auto; max-width: 43rem }
+.graph-panel figure a { display: block; cursor: zoom-in; margin: .55rem auto; max-width: 43rem }
 .graph-panel img { display: block; width: 100%; height: auto }
 .graph-panel p { border-top: 1px solid var(--line); padding-top: .65rem }
 @media (max-width: 700px) {
   .graph-disclosure > summary { min-height: 44px }
 }
 @media print {
-  .graph-disclosure > summary, .graph-key > span:last-child, .graph-disclosure:not([open]) { display: none }
+  .graph-disclosure > summary, .graph-help, .graph-disclosure:not([open]) { display: none }
   .graph-panel figure { break-inside: avoid }
 }

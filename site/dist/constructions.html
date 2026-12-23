@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://sebastienpalcoux.github.io/grothendieck-ring-classification/constructions.html">
   <link rel="stylesheet" href="./styles.css?v=71b7d617aa5b">
   <link rel="stylesheet" href="./responsive.css?v=185b6fcb0e04">
-  <link rel="stylesheet" href="./constructions.css?v=3a51e2bebe75">
+  <link rel="stylesheet" href="./constructions.css?v=0de4f5dfe2e3">
   <script src="./properties.js?v=5c1751fb0801" defer></script>
   <script src="./constructions.js?v=f65c9201e622" defer></script>
   <script src="./responsive.js?v=845cf00dd2f7" defer></script>
@@ -126,6 +126,28 @@
               <p class="entry-metrics"><span>Rank <b>7</b></span><span>μ <b>10</b></span><span>FPdim <b>560 + 392√2</b></span><span>Paper no. 31</span></p>
               <p class="construction-description">Two actions of Klein four near-group categories share the same translations. A mixed braid relation lets them generate a rank-fifteen category whose dual has rank seven. A second construction uses an A₂ spider.</p>
               <div class="construction-links"><a href="./index.html?ring=Rank40">Fusion rules</a><a href="https://hexagonmath.org/pdf/2612.01766v1#page=196">Rank 7 · Thm. 17.5 ↗</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank7-spider.pdf">Spider construction ↗</a></div>
+              <details class="graph-disclosure">
+                <summary><span>Show graphs</span><span>Hide graphs</span></summary>
+                <div class="graph-panel">
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="star">
+                    <div class="graph-key"><strong>Action and fusion graphs</strong> <span>A double-headed edge carries one arrow each way. Each loop counts once.</span></div>
+                    <figure>
+                      <figcaption><strong>Action graph · Five-vertex star</strong> <span>Four loops at o</span></figcaption>
+                      <a href="./graphs/rank40-star.svg?v=2f94e7d80adf" target="_blank" rel="noopener" aria-label="Enlarge Action graph · Five-vertex star (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/rank40-star.svg?v=2f94e7d80adf" alt="The centre o has four loops. Each leaf 0, 1, 2, 3 has one arrow to o and one arrow back. Both actions use this graph.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Fusion graph · A₂ spider</strong> <span>Right multiplication by Y</span></figcaption>
+                      <a href="./graphs/rank40-spider.svg?v=eecf92cf1ecb" target="_blank" rel="noopener" aria-label="Enlarge Fusion graph · A₂ spider (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/rank40-spider.svg?v=eecf92cf1ecb" alt="Right multiplication by Y. Targets from 1, X₁, X₂, Y, Y*, S, T in order, with repetitions for multiplicities, are Y / X₁ S T / X₂ S T / Y* S / 1 T / X₁ X₂ Y* S T T / X₁ X₂ Y S S T T.">
+                      </a>
+                    </figure>
+                    <p>The two near-group actions share the star. The A₂ spider gives a second construction of the same category. Neither diagram is a subfactor principal graph. <a href="https://hexagonmath.org/pdf/2612.01766v1#page=189">Rank 7 · §17.4</a></p>
+                  </div>
+                </div>
+              </details>
               <details class="more"><summary>Ring properties</summary>
                 <p>Commutative · nonintegral FPdim · simple · perfect</p><p>Supplementary model outside the bounded Atlas census.</p>
               </details>
@@ -138,6 +160,28 @@
               <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>3</b></span><span>FPdim <b>144 + 96√2 + 80√3 + 56√6</b></span><span>Paper no. 94</span></p>
               <p class="construction-description">A stability estimate for the pentagon equation yields a unitary associator for the quaternion ring. In the quotient g = −1, the two anticommuting generators square to −1. In the matrix example they square to +1.</p>
               <div class="construction-links"><a href="./index.html?ring=R8_3_928">Fusion rules</a><a href="./case.html?rank=8&amp;m=3&amp;id=R8_3_928">Case record</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/rank8.pdf#page=1307">Rank 8 · Thm. 321.1 ↗</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/verification/rank8/checks/a1.py">Verification ↗</a></div>
+              <details class="graph-disclosure">
+                <summary><span>Show graphs</span><span>Hide graphs</span></summary>
+                <div class="graph-panel">
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="quat">
+                    <div class="graph-key"><strong>Fusion graphs · Left and right multiplication</strong> <span>Blue lines carry one arrow each way. Orange adds the indicated arrows. Each loop counts once.</span></div>
+                    <figure>
+                      <figcaption><strong>Left fusion graph</strong> <span>i ↦ c ⊗ i</span></figcaption>
+                      <a href="./graphs/quat-left.svg?v=2afa86a96858" target="_blank" rel="noopener" aria-label="Enlarge Left fusion graph (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/quat-left.svg?v=2afa86a96858" alt="Left multiplication by c. Targets in the order 1, a, b, c, g, ga, gb, gc, with repetitions for multiplicities, are c / a a b c ga ga gb gb gc / a a b c ga gb gc / a b c g ga gb gc / gc / a a b b c ga ga gb gc / a b c ga ga gb gc / 1 a b c ga gb gc. Each blue line is bidirectional. Each orange edge adds one arrow in the direction shown. Each loop counts once.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Right fusion graph</strong> <span>i ↦ i ⊗ c</span></figcaption>
+                      <a href="./graphs/quat-right.svg?v=2a3a367fed84" target="_blank" rel="noopener" aria-label="Enlarge Right fusion graph (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/quat-right.svg?v=2a3a367fed84" alt="Right multiplication by c. Targets in the order 1, a, b, c, g, ga, gb, gc, with repetitions for multiplicities, are c / a a b b c ga ga gb gc / a b c ga ga gb gc / a b c g ga gb gc / gc / a a b c ga ga gb gb gc / a a b c ga gb gc / 1 a b c ga gb gc. Each blue line is bidirectional. Each orange edge adds one arrow in the direction shown. Each loop counts once.">
+                      </a>
+                    </figure>
+                    <p>The search for an associator used a connection between these directed graphs. They are not subfactor principal graphs. <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.tex#L122262-L122274">Rank 8 · §321</a></p>
+                  </div>
+                </div>
+              </details>
               <details class="more"><summary>Ring properties and related categories</summary>
                 <p>Noncommutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#R8_3_941">The matrix category from half-E₆</a></div>
               </details>
@@ -153,20 +197,23 @@
               <details class="graph-disclosure">
                 <summary><span>Show graphs</span><span>Hide graphs</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span><span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd</span> <span>Select a graph to enlarge</span></div>
-                  <figure>
-                    <figcaption><strong>Principal graph · 𝒮₁</strong> <span>Even duality (6 7)</span></figcaption>
-                    <a href="./graphs/s1.svg?v=a2bdee801875" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · 𝒮₁ (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/s1.svg?v=a2bdee801875" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively 0 / 5 / 0 1 / 2 / 1 2 / 3 4 5 / 2 3 / 2 4.">
-                    </a>
-                  </figure>
-                  <figure>
-                    <figcaption><strong>Dual principal graph · 𝒮₅</strong> <span>Even duality (2 3)(4 5)</span></figcaption>
-                    <a href="./graphs/s5.svg?v=50ba3c526c6f" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · 𝒮₅ (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/s5.svg?v=50ba3c526c6f" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively 0 / 0 1 / 4 5 / 3 5 / 2 / 2 / 1 2 / 2 3 4.">
-                    </a>
-                  </figure>
-                  <p>Index 4 + √2. Matching odd labels denote dual objects.</p>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="silver">
+                    <div class="graph-key"><strong>Subfactor · Index 4 + √2 ≈ 5.414214</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Principal graph · 𝒮₁</strong> <span>Even duality (6 7)</span></figcaption>
+                      <a href="./graphs/s1.svg?v=a2bdee801875" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · 𝒮₁ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/s1.svg?v=a2bdee801875" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively 0 / 5 / 0 1 / 2 / 1 2 / 3 4 5 / 2 3 / 2 4.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Dual principal graph · 𝒮₅</strong> <span>Even duality (2 3)(4 5)</span></figcaption>
+                      <a href="./graphs/s5.svg?v=50ba3c526c6f" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · 𝒮₅ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/s5.svg?v=50ba3c526c6f" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively 0 / 0 1 / 4 5 / 3 5 / 2 / 2 / 1 2 / 2 3 4.">
+                      </a>
+                    </figure>
+                    <p>The two even parts are 𝒮₁ and 𝒮₅. Matching odd labels denote dual objects.</p>
+                  </div>
                 </div>
               </details>
               <details class="more"><summary>Ring properties and related categories</summary>
@@ -184,14 +231,17 @@
               <details class="graph-disclosure">
                 <summary><span>Show graph</span><span>Hide graph</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span><span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd</span> <span>Select a graph to enlarge</span></div>
-                  <figure>
-                    <figcaption><strong>Signed cup · 𝒮₄</strong> <span>Even duality (2 3)(4 5)</span></figcaption>
-                    <a href="./graphs/s4.svg?v=9cef6127243e" target="_blank" rel="noopener" aria-label="Enlarge Signed cup · 𝒮₄ (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/s4.svg?v=9cef6127243e" alt="For open vertices 0 to 7, the adjacent filled vertices are respectively 1 / 0 2 3 / 1 6 7 / 1 6 7 / 5 6 7 / 4 6 7 / 2 3 4 5 7 / 2 3 4 5 6 7 7. The two copies of 7 share two edges.">
-                    </a>
-                  </figure>
-                  <p>Index 11 + 6√2 ≈ 19.485281. Both sectors use the same incidence matrix N₁. The two copies of vertex 7 are joined by a double edge.</p>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="cup">
+                    <div class="graph-key"><strong>Subfactor · Index 11 + 6√2 ≈ 19.485281</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Common principal and dual principal graph · 𝒮₄</strong> <span>Even duality (2 3)(4 5)</span></figcaption>
+                      <a href="./graphs/s4.svg?v=9cef6127243e" target="_blank" rel="noopener" aria-label="Enlarge Common principal and dual principal graph · 𝒮₄ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/s4.svg?v=9cef6127243e" alt="For open vertices 0 to 7, the adjacent filled vertices are respectively 1 / 0 2 3 / 1 6 7 / 1 6 7 / 5 6 7 / 4 6 7 / 2 3 4 5 7 / 2 3 4 5 6 7 7. The two copies of 7 share two edges.">
+                      </a>
+                    </figure>
+                    <p>Both sectors have incidence matrix N₁. In this common drawing odd duality exchanges 2 with 3 and 4 with 5. The two copies of 7 share a double edge.</p>
+                  </div>
                 </div>
               </details>
               <details class="more"><summary>Ring properties and related categories</summary>
@@ -209,20 +259,23 @@
               <details class="graph-disclosure">
                 <summary><span>Show graphs</span><span>Hide graphs</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span><span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd</span> <span>Select a graph to enlarge</span></div>
-                  <figure>
-                    <figcaption><strong>Dual principal graph · 𝒮₅</strong> <span>Even duality (2 3)(4 5)</span></figcaption>
-                    <a href="./graphs/s5.svg?v=50ba3c526c6f" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · 𝒮₅ (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/s5.svg?v=50ba3c526c6f" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively 0 / 0 1 / 4 5 / 3 5 / 2 / 2 / 1 2 / 2 3 4.">
-                    </a>
-                  </figure>
-                  <figure>
-                    <figcaption><strong>Principal graph · 𝒮₁</strong> <span>Even duality (6 7)</span></figcaption>
-                    <a href="./graphs/s1.svg?v=a2bdee801875" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · 𝒮₁ (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/s1.svg?v=a2bdee801875" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively 0 / 5 / 0 1 / 2 / 1 2 / 3 4 5 / 2 3 / 2 4.">
-                    </a>
-                  </figure>
-                  <p>Index 4 + √2. Matching odd labels denote dual objects.</p>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="silver">
+                    <div class="graph-key"><strong>Subfactor · Index 4 + √2 ≈ 5.414214</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Dual principal graph · 𝒮₅</strong> <span>Even duality (2 3)(4 5)</span></figcaption>
+                      <a href="./graphs/s5.svg?v=50ba3c526c6f" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · 𝒮₅ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/s5.svg?v=50ba3c526c6f" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively 0 / 0 1 / 4 5 / 3 5 / 2 / 2 / 1 2 / 2 3 4.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Principal graph · 𝒮₁</strong> <span>Even duality (6 7)</span></figcaption>
+                      <a href="./graphs/s1.svg?v=a2bdee801875" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · 𝒮₁ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/s1.svg?v=a2bdee801875" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively 0 / 5 / 0 1 / 2 / 1 2 / 3 4 5 / 2 3 / 2 4.">
+                      </a>
+                    </figure>
+                    <p>The two even parts are 𝒮₁ and 𝒮₅. Matching odd labels denote dual objects.</p>
+                  </div>
                 </div>
               </details>
               <details class="more"><summary>Ring properties and related categories</summary>
@@ -240,20 +293,23 @@
               <details class="graph-disclosure">
                 <summary><span>Show graphs</span><span>Hide graphs</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span><span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd</span> <span>Select a graph to enlarge</span></div>
-                  <figure>
-                    <figcaption><strong>Construction graph K</strong> <span>Incidence matrix B</span></figcaption>
-                    <a href="./graphs/r15-k.svg?v=6c9ce7b8a914" target="_blank" rel="noopener" aria-label="Enlarge Construction graph K (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/r15-k.svg?v=6c9ce7b8a914" alt="For open vertices 1, X, Y, Z, g, gX, gY, gZ, the adjacent filled vertices are respectively 8 / 8 9 / 9 10 11 13 / 9 10 11 13 14 / 12 / 12 13 / 9 13 14 15 / 9 10 13 14 15.">
-                    </a>
-                  </figure>
-                  <figure>
-                    <figcaption><strong>Construction graph H</strong> <span>Exchange Y with gY and Z with gZ</span></figcaption>
-                    <a href="./graphs/r15-h.svg?v=0b1caa7eb655" target="_blank" rel="noopener" aria-label="Enlarge Construction graph H (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/r15-h.svg?v=0b1caa7eb655" alt="For open vertices 1, X, Y, Z, g, gX, gY, gZ, the adjacent filled vertices are respectively 8 / 8 9 / 9 13 14 15 / 9 10 13 14 15 / 12 / 12 13 / 9 10 11 13 / 9 10 11 13 14.">
-                    </a>
-                  </figure>
-                  <p>These graphs come from the candidate algebra 1 ⊕ X. Section 326 leaves the existence of this algebra open.</p>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="candidate">
+                    <div class="graph-key"><strong>Construction graphs · Candidate principal pair</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Construction graph K</strong> <span>Incidence matrix B</span></figcaption>
+                      <a href="./graphs/r15-k.svg?v=6c9ce7b8a914" target="_blank" rel="noopener" aria-label="Enlarge Construction graph K (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/r15-k.svg?v=6c9ce7b8a914" alt="For open vertices 1, X, Y, Z, g, gX, gY, gZ, the adjacent filled vertices are respectively 8 / 8 9 / 9 10 11 13 / 9 10 11 13 14 / 12 / 12 13 / 9 13 14 15 / 9 10 13 14 15.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Construction graph H</strong> <span>Exchange Y with gY and Z with gZ</span></figcaption>
+                      <a href="./graphs/r15-h.svg?v=0b1caa7eb655" target="_blank" rel="noopener" aria-label="Enlarge Construction graph H (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/r15-h.svg?v=0b1caa7eb655" alt="For open vertices 1, X, Y, Z, g, gX, gY, gZ, the adjacent filled vertices are respectively 8 / 8 9 / 9 13 14 15 / 9 10 13 14 15 / 12 / 12 13 / 9 10 11 13 / 9 10 11 13 14.">
+                      </a>
+                    </figure>
+                    <p>These graphs enter the construction of ℛ₁₅. Realizing them as a subfactor principal pair would require the proposed algebra 1 ⊕ X. Its existence remains open in §326.</p>
+                  </div>
                 </div>
               </details>
               <details class="more"><summary>Ring properties and related categories</summary>
@@ -271,20 +327,23 @@
               <details class="graph-disclosure">
                 <summary><span>Show graphs</span><span>Hide graphs</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span><span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd</span> <span>Select a graph to enlarge</span></div>
-                  <figure>
-                    <figcaption><strong>Principal graph · 𝒬₁₆,ᴿ</strong> <span>Rank 8 · All even vertices are self-dual</span></figcaption>
-                    <a href="./graphs/q16r-principal.svg?v=7fa812314e3d" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · 𝒬₁₆,ᴿ (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/q16r-principal.svg?v=7fa812314e3d" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively 0 / 0 1 / 2 / 2 / 3 4 / 1 5 6 / 2 5 6 / 3 5 6 7.">
-                    </a>
-                  </figure>
-                  <figure>
-                    <figcaption><strong>Dual principal graph · 𝒰</strong> <span>Rank 12 · Even duality (3 4)(10 11)</span></figcaption>
-                    <a href="./graphs/q16r-dual.svg?v=18aa3a50ee83" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · 𝒰 (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/q16r-dual.svg?v=18aa3a50ee83" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, the adjacent filled vertices are respectively 0 / 4 / 0 1 / 3 / 4 7 / 2 / 1 5 6 / 5 6 7 / 2 5 / 2 6 / 3 6 / 3 5.">
-                    </a>
-                  </figure>
-                  <p>Index 4 + √13. Matching odd labels denote dual objects. Crossings are not vertices.</p>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="q16">
+                    <div class="graph-key"><strong>Subfactor · Index 4 + √13 ≈ 7.605551</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Principal graph · 𝒬₁₆,ᴿ</strong> <span>Rank 8 · All even vertices are self-dual</span></figcaption>
+                      <a href="./graphs/q16r-principal.svg?v=7fa812314e3d" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · 𝒬₁₆,ᴿ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/q16r-principal.svg?v=7fa812314e3d" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively 0 / 0 1 / 2 / 2 / 3 4 / 1 5 6 / 2 5 6 / 3 5 6 7.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Dual principal graph · 𝒰</strong> <span>Rank 12 · Even duality (3 4)(10 11)</span></figcaption>
+                      <a href="./graphs/q16r-dual.svg?v=18aa3a50ee83" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · 𝒰 (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/q16r-dual.svg?v=18aa3a50ee83" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, the adjacent filled vertices are respectively 0 / 4 / 0 1 / 3 / 4 7 / 2 / 1 5 6 / 5 6 7 / 2 5 / 2 6 / 3 6 / 3 5.">
+                      </a>
+                    </figure>
+                    <p>The even parts have ranks 8 and 12. Matching odd labels denote dual objects.</p>
+                  </div>
                 </div>
               </details>
               <details class="more"><summary>Ring properties and related categories</summary>
@@ -302,20 +361,23 @@
               <details class="graph-disclosure">
                 <summary><span>Show graphs</span><span>Hide graphs</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span><span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd</span> <span>Select a graph to enlarge</span></div>
-                  <figure>
-                    <figcaption><strong>Principal graph · ℬ₂₇</strong> <span>e joins 1 and 6, f joins 1 and 5</span></figcaption>
-                    <a href="./graphs/b27-principal.svg?v=8f2c85a7a07f" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · ℬ₂₇ (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/b27-principal.svg?v=8f2c85a7a07f" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively a / c d e f / c d / b c / c / f / e / a b.">
-                    </a>
-                  </figure>
-                  <figure>
-                    <figcaption><strong>Dual principal graph · ℬ₂₇</strong> <span>e joins 1 and 5, f joins 1 and 6</span></figcaption>
-                    <a href="./graphs/b27-dual.svg?v=fdf0cc082c5b" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · ℬ₂₇ (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/b27-dual.svg?v=fdf0cc082c5b" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively a / c d e f / c d / b c / c / e / f / a b.">
-                    </a>
-                  </figure>
-                  <p>Index 8 cos²(π/7). Even duality exchanges 5 and 6 on each side. Odd labels match across the pair.</p>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="b27">
+                    <div class="graph-key"><strong>Subfactor · Index 8 cos²(π/7) ≈ 6.493959</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Principal graph · ℬ₂₇</strong> <span>e joins 1 and 6, f joins 1 and 5</span></figcaption>
+                      <a href="./graphs/b27-principal.svg?v=8f2c85a7a07f" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · ℬ₂₇ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/b27-principal.svg?v=8f2c85a7a07f" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively a / c d e f / c d / b c / c / f / e / a b.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Dual principal graph · ℬ₂₇</strong> <span>e joins 1 and 5, f joins 1 and 6</span></figcaption>
+                      <a href="./graphs/b27-dual.svg?v=fdf0cc082c5b" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · ℬ₂₇ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/b27-dual.svg?v=fdf0cc082c5b" alt="For open vertices 0, 1, 2, 3, 4, 5, 6, 7, the adjacent filled vertices are respectively a / c d e f / c d / b c / c / e / f / a b.">
+                      </a>
+                    </figure>
+                    <p>Even duality exchanges 5 and 6 on each side. Odd labels match across the pair.</p>
+                  </div>
                 </div>
               </details>
               <details class="more"><summary>Ring properties</summary>
@@ -362,6 +424,32 @@
               <p class="entry-metrics"><span>Rank <b>7</b></span><span>μ <b>10</b></span><span>FPdim <b>540 + 240√5</b></span><span>Paper no. 30</span></p>
               <p class="construction-description">In the positive Fibonacci–Hecke category of type A₃, an algebra on 1 ⊕ [2132] ⊕ [12321] gives a module category of rank ten. Its dual has rank seven and commutative fusion rules.</p>
               <div class="construction-links"><a href="./index.html?ring=HeckeDual">Fusion rules</a><a href="https://hexagonmath.org/pdf/2612.01766v1#page=179">Rank 7 · Thm. 17.2 ↗</a><a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He–Liu–Palcoux · Table 1 ↗</a></div>
+              <details class="graph-disclosure">
+                <summary><span>Show graphs</span><span>Hide graphs</span></summary>
+                <div class="graph-panel">
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="hecke">
+                    <div class="graph-key"><strong>Fibonacci–Hecke module action</strong> <span>Each coloured arrow i → j represents an undirected edge and a loop at j in that colour.</span></div>
+                    <figure>
+                      <figcaption><strong>Module graph · H₁₀</strong> <span>10 simple objects</span></figcaption>
+                      <a href="./graphs/h10-module.svg?v=1a57ad84b7de" target="_blank" rel="noopener" aria-label="Enlarge Module graph · H₁₀ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/h10-module.svg?v=1a57ad84b7de" alt="Each arrow denotes an undirected edge and a loop at its head. Y1 arrows 0 to 2, 1 to 4, 3 to 5, 6 to 9, 8 to 7. Y2 arrows 0 to 1, 2 to 3, 4 to 5, 6 to 7, 8 to 9. Y3 arrows 0 to 6, 1 to 4, 2 to 9, 7 to 5, 8 to 3.">
+                      </a>
+                    </figure>
+                    <p>This is a module action. The arrows do not represent a subfactor principal graph. <a href="https://hexagonmath.org/pdf/2612.01445v2#page=12">He–Liu–Palcoux · Thm. 6.1</a></p>
+                  </div>
+                  <div class="graph-group" data-graph="aux">
+                    <div class="graph-key"><strong>Auxiliary graph · Commutation with X</strong> <span>Undirected edges with explicit loops</span></div>
+                    <figure>
+                      <figcaption><strong>Auxiliary graph X</strong> <span>13 edges and 3 loops</span></figcaption>
+                      <a href="./graphs/h10-auxiliary.svg?v=a887b67a8001" target="_blank" rel="noopener" aria-label="Enlarge Auxiliary graph X (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/h10-auxiliary.svg?v=a887b67a8001" alt="The thirteen undirected edges are 01, 08, 19, 24, 27, 35, 36, 37, 46, 49, 57, 58, 59. Vertices 1, 4 and 5 each carry one loop.">
+                      </a>
+                    </figure>
+                    <p>The graph of X uses the same ten vertices as the module action above. Its adjacency matrix commutes with all three generators. It is not a principal graph. <a href="https://hexagonmath.org/pdf/2612.01766v1#page=179">Rank 7 · §17.2</a></p>
+                  </div>
+                </div>
+              </details>
               <details class="more"><summary>Ring properties and related categories</summary>
                 <p>Commutative · nonintegral FPdim · simple · perfect · self-dual</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#Exceptional">The exceptional Fibonacci–Hecke dual H₂</a> · <a href="#R8_3_1154">The Fibonacci–Hecke dual H₄</a> · <a href="#Rank8-125">The Fibonacci–Hecke dual H₈</a></div>
               </details>
@@ -374,6 +462,32 @@
               <p class="entry-metrics"><span>Rank <b>7</b></span><span>μ <b>19</b></span><span>FPdim <b>540 + 240√5</b></span><span>Paper no. 33</span></p>
               <p class="construction-description">The two even parts of a subfactor of index (7 + 3√5)/2 are tensor equivalent. The same category occurs as the dual of the Fibonacci–Hecke category of type A₃ on a rank-two module. Its fusion ring is noncommutative.</p>
               <div class="construction-links"><a href="./index.html?ring=Exceptional">Fusion rules</a><a href="https://hexagonmath.org/pdf/2612.01766v1#page=183">Rank 7 · Thm. 17.3 ↗</a><a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He–Liu–Palcoux · Table 1 ↗</a><a href="https://hexagonmath.org/pdf/2612.01122v1#page=23">Subfactor · Thm. 7.1 ↗</a></div>
+              <details class="graph-disclosure">
+                <summary><span>Show graphs</span><span>Hide graphs</span></summary>
+                <div class="graph-panel">
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="h2">
+                    <div class="graph-key"><strong>Subfactor · Index (7 + 3√5)/2 ≈ 6.854102</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Common principal and dual principal graph · H₂</strong> <span>Root x₀</span></figcaption>
+                      <a href="./graphs/h2-principal.svg?v=1c222cb70856" target="_blank" rel="noopener" aria-label="Enlarge Common principal and dual principal graph · H₂ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/h2-principal.svg?v=1c222cb70856" alt="Root x₀. For x₀ to x₆ the adjacent odd vertices are m₀ / m₁ m₂ m₄ m₅ m₆ / m₀ m₁ / m₂ / m₄ m₅ / m₄ / m₂ m₃. The orange arc marks the dual pair x₅ and x₆.">
+                      </a>
+                    </figure>
+                    <p>The orange arc pairs x₅ with x₆. When the two rooted graphs are identified, odd duality exchanges m₂ and m₅ and fixes the other positions. <a href="https://hexagonmath.org/pdf/2612.01122v1#page=23">Noncommutative rank 7 · Fig. 1</a></p>
+                  </div>
+                  <div class="graph-group" data-graph="hecke">
+                    <div class="graph-key"><strong>Fibonacci–Hecke module action</strong> <span>Each coloured arrow i → j represents an undirected edge and a loop at j in that colour.</span></div>
+                    <figure>
+                      <figcaption><strong>Module graph · H₂</strong> <span>2 simple objects</span></figcaption>
+                      <a href="./graphs/h2-module.svg?v=a772dafbb115" target="_blank" rel="noopener" aria-label="Enlarge Module graph · H₂ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/h2-module.svg?v=a772dafbb115" alt="Each arrow denotes an undirected edge and a loop at its head. Y1 arrows 0 to 1. Y2 arrows 0 to 1. Y3 arrows 0 to 1.">
+                      </a>
+                    </figure>
+                    <p>This is a module action. The arrows do not represent a subfactor principal graph. <a href="https://hexagonmath.org/pdf/2612.01445v2#page=12">He–Liu–Palcoux · Thm. 6.1</a></p>
+                  </div>
+                </div>
+              </details>
               <details class="more"><summary>Ring properties and related categories</summary>
                 <p>Noncommutative · nonintegral FPdim · simple · perfect</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#HeckeDual">The Fibonacci–Hecke dual H₁₀</a> · <a href="#R8_3_1154">The Fibonacci–Hecke dual H₄</a> · <a href="#Rank8-125">The Fibonacci–Hecke dual H₈</a></div>
               </details>
@@ -398,6 +512,32 @@
               <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>3</b></span><span>FPdim <b>540 + 240√5</b></span><span>Paper no. 96</span></p>
               <p class="construction-description">Bimodules over 1 ⊕ X₅ in the exceptional rank-seven category give a rank-eight dual with two invertible simples. The subscript 4 counts simples of the corresponding module over the original Hecke category.</p>
               <div class="construction-links"><a href="./index.html?ring=R8_3_1154">Fusion rules</a><a href="./case.html?rank=8&amp;m=3&amp;id=R8_3_1154">Case record</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/rank8.pdf#page=213">Rank 8 · Thm. 26.1 ↗</a><a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He–Liu–Palcoux · Table 1 ↗</a></div>
+              <details class="graph-disclosure">
+                <summary><span>Show graphs</span><span>Hide graphs</span></summary>
+                <div class="graph-panel">
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="h4">
+                    <div class="graph-key"><strong>Subfactor · Index 7 + 3√5 ≈ 13.708204</strong> <span><span class="graph-root">★</span> Root   ○ Simples of H₂   ● Right B-modules</span></div>
+                    <figure>
+                      <figcaption><strong>Principal graph · Induction from H₂</strong> <span>Xᵢ ↦ Xᵢ ⊗ B</span></figcaption>
+                      <a href="./graphs/h4-induction.svg?v=2cb33510cb57" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · Induction from H₂ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/h4-induction.svg?v=2cb33510cb57" alt="From X₀ to X₆ the free modules decompose as a, b, c, b + d, c + d, a + b + c, and 2b + 2c + e + f. X₀ is the root.">
+                      </a>
+                    </figure>
+                    <p>For B = 1 ⊕ X₅, the connected induction graph gives the principal graph on the H₂ side by Q-system reconstruction. The six filled vertices label simple B-modules. H₄ is the dual even part. <a href="https://hexagonmath.org/pdf/2612.01445v2#page=18">He–Liu–Palcoux · Props. 8.1–8.2</a></p>
+                  </div>
+                  <div class="graph-group" data-graph="hecke">
+                    <div class="graph-key"><strong>Fibonacci–Hecke module action</strong> <span>Each coloured arrow i → j represents an undirected edge and a loop at j in that colour.</span></div>
+                    <figure>
+                      <figcaption><strong>Module graph · H₄</strong> <span>4 simple objects</span></figcaption>
+                      <a href="./graphs/h4-module.svg?v=edc00ebbef49" target="_blank" rel="noopener" aria-label="Enlarge Module graph · H₄ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/h4-module.svg?v=edc00ebbef49" alt="Each arrow denotes an undirected edge and a loop at its head. Y1 arrows 0 to 1, 2 to 3. Y2 arrows 0 to 3, 2 to 1. Y3 arrows 0 to 1, 2 to 3.">
+                      </a>
+                    </figure>
+                    <p>This is a module action. The arrows do not represent a subfactor principal graph. <a href="https://hexagonmath.org/pdf/2612.01445v2#page=12">He–Liu–Palcoux · Thm. 6.1</a></p>
+                  </div>
+                </div>
+              </details>
               <details class="more"><summary>Ring properties and related categories</summary>
                 <p>Noncommutative · nonintegral FPdim · nonsimple</p><div class="related">Compare <a href="#Rank8-125">The Fibonacci–Hecke dual H₈</a> · <a href="#Exceptional">The exceptional Fibonacci–Hecke dual H₂</a> · <a href="#HeckeDual">The Fibonacci–Hecke dual H₁₀</a></div>
               </details>
@@ -458,6 +598,22 @@
               <p class="entry-metrics"><span>Rank <b>8</b></span><span>μ <b>19</b></span><span>FPdim <b>540 + 240√5</b></span><span>Paper no. 129</span></p>
               <p class="construction-description">Inducing a rank-two module from a parabolic subcategory of type A₂ gives an eight-simple module over the Hecke category of type A₃. Its dual also has rank eight, with just one invertible simple.</p>
               <div class="construction-links"><a href="./index.html?ring=Rank8-125">Fusion rules</a><a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/rank8.pdf#page=213">Rank 8 · Thm. 26.1 ↗</a><a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He–Liu–Palcoux · Table 1 ↗</a></div>
+              <details class="graph-disclosure">
+                <summary><span>Show graph</span><span>Hide graph</span></summary>
+                <div class="graph-panel">
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="hecke">
+                    <div class="graph-key"><strong>Fibonacci–Hecke module action</strong> <span>Each coloured arrow i → j represents an undirected edge and a loop at j in that colour.</span></div>
+                    <figure>
+                      <figcaption><strong>Module graph · H₈</strong> <span>Up to exchanging Y₁ and Y₃</span></figcaption>
+                      <a href="./graphs/h8-module.svg?v=670048c330f7" target="_blank" rel="noopener" aria-label="Enlarge Module graph · H₈ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/h8-module.svg?v=670048c330f7" alt="Each arrow denotes an undirected edge and a loop at its head. Y1 arrows 0 to 1, 2 to 3, 4 to 5, 6 to 7. Y2 arrows 1 to 3, 4 to 5, 6 to 0, 7 to 2. Y3 arrows 0 to 2, 1 to 3, 4 to 6, 5 to 7.">
+                      </a>
+                    </figure>
+                    <p>This is a module action. The arrows do not represent a subfactor principal graph. <a href="https://hexagonmath.org/pdf/2612.01445v2#page=12">He–Liu–Palcoux · Thm. 6.1</a></p>
+                  </div>
+                </div>
+              </details>
               <details class="more"><summary>Ring properties and related categories</summary>
                 <p>Noncommutative · nonintegral FPdim · nonsimple · perfect</p><p>Supplementary model outside the bounded Atlas census.</p><div class="related">Compare <a href="#R8_3_1154">The Fibonacci–Hecke dual H₄</a> · <a href="#HeckeDual">The Fibonacci–Hecke dual H₁₀</a> · <a href="#Exceptional">The exceptional Fibonacci–Hecke dual H₂</a></div>
               </details>
@@ -1147,20 +1303,23 @@
               <details class="graph-disclosure">
                 <summary><span>Show graphs</span><span>Hide graphs</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span><span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd</span> <span>Select a graph to enlarge</span></div>
-                  <figure>
-                    <figcaption><strong>Γ₁ · Dual principal graph</strong> <span>EH₁ · All even vertices are self-dual</span></figcaption>
-                    <a href="./graphs/eh1.svg?v=271e9e44683d" target="_blank" rel="noopener" aria-label="Enlarge Γ₁ · Dual principal graph (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/eh1.svg?v=271e9e44683d" alt="For open vertices 1, f^(2), f^(4), f^(6), P′, Q′, the adjacent filled vertices are respectively 1 / 1 2 / 2 3 / 3 4 / 4 5 6 / 4. The unlabelled filled vertices are counted from left to right and top to bottom.">
-                    </a>
-                  </figure>
-                  <figure>
-                    <figcaption><strong>Γ₂ · Principal graph</strong> <span>EH₂ · A and B are dual</span></figcaption>
-                    <a href="./graphs/eh2.svg?v=792d88d975ca" target="_blank" rel="noopener" aria-label="Enlarge Γ₂ · Principal graph (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/eh2.svg?v=792d88d975ca" alt="For open vertices 1, f^(2), f^(4), f^(6), P, Q, A, B, the adjacent filled vertices are respectively 1 / 1 2 / 2 3 / 3 4 / 4 5 / 4 6 / 5 / 6. The unlabelled filled vertices are counted from left to right and top to bottom.">
-                    </a>
-                  </figure>
-                  <p>The Extended Haagerup subfactor has index approximately 4.377203.</p>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="eh12">
+                    <div class="graph-key"><strong>Extended Haagerup subfactor · Index ≈ 4.377203</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Γ₁ · Dual principal graph</strong> <span>EH₁ · All even vertices are self-dual</span></figcaption>
+                      <a href="./graphs/eh1.svg?v=271e9e44683d" target="_blank" rel="noopener" aria-label="Enlarge Γ₁ · Dual principal graph (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh1.svg?v=271e9e44683d" alt="For open vertices 1, f^(2), f^(4), f^(6), P′, Q′, the adjacent filled vertices are respectively 1 / 1 2 / 2 3 / 3 4 / 4 5 6 / 4. The unlabelled filled vertices are counted from left to right and top to bottom.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Γ₂ · Principal graph</strong> <span>EH₂ · A and B are dual</span></figcaption>
+                      <a href="./graphs/eh2.svg?v=792d88d975ca" target="_blank" rel="noopener" aria-label="Enlarge Γ₂ · Principal graph (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh2.svg?v=792d88d975ca" alt="For open vertices 1, f^(2), f^(4), f^(6), P, Q, A, B, the adjacent filled vertices are respectively 1 / 1 2 / 2 3 / 3 4 / 4 5 / 4 6 / 5 / 6. The unlabelled filled vertices are counted from left to right and top to bottom.">
+                      </a>
+                    </figure>
+                    <p>The principal even part is EH₂. The dual even part is EH₁. <a href="https://arxiv.org/pdf/1810.06076#page=5">Extended Haagerup · §2</a></p>
+                  </div>
                 </div>
               </details>
               <details class="more"><summary>Ring properties and related categories</summary>
@@ -1178,20 +1337,49 @@
               <details class="graph-disclosure">
                 <summary><span>Show graphs</span><span>Hide graphs</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span><span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd</span> <span>Select a graph to enlarge</span></div>
-                  <figure>
-                    <figcaption><strong>Γ₂ · Principal graph</strong> <span>EH₂ · A and B are dual</span></figcaption>
-                    <a href="./graphs/eh2.svg?v=792d88d975ca" target="_blank" rel="noopener" aria-label="Enlarge Γ₂ · Principal graph (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/eh2.svg?v=792d88d975ca" alt="For open vertices 1, f^(2), f^(4), f^(6), P, Q, A, B, the adjacent filled vertices are respectively 1 / 1 2 / 2 3 / 3 4 / 4 5 / 4 6 / 5 / 6. The unlabelled filled vertices are counted from left to right and top to bottom.">
-                    </a>
-                  </figure>
-                  <figure>
-                    <figcaption><strong>Γ₁ · Dual principal graph</strong> <span>EH₁ · All even vertices are self-dual</span></figcaption>
-                    <a href="./graphs/eh1.svg?v=271e9e44683d" target="_blank" rel="noopener" aria-label="Enlarge Γ₁ · Dual principal graph (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/eh1.svg?v=271e9e44683d" alt="For open vertices 1, f^(2), f^(4), f^(6), P′, Q′, the adjacent filled vertices are respectively 1 / 1 2 / 2 3 / 3 4 / 4 5 6 / 4. The unlabelled filled vertices are counted from left to right and top to bottom.">
-                    </a>
-                  </figure>
-                  <p>The Extended Haagerup subfactor has index approximately 4.377203.</p>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="eh12">
+                    <div class="graph-key"><strong>Extended Haagerup subfactor · Index ≈ 4.377203</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Γ₂ · Principal graph</strong> <span>EH₂ · A and B are dual</span></figcaption>
+                      <a href="./graphs/eh2.svg?v=792d88d975ca" target="_blank" rel="noopener" aria-label="Enlarge Γ₂ · Principal graph (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh2.svg?v=792d88d975ca" alt="For open vertices 1, f^(2), f^(4), f^(6), P, Q, A, B, the adjacent filled vertices are respectively 1 / 1 2 / 2 3 / 3 4 / 4 5 / 4 6 / 5 / 6. The unlabelled filled vertices are counted from left to right and top to bottom.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Γ₁ · Dual principal graph</strong> <span>EH₁ · All even vertices are self-dual</span></figcaption>
+                      <a href="./graphs/eh1.svg?v=271e9e44683d" target="_blank" rel="noopener" aria-label="Enlarge Γ₁ · Dual principal graph (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh1.svg?v=271e9e44683d" alt="For open vertices 1, f^(2), f^(4), f^(6), P′, Q′, the adjacent filled vertices are respectively 1 / 1 2 / 2 3 / 3 4 / 4 5 6 / 4. The unlabelled filled vertices are counted from left to right and top to bottom.">
+                      </a>
+                    </figure>
+                    <p>The principal even part is EH₂. The dual even part is EH₁. <a href="https://arxiv.org/pdf/1810.06076#page=5">Extended Haagerup · §2</a></p>
+                  </div>
+                  <div class="graph-group" data-graph="eh22">
+                    <div class="graph-key"><strong>Subfactor · Index ≈ 13.330483</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Common principal and dual principal graph · EH₂</strong> <span>1 ⊕ P</span></figcaption>
+                      <a href="./graphs/eh22.svg?v=4f1e4199529c" target="_blank" rel="noopener" aria-label="Enlarge Common principal and dual principal graph · EH₂ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh22.svg?v=4f1e4199529c" alt="Approximate index 13.330483. Root at 1. In this common drawing even duality exchanges A with B and odd duality exchanges P with Q. For open vertices 1, A, B, f⁽²⁾, f⁽⁴⁾, P, Q, f⁽⁶⁾, the adjacent filled vertices are respectively A / f⁽⁶⁾ / 1 Q / Q / P f⁽⁶⁾ / A f⁽²⁾ P Q f⁽⁶⁾ / f⁽⁴⁾ P Q f⁽⁶⁾ / B f⁽⁴⁾ P Q f⁽⁶⁾.">
+                      </a>
+                    </figure>
+                    <p>Both even parts are EH₂. In this identification, even duality exchanges A and B, and odd duality exchanges P and Q. <a href="https://arxiv.org/pdf/1810.06076#page=6">Extended Haagerup · (2.1)</a></p>
+                  </div>
+                  <div class="graph-group" data-graph="eh23">
+                    <div class="graph-key"><strong>Subfactor · Index ≈ 14.330483</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Principal graph · EH₂</strong> <span>1 ⊕ f⁽⁶⁾</span></figcaption>
+                      <a href="./graphs/eh23.svg?v=809c7c297fe4" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · EH₂ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh23.svg?v=809c7c297fe4" alt="Approximate index 14.330483. Root at 1. Even duality exchanges A and B. For open vertices 1, A, B, f⁽²⁾, f⁽⁴⁾, P, Q, f⁽⁶⁾, the adjacent filled vertices are respectively 1 / 5 / 5 / 4 / 4 5 / 2 3 4 5 / 2 3 4 5 / 1 2 3 4 5. Matching numbers in the principal and dual graphs are dual odd objects.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Dual principal graph · EH₃</strong> <span>1 ⊕ V</span></figcaption>
+                      <a href="./graphs/eh32.svg?v=4f1f7e657078" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · EH₃ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh32.svg?v=4f1f7e657078" alt="Approximate index 14.330483. Root at 1. Even duality exchanges X and X̄. The two edges from W to 5 are parallel. For open vertices 1, X, X̄, Y₂, Y₁, U, V, W, the adjacent filled vertices are respectively 1 / 2 / 3 / 2 4 / 3 4 / 4 5 / 1 2 3 4 5 / 2 3 4 5 5. Matching numbers in the principal and dual graphs are dual odd objects.">
+                      </a>
+                    </figure>
+                    <p>The Q-system on 1 ⊕ f⁽⁶⁾ in EH₂ gives EH₃ as the dual even part. Odd labels match across the pair. The double edge at W has multiplicity two. <a href="https://arxiv.org/pdf/1810.06076#page=8">Extended Haagerup · (2.3)</a></p>
+                  </div>
                 </div>
               </details>
               <details class="more"><summary>Ring properties and related categories</summary>
@@ -1209,20 +1397,65 @@
               <details class="graph-disclosure">
                 <summary><span>Show graphs</span><span>Hide graphs</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span>○ EH₂ₖ &nbsp; ● EH₁ₖ</span> <span>Select a graph to enlarge</span></div>
-                  <figure>
-                    <figcaption><strong>Γ₃ · Module graph</strong> <span>Dual category EH₃</span></figcaption>
-                    <a href="./graphs/eh3.svg?v=840bf408db18" target="_blank" rel="noopener" aria-label="Enlarge Γ₃ · Module graph (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/eh3.svg?v=840bf408db18" alt="For open vertices 1, 2, 3, 4, 5, the adjacent filled vertices are respectively 4 / 2 6 / 1 6 / 3 4 5 / 5 6.">
-                    </a>
-                  </figure>
-                  <figure>
-                    <figcaption><strong>Γ₄ · Module graph</strong> <span>Dual category EH₄</span></figcaption>
-                    <a href="./graphs/eh4.svg?v=b0912b806d14" target="_blank" rel="noopener" aria-label="Enlarge Γ₄ · Module graph (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/eh4.svg?v=b0912b806d14" alt="For open vertices 1, 2, 3, 4, 5, the adjacent filled vertices are respectively 4 / 4 / 4 5 / 1 2 6 / 3 5 6.">
-                    </a>
-                  </figure>
-                  <p>The two graph planar algebra embeddings give module categories with duals EH₃ and EH₄.</p>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="ehmods">
+                    <div class="graph-key"><strong>Graph planar algebra embeddings</strong> <span>○ EH₂ₖ   ● EH₁ₖ</span></div>
+                    <figure>
+                      <figcaption><strong>Γ₃ · Module graph</strong> <span>Dual category EH₃</span></figcaption>
+                      <a href="./graphs/eh3.svg?v=840bf408db18" target="_blank" rel="noopener" aria-label="Enlarge Γ₃ · Module graph (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh3.svg?v=840bf408db18" alt="For open vertices 1, 2, 3, 4, 5, the adjacent filled vertices are respectively 4 / 2 6 / 1 6 / 3 4 5 / 5 6.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Γ₄ · Module graph</strong> <span>Dual category EH₄</span></figcaption>
+                      <a href="./graphs/eh4.svg?v=b0912b806d14" target="_blank" rel="noopener" aria-label="Enlarge Γ₄ · Module graph (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh4.svg?v=b0912b806d14" alt="For open vertices 1, 2, 3, 4, 5, the adjacent filled vertices are respectively 4 / 4 / 4 5 / 1 2 6 / 3 5 6.">
+                      </a>
+                    </figure>
+                    <p>These module graphs yield EH₃ and EH₄ as dual categories. The corresponding subfactor principal graphs appear separately below. <a href="https://arxiv.org/pdf/1810.06076#page=45">Extended Haagerup · §4</a></p>
+                  </div>
+                  <div class="graph-group" data-graph="eh33">
+                    <div class="graph-key"><strong>Subfactor · Index ≈ 7.028296</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Common principal and dual principal graph · EH₃</strong> <span>1 ⊕ Y₂</span></figcaption>
+                      <a href="./graphs/eh33.svg?v=af2baec50655" target="_blank" rel="noopener" aria-label="Enlarge Common principal and dual principal graph · EH₃ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh33.svg?v=af2baec50655" alt="Approximate index 7.028296. Root at 1. In this common drawing even duality exchanges X with X̄ and odd duality exchanges Y₁ with Y₂. For open vertices 1, X, X̄, Y₂, Y₁, U, V, W, the adjacent filled vertices are respectively X / U / 1 Y₁ / X V / W / X̄ W / Y₁ V W / Y₂ U V W.">
+                      </a>
+                    </figure>
+                    <p>Both even parts are EH₃. In this identification, even duality exchanges X and X̄, and odd duality exchanges Y₁ and Y₂. <a href="https://arxiv.org/pdf/1810.06076#page=7">Extended Haagerup · (2.2)</a></p>
+                  </div>
+                  <div class="graph-group" data-graph="eh34">
+                    <div class="graph-key"><strong>Subfactor · Index ≈ 8.028296</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Principal graph · EH₃</strong> <span>1 ⊕ U</span></figcaption>
+                      <a href="./graphs/eh34.svg?v=fa031afadace" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · EH₃ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh34.svg?v=fa031afadace" alt="Approximate index 8.028296. Root at 1. Even duality exchanges X and X̄. For open vertices 1, X, X̄, Y₂, Y₁, U, V, W, the adjacent filled vertices are respectively 1 / 3 / 3 / 2 / 2 / 1 2 / 2 4 5 / 2 3 4 5. Matching numbers in the principal and dual graphs are dual odd objects.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Dual principal graph · EH₄</strong> <span>1 ⊕ G</span></figcaption>
+                      <a href="./graphs/eh43.svg?v=2c76cb5aa28c" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · EH₄ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh43.svg?v=2c76cb5aa28c" alt="Approximate index 8.028296. Root at 1. Even duality exchanges Z and Z̄. For open vertices 1, Z, Z̄, H, G, K₂, K₁, L, the adjacent filled vertices are respectively 1 / 3 5 / 3 4 / 2 3 / 1 2 / 2 5 / 2 4 / 2 4 5. Matching numbers in the principal and dual graphs are dual odd objects.">
+                      </a>
+                    </figure>
+                    <p>The Q-system on 1 ⊕ U in EH₃ gives EH₄ as the dual even part. Matching odd labels denote dual objects. <a href="https://arxiv.org/pdf/1810.06076#page=9">Extended Haagerup · (2.4)</a></p>
+                  </div>
+                  <div class="graph-group" data-graph="eh23">
+                    <div class="graph-key"><strong>Subfactor · Index ≈ 14.330483</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Dual principal graph · EH₃</strong> <span>1 ⊕ V</span></figcaption>
+                      <a href="./graphs/eh32.svg?v=4f1f7e657078" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · EH₃ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh32.svg?v=4f1f7e657078" alt="Approximate index 14.330483. Root at 1. Even duality exchanges X and X̄. The two edges from W to 5 are parallel. For open vertices 1, X, X̄, Y₂, Y₁, U, V, W, the adjacent filled vertices are respectively 1 / 2 / 3 / 2 4 / 3 4 / 4 5 / 1 2 3 4 5 / 2 3 4 5 5. Matching numbers in the principal and dual graphs are dual odd objects.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Principal graph · EH₂</strong> <span>1 ⊕ f⁽⁶⁾</span></figcaption>
+                      <a href="./graphs/eh23.svg?v=809c7c297fe4" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · EH₂ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh23.svg?v=809c7c297fe4" alt="Approximate index 14.330483. Root at 1. Even duality exchanges A and B. For open vertices 1, A, B, f⁽²⁾, f⁽⁴⁾, P, Q, f⁽⁶⁾, the adjacent filled vertices are respectively 1 / 5 / 5 / 4 / 4 5 / 2 3 4 5 / 2 3 4 5 / 1 2 3 4 5. Matching numbers in the principal and dual graphs are dual odd objects.">
+                      </a>
+                    </figure>
+                    <p>The Q-system on 1 ⊕ f⁽⁶⁾ in EH₂ gives EH₃ as the dual even part. Odd labels match across the pair. The double edge at W has multiplicity two. <a href="https://arxiv.org/pdf/1810.06076#page=8">Extended Haagerup · (2.3)</a></p>
+                  </div>
                 </div>
               </details>
               <details class="more"><summary>Ring properties and related categories</summary>
@@ -1240,20 +1473,39 @@
               <details class="graph-disclosure">
                 <summary><span>Show graphs</span><span>Hide graphs</span></summary>
                 <div class="graph-panel">
-                  <div class="graph-key"><span>○ EH₂ₖ &nbsp; ● EH₁ₖ</span> <span>Select a graph to enlarge</span></div>
-                  <figure>
-                    <figcaption><strong>Γ₄ · Module graph</strong> <span>Dual category EH₄</span></figcaption>
-                    <a href="./graphs/eh4.svg?v=b0912b806d14" target="_blank" rel="noopener" aria-label="Enlarge Γ₄ · Module graph (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/eh4.svg?v=b0912b806d14" alt="For open vertices 1, 2, 3, 4, 5, the adjacent filled vertices are respectively 4 / 4 / 4 5 / 1 2 6 / 3 5 6.">
-                    </a>
-                  </figure>
-                  <figure>
-                    <figcaption><strong>Γ₃ · Module graph</strong> <span>Dual category EH₃</span></figcaption>
-                    <a href="./graphs/eh3.svg?v=840bf408db18" target="_blank" rel="noopener" aria-label="Enlarge Γ₃ · Module graph (opens in a new tab)">
-                      <img loading="lazy" src="./graphs/eh3.svg?v=840bf408db18" alt="For open vertices 1, 2, 3, 4, 5, the adjacent filled vertices are respectively 4 / 2 6 / 1 6 / 3 4 5 / 5 6.">
-                    </a>
-                  </figure>
-                  <p>The two graph planar algebra embeddings give module categories with duals EH₃ and EH₄.</p>
+                  <div class="graph-help">Select a graph to enlarge it. Crossings are not vertices.</div>
+                  <div class="graph-group" data-graph="ehmods">
+                    <div class="graph-key"><strong>Graph planar algebra embeddings</strong> <span>○ EH₂ₖ   ● EH₁ₖ</span></div>
+                    <figure>
+                      <figcaption><strong>Γ₄ · Module graph</strong> <span>Dual category EH₄</span></figcaption>
+                      <a href="./graphs/eh4.svg?v=b0912b806d14" target="_blank" rel="noopener" aria-label="Enlarge Γ₄ · Module graph (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh4.svg?v=b0912b806d14" alt="For open vertices 1, 2, 3, 4, 5, the adjacent filled vertices are respectively 4 / 4 / 4 5 / 1 2 6 / 3 5 6.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Γ₃ · Module graph</strong> <span>Dual category EH₃</span></figcaption>
+                      <a href="./graphs/eh3.svg?v=840bf408db18" target="_blank" rel="noopener" aria-label="Enlarge Γ₃ · Module graph (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh3.svg?v=840bf408db18" alt="For open vertices 1, 2, 3, 4, 5, the adjacent filled vertices are respectively 4 / 2 6 / 1 6 / 3 4 5 / 5 6.">
+                      </a>
+                    </figure>
+                    <p>These module graphs yield EH₃ and EH₄ as dual categories. The corresponding subfactor principal graphs appear separately below. <a href="https://arxiv.org/pdf/1810.06076#page=45">Extended Haagerup · §4</a></p>
+                  </div>
+                  <div class="graph-group" data-graph="eh34">
+                    <div class="graph-key"><strong>Subfactor · Index ≈ 8.028296</strong> <span><span class="graph-root">★</span> Root   ○ Even   ● Odd</span></div>
+                    <figure>
+                      <figcaption><strong>Dual principal graph · EH₄</strong> <span>1 ⊕ G</span></figcaption>
+                      <a href="./graphs/eh43.svg?v=2c76cb5aa28c" target="_blank" rel="noopener" aria-label="Enlarge Dual principal graph · EH₄ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh43.svg?v=2c76cb5aa28c" alt="Approximate index 8.028296. Root at 1. Even duality exchanges Z and Z̄. For open vertices 1, Z, Z̄, H, G, K₂, K₁, L, the adjacent filled vertices are respectively 1 / 3 5 / 3 4 / 2 3 / 1 2 / 2 5 / 2 4 / 2 4 5. Matching numbers in the principal and dual graphs are dual odd objects.">
+                      </a>
+                    </figure>
+                    <figure>
+                      <figcaption><strong>Principal graph · EH₃</strong> <span>1 ⊕ U</span></figcaption>
+                      <a href="./graphs/eh34.svg?v=fa031afadace" target="_blank" rel="noopener" aria-label="Enlarge Principal graph · EH₃ (opens in a new tab)">
+                        <img loading="lazy" src="./graphs/eh34.svg?v=fa031afadace" alt="Approximate index 8.028296. Root at 1. Even duality exchanges X and X̄. For open vertices 1, X, X̄, Y₂, Y₁, U, V, W, the adjacent filled vertices are respectively 1 / 3 / 3 / 2 / 2 / 1 2 / 2 4 5 / 2 3 4 5. Matching numbers in the principal and dual graphs are dual odd objects.">
+                      </a>
+                    </figure>
+                    <p>The Q-system on 1 ⊕ U in EH₃ gives EH₄ as the dual even part. Matching odd labels denote dual objects. <a href="https://arxiv.org/pdf/1810.06076#page=9">Extended Haagerup · (2.4)</a></p>
+                  </div>
                 </div>
               </details>
               <details class="more"><summary>Ring properties and related categories</summary>
