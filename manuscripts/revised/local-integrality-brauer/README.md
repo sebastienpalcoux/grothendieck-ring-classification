@@ -1,6 +1,34 @@
 # Local integrality and Brauer theory for modular categories
 
-This supplement accompanies the paper extracted from [hexagon:2612.04377](https://hexagonmath.org/2612.04377) and developed by GPT-6.3 Astra, as suggested by Dmitri Nikshych. The local integrality theorem and block graph criterion appear in [Theorem 2.1](https://hexagonmath.org/pdf/2612.04377v2#page=21) and [Corollary 2.2](https://hexagonmath.org/pdf/2612.04377v2#page=22) of the cited version.
+[Read the paper · 50 pages](Local_Integrality_and_Brauer_Theory.pdf) · [LaTeX source](Local_Integrality_and_Brauer_Theory.tex) · [Computational supplement](#computational-supplement)
+
+Extracted from [hexagon:2612.04377](https://hexagonmath.org/2612.04377) and developed by GPT-6.3 Astra, as suggested by Dmitri Nikshych. The local integrality theorem and block graph criterion appear in [Theorem 2.1](https://hexagonmath.org/pdf/2612.04377v2#page=21) and [Corollary 2.2](https://hexagonmath.org/pdf/2612.04377v2#page=22) of the cited version.
+
+The PDF and the self-contained LaTeX file are two forms of the same manuscript. The source includes the bibliography and the vector figure. No external data files are needed to build the paper.
+
+## Reading guide
+
+- Part I (Sections 2–8) proves local integrality, constructs the completed block orders and studies defect, height, Frobenius and factorization.
+- Part II (Sections 9–13) uses a Tannakian subcategory to define relative defect groups and construct the normalizer correspondence.
+- Part III (Sections 14–21) compares the categorical blocks with ordinary blocks, treats twisted group doubles and studies the refined height-zero counting conjecture.
+
+## Building the manuscript
+
+Run the following from the directory containing this file with a current TeX Live installation, including the AMS packages, Palatino and TikZ.
+
+~~~sh
+(
+  set -eu
+  mkdir -p build
+  for pass in 1 2 3
+  do
+    pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error \
+      -output-directory=build Local_Integrality_and_Brauer_Theory.tex
+  done
+)
+~~~
+
+The rebuilt PDF is in the build directory.
 
 ## Computational supplement
 
