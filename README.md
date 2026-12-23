@@ -28,6 +28,12 @@ The rank-six classification contains all four new constructions, including the q
 
 [Table 1](manuscripts/revised/verification/rank8/models.tex) lists **98 commutative and 35 noncommutative rings**. Exactly 115 rings have a proper nontrivial fusion subcategory, 104 have a nonidentity invertible object and 54 admit a nontrivial faithful grading. The largest fusion coefficient is 42, attained only by the near-group ring C₇ + 42.
 
+> **[New rank-eight fusion categories from new supertransitive subfactors](manuscripts/revised/rank8-subfactors/Four_subfactors.pdf)** · 20 pages
+>
+> Four finite-depth subfactors yield five rank-eight fusion categories with distinct fusion rules. Two of the subfactors are exactly 5-supertransitive. The paper displays all four principal graph pairs and gives the five fusion tables.
+>
+> [Graph drawings](manuscripts/revised/rank8-subfactors/figures/) · [Verification code and data](manuscripts/revised/rank8-subfactors/verification/README.md) · [Complete ZIP](manuscripts/revised/rank8-subfactors/Four_subfactors.zip) · [Source manuscript](https://hexagonmath.org/2612.04377)
+
 No. 98 has dimension 100 + 40√5 and maximum multiplicity four. [Theorem 59.17](manuscripts/revised/rank8.pdf#page=417) identifies its ring in the unitary even part of [Liu’s fixed point planar algebra at N = 4](https://arxiv.org/pdf/1507.06030v3#page=50). A second construction starts with the [rank-ten rules of Xu](https://arxiv.org/pdf/1608.04119#page=9).
 
 No. 128 is a noncommutative ring of maximum multiplicity 17. [Theorem 209.4](manuscripts/revised/rank8.pdf#page=1015) realizes it by bimodules over 1 + U₇. It shares its [rank-26 center](manuscripts/revised/rank8.pdf#page=1019) with Nos. 123 and 127. The [algebra calculation](manuscripts/revised/verification/rank8/checks/q17.gp) and the [three induction tables](manuscripts/revised/verification/rank8/rank26.json) give the details. The [induction calculation](manuscripts/revised/rank8.pdf#page=595) explains why the matrix label must be counted twice.
