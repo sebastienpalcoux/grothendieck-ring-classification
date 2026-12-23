@@ -62,13 +62,14 @@ def link(url, text):
     return f'<a href="{esc(url)}">{esc(text)}</a>'
 
 
-# Right tensor actions in rank 8, §§184, 208–209 and 217. Put the current
+# Right tensor actions in rank 8, §§184, 208–209, 217 and 219. Put the current
 # category first when two entries share the same pair of graphs.
-GRAPH_PAIRS = {
+ENTRY_GRAPHS = {
     "Rank8-124": ("q16r-principal", "q16r-dual"),
     "Rank8-127": ("b27-principal", "b27-dual"),
     "Rank8-R15": ("r15-k", "r15-h"),
     "Rank8-100": ("s1", "s5"),
+    "Rank8-119": ("s4",),
     "Rank8-120": ("s5", "s1"),
     "R6_7_2274": ("eh1", "eh2"),
     "Rank8-98": ("eh2", "eh1"),
@@ -82,6 +83,7 @@ GRAPH_CAPTIONS = {
     "b27-principal": ("Principal graph · ℬ₂₇", "e joins 1 and 6, f joins 1 and 5"),
     "b27-dual": ("Dual principal graph · ℬ₂₇", "e joins 1 and 5, f joins 1 and 6"),
     "s1": ("Principal graph · 𝒮₁", "Even duality (6 7)"),
+    "s4": ("Signed cup · 𝒮₄", "Even duality (2 3)(4 5)"),
     "s5": ("Dual principal graph · 𝒮₅", "Even duality (2 3)(4 5)"),
     "r15-k": ("Construction graph K", "Incidence matrix B"),
     "r15-h": ("Construction graph H", "Exchange Y with gY and Z with gZ"),
@@ -93,11 +95,12 @@ GRAPH_CAPTIONS = {
 
 
 def graph_disclosure(key):
-    if key not in GRAPH_PAIRS:
+    if key not in ENTRY_GRAPHS:
         return ""
-    pair = GRAPH_PAIRS[key]
+    graphs = ENTRY_GRAPHS[key]
+    noun = "graph" if len(graphs) == 1 else "graphs"
     figures = []
-    for name in pair:
+    for name in graphs:
         heading, detail = GRAPH_CAPTIONS[name]
         path = f"graphs/{name}.svg"
         url = asset(path)
@@ -110,21 +113,22 @@ def graph_disclosure(key):
                     </a>
                   </figure>''')
     legend = '<span class="graph-root">★</span> Root &nbsp; ○ Even &nbsp; ● Odd'
-    if pair[0] in ("eh3", "eh4"):
+    if graphs[0] in ("eh3", "eh4"):
         legend = "○ EH₂ₖ &nbsp; ● EH₁ₖ"
     notes = {
         "q16r-principal": "Index 4 + √13. Matching odd labels denote dual objects. Crossings are not vertices.",
         "b27-principal": "Index 8 cos²(π/7). Even duality exchanges 5 and 6 on each side. Odd labels match across the pair.",
         "r15-k": "These graphs come from the candidate algebra 1 ⊕ X. Section 326 leaves the existence of this algebra open.",
         "s1": "Index 4 + √2. Matching odd labels denote dual objects.",
+        "s4": "Index 11 + 6√2 ≈ 19.485281. Both sectors use the same incidence matrix N₁. The two copies of vertex 7 are joined by a double edge.",
         "eh2": "The Extended Haagerup subfactor has index approximately 4.377203.",
         "eh3": "The two graph planar algebra embeddings give module categories with duals EH₃ and EH₄.",
     }
-    note = next(notes[name] for name in pair if name in notes)
+    note = next(notes[name] for name in graphs if name in notes)
     body = "\n".join(figures)
     return f'''
               <details class="graph-disclosure">
-                <summary><span>Show graphs</span><span>Hide graphs</span></summary>
+                <summary><span>Show {noun}</span><span>Hide {noun}</span></summary>
                 <div class="graph-panel">
                   <div class="graph-key"><span>{legend}</span> <span>Select a graph to enlarge</span></div>
 {body}
