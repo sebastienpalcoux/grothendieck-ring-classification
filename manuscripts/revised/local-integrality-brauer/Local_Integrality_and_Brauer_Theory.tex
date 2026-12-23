@@ -130,13 +130,13 @@
 \newcommand{\ev}{\operatorname{ev}}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\supprepo}{sebastienpalcoux/grothendieck-ring-classification}
-\newcommand{\supprev}{031a6cf209252189ca80d28523734c46d8691261}
+\newcommand{\supprev}{83b07a981aa2d6682e9bfbfacab09120b2f53127}
 \newcommand{\suppdir}{manuscripts/revised/local-integrality-brauer}
 \newcommand{\suppbase}{https://github.com/\supprepo/blob/\supprev/\suppdir}
 \newcommand{\suppguide}[1]{\href{\suppbase/README.md\#computational-supplement}{#1}}
 \newcommand{\suppfile}[2]{\href{\suppbase/computations/#1}{#2}}
 \newcommand{\suppdata}[2]{\href{https://raw.githubusercontent.com/\supprepo/\supprev/\suppdir/computations/#1}{#2}}
-\newcommand{\Rpdf}[2]{\href{https://hexagonmath.org/pdf/2612.04377v2\#page=#1}{#2}}
+\newcommand{\Rpdf}[2]{\href{https://hexagonmath.org/pdf/2612.04377v3\#page=#1}{#2}}
 \newcommand{\Bpdf}[2]{\href{https://arxiv.org/pdf/1405.5903\#page=#1}{#2}}
 \newcommand{\mref}[1]{\hyperref[#1]{\S\ref*{#1}}}
 \newcommand{\hgrp}[1]{{}^{#1}\!}
@@ -150,11 +150,11 @@
   {\LARGE\bfseries\color{ink}Local integrality and Brauer theory\\[3pt]
     for modular categories\par}
   \vspace{7pt}
-  {\small Extracted from \href{https://hexagonmath.org/2612.04377}{hexagon:2612.04377}
+  {\small Extracted from \href{https://hexagonmath.org/2612.04377v3}{hexagon:2612.04377v3}
     and developed by GPT-6.3 Astra,\\
     as suggested by Dmitri Nikshych\par}
   \vspace{4pt}
-  {\small 21 December 2026\par}
+  {\small 23 December 2026\par}
 \end{center}
 \smallskip
 \begingroup
@@ -222,9 +222,9 @@ The blocks are precisely the connected components of the graph on
 simple labels with an edge $ij$ whenever $(s_p)_{ij}\ne0$.
 \end{thma}
 
-This is the local integrality theorem and graph criterion of
-\cite[\Rpdf{21}{Theorem~2.1} and \Rpdf{22}{Corollary~2.2}]{R8},
-originally used in the study of fusion categories of rank eight.
+Palcoux and Wang established the local integrality theorem and the
+block graph criterion in their study of fusion categories of rank eight
+\cite[\Rpdf{27}{Theorem~2.1} and \Rpdf{28}{Corollary~2.2}]{PW}.
 Section~\ref{sec:local} gives a proof from the indicator and
 congruence theorems. The key steps are a reduction identity for rotations
 and the observation that an orthogonal projection whose entries are
@@ -537,7 +537,7 @@ $X^q$. This proves \eqref{eq:rot}.
 
 \subsection{Removing the complementary factor}
 
-\begin{thm}[Local integrality, {\cite[Theorem~2.1]{R8}}]
+\begin{thm}[Local integrality, see {\cite[\Rpdf{27}{Theorem~2.1}]{PW}}]
 \label{thm:integral}
 If $N_p\mid b$, the matrix $ST^bS^{-1}$ is integral at $p$.
 Every element of the prime-to-$p$ factor acts by an
@@ -583,7 +583,7 @@ Conversely, constancy gives the first assertion by
 \eqref{eq:test}.
 \end{proof}
 
-\begin{cor}[Block graph, {\cite[Corollary~2.2]{R8}}]
+\begin{cor}[Block graph, see {\cite[\Rpdf{28}{Corollary~2.2}]{PW}}]
 \label{cor:graph}
 The geometric $p$-blocks are precisely the connected
 components of the support graph of $s_p$ on $I$.
@@ -4964,10 +4964,10 @@ S.~Palcoux, Grothendieck rings of complex fusion categories:
 rank 7, \href{https://hexagonmath.org/2612.01766v1}{Hexagon
 2612.01766v1} (2026).
 
-\bibitem[P8]{R8}
-S.~Palcoux, Grothendieck rings of complex fusion categories:
-rank 8, \href{https://hexagonmath.org/2612.04377v2}{Hexagon
-2612.04377v2} (2026).
+\bibitem[PW]{PW}
+S.~Palcoux and K.~Wang, Grothendieck rings of complex fusion categories:
+rank 8, \href{https://hexagonmath.org/2612.04377v3}{Hexagon
+2612.04377v3} (2026).
 
 \bibitem[Ruh]{Ruh}
 L.~Ruhstorfer, The Alperin--McKay and Brauer's height zero
