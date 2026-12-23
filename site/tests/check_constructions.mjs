@@ -222,6 +222,11 @@ const html = fs.readFileSync(path.join(site, 'dist/constructions.html'), 'utf8')
 const entries = [...html.matchAll(/<article class="construction-entry" id="([^"]+)"[\s\S]*?<\/article>/g)];
 const shortlist = JSON.parse(fs.readFileSync(path.join(site, 'dist/data/constructions.json'), 'utf8'));
 assert.match(html, /<title>New fusion categories<\/title>/);
+for (const page of ['index', 'case', 'records', 'review', 'theory', 'unresolved', 'constructions']) {
+  const content = fs.readFileSync(path.join(site, 'dist', page + '.html'), 'utf8');
+  const navs = content.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/g) || [];
+  assert(navs.some(nav => /<a href="\.\/constructions\.html"[^>]*>New fusion categories<\/a>/.test(nav)), page);
+}
 assert.match(html, /aria-label="Jump to a section"/);
 assert.match(html, /<label for="construction-level">Section<\/label>/);
 assert.match(html, /<option value="">All sections<\/option>/);
