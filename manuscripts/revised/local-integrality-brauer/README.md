@@ -2,7 +2,9 @@
 
 [Read the paper · 50 pages](Local_Integrality_and_Brauer_Theory.pdf) · [LaTeX source](Local_Integrality_and_Brauer_Theory.tex) · [Computational supplement](#computational-supplement)
 
-Extracted from [hexagon:2612.04377](https://hexagonmath.org/2612.04377) and developed by GPT-6.3 Astra, as suggested by Dmitri Nikshych. The local integrality theorem and block graph criterion appear in [Theorem 2.1](https://hexagonmath.org/pdf/2612.04377v2#page=21) and [Corollary 2.2](https://hexagonmath.org/pdf/2612.04377v2#page=22) of the cited version.
+Extracted from [hexagon:2612.04377v3](https://hexagonmath.org/2612.04377v3) and developed by GPT-6.3 Astra, as suggested by Dmitri Nikshych.
+
+In their rank-eight paper [PW], Sébastien Palcoux and Kai Wang prove local integrality in [Theorem 2.1, p. 27](https://hexagonmath.org/pdf/2612.04377v3#page=27) and identify the blocks as connected components in [Corollary 2.2, p. 28](https://hexagonmath.org/pdf/2612.04377v3#page=28).
 
 The PDF and the self-contained LaTeX file are two forms of the same manuscript. The source includes the bibliography and the vector figure. No external data files are needed to build the paper.
 
