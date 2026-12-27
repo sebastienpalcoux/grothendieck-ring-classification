@@ -4,7 +4,11 @@ The [revised series](../manuscripts/revised/README.md#data-and-verification) cov
 
 ## Independent papers
 
-For [Local integrality](../manuscripts/revised/local-integrality-brauer/README.md) the programs and exact output are under [computations](../manuscripts/revised/local-integrality-brauer/computations/). For the [four subfactors](../manuscripts/revised/rank8-subfactors/README.md) the [verification guide](../manuscripts/revised/rank8-subfactors/verification/README.md) gives the four graph calculations and the independent checks of all five multiplication tables.
+For [Local integrality](../manuscripts/revised/local-integrality-brauer/README.md) the programs and exact output are under [computations](../manuscripts/revised/local-integrality-brauer/computations/).
+
+For the [seven subfactors](../manuscripts/revised/rank8-subfactors/README.md), follow the [verification guide](../manuscripts/revised/rank8-subfactors/verification/README.md). The four path calculations and three Q-systems give fourteen graphs and eight rank-eight multiplication tables. Figures 3 and 7, for instance, exhibit the three Morita-equivalent models with rings 𝒮₁, 𝒮₅ and 𝒮₃.
+
+The [identification checks](../manuscripts/revised/verification/rank8/evenparts/README.md) compare these tables with the rank-eight proof. They include the two orders of multiplication for No. 129, the three inductions and the common center. Follow the directory layout in that guide to run the checks across both papers.
 
 ## Rank eight
 
@@ -18,9 +22,9 @@ The full replay runs offline. It requires Python 3.10 or later with assertions e
 
 For a shorter check of the 134 realized rings, run `python3 -B checks/inventory.py`. The four former candidates have individual programs for [No. 94](../manuscripts/revised/verification/rank8/checks/a1.py), [No. 127](../manuscripts/revised/verification/rank8/checks/a2.py), [No. 131](../manuscripts/revised/verification/rank8/checks/a3.py) and [No. 134](../manuscripts/revised/verification/rank8/checks/a4.py). The manuscript explains the structural arguments and how each finite calculation enters its proof.
 
-For [No. 103](../manuscripts/revised/rank8.pdf#page=286) run `python3 -B checks/replay.py he40`. This uses the [driver](../manuscripts/revised/verification/rank8/checks/he40.py), [coefficient data](../manuscripts/revised/verification/rank8/checks/he40.json) and [C++ implementation](../manuscripts/revised/verification/rank8/checks/he40.cc).
+For [No. 103](../manuscripts/revised/rank8.pdf#page=292) run `python3 -B checks/replay.py he40`. This uses the [driver](../manuscripts/revised/verification/rank8/checks/he40.py), [coefficient data](../manuscripts/revised/verification/rank8/checks/he40.json) and [C++ implementation](../manuscripts/revised/verification/rank8/checks/he40.cc).
 
-Use the [index of individual checks](../manuscripts/revised/verification/rank8/checks/index.md) to find the corresponding lines of the transcript. For example, `python3 -B checks/replay.py inventory pueight` runs just those two checks and compares their outputs. The [paper](../manuscripts/revised/rank8.pdf#page=2159) describes the mathematical inputs and their role in the proof.
+Use the [index of individual checks](../manuscripts/revised/verification/rank8/checks/index.md) to find the corresponding lines of the transcript. For example, `python3 -B checks/replay.py inventory pueight` runs just those two checks and compares their outputs. The [paper](../manuscripts/revised/rank8.pdf#page=2156) describes the mathematical inputs and their role in the proof.
 
 ### Independent comparison with the Atlas
 

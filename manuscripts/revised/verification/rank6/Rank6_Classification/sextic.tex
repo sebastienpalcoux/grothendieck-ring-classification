@@ -52,6 +52,17 @@ $X=\widehat x$, $Q'=\widehat q$, $Y=\widehat y$. Define
 \]
 For $u\ge0$ it is $u+v$ if $u\ge2(w-v)$, and otherwise
 $w+u^2/(4(w-v))$.
+
+\begin{lilemma}[Dyadic projection, {\cite[Corollary~6.21]{LI}}]\label{li:dyadic}
+In the sphericalization of Section~\ref{sec:rotation},
+even $d$ gives $\sqrt d\,(|Q'|+|Y|)+dP_R\le2$.
+For odd $d$ some $h\in[dP_R,1]$ satisfies, for all $B,C\in\C$,
+\[
+ \sqrt d\,|BQ'+CY|
+ \le h|B+\eta(2)C|+(1-h)\max\{|B-\eta(2)C|,|C|\}.
+\]
+\end{lilemma}
+
 \begin{lemma}\label{lem:sixjoint}
 For arbitrary complex $A,B,C$ we have
 $\sqrt d\,|AX+BQ'+CY|\le J_\eta(A,B,C)$, where
@@ -65,18 +76,10 @@ $\sqrt d\,|AX+BQ'+CY|\le J_\eta(A,B,C)$, where
 \]
 \end{lemma}
 \begin{proof}
-Apply \cite[Corollary~6.21]{LI} with $P_R=|X|^2$, since
-the Perron orbit exhausts the ordinary rows. For odd $d$ let
-$t^2$ be the parameter $h$ there. Thus $t$ is the norm of the
-projection of $(v-Jv)/\sqrt2$ onto the $+1$ eigenspace of the
-local $S$ on $E_1$ at two. Then $\sqrt d\,|X|\le t$ and
-\[
- \sqrt d\,|BQ'+CY|\le t^2|B+\eta(2)C|
-             +(1-t^2)\max\{|B-\eta(2)C|,|C|\}.
-\]
-At even $d$ put $t=\sqrt{d/2}\,|X|$. Then $0\le t\le1$ and
-$\sqrt d\,(|Q'|+|Y|)\le 2-d|X|^2=2(1-t^2)$.
-The triangle inequality gives both maxima.
+The Perron orbit exhausts the ordinary rows, so $P_R=|X|^2$.
+Apply Lemma~\ref{li:dyadic} and the triangle inequality with
+$t=\sqrt h$ for odd $d$, or $t=\sqrt{d/2}\,|X|$ for even $d$.
+In both cases $t\in[0,1]$.
 \end{proof}
 
 

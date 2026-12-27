@@ -43,19 +43,23 @@ Using $|y|\le\sqrt{6x}$ and $\Delta=s-2x$ thus gives
 
 \subsection{The smallest codegrees}\label{quad:smallthree}
 Codegree two is excluded by Lemma~\ref{lem:two}.
-For a scalar character of codegree three we need only assume
-rank six and irrational $D$. Indeed Lemma~\ref{lem:ordinary}
-gives commutativity, uniqueness and rationality of this
-character, and $K$ is quadratic. By Theorem~\ref{thm:qdes}
-there is a spherical structure, so the same lemma gives a positive
-conjugate. Three splits or ramifies in $K$.
-In the split case write $A$ for the corresponding induction
-label. By \cite[Corollary~6.14 and Remark~6.16]{LI} the
-twist-one part of $3SA$ is $P+P'+2A-B$, where $B$ is rational
-of codegree $h\ge12$, and $s=1/h$. The remaining squared mass
-is two, supported on primitive cubic twists. Indeed $3SA$
-is integral with squared norm nine, and the twist moment is
-six. The two remaining signs thus have twists summing to $-1$.
+For a scalar row of codegree three assume only rank six and irrational $D$.
+Theorem~\ref{li:three} and Lemma~\ref{lem:ordinary} give commutativity,
+a unique such row in each order and a quadratic field
+$K$ where three splits or ramifies. By Theorems~\ref{thm:qdes}
+and~\ref{li:three} we may pass to a positive conjugate.
+
+\begin{lilemma}[The split column, {\cite[Corollary~6.14 and Remark~6.16]{LI}}]\label{li:split}
+If three splits, let $A$ be the induction label of the
+codegree-three row. Then the twist-one part of $3SA$ is
+$P+P'+2A-B$, where $B$ indexes a rational scalar row of
+codegree $h\ge12$, and $s=1/h$.
+\end{lilemma}
+
+In Lemma~\ref{li:split} the rationality of the row at $A$
+makes $3SA$ integral. Its squared norm is nine and its first
+twist moment is six. The two remaining entries are signs.
+Their twists sum to $-1$, so they are the primitive cube roots.
 Hence
 \begin{equation}\label{quad:three}
    z=A+(I+\Theta+\Theta^{-1})SA=P+P'+3A-B .
@@ -316,7 +320,8 @@ $b_i=\sum_{\chi\text{ in orbit }i}\chi(\nu)$. Then
  Q^2+2\sum_i b_i^2/(m_i f_i^2)\le1 .
 \]
 Indeed the corresponding coordinates of $R_2(P+P')$ are
-$2b_i/(m_i f_i)$ by the proof of Corollary~\ref{lem:allmodes}.
+$2b_i/(m_i f_i)$ by the coordinate formula in
+Lemma~\ref{lem:projection}.
 In equality the whole image is supported on induction, so its
 pairing with $SP$ gives $sQ+2\sum_i b_i/f_i^2=s$.
 
@@ -330,8 +335,7 @@ Any nonzero such pair would cost at least $50=\|5Sw\|^2$,
 leaving no room for $P,P'$. The induction
 entries of $R_2 w$ agree with those of $Sw$ by
 Lemma~\ref{lem:coprime}. On $(P+P')/\sqrt2,w/\sqrt2$ the
-positive form $I+\Re R_2-2\Re S$ from the proof of
-Lemma~\ref{lem:constant} has matrix
+positive form $I+\Re R_2-2\Re S$ of Lemma~\ref{lem:constant} has matrix
 \[
         \begin{pmatrix}1+Q-2s&-2/5\\-2/5&2/5\end{pmatrix}.
 \]

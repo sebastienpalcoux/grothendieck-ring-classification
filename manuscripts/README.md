@@ -1,6 +1,6 @@
 # Manuscripts
 
-The [revised series](revised/README.md) classifies **267 based rings in ranks two through eight**. It uses two independent papers on [local integrality](revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) and [subfactors](revised/rank8-subfactors/Four_subfactors.pdf). Follow the [verification guides](revised/README.md#data-and-verification) for the code, certificates and comparison tables.
+The [revised series](revised/README.md) classifies **267 based rings in ranks two through eight**. It uses two independent papers on [local integrality](revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) and [subfactors](revised/rank8-subfactors/Seven_subfactors.pdf). Follow the [verification guides](revised/README.md#data-and-verification) for the code, certificates and comparison tables.
 
 The [rank-eight paper](revised/rank8.pdf) by Sébastien Palcoux and Kai Wang gives 134 rings, of which 18 are simple. [No. 103](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-H40) has two regular orbits over Fibonacci and semion. The [proof index](revised/verification/rank8/PROOFS.md) connects every row to its construction.
 
@@ -14,11 +14,11 @@ The following inventory lists the atlas manuscripts once, in rank order. Counts 
 |---|---|---|---:|
 | Rank two | [PDF](revised/rank2.pdf) | [TeX](revised/rank2.tex) | 2 |
 | Rank three | [PDF](revised/rank3.pdf) | [TeX](revised/rank3.tex) | 4 |
-| Rank four | [PDF](revised/rank4.pdf) | [TeX](revised/rank4.tex) | 11 |
-| Rank five | [PDF](revised/rank5.pdf) | [TeX](revised/rank5.tex) | 27 |
+| Rank four | [PDF](revised/rank4.pdf) | [TeX](revised/rank4.tex) | 12 |
+| Rank five | [PDF](revised/rank5.pdf) | [TeX](revised/rank5.tex) | 29 |
 | Rank six | [PDF](revised/rank6.pdf) | [TeX](revised/rank6.tex) | 95 |
-| Rank seven | [PDF](revised/rank7.pdf) | [TeX](revised/rank7.tex) | 189 |
-| Rank eight, arbitrary multiplicities | [PDF](revised/rank8.pdf) | [TeX](revised/rank8.tex) | 2211 |
+| Rank seven | [PDF](revised/rank7.pdf) | [TeX](revised/rank7.tex) | 193 |
+| Rank eight, arbitrary multiplicities | [PDF](revised/rank8.pdf) | [TeX](revised/rank8.tex) | 2207 |
 | Rank eight, earlier bounded census | [PDF](rank8/paper/rank8.pdf) | [TeX](rank8/paper/rank8.tex) | 153 |
 | Rank-nine and rank-ten multiplicity-one classification | [PDF](../publications/rank9-rank10/paper/rank9-rank10.pdf) | [TeX](../publications/rank9-rank10/paper/rank9-rank10.tex) | 35 |
 | Rank-nine multiplicity-two classification | [PDF](../publications/rank9-m2/paper/rank9-m2.pdf) | [TeX](../publications/rank9-m2/paper/rank9-m2.tex) | 57 |

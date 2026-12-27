@@ -1,6 +1,6 @@
 # Rank-seven manuscripts
 
-[Revised PDF · 189 pages](../revised/rank7.pdf) · [LaTeX](../revised/rank7.tex) · [Reproduction package](../revised/verification/rank7-reproduction.zip) · [Verification guide](../revised/verification/rank7/README.md)
+[Revised PDF · 193 pages](../revised/rank7.pdf) · [LaTeX](../revised/rank7.tex) · [Reproduction package](../revised/verification/rank7-reproduction.zip) · [Verification guide](../revised/verification/rank7/README.md)
 
 The unrestricted classification gives 33 rings. It includes the noncommutative cases and the Morita constructions. [Rank-seven companions](../revised/README.md).
 

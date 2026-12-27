@@ -1,6 +1,6 @@
 # Grothendieck rings of complex fusion categories: rank 4
 
-[Revised PDF · 11 pages](../revised/rank4.pdf) · [LaTeX](../revised/rank4.tex) · [Reproduction package](../revised/verification/rank4-reproduction.zip) · [Verification guide](../revised/verification/rank4/README.md)
+[Revised PDF · 12 pages](../revised/rank4.pdf) · [LaTeX](../revised/rank4.tex) · [Reproduction package](../revised/verification/rank4-reproduction.zip) · [Verification guide](../revised/verification/rank4/README.md)
 
 The revised classification by Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis gives a proof by hand for all 15 rings.
 

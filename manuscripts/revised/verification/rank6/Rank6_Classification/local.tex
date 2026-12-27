@@ -35,9 +35,9 @@ the vacuum and abbreviate $\nu=\nu_2$, $\nu_X=\nu_2(X)$.
 For a simple $Y$ of the center the $n$th power of this rotation is
 $\theta_Y^{-1}$, and the traces of all its powers lie in
 $\Q(\zeta_N)$ \cite[Lemmas~2.5, 2.7 and Proposition~5.7]{nearGen}.
-With the convention of \eqref{eq:induct}, the rotation formula
-of \cite[Theorem~5.1(ii)--(iii)]{nearDLN} gives
-\cite[\S5.1 and (5.13)]{LI}
+In the convention of \eqref{eq:induct}, the rotation formula
+of \cite[Theorem~5.1(ii)--(iii)]{nearDLN} takes the following
+form for $n\ge1$ \cite[proof of Theorem~5.1 and (5.13)]{LI}.
 \begin{equation}\label{eq:insert}
  \nu_n^Y(X)=(S\Theta^n I(X))_Y,\qquad
  \nu_n^Y=\sum_W S_{Y,W}\theta_W^n [FW],\qquad
@@ -80,97 +80,123 @@ blocks of the fusion ring downstairs from geometric blocks
 of its center. The latter partition the labels by reduction
 of the characters $Y\mapsto S_{Y,Z}/S_{\one,Z}$.
 
-\begin{lemma}\label{lem:blocks}
+For a commutative order the decomposition column at a residue
+character is the indicator of its block. At two the reductions
+of $R,T$ identify canonically since $\varepsilon=1$ in both
+reductions. Write $B_R,B_T$ for the two sets of rows reducing
+to a given residue character $B$.
+
+\begin{lemma}[Local invariance and dyadic transfer, {\cite[Theorems~5.11 and~5.15]{LI}}]\label{lem:blocks}
 If $K_0(\cD)$ is commutative, the sum $\sum_{\chi\in B}A_\chi$
 over a block is fixed by the $p$-primary factor of the congruence
 group. Its $S$-image is supported on twists of order prime to $p$.
-When $K_0(\cS)$ is commutative, at two the ordinary and
-signed rows in each block have equal counts and equal sums
-of reciprocal quotient codegrees. Every odd-norm codegree has
-an equal partner with the same reduction in the opposite order.
+
+When $K_0(\cS)$ is commutative, at two we have $|B_R|=|B_T|$ and
+\[
+ m_B:=\sum_{\chi\in B_R}1/f_\chi=\sum_{\psi\in B_T}1/f_\psi
+\]
+in quotient codegrees. The two sums of the classes $[FA_\lambda]_T$
+over these rows also agree. Every row of odd-norm codegree has
+a unique partner of the same codegree and reduction in the
+opposite order.
 \end{lemma}
-\begin{proof}
-In a commutative order each row reduces to one residue character,
-so the decomposition column for $B$ is its indicator vector.
-Apply \cite[Theorems~5.11 and~5.15]{LI}. For the counts take
-the diagonal entries of the equal Gram matrices there. The two
-quotient orders have the same residue algebra since the two
-values of $\varepsilon$ coincide in characteristic two.
-\end{proof}
+
+In the center put $\delta_Y=-v(S_{\one,Y})$, half the valuation
+of the modular codegree $S_{\one,Y}^{-2}$. The defect of a
+geometric block is the largest $\delta_Y$ among its members.
+A label attaining this maximum has \emph{height zero}.
+
+\begin{litheorem}[Local action on the center]\label{li:geometric}
+Each geometric block $B$ is a connected component of the graph
+with an edge $Y,Z$ when $(S_p)_{Y,Z}\ne0$. Its coordinate
+projection commutes with the whole local factor
+\cite[Corollary~2.4]{LI}. For $Y,Z\in B$,
+\[
+ v((S_p)_{Y,Z})\ge-\min(\delta_Y,\delta_Z),
+\]
+with equality exactly when at least one label has height zero.
+A label has defect zero exactly when its block is a singleton
+\cite[Theorem~3.2 and Corollary~3.3]{LI}.
+
+Every block has a height-zero label of twist order prime to $p$.
+Among all labels with a prescribed occurring $p$-part $u$ of
+the twist, the maximum defect is attained in the vacuum block
+at a label of twist exactly $u$
+\cite[Theorem~3.10 and Corollary~3.11]{LI}.
+\end{litheorem}
+
+\begin{lilemma}[Induction columns, {\cite[Corollary~5.12]{LI}}]\label{li:support}
+For a simple module $\lambda$ of $K_0(\cD)$, the full codegree
+$f_\lambda$ is a unit at the chosen place precisely when the
+$p$-primary factor fixes $A_\lambda$, equivalently when every
+twist on the support of $SA_\lambda$ has order prime to $p$.
+Thus the primes occurring in these twist orders are exactly the
+prime divisors of the absolute norm of $f_\lambda$.
+\end{lilemma}
 
 \begin{corollary}[The principal block of the center]\label{lem:modblock}
-The projection onto any geometric block of $Z(\cD)$ commutes
-with the local action at $p$. In the block $\cB$ of the vacuum,
-every occurring $p$-part of a twist occurs as a full twist.
-Write $\delta_Y=-v(S_{\one,Y})$, so $\delta_{\one}=v(\dim\cD)$.
-A column of $S_p$ indexed by $Y\in\cB$ with
-$\delta_Y=\delta_{\one}$ has support exactly $\cB$, and all
-entries of $S_p$ on $\cB$ have valuation at least $-\delta_{\one}$.
-
-In particular, if the full codegree $f_\chi$ has norm a power
+In the block $\cB$ of the vacuum every occurring $p$-part
+of a twist occurs as a full twist. A column of $S_p$ indexed by
+$Y\in\cB$ with $\delta_Y=\delta_{\one}$ has support exactly $\cB$,
+and all entries of $S_p$ on $\cB$ have valuation at least
+$-\delta_{\one}$. If the full codegree $f_\chi$ has norm a power
 of $p$, then $A_\chi\in\cB$ and $SA_\chi=S_p A_\chi$.
 \end{corollary}
 \begin{proof}
-Use \cite[Corollary~2.4, Theorems~3.2, 3.10 and Corollary~3.11]{LI}
-with the canonical lift of the center. The largest defect in
-$\cB$ is $\delta_{\one}$ since categorical dimensions are integral
-over $\Z$. In the last assertion all other local factors fix
-$A_\chi$ by \cite[Corollary~5.12]{LI}. The nonzero vacuum entry
-of $SA_\chi$ then puts $A_\chi$ in $\cB$.
+The defect of $\cB$ is $\delta_{\one}=v(\dim\cD)$ since
+categorical dimensions are algebraic integers. Apply
+Theorem~\ref{li:geometric}. In the last assertion every other
+local factor fixes $A_\chi$ by Lemma~\ref{li:support}.
+Thus $S_p A_\chi=SA_\chi$ has nonzero vacuum entry, putting
+$A_\chi$ in $\cB$.
 \end{proof}
 
-\begin{lemma}\label{lem:coprime}
-The primes occurring in twist orders on the $S$-column of $A_\chi$
-are exactly those dividing the norm of the full codegree $f_\chi$.
-If $n$ is coprime to that norm, take a unit $l$ modulo $N$
-congruent to $n$ on the prime powers of $N$ supported on this norm.
-At any twist-one label $P$,
+\begin{lemma}[Coprime rotation, {\cite[Proposition~5.13 and its proof]{LI}}]\label{lem:coprime}
+Let $u$ be a nonzero rational linear combination of induction
+labels and $M$ the least common multiple of the twist orders
+on the support of $Su$. For $n\ge1$ prime to $M$, choose a
+unit $l$ modulo $N$ with $l\equiv n\bmod M$. For $b=l^{-1}$
+modulo $N$ and any twist-one label $P$,
+\[
+          S\Theta^l S=\Theta^{-b}\sigma_b(S)\Theta^{-b},\qquad
+          (S\Theta^n S u)_P=\sigma_l^{-1}((Su)_P).
+\]
+For $u=A_\chi$, $M$ has the same prime divisors as the norm of
+$f_\chi$ by Lemma~\ref{li:support}, and
 \begin{equation}\label{eq:coprime}
  (S\Theta^n S)_{P,A_\chi}=\sigma_l^{-1}(S_{P,A_\chi}),
  \qquad \chi(\nu_n)/f_\chi=\sigma_l^{-1}(1/f_\chi).
 \end{equation}
 In particular $\chi(\nu)=1$ for an odd rational codegree.
 \end{lemma}
-\begin{proof}
-The support assertion is \cite[Corollary~5.12]{LI}, and permits
-replacing $n$ by $l$. As in \cite[Proposition~5.13]{LI}, use
-\[
- S\Theta^l S=\Theta^{-l^{-1}}S H(l)\Theta^{-l^{-1}}
-\]
-and \eqref{eq:galois}, then \eqref{eq:insert} at the vacuum.
-\end{proof}
 
-The same replacement on the support applies to a rational sum
-of induction labels, in particular to a block sum. At two write
-$\sigma$ for inverse Frobenius on the odd part, acting trivially
-on the two-part. In the sphericalization let $z$ be the sum in
-$T$ of the lifts with positive second indicator of the self-dual
-simples. Such a simple has two self-dual lifts with opposite
-indicators since changing the lift negates the pivotal transpose.
-If $B_R,B_T$ are the rows of a common block in the commutative
-case and $m_B$ its reciprocal mass in either quotient, then
-\cite[Theorem~5.15 and Corollary~5.16]{LI} give
+At two write $\sigma$ for inverse Frobenius on the odd part of
+$\Q(\zeta_N)$, acting trivially on the two-part. In the
+sphericalization let $z$ be the sum in $T$ of the lifts with
+positive second indicator of the self-dual simples. Such a
+simple has two self-dual lifts with opposite indicators since
+changing the lift negates the pivotal transpose. The full
+indicator maps to $0,2z$ in $R,T$, and $z$ is central.
+For a common block of the two commutative orders, the second
+indicator formula \cite[Corollary~5.16]{LI} and the transfer
+in Lemma~\ref{lem:blocks} read
 \begin{equation}\label{eq:blockmoment}
  \sum_{\psi\in B_T}\frac{\psi(z)}{f_\psi}=\sigma(m_B),\qquad
  \sum_{\chi\in B_R}[FA_\chi]_T=\sum_{\psi\in B_T}[FA_\psi]_T.
 \end{equation}
-Here the full indicator upstairs maps to $0,2z$ in $R,T$, and
-the $f_\psi$ in the display are quotient codegrees.
 
 \begin{lemma}[Prime support]\label{lem:prime}
 For every fusion category the norms of $D,E$ have the same prime
 divisors, including those in the norms of all quotient codegrees.
 In the spherical case this set consists exactly of the primes
-dividing the twist order of the center. If $N_K(D)$ is odd,
-there is a spherical section. If also $2k>r$, there is a
-positive conjugate.
+dividing the twist order of the center, as in the categorical
+Cauchy theorem \cite[Theorem~3.9]{Cauchy}. If $N_K(D)$ is odd,
+there is a spherical section \cite[Corollary~5.17]{LI}.
+If also $2k>r$, there is a positive conjugate.
 \end{lemma}
-\begin{proof}
-The assertions through spherical descent are
-\cite[Corollary~5.17]{LI}, including the categorical Cauchy
-theorem \cite[Theorem~3.9]{Cauchy}. A section identifies the two
-orders. Both dimension rows have orbits of size at least $k$
-by Lemma~\ref{lem:fields}. For $2k>r$ the orbits therefore meet.
+\begin{proof}[Deduction of the last assertion]
+A section identifies the two orders. Both dimension rows have orbits of size at least
+$k$ by Lemma~\ref{lem:fields}. For $2k>r$ the orbits therefore meet.
 \end{proof}
 
 \subsection{The boundary case of codegree two}

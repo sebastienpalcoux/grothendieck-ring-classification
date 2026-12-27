@@ -1,6 +1,6 @@
 # Current research frontier
 
-**Rank eight · 27 December 2026.** See the [changes since v2](RANK8_CHANGES.md). The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 134 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2158) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Open census tensor](../site/dist/downloads/census-open-cases.py)
+**Rank eight · 28 December 2026.** See the [correction to v3](RANK8_CHANGES.md). The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 134 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2155) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Open census tensor](../site/dist/downloads/census-open-cases.py)
 
 > **Primarily AI-generated research. Complete human verification is pending.** Exact checks establish only their stated computational scope.
 
@@ -36,7 +36,7 @@ The [rank-eight paper](../manuscripts/revised/rank8.pdf) constructs a unitary as
 
 ### R8_3_1154 is the Hecke dual H₄, No. 96
 
-This ring was No. 95 in the first submission. It is a Morita dual of the positive Fibonacci Hecke category of type A₃ on a module with four simples. The [unitary source](../manuscripts/revised/rank7.tex#L14684-L14695) and [Chen, Ferrer, Hungar, Penneys and Sanford, Corollary 5.13](https://doi.org/10.1112/jlms.70532) give a unitary realization. Noncommutativity excludes a braiding.
+This ring was No. 95 in the first submission. It is a Morita dual of the positive Fibonacci Hecke category of type A₃ on a module with four simples. The [unitary source](../manuscripts/revised/rank7.tex#L14922-L14933) and [Chen, Ferrer, Hungar, Penneys and Sanford, Corollary 5.13](https://doi.org/10.1112/jlms.70532) give a unitary realization. Noncommutativity excludes a braiding.
 
 [Earlier conditional calculation](../evidence/frontier/replay/current/r1154/CONDITIONAL_RANK7_ROUTE.md) · [Earlier quaternion center restrictions](../evidence/frontier/replay/current/r928/REPORT.md)
 
@@ -56,7 +56,7 @@ Necessary-condition witnesses and candidate algebras are not counted as categori
 
 ## Beyond the rank-eight census
 
-[Theorem 38.10](../manuscripts/revised/rank8.pdf#page=286) gives No. 103 with dimension field of degree four and conductor forty. The [proof index](../manuscripts/revised/verification/rank8/PROOFS.md) identifies the change from v3 for each row. All earlier multiplication tables are unchanged.
+[Theorem 38.10](../manuscripts/revised/rank8.pdf#page=292) gives No. 103 with dimension field of degree four and conductor forty. The [proof index](../manuscripts/revised/verification/rank8/PROOFS.md) identifies the change from v3 for each row. All earlier multiplication tables are unchanged.
 
 The [catalogue](../manuscripts/revised/catalogues/rank8.json) includes 38 rings above multiplicity three. The former A2, A3 and A4 are now [No. 127 at multiplicity 15](../manuscripts/revised/verification/rank8/checks/a2.py), [No. 131 at multiplicity 21](../manuscripts/revised/verification/rank8/checks/a3.py) and [No. 134 at multiplicity 42](../manuscripts/revised/verification/rank8/checks/a4.py). No. 131 is a Morita dual of No. 127. No. 134 is the near-group ring C₇ + 42.
 
@@ -73,8 +73,8 @@ The 134 rings include 116 with a proper nontrivial fusion subcategory, 105 with 
 | 7 | 0 |
 | 8 | 1 |
 
-No. 98 has dimension 100 + 40√5 and maximum multiplicity four. [Theorem 59.17](../manuscripts/revised/rank8.pdf#page=420) identifies its ring in the unitary even part of [Liu’s fixed point planar algebra at N = 4](https://arxiv.org/pdf/1507.06030v3#page=50). A second construction starts with the [rank-ten rules of Xu](https://arxiv.org/pdf/1608.04119#page=9).
+No. 98 has dimension 100 + 40√5 and maximum multiplicity four. [Theorem 59.17](../manuscripts/revised/rank8.pdf#page=425) identifies its ring in the unitary even part of [Liu’s fixed point planar algebra at N = 4](https://arxiv.org/pdf/1507.06030v3#page=50). A second construction starts with the [rank-ten rules of Xu](https://arxiv.org/pdf/1608.04119#page=9).
 
-No. 129 is a noncommutative ring of maximum multiplicity 17. [Theorem 209.4](../manuscripts/revised/rank8.pdf#page=1008) realizes it by bimodules over 1 + U₇. It shares its [rank-26 center](../manuscripts/revised/rank8.pdf#page=1012) with Nos. 124 and 128. The [algebra calculation](../manuscripts/revised/verification/rank8/checks/q17.gp) and the [three induction tables](../manuscripts/revised/verification/rank8/rank26.json) give the details. The [induction calculation](../manuscripts/revised/rank8.pdf#page=594) explains why the matrix label must be counted twice.
+No. 129 is a noncommutative ring of maximum multiplicity 17. [Theorem 7.1(b) of the subfactor paper](../manuscripts/revised/rank8-subfactors/Seven_subfactors.pdf#page=17) constructs the bimodules over 1 + U₇. [Theorem 209.2](../manuscripts/revised/rank8.pdf#page=1011) identifies the ring, and [Theorem 210.1](../manuscripts/revised/rank8.pdf#page=1011) determines the rank-26 center shared with Nos. 124 and 128. See the [algebra calculation](../manuscripts/revised/rank8-subfactors/verification/q17.gp), [graph comparisons](../manuscripts/revised/verification/rank8/evenparts/README.md) and [three induction tables](../manuscripts/revised/verification/rank8/rank26.json). The [induction calculation](../manuscripts/revised/rank8.pdf#page=599) explains why the matrix label occurs twice.
 
-[Table 2](../manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](../manuscripts/revised/rank8.pdf#page=2158) shows that No. 48 is the unique ring with dimension field of degree eight.
+[Table 2](../manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](../manuscripts/revised/rank8.pdf#page=2155) shows that No. 48 is the unique ring with dimension field of degree eight.

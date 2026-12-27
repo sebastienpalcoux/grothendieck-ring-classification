@@ -296,10 +296,24 @@ for (const entry of entries) {
 }
 assert.match(entries.find(entry=>entry[1]==='C5+40')[0], /id=C5%2B40/);
 
+// All eight entries link to the construction and to the separate ring identification.
+const fromInclusions = shortlist.entries.filter(e => e.links.some(a => a.url.includes('/Seven_subfactors.pdf#page=')));
+assert.deepEqual(fromInclusions.map(e=>e.row).sort((a,b)=>a-b), [102,121,122,123,124,128,129,133]);
+for (const e of fromInclusions) {
+  assert(e.links.some(a=>a.url.endsWith('/evenparts/match_subfactors.py')),e.id);
+  assert(e.links.some(a=>/^Rank 8 · Thm/.test(a.text)),e.id);
+}
+assert(!html.includes('Four_subfactors.pdf'));
+assert(!html.includes('209.4'));
+assert(html.includes('id="seven-subfactors"'));
+
 // Only the appropriate entries get a closed graph disclosure.
 const entryGraphs = {
   'Rank40': ['rank40-star', 'rank40-spider'],
   'R8_3_928': ['quat-left', 'quat-right'],
+  'Rank8-118': ['s3-principal', 's3-dual'],
+  'Rank8-121': ['q10r-principal', 'q10r-dual'],
+  'Rank8-Q17': ['q17n-principal', 'q17n-dual'],
   'Rank8-124': ['q16r-principal', 'q16r-dual'],
   'Rank8-127': ['b27-principal', 'b27-dual'],
   'Rank8-R15': ['r15-k', 'r15-h'],
@@ -321,7 +335,7 @@ for (const [id, names] of Object.entries(entryGraphs)) {
   const panel = /<details class="graph-disclosure">([\s\S]*?)<\/details>/.exec(row)?.[1];
   const noun = names.length === 1 ? 'graph' : 'graphs';
   assert(panel && panel.includes('<span>Show ' + noun + '</span><span>Hide ' + noun + '</span>'), id);
-  const indexed = ['Rank8-100', 'Rank8-119', 'Rank8-120', 'Rank8-124', 'Rank8-127',
+  const indexed = ['Rank8-118', 'Rank8-121', 'Rank8-Q17', 'Rank8-100', 'Rank8-119', 'Rank8-120', 'Rank8-124', 'Rank8-127',
                    'Exceptional', 'R8_3_1154', 'R6_7_2274', 'Rank8-98', 'Rank8-114', 'Rank8-99'];
   assert.equal(panel.includes('Index '), indexed.includes(id), id);
   assert.equal(/<strong>[^<]*principal graph/i.test(panel), indexed.includes(id), id);

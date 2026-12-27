@@ -4,19 +4,21 @@ The [revised series through rank eight](../revised/README.md) lists the PDFs, st
 
 ## GitHub editions and earlier deposits
 
-The revised papers cite the forthcoming Hexagon versions in the third column. In each such reference, “Hexagon” opens the public record and the numbered link opens the cited PDF on GitHub. Historical citations retain the original version and pagination.
+The numbered references in the revised manuscripts use the editions below. In the bibliographies, “Hexagon” links to the version cited and the identifier links to the corresponding GitHub PDF. Historical references retain their original version and pagination. The public records show which versions Hexagon has released.
 
-| Paper | GitHub edition | Forthcoming version | Earlier deposit |
+| Paper | GitHub edition | Version cited | Previous release |
 |---|---|---|---|
-| Local integrality and Brauer theory | [85 pages](../revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) | 2612.06459v2 | [2612.06459v1](https://hexagonmath.org/2612.06459v1) |
-| New supertransitive subfactors | [19 pages](../revised/rank8-subfactors/Four_subfactors.pdf) | 2612.06441v2 | [2612.06441v1](https://hexagonmath.org/2612.06441v1) |
-| Rank 2 | [2 pages](../revised/rank2.pdf) | 2611.00641v3 | [2611.00641v2](https://hexagonmath.org/2611.00641v2) |
-| Rank 3 | [4 pages](../revised/rank3.pdf) | 2611.00642v3 | [2611.00642v2](https://hexagonmath.org/2611.00642v2) |
-| Rank 4 | [11 pages](../revised/rank4.pdf) | 2611.00645v4 | [2611.00645v3](https://hexagonmath.org/2611.00645v3) |
-| Rank 5 | [27 pages](../revised/rank5.pdf) | 2611.00986v4 | [2611.00986v3](https://hexagonmath.org/2611.00986v3) |
-| Rank 6 | [95 pages](../revised/rank6.pdf) | 2611.01078v4 | [2611.01078v3](https://hexagonmath.org/2611.01078v3) |
-| Rank 7 | [189 pages](../revised/rank7.pdf) | 2612.01766v2 | [2612.01766v1](https://hexagonmath.org/2612.01766v1) |
-| Rank 8 | [2211 pages](../revised/rank8.pdf) | 2612.04377v4 | [2612.04377v3](https://hexagonmath.org/2612.04377v3) |
+| Local integrality and Brauer theory | [85 pages](../revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) | [2612.06459v2](https://hexagonmath.org/2612.06459v2) | [2612.06459v1](https://hexagonmath.org/2612.06459v1) |
+| New supertransitive subfactors | [31 pages](../revised/rank8-subfactors/Seven_subfactors.pdf) | [2612.06441v3](https://hexagonmath.org/2612.06441) | [2612.06441v2](https://hexagonmath.org/2612.06441v2) |
+| Rank 2 | [2 pages](../revised/rank2.pdf) | [2611.00641v4](https://hexagonmath.org/2611.00641) | [2611.00641v3](https://hexagonmath.org/2611.00641v3) |
+| Rank 3 | [4 pages](../revised/rank3.pdf) | [2611.00642v4](https://hexagonmath.org/2611.00642) | [2611.00642v3](https://hexagonmath.org/2611.00642v3) |
+| Rank 4 | [12 pages](../revised/rank4.pdf) | [2611.00645v5](https://hexagonmath.org/2611.00645) | [2611.00645v4](https://hexagonmath.org/2611.00645v4) |
+| Rank 5 | [29 pages](../revised/rank5.pdf) | [2611.00986v5](https://hexagonmath.org/2611.00986) | [2611.00986v4](https://hexagonmath.org/2611.00986v4) |
+| Rank 6 | [95 pages](../revised/rank6.pdf) | [2611.01078v5](https://hexagonmath.org/2611.01078) | [2611.01078v4](https://hexagonmath.org/2611.01078v4) |
+| Rank 7 | [193 pages](../revised/rank7.pdf) | [2612.01766v3](https://hexagonmath.org/2612.01766) | [2612.01766v2](https://hexagonmath.org/2612.01766v2) |
+| Rank 8 | [2,207 pages](../revised/rank8.pdf) | [2612.04377v4](https://hexagonmath.org/2612.04377) | [2612.04377v3](https://hexagonmath.org/2612.04377v3) |
+
+[Local Integrality v2](https://hexagonmath.org/2612.06459v2) retains its original numbering. The [rank-six companion](../revised/rank6-companion.pdf) is published here alongside the classification. Its references use the 95-page edition of rank six.
 
 ## Rank-eight revision
 

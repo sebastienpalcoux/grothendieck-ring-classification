@@ -125,25 +125,46 @@ to the resulting distinct minors. The last assertion follows by
 taking the squared absolute determinant of the character table.
 \end{proof}
 
-\begin{lemma}[Local factors]\label{lem:localfactor}
-Suppose either order is commutative, with rational algebra
-$\prod_i L_i$ and maximal order $\cO=\prod_i\cO_i$. Write $B$
-for the order, $f_i$ for the codegree in the indicated embedding
-and $\mathfrak D_{L_i}$ for the different. Then
+Normalize $v(p)=1$. For either order completed at $p$, choose
+a finite splitting extension of $\Q_p$ whose residue field
+splits the reduced algebra. For a simple module $V$ in
+characteristic zero and a simple residue module $B$, the
+\emph{decomposition number} $d_{VB}$ is the multiplicity of
+$B$ as a composition factor of a reduced stable lattice in $V$.
+It is independent of the lattice. The column at $B$ records
+these numbers as $V$ varies. Inertia acts by the local Galois
+automorphisms inducing the identity on the residue field.
+The pairing $\tau(xy)$ in \eqref{eq:tau} is perfect on either
+order, as required in the next two statements.
+
+\begin{lilemma}[A scalar reduction, {\cite[Proposition~6.12]{LI}}]\label{li:scalar}
+Let $\lambda$ be a scalar row with values in $\Z_p$ and
+$v(f_\lambda)=1$. In the column at $\bar\lambda$ the nonzero
+entries are all one. They occur at $\lambda$ and on exactly one
+other inertia orbit, even if the order is noncommutative. On this
+orbit the field generated over $\Q_p$ by the trace values is
+totally ramified of degree $e_0$. If $d'$ is its different
+exponent, then $e_0v(f_V)=1+d'$.
+\end{lilemma}
+
+For a commutative order $B$ in $\prod_i L_i$ put
+$\cO=\prod_i\cO_{L_i}$. Its conductor $(B:\cO)$ consists of
+the elements $a\in\cO$ with $a\cO\subset B$.
+The inverse different $\mathfrak D_{L_i}^{-1}$ is the lattice
+dual to $\cO_{L_i}$ for the field trace. A local block over
+$\Z_p$ is a direct factor cut out by a primitive idempotent
+of $B\otimes\Z_p$.
+
+\begin{lemma}[Local factors, {\cite[Proposition~6.1 and Lemma~6.2 with its proof]{LI}}]\label{lem:localfactor}
+If either order $B$ is commutative, with rational algebra
+$\prod_iL_i$ and codegree $f_i$ in the indicated embedding, then
 \begin{equation}\label{eq:different}
         (B:\cO)=\prod_i f_i\,\mathfrak D_{L_i}^{-1}.
 \end{equation}
 If a rational row has codegree of $p$-valuation one, its block
-over $\Z_p$ is the fiber product over $\F_p$ of $\Z_p$ and the
-integers of a totally ramified extension of $\Q_p$. In the latter,
-the conductor is the maximal ideal. Under tame ramification the second
-codegree also has $p$-valuation one.
+over $\Z_p$ consists of the pairs in $\Z_p\times\cO_L$ with
+equal residue in $\F_p$, for a totally ramified extension
+$L/\Q_p$. The conductor on each factor is its maximal ideal.
+In the tame case the second codegree has valuation one, also
+given by Lemma~\ref{li:scalar} with $d'=e_0-1$.
 \end{lemma}
-\begin{proof}
-The unit trace gives a perfect pairing $\tau(uv)$ in either
-order. Apply \cite[Proposition~6.1 and Lemma~6.2]{LI}
-locally. For the rational factor the conductor is $p\Z_p$,
-so the common quotient is $\F_p$. The valuation assertion
-also follows from \cite[Proposition~6.12]{LI}, which applies
-to scalar decomposition columns even without commutativity.
-\end{proof}

@@ -2,7 +2,7 @@
 // Complete census directory. Tensor and band requests are bounded; old research
 // identifiers remain separate aliases with coefficient-verified basis maps.
 globalThis.RingCensus = (() => {
-  const dataVersion = "a71ad058c3961d72dc69";
+  const dataVersion = "dd328ec88f3d480c4dcd";
   const base = "./data/full-census/";
   const fields = ["integral", "weakly_integral", "simple", "perfect", "pointed", "commutative", "self_dual", "multiplicity_free"];
   const codes = {excluded: 1, unitarily_realized: 2, pseudo_unitarily_realized: 3, unresolved: 4, realized: 5};

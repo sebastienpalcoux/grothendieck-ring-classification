@@ -17,35 +17,47 @@ MANUSCRIPT = PAPER + "rank8.tex"
 PREVIOUS = PAPER + "rank7.tex"
 QUATERNION_CHECK = PAPER + "verification/rank8/checks/a1.py"
 DIGESTS = {
-    CATALOGUE: "cc84f453c5d0d34ca16d0d3e93c0be0aca1241141904fb2c2c87f9daf9e04e32",
+    CATALOGUE: "9fce2a5cdad376f68123630c1ae9509f6617518b3539e4d8819aa69af131c014",
     MAPS: "b92aada3ecef5c434ccc26c9cf1ba53ace2b34730edaa109073f7000d54afb45",
-    MANUSCRIPT: "e406333ab78c9c8657353b4a70d1814a0adca3115c0a89e09ac566aecc8d41c8",
+    MANUSCRIPT: "73189698aba51572170a55a9cac5fd8a8028bca2e465b69d5f38c4d6903642a0",
     QUATERNION_CHECK: "50da67b5fc7e3e778c161af71f5fb90d2cb93bd9a4494a29f5693dc95f8fddc8",
-    PREVIOUS: "e3e03b167f8f2d340a6a0a37d8643e42c4456e07f410f1727d90ff0616865e12",
+    PREVIOUS: "30ae354021e19aa6e64e8fffa2ff0dba45b2a88fe4854bc8926a0520064c5b45",
 }
-EDITION = "a3424210c21ffe156e4759e4d7c9d4a79bd2e5aa"
+EDITION = "main"
 BLOB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/" + EDITION + "/"
+SUBFACTORS = PAPER + "rank8-subfactors/"
+# The eight unitary models constructed by the seven inclusions.
+INCLUSIONS = {
+    "S1": ("5.1", 12, "silverpair"),
+    "S5": ("5.1", 12, "silverpair"),
+    "S4": ("6.1", 14, "silverfourth"),
+    "S3": ("7.1(c)", 17, "s3"),
+    "thirteen10R": ("7.1(a)", 17, "q10"),
+    "thirteen17N": ("7.1(b)", 17, "q17"),
+    "thirteen16R": ("4.1", 8, "q4"),
+    "cubic-pair": ("3.1", 3, "b27"),
+}
 # Label, number and page for the unitary constructions cited in this guide.
 THEOREMS = {
-    "quat": ("quaternionconstruction", "321.1", 1297),
-    "H4": ("hecke", "26.1", 211),
-    "S1": ("silverpair", "217.1", 1039),
-    "H40": ("heforty", "38.10", 286),
-    "AGL8": ("seven", "8.1", 65),
-    "C7m7": ("seven", "8.1", 65),
-    "S3": ("silverthird", "218.1", 1039),
-    "S4": ("silverfourth", "219.1", 1042),
-    "S5": ("silverpair", "217.1", 1039),
-    "thirteen10R": ("q2", "209.1", 1005),
-    "C7m14": ("seven", "8.1", 65),
-    "R15": ("a2", "326.1", 1310),
-    "thirteen16R": ("q4", "208.1", 1004),
-    "H8": ("hecke", "26.1", 211),
-    "R": ("a3", "328.1", 1315),
-    "cubic-pair": ("b27", "184.1", 923),
-    "C7m42": ("a4", "334.1", 1334),
-    "D10P": ("symfour", "59.17", 420),
-    "thirteen17N": ("q17", "209.4", 1008),
+    "quat": ("quaternionconstruction", "321.1", 1294),
+    "H4": ("hecke", "26.1", 217),
+    "S1": ("silverpair", "217.1", 1038),
+    "H40": ("heforty", "38.10", 292),
+    "AGL8": ("seven", "8.1", 68),
+    "C7m7": ("seven", "8.1", 68),
+    "S3": ("silverthird", "218.1", 1038),
+    "S4": ("silverfourth", "219.1", 1038),
+    "S5": ("silverpair", "217.1", 1038),
+    "thirteen10R": ("q2", "209.1", 1011),
+    "C7m14": ("seven", "8.1", 68),
+    "R15": ("a2", "326.1", 1307),
+    "thirteen16R": ("q4", "208.1", 1010),
+    "H8": ("hecke", "26.1", 217),
+    "R": ("a3", "328.1", 1312),
+    "cubic-pair": ("b27", "184.1", 930),
+    "C7m42": ("a4", "334.1", 1331),
+    "D10P": ("symfour", "59.17", 425),
+    "thirteen17N": ("q17", "209.2", 1011),
 }
 UNITARY = "https://doi.org/10.1112/jlms.70532"
 H4 = "R8_3_1154"
@@ -217,7 +229,7 @@ def morita_unitarity():
 
 
 def hecke_sources():
-    return [citation(PREVIOUS, "Unitary realization of the positive type A₃ source", "#L14684-L14695"),
+    return [citation(PREVIOUS, "Unitary realization of the positive type A₃ source", "#L14922-L14933"),
             morita_unitarity()]
 
 
@@ -303,6 +315,16 @@ def supplemental(row, lines):
     if key in THEOREMS:
         source, report = theorem_source(key, lines)
         evidence.append(source)
+    if key in INCLUSIONS:
+        statement, page, program = INCLUSIONS[key]
+        evidence.extend([
+            {"label": f"Subfactor construction · Theorem {statement}",
+             "url": BLOB + SUBFACTORS + f"Seven_subfactors.pdf#page={page}"},
+            {"label": "Construction data and exact calculations",
+             "url": BLOB + SUBFACTORS + f"verification/{program}.gp"},
+            {"label": "Comparison of all eight based rings",
+             "url": BLOB + PAPER + "verification/rank8/evenparts/match_subfactors.py"},
+        ])
     if key == "H40":
         evidence.extend([
             {"label": "Exact unitary associator and pentagon checks",
@@ -321,7 +343,7 @@ def supplemental(row, lines):
         ])
     if key == "thirteen17N":
         evidence.extend([
-            {"label": "Exact solution of the coalgebra equations", "url": BLOB + PAPER + "verification/rank8/checks/q17.gp"},
+            {"label": "Common center and the three inductions", "url": BLOB + PAPER + "verification/rank8/evenparts/README.md"},
             {"label": "Character inversion and multiplication", "url": BLOB + PAPER + "verification/rank8/checks/ncfour.py"},
             {"label": "Three inductions and restriction matrices", "url": BLOB + PAPER + "verification/rank8/rank26.json"},
         ])

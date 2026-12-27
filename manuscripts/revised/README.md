@@ -9,9 +9,9 @@ The seven classification papers give **267 Grothendieck rings** up to based isom
 | Paper | PDF | Pages | LaTeX | Supplement | Complete source |
 |---|---|---:|---|---|---|
 | Local integrality and Brauer theory for modular categories | [PDF](local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) | 85 | [TeX](local-integrality-brauer/Local_Integrality_and_Brauer_Theory.tex) | [Computations](local-integrality-brauer/README.md) | [ZIP](local-integrality-brauer/Local_Integrality_and_Brauer_Theory.zip) |
-| New rank-eight fusion categories from new supertransitive subfactors | [PDF](rank8-subfactors/Four_subfactors.pdf) | 19 | [TeX](rank8-subfactors/Four_subfactors.tex) | [Graphs](rank8-subfactors/figures/) and [exact verification](rank8-subfactors/verification/README.md) | [ZIP](rank8-subfactors/Four_subfactors.zip) |
+| New rank-eight fusion categories from new supertransitive subfactors | [PDF](rank8-subfactors/Seven_subfactors.pdf) | 31 | [TeX](rank8-subfactors/Seven_subfactors.tex) | [Graphs](rank8-subfactors/figures/) and [exact verification](rank8-subfactors/verification/README.md) | [ZIP](rank8-subfactors/Seven_subfactors.zip) |
 
-Local integrality is used from rank two onward. The subfactor paper supplies five models in rank eight. Each paper develops its results independently of the classifications.
+Local integrality is used from rank two onward. The [subfactor paper](rank8-subfactors/README.md) supplies eight models in four Morita classes from seven inclusions. Each paper develops its results independently of the classifications.
 
 ## Classifications and related papers
 
@@ -19,15 +19,15 @@ Local integrality is used from rank two onward. The subfactor paper supplies fiv
 |---|---|---:|---|---|
 | Grothendieck rings of complex fusion categories: rank 2 | [PDF](rank2.pdf) | 2 | [TeX](rank2.tex) | [ZIP](hexagon/rank2-source.zip) |
 | Grothendieck rings of complex fusion categories: rank 3 | [PDF](rank3.pdf) | 4 | [TeX](rank3.tex) | [ZIP](hexagon/rank3-source.zip) |
-| Grothendieck rings of complex fusion categories: rank 4 | [PDF](rank4.pdf) | 11 | [TeX](rank4.tex) | [ZIP](hexagon/rank4-source.zip) |
-| Grothendieck rings of complex fusion categories: rank 5 | [PDF](rank5.pdf) | 27 | [TeX](rank5.tex) | [ZIP](hexagon/rank5-source.zip) |
+| Grothendieck rings of complex fusion categories: rank 4 | [PDF](rank4.pdf) | 12 | [TeX](rank4.tex) | [ZIP](hexagon/rank4-source.zip) |
+| Grothendieck rings of complex fusion categories: rank 5 | [PDF](rank5.pdf) | 29 | [TeX](rank5.tex) | [ZIP](hexagon/rank5-source.zip) |
 | Grothendieck rings of complex fusion categories: rank 6 | [PDF](rank6.pdf) | 95 | [TeX](rank6.tex) | [ZIP](hexagon/rank6-source.zip) |
 | Braidings, Morita equivalences and arithmetic of rank-six fusion categories | [PDF](rank6-companion.pdf) | 100 | [TeX](rank6-companion.tex) | [ZIP](hexagon/rank6-companion-source.zip) |
-| Grothendieck rings of complex fusion categories: rank 7 | [PDF](rank7.pdf) | 189 | [TeX](rank7.tex) | [ZIP](hexagon/rank7-source.zip) |
+| Grothendieck rings of complex fusion categories: rank 7 | [PDF](rank7.pdf) | 193 | [TeX](rank7.tex) | [ZIP](hexagon/rank7-source.zip) |
 | Rigidity of the exceptional rank-seven ring and two Fibonacci Hecke duals | [PDF](rank7-hecke.pdf) | 19 | [TeX](rank7-hecke.tex) | [ZIP](hexagon/rank7-hecke-source.zip) |
 | A pivotal A₂ spider in rank seven and a second unitary construction | [PDF](rank7-spider.pdf) | 16 | [TeX](rank7-spider.tex) | [ZIP](hexagon/rank7-spider-source.zip) |
 | Two rank-seven fusion rings of dimension 80 + 32√5 | [PDF](rank7-obstruction.pdf) | 7 | [TeX](rank7-obstruction.tex) | [ZIP](hexagon/rank7-obstruction-source.zip) |
-| Grothendieck rings of complex fusion categories: rank 8 | [PDF](rank8.pdf) | 2211 | [TeX](rank8.tex) | [ZIP](hexagon/rank8-source.zip) |
+| Grothendieck rings of complex fusion categories: rank 8 | [PDF](rank8.pdf) | 2207 | [TeX](rank8.tex) | [ZIP](hexagon/rank8-source.zip) |
 
 The 95-page rank-six classification contains all four new constructions, including the two Morita-equivalent quartic models and the near-group model $C_5+40$. Its separate companion develops the results on braidings, centers, Morita equivalences and fields of definition.
 
@@ -35,9 +35,13 @@ The rank-seven classification includes the noncommutative cases and the Morita c
 
 ## Rank eight
 
-The [joint paper](rank8.pdf) by Sébastien Palcoux and Kai Wang classifies the rings without a census or a multiplicity bound. Of the 134 entries in [Table 1](verification/rank8/models.tex), 99 are commutative and 35 noncommutative. Exactly 116 have a proper nontrivial fusion subcategory. The [main theorem](rank8.pdf#page=3) states the result and [§748](rank8.pdf#page=2158) completes the proof.
+The [joint paper](rank8.pdf) by Sébastien Palcoux and Kai Wang classifies the rings without a census or a multiplicity bound. Of the 134 entries in [Table 1](verification/rank8/models.tex), 99 are commutative and 35 noncommutative. Exactly 116 have a proper nontrivial fusion subcategory. The [main theorem](rank8.pdf#page=3) states the result and [§748](rank8.pdf#page=2155) completes the proof.
 
-**Finding a ring.** The [proof index](verification/rank8/PROOFS.md) gives the identification, construction, source and page for each ring. It also gives its row in [Hexagon v3](https://hexagonmath.org/2612.04377v3). No. 103 is the [Fibonacci and semion model](https://sebastienpalcoux.github.io/grothendieck-ring-classification/constructions.html#Rank8-H40) of [Theorem 38.10](rank8.pdf#page=286). The earlier rows 103–133 move forward by one. See the [correction guide](../../docs/RANK8_CHANGES.md).
+**The eight even parts.** [Section 184.1](rank8.pdf#page=929) identifies Nos. 102, 121–124, 128, 129 and 133. The [comparison programs](verification/rank8/evenparts/README.md) recover the ordered products from the characters and check them against the [eight fusion tables](rank8-subfactors/verification/fusion.json). The [seven graph pairs](rank8-subfactors/README.md) belong to the independent construction paper.
+
+**Local integrality.** Ranks two through eight recall the necessary results of [Local Integrality v2](https://hexagonmath.org/2612.06459v2) before using them in a proof. The labels beginning with L are local to each paper. The [rank-eight list](verification/rank8/Local-integrality.md) gives the 35 statements, their pages and their original references.
+
+**Finding a ring.** The [proof index](verification/rank8/PROOFS.md) gives the identification, construction, source and page for each ring. It also gives its row in [Hexagon v3](https://hexagonmath.org/2612.04377v3). No. 103 is the [Fibonacci and semion model](https://sebastienpalcoux.github.io/grothendieck-ring-classification/constructions.html#Rank8-H40) of [Theorem 38.10](rank8.pdf#page=292). The earlier rows 103–133 move forward by one. See the [correction guide](../../docs/RANK8_CHANGES.md).
 
 **Comparison with the Atlas.** The [basis maps](catalogues/rank8-atlas.json) identify all 96 realized rings in the census through multiplicity three. [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) and [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) are Nos. 94 and 96. The [comparison program](catalogues/compare_rank8.py) is separate from the classification proof.
 

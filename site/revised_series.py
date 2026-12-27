@@ -68,12 +68,12 @@ def paper_library(papers):
         <p>The <a href="{PAPERS}/rank8.pdf">rank-eight paper by Sébastien Palcoux and Kai Wang</a> includes the <a href="./constructions.html#Rank8-H40">Fibonacci and semion construction</a> missing from <a href="https://hexagonmath.org/2612.04377v3">Hexagon v3</a>. See the <a href="./review.html#rank-eight-m3">verification status</a>, <a href="{PAPERS}/verification/rank8/PROOFS.md">proof index by ring</a> and <a href="{PAPERS}/verification/rank8/README.md">code and certificates</a>.</p>
         <h3 class="series-companion-title">Two independent papers</h3>
         <ul class="series-companions">
-          <li><a href="{PAPERS}/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf">Local integrality and Brauer theory for modular categories</a> <span class="series-pages">85 pages</span><br>All seven classifications use these results. <a href="{PAPERS}/local-integrality-brauer/README.md">Source and calculations</a></li>
-          <li><a href="{PAPERS}/rank8-subfactors/Four_subfactors.pdf">New rank-eight fusion categories from new supertransitive subfactors</a> <span class="series-pages">19 pages</span><br>Four subfactors give five entries in the rank-eight table. <a href="{PAPERS}/rank8-subfactors/README.md">Graphs and verification</a></li>
+          <li><a href="{PAPERS}/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf">Local integrality and Brauer theory for modular categories</a> <span class="series-pages">85 pages</span><br>Each classification restates the results it uses from <a href="https://hexagonmath.org/2612.06459v2">v2</a>. <a href="{PAPERS}/local-integrality-brauer/README.md">Source and calculations</a></li>
+          <li><a href="{PAPERS}/rank8-subfactors/Seven_subfactors.pdf">New rank-eight fusion categories from new supertransitive subfactors</a> <span class="series-pages">31 pages</span><br>Seven inclusions realize eight rank-eight models in four Morita classes. <a href="./constructions.html#seven-subfactors">Principal and dual principal graphs</a> · <a href="{PAPERS}/rank8-subfactors/README.md">Graphs and verification</a></li>
         </ul>
         <h3 class="series-companion-title">Companion papers</h3>
         <ul class="series-companions">{companions}</ul>
-        <p class="series-resources"><a href="{PAPERS}/README.md#data-and-verification">Catalogues and exact checks</a> <a href="{PAPERS}/README.md">All source ZIPs and reading guides</a></p>
+        <p class="series-resources"><a href="{PAPERS}/README.md#data-and-verification">Catalogues and exact checks</a> <a href="{PAPERS}/README.md">All source ZIPs and reading guides</a> <a href="{GITHUB}/blob/main/manuscripts/hexagon/README.md">Hexagon versions</a></p>
       </div>"""
 
 
@@ -213,14 +213,14 @@ def home_page(source, papers):
                   "A ≥ sign marks a lower bound. This includes the rank-eight models above multiplicity three and the open band at rank nine."):
         source = source.replace(prior, "Counts in ranks 2–8 are exact. The ≥ sign marks the open rank-nine band.")
     source = source.replace("Current rank-six proofs and exact checks", "Rank-six proofs and exact checks")
-    source = replace_once(source, r'(<span id="edition-date">).*?</span>', '<span id="edition-date">23 DEC 2026</span>')
-    source = replace_once(source, r'<span id="snapshot-date">.*?</span>', '<span id="snapshot-date">Research snapshot · 23 December 2026</span>')
+    source = replace_once(source, r'(<span id="edition-date">).*?</span>', '<span id="edition-date">28 DEC 2026</span>')
+    source = replace_once(source, r'<span id="snapshot-date">.*?</span>', '<span id="snapshot-date">Research snapshot · 28 December 2026</span>')
     return source
 
 
 def rank_eight_review(source, papers):
     source = replace_once(source, r'<p class="review-meta">.*?</p>',
-                          '<p class="review-meta">Research status · 27 December 2026 · classifications in ranks 2–8</p>')
+                          '<p class="review-meta">Research status · 28 December 2026 · classifications in ranks 2–8</p>')
     source = replace_once(
         source, r'<section class="review-panel" id="current-frontier">.*?(?=<section id="rank-nine-m2">)',
         f'''<section class="review-panel" id="current-frontier"><h2>Current classification · 1 open question in the census</h2>
@@ -236,13 +236,14 @@ def rank_eight_review(source, papers):
     <h2>Rank eight and the remaining census question</h2>
     <section id="rank-eight-m3"><details class="review-details" open><summary>Rank eight · 134 realized rings</summary>
       <p>The {pdf(papers["8"], "joint paper")} by Sébastien Palcoux and Kai Wang gives 134 rings, of which 99 are commutative and 35 noncommutative. Its proof uses no census, multiplicity bound or pivotality assumption. Table 1 includes 38 models above the census limit. Complete human verification is pending.</p>
-      <p><strong>No. 103 · <a href="./index.html?ring=Rank8-H40">Fibonacci and semion</a>.</strong> Huixuan He identified an error involving the odd quadratic character at two in Proposition 38.7 of <a href="https://hexagonmath.org/2612.04377v3">Hexagon v3</a>. The <a href="./constructions.html#Rank8-H40">additional model</a> has maximum multiplicity five. <a href="{PAPERS}/rank8.pdf#page=286">Theorem 38.10</a> gives a unitary construction. The <a href="{PAPERS}/verification/rank8/checks/he40.py">exact check</a> verifies the pentagon and the positive metric. The <a href="{PAPERS}/verification/rank8/PROOFS.md">proof index</a> relates all 134 numbers to the previous edition.</p>
+      <p><strong>No. 103 · <a href="./index.html?ring=Rank8-H40">Fibonacci and semion</a>.</strong> Huixuan He identified an error involving the odd quadratic character at two in Proposition 38.7 of <a href="https://hexagonmath.org/2612.04377v3">Hexagon v3</a>. The <a href="./constructions.html#Rank8-H40">additional model</a> has maximum multiplicity five. <a href="{PAPERS}/rank8.pdf#page=292">Theorem 38.10</a> gives a unitary construction. The <a href="{PAPERS}/verification/rank8/checks/he40.py">exact check</a> verifies the pentagon and the positive metric. The <a href="{PAPERS}/verification/rank8/PROOFS.md">proof index</a> relates all 134 numbers to the previous edition.</p>
       <p><strong>No. 94 · <a href="./case.html?id=R8_3_928">R8_3_928</a>.</strong> A unitary associator realizes the quaternion ring, formerly A1. The <a href="{PAPERS}/verification/rank8/checks/a1.py">exact check</a> certifies the approximation used in the construction. The profile indices map to [0, 3, 7, 2, 6, 5, 1, 4] in the paper.</p>
-      <p><strong>No. 96 · <a href="./case.html?id=R8_3_1154">R8_3_1154</a>.</strong> Theorem 26.1 supplies the Hecke dual H₄, formerly No. 95. The profile indices map to [0, 4, 7, 1, 2, 3, 6, 5]. The <a href="{PAPERS}/rank7.tex#L14684-L14695">unitary Hecke source</a> and <a href="https://doi.org/10.1112/jlms.70532">Corollary 5.13 of Chen et al.</a> give a unitary realization.</p>
+      <p><strong>No. 96 · <a href="./case.html?id=R8_3_1154">R8_3_1154</a>.</strong> Theorem 26.1 supplies the Hecke dual H₄, formerly No. 95. The profile indices map to [0, 4, 7, 1, 2, 3, 6, 5]. The <a href="{PAPERS}/rank7.tex#L14922-L14933">unitary Hecke source</a> and <a href="https://doi.org/10.1112/jlms.70532">Corollary 5.13 of Chen et al.</a> give a unitary realization.</p>
       <p>The other three former candidates are also realized. The <a href="{PAPERS}/verification/rank8/checks/a2.py">graph construction</a> gives <a href="./index.html?ring=Rank8-R15">No. 127</a> at multiplicity 15. Its <a href="{PAPERS}/verification/rank8/checks/a3.py">Morita dual</a> gives <a href="./index.html?ring=Rank8-R">No. 131</a> at multiplicity 21. The <a href="{PAPERS}/verification/rank8/checks/a4.py">near-group construction C₇ + 42</a> gives <a href="./index.html?ring=Rank8-C7m42">No. 134</a>.</p>
-      <p><strong>No. 98 · <a href="./index.html?ring=Rank8-D10P">The fixed point construction</a>.</strong> The even part in <a href="https://arxiv.org/pdf/1507.06030v3#page=50">Liu’s third graph</a> gives a unitary model. <a href="{PAPERS}/rank8.pdf#page=420">Theorem 59.17</a> determines its duality and gives another construction from <a href="https://arxiv.org/pdf/1608.04119#page=9">Xu’s conformal embedding example</a>.</p>
-      <p><strong>No. 129 · <a href="./index.html?ring=Rank8-Q17">A noncommutative Morita partner</a>.</strong> Bimodules over 1 + U₇ realize a ring with maximum multiplicity 17. It shares the <a href="{PAPERS}/rank8.pdf#page=1012">rank-26 center</a> of Nos. 124 and 128. The <a href="{PAPERS}/verification/rank8/rank26.json">induction and restriction tables</a> give all three decompositions. The <a href="{PAPERS}/rank8.pdf#page=594">induction calculation</a> explains the multiplicity of two. The <a href="{GITHUB}/blob/main/docs/RANK8_CHANGES.md">correction guide</a> explains the numbering.</p>
-      <p>Of the 134 rings, 116 admit a proper nontrivial fusion subcategory and 18 are simple. <a href="{PAPERS}/verification/rank8/pending.tex">Table 2</a> lists the thirteen degree-eight fields excluded in the even-norm case. The <a href="{PAPERS}/rank8.pdf#page=2158">last step of the proof</a> shows that No. 48 is the only ring with dimension field of degree eight.</p>
+      <p><strong>No. 98 · <a href="./index.html?ring=Rank8-D10P">The fixed point construction</a>.</strong> The even part in <a href="https://arxiv.org/pdf/1507.06030v3#page=50">Liu’s third graph</a> gives a unitary model. <a href="{PAPERS}/rank8.pdf#page=425">Theorem 59.17</a> determines its duality and gives another construction from <a href="https://arxiv.org/pdf/1608.04119#page=9">Xu’s conformal embedding example</a>.</p>
+      <p><strong><a href="./constructions.html#seven-subfactors">Seven subfactors.</a></strong> The <a href="{PAPERS}/rank8-subfactors/Seven_subfactors.pdf">construction paper</a> gives the principal and dual principal graphs and determines the <a href="{PAPERS}/rank8-subfactors/Seven_subfactors.pdf#page=28">four Morita classes</a> among the eight models. The rank-eight paper <a href="{PAPERS}/rank8.pdf#page=929">identifies their fusion rules</a> with Nos. 102, 121–124, 128, 129 and 133. The <a href="{PAPERS}/verification/rank8/evenparts/README.md">exact checks</a> include both orders of multiplication for No. 129.</p>
+      <p><strong>No. 129 · <a href="./index.html?ring=Rank8-Q17">A noncommutative Morita partner</a>.</strong> The <a href="{PAPERS}/rank8-subfactors/Seven_subfactors.pdf#page=17">bimodules over 1 + U₇</a> realize the ring of <a href="{PAPERS}/rank8.pdf#page=1011">Theorem 209.2</a> at maximum multiplicity 17. It shares the <a href="{PAPERS}/rank8.pdf#page=1011">rank-26 center</a> of Nos. 124 and 128. The <a href="{PAPERS}/verification/rank8/rank26.json">induction and restriction tables</a> give all three decompositions. The <a href="{PAPERS}/rank8.pdf#page=599">induction calculation</a> explains the multiplicity of two. The <a href="{GITHUB}/blob/main/docs/RANK8_CHANGES.md">correction guide</a> explains the numbering.</p>
+      <p>Of the 134 rings, 116 admit a proper nontrivial fusion subcategory and 18 are simple. <a href="{PAPERS}/verification/rank8/pending.tex">Table 2</a> lists the thirteen degree-eight fields excluded in the even-norm case. The <a href="{PAPERS}/rank8.pdf#page=2155">last step of the proof</a> shows that No. 48 is the only ring with dimension field of degree eight.</p>
       <p><a href="./index.html?rank=8#rings">Browse all 134 models</a> · <a href="./records.html?rank=8">Census records</a> · <a href="{PAPERS}/catalogues/rank8.json">Multiplication tables</a> · <a href="{PAPERS}/catalogues/rank8-atlas.json">96 exact basis maps</a> · <a href="{PAPERS}/verification/rank8-reproduction.zip">Proofs and computation files</a></p>
     </details></section>
     ''')
@@ -370,7 +371,10 @@ def render_pages(site, papers):
             'such classifications. For example, the <a href="./records.html?rank=8">rank-eight census</a> '
             'contains 96 realized rings through multiplicity three. The <a href="./index.html?rank=8#rings">full catalogue</a> '
             'includes 38 more, for a total of 134. The <a href="./review.html#rank-eight-m3">proof of completeness</a> '
-            'does not use the census.</p>'
+            'does not use the census. Each of the seven papers states the results it uses from '
+            f'<a href="{PAPERS}/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf">local integrality and Brauer theory</a>. '
+            'The <a href="./constructions.html#seven-subfactors">seven subfactors</a> illustrate how one inclusion can give '
+            'different Grothendieck rings on its two sides.</p>'
         )
         if 'id="series-proof-scope"' in source:
             source = replace_once(source, r'<p id="series-proof-scope">.*?</p>', note)

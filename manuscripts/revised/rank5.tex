@@ -6,12 +6,15 @@
 \setlength{\emergencystretch}{1.2em}
 \usepackage{xcolor}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{liresult}{Lemma}
+\renewcommand{\theliresult}{L\arabic{liresult}}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
+\newtheorem{liexample}[liresult]{Example}
 \DeclareMathOperator{\FPdim}{FPdim}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\Rep}{Rep}
@@ -39,7 +42,7 @@
 \usepackage[colorlinks=true,allcolors=ink,linktoc=page]{hyperref}
 \hypersetup{pdftitle={Grothendieck rings of complex fusion categories: rank 5},
  pdfauthor={Sébastien Palcoux},
- pdfsubject={AI-assisted draft for author review}}
+ pdfsubject={AI-assisted. Complete human verification is pending.}}
 \title[Grothendieck rings of rank 5]{Grothendieck rings of complex fusion categories: rank 5}
 \author{S\'ebastien Palcoux}
 \address{Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing 101408, China}
@@ -111,9 +114,10 @@ The action of the invertibles reduces the problem to small
 multiplication tables and to the case $G=\{\one\}$. In this
 last case the degree of $\Q(D)$ controls the number of rows
 outside the dimension orbit. Local invariance and the conductor
-criterion of \cite{LI} restrict their reductions at primes
-dividing the codegrees. The rank restriction at three rules
-out codegree three altogether in this perfect irrational case.
+criterion (Lemmas~\ref{lem:blocks} and~\ref{li:conductor}) restrict
+their reductions at primes dividing the codegrees. The restrictions
+at three rule out codegree three altogether in this perfect
+irrational case (Lemma~\ref{lem:three-block}).
 In degree three these restrictions and
 the two rotations determine a norm. In degree four a bound
 on the index of an order makes a congruence impossible. In
@@ -179,7 +183,7 @@ $|G|$&$D$&$\mu$&Realization or fusion rules\\
  &24&1&$\Rep(S_4)$\\
  &24&1&The twisted $S_4,S_3$ construction \cite[\S3.5, no.~11]{LPR}\\
  &$15+5\sqrt5$&1&$\Ad(\SU(2)_8)$\\
- &$48+24\sqrt3$&3&$C_2$-equivariantization of $C_3+6$\\
+ &$48+24\sqrt3$&3&$C_2$-equivariantization of $C_3+6$ (Example~\ref{li:action})\\
 \addlinespace
 1&$11/(4\sin^2(\pi/11))$&1&$\Ad(\SU(2)_9)$\\
  &$7(1+2\cos(2\pi/7))^2$&2&$\Ad(\SU(3)_4)$\\
@@ -228,6 +232,22 @@ multiplicities, whose sums give the ordinary constants.
 In particular every conjugate of $e_X$ has modulus at most
 $d_X$ by spectral domination.
 
+Write $\tau$ for the unit coefficient on either quotient.
+For a simple module $V$ over its complexification, $\Tr_V$
+denotes the ordinary matrix trace.
+
+\begin{liresult}[Quotient traces and the sign object {\cite[\S5.7]{LI}}]\label{li:quotient}
+The pairing $\tau(ab)$ is perfect, with dual bases $X,X^*$.
+The complexified quotient is semisimple and
+\[
+        \tau=\sum_V \Tr_V/f_V
+\]
+with algebraic integers $f_V$, the formal codegrees. On viewing $V$
+as a module over the sphericalization ring its codegree is $2f_V$.
+The negative lift $\varepsilon$ has a central lift $J$ of order
+two, of dimension and twist $-1$.
+\end{liresult}
+
 \begin{lemma}\label{lem:comm}
 Both orders are commutative. In either one the coefficient of the
 unit satisfies
@@ -238,20 +258,18 @@ unit satisfies
 The number of real rows is the number of self-dual simples.
 \end{lemma}
 \begin{proof}
-In either basis $\tau(XY^*)=\delta_{X,Y}$, since a unit in the
-product of a lift and its dual cannot be accompanied by
-$\varepsilon$. The regular algebra over $\C$ is closed under
-adjoints and hence semisimple. Its only possible noncommutative
+By Lemma~\ref{li:quotient} either complexified order is
+semisimple. Its only possible noncommutative
 shape is $\C\oplus M_2(\C)$. The unique scalar character would
 be $d$ or $e$ and would have five nonzero integer entries by
 Galois invariance. Thus its squared length $a$ would be at least
-five. Write $\tau$ on the two summands as a linear combination
-of the ordinary traces. These coefficients
-are reciprocals of algebraic integers by trace duality in either
-quotient \cite[\S5.7]{LI}. For the scalar character $\chi$ the codegree
+five. In the trace formula of Lemma~\ref{li:quotient} the
+two summands are the scalar character and a two-dimensional trace.
+For the scalar character $\chi$ the codegree
 is $a$, since $\sum_X\chi(X^*)X$ is $a$ times the corresponding
 idempotent. Evaluation at the unit forces the other codegree
-to be $2a/(a-1)$, impossible.
+to be $2a/(a-1)$, a rational number strictly between two and
+three, contrary to integrality.
 
 In the commutative case the rows are mutually orthogonal and
 $\chi(X^*)=\overline{\chi(X)}$ by simultaneous unitary diagonalization.
@@ -259,7 +277,7 @@ This gives \eqref{eq:tau}. Taking the trace of the linear extension
 of duality on the basis and on primitive idempotents proves the count.
 \end{proof}
 
-The $f_\chi$ are the formal codegrees. All entries are cyclotomic
+All entries are cyclotomic
 integers by \cite[Theorem~8.51]{ENO}, applied to the sphericalization,
 whose complexified ring is the product of the two algebras.
 The squared length of a row is totally positive. The two distinguished
@@ -322,9 +340,9 @@ label in the trace of double braiding, normalized by $\dim\cD$.
 Write $\Theta$ for the diagonal twist. The labels are central
 simples, including the unit $\one$, also called the vacuum.
 
-We use the following formulas from \cite[Proposition~2.4, Theorems~2.5
-and~2.13, Example~2.9]{OstrikRank3}, with the convention of
-\cite[(5.1)]{LI}. The character rows of
+\begin{liresult}[Induction labels {\cite[Proposition~2.4, Theorems~2.5
+and~2.13, Example~2.9]{OstrikRank3}, \cite[(5.1)]{LI}}]\label{li:induction}
+The character rows of
 $K_0(\cD)$ index distinct simples $A_\chi$ in the center, labeled
 so that, with codegrees $f$ in this ring,
 \begin{equation}\label{eq:induct}
@@ -334,6 +352,8 @@ so that, with codegrees $f$ in this ring,
  \qquad S_{A_\chi,Y}=\chi(FY)/f_\chi .
  \end{gathered}
 \end{equation}
+\end{liresult}
+
 Thus the modular character of $A_\chi$ in our convention is
 $Y\mapsto\chi(FY)$. Using the undualized double braiding instead
 exchanges the indexing labels $A_\chi$ and $A_{\bar\chi}$.
@@ -342,22 +362,25 @@ is fixed by $S$ as well as by $\Theta$. Indeed its image has
 $Y$-coordinate $\tau(FY)$ by \eqref{eq:tau}, which is $[I(\one):Y]$.
 
 \subsection{The two sectors}
-In $\cD=\cS$ the codegrees in \eqref{eq:induct} are $2f_\chi$
+In $\cD=\cS$, Lemma~\ref{li:quotient} gives the codegrees
+$2f_\chi$ in \eqref{eq:induct},
 where henceforth $f_\chi$ is taken in the corresponding quotient.
 In particular $A_e=\one$ and
 \begin{equation}\label{eq:up}
  \dim A_\chi=E/f_\chi,\qquad
  S_{A_\chi,Y}=\chi(FY)/(2f_\chi).
 \end{equation}
-The sign object has a central lift $J$ of order two with
-dimension and twist $-1$ \cite[\S5.7]{LI}. Thus
+For the central lift $J$ of Lemma~\ref{li:quotient},
 $I(\varepsilon)=JI(\one)$ is disjoint from $I(\one)$ by
-dimension signs, so the unit coefficient of $FA_\chi$
+dimension signs. Hence the unit coefficient of $FA_\chi$
 is one in both quotients.
 
 The ratios $\kappa_Y=S_{J,Y}/S_{\one,Y}$ are signs by the modular
 character formula. An arbitrary label is called ordinary or
-signed according as $\kappa_Y$ is $+1$ or $-1$. Balancing gives
+signed according as $\kappa_Y$ is $+1$ or $-1$. The scalar of
+the double braiding with $J=J^*$ is $-\kappa_Y$ since
+$\dim J=-1$. Thus $\theta_J=-1$ cancels this sign in balancing,
+and we have
 \begin{equation}\label{eq:kappa}
  \kappa_{A_\chi}=\chi(\varepsilon),\quad
  \kappa_{JY}=\kappa_Y,\quad
@@ -365,7 +388,12 @@ signed according as $\kappa_Y$ is $+1$ or $-1$. Balancing gives
  \theta_{JY}=\kappa_Y\theta_Y .
 \end{equation}
 
-\begin{lemma}\label{lem:columns}
+A sign grading assigns signs to the simples of $\cC$ so that
+the sign of each summand of a product is the product of the
+two signs. We call the signed rows outside the Galois orbit of $e$
+\emph{complementary}.
+
+\begin{lemma}[Columns and descent {\cite[Propositions~5.19--5.20 and their proofs]{LI}}]\label{lem:columns}
 For a cyclotomic automorphism $g$ put $P_g=A_{ge}$, $U_g=FP_g$
 and $V=FA_d$. For either type of row
 \begin{equation}\label{eq:uv}
@@ -376,18 +404,15 @@ All codegrees lie in $K$, a totally real abelian field.
 Each is a $d$-number, meaning that all its conjugates are associates.
 The ratio $\alpha=E/D$ is a totally positive algebraic integer,
 least at the given embedding.
-If $D$ is irrational, both dimension characters have field $K$.
+The fields $\Q(d),\Q(e)$ generated by the two dimension
+characters contain $K$ and their Galois groups over $K$ embed
+in the group of sign gradings. If all complementary codegrees
+are rational and either $k\le3$ or $D$ is a unit at a place
+above two, some Galois conjugate of $\cC$ is pseudo-unitary.
 \end{lemma}
 
-\begin{proof}
-Use \cite[Propositions~5.19--5.20 and their proofs]{LI}
-with $P=V$. The two formulas come from symmetry of $S$ at
-$A_\chi,P_g$ and $A_\chi,A_d$. For the minimum, take the
-signed and ordinary dimension characters in the first formula
-and use $E/g(E)=e(U_g)\le d(U_g)=D/g(D)$. If $D$ is irrational,
-Lemma~\ref{lem:proper} excludes every nontrivial sign grading,
-so both relative Galois groups are trivial.
-\end{proof}
+If $D$ is irrational, Lemma~\ref{lem:proper} excludes nontrivial
+sign gradings. Thus $\Q(d)=\Q(e)=K$ by Lemma~\ref{lem:columns}.
 
 The $d$-number property implies $N_K(D)\mid(\Tr_K D)^k$,
 since $\Tr_K(D)/D$ is integral. At any prime the valuations
@@ -404,8 +429,9 @@ replace $\cC$ by a Galois conjugate maximizing $E$ and take
 positive lifts anew. The fusion rules and $D$ are unchanged.
 Once $E=D$ we may use \eqref{eq:induct} directly in the
 positive spherical conjugate, with $A_d=\one$, $P_g=A_{gd}$.
-The same argument then gives $\chi(FP_g)=f_\chi/g(f_\chi)$
-and $D/f_\chi$ is an algebraic integer.
+Then $D/f_\chi$ is an algebraic integer, and symmetry of $S$
+in Lemma~\ref{li:induction} gives
+$\chi(FP_g)/f_\chi=S_{A_\chi,P_g}=g(d(FA_\chi)/D)=1/g(f_\chi)$.
 
  \section{Rotation and reduction at a prime}\label{sec:local}
 Until further notice $\cD$ is any spherical fusion category with commutative
@@ -442,14 +468,18 @@ the vacuum and abbreviate $\nu=\nu_2$, $\nu_X=\nu_2(X)$.
 For a simple $Y$ of the center the $n$th power of this rotation is
 $\theta_Y^{-1}$, and the traces of all its powers lie in
 $\Q(\zeta_N)$ \cite[Lemmas~2.5, 2.7 and Proposition~5.7]{NgCong}.
-In our convention, adjunction and \cite[(5.13)]{LI} give
+
+\begin{liresult}[Inserted indicators {\cite[proof of Theorem~5.1 and (5.13)]{LI}}]\label{li:insert}
+With $I(X)$ denoting its multiplicity vector, for $n\ge1$ one has
 \begin{equation}\label{eq:insert}
  \nu_n^Y(X)=(S\Theta^n I(X))_Y,\qquad
  \nu_n^Y=\sum_W S_{Y,W}\theta_W^n [FW],\qquad
  (S\Theta^n S)_{Y,A_\chi}=\chi(\nu_n^Y)/f_\chi .
 \end{equation}
+\end{liresult}
+
 Charge conjugation commutes with $S,\Theta$ and takes $I(X)$ to
-$I(X^*)$. Hence $\nu_n^{Y^*}(X^*)=\nu_n^Y(X)$, with no complex
+$I(X^*)$. Thus Lemma~\ref{li:insert} gives $\nu_n^{Y^*}(X^*)=\nu_n^Y(X)$, with no complex
 conjugation on the right. In particular the twist trace on $I(X)$ is
 $\dim\cD\,\nu_n(X)$ for the $n$th power. On simple objects
 $\nu_1(X)=[X:\one]$ and $\nu_X$ vanishes off the self-duals,
@@ -468,42 +498,51 @@ in odd dimension.
 \end{proof}
 
 \subsection{Blocks and columns}
-Fix a place above a prime $p$ in a cyclotomic splitting field.
-A block consists of the characters with a given reduction at
-this place. Because the ring is commutative, the decomposition
-columns are precisely the indicator vectors of these blocks.
+Fix a place above $p$ in a cyclotomic splitting field. A block $B$
+consists of all rows with a given reduction. In the commutative
+case its decomposition column is $h_B=\sum_{\chi\in B}A_\chi$
+in the central basis. The local factor at $p$ is the subgroup of
+$\SL_2(\Z/N)$ congruent to the identity modulo the prime-to-$p$
+part of $N$.
 
-\begin{lemma}\label{lem:blocks}
-For a block $B$ the vector $S\sum_{\chi\in B}A_\chi$ is supported
-on twists of order prime to $p$. If $f_\rho$ has prime-power
-norm supported at $p$, then
+\begin{lemma}[Block columns {\cite[Theorems~5.11, 5.15 and (5.12)]{LI}}]\label{lem:blocks}
+The local factor at $p$ fixes $h_B$, and $S h_B$ is supported
+on twists of order prime to $p$. If the absolute norm of the
+full codegree $f_\rho$ is a power of $p$, then
 \[
        \sum_{\chi\in B} S_{A_\rho,A_\chi}=[\rho\in B].
 \]
-In the sphericalization at two the ordinary and signed sums
-of reciprocal quotient codegrees agree on each block, and
-dyadic-unit codegrees match individually.
+At two, common lifts identify the two quotient orders modulo
+two. For each residue character, the ordinary and signed rows
+reducing to it have equal sums of reciprocal quotient codegrees.
+Reduction matches the dyadic-unit codegrees individually.
 \end{lemma}
-\begin{proof}
-The local factor fixes the decomposition column by
-\cite[Theorem~5.11]{LI}, hence fixes its $S$-transform as well.
-This gives the support assertion. The sum is \cite[(5.12)]{LI}.
-The last assertion is \cite[Theorem~5.15]{LI}, identifying the
-two bases by choosing the same lifts.
-\end{proof}
 
-We also use the conductor criterion \cite[Proposition~6.1 and
-Lemma~6.2]{LI} in either order. Normalize the valuation by
-$v(p)=1$. An inertia orbit of size $e$ has conductor exponent
-$ev(f)-d'$ for codegree $f$ and different exponent $d'$ over
-the unramified base, with $d'=e-1$ in the tame case.
-At exponent zero the orbit is the entire block.
-Exponent one forces exactly one other inertia orbit in the
-block, also of exponent one. This applies in particular to
-an unramified row with $v(f)=1$. A rational row's unique
-partner orbit must be stable under Frobenius.
+In either quotient, group the rows into orbits under inertia,
+the subgroup acting trivially on the residue field. Over the
+maximal unramified subfield of the local splitting field, each orbit
+corresponds to a totally ramified field factor. Let $\mathcal O$
+be the product of their integer rings. For the order $A$ after
+this unramified extension, its conductor is the largest ideal
+of $\mathcal O$ contained in $A$.
 
-\begin{lemma}\label{lem:coprime}
+\begin{liresult}[Conductor criterion {\cite[Proposition~6.1 and Lemma~6.2 with its proof]{LI}}]\label{li:conductor}
+Normalize $v(p)=1$. For an inertia orbit of size $e$ and
+codegree $f$, the conductor in the corresponding factor is
+$f\mathfrak D^{-1}$, where $\mathfrak D^{-1}$ is the lattice
+dual to its integer ring for the field trace. The conductor
+exponent is $ev(f)-d'$, with $d'$ the different exponent,
+equal to $e-1$ if $p\nmid e$. At exponent zero the orbit is
+the whole block. At exponent one the block contains exactly
+one other inertia orbit, also of exponent one.
+\end{liresult}
+
+In particular an unramified row with $v(f)=1$ has just one
+partner orbit. For a rational row this partner is stable
+under Frobenius, which acts on the residue field by $p$th powers.
+
+\begin{lemma}[Prime support and coprime rotations {\cite[Corollary~5.12 and Proposition~5.13]{LI}}]\label{lem:coprime}
+Use the full codegree $f_\chi$ of $\cD$.
 The primes occurring in twist orders on the support of the
 $A_\chi$ column of $S$ are precisely those dividing the norm
 of $f_\chi$. If $n$ is coprime to that norm, take a unit $l$
@@ -514,20 +553,13 @@ supported on this norm. At any twist-one label $P$,
  \qquad \chi(\nu_n)/f_\chi=\sigma_l^{-1}(1/f_\chi).
 \end{equation}
 In particular $\chi(\nu)=1$ for an odd rational codegree.
-Here we use the full codegrees of $\cD$.
 \end{lemma}
-\begin{proof}
-This is \cite[Corollary~5.12 and Proposition~5.13]{LI}
-applied to a single column. The inverse in \eqref{eq:coprime}
-comes from \eqref{eq:galois} and
-$S\Theta^l S=\Theta^{-l^{-1}}S H(l)\Theta^{-l^{-1}}$.
-\end{proof}
 
  \section{Two estimates on the same representation}\label{sec:rotation}
 We now use $\cD=\cS$ before descent and $\cD=\cC$ in a
 positive conjugate after descent. In either case assume that
 the dimension characters have field $K$. Let
-$\Gamma=\Gal(K/\Q)$, of order $k$. A nontrivial character
+$\Gamma=\Gal(K/\Q)$, of order $k$. A character
 $\eta$ of $\Gamma$ has Dirichlet conductor $c$ through
 \eqref{eq:galois}, since $K$ lies in the cyclotomic field of
 the representation by the vacuum entry at $A_d$. Set
@@ -542,39 +574,24 @@ conductors and the conductor--discriminant formula used below,
 see \cite{Washington}.
 
 \subsection{The projection}
-We use the extension of the dimension-block bound
-\cite[Lemma~4.1]{SchopierayBlock} to the two quotient orders
-in \cite[Theorem~6.20]{LI}. Here both dimension fields
-equal $K$, and each character is counted once.
+In the positive model put $b_\chi=\chi(\nu)/f_\chi$ and
+$y=b_d=d(\nu)/D$. Before descent the following rule specifies
+the signed version. Use one lift $\widetilde X$ of each simple
+and denote its class in $T$ by $[\widetilde X]_-$.
 
-\begin{lemma}\label{lem:projection}
-In the center of the sphericalization,
+\begin{liresult}[Second indicators {\cite[Corollary~5.16 and its proof]{LI}}]\label{li:signed}
+In the sphericalization the two lifts of each self-dual simple
+have opposite second indicators. The class
 \[
- c(2P_R+P_T)\le4,\qquad
- c\max(P_R,P_T)\le\gcd(c,4),\qquad
- \sqrt c\,|\widehat q|+cP_R\le2.
+ z=\sum_X\nu_2(\widetilde X)[\widetilde X]_-
 \]
-In a positive model $cP_R\le1$.
-\end{lemma}
-\begin{proof}
-Apply \cite[Theorem~6.20]{LI} with $P=P_R$ and $Q=P_T$.
-In the positive center use the single-order bound at $l=1,m=0$.
-\end{proof}
+is independent of the choices. The full indicator class maps to
+$2z$ in the signed quotient and to zero in the ordinary quotient.
+\end{liresult}
 
-\subsection{Adding the second rotation}
-For a positive model use $y=d(\nu)/D$.
-In the sphericalization the two lifts of a self-dual simple have
-opposite second indicators. Indeed changing the lift negates the
-pivotal transpose on its one-dimensional self-duality space.
-Let $z$ be the signed class of the sum of the lifts with positive
-indicator, and set $y=e(z)/E$. The full indicator class maps to
-$2z$ in the signed quotient and to zero in the ordinary quotient,
-as in \cite[Corollary~5.16]{LI}.
-Thus the quantity $b_e$ of \cite[Theorem~6.20]{LI}
-is exactly $y$ in either convention, using $e=d$ after descent.
-
-\begin{lemma}\label{lem:rotation}
-For complex $l,m$ define
+Thus $z$ is the signed class of the sum of lifts with positive
+indicator. Put $b_\chi=\chi(z)/f_\chi$ on signed rows and
+$y=b_e=e(z)/E$. For $l,m\in\C$ set
 \[
  H_\eta(l,m)=\frac1{\sqrt c}
  \begin{cases}
@@ -582,19 +599,42 @@ For complex $l,m$ define
  \max\{|l|,2|m|\},&c\text{ even}.
  \end{cases}
 \]
-Then $|l\widehat x+m\widehat y|\le H_\eta(l,m)$ in a positive
-model, and $|l\widehat q/2+m\widehat y|\le H_\eta(l,m)$ in the
-sphericalization.
+Here $\eta(2)$ uses the primitive character modulo $c$.
+At the trivial character take $c=1$ and $\eta(2)=1$.
+The next result extends the dimension-block estimate of
+\cite[Lemma~4.1]{SchopierayBlock} to both orders.
+
+\begin{lemma}[Joint Fourier bounds {\cite[Theorem~6.20, (6.19)--(6.20) and proof]{LI}}]\label{lem:projection}
+The $b_\chi$ belong to $K$ and transform equivariantly under
+Galois conjugation of $\chi$. In the positive model,
+\[
+ \frac1k\sum_{\chi\text{ ordinary}}
+   |l\widehat{1/f_\chi}+m\widehat{b_\chi}|^2\le H_\eta(l,m)^2,
+ \qquad cP_R\le1 .
+\]
+In the sphericalization,
+\[
+ \frac{|l|^2}2 P_R+\frac1k\sum_{\chi\text{ signed}}
+   |\tfrac l2\widehat{1/f_\chi}+m\widehat{b_\chi}|^2\le H_\eta(l,m)^2,
+\]
+\[
+ c(2P_R+P_T)\le4,\qquad
+ c\max(P_R,P_T)\le\gcd(c,4),\qquad
+ \sqrt c\,|\widehat q|+cP_R\le2.
+\]
 \end{lemma}
 
+\subsection{Restriction to the dimension orbit}
+\begin{lemma}\label{lem:rotation}
+For complex $l,m$ we have $|l\widehat x+m\widehat y|\le H_\eta(l,m)$
+in a positive model, and $|l\widehat q/2+m\widehat y|\le H_\eta(l,m)$
+in the sphericalization.
+\end{lemma}
 \begin{proof}
-In \cite[(6.19)--(6.20)]{LI} retain the $k$ rows of the
+In Lemma~\ref{lem:projection} retain the $k$ rows of the
 dimension orbit. Their summands have equal modulus since
-$\widehat{g(a)}=\eta(g)^{-1}\widehat a$. The phase in the
-odd-conductor bound comes from the factor $H(2)$ acting
-on the source in the odd part of $S\Theta^2S$.
+$\widehat{g(a)}=\eta(g)^{-1}\widehat a$.
 \end{proof}
-
 
 \paragraph{Checking the phase at conductor seven.}
 Consider $\Ad(\SU(3)_4)$ with the products in Section~\ref{sec:cubic}.
@@ -613,15 +653,19 @@ in $H_\eta$ would give $\sqrt3\le3/2$ on taking
 $l=-\eta(2)^{-1}$ and $m=1$.
 
 \subsection{The constant coefficient}
-Write $s=\Tr_K x$ and $t=\Tr_K q$. In a positive model put $t=s$.
+Write $s=\Tr_K x$, $t=\Tr_K q$ and $Q=\Tr_K y$.
+In a positive model put $t=s$.
 The following estimate is effective when the dimension orbit accounts
 for most of the rank.
 
-\begin{lemma}\label{lem:constant}
-With $Q=\Tr_K y$ we have
+\begin{liresult}[Constant coefficient {\cite[Proposition~6.22]{LI}}]\label{li:constant}
+In rank five we have
 \begin{equation}\label{eq:constant}
        1\ge Q\ge 2|t-k/5|+2k/5-1 .
 \end{equation}
+\end{liresult}
+
+\begin{lemma}\label{lem:constant}
 In the positive case, for any collection of rational character
 rows outside the dimension orbit,
 \[
@@ -632,8 +676,7 @@ in the positive case. In the signed quotient of the sphericalization
 the corresponding statement is $\chi(z)\equiv f_\chi\bmod2$.
 \end{lemma}
 \begin{proof}
-The bound \eqref{eq:constant} is \cite[Proposition~6.22]{LI}
-at rank five. For the squared norm bound use \cite[(6.19)]{LI}
+For the squared norm bound use Lemma~\ref{lem:projection}
 with trivial character and $(l,m)=(0,1)$. The $k$ dimension
 rows contribute $Q^2$ in total. Each specified rational row
 contributes $k|\chi(\nu)/f_\chi|^2$.
@@ -641,7 +684,8 @@ contributes $k|\chi(\nu)/f_\chi|^2$.
 For parity, the two entries in a dual pair are
 equal integers and contribute evenly to the squared length.
 On a self-dual column the coefficient of $\nu$ in the positive
-case or of $z$ in the signed quotient is a sign. The congruence
+case or of $z$ in the signed quotient is a sign, by
+Lemma~\ref{li:signed} in the latter case. The congruence
 then follows from $n^2\equiv\pm n\bmod2$.
 \end{proof}
 
@@ -656,7 +700,7 @@ The contribution of the $e$-orbit to $\tau(V)$ is
 $\Tr_K(q\alpha)=s$.
 
 \subsection{Rational complementary codegrees in degrees two and three}
-By \cite[Proposition~5.19]{LI}, for $k=2,3$ a positive
+By Lemma~\ref{lem:columns}, for $k=2,3$ a positive
 conjugate exists whenever the signed codegrees outside the
 dimension orbit are rational. This is automatic at $k=3$,
 since the two remaining codegrees belong to $K$ and have
@@ -801,12 +845,22 @@ Thus $EW\ge34$ and $E\ge48$, so $\lambda W^2\ge
 This proves descent in quadratic degree.
 
  \subsection{Quartic descent}\label{sec:desc-quartic}
-Here each algebra is $K\times\Q$ and all simples are self-dual.
+The following restriction applies before choosing any spherical
+structure on $\cC$.
+
+\begin{liresult}[Codegree three {\cite[Theorem~6.13]{LI}}]\label{li:three}
+Suppose $\rank\cC=5$ and $D$ is irrational. If either quotient
+order has a character of codegree three, then $K$ is quadratic
+and three splits or ramifies in $K$. In each order there is a
+unique such character, and it is rational.
+\end{liresult}
+
+Now suppose $k=4$. Then each algebra is $K\times\Q$ and all simples are self-dual.
 Let $f,g$ be the ordinary and signed rational codegrees, so
 $s=1-1/f$, $t=1-1/g$. In the signed algebra the class $V=FA_d$
 is $(\alpha,r)$ with $r=g/f$ by its unit coefficient.
 In particular $f\mid g$. Lemma~\ref{lem:desc-two} excludes $f=2$.
-Codegree three would force $k=2$ by \cite[Theorem~6.13]{LI}.
+Codegree three would force $k=2$ by Lemma~\ref{li:three}.
 Hence $g\ge f\ge4$.
 
 Suppose $E<D$. The four conjugates of $\alpha$ are distinct.
@@ -879,7 +933,7 @@ Let $g=4$, $y=e(z)/E$, $Q=\Tr_K y$, where $z$ is the indicator
 sum. Then $1-Q=\psi(z)/4$ for the signed rational row $\psi$,
 with $\psi(z)\equiv\sum_X\psi(X)^2\equiv0\bmod2$ since all
 five indicator coefficients are signs.
-Lemma~\ref{lem:constant} gives $1\ge Q\ge7/10$, hence $Q=1$.
+Lemma~\ref{li:constant} gives $1\ge Q\ge7/10$, hence $Q=1$.
 Thus $\sum y_i^2/q_i=5$ by orthogonality.
 Let $w$ sum the $y_i$ on the same two positions.
 At even conductor apply the pair estimate instead to $q+y$,
@@ -1086,7 +1140,7 @@ at two by Nakayama's lemma, contrary to the discriminant.
 The induction units $D/\sigma D$ therefore reduce to one.
 Thus $W$ has residue one, making $\Tr(1/W)$ a dyadic unit, contrary
 to $\Tr(1/W)=2^a$. Thus $N(D)$ is odd. As the signed
-orbit is full, \cite[Proposition~5.19]{LI} gives descent.
+orbit is full, Lemma~\ref{lem:columns} gives descent.
 
  \section{Fixed simples and the near-group rules}\label{sec:small}
 This completes spherical descent in every degree. From now on work
@@ -1472,6 +1526,20 @@ finite groups, with the relative tensor products obtained by the
 orthogonal averaging projections.
 
  \section{An involution exchanging two simples}\label{sec:action}
+
+After the descent in Section~\ref{sec:descent} we can use both
+parts of the following refinement of Lemma~\ref{li:three}.
+
+\begin{liresult}[Splitting and ramification {\cite[Corollary~6.14 and Theorem~6.18]{LI}}]\label{li:threecases}
+Let $\cC$ be spherical of rank five with irrational $D$ and an
+ordinary character of codegree three.
+If three splits in $K$, then besides this row and the dimension
+pair there is a rational row of codegree $h\ge12$ with
+$\Tr_{K/\Q}(1/D)=1/h$.
+If three ramifies in $K$, the Frobenius--Perron dimensions are
+$1,1,2,3+2\sqrt3,3+2\sqrt3$, and $D=48+24\sqrt3$.
+\end{liresult}
+
 \begin{proposition}\label{prop:action}
 Suppose $D$ is irrational, $|G|=2$, and the nontrivial invertible
 $g$ exchanges $X,Y$ and fixes $Z$. There are two rings.
@@ -1590,9 +1658,9 @@ is irrational, a contradiction.
 \paragraph{The case $u=0$.}
 Here $z=2$, $v=-1$, $m=l=1$, $r=0$ and $w^2=3+nw$.
 The rational row has codegree three, with $s=1/6$.
-Thus three ramifies by \cite[Theorem~6.13 and Corollary~6.14]{LI},
-since splitting would require $s\le1/12$. By
-\cite[Theorem~6.18]{LI} we get $c=12$, $w=3+2\sqrt3$
+By Lemmas~\ref{li:three} and~\ref{li:threecases} three ramifies,
+since splitting would require $s\le1/12$. The ramified list
+in Lemma~\ref{li:threecases} gives $c=12$, $w=3+2\sqrt3$
 and $D=48+24\sqrt3$, so $n=6$.
 
 A nonzero $t$ would give the same
@@ -1607,14 +1675,26 @@ This establishes the second row.
 \paragraph{Realizations.}
 The first row has labels $0,8,2,6,4$ in
 $\Ad(\mathrm{SU}(2)_8)$, in the order $\one,g,X,Y,Z$.
-The second comes from a unitary $C_2$-action on a
-near-group category of type $C_3+6$, the type observed
-by Liu and Snyder
-\cite[remark before Definition~10.1]{LiuYB}.
-For the action on Izumi's model see \cite[Example~6.23]{LI}.
-The two fixed simples have two lifts apiece and the free
-orbit gives $Z$ \cite[Corollary~2.13]{BurciuNatale}.
-The products computed in that example give the second row.
+For the second row use the near-group type observed by Liu
+and Snyder \cite[remark before Definition~10.1]{LiuYB}.
+The equivariantization consists of objects with compatible
+isomorphisms from their translates under the action.
+
+\begin{liexample}[An involution on $C_3+6$ {\cite[Example~6.23]{LI}}]\label{li:action}
+There is a unitary $C_2$-action on Izumi's unitary near-group
+category of type $C_3+6$ that inverts $C_3$ and fixes the
+noninvertible $\rho$. In the equivariantization the unit
+gives $\one,g$, the object $\rho$ gives $X,Y=gX$, and the free
+orbit gives $Z$. With $V=X+Y$ one has
+\[
+ g^2=\one,\qquad gZ=Z,\qquad X^2=\one+Z+3V,\qquad
+ XZ=V,\qquad Z^2=\one+g+Z .
+\]
+\end{liexample}
+
+These are precisely the second set of products in
+Proposition~\ref{prop:action}. For the labelling by orbits and
+stabilizer representations see \cite[Corollary~2.13]{BurciuNatale}.
 
  \section{Generators when the unit is the only invertible}\label{sec:perfect}
 We call a category \emph{perfect} if its only invertible simple is
@@ -1714,13 +1794,13 @@ there is no character of codegree three.
 \begin{proof}
 By Lemma~\ref{lem:comm} all characters are one-dimensional.
 If one has codegree three, then $K$ is quadratic and three
-splits or ramifies by \cite[Theorem~6.13]{LI}. At ramification,
-apply \cite[Theorem~6.18]{LI}, using sphericality from
-Section~\ref{sec:descent}. The only rank-five list contains a
-second invertible. In the split case \cite[Corollary~6.14]{LI}
-gives a fourth row of codegree $h\ge12$ with $\Tr_K(1/D)=1/h$.
-The fifth row then has reciprocal codegree $2/3-2/h\ge1/2$,
-impossible by Lemma~\ref{lem:smallrows} and the mass identity.
+splits or ramifies by Lemma~\ref{li:three}. At ramification
+Lemma~\ref{li:threecases} gives a second invertible. In the split
+case the same lemma gives a fourth row of codegree $h\ge12$
+with $\Tr_K(1/D)=1/h$. By \eqref{eq:tau} the fifth codegree
+has reciprocal $2/3-2/h\ge1/2$. This codegree is a rational algebraic integer
+strictly greater than one, so it equals two, contradicting
+Lemma~\ref{lem:smallrows}.
 \end{proof}
 
  \section{The quadratic field}\label{sec:perfect-q}
@@ -1925,19 +2005,21 @@ order three. In particular $c\ge7$.
 \subsection{The smallest row}
 By Lemmas~\ref{lem:smallrows} and~\ref{lem:three-block}, $r\ge4$
 and $(r,t)\ne(4,4)$. At $(4,5)$ the two rows are rational.
-At five the four-row is isolated, so all three dimension rows
+At five Lemma~\ref{li:conductor} isolates the four-row,
+so all three dimension rows
 must be in the block of the five-row. Indeed their entries in
 the corresponding $S$-column are $1/5$, and any block outside
 that of the five-row must sum to zero by Lemma~\ref{lem:blocks}.
 But five is unramified in $K$, giving three inertia orbits
-instead of the unique partner required by the conductor criterion.
-At $(4,6)$ the six-row has conductor exponent one at two and
+instead of the unique partner required by
+Lemma~\ref{li:conductor}. At $(4,6)$ the six-row has conductor exponent one at two and
 no partner since two is unramified and $4$ divides $D$.
 
 At $(6,6)$ both rows are rational by Lemma~\ref{lem:smallrows},
 since no real quadratic discriminant at most six divides twelve.
 They have different reductions at three by their squared distance
-of twelve, so each needs a different partner orbit. If three
+of twelve, so Lemma~\ref{li:conductor} requires a different
+partner orbit for each. If three
 ramifies, the three dimension rows form only one inertia orbit.
 Otherwise a partner forces $v_3(D)=1$. All five rows then have
 conductor exponent one, impossible as they would form pairs.
@@ -1947,15 +2029,16 @@ Put $y=d(\nu)/D$, $Q=\Tr_K y$ and let $\eta$ be a faithful
 character of $\Gal(K/\Q)$. For $c=7,9,13,19$, reduction of two
 modulo $c$ gives $\eta(2)$ a primitive cube root, so
 $2H_\eta(2,1)=2\sqrt{3/c}$. At $c\ge21$ use
-$2H_\eta(2,1)\le6/\sqrt c$. Thus Lemmas~\ref{lem:constant}
+$2H_\eta(2,1)\le6/\sqrt c$. Thus Lemmas~\ref{li:constant}
 and~\ref{lem:rotation} give
 \begin{equation}\label{eq:cH}
  4s-1\le 2s+Q\le 2\sqrt{3/7}+9/D+6/\sqrt D
 \end{equation}
 by Fourier inversion and $d(\nu)\le1+2\sqrt{D-1}$.
 If $r,t$ are both odd then $Q=s$ by Lemma~\ref{lem:coprime}.
-At $(4,7)$ parity and the odd-codegree formula give
-$Q\in6/7+\frac12\Z$, hence $Q\ge5/14$ by Lemma~\ref{lem:constant}.
+At $(4,7)$ parity and the odd-codegree formula in
+Lemmas~\ref{lem:constant} and~\ref{lem:coprime} give
+$Q\in6/7+\frac12\Z$, hence $Q\ge5/14$ by Lemma~\ref{li:constant}.
 Consequently $s\ge3/5$ and $2s+Q\ge3/2$ in all cases.
 Indeed $s\ge5/8$ except at $(4,7)$ and $(5,5)$.
 
@@ -2014,7 +2097,8 @@ Thus
 
 \subsection{Reconstruction over the real seventh cyclotomic field}
 At seven the dimension orbit is tame of size three with
-$v_7(D)=1$, hence has conductor exponent one. Its partner
+$v_7(D)=1$, hence has conductor exponent one. By
+Lemma~\ref{li:conductor} its partner
 must consist of both remaining rows, since each remaining
 orbit is tame of size at most two and also has exponent one. A real quadratic field would have
 discriminant at most seven dividing fourteen, impossible. Write the nonunit
@@ -2097,8 +2181,8 @@ and using integrality of $D/f$ gives
 \end{equation}
 
 Suppose an odd prime $p$ divides $f$ exactly once. At $p$ the
-rational row has conductor exponent one, so a dimension orbit
-under inertia also has exponent one. The ramification is tame
+rational row has conductor exponent one. By Lemma~\ref{li:conductor},
+a dimension orbit under inertia also has exponent one. The ramification is tame
 and all conjugates of $D$ have the same valuation, so every
 inertia orbit has exponent one. They occur in pairs. Thus
 $1+4/e$ is even for the ramification index $e$, forcing $e=4$.
@@ -2107,8 +2191,8 @@ In particular $K$ is cyclic and $p\equiv1\bmod4$ by abelianity.
 \emph{Two rotations.}
 Set $z=\sum_X\nu_2(X)X$, $y=xd(z)$, $s=\Tr_K x=1-1/f$,
 $Q=\Tr_K y=1-\rho(z)/f$ by character inversion.
-Since all indicators are signs, $\rho(z)\equiv f\bmod2$.
-By Lemma~\ref{lem:constant},
+By Lemma~\ref{lem:constant}, $\rho(z)\equiv f\bmod2$.
+By Lemma~\ref{li:constant},
 \[
  1\ge Q\ge 2|s-4/5|+3/5.
 \]
@@ -2344,7 +2428,7 @@ Also $W_4=4+4P$. The remaining failures are
 \end{array}
 \]
 
- The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/catalogues/rank5.json}{model tables} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank5/Rank5_Classification/verify.py}{optional exact checks} are on GitHub.
+ The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank5.json}{model tables} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank5/Rank5_Classification/verify.py}{optional exact checks} are on GitHub.
 
 \section*{Acknowledgments}
 The National Natural Science Foundation of China supported this work (Grant~12471031).
@@ -2375,7 +2459,7 @@ The cited statements refer to the corrected 2019 arXiv version.
 \href{https://doi.org/10.2140/ant.2015.9.2121}{\emph{Congruence property in conformal field theory}},
 Algebra Number Theory \textbf{9} (2015), 2121--2166.
 
-\bibitem{R4} J.~Dong, S.~Palcoux and A.~Plessis, \emph{Grothendieck rings of complex fusion categories: rank 4}, \href{https://hexagonmath.org/2611.00645}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank4.pdf}{2611.00645v4} (2026).
+\bibitem{R4} J.~Dong, S.~Palcoux and A.~Plessis, \emph{Grothendieck rings of complex fusion categories: rank 4}, \href{https://hexagonmath.org/2611.00645v5}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank4.pdf}{2611.00645v5} (2026).
 
 \bibitem{EGNO} P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
 \href{https://doi.org/10.1090/surv/205}{\emph{Tensor categories}},
@@ -2425,11 +2509,11 @@ Math. Res. Lett. \textbf{10} (2003), 177--183. \href{https://arxiv.org/abs/math/
 \href{https://doi.org/10.17323/1609-4514-2015-15-2-373-396}{\emph{Pivotal fusion categories of rank 3}},
 Mosc. Math. J. \textbf{15} (2015), 373--396. \href{https://arxiv.org/abs/1309.4822}{arXiv:1309.4822}.
 
-\bibitem{R2} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 2}, \href{https://hexagonmath.org/2611.00641}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.pdf}{2611.00641v3} (2026).
+\bibitem{R2} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 2}, \href{https://hexagonmath.org/2611.00641v4}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.pdf}{2611.00641v4} (2026).
 
-\bibitem{R3} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 3}, \href{https://hexagonmath.org/2611.00642}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank3.pdf}{2611.00642v3} (2026).
+\bibitem{R3} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 3}, \href{https://hexagonmath.org/2611.00642v4}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank3.pdf}{2611.00642v4} (2026).
 
-\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
+\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459v2}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
 
 \bibitem{Schau} P.~Schauenburg, 
 \href{https://arxiv.org/abs/1502.02906}{\emph{A higher Frobenius--Schur indicator formula for group-theoretical fusion categories}}, 

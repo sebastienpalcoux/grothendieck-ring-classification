@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "site/dist"
 DATA = DIST / "data"
 OUTPUT = DIST / "constructions.html"
-EDITION = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a3424210c21ffe156e4759e4d7c9d4a79bd2e5aa/manuscripts/revised/"
+EDITION = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/"
 PAPERS = {r: EDITION + f"rank{r}.pdf" for r in range(2, 9)}
 GITHUB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/"
 esc = html.escape
@@ -69,23 +69,38 @@ HLP = "https://hexagonmath.org/pdf/2612.01445v2#page="
 R7 = EDITION + "rank7.pdf#page="
 EH = "https://arxiv.org/pdf/1810.06076#page="
 
+SF = EDITION + "rank8-subfactors/Seven_subfactors.pdf#page="
+
 GRAPH_GROUPS = {
     "q16": ("Subfactor · Index 4 + √13 ≈ 7.605551", ROOT_KEY,
-            "The even parts have ranks 8 and 12. Matching odd labels denote dual objects.", None),
+            "The even parts have ranks 8 and 12. Matching odd labels denote dual objects.",
+               (SF + "8", "Subfactors · Fig. 2")),
     "b27": ("Subfactor · Index 8 cos²(π/7) ≈ 6.493959", ROOT_KEY,
-            "Even duality exchanges 5 and 6 on each side. Odd labels match across the pair.", None),
+            "Even duality exchanges 5 and 6 on each side. Odd labels match across the pair.",
+               (SF + "4", "Subfactors · Fig. 1")),
     "silver": ("Subfactor · Index 4 + √2 ≈ 5.414214", ROOT_KEY,
-               "The two even parts are 𝒮₁ and 𝒮₅. Matching odd labels denote dual objects.", None),
+               "The two even parts are 𝒮₁ and 𝒮₅. Matching odd labels denote dual objects.",
+               (SF + "12", "Subfactors · Fig. 3")),
     "cup": ("Subfactor · Index 11 + 6√2 ≈ 19.485281", ROOT_KEY,
-            "Both sectors have incidence matrix N₁. In this common drawing odd duality exchanges 2 with 3 and 4 with 5. The two copies of 7 share a double edge.", None),
+            "Both sectors have incidence matrix N₁. In this common drawing odd duality exchanges 2 with 3 and 4 with 5. The two copies of 7 share a double edge.",
+               (SF + "15", "Subfactors · Fig. 4")),
+    "q10": ("Subfactor · Index 12 + 3√13 ≈ 22.816654", ROOT_KEY,
+            "The six odd labels match by duality. The inclusion is exactly 2-supertransitive.",
+            (SF + "20", "Subfactors · Fig. 5")),
+    "q17": ("Subfactor · Index 19 + 5√13 ≈ 37.027756", ROOT_KEY,
+            "The six odd labels match by duality. The inclusion is exactly 2-supertransitive.",
+            (SF + "22", "Subfactors · Fig. 6")),
+    "s3": ("Subfactor · Index 8 + 5√2 ≈ 15.071068", ROOT_KEY,
+            "The six odd labels match by duality. The inclusion is exactly 2-supertransitive.",
+            (SF + "24", "Subfactors · Fig. 7")),
     "candidate": ("Construction graphs · Candidate principal pair", ROOT_KEY,
                   "These graphs enter the construction of ℛ₁₅. Realizing them as a subfactor principal pair would require the proposed algebra 1 ⊕ X. Its existence remains open in §326.", None),
     "quat": ("Fusion graphs · Left and right multiplication", "Blue lines carry one arrow each way. Orange adds the indicated arrows. Each loop counts once.",
              "The search for an associator used a connection between these directed graphs. They are not subfactor principal graphs.",
-             (EDITION + "rank8.tex#L120841-L120852", "Rank 8 · §321")),
+             (EDITION + "rank8.tex#L120624-L120635", "Rank 8 · §321")),
     "star": ("Action and fusion graphs", "A double-headed edge carries one arrow each way. Each loop counts once.",
              "The two near-group actions share the star. The A₂ spider gives a second construction of the same category. Neither diagram is a subfactor principal graph.",
-             (R7 + "178", "Rank 7 · §17.4")),
+             (R7 + "181", "Rank 7 · §17.4")),
     "h2": ("Subfactor · Index (7 + 3√5)/2 ≈ 6.854102", ROOT_KEY,
            "The orange arc pairs x₅ with x₆. When the two rooted graphs are identified, odd duality exchanges m₂ and m₅ and fixes the other positions.",
            ("https://hexagonmath.org/pdf/2612.01122v1#page=23", "Noncommutative rank 7 · Fig. 1")),
@@ -97,7 +112,7 @@ GRAPH_GROUPS = {
               (HLP + "12", "He–Liu–Palcoux · Thm. 6.1")),
     "aux": ("Auxiliary graph · Commutation with X", "Undirected edges with explicit loops",
             "The graph of X uses the same ten vertices as the module action above. Its adjacency matrix commutes with all three generators. It is not a principal graph.",
-            (R7 + "168", "Rank 7 · §17.2")),
+            (R7 + "171", "Rank 7 · §17.2")),
     "eh12": ("Extended Haagerup subfactor · Index ≈ 4.377203", ROOT_KEY,
              "The principal even part is EH₂. The dual even part is EH₁.", (EH + "5", "Extended Haagerup · §2")),
     "ehmods": ("Graph planar algebra embeddings", "○ EH₂ₖ   ● EH₁ₖ",
@@ -120,6 +135,9 @@ GRAPH_GROUPS = {
 ENTRY_GRAPHS = {
     "Rank40": (("star", "rank40-star", "rank40-spider"),),
     "R8_3_928": (("quat", "quat-left", "quat-right"),),
+    "Rank8-118": (("s3", "s3-principal", "s3-dual"),),
+    "Rank8-121": (("q10", "q10r-principal", "q10r-dual"),),
+    "Rank8-Q17": (("q17", "q17n-principal", "q17n-dual"),),
     "Rank8-124": (("q16", "q16r-principal", "q16r-dual"),),
     "Rank8-127": (("b27", "b27-principal", "b27-dual"),),
     "Rank8-R15": (("candidate", "r15-k", "r15-h"),),
@@ -154,6 +172,12 @@ GRAPH_CAPTIONS = {
     "eh32": ("Dual principal graph · EH₃", "1 ⊕ V"),
     "eh34": ("Principal graph · EH₃", "1 ⊕ U"),
     "eh43": ("Dual principal graph · EH₄", "1 ⊕ G"),
+    "s3-principal": ("Principal graph · 𝒮₅", "Even duality (2 3)(4 5)"),
+    "s3-dual": ("Dual principal graph · 𝒮₃", "Even duality (1 2)"),
+    "q10r-principal": ("Principal graph · 𝒰", "Rank 12 · Even duality (3 4)(10 11)"),
+    "q10r-dual": ("Dual principal graph · 𝒬₁₀,ᴿ", "Rank 8 · All even vertices are self-dual"),
+    "q17n-principal": ("Principal graph · 𝒰", "Rank 12 · Even duality (3 4)(10 11)"),
+    "q17n-dual": ("Dual principal graph · 𝒬₁₇,ᴺ", "Rank 8 · Even duality (4 5)"),
     "q16r-principal": ("Principal graph · 𝒬₁₆,ᴿ", "Rank 8 · All even vertices are self-dual"),
     "q16r-dual": ("Dual principal graph · 𝒰", "Rank 12 · Even duality (3 4)(10 11)"),
     "b27-principal": ("Principal graph · ℬ₂₇", "e joins 1 and 6, f joins 1 and 5"),
@@ -344,7 +368,7 @@ GUIDE = '''
                     <div><dt>EH₃</dt><dd>≈ 2.6511</dd></div>
                     <div><dt>EH₄</dt><dd>≈ 6.3022</dd></div>
                   </dl>
-                  <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a3424210c21ffe156e4759e4d7c9d4a79bd2e5aa/manuscripts/revised/rank8.pdf#page=556">Rank 8 · Thm. 77.1 ↗</a>
+                  <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.pdf#page=561">Rank 8 · Thm. 77.1 ↗</a>
                 </details>
               </aside>'''
 
@@ -440,9 +464,9 @@ PAGE = Template('''<!doctype html>
         <div class="reading-tools">
           <details class="scope" id="meaning-of-new"><summary>What does “new” mean here?</summary>
             <p>$coverage</p>
-            <p>Three rank-eight examples illustrate how we identify earlier constructions. <a href="https://arxiv.org/pdf/1909.09843#page=28">Bruillard et al.</a> describe the quotient of two PSU(2)₆ factors (no. 64). <a href="https://orca.cardiff.ac.uk/id/eprint/58819/8/Pugh%20spectral_measures_G2-CMP_submitted.pdf#page=23">Evans and Pugh</a> give the full induced system for the conformal embedding (G₂)₃ ⊂ (E₆)₁ (no. 87). For <a href="./index.html?ring=Rank8-D10P">no. 98</a>, <a href="https://arxiv.org/pdf/1507.06030v3#page=50">Liu’s fixed point construction</a> gives a unitary model. <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a3424210c21ffe156e4759e4d7c9d4a79bd2e5aa/manuscripts/revised/rank8.pdf#page=420">Theorem 59.17</a> determines its duality and gives a second construction starting from <a href="https://arxiv.org/pdf/1608.04119#page=9">Xu’s rank-ten fusion rules</a>. All three appear in the full Atlas.</p>
+            <p>Three rank-eight examples illustrate how we identify earlier constructions. <a href="https://arxiv.org/pdf/1909.09843#page=28">Bruillard et al.</a> describe the quotient of two PSU(2)₆ factors (no. 64). <a href="https://orca.cardiff.ac.uk/id/eprint/58819/8/Pugh%20spectral_measures_G2-CMP_submitted.pdf#page=23">Evans and Pugh</a> give the full induced system for the conformal embedding (G₂)₃ ⊂ (E₆)₁ (no. 87). For <a href="./index.html?ring=Rank8-D10P">no. 98</a>, <a href="https://arxiv.org/pdf/1507.06030v3#page=50">Liu’s fixed point construction</a> gives a unitary model. <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.pdf#page=425">Theorem 59.17</a> determines its duality and gives a second construction starting from <a href="https://arxiv.org/pdf/1608.04119#page=9">Xu’s rank-ten fusion rules</a>. All three appear in the full Atlas.</p>
             <p>The rank counts the simple objects. The number μ is the largest fusion coefficient, and FPdim is the Frobenius–Perron dimension of the category. Here φ = (1 + √5)/2. The ring properties refer to the Grothendieck ring.</p>
-            <p>The <a href="./index.html?rank=8#rings">full rank-eight catalogue</a> lists 134 rings, including <a href="#Rank8-H40">no. 103 over Fibonacci and semion</a>. This page highlights selected constructions. The numbers follow <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a3424210c21ffe156e4759e4d7c9d4a79bd2e5aa/manuscripts/revised/rank8.pdf#page=6">Table 1 of the joint paper by Sébastien Palcoux and Kai Wang</a>. Examples in ranks nine and twelve come from the bounded Atlas census.</p>
+            <p>The <a href="./index.html?rank=8#rings">full rank-eight catalogue</a> lists 134 rings, including <a href="#Rank8-H40">no. 103 over Fibonacci and semion</a>. See also the <a href="#seven-subfactors">eight models from seven subfactors</a>. The numbers follow <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.pdf#page=6">Table 1 of the joint paper by Sébastien Palcoux and Kai Wang</a>. Examples in ranks nine and twelve come from the bounded Atlas census.</p>
           </details>
           <button id="compact" type="button" aria-pressed="false" hidden>Compact view</button>
         </div>
@@ -452,6 +476,7 @@ $sections
         </div>
         <section class="reading" id="references" aria-labelledby="sources">
           <p class="kicker">Further reading</p><h2 id="sources">Connections between the papers</h2>
+          <p id="seven-subfactors"><strong>Seven subfactors.</strong> The <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8-subfactors/Seven_subfactors.pdf#page=1">seven inclusions</a> yield eight different rank-eight rings. Among these models, nos. <a href="#Rank8-100">102</a>, <a href="#Rank8-118">121</a> and <a href="#Rank8-120">123</a> are Morita equivalent, as are nos. <a href="#Rank8-121">124</a>, <a href="#Rank8-124">128</a> and <a href="#Rank8-Q17">129</a>. Nos. <a href="#Rank8-119">122</a> and <a href="#Rank8-127">133</a> each represent a <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8-subfactors/Seven_subfactors.pdf#page=28">separate Morita class</a>. Open the graphs at each entry to see the principal and dual principal graphs. <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.pdf#page=929">Rank 8 · §184.1</a> identifies the eight rings.</p>
           <p><strong>Fibonacci–Hecke duals.</strong> Starting with <a href="https://arxiv.org/abs/2610.41811">He and Liu’s positive category of type A₃</a>, <a href="https://hexagonmath.org/pdf/2612.01445v2#page=2">He, Liu and Palcoux</a> find seven tensor equivalence classes in its Morita class. Modules of ranks 2, 4, 8 and 10 give the four duals of ranks seven and eight in <a href="?q=Hecke#catalogue">this catalogue</a>. The other members have ranks 12, 12 and 24.</p>
           <p><strong>Near-group categories.</strong> In Cₙ + m the invertible simples form Cₙ and the remaining simple X satisfies X² = ∑<sub>g ∈ Cₙ</sub> g + mX. <a href="https://hexagonmath.org/pdf/2612.04273v1">Peter Zhang</a> obtained the list of possible multiplicities for C₇. The rank-eight paper constructs the cases <a href="#Rank8-123">m = 14</a> and <a href="#Rank8-C7m42">m = 42</a>.</p>
           <p><strong>Graded categories.</strong> <a href="https://hexagonmath.org/2612.03751v1">Kai Wang</a> classifies all 54 rank-eight rings with a nontrivial faithful grading. The October Atlas already recorded four of the examples featured here, nos. <a href="#R8_2_575">51</a>, <a href="#R8_2_239">52</a>, <a href="#R8_2_37">62</a> and <a href="#R8_3_715">83</a>. Each entry links to both treatments.</p>

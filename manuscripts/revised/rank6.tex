@@ -10,6 +10,9 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lilemma}{Lemma}
+\renewcommand{\thelilemma}{L\arabic{lilemma}}
+\newtheorem{litheorem}[lilemma]{Theorem}
 \theoremstyle{definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
@@ -46,7 +49,7 @@
 
 \hypersetup{pdftitle={Grothendieck rings of complex fusion categories: rank 6 (\edition)},
  pdfauthor={Sébastien Palcoux},
- pdfsubject={AI-assisted draft for author review}}
+ pdfsubject={AI-assisted. Complete human verification is pending.}}
 \title[Grothendieck rings of rank 6]{Grothendieck rings of complex fusion categories: rank 6}
 \author{S\'ebastien Palcoux}
 \address{Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing 101408, China}
@@ -211,8 +214,9 @@ character on each. We compare the orders in three ways.
 First, a summand of the central induction of the unit maps to
 elements of both orders with prescribed character values.
 Their products have integral unit coefficients. Second, the
-orders agree modulo two. Local integrality \cite{LI} compares
-their character tables one residue class at a time. In the
+orders agree modulo two. The local integrality results in
+Lemma~\ref{lem:blocks} compare their character tables one residue
+class at a time. In the
 commutative case the reciprocal codegrees have the same sum on
 each class. At odd prime order this local action forces the
 invertibles of irrational near-groups of positive multiplicity
@@ -258,11 +262,11 @@ ring one must still check its full multiplication table.
 
 The pair $(\mu,j)$ records the identifier $\mathrm{R6}\_\mu\_j$
 in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/supplements/rank6/merged/census/census_through9.json.gz}{bounded census} of \cite{palatlas}. A dash indicates that the
-coefficient exceeds the census range. Write $N_X$ for the
+coefficient exceeds the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/supplements/rank6/merged/census/census_through9.json.gz}{census range}. Write $N_X$ for the
 matrix of multiplication by $X$. The number $D$ is the largest
 root of the characteristic polynomial of $\sum_X N_XN_X^{\mathsf T}$
 by the common positive eigenvector. We display it to two
-decimal places when irrational. The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/catalogues/rank6.json}{GitHub catalogue}
+decimal places when irrational. The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank6.json}{GitHub catalogue}
 gives all coefficients, including both orders of multiplication
 in the noncommutative cases.
 
@@ -299,26 +303,26 @@ $6\,553\,600$ cubic equations for $C_5+40$. The third compares
 finite lists, including the products and the invariants in
 Table~\ref{tab:models}.
 
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6-reproduction.zip}{The accompanying \code{rank6-reproduction.zip}}
-contains \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf}{\code{rank6-companion.pdf}}, the code, inputs and
-certificates. Unpack it and run the tests beside \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\code{verify.py}} as follows.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6-reproduction.zip}{The accompanying \code{rank6-reproduction.zip}}
+contains \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf}{\code{rank6-companion.pdf}}, the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks}{code, inputs and
+certificates}. Unpack it and run the tests beside \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\code{verify.py}} as follows.
 \begin{center}
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{python3 -B -E -S verify.py}}
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{python3 -B -E -S verify.py}}
 \end{center}
 Use Python $3.10$ or later. To see intermediate counts add
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{--verbose}}. The guide \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/Verification.md}{\code{Verification.md}} relates
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{--verbose}}. The guide \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/Verification.md}{\code{Verification.md}} relates
 the calculations to the proofs, including those for the
 results in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf}{companion paper}. The optional programs in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/independent}{\code{independent/}} check the two largest systems by a second
-method. All input data for the tests are included.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/manuscripts/revised/verification/rank6/Rank6_Classification/independent}{\code{independent/}} check the two largest systems by a second
+method. All \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/manuscripts/revised/verification/rank6/Rank6_Classification/independent}{input data for the tests} are included.
 
 \paragraph{Example of identification.}
 If $M_{2,6}=4376$, the entry is $(2,71)$.
 Its six dimensions are $1,1,1,1,2,4$. The twisted
 group-theoretical category of Proposition~\ref{prop:twisted-S4}
 realizes this ring.
-The command \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{python3 verify.py --moment 4376}} retrieves
-the table. With the unit first, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{--identify}} compares
+The command \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{python3 verify.py --moment 4376}} retrieves
+the table. With the unit first, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{--identify}} compares
 a supplied tensor with all rows up to permutations fixing the unit.
  \clearpage
 \begingroup\small
@@ -538,28 +542,49 @@ to the resulting distinct minors. The last assertion follows by
 taking the squared absolute determinant of the character table.
 \end{proof}
 
-\begin{lemma}[Local factors]\label{lem:localfactor}
-Suppose either order is commutative, with rational algebra
-$\prod_i L_i$ and maximal order $\cO=\prod_i\cO_i$. Write $B$
-for the order, $f_i$ for the codegree in the indicated embedding
-and $\mathfrak D_{L_i}$ for the different. Then
+Normalize $v(p)=1$. For either order completed at $p$, choose
+a finite splitting extension of $\Q_p$ whose residue field
+splits the reduced algebra. For a simple module $V$ in
+characteristic zero and a simple residue module $B$, the
+\emph{decomposition number} $d_{VB}$ is the multiplicity of
+$B$ as a composition factor of a reduced stable lattice in $V$.
+It is independent of the lattice. The column at $B$ records
+these numbers as $V$ varies. Inertia acts by the local Galois
+automorphisms inducing the identity on the residue field.
+The pairing $\tau(xy)$ in \eqref{eq:tau} is perfect on either
+order, as required in the next two statements.
+
+\begin{lilemma}[A scalar reduction, {\cite[Proposition~6.12]{LI}}]\label{li:scalar}
+Let $\lambda$ be a scalar row with values in $\Z_p$ and
+$v(f_\lambda)=1$. In the column at $\bar\lambda$ the nonzero
+entries are all one. They occur at $\lambda$ and on exactly one
+other inertia orbit, even if the order is noncommutative. On this
+orbit the field generated over $\Q_p$ by the trace values is
+totally ramified of degree $e_0$. If $d'$ is its different
+exponent, then $e_0v(f_V)=1+d'$.
+\end{lilemma}
+
+For a commutative order $B$ in $\prod_i L_i$ put
+$\cO=\prod_i\cO_{L_i}$. Its conductor $(B:\cO)$ consists of
+the elements $a\in\cO$ with $a\cO\subset B$.
+The inverse different $\mathfrak D_{L_i}^{-1}$ is the lattice
+dual to $\cO_{L_i}$ for the field trace. A local block over
+$\Z_p$ is a direct factor cut out by a primitive idempotent
+of $B\otimes\Z_p$.
+
+\begin{lemma}[Local factors, {\cite[Proposition~6.1 and Lemma~6.2 with its proof]{LI}}]\label{lem:localfactor}
+If either order $B$ is commutative, with rational algebra
+$\prod_iL_i$ and codegree $f_i$ in the indicated embedding, then
 \begin{equation}\label{eq:different}
         (B:\cO)=\prod_i f_i\,\mathfrak D_{L_i}^{-1}.
 \end{equation}
 If a rational row has codegree of $p$-valuation one, its block
-over $\Z_p$ is the fiber product over $\F_p$ of $\Z_p$ and the
-integers of a totally ramified extension of $\Q_p$. In the latter,
-the conductor is the maximal ideal. Under tame ramification the second
-codegree also has $p$-valuation one.
+over $\Z_p$ consists of the pairs in $\Z_p\times\cO_L$ with
+equal residue in $\F_p$, for a totally ramified extension
+$L/\Q_p$. The conductor on each factor is its maximal ideal.
+In the tame case the second codegree has valuation one, also
+given by Lemma~\ref{li:scalar} with $d'=e_0-1$.
 \end{lemma}
-\begin{proof}
-The unit trace gives a perfect pairing $\tau(uv)$ in either
-order. Apply \cite[Proposition~6.1 and Lemma~6.2]{LI}
-locally. For the rational factor the conductor is $p\Z_p$,
-so the common quotient is $\F_p$. The valuation assertion
-also follows from \cite[Proposition~6.12]{LI}, which applies
-to scalar decomposition columns even without commutativity.
-\end{proof}
 
  \section{Simultaneous induction}\label{sec:central}
 \subsection{The two dimension orbits}
@@ -681,38 +706,36 @@ first transport to maximize $E$ and then choose lifts of positive
 dimension. Then $x,q,\alpha$ all take their minimum at the
 identity, by Perron domination and \eqref{eq:min}.
 
-\begin{lemma}[Fields and sections]\label{lem:fields}
-Both dimension characters generate fields containing $K$.
-With trivial universal grading they both generate $K$.
-In that case $D$ occurs only once among ordinary scalar codegrees
-and occurs on a signed scalar row exactly when there is a
-spherical section.
-If $g$ fixes $\alpha<1$, the constituents of $U_g$ project into
-a proper fusion subcategory. A proper subcategory of rank $b$ has
-Perron character field of degree at most $\min(b,r-b)$.
+A sign grading assigns a sign $\epsilon_X$ to each simple of
+$\cC$, with $\epsilon_Z=\epsilon_X\epsilon_Y$ whenever
+$N_{XY}^Z>0$. More generally one may take the values in a
+group. Trivial universal grading means that every such grading
+is trivial. Write $\Q(d),\Q(e)$ for the fields generated by
+the values of the two dimension characters.
+
+\begin{lemma}[Fields and sections, {\cite[Proposition~5.20]{LI}}]\label{lem:fields}
+Both $\Q(d)$ and $\Q(e)$ contain $K$. Their Galois groups
+over $K$ embed in the group of sign gradings.
+In either order $n_\lambda f_\lambda\le D$.
+With trivial universal grading both fields equal $K$, the
+ordinary codegree $D$ occurs only once, and a signed scalar
+row of codegree $D$ exists exactly when there is a spherical
+section.
+
+Without a grading assumption, if $g$ fixes $\alpha<1$, the
+constituents of $U_g$ project into a proper fusion subcategory.
+In any proper fusion subcategory of rank $b$ the simple
+Perron dimensions generate a field of degree at most $\min(b,r-b)$.
 \end{lemma}
-\begin{proof}
-The inclusions follow from $D=f_d=E/e(V)$.
-Apply \cite[Proposition~5.20]{LI}. Under the grading
-hypothesis both relative Galois groups are trivial, and
-a signed row of codegree $D$ selects the section by
-taking the lift with positive value on each pair.
-The support and both degree bounds hold without the
-grading hypothesis.
 
-\end{proof}
-
-\begin{lemma}[Descent]\label{lem:mixed}
+\begin{lemma}[Descent, {\cite[Proposition~5.19]{LI}}]\label{lem:mixed}
 Suppose all signed codegrees outside the $e$-orbit are rational.
 If $k\le3$ or $D$ is a unit at a dyadic place, there is a
 positive conjugate. For $k=2$ the inequality $s\le t$ alone
 suffices, without any hypothesis on the other codegrees.
+Neither assertion requires commutativity or equality of
+$\Q(d)$ and $\Q(e)$.
 \end{lemma}
-\begin{proof}
-This is \cite[Proposition~5.19]{LI} for the two quotient orders.
-It does not require the dimension characters to generate the
-same field.
-\end{proof}
 
 \begin{lemma}\label{lem:twodim}
 If the simple Perron dimensions take at most two values, there
@@ -780,9 +803,9 @@ the vacuum and abbreviate $\nu=\nu_2$, $\nu_X=\nu_2(X)$.
 For a simple $Y$ of the center the $n$th power of this rotation is
 $\theta_Y^{-1}$, and the traces of all its powers lie in
 $\Q(\zeta_N)$ \cite[Lemmas~2.5, 2.7 and Proposition~5.7]{nearGen}.
-With the convention of \eqref{eq:induct}, the rotation formula
-of \cite[Theorem~5.1(ii)--(iii)]{nearDLN} gives
-\cite[\S5.1 and (5.13)]{LI}
+In the convention of \eqref{eq:induct}, the rotation formula
+of \cite[Theorem~5.1(ii)--(iii)]{nearDLN} takes the following
+form for $n\ge1$ \cite[proof of Theorem~5.1 and (5.13)]{LI}.
 \begin{equation}\label{eq:insert}
  \nu_n^Y(X)=(S\Theta^n I(X))_Y,\qquad
  \nu_n^Y=\sum_W S_{Y,W}\theta_W^n [FW],\qquad
@@ -825,97 +848,123 @@ blocks of the fusion ring downstairs from geometric blocks
 of its center. The latter partition the labels by reduction
 of the characters $Y\mapsto S_{Y,Z}/S_{\one,Z}$.
 
-\begin{lemma}\label{lem:blocks}
+For a commutative order the decomposition column at a residue
+character is the indicator of its block. At two the reductions
+of $R,T$ identify canonically since $\varepsilon=1$ in both
+reductions. Write $B_R,B_T$ for the two sets of rows reducing
+to a given residue character $B$.
+
+\begin{lemma}[Local invariance and dyadic transfer, {\cite[Theorems~5.11 and~5.15]{LI}}]\label{lem:blocks}
 If $K_0(\cD)$ is commutative, the sum $\sum_{\chi\in B}A_\chi$
 over a block is fixed by the $p$-primary factor of the congruence
 group. Its $S$-image is supported on twists of order prime to $p$.
-When $K_0(\cS)$ is commutative, at two the ordinary and
-signed rows in each block have equal counts and equal sums
-of reciprocal quotient codegrees. Every odd-norm codegree has
-an equal partner with the same reduction in the opposite order.
+
+When $K_0(\cS)$ is commutative, at two we have $|B_R|=|B_T|$ and
+\[
+ m_B:=\sum_{\chi\in B_R}1/f_\chi=\sum_{\psi\in B_T}1/f_\psi
+\]
+in quotient codegrees. The two sums of the classes $[FA_\lambda]_T$
+over these rows also agree. Every row of odd-norm codegree has
+a unique partner of the same codegree and reduction in the
+opposite order.
 \end{lemma}
-\begin{proof}
-In a commutative order each row reduces to one residue character,
-so the decomposition column for $B$ is its indicator vector.
-Apply \cite[Theorems~5.11 and~5.15]{LI}. For the counts take
-the diagonal entries of the equal Gram matrices there. The two
-quotient orders have the same residue algebra since the two
-values of $\varepsilon$ coincide in characteristic two.
-\end{proof}
+
+In the center put $\delta_Y=-v(S_{\one,Y})$, half the valuation
+of the modular codegree $S_{\one,Y}^{-2}$. The defect of a
+geometric block is the largest $\delta_Y$ among its members.
+A label attaining this maximum has \emph{height zero}.
+
+\begin{litheorem}[Local action on the center]\label{li:geometric}
+Each geometric block $B$ is a connected component of the graph
+with an edge $Y,Z$ when $(S_p)_{Y,Z}\ne0$. Its coordinate
+projection commutes with the whole local factor
+\cite[Corollary~2.4]{LI}. For $Y,Z\in B$,
+\[
+ v((S_p)_{Y,Z})\ge-\min(\delta_Y,\delta_Z),
+\]
+with equality exactly when at least one label has height zero.
+A label has defect zero exactly when its block is a singleton
+\cite[Theorem~3.2 and Corollary~3.3]{LI}.
+
+Every block has a height-zero label of twist order prime to $p$.
+Among all labels with a prescribed occurring $p$-part $u$ of
+the twist, the maximum defect is attained in the vacuum block
+at a label of twist exactly $u$
+\cite[Theorem~3.10 and Corollary~3.11]{LI}.
+\end{litheorem}
+
+\begin{lilemma}[Induction columns, {\cite[Corollary~5.12]{LI}}]\label{li:support}
+For a simple module $\lambda$ of $K_0(\cD)$, the full codegree
+$f_\lambda$ is a unit at the chosen place precisely when the
+$p$-primary factor fixes $A_\lambda$, equivalently when every
+twist on the support of $SA_\lambda$ has order prime to $p$.
+Thus the primes occurring in these twist orders are exactly the
+prime divisors of the absolute norm of $f_\lambda$.
+\end{lilemma}
 
 \begin{corollary}[The principal block of the center]\label{lem:modblock}
-The projection onto any geometric block of $Z(\cD)$ commutes
-with the local action at $p$. In the block $\cB$ of the vacuum,
-every occurring $p$-part of a twist occurs as a full twist.
-Write $\delta_Y=-v(S_{\one,Y})$, so $\delta_{\one}=v(\dim\cD)$.
-A column of $S_p$ indexed by $Y\in\cB$ with
-$\delta_Y=\delta_{\one}$ has support exactly $\cB$, and all
-entries of $S_p$ on $\cB$ have valuation at least $-\delta_{\one}$.
-
-In particular, if the full codegree $f_\chi$ has norm a power
+In the block $\cB$ of the vacuum every occurring $p$-part
+of a twist occurs as a full twist. A column of $S_p$ indexed by
+$Y\in\cB$ with $\delta_Y=\delta_{\one}$ has support exactly $\cB$,
+and all entries of $S_p$ on $\cB$ have valuation at least
+$-\delta_{\one}$. If the full codegree $f_\chi$ has norm a power
 of $p$, then $A_\chi\in\cB$ and $SA_\chi=S_p A_\chi$.
 \end{corollary}
 \begin{proof}
-Use \cite[Corollary~2.4, Theorems~3.2, 3.10 and Corollary~3.11]{LI}
-with the canonical lift of the center. The largest defect in
-$\cB$ is $\delta_{\one}$ since categorical dimensions are integral
-over $\Z$. In the last assertion all other local factors fix
-$A_\chi$ by \cite[Corollary~5.12]{LI}. The nonzero vacuum entry
-of $SA_\chi$ then puts $A_\chi$ in $\cB$.
+The defect of $\cB$ is $\delta_{\one}=v(\dim\cD)$ since
+categorical dimensions are algebraic integers. Apply
+Theorem~\ref{li:geometric}. In the last assertion every other
+local factor fixes $A_\chi$ by Lemma~\ref{li:support}.
+Thus $S_p A_\chi=SA_\chi$ has nonzero vacuum entry, putting
+$A_\chi$ in $\cB$.
 \end{proof}
 
-\begin{lemma}\label{lem:coprime}
-The primes occurring in twist orders on the $S$-column of $A_\chi$
-are exactly those dividing the norm of the full codegree $f_\chi$.
-If $n$ is coprime to that norm, take a unit $l$ modulo $N$
-congruent to $n$ on the prime powers of $N$ supported on this norm.
-At any twist-one label $P$,
+\begin{lemma}[Coprime rotation, {\cite[Proposition~5.13 and its proof]{LI}}]\label{lem:coprime}
+Let $u$ be a nonzero rational linear combination of induction
+labels and $M$ the least common multiple of the twist orders
+on the support of $Su$. For $n\ge1$ prime to $M$, choose a
+unit $l$ modulo $N$ with $l\equiv n\bmod M$. For $b=l^{-1}$
+modulo $N$ and any twist-one label $P$,
+\[
+          S\Theta^l S=\Theta^{-b}\sigma_b(S)\Theta^{-b},\qquad
+          (S\Theta^n S u)_P=\sigma_l^{-1}((Su)_P).
+\]
+For $u=A_\chi$, $M$ has the same prime divisors as the norm of
+$f_\chi$ by Lemma~\ref{li:support}, and
 \begin{equation}\label{eq:coprime}
  (S\Theta^n S)_{P,A_\chi}=\sigma_l^{-1}(S_{P,A_\chi}),
  \qquad \chi(\nu_n)/f_\chi=\sigma_l^{-1}(1/f_\chi).
 \end{equation}
 In particular $\chi(\nu)=1$ for an odd rational codegree.
 \end{lemma}
-\begin{proof}
-The support assertion is \cite[Corollary~5.12]{LI}, and permits
-replacing $n$ by $l$. As in \cite[Proposition~5.13]{LI}, use
-\[
- S\Theta^l S=\Theta^{-l^{-1}}S H(l)\Theta^{-l^{-1}}
-\]
-and \eqref{eq:galois}, then \eqref{eq:insert} at the vacuum.
-\end{proof}
 
-The same replacement on the support applies to a rational sum
-of induction labels, in particular to a block sum. At two write
-$\sigma$ for inverse Frobenius on the odd part, acting trivially
-on the two-part. In the sphericalization let $z$ be the sum in
-$T$ of the lifts with positive second indicator of the self-dual
-simples. Such a simple has two self-dual lifts with opposite
-indicators since changing the lift negates the pivotal transpose.
-If $B_R,B_T$ are the rows of a common block in the commutative
-case and $m_B$ its reciprocal mass in either quotient, then
-\cite[Theorem~5.15 and Corollary~5.16]{LI} give
+At two write $\sigma$ for inverse Frobenius on the odd part of
+$\Q(\zeta_N)$, acting trivially on the two-part. In the
+sphericalization let $z$ be the sum in $T$ of the lifts with
+positive second indicator of the self-dual simples. Such a
+simple has two self-dual lifts with opposite indicators since
+changing the lift negates the pivotal transpose. The full
+indicator maps to $0,2z$ in $R,T$, and $z$ is central.
+For a common block of the two commutative orders, the second
+indicator formula \cite[Corollary~5.16]{LI} and the transfer
+in Lemma~\ref{lem:blocks} read
 \begin{equation}\label{eq:blockmoment}
  \sum_{\psi\in B_T}\frac{\psi(z)}{f_\psi}=\sigma(m_B),\qquad
  \sum_{\chi\in B_R}[FA_\chi]_T=\sum_{\psi\in B_T}[FA_\psi]_T.
 \end{equation}
-Here the full indicator upstairs maps to $0,2z$ in $R,T$, and
-the $f_\psi$ in the display are quotient codegrees.
 
 \begin{lemma}[Prime support]\label{lem:prime}
 For every fusion category the norms of $D,E$ have the same prime
 divisors, including those in the norms of all quotient codegrees.
 In the spherical case this set consists exactly of the primes
-dividing the twist order of the center. If $N_K(D)$ is odd,
-there is a spherical section. If also $2k>r$, there is a
-positive conjugate.
+dividing the twist order of the center, as in the categorical
+Cauchy theorem \cite[Theorem~3.9]{Cauchy}. If $N_K(D)$ is odd,
+there is a spherical section \cite[Corollary~5.17]{LI}.
+If also $2k>r$, there is a positive conjugate.
 \end{lemma}
-\begin{proof}
-The assertions through spherical descent are
-\cite[Corollary~5.17]{LI}, including the categorical Cauchy
-theorem \cite[Theorem~3.9]{Cauchy}. A section identifies the two
-orders. Both dimension rows have orbits of size at least $k$
-by Lemma~\ref{lem:fields}. For $2k>r$ the orbits therefore meet.
+\begin{proof}[Deduction of the last assertion]
+A section identifies the two orders. Both dimension rows have orbits of size at least
+$k$ by Lemma~\ref{lem:fields}. For $2k>r$ the orbits therefore meet.
 \end{proof}
 
 \subsection{The boundary case of codegree two}
@@ -984,70 +1033,73 @@ conductors and the conductor--discriminant formula used below,
 see \cite{Washington}.
 
 \subsection{The projection}
-On $\SL_2(\Z/N)$ write $U(b)$ and $L(b)$ for upper and lower
-unipotents with parameter $b$, using the same letters for
-their operators. We call the eigenspace on which $H(a)$ acts
-by $\eta(a)$ the diagonal type $\eta$. For Hermitian products we take the second argument linear.
+Write $U(b),L(b)$ for the upper and lower unipotents of parameter
+$b$. Diagonal type $\eta$ means $H(a)v=\eta(a)v$ for every unit
+$a$. Inner products are linear in the second slot.
+The next estimate extends the projection at $l=1$ in
+\cite[\S4]{SchopierayBlock}.
 
-\begin{lemma}\label{lem:projection}
+\begin{lilemma}[Unipotent projection, {\cite[Lemma~6.17 and its proof]{LI}}]\label{li:projection}
+In a unitary representation of $\SL_2(\Z/N)$ let $\Pi_l$ project
+orthogonally onto the fixed space of $U(l)$ for $l\in\Z$.
+If $\Pi_l v=v$ and $v$ has diagonal type $\eta$ of conductor $c$,
+then
+\begin{equation}\label{eq:unipotent}
+       \|\Pi_l S v\|^2\le \frac{\gcd(c,l^2)}c\|v\|^2 .
+\end{equation}
+The left side is the mean of $F(t)=\langle v,L(t)v\rangle$
+over the ideal $(l)$ of $\Z/N$. For $b\in(l)$ and $a=1+bt$
+a unit, $F(t)=\eta(a)F(t/a)$. At $l=1$ the mean equals
+$c^{-1}\operatorname{avg}_{t\in(c)}F(t)$, and equality in the
+bound forces $L(c)v=v$.
+\end{lilemma}
+
+In our center put
+\[
+ v=k^{-1/2}\sum_g\eta(g)P_g,\qquad R_j=S\Theta^j S .
+\]
+By \eqref{eq:galois} this unit vector has type $\eta$ and is
+twist-fixed. In a positive model put $b_\chi=\chi(\nu)/f_\chi$
+on the ordinary modules and $y=b_d=d(\nu)/D$.
+In the sphericalization put $b_\psi=\psi(z)/f_\psi$ on the
+signed modules and $y=b_e=e(z)/E$, with $z$ as in
+\eqref{eq:blockmoment}. The codegrees in this case are those
+of the quotient orders.
+
+\begin{lemma}[Fourier projection, {\cite[Theorem~6.20 and its proof]{LI}}]\label{lem:projection}
 In the center of the sphericalization,
 \[
  c(2P_R+P_T)\le4,\qquad c\max(P_R,P_T)\le\gcd(c,4),\qquad
  \sqrt c\,|\widehat q|+cP_R\le2.
 \]
-In particular $cP_R\le\gcd(c,2)$. In the center of a spherical
+In particular $cP_R\le\gcd(c,2)$. In a single spherical
 category, using the field and orbit of its spherical dimension
 character, we have $cP_R\le1$ even without positivity.
-\end{lemma}
-\begin{proof}
-Use \cite[Lemma~6.17]{LI}, extending the projection at
-$l=1$ in \cite[\S4]{SchopierayBlock}.
-Let $\Pi_l$ project onto the fixed space of $U(l)$ in any unitary
-congruence representation. If $\Pi_l v=v$ and $v$ has diagonal
-type $\eta$, then
-\begin{equation}\label{eq:unipotent}
-       \|\Pi_l S v\|^2\le \frac{\gcd(c,l^2)}c\|v\|^2 .
-\end{equation}
-We recall the averaging step for use in equality cases. The
-left side is the mean of $F(t)=\langle v,L(t)v\rangle$ over
-$t\in(l)$. For $b\in(l)$ and $a=1+bt$ a unit,
-$U(b)L(t)=L(t/a)H(a)U(b/a)$ gives $F(t)=\eta(a)F(t/a)$.
-At $l=1$, terms with $c\nmid t$ cancel on each orbit under
-units congruent to one modulo $\gcd(t,N)$, since $\eta$ is
-nontrivial on this subgroup. Equality then forces $L(c)v=v$.
 
-Take $v=k^{-1/2}\sum_g\eta(g)P_g$, where $P_g$ is the
-$g$-translate of the vacuum. By \eqref{eq:galois} this vector
-has type $\eta$ and is twist-fixed. The assertions are
-\cite[Theorem~6.20]{LI}, with $P=P_R$ and $Q=P_T$ there.
-For the joint bound, the ordinary induction differences
-$(A_\chi-JA_\chi)/\sqrt2$ span a space on which $S$ has zero
-compression by \eqref{eq:kappa}. The projection of $Sv$ onto
-this space has squared norm $P_R/2$ by \eqref{eq:up}. Together
-with the coefficient $\widehat q/2$ from $v$ to $\bar v$
-this gives the two-dimensional compression used there.
-\end{proof}
-
-\subsection{Adding the second rotation}
-Put $R_2=S\Theta^2 S$. For a positive model use $y=d(\nu)/D$.
-In the sphericalization put $y=e(z)/E$, with $z$ as in
-\eqref{eq:blockmoment}.
-In either convention
+In the positive center and in the sphericalization the
+$b_\lambda$ defined above belong to $K$ and transform
+equivariantly under conjugation of modules.
+The corresponding entries are
+$(R_2)_{P_g,A_\lambda}=g(b_\lambda)$. In the sphericalization
+the entries in these rows vanish on ordinary modules and on
+all the $J$-translates of induction labels. For a twist $-1$
+insertion the second rotation trace lies in $i\Z$, so the
+vanishing still transports under Galois conjugation. In particular
 \begin{equation}\label{eq:r2}
  (R_2)_{P_g,P_h}=gh(y),\qquad
  (R_2)_{P_g,JP_h}=0\quad\text{in the two-sector case}.
 \end{equation}
-Indeed \eqref{eq:insert} transports a twist-one insertion by
-Galois conjugation in the vacuum index, since the second
-rotation has integral trace. Use symmetry for the other index.
-For the zero entry, $\Hom(\varepsilon,U^2)=0$ for each simple
-lift $U$ by opposite dimensions. Translation by $J$ commutes
-with $R_2$ by \eqref{eq:kappa}, and a zero still transports for
-twist $-1$ since the rotation trace is in $i\Z$
-\cite[proof of Theorem~6.20]{LI}.
+The projection of $R_2v$ onto induction coordinates has twist
+one and inverse diagonal type.
+\end{lemma}
 
-\begin{lemma}\label{lem:rotation}
-For complex $l,m$ define
+\subsection{Adding the second rotation}
+For any unitary congruence representation with $\Theta=U(1)$,
+write $[A]$ for the compression of $A$ from the twist-fixed
+space of diagonal type $\eta$ to the twist-fixed space of
+type $\eta^{-1}$, using orthogonal projection at the target.
+For $(u,c)=1$, evaluate $\eta(u)$ modulo its conductor $c$.
+For $l,m\in\C$ set
 \[
  H_\eta(l,m)=\frac1{\sqrt c}
  \begin{cases}
@@ -1055,60 +1107,66 @@ For complex $l,m$ define
  \max\{|l|,2|m|\},&c\text{ even}.
  \end{cases}
 \]
-Then $|l\widehat x+m\widehat y|\le H_\eta(l,m)$ in a positive
-model, and $|l\widehat q/2+m\widehat y|\le H_\eta(l,m)$ in the
-sphericalization.
-\end{lemma}
 
-\begin{proof}
-Use \cite[Lemma~6.19]{LI} on $lS+mR_2$, compressed between
-the twist-fixed spaces of diagonal types $\eta$ and $\eta^{-1}$.
-Its norm is at most $H_\eta(l,m)$. Take the coefficient from
-$v$ to $\bar v$ using \eqref{eq:r2} and the vacuum entries of $S$.
-\end{proof}
-
-We recall the local formulas from that lemma for later use.
-At level $p^n$, inflated as necessary, use brackets for compression
-between these local types. For the local character $\lambda$ of
-conductor $p^a$, $[S\Theta^hS]=\lambda(h)[S]$ when $p\nmid h$.
-Let $E_j$ project onto the invariants of the kernel of reduction
-modulo $p^j$, with $E_0$ the full invariant projection.
-On source vectors $w$ one has
+\begin{lilemma}[Local compressions, {\cite[Lemma~6.19, (6.16)--(6.18) and proof]{LI}}]\label{li:shell}
+We have $\|[lS+mR_2]\|\le H_\eta(l,m)$. At level $p^n$,
+inflated as necessary, take the local diagonal type $\lambda$
+of conductor $p^a$. For $p\nmid h$ one has
+$[R_h]=\lambda(h)[S]$. Let $E_i$ project onto invariants
+of the kernel of reduction modulo $p^i$, with $E_0$ projecting
+onto all invariants. On source vectors $w$ one has
 \begin{equation}\label{eq:kernel}
  E_jw=\operatorname{avg}_{t\in(p^j)}L(t)w,\qquad
  [S]=[S]E_j\qquad(j\ge\max(1,a)).
 \end{equation}
 For trivial $\lambda$,
 \begin{equation}\label{eq:triv}
-              [S]=((p+1)E_0-E_1)/p .
+ [S]=\frac{(p+1)E_0-E_1}p,\qquad
+ \frac1{p-1}\sum_{h=1}^{p-1}[R_{ph}]=\frac{pE_1-E_2}{p-1}.
 \end{equation}
-In particular at two the joint eigenvalues of $[S],[R_2]$
-for trivial type are among $(1,1)$, $(-1/2,1)$, $(0,-1)$ and $(0,0)$.
+At two the joint eigenvalues of $[S],[R_2]$ for trivial type
+are therefore among $(1,1)$, $(-1/2,1)$, $(0,-1)$ and $(0,0)$.
 If instead $a\ge2$ at two, $[S]$ is supported on $E_a$ and
-$[R_2]$ on $E_{a+1}-E_a$, on both source and target
-\cite[(6.16)--(6.18)]{LI}.
+$[R_2]$ on $E_{a+1}-E_a$, on both source and target, with
+$\|[R_2]\|\le2^{1-a/2}$.
 
-\begin{corollary}\label{lem:allmodes}
-Write $b_\psi=\psi(z)/f_\psi$ on signed rows. For every complex
-$l,m$ we have
+For use at three we record the single Gauss average from the
+proof. If $p$ is odd and $1\le a<n$, the operator
+\[
+     \operatorname{avg}_{u\in(\Z/p^n)^\times}
+                 \overline{\lambda(u)}\,L(pu)
+\]
+vanishes on all lower unipotent characters except those of
+conductor $p^{a+1}$, where its scalar has modulus
+$p^{a/2}/\varphi(p^a)$. This average over all units includes
+the quadratic case $a=1$.
+\end{lilemma}
+
+\begin{lemma}\label{lem:rotation}
+For every $l,m\in\C$ one has $|l\widehat x+m\widehat y|\le
+H_\eta(l,m)$ in a positive model, and
+$|l\widehat q/2+m\widehat y|\le H_\eta(l,m)$ in the
+sphericalization.
+\end{lemma}
+\begin{proof}
+Take the coefficient of $[lS+mR_2]$ from $v$ to $\bar v$ in
+Lemma~\ref{li:shell}. The $S$ term follows from the vacuum
+entries in \eqref{eq:induct} and \eqref{eq:up}, and the
+$R_2$ term from \eqref{eq:r2}.
+\end{proof}
+
+\begin{corollary}[All induction coordinates, {\cite[(6.19)--(6.20)]{LI}}]\label{lem:allmodes}
+With $b_\lambda$ as in Lemma~\ref{lem:projection}, for every
+$l,m\in\C$ the sphericalization satisfies
 \begin{equation}\label{eq:allmodes}
  \frac{|l|^2}2 P_R+\frac1k\sum_{\psi}
  \big|\tfrac l2\widehat{1/f_\psi}+m\widehat{b_\psi}\big|^2
  \le H_\eta(l,m)^2.
 \end{equation}
-In the positive center put $b_\chi=\chi(\nu)/f_\chi$. Then
+The sum runs over signed modules. In the positive center
 $k^{-1}\sum_\chi|l\widehat{1/f_\chi}+m\widehat{b_\chi}|^2
-\le H_\eta(l,m)^2$.
+\le H_\eta(l,m)^2$, with the sum over ordinary modules.
 \end{corollary}
-\begin{proof}
-These are \cite[(6.19)--(6.20)]{LI}. More explicitly,
-$(R_2)_{P_g,A_\psi}=g(b_\psi)$ with $b_\psi\in K$ by
-\eqref{eq:insert}, as for \eqref{eq:r2}. The positive case
-has the same formula with $\chi$ in place of $\psi$.
-In the sphericalization $R_2v$ vanishes at ordinary induction
-labels and their $J$-translates, all of twist one. Thus these
-two sets contribute equally to the $P_R$ term in \eqref{eq:allmodes}.
-\end{proof}
 
 \paragraph{The phase at two.}
 For $(1,34)$ the even labels of $\SU(2)_{11}$ make the distinction
@@ -1138,16 +1196,26 @@ with repetitions. Put
 \]
 In a positive model use $q=x$ and $t=s$.
 
-\begin{lemma}\label{lem:constant}
-In both settings we have $L\ge k/r$, $Q\le1$ and
+\begin{lemma}[Constant coefficient]\label{lem:constant}
+Let $v_+$ be the normalized sum of the $P_g$, including their
+$J$-translates in the sphericalization. The distribution giving
+$\theta_Y$ weight $|(Sv_+)_Y|^2$ has first two moments $t,Q$.
+The ordinary induction labels, together with their translates
+in the latter case, carry weight $L$ at twist one.
+The following bounds hold in both settings
+\cite[Proposition~6.22 and its proof]{LI}.
 \begin{equation}\label{eq:constant}
- t+Q\ge3L-1,\qquad Q\ge2|t-k/r|+2k/r-1.
+ L\ge k/r,\qquad t+Q\ge3L-1,\qquad 1\ge Q\ge2|t-k/r|+2k/r-1 .
 \end{equation}
 If $k<r$, then
 \begin{equation}\label{eq:jensen}
  1-t\le2(1-L),\qquad
  Q\ge1-4(1-t)+2(1-t)^2/(1-L).
 \end{equation}
+On the subspace fixed by all diagonals and by $\Theta^2$,
+$I+\Re(R_2-2S)\ge0$ as a Hermitian form, with
+$\Re A=(A+A^*)/2$ and $I$ the identity.
+
 In the positive center, for any collection of rational scalar
 rows off the dimension orbit,
 \[
@@ -1155,18 +1223,9 @@ rows off the dimension orbit,
       \chi(\nu)\equiv f_\chi\pmod2 .
 \]
 \end{lemma}
-\begin{proof}
-Apply \cite[Proposition~6.22]{LI}, writing $L,Q$ for its $P,M$.
-The first two moments are $t,Q$ for the twist distribution on
-$Sv_+$, where $v_+$ is the normalized sum of the $P_g$ and,
-in the sphericalization, their $J$-translates. The ordinary
-induction coordinates, paired with their translates in the
-latter case, give mass $L$ at twist one. If $k<r$ then $1-t>0$
-by \eqref{eq:tau}, so $1-L>0$ as needed in \eqref{eq:jensen}.
-We will also use the Hermitian form inequality
-$I+\Re(R_2-2S)\ge0$ on the space fixed by the diagonals and
-$\Theta^2$, proved there.
-
+\begin{proof}[The denominator and the last two assertions]
+For $k<r$ the reciprocal sum in \eqref{eq:tau} gives $t<1$,
+so $1-L\ge(1-t)/2>0$ in \eqref{eq:jensen}.
 For the last bound use the positive case of
 Corollary~\ref{lem:allmodes} at the trivial character and
 $(l,m)=(0,1)$, retaining the dimension orbit and the specified
@@ -1175,28 +1234,32 @@ squared length of a rational row, and on a self-dual column
 the square agrees with the signed value modulo two.
 \end{proof}
 
+\begin{litheorem}[Scalar codegree three, {\cite[Theorem~6.13]{LI}}]\label{li:three}
+Suppose $r\ge5$ and $D$ is irrational. If either order has a
+scalar character of codegree three, each has a unique such
+character, necessarily rational. Both dimension characters
+generate the quadratic field $K$, in which three splits or
+ramifies. If $\cC$ is spherical it has a positive conjugate.
+No commutativity assumption is required.
+\end{litheorem}
+
 \begin{lemma}[Small rational codegrees]\label{lem:ordinary}
-Suppose $r=6$ and $D$ is irrational. If a scalar character of
-either order has codegree three, both orders are commutative
-and each has a unique such character. In this case both dimension
-characters generate $K$, a quadratic field in which three splits
-or ramifies, and sphericality implies a positive conjugate.
-In particular, when $k\ge3$ and both dimension characters
-generate $K$, all rational codegrees in both orders are at least four.
+Suppose $r=6$ and $D$ is irrational. In the codegree-three
+case of Theorem~\ref{li:three} both orders are commutative.
+When $k\ge3$ and both dimension characters generate $K$,
+all rational codegrees in both orders are at least four.
 \end{lemma}
 \begin{proof}
-By \cite[Theorem~6.13]{LI} the character of codegree three
-is rational and unique in its order, occurs in both orders,
-and the assertions on the fields and conjugation hold. The two
-dimension characters in each orbit and the rational character
-leave no room for a matrix block by \eqref{eq:tau}. When $k\ge3$
-the dimension orbit alone excludes a matrix block. Now apply
-Lemma~\ref{lem:two} and the reciprocal sum in \eqref{eq:tau}.
+In the first case two conjugate dimension rows and a rational
+character leave no room for a matrix block by \eqref{eq:tau}.
+When $k\ge3$ the dimension orbit alone excludes such a block.
+Now apply Theorem~\ref{li:three}, Lemma~\ref{lem:two} and the
+reciprocal sum in \eqref{eq:tau}.
 \end{proof}
 
  \subsection{Adding the third rotation}
 Assume commutativity for the rest of this section. In a positive
-model write $R_j=S\Theta^j S$, $Z=(R_3+R_{-3})/2$
+model put $Z=(R_3+R_{-3})/2$
 and let $W=Z_{\one,\one}$. The matrix $Z$ is the Hermitian
 part of $R_3$, since $S^2$ is charge conjugation and commutes with
 $\Theta$. On rows $P_g=A_{gd}$ it gives real parts entrywise
@@ -1233,16 +1296,16 @@ can use just $|l+\eta(2)m|/\sqrt c$.
 \begin{proof}
 As in Lemma~\ref{lem:rotation}, compress $lS+mR_2+hZ$
 between inverse diagonal types fixed by the upper unipotents.
-At primes other than three the two last rotations $R_{\pm3}$
-compress to the same operator as $S$ up to the corresponding
-character phases at $\pm3$.
+At primes other than three, Lemma~\ref{li:shell} gives
+the same compression for $R_{\pm3}$ as for $S$ up to the
+corresponding character phases at $\pm3$.
 
 Write $3^a\Vert c$. At $a=0$, the two phases away from three
 agree by evenness. At three $[S]$ has eigenvalues $1,-1/3$
 on $E_1$ by \eqref{eq:triv}, with $[R_2]=[S]$ and
 $[R_{\pm3}]=I$ there. Off $E_1$ only the last rotations
 contribute. This gives the first bound using
-Lemma~\ref{lem:rotation} on the other primes.
+Lemma~\ref{li:shell} on the other primes.
 
 For $a\ge1$ factor $\eta=\lambda\eta'$ into its character at
 three and the remaining characters. Take local level $3^n$ with
@@ -1254,18 +1317,17 @@ product of $\eta'(3)[S]$ away from three with
    =\left[\operatorname{avg}_{u\in(\Z/3^n)^\times}
                       \overline{\lambda(u)}\,L(3u)\right].
 \]
-Indeed for $u\equiv1\bmod3$ use the factorization following
-\eqref{eq:unipotent} to get $[L(\pm3u)]=\lambda(u)[L(\pm3)]$.
-Negation gives the other coset. The primitive Gauss sum over
-all units vanishes unless the lower unipotent character has
-conductor $3^{a+1}$, and there its normalized modulus is
-$3^{a/2}/\varphi(3^a)$ \cite[proof of Lemma~6.19]{LI}.
-Here averaging over both cosets works also at $a=1$.
+Indeed for $u\equiv1\bmod3$ put $t=\pm3u$, choose $b$ with
+$1+bt=u$ and use $U(b)L(t)=L(t/u)H(u)U(b/u)$ to get
+$[L(\pm3u)]=\lambda(u)[L(\pm3)]$. Negation gives the other
+coset. By Lemma~\ref{li:shell} only lower characters of
+conductor $3^{a+1}$ survive, with normalized modulus
+$3^{a/2}/\varphi(3^a)$, including at $a=1$.
 Thus this compression kills $E_a$ on both sides, whereas
 $[S]$ and $[R_2]$ are supported there by \eqref{eq:kernel}.
-The other primes
-give a factor at most $1/\sqrt{c/3^a}$, so the two orthogonal contributions give the
-second bound. The refinement at two uses the trivial local summand
+The other primes give a factor at most $1/\sqrt{c/3^a}$
+by \eqref{eq:unipotent}, so the two orthogonal contributions
+give the second bound. The refinement at two uses the trivial local summand
 throughout.
 \end{proof}
 
@@ -1652,7 +1714,7 @@ Corollary~\ref{lem:allmodes} with $(2,1)$ gives
 \[
  \sum_F |p_{F'}-p_F+y_{F'}-y_F|^2\le4/c-2H_R .
 \]
-The conjugate matching applies to $y_F$ by that corollary.
+The conjugate matching applies to $y_F$ by Lemma~\ref{lem:projection}.
 The unit coefficients of $\one,z$ are both one and
 $\sum|y_F|\le\sqrt{6P}$ by orthogonality. Hence
 $2\le2P+\sqrt{24P}+\sqrt{12/c}<2$.
@@ -1747,8 +1809,8 @@ also at small height.
 
 \subsection{The finite calculation}\label{sec:qcheck}
 Here and in subsequent finite arguments we specify the enumeration
-so that the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/Verification.md}{accompanying code} can be replaced independently.
-The check for this section is \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/descent.py}{\code{checks/descent.py}}.
+so that the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/Verification.md}{accompanying code} can be replaced independently.
+The check for this section is \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/descent.py}{\code{checks/descent.py}}.
 
 \begin{enumerate}
 \item For each positive fundamental discriminant $5\le c\le404$,
@@ -1943,7 +2005,7 @@ $\lambda i+\mu k<4d$ for $(\lambda,\mu)=(2,6),(7,4),(11,3),(14,2)$,
 respectively. Indeed $\pi_j\ge1$, $U^4>2^\lambda$ and
 $V^4>2^\mu$ in this embedding, locating $100r$ in the unit
 intervals starting at $124,187,265,350$. All finite checks for
-the cubic field use \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{\code{checks/cubic.py}}.
+the cubic field use \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{\code{checks/cubic.py}}.
 
 \subsection{The signed table}
 Take $E$ maximal and suppose $E<D$. Then
@@ -2147,7 +2209,7 @@ If two splits, every prime dividing $N$
 divides $\ell$. Otherwise by Lemma~\ref{lem:prime} a central
 label has twist order divisible by a missing prime. All three
 complementary induction columns vanish there by
-Lemma~\ref{lem:coprime}. Invariance of $I(\one)$ then gives
+Lemma~\ref{li:support}. Invariance of $I(\one)$ then gives
 $\Tr_K(S_{\one,Y})=0$. Yet $S_{\one,Y}^{-2}$ is a modular
 formal codegree by unitarity and the modular character formula.
 Thus $S_{\one,Y}$ has equal valuations at the three dyadic
@@ -2311,7 +2373,7 @@ For each divisor $L>A$ of $\gcd G(Z)$ require
 Write $(L-A)/\delta$ as a sum of three positive divisors
 $n/f_i$ of $n=L/\delta$ in decreasing order with repeats.
 Take $f_i\ge4$ by Lemma~\ref{lem:ordinary}. The successive counts in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{\code{checks/cubic.py}} are
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{\code{checks/cubic.py}} are
 \[
 \begin{array}{c|rrr}
 c& Z & (Z,L)&(Z,L,(f_i))\\\hline
@@ -2401,7 +2463,7 @@ The bound follows by taking all three dimension inequalities
 and multiplying them in pairs. The linear equations leave
 two free entries. Match slices on common triples, test
 associativity of $N_{ij}^k=T_{ij\,k^*}$ and identify by
-dimension-preserving permutations. To decide signs \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{the script}
+dimension-preserving permutations. To decide signs \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{the script}
 first tests equality in the integral basis, then uses a rational
 interval of width $10^{-12}$ for $r$.
 
@@ -2624,7 +2686,7 @@ use $3/\sqrt{13}$) and the others are at most $3/\sqrt b$,
 giving a contradiction.
 \end{proof}
  \subsection{The finite calculation in degree four}
-The calculation in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py}{\code{quartic.py}} uses only integers and rational
+The calculation in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py}{\code{quartic.py}} uses only integers and rational
 numbers. We describe it in detail to make the bounds reproducible.
 First we enumerate the fields, then the dimensions up to rational
 scaling. We use the induction units to determine the scale and
@@ -2722,14 +2784,14 @@ This follows from the trace determinant, giving index $16r/c$
 for the span. When this is greater than sixteen, $Y/2,Z/2$
 are integral and the enlarged span has index eight. For
 biquadratic fields use $1,\sqrt a,\sqrt b,\sqrt c$ and take the
-three relative traces. In either basis \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{the script} tests integrality
+three relative traces. In either basis \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{the script} tests integrality
 by the characteristic polynomial. Signs are exact by comparing
 squares of the parts fixed and negated by an involution, after
 determining the sign of the latter by multiplying by a positive
 radical negated by that involution.
 
 \subsubsection*{Positive elements up to scale}
-In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{\code{quartic_fields.py}} let $W$ now be a totally positive
+In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{\code{quartic_fields.py}} let $W$ now be a totally positive
 integral $d$-number, with
 \[
        1<W_i\le W_0\le P,\qquad W_i\le T\quad (i\ne0).
@@ -2754,7 +2816,7 @@ since the gcd divides two. Write
 \[
  u+2=m z^2,\qquad B=(mz+(v/z)\sqrt{d_0})/2,\qquad B^2=m\rho .
 \]
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{The script} checks $m$ squarefree dividing $d_0$ and $z\mid v$
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{The script} checks $m$ squarefree dividing $d_0$ and $z\mid v$
 in every use. Thus $B$ is integral of norm $m$. Every positive
 integral element with quotient $\rho$ by its conjugate is an
 integer multiple of $B$ by the squarefree norm.
@@ -2786,7 +2848,7 @@ so any nonzero vector has length above $\log(c/\sqrt a)/\sqrt2$.
 A shortest vector and its quarter turn generate, by nearest-integer
 rounding in those orthogonal coordinates.
 
-For each field \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{the file} supplies $4U$ for a proposed generator
+For each field \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{the file} supplies $4U$ for a proposed generator
 of this square lattice. It checks integrality, positivity,
 $U\sigma^2 U=1$, $U>1$ and
 \[
@@ -2835,7 +2897,7 @@ and the floors use integer bit lengths.
 
 \subsubsection*{The scale}
 For a primitive ray $W$ put $n=N_K(W)$, $s_0=\Tr_K(1/W)$.
-In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_spectra.py}{\code{quartic_spectra.py}} set $D=hW$, so
+In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_spectra.py}{\code{quartic_spectra.py}} set $D=hW$, so
 \[
  s_0<h\le 2s_0,\quad 3\Delta\le nh^4\le10^{41},\quad
  \Delta\mid nh^4 .
@@ -2936,7 +2998,7 @@ there is just one dual pair of simples by the trace of duality.
 Only those two entries differ, so $f/|h|$ is an integer square.
 
 \paragraph{An integral lattice.}
-The file \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_lattice.py}{\code{quartic_lattice.py}} uses the maximal order $\cO$
+The file \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_lattice.py}{\code{quartic_lattice.py}} uses the maximal order $\cO$
 of $K\times B$ and the positive form
 $(u,v)=\tau(uv^*)$ of \eqref{eq:tau}. For $K$ take all integral
 residue classes modulo the radical span on the denominator-sixteen
@@ -3005,7 +3067,7 @@ Cyclic&20&20&16&4\\
 \bottomrule
 \end{tabular}
 \end{center}
-Only at this point compare tensors with \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/catalogues/rank6.json}{\code{rings.json}},
+Only at this point compare tensors with \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank6.json}{\code{rings.json}},
 taking the lexicographic minimum over the $5!$ permutations
 fixing the unit. In the radical coordinates of the preceding
 section the results are as follows.
@@ -3103,7 +3165,7 @@ impossible.
 
 \paragraph{The short finite comparison.}
 Here and in the last two estimates the arithmetic is in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py}{\code{quartic.py}}, function \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py\#L159}{\code{large}}. Round upper square
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py}{\code{quartic.py}}, function \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py\#L159}{\code{large}}. Round upper square
 roots upwards to the next multiple of $10^{-9}$. In the range
 just proved require $1/2\le s\le0.751$,
 Lemma~\ref{lem:constant} and \eqref{four:sum} at
@@ -3413,6 +3475,17 @@ $X=\widehat x$, $Q'=\widehat q$, $Y=\widehat y$. Define
 \]
 For $u\ge0$ it is $u+v$ if $u\ge2(w-v)$, and otherwise
 $w+u^2/(4(w-v))$.
+
+\begin{lilemma}[Dyadic projection, {\cite[Corollary~6.21]{LI}}]\label{li:dyadic}
+In the sphericalization of Section~\ref{sec:rotation},
+even $d$ gives $\sqrt d\,(|Q'|+|Y|)+dP_R\le2$.
+For odd $d$ some $h\in[dP_R,1]$ satisfies, for all $B,C\in\C$,
+\[
+ \sqrt d\,|BQ'+CY|
+ \le h|B+\eta(2)C|+(1-h)\max\{|B-\eta(2)C|,|C|\}.
+\]
+\end{lilemma}
+
 \begin{lemma}\label{lem:sixjoint}
 For arbitrary complex $A,B,C$ we have
 $\sqrt d\,|AX+BQ'+CY|\le J_\eta(A,B,C)$, where
@@ -3426,18 +3499,10 @@ $\sqrt d\,|AX+BQ'+CY|\le J_\eta(A,B,C)$, where
 \]
 \end{lemma}
 \begin{proof}
-Apply \cite[Corollary~6.21]{LI} with $P_R=|X|^2$, since
-the Perron orbit exhausts the ordinary rows. For odd $d$ let
-$t^2$ be the parameter $h$ there. Thus $t$ is the norm of the
-projection of $(v-Jv)/\sqrt2$ onto the $+1$ eigenspace of the
-local $S$ on $E_1$ at two. Then $\sqrt d\,|X|\le t$ and
-\[
- \sqrt d\,|BQ'+CY|\le t^2|B+\eta(2)C|
-             +(1-t^2)\max\{|B-\eta(2)C|,|C|\}.
-\]
-At even $d$ put $t=\sqrt{d/2}\,|X|$. Then $0\le t\le1$ and
-$\sqrt d\,(|Q'|+|Y|)\le 2-d|X|^2=2(1-t^2)$.
-The triangle inequality gives both maxima.
+The Perron orbit exhausts the ordinary rows, so $P_R=|X|^2$.
+Apply Lemma~\ref{li:dyadic} and the triangle inequality with
+$t=\sqrt h$ for odd $d$, or $t=\sqrt{d/2}\,|X|$ for even $d$.
+In both cases $t\in[0,1]$.
 \end{proof}
 
 
@@ -3456,7 +3521,7 @@ and $\Delta\ge5\cdot121^4$, again impossible. Within this
 rectangle the same test leaves 41 pairs.
 
 Here are the details of the remaining small calculation,
-implemented in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py}{\code{checks/sextic_bounds.py}}. For any lower
+implemented in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py}{\code{checks/sextic_bounds.py}}. For any lower
 bound $q\ge w$ estimate the product of the conjugates by their
 partial sums. Put
 \[
@@ -3630,8 +3695,8 @@ lower bound exceeds
 \]
 for $B,C\ge0$, then $\alpha_i<R$. A dash in the next table
 means a contradiction without the $i$-terms. All the tests
-are recorded as rational triples in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py\#L223}{\code{high()}} of
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py}{\code{checks/sextic_bounds.py}}.
+are recorded as rational triples in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py\#L223}{\code{high()}} of
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py}{\code{checks/sextic_bounds.py}}.
 \[
 \begin{array}{cc|ccc}
  a&b&r=0&r=1&r=2\\\hline
@@ -3731,7 +3796,7 @@ $b=9$) every ramification index is one or two. The valuations
 of $h$ there are multiples of three by invariance. Use
 $h\mid H$, the bounds after \eqref{eq:sixpartial} and
 \eqref{eq:sixcubic}, and Lemma~\ref{lem:sixlocal}. The full
-calculation in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic.py}{\code{checks/sextic.py}} is as follows.
+calculation in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic.py}{\code{checks/sextic.py}} is as follows.
 \[
 \begin{array}{cc|l|r|r}
 a&b&h&\text{vectors}&\text{correct norm}\\\hline
@@ -3776,7 +3841,7 @@ clearing denominators. On this affine lattice enumerate
 \[
         6\Tr_K(x^2)\le1+\gcd(a,2)/a+2/b+2\gcd(a,2)/c
 \]
-by Parseval. \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic.py}{The script} reduces the basis by integral exchanges
+by Parseval. \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic.py}{The script} reduces the basis by integral exchanges
 and transvections, then completes squares successively in five
 variables. Finally test $N_K(x)=1/(\Delta h^2)$.
 Each nonempty answer is a single orbit with $h=1$.
@@ -4337,7 +4402,8 @@ conjugate by Theorem~\ref{thm:exceptions}. Indeed $(2,124)$
 has no nonidentity line and in $(2,40)$ and $(2,97)$ the
 involution exchanges $P,Q$. The two orders now coincide and
 $\Q(d)$ has degree at least two. Lemma~\ref{lem:two} excludes
-$p=2$. For $p=3$, Lemma~\ref{lem:ordinary} forces $D$ rational.
+$p=2$. For $p=3$ the two distinct rows of codegree three force
+$D$ rational by Theorem~\ref{li:three}.
 
 Write $g$ for a generator. Commutativity gives $FI(U)=U\sum_X XX^*$,
 so $I(\one),I(g),I(g^2)$ have squared norms six and mutual
@@ -4508,7 +4574,7 @@ dimension. In \eqref{eq:oneoutside} every line fixes $X$.
 
 \subsection{Reconstruction from the rows}
 Here is the full enumeration for $a=1$, implemented in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}. The bounds involve only ranks and
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}. The bounds involve only ranks and
 codegrees.
 
 \begin{enumerate}
@@ -4628,7 +4694,7 @@ D&d&\text{non-self-dual}&a&\text{proper nontrivial subring dimensions}\\ \hline
 In each case all simples smaller than the largest span a proper
 fusion subcategory $\mathcal B$. The character of the displayed
 label $A$ agrees with FP dimension there. These checks are reproduced
-in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}, along with comparison of the twelve
+in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}, along with comparison of the twelve
 full tensors under unit-preserving permutations.
 
 The smallest exterior dimension is at least $a=\FPdim(A)$ in
@@ -4854,7 +4920,7 @@ modular codegree $D^2/d_Y^2$ is an algebraic integer.
 By Lemma~\ref{lem:prime} some $X$ in $\cM$ has twist order
 divisible by $p$. If $p\mid d_Y$, the modular codegree is a $p$-unit.
 Thus $Y$ is alone in its geometric block and its twist order is
-prime to $p$ by \cite[Corollaries~2.4, 3.3 and 3.11]{LI}.
+prime to $p$ by Theorem~\ref{li:geometric}.
 The local factor therefore fixes $Y$, since the upper unipotents
 act trivially on its invariant line. Thus $SY=S_{p'}Y$ is fixed
 by $\Theta_p$, giving $S_{X,Y}=0$. Orthogonality gives
@@ -4926,7 +4992,7 @@ Theorem~\ref{thm:noncomm}, or from \cite[Lemma~2.1]{Class6Rank5}
 and \eqref{eq:oneoutside}. On the nine integral tables in
 \cite[Table~1]{Class6Rank5} apply \eqref{eq:orbitZ} and
 \eqref{eq:orbitmass} with $a=2$. Here are the numbers of
-simultaneous choices, again from \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}.
+simultaneous choices, again from \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}.
 \[
  \begin{array}{c|rrrrrrrrr}
  M&5&8&8&14&20&21&24&24&60\\
@@ -5292,13 +5358,14 @@ labels. For instance at $M=2$ one has
 $|\widehat x|=1/\sqrt{24}$. At two write $2^a\Vert c$.
 Since $a\ge2$ the indicated
 operators compress to zero off $E_a$ at two by \eqref{eq:kernel}
-and the local formula at odd exponents. Equality puts
+and the local formula for odd exponents in Lemma~\ref{li:shell}. Equality puts
 $v_*$ in $E_a$, where the compression of $R_2$ vanishes. In
 particular $\langle v_*,R_2v\rangle=0$ since the local
 projection commutes with the representation, even when only
 $3v+w$ is known to lie in $E_a$. For $v_*=v$, all
-induction coordinates of $R_2v$ vanish by the argument of
-Corollary~\ref{lem:allmodes}.
+induction coordinates of $R_2v$ vanish since by
+Lemma~\ref{lem:projection} their projection already has
+inverse diagonal type and twist one.
 
 Set $A=\sum_{s\in G}\nu_s$, $\epsilon=\nu_X$ and $\delta=\nu_Y$.
 We have $\nu_h=1$, and $A=2$ in the cyclic case.
@@ -5499,7 +5566,7 @@ $E_{\cB}S_{p'}|_{\cB}$ also commutes with that action. It preserves
 the twist-one space there, since $\Theta_p=\Theta$ on $\cB$.
 The plane of $\one,B$ is preserved as well, since $S_{p'}$ is
 unitary and fixes the $p-1$ other induction labels by
-\cite[Corollary~5.12]{LI}. On this plane the local diagonal
+Lemma~\ref{li:support}. On this plane the local diagonal
 $H_p(a)$ interchanges the two labels at nonsquares and fixes
 both at squares modulo $p$ by \eqref{eq:galois}.
 Indeed $p$ ramifies in $\Q(d)=\Q(\sqrt{p(pn^2+4)})$, so inertia
@@ -5521,7 +5588,7 @@ coordinate of $S_p z$ is $M$, attained on both members of the
 pair at zero. These have twist one. In the local representation
 $z$ is fixed by $\Theta_p$ and has diagonal character of conductor
 $p$. Projecting onto the $\Theta_p$-fixed space by $\Pi$,
-\eqref{eq:unipotent} at $l=1$ gives
+Lemma~\ref{li:projection} at $l=1$ gives
 \[
        2M^2\le\|\Pi S_p z\|^2\le 2/p.
 \]
@@ -5656,19 +5723,23 @@ Using $|y|\le\sqrt{6x}$ and $\Delta=s-2x$ thus gives
 
 \subsection{The smallest codegrees}\label{quad:smallthree}
 Codegree two is excluded by Lemma~\ref{lem:two}.
-For a scalar character of codegree three we need only assume
-rank six and irrational $D$. Indeed Lemma~\ref{lem:ordinary}
-gives commutativity, uniqueness and rationality of this
-character, and $K$ is quadratic. By Theorem~\ref{thm:qdes}
-there is a spherical structure, so the same lemma gives a positive
-conjugate. Three splits or ramifies in $K$.
-In the split case write $A$ for the corresponding induction
-label. By \cite[Corollary~6.14 and Remark~6.16]{LI} the
-twist-one part of $3SA$ is $P+P'+2A-B$, where $B$ is rational
-of codegree $h\ge12$, and $s=1/h$. The remaining squared mass
-is two, supported on primitive cubic twists. Indeed $3SA$
-is integral with squared norm nine, and the twist moment is
-six. The two remaining signs thus have twists summing to $-1$.
+For a scalar row of codegree three assume only rank six and irrational $D$.
+Theorem~\ref{li:three} and Lemma~\ref{lem:ordinary} give commutativity,
+a unique such row in each order and a quadratic field
+$K$ where three splits or ramifies. By Theorems~\ref{thm:qdes}
+and~\ref{li:three} we may pass to a positive conjugate.
+
+\begin{lilemma}[The split column, {\cite[Corollary~6.14 and Remark~6.16]{LI}}]\label{li:split}
+If three splits, let $A$ be the induction label of the
+codegree-three row. Then the twist-one part of $3SA$ is
+$P+P'+2A-B$, where $B$ indexes a rational scalar row of
+codegree $h\ge12$, and $s=1/h$.
+\end{lilemma}
+
+In Lemma~\ref{li:split} the rationality of the row at $A$
+makes $3SA$ integral. Its squared norm is nine and its first
+twist moment is six. The two remaining entries are signs.
+Their twists sum to $-1$, so they are the primitive cube roots.
 Hence
 \begin{equation}\label{quad:three}
    z=A+(I+\Theta+\Theta^{-1})SA=P+P'+3A-B .
@@ -5839,10 +5910,10 @@ $(4,4,h)$ for $4\le h\le7$ and $(4,5,5)$. None survives them.
 
 \subsection{Recovering the tensor}\label{quad:staticcheck}
 The calculation is specified below. The files
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/spectra.py}{\code{checks/quadratic/spectra.py}}, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/rows.py}{\code{rows.py}} and
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/static.py}{\code{static.py}} implement the successive steps. Running the
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/static.py}{last file} performs the whole calculation. The common arithmetic
-in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/arith.py}{\code{arith.py}} uses integer square roots with outward
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/spectra.py}{\code{checks/quadratic/spectra.py}}, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/rows.py}{\code{rows.py}} and
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/static.py}{\code{static.py}} implement the successive steps. Running the
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/static.py}{last file} performs the whole calculation. The common arithmetic
+in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/arith.py}{\code{arith.py}} uses integer square roots with outward
 rounding to multiples of $10^{-12}$ in the preliminary bounds.
 
 \begin{enumerate}
@@ -5929,7 +6000,8 @@ $b_i=\sum_{\chi\text{ in orbit }i}\chi(\nu)$. Then
  Q^2+2\sum_i b_i^2/(m_i f_i^2)\le1 .
 \]
 Indeed the corresponding coordinates of $R_2(P+P')$ are
-$2b_i/(m_i f_i)$ by the proof of Corollary~\ref{lem:allmodes}.
+$2b_i/(m_i f_i)$ by the coordinate formula in
+Lemma~\ref{lem:projection}.
 In equality the whole image is supported on induction, so its
 pairing with $SP$ gives $sQ+2\sum_i b_i/f_i^2=s$.
 
@@ -5943,8 +6015,7 @@ Any nonzero such pair would cost at least $50=\|5Sw\|^2$,
 leaving no room for $P,P'$. The induction
 entries of $R_2 w$ agree with those of $Sw$ by
 Lemma~\ref{lem:coprime}. On $(P+P')/\sqrt2,w/\sqrt2$ the
-positive form $I+\Re R_2-2\Re S$ from the proof of
-Lemma~\ref{lem:constant} has matrix
+positive form $I+\Re R_2-2\Re S$ of Lemma~\ref{lem:constant} has matrix
 \[
         \begin{pmatrix}1+Q-2s&-2/5\\-2/5&2/5\end{pmatrix}.
 \]
@@ -5987,18 +6058,21 @@ rows and the plane coordinates in Section~\ref{quad:morita}.
 We treat these alternatives there.
 
 \subsection{Codegree three and \texorpdfstring{$(G_2)_3$}{G2 at level three}}\label{quad:obthree}
-Suppose a scalar character $\lambda$ of codegree three occurs.
-By Section~\ref{quad:smallthree}, three ramifies in $K$.
-We are in the spherical case of \cite[Theorem~6.18]{LI}, since
-$D$ is irrational and the rank is six. With
+\begin{litheorem}[The ramified dimension list, {\cite[Theorem~6.18 and its proof]{LI}}]\label{li:ramified}
+Suppose $\cC$ is spherical of rank six with $D$ irrational
+and three ramified in $K$. If $\lambda$ is a scalar row of
+$K_0(\cC)$ of codegree three, then $d\equiv\lambda$ at three.
+Putting $w=(3+\sqrt{21})/2$, order the nonunit simples so that
 \[
- w=(3+\sqrt{21})/2,\qquad w^2=3+3w,\qquad D=21(1+w),
+ D=21(1+w),\quad w^2=3+3w,\quad
+ (d_A,d_B,d_{X_0},d_{X_1},d_{X_2})=(w+2,w+1,w,w,w).
 \]
-the five nonunit simples $A,B,X_0,X_1,X_2$ have respective
-dimensions $w+2,w+1,w,w,w$.
-The common reduction of $d$ and $\lambda$ at three in the proof
-of that theorem gives $\lambda(A)=-1,\lambda(B)=1$ and
-$\lambda(X_i)=0$, since the integral row has squared norm three.
+\end{litheorem}
+
+By Section~\ref{quad:smallthree}, Theorem~\ref{li:ramified} applies
+whenever $\lambda$ occurs. Since $w$ reduces to zero and
+$\lambda$ is integral of squared norm three, $\lambda(A)=-1$,
+$\lambda(B)=1$, $\lambda(X_i)=0$.
 
 Compare the constant term of each dimension in the basis $1,w$
 and evaluate $\lambda$. With $e=[i=j]$ this gives
@@ -6212,8 +6286,8 @@ For a moving pair $F>F'$ put
  \gamma_F=Q_F-2y_F .
 \]
 Use $Q_D=Q$. Even when the codegree repeats we have
-$y_F\in K$ by Corollary~\ref{lem:allmodes} and may match
-conjugate values. By that corollary, summed over moving pairs,
+$y_F\in K$ by Lemma~\ref{lem:projection} and may match
+conjugate values. By Corollary~\ref{lem:allmodes}, summed over moving pairs,
 \begin{equation}\label{quad:group}
  \sum_F (a\Delta_F+\epsilon\gamma_F)^2\le C^2/c,\qquad
  \begin{cases}
@@ -6514,7 +6588,7 @@ Section~\ref{quad:denominator}.
 
 \smallskip
 \noindent\emph{Enumeration.}
-The check is \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/two.py}{\code{checks/quadratic/two.py}}.
+The check is \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/two.py}{\code{checks/quadratic/two.py}}.
 It uses the following steps.
 
 \begin{enumerate}
@@ -7198,7 +7272,7 @@ For three ones use $2^{-1/2}\bigl(\begin{smallmatrix}-1&1\\1&1\end{smallmatrix}\
 in intermediate order $0,2$. For permutations of $1,1,2$
 at output two and of $1,2,2$ at output one use $-1$.
 These formulas themselves are checked on all triples and
-quadruples by \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{\code{checks/klein4.py}}.
+quadruples by \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{\code{checks/klein4.py}}.
 
 \subsection{Six exact blocks}
 Put $z=e^{\pi i/24}$, $w=z^2$ and
@@ -7277,8 +7351,8 @@ B..b..... CBac.aBC. CBBccBa.C B.aDa.adB B.....B.. CB.cba.CA CB.cABc.A BA.b.bDA.
 \end{table}
 
 \begin{proof}[Proof of Theorem~\ref{thm:construct4}]
-Read the six matrices directly from \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/fourcoeff.tex}{\code{fourcoeff.tex}}.
-The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{\code{checks/klein4.py}} first checks the two hexagons
+Read the six matrices directly from \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/fourcoeff.tex}{\code{fourcoeff.tex}}.
+The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{\code{checks/klein4.py}} first checks the two hexagons
 and all $6^4$ pentagons in the coefficient category, then the
 six unitarity equations. For each $t$ it constructs the simple
 summands of $C_t,J_t$ by the indicated products and assembles
@@ -7287,7 +7361,7 @@ blocks of sizes $9,8,8,8$ at $t=0$ and $68,68$ at $t=1$.
 All entries are rational polynomials in $w$ times one of the
 four prefactors above. Multiply by reducing $z^2=w$, $r^2$
 and $w^8$, and conjugate by $z\mapsto z^{-1}$, $r\mapsto r$.
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{The code} checks that the prefactors agree at every nonzero
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{The code} checks that the prefactors agree at every nonzero
 addition. No numerical recognition of entries is involved.
 
 Put $U=Q$, $V=gQ$. In the block of size nine the distinguished
@@ -7315,7 +7389,7 @@ This proves the assertion. Complex conjugation reverses the
 semion orientation.
 \end{proof}
 
-An independent check in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/independent/klein.py}{\code{independent/klein.py}} expands
+An independent check in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/independent/klein.py}{\code{independent/klein.py}} expands
 all $12^4$ pentagons. To reconstruct a channel $x_i y_j\to l_s$
 choose $p$ in $xy$ and a copy $h$ in $H_{ij}^s$ with $l$ in
 $ph$. On the left tree replace $(((xy)h)z)k$ by
@@ -7478,7 +7552,7 @@ prepend the distinguished unit. They are orthonormal in the free
 $H$-category, since translation by $J$ is unitary and the
 representatives have free $J$-orbits. The blocks of $B$ in this
 basis have sizes $3,2,4,4,4,4$. Their entries in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{checks/quartic_inputs.json}} satisfy \eqref{four:pent} and
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{checks/quartic_inputs.json}} satisfy \eqref{four:pent} and
 $B_{00}=1/d$. We detail the exact check below. Thus the rules
 of \S\ref{four:coefficient} give the first unitary realization,
 denoted by $\cE$.
@@ -7501,7 +7575,7 @@ coefficient, namely
                  (1+i)\,\sqrt[4]{3}\sqrt{1+r}/\sqrt6 .
 \]
 For the first choice there are $41$ entries. They appear under
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{certificate}.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{certificate}.
 
 Here are the equations checked, with reassociations understood.
 Let $v_L$ be $v\otimes1_N$ followed by $1_{N^2}\otimes c_{P,N}$,
@@ -7523,10 +7597,10 @@ duals by \cite[Theorem~3.2 and Corollary~3.8]{r9CGGH}.
 
 \paragraph{Verification.}
 Run the command
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_construction.py}{\texttt{python3 -B checks/quartic\_construction.py}}. We describe its
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_construction.py}{\texttt{python3 -B checks/quartic\_construction.py}}. We describe its
 data format and arithmetic so the identities are reproducible.
 \begin{itemize}
-\item In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{canonical}}, a row $(i,j,k,e,t)$ gives the
+\item In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{canonical}}, a row $(i,j,k,e,t)$ gives the
 coefficient of $ij\to k$ in $m_L$, numbering summands from zero.
 For $e=1,2,-1,-2$ take $1,i,-1,-i$, respectively, times the
 positive square root of entry $t$ in the list, starting at index zero,
@@ -7535,14 +7609,14 @@ positive square root of entry $t$ in the list, starting at index zero,
              (1+h)/2,\quad(3+h)/2,\quad h,\quad3 .
 \]
 Unlisted entries vanish.
-\item An entry $(p,q)$ of \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{matrices}} is $s_p+i s_q$,
+\item An entry $(p,q)$ of \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{matrices}} is $s_p+i s_q$,
 where $s_0=0$, $s_{-j}=-s_j$ and $s_j$ is the positive square
-root of \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{radicands}} entry $j$. A tuple $(a,b,c,e,n)$ means
+root of \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{radicands}} entry $j$. A tuple $(a,b,c,e,n)$ means
 $(a+br+ch+erh)/n$.
-\item Each string $lntijup$ in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} records an arrow
+\item Each string $lntijup$ in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} records an arrow
 $ln\to t\to(ij)_u p$ of $LN\to N^2P$, by first-factor labels.
 The second-factor labels of $l,t,p$ are $1$ and all others are
-zero. In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{eight}} the two lists for each
+zero. In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{eight}} the two lists for each
 entry give real and imaginary parts. Sum the indicated tuples
 multiplied by monomials. The prefixed mask in each tuple selects
 by bits, least significant first, from the four positive radicals
@@ -7550,7 +7624,7 @@ by bits, least significant first, from the four positive radicals
              \sqrt r,\quad \sqrt h,\quad \sqrt{1+r},\quad\sqrt{1+h}.
 \]
 \end{itemize}
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_construction.py}{The program} uses rational arithmetic in these monomials and $i$.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_construction.py}{The program} uses rational arithmetic in these monomials and $i$.
 It checks the braiding convention against both hexagons by
 the real Racah formula (complex conjugation gives the inverse
 braiding).
@@ -8060,7 +8134,7 @@ divisible by $541^{108}$, and must vanish.
 
 \begin{proof}[Verification and conclusion of Theorem~\ref{thm:construct40}]
 The following loops give the complete check, implemented in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/checks/izumi.py}{\code{checks/izumi.py}}. Complex conjugation is performed on the
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/izumi.py}{\code{checks/izumi.py}}. Complex conjugation is performed on the
 input expressions by changing the sign of $i$.
 \begin{enumerate}
 \item Close each table under the two or three rules, comparing at
@@ -8085,7 +8159,7 @@ distinguish entries, and equal nonzero residues have like factors,
 so the lemma applies to their differences.
 \end{proof}
 
-The alternative check \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6/Rank6_Classification/independent/c5.py}{\code{independent/c5.py}} expands even the
+The alternative check \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/independent/c5.py}{\code{independent/c5.py}} expands even the
 positions outside the charge constraint. It uses polynomial
 reduction in $z=e^{2\pi i/60},\rho,60x$ by $\Phi_{60}(z)$,
 $\rho^2-\phi$ and the displayed expression for $3600x^2$.
@@ -8198,7 +8272,7 @@ Tensor categories for vertex operator superalgebra extensions,
 
 \bibitem{nearDLN} C. Dong, X. Lin and S.-H. Ng, Congruence property in conformal field theory, \emph{Algebra Number Theory} \textbf{9} (2015), 2121--2166. \href{https://arxiv.org/abs/1201.6644}{arXiv:1201.6644}.
 
-\bibitem{rankfour} J.~Dong, S.~Palcoux and A.~Plessis, \emph{Grothendieck rings of complex fusion categories: rank 4}, \href{https://hexagonmath.org/2611.00645}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank4.pdf}{2611.00645v4} (2026).
+\bibitem{rankfour} J.~Dong, S.~Palcoux and A.~Plessis, \emph{Grothendieck rings of complex fusion categories: rank 4}, \href{https://hexagonmath.org/2611.00645v5}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank4.pdf}{2611.00645v5} (2026).
 
 \bibitem{dpw} J. Dong, S. Palcoux and K. Wang, Grothendieck rings of near-Tambara--Yamagami fusion categories, \href{https://arxiv.org/abs/2610.35574}{arXiv:2610.35574} (2026).
 
@@ -8276,13 +8350,13 @@ J. Pure Appl. Algebra \textbf{180} (2003), no.~1--2, 159--219.
 
 \bibitem{ostrik3} V. Ostrik, Pivotal fusion categories of rank 3, \emph{Mosc. Math. J.} \textbf{15} (2015), 373--396.
 
-\bibitem{RankTwoSeries} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 2}, \href{https://hexagonmath.org/2611.00641}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.pdf}{2611.00641v3} (2026).
+\bibitem{RankTwoSeries} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 2}, \href{https://hexagonmath.org/2611.00641v4}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.pdf}{2611.00641v4} (2026).
 
-\bibitem{RankThreeSeries} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 3}, \href{https://hexagonmath.org/2611.00642}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank3.pdf}{2611.00642v3} (2026).
+\bibitem{RankThreeSeries} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 3}, \href{https://hexagonmath.org/2611.00642v4}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank3.pdf}{2611.00642v4} (2026).
 
-\bibitem{Class6Rank5} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 5}, \href{https://hexagonmath.org/2611.00986}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank5.pdf}{2611.00986v4} (2026).
+\bibitem{Class6Rank5} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 5}, \href{https://hexagonmath.org/2611.00986v5}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank5.pdf}{2611.00986v5} (2026).
 
-\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
+\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459v2}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
 
 \bibitem{palatlas} S. Palcoux, Low-rank Grothendieck rings: an AI-assisted classification project, constructions, and open problems, \href{https://hexagonmath.org/2610.00300v2}{Hexagon 2610.00300v2} (2026). See the associated \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/supplements/rank6/merged/census/census_through9.json.gz}{census through multiplicity nine} (29 October 2026).
 

@@ -5,6 +5,8 @@
 \microtypesetup{expansion=false}
 \usepackage{xcolor}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{liresult}{Lemma}
+\renewcommand{\theliresult}{L\arabic{liresult}}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -38,7 +40,7 @@
 \usepackage[colorlinks=true,allcolors=ink,linktoc=page]{hyperref}
 \hypersetup{pdftitle={Grothendieck rings of complex fusion categories: rank 3},
  pdfauthor={Sébastien Palcoux},
- pdfsubject={AI-assisted draft for author review}}
+ pdfsubject={AI-assisted. Complete human verification is pending.}}
 \title[Grothendieck rings of rank 3]{Grothendieck rings of complex fusion categories: rank 3}
 \author{S\'ebastien Palcoux}
 \address{Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing 101408, China}
@@ -54,8 +56,8 @@
 \begin{document}
 \begin{abstract}
 Every complex fusion category of rank three has a pseudo-unitary
-Galois conjugate. We use a descent criterion for the
-signed dimension character and two twist moments to recover all five
+Galois conjugate. We use spherical descent and two twist moments
+to recover all five
 Grothendieck rings. The sharp Frobenius--Perron dimension bound is
 $6+2\sqrt3$, attained only by the $E_6$ ring. The unit coefficient
 of the sum of fourth powers of the basis elements decides
@@ -73,14 +75,19 @@ categorifiability and identifies each realized ring.
 We work over $\C$ and use the simple basis of the Grothendieck
 ring \cite{EGNO}. Let $W_j=\sum_U U^j$ over this basis and let
 $\tau$ extract the unit coefficient. For self-dual simple classes
-$\one,X,Y$ write $K(a,b,m,n)$ for the rules
+$\one,X,Y$ write $K(a,b,m,n)$, with $a,b,m,n\in\Z_{\ge0}$, for the rules
 \begin{equation}\label{rules}
  X^2=\one+mX+aY,\qquad XY=aX+bY,\qquad
  Y^2=\one+bX+nY .
 \end{equation}
-The ring is commutative since duality reverses products.
-Frobenius reciprocity gives the repeated coefficients. Associativity
-amounts to $a^2+b^2=an+bm+1$. All four parameters are nonnegative integers.
+Duality reverses products, so the ring is commutative.
+Frobenius reciprocity accounts for the repeated coefficients.
+Associativity amounts to $a^2+b^2=an+bm+1$.
+
+\begin{liresult}[Spherical descent {\cite[Proposition~5.19]{LI}}]\label{li:descent}
+Every complex fusion category of rank at most three has a
+pseudo-unitary Galois conjugate.
+\end{liresult}
 
 \begin{theorem}\label{main}
 Every rank-three fusion category is spherical for some pivotal
@@ -110,11 +117,11 @@ Ostrik classified rank-three fusion categories admitting a
 pivotal structure up to tensor equivalence
 \cite[Theorem~1.1]{OstrikRank3}. Sphericality removes this hypothesis.
 We derive the rings independently of the tensor classification.
-For irrational Frobenius--Perron dimension, the signed
-dimension character leaves at most one other row. This gives
-spherical descent by \cite[Proposition~5.19]{LI}. In the positive
-conjugate we then use the summands of the induced unit to bound
-the variance of the real parts of the twists.
+Lemma~\ref{li:descent} reduces the problem to the pseudo-unitary
+case, where the global and Frobenius--Perron dimensions agree.
+There the summands of the induced unit give a lower bound on the
+mass at twist one, which constrains the variance of the real parts
+of the twists (Lemma~\ref{li:variance}).
 
 If $X^*=Y\ne X$, put $u=\FPdim X=\FPdim Y$. As $X^2$ has no unit,
 $u^2$ is a multiple of $u$, so $u$ is integral. Now $XY$ has one unit,
@@ -124,35 +131,38 @@ Henceforth all simples are self-dual.
 
 \section{Spherical descent and a dimension bound}\label{sec:descent}
 Put $u=\FPdim X$, $v=\FPdim Y$ and $D=1+u^2+v^2$.
-By \cite[Proposition~5.19]{LI} every category of rank at most
-three has a pseudo-unitary conjugate. Indeed for rational $D$
-this follows from \cite[Propositions~8.23--8.24]{ENO}.
-Otherwise the signed dimension character in the sphericalization
-generates a field containing $D$. Its orbit therefore leaves at
-most one row, of rational codegree, and the descent criterion
-applies. Transporting the positive spherical structure back
-gives sphericality.
-
-In the positive conjugate we claim
+Pass to the conjugate in Lemma~\ref{li:descent}. It has a canonical
+spherical structure with positive dimensions
+\cite[Proposition~8.23]{ENO}. Transporting this structure back
+gives sphericality of the original category. We will show that
 \begin{equation}\label{bound}
                               D<16 .
 \end{equation}
-Write $f_\chi=\sum_U|\chi(U)|^2$ for the formal codegree of a
-character, with $U$ ranging over the simples. Let $M_j$ be the
-$j$th moment of the twists in the center, giving a central
-simple $W$ mass $(\dim W/D)^2$. Then
-$DM_2=1+u\nu_2(X)+v\nu_2(Y)$ by the indicator formula
-\cite[Theorem~4.1]{NgSExponents}. Apply \cite[(6.25)]{LI}
-at rank three, with two self-dual nonunits. The first moment
-is $1/D$ and the induced unit contributes at least
-$D^{-2}+(1-1/D)^2/2$ at twist one by Cauchy's inequality on
-the two other reciprocal codegrees. Thus the variance bound gives
+
+For a character $\chi$ of the ring let $f_\chi=\sum_U|\chi(U)|^2$
+be its formal codegree, with $U$ ranging over the simples.
+Put $P=\sum_\chi f_\chi^{-2}$ and let $M_2$ be the second
+moment of the central twists, assigning to each simple $W$ of
+the Drinfeld center the mass $(\dim W/D)^2$. In terms of
+second Frobenius--Schur indicators we have
+$DM_2=1+u\nu_2(X)+v\nu_2(Y)$
+\cite[Theorem~4.1]{NgSExponents}.
+
+\begin{liresult}[Twist variance {\cite[Proposition~6.22, (6.25) and proof]{LI}}]\label{li:variance}
+In a positive spherical category of rank three with all simples
+self-dual, $P$ is the mass at twist one contributed by the induced
+unit, the image of $\one$ under the right adjoint of the forgetful
+functor from the center. We have
+\[
+ 2(1-1/D)^2\le(1-P)(3+M_2-4/D),
+\]
 \begin{equation}\label{variance}
  \frac{(D-1)(D-9)}{D+3}\le DM_2-1\le u+v\le\sqrt{2(D-1)} .
 \end{equation}
+\end{liresult}
 
-If $D\ge16$, then $\sqrt{D-1}\,(D-9)/(D+3)\ge7\sqrt{15}/19>\sqrt2$,
-a contradiction.
+By \eqref{variance}, $D\ge16$ would imply
+$\sqrt2\ge\sqrt{D-1}\,(D-9)/(D+3)\ge7\sqrt{15}/19>\sqrt2$.
 
 \subsection*{Recovering the rules}
 When $ab>0$, \eqref{rules} gives $a/v+b/u=1$.
@@ -170,9 +180,8 @@ contribution of the induced unit at twist one.
 The character $(1,0,-1)$ has codegree two. The other two
 codegrees $4+mu,4+m(m-u)$ have product $2(m^2+8)$
 and reciprocal sum $1/2$. Thus $P=\sum_\chi f_\chi^{-2}=1/2-1/(m^2+8)$.
-By \cite[Proposition~6.22]{LI} for the trivial subgroup,
-$2(1-1/D)^2\le(1-P)(3+M_2-4/D)$.
-Substituting $DM_2\le2+u$ and $u^2=2+mu$ gives
+Substituting this value of $P$ in the first inequality of
+Lemma~\ref{li:variance} and using $DM_2\le2+u$ and $u^2=2+mu$ gives
 \[
                      (m^3-m^2-10)u\le28.
 \]
@@ -334,9 +343,9 @@ Contemp. Math. \textbf{441} (2007), 63--90. \href{https://arxiv.org/abs/math/050
 \href{https://doi.org/10.17323/1609-4514-2015-15-2-373-396}{\emph{Pivotal fusion categories of rank 3}},
 Mosc. Math. J. \textbf{15} (2015), 373--396. \href{https://arxiv.org/abs/1309.4822}{arXiv:1309.4822}.
 
-\bibitem{R2} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 2}, \href{https://hexagonmath.org/2611.00641}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.pdf}{2611.00641v3} (2026).
+\bibitem{R2} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 2}, \href{https://hexagonmath.org/2611.00641v4}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.pdf}{2611.00641v4} (2026).
 
-\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
+\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459v2}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
 
 \bibitem{Shimizu} K. Shimizu,
 \href{https://doi.org/10.1016/j.jalgebra.2011.02.002}{\emph{Frobenius--Schur indicators in Tambara--Yamagami categories}},

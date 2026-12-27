@@ -4,6 +4,8 @@
 \usepackage[margin=.82in,top=.62in,bottom=.62in]{geometry}
 \usepackage{xcolor}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{liresult}{Lemma}
+\renewcommand{\theliresult}{L\arabic{liresult}}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -37,7 +39,7 @@
 \usepackage[colorlinks=true,allcolors=ink,linktoc=page]{hyperref}
 \hypersetup{pdftitle={Grothendieck rings of complex fusion categories: rank 2},
  pdfauthor={Sébastien Palcoux},
- pdfsubject={AI-assisted draft for author review}}
+ pdfsubject={AI-assisted. Complete human verification is pending.}}
 \title[Grothendieck rings of rank 2]{Grothendieck rings of complex fusion categories: rank 2}
 \author{S\'ebastien Palcoux}
 \date{}
@@ -78,10 +80,20 @@ five distinguishes the four tensor categories.
 \compactcontents
 
 \section{Two simple classes}
-We work over $\C$ \cite{EGNO}. In rank two the only simple $X$
+Let $\cC$ be a fusion category over $\C$ \cite{EGNO}. In rank two the only simple $X$
 besides the unit $\one$ is self-dual, so $X^2=\one+nX$ with
 $n\in\Z_{\ge0}$. Every such rule defines a fusion ring.
 Write $\tau$ for the unit coefficient and $W_j=\one+X^j$.
+
+\begin{liresult}[Descent and variance {\cite[Proposition~5.19 and (6.25)]{LI}}]\label{li:descent}
+Every rank-two fusion category has a pseudo-unitary Galois conjugate.
+In its positive spherical structure, where dimensions equal
+Frobenius--Perron dimensions, the second Frobenius--Schur indicator
+of $X$ satisfies
+\[
+ u^2(u^2-2)\le u\nu_2(X)\le u,\qquad u=\FPdim X .
+\]
+\end{liresult}
 
 \begin{theorem}[Ostrik {\cite{O2}}]\label{main}
 A rank-two fusion category admits a spherical structure. Its based
@@ -107,12 +119,9 @@ We prove the ring list independently of the classification up to
 tensor equivalence in \cite{O2}.
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-By \cite[Proposition~5.19]{LI} there is a pseudo-unitary
-Galois conjugate. Its positive spherical structure transports
-back to $\cC$ and the fusion coefficient $n$ is unchanged.
-In that conjugate put $u=\FPdim X$, so $u^2=1+nu$.
-Apply \cite[(6.25)]{LI} at rank two and dimension $1+u^2$.
-Then $u^2(u^2-2)\le u\nu_2(X)\le u$, hence
+Pass to the conjugate of Lemma~\ref{li:descent}. Its spherical
+structure transports back to $\cC$ and the coefficient $n$ is unchanged.
+Since $u^2=1+nu$, dividing the indicator bound by $u$ gives
 \[
             0\ge u^3-2u-1=(u+1)(u^2-u-1)=(u+1)(n-1)u .
 \]
@@ -200,7 +209,7 @@ Math. Res. Lett. \textbf{10} (2003), 177--183. \href{https://arxiv.org/abs/math/
 \bibitem{O3} V.~Ostrik,
 \href{https://doi.org/10.17323/1609-4514-2015-15-2-373-396}{\emph{Pivotal fusion categories of rank 3}},
 Mosc. Math. J. \textbf{15} (2015), 373--396. \href{https://arxiv.org/abs/1309.4822}{arXiv:1309.4822}.
-\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
+\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459v2}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
 \bibitem{RSW} E.~Rowell, R.~Stong and Z.~Wang,
 \href{https://doi.org/10.1007/s00220-009-0908-z}{\emph{On classification of modular tensor categories}},
 Comm. Math. Phys. \textbf{292} (2009), 343--389. \href{https://arxiv.org/abs/0712.1377}{arXiv:0712.1377}.

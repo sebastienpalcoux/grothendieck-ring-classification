@@ -2,7 +2,7 @@
 
 [Guide to the two editions](README.md) · [Run the checks](verify.py) · [Test summary](verification.txt) · [Detailed results](calculations.txt) · [Second implementations](independent/README.md)
 
-The mathematical bounds and completeness arguments are in the paper. References to S. Palcoux, [Local integrality and Brauer theory for modular categories](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) ([Hexagon](https://hexagonmath.org/2612.06459) 2612.06459v2) use the numbering of that version. These programs reproduce the finite steps after those reductions. None is a formal proof assistant. In particular, checking associativity of a multiplication tensor cannot establish the existence of a categorification. The existence proofs use the constructions of §§20–23 and the cited models.
+The mathematical bounds and completeness arguments are in the paper. References to S. Palcoux, [Local integrality and Brauer theory for modular categories](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) ([Hexagon](https://hexagonmath.org/2612.06459v2) 2612.06459v2) use the numbering of that version. These programs reproduce the finite steps after those reductions. None is a formal proof assistant. In particular, checking associativity of a multiplication tensor cannot establish the existence of a categorification. The existence proofs use the constructions of §§20–23 and the cited models.
 
 ## Reproduce a calculation
 
@@ -32,14 +32,14 @@ These numbered sections belong to the classification paper. The number of interm
 | Section | Entry point | What to compare |
 | --- | --- | --- |
 | [§7](rank6-core.pdf#page=18) | [descent](checks/descent.py) | `fields` and `count` test 57 quadratic fields. The rows on either side of the trace threshold 5,000 give $(14378,157,1,0)$ and $(448,2,0,0)$. The sole joint case fails the last estimate. No catalogue is read. |
-| [§8](rank6-core.pdf#page=21) | [cubic](checks/cubic.py) | `signed`, `double` and `rational` test the shapes and orbits. At conductors 7, 9, 13 and 19 the rational complements with codegrees at least four give 4, 3, 2 and 0 possibilities, respectively. `exactframes` and `tensor` recover two tables at conductor 9 and one at 13. The graded cubic product is accounted for in §6. |
+| [§8](rank6-core.pdf#page=22) | [cubic](checks/cubic.py) | `signed`, `double` and `rational` test the shapes and orbits. At conductors 7, 9, 13 and 19 the rational complements with codegrees at least four give 4, 3, 2 and 0 possibilities, respectively. `exactframes` and `tensor` recover two tables at conductor 9 and one at 13. The graded cubic product is accounted for in §6. |
 | [§§9–10](rank6-core.pdf#page=28) | [quartic](checks/quartic.py) | For 69 ordinary spectra the descent test gives 470 proposals, eight after projection and two after bounding the other embeddings. Both violate the joint Fourier bound of Lemma 5.1 at conductor 24. There are 72 and 20 fields, 30,716 and 17,975 rays, and four remaining tables in each branch before the last obstruction. The multiplicity-14 table fails the fixed-involution argument. Seven remain. |
 | [§12](rank6-core.pdf#page=39) | [sextic](checks/sextic.py) | The conductor test begins with 41 pairs. `enum` uses exact ellipsoid enumeration. A total of 20,571 trace vectors are visited. Only $(5,7)$ and $(13,13)$ yield tables. |
 | [§16](rank6-core.pdf#page=51) | [integral](checks/integral.py) | `profiles` and `splits` give rational codegrees and orbit sizes. `reconstruct` recovers integral products. The even commutative rank-six search goes from 1,568 profiles to 41 classes. Four of the final 16 are eliminated by the arguments in the paper. The noncommutative integral case is separate. `corank_one` also checks all nine rank-five tables. |
 | [§§19.2–4](rank6-core.pdf#page=65) | [one moving pair](checks/quadratic/static.py) | With all static codegrees at least four, the 4,042 initial choices give 63 progressions, 114 orbit choices, 10,324 arrays, 484 planes, 198 integral arrays and 398 signed choices. Five rings remain after the Gaussian and real Morita exclusions, including the argument for the unbounded Gaussian family. |
 | [§19.9](rank6-core.pdf#page=73) | [two moving pairs](checks/quadratic/two.py) | At conductors 5, 8 and 12 the 193 denominator choices give 69 profiles, 2,776 arrays, 185 planes, 103 integral arrays, 344 signed choices and five final possibilities. Three need the dihedral or symmetric-group exclusion. The surviving rings are `3.218` and `6.1712`. |
 
-Scalar codegree three is treated separately in [§19.1](rank6-core.pdf#page=65) and [§19.5](rank6-core.pdf#page=68). The latter determines all products for ring `2.144`, realized by $(G_2)_3$, directly from the dimensions, the character of codegree three and reciprocity.
+Scalar codegree three is treated separately in [§19.1](rank6-core.pdf#page=65) and [§19.5](rank6-core.pdf#page=69). The latter determines all products for ring `2.144`, realized by $(G_2)_3$, directly from the dimensions, the character of codegree three and reciprocity.
 
 The quartic test uses [field arithmetic and rays](checks/quartic_fields.py), [signed and ordinary spectra](checks/quartic_spectra.py) and [integral lattice bases](checks/quartic_lattice.py). The large-dimension argument is `large` in the entry point. The sextic [index bounds](checks/sextic_bounds.py) are separate from reconstruction. The quadratic tests in §19 share [arithmetic](checks/quadratic/arith.py) and [rows and recovery](checks/quadratic/rows.py). The [spectral bounds](checks/quadratic/spectra.py) for one moving pair use static codegrees $a\le b\le h\le k$ with $4\le a\le8$, $h\le40$, conductor at most 480 and $k<1600$ after the tail test.
 
@@ -49,11 +49,11 @@ All thresholds in proofs are mathematical bounds, including bounds used to divid
 
 [§20](rank6-core.pdf#page=76) identifies the earlier models using the necessary list, their dimensions and the distinguishing fusion rules. The four additional entries use three exact calculations.
 
-### The dual-pair Klein ring in [§21](rank6-core.pdf#page=80)
+### The dual-pair Klein ring in [§21](rank6-core.pdf#page=81)
 
 [`klein4.py`](checks/klein4.py) reads [the six printed matrices](fourcoeff.tex). `verify_base` checks the two hexagons and all 1,296 pentagons of the coefficient category. `explicit_maps` and `verify_pentagon` check unitarity, the duality entry and the reduced pentagon blocks of sizes $9,8,8,8$ and $68,68$. The coefficient lemma explains why these suffice.
 
-### The Morita pair in [§22](rank6-core.pdf#page=82)
+### The Morita pair in [§22](rank6-core.pdf#page=84)
 
 [`quartic_construction.py`](checks/quartic_construction.py) reads [the exact coefficient data](checks/quartic_inputs.json). `ambient` verifies the two algebras. `pentagons` checks the two components of the associativity constraint. `morita` checks the algebra calculations for the Ising and rank-eight duals and the obstruction. The [Racah and free-module calculations](checks/quartic_wzw.py) use the [radical arithmetic](checks/quartic_radicals.py). Each radical is checked by its square and sign.
 

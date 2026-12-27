@@ -2,7 +2,7 @@
 
 [Classification, 95 pages](rank6-core.pdf) · [Companion, 100 pages](rank6-companion.pdf) · [Multiplication tables](products.pdf) · [Machine-readable rings](rings.json) · [Exact checks](Verification.md)
 
-Sébastien Palcoux. AI-assisted. Complete human verification is pending.. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The exact checks cover specific mathematical calculations. The proofs and reductions still require expert review.
+Sébastien Palcoux. AI-assisted. Complete human verification is pending. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The exact checks cover specific mathematical calculations. The proofs and reductions still require expert review.
 
 ## What the classification establishes
 
@@ -21,8 +21,8 @@ The classification contains the complete argument for Theorem 1.1 in §§1–24.
 - [Theorem and guide](rank6-core.pdf#page=1) lead to the [61 models](rank6-core.pdf#page=4). Each row gives a single identifying integer for the list, a realization and a reference.
 - [§§2–6](rank6-core.pdf#page=6) compare two integral orders from sphericalization. The proof uses central induction, reduction of characters at primes, simultaneous estimates for rotations, and gradings.
 - [§§7–12](rank6-core.pdf#page=18) treat sphericality by degree and recover the rings of degrees three through six.
-- [§§13–19](rank6-core.pdf#page=44) cover the exceptional spherical characters, noncommutative cases, integral and strictly weakly integral lists, and remaining quadratic cases. [§16](rank6-core.pdf#page=51) includes a short argument for dimension 168 via a more general three-prime proposition.
-- [§20](rank6-core.pdf#page=76) identifies the previously known models. [§§21–23](rank6-core.pdf#page=80) construct the Klein dual pair, two Morita-equivalent quartic models, and $C_5+40$. [§24](rank6-core.pdf#page=92) combines necessity and existence.
+- [§§13–19](rank6-core.pdf#page=45) cover the exceptional spherical characters, noncommutative cases, integral and strictly weakly integral lists, and remaining quadratic cases. [§16](rank6-core.pdf#page=51) includes a short argument for dimension 168 via a more general three-prime proposition.
+- [§20](rank6-core.pdf#page=76) identifies the previously known models. [§§21–23](rank6-core.pdf#page=81) construct the Klein dual pair, two Morita-equivalent quartic models, and $C_5+40$. [§24](rank6-core.pdf#page=92) combines necessity and existence.
 
 The companion contains the following results.
 

@@ -4,6 +4,8 @@
 \usepackage[margin=.92in,top=.88in,bottom=.83in]{geometry}
 \usepackage{xcolor}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{liresult}{Lemma}
+\renewcommand{\theliresult}{L\arabic{liresult}}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -31,7 +33,7 @@
 \usepackage[colorlinks=true,allcolors=ink,linktoc=page]{hyperref}
 \hypersetup{pdftitle={Grothendieck rings of complex fusion categories: rank 4},
  pdfauthor={Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis},
- pdfsubject={AI-assisted draft for author review}}
+ pdfsubject={AI-assisted. Complete human verification is pending.}}
 \title[Grothendieck rings of rank four]{Grothendieck rings of complex fusion categories: rank 4}
 \author{Jingcheng Dong}
 \address{College of Mathematics and Statistics, and Center for Applied Mathematics of Jiangsu Province, Nanjing University of Information Science and Technology, Nanjing 210044, China}
@@ -152,12 +154,12 @@ $t^4-45t^3+375t^2-1125t+1125$, respectively.}
 
 \subsection*{Strategy and earlier work}
 The dimension block of \cite{SchopierayBlock} and the joint
-Fourier estimate of \cite[Theorem~6.20]{LI} constrain the
+Fourier estimate of Lemma~\ref{lem:projection} constrain the
 character tables before the multiplication rules are known.
 We use the estimate first on the sphericalization and then on
 a positive model. In degree four this determines the integral
 order and its unit trace. In degree three the conductor
-criterion excludes an inert prime. For a related comparison
+criterion in Lemma~\ref{li:pair} excludes an inert prime. For a related comparison
 of ordinary and signed characters see \cite[\S\S2--3]{R6}.
 
 For earlier work see Ostrik in ranks
@@ -210,74 +212,85 @@ As $D=f_d$, its orbit has size $k\le4$.
 Write $F:Z(\mathcal S)\to\mathcal S$ for forgetting and $I$ for
 its right adjoint. We use the modular matrix with one label dualized
 and $S_{00}=1/(2E)$, where $0$ denotes the tensor unit.
+Write $\theta_Y$ for the twist of a central simple $Y$.
+
+\begin{liresult}[Induction {\cite[(5.1) and \S5.7]{LI}}]\label{li:induction}
+The codegree of a quotient row $\chi$ in the full
+sphericalization ring is $2f_\chi$.
 The eight characters label the eight distinct simple summands
 $A_\chi$ of $I(\one)$, each occurring once, with $A_e=\one$ and
 \begin{equation}\label{eq:induct}
  \theta_{A_\chi}=1,\qquad
  \dim A_\chi=E/f_\chi,\qquad S_{A_\chi,Y}=\chi(FY)/(2f_\chi).
 \end{equation}
-This is \cite[(5.1)]{LI}, using the character on the forgotten
-class and the upstairs codegree $2f_\chi$.
 For $Z(\mathcal C)$ in the pseudo-unitary case use only ordinary
 characters, replace $E$ by $D$ and omit the factor two. In particular $D/f_\chi$ is
 then an algebraic integer.
+\end{liresult}
 
-By \cite[Propositions~5.19--5.20 and their proofs]{LI}
-the codegrees lie in the totally real abelian field $K$.
+Call a signed row \emph{complementary} if it lies outside the
+Galois orbit of $e$. A sign grading assigns signs to the simples
+so that the sign of each summand of a product is the product of
+the two signs. A $d$-number is an algebraic integer whose
+conjugates are unit multiples of it.
+
+\begin{liresult}[Galois action and descent {\cite[Propositions~5.19--5.20 and their proofs]{LI}}]\label{li:descent}
+The quotient codegrees are $d$-numbers in the totally real abelian
+field $K$. Both $\Q(d)$ and $\Q(e)$ contain $K$, and their
+Galois groups over $K$ embed in the group of sign gradings.
 For a cyclotomic automorphism $g$ and $B_g=A_{ge}$ we have
 \begin{equation}\label{eq:column}
  \chi(FB_g)=f_\chi/g(f_\chi),\qquad
  E/g(E)\le D/g(D).
 \end{equation}
-The first ratios are units, so the codegrees are $d$-numbers.
-A quotient $y$ of any two nonzero $d$-numbers
-is a cyclotomic integer exactly when its norm is integral
-and its field is abelian. Indeed
-$N(y)/y^{[\Q(y):\Q]}$ is a unit, so an integral norm gives
-integrality, and we apply Kronecker--Weber.
-
-For the class $V$ of $FA_d$ in $T$ the same propositions give
+For the class $V$ of $FA_d$ in $T$ we have
 \begin{equation}\label{eq:V}
  \tau(V)=1,\qquad
  \rho(V)=f_\rho\,\FPdim(FA_\rho)/D>0
  \quad(\rho\text{ signed}),\qquad e(V)=E/D .
 \end{equation}
-If $\mathcal C$ has no nontrivial grading, both dimension
-characters generate $K$. Indeed the two relative Galois
-groups act by sign gradings by \cite[Proposition~5.20]{LI}.
+If every complementary codegree is rational and either $k\le3$
+or $D$ is a unit at some prime above two, then $\mathcal C$
+has a pseudo-unitary Galois conjugate.
+\end{liresult}
+
+In particular, without a nontrivial grading both dimension
+characters generate $K$. A quotient $y$ of two nonzero $d$-numbers
+is a cyclotomic integer exactly when its norm is integral
+and its field is abelian. Indeed
+$N(y)/y^{[\Q(y):\Q]}$ is a unit, so an integral norm gives
+integrality, and we apply Kronecker--Weber.
 
 \subsection{A Fourier bound}\label{sec:Fourier}
 Suppose that both dimension fields equal $K$. Let $\eta$ be a
 nontrivial character of $\Gamma=\operatorname{Gal}(K/\Q)$ with
-conductor $c$. For $a\in K$ put $\widehat a=\sum_{g\in\Gamma}
+conductor $c$, the least modulus through which its Dirichlet
+character factors. For $a\in K$ put $\widehat a=\sum_{g\in\Gamma}
 \eta(g)g(a)$ and set
 \[
  P=\frac1k\sum_{\chi\ {\rm ordinary}}|\widehat{1/f_\chi}|^2,
  \qquad Q=\frac1k\sum_{\rho\ {\rm signed}}|\widehat{1/f_\rho}|^2.
 \]
 In particular $P\ge|\widehat x|^2$ and $Q\ge|\widehat q|^2$.
-\begin{lemma}\label{lem:projection}
+\begin{lemma}[Fourier bounds {\cite[Theorem~6.20]{LI}}]\label{lem:projection}
 One has
 \[
  c(2P+Q)\le4,\qquad c\max(P,Q)\le\gcd(c,4),\qquad
+ \sqrt c\,|\widehat q|+cP\le2 .
+\]
+Moreover
+\[
  \sqrt c\,(2|\widehat x|+|\widehat q|)\le3 .
 \]
 In a pseudo-unitary model one also has $cP\le1$.
 \end{lemma}
-\begin{proof}
-These are the dimension-orbit estimates of
-\cite[Theorem~6.20]{LI}, with $K_e=K$ and each character counted once.
-In particular
-\[
- \sqrt c\,|\widehat q|+cP\le2,\qquad
- 2\sqrt c\,|\widehat x|-cP\le1-(1-\sqrt c\,|\widehat x|)^2 .
-\]
-The representation used there is the unitary congruence
-representation of the center \cite[Proposition~2.12]{ENO},
+
+The representation underlying
+Lemma~\ref{lem:projection} is the unitary congruence representation
+of the center \cite[Proposition~2.12]{ENO},
 \cite[Theorem~6.7]{NgCong}, with Galois action as in
 \cite[(4-4), Theorem~II(ii),(iv)]{DLN}. For the diagonal twist
 $\Theta$ our convention gives $S\Theta S=\Theta^{-1}S\Theta^{-1}$.
-\end{proof}
 
 \section{Spherical descent}\label{sec:sphericality}
 Set $\varphi=(1+\sqrt5)/2$.
@@ -303,6 +316,21 @@ respective squares, and lift $Z$ by their product.
 Commutativity and the two quadratic relations close these
 lifts and the unit under products.
 \end{proof}
+
+We shall use the index of either order $A=R,T$ in its
+normalization, the product of the rings of integers in the
+field factors of $A\otimes_{\Z}\Q$.
+
+\begin{liresult}[Index of an order {\cite[Proposition~6.1]{LI}}]\label{li:index}
+Let $K_i$ be the field factors, $\mathcal O=\prod_i\mathcal O_{K_i}$,
+and let $f_i$ be the codegree of a character representing the
+$i$th Galois orbit. For the perfect pairing
+$\tau(ab)=\sum_i\Tr_{K_i/\Q}(a_i b_i/f_i)$ one has
+\[
+  [\mathcal O:A]^2\prod_i|\operatorname{disc}K_i|
+       =\prod_i N_{K_i/\Q}(f_i).
+\]
+\end{liresult}
 
 \begin{theorem}\label{thm:sphericality}
 Every rank-four fusion category $\mathcal C$ admits a spherical structure.
@@ -337,7 +365,9 @@ intrinsic dimension. This is conjugate to $D$, since a lift of
 the Fibonacci generator can be chosen to satisfy $X^2=\one+X$
 by taking the sign that occurs in its square.
 
-Hence take both dimension fields equal to $K$, of degree $k>1$.
+We may therefore assume there is no nontrivial grading.
+By Lemma~\ref{li:descent} both dimension fields equal $K$,
+of degree $k>1$.
 Conjugate to maximize $E$ and choose the positive lifts
 anew. The fusion rules and $D$ are unchanged, and $q=1/E$
 is least among its conjugates. Put $\alpha=E/D$, $s=\Tr_K x$, $t=\Tr_K q$.
@@ -351,7 +381,7 @@ Here $s=t=1$, and the ordinary and signed dimension maps embed
 the rings as orders in $K$. Injectivity makes duality trivial.
 Their unit functionals are
 $\Tr_K(x\,\cdot)$ and $\Tr_K(q\,\cdot)$. With $\mathfrak d=\operatorname{disc}K$,
-applying \cite[Proposition~6.1]{LI} at every prime gives
+Lemma~\ref{li:index} gives
 \[
  N(D)=\mathfrak d[\mathcal O_K:R]^2\mid
  N(E)=\mathfrak d[\mathcal O_K:T]^2 ,
@@ -431,12 +461,12 @@ vector by Parseval. The Fourier coefficients of $(u_j)$ are nonzero,
 so this determines $x$ up to conjugation.
 
 As $N(D)=1125$ is odd and there is no complementary signed
-row, \cite[Proposition~5.19]{LI} gives a pseudo-unitary
+row, Lemma~\ref{li:descent} gives a pseudo-unitary
 conjugate. Thus $D=E$ by maximality.
 
 \emph{Degrees two and three.}
 Suppose $\alpha<1$. As $E$ was maximized, there is no
-pseudo-unitary conjugate. Proposition~5.19 of \cite{LI}
+pseudo-unitary conjugate. Lemma~\ref{li:descent}
 forces an irrational codegree outside the signed dimension
 orbit. It has a distinct conjugate, so $k=2$.
 
@@ -522,8 +552,8 @@ For the remaining simple $X$ of dimension $d$,
 \]
 An integral $d$ gives $d=3$, $m=2$. Set aside $m=0$.
 Otherwise for irrational $d$ the two nontrivial characters of
-$G$ extend by zero on $X$, both with codegree three. Thus
-$D/3$ is integral, so $9\mid DD'=3(m^2+12)$, giving $3\mid m$.
+$G$ extend by zero on $X$, both with codegree three.
+By Lemma~\ref{li:induction}, $D/3$ is integral, so $9\mid DD'=3(m^2+12)$, giving $3\mid m$.
 Here and below primes denote quadratic conjugation and
 $c=\operatorname{disc}K$. Since $c(x-x')^2\le1$,
 \[
@@ -668,7 +698,7 @@ Likewise no rational row has codegree five, since its sole
 nonzero nonunit entry would be $\pm2$.
 
 If $D$ is rational all codegrees are integers by
-\eqref{eq:column}. The three other reciprocals sum to less
+Lemma~\ref{li:descent}. The three other reciprocals sum to less
 than one and hence at most $1/3+1/3+1/4$. Thus $D\le12$.
 Without a grading the dimensions are integers, so $D\ge13$.
 With a nontrivial grading the neutral component must have
@@ -785,8 +815,8 @@ Indeed $R$ embeds by $(d,\lambda)$ into
 $\mathcal O_K\times\Z$. The kernel of the first projection maps
 onto $f\Z$ in the second, since it is spanned over $\Z$ by
 the primitive vector $\sum_X\lambda(X)X$. Thus the index
-is $fh$. The squared character determinant gives
-$fN(D)=(fh)^2 C^2$ by conductor--discriminant.
+is $fh$. Lemma~\ref{li:index} and conductor--discriminant give
+$fN(D)=(fh)^2 C^2$.
 Finally $A/z$ is integral by \eqref{eq:column}.
 
 For the three conjugates $z,z',z''$ we have
@@ -806,27 +836,51 @@ whereas $M\ge4$ by \eqref{eq:cubicindex}. Since $f=2,5$ were
 excluded, we need only consider $f=4,3$.
 
 \paragraph{Codegree four}
-Here $M=C^2 l^2$ with $l=h/4$ integral. For $C\ge9$ the
-last inequality fails already at $C=9$, $M=81$. Hence $C=7$.
+Here write $P_0=\sum_\chi f_\chi^{-2}$ for the weight contributed
+by the induced unit at twist one, using \eqref{eq:induct}. Put $M_2=x\sum_X d_X\nu_2(X)$,
+the second twist moment for masses $(d_A/D)^2$ on the central
+simples $A$ by \eqref{eq:moments}.
+
+\begin{liresult}[Twist variance {\cite[Proposition~6.22]{LI}}]\label{li:variance}
+For a positive spherical model one has
+\[
+  2(1-x)^2\le(1-P_0)(3+M_2-4x).
+\]
+\end{liresult}
+
+For $f=4$, \eqref{eq:cubicindex} gives $M=C^2 l^2$ with $l=h/4$
+integral since $C$ is odd. For $C\ge9$ the bound
+$s^2/12-f^2/(3C)<4/(sM)$ fails already at $C=9$, $M=81$. Hence $C=7$.
 If $l=1$, \eqref{eq:cubic-interval} gives $105<A<112$,
 contrary to $7\mid A$. Thus $M\ge196$ and $A\ge47M/21$.
 Since $z\ge A/3$, we have
 $z'+z''=(3-1/z)M/z<9M/A<5$. Hence
 $D=4z>4(A-5)>1728$.
 
-Apply \cite[Proposition~6.22]{LI} to the trivial subgroup,
-so $t=x$ and $M_2=D^{-1}\sum_X d_X\nu_2(X)\le x+\sqrt{3x(1-x)}$.
-The induced unit has weight $P=\sum_\chi f_\chi^{-2}
-\ge1/16+(3/4-x)^2/2$ at twist one. Thus $x<1/1728$ gives
+By Cauchy's inequality, $M_2\le x+\sqrt{3x(1-x)}$ and
+$P_0\ge1/16+(3/4-x)^2/2$. Thus Lemma~\ref{li:variance} and
+$x<1/1728$ give
 \[
- 2(1-x)^2\le(1-P)(3+M_2-4x)
+ 2(1-x)^2\le(1-P_0)(3+M_2-4x)
  <(21/32+3x/4)(3+1/24)<2(1-x)^2 .
 \]
 For the last inequality the gap is still $203/746496$
 at $x=1/1728$.
 
 \paragraph{Codegree three}
-Now $A-M<2$. Equality $A-M=1$ would give a root one of
+Fix a prime above $p$ in a Galois splitting field. Rows lie
+in the same block if their values agree modulo this prime.
+Inertia acts trivially on the residue field. A lift of Frobenius
+acts there by $u\mapsto u^p$, so it preserves the block of a
+rational row and permutes its inertia orbits.
+
+\begin{liresult}[A rational row {\cite[Lemma~6.2]{LI}}]\label{li:pair}
+In a commutative fusion ring a rational row whose codegree
+is divisible by $p$ but not by $p^2$ shares its block with
+exactly one other inertia orbit.
+\end{liresult}
+
+At $f=3$ we have $A-M<2$ by \eqref{eq:cubic-interval}. Equality $A-M=1$ would give a root one of
 $t^3-At^2+2Mt-M$, impossible. Thus $A\le M$ and $C\le9$
 by \eqref{eq:cubic-interval}.
 The rational character is $\lambda=(1,1,-1,0)$ by its
@@ -834,8 +888,8 @@ squared length and Perron orthogonality. Write the dimensions
 as $1,a,a+1,b$. At conductor seven, three is inert in
 $K=\Q(\zeta_7)^+$ since $3$ has order three modulo signs.
 The rational row of codegree three must share its block at
-three with exactly one other inertia orbit
-\cite[Lemma~6.2]{LI}. But the remaining three rows form three
+three with exactly one other inertia orbit by
+Lemma~\ref{li:pair}. But the remaining three rows form three
 singleton inertia orbits cycled by Frobenius. None can be the
 unique partner of a rational row.
 
@@ -934,7 +988,7 @@ by translation by $36$. The distinct pairs $(a,b)$ and the
 two maxima now give the theorem.
 \end{proof}
 
-The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/catalogues/rank4.json}{model tables} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank4/Rank4_Classification/verify.py}{optional checks} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank4/Rank4_Classification/census/census.cpp}{census replay} are on GitHub.
+The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank4.json}{model tables} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank4/Rank4_Classification/verify.py}{optional checks} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank4/Rank4_Classification/census/census.cpp}{census replay} are on GitHub.
 
 \subsection*{Acknowledgments}
 S.~Palcoux acknowledges support from the National Natural Science
@@ -1019,13 +1073,13 @@ Math. Res. Lett. \textbf{10} (2003), 177--183. \href{https://arxiv.org/abs/math/
 \href{https://doi.org/10.17323/1609-4514-2015-15-2-373-396}{\emph{Pivotal fusion categories of rank 3}},
 Mosc. Math. J. \textbf{15} (2015), 373--396. \href{https://arxiv.org/abs/1309.4822}{arXiv:1309.4822}.
 
-\bibitem{R2} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 2}, \href{https://hexagonmath.org/2611.00641}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.pdf}{2611.00641v3} (2026).
+\bibitem{R2} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 2}, \href{https://hexagonmath.org/2611.00641v4}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.pdf}{2611.00641v4} (2026).
 
-\bibitem{R3} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 3}, \href{https://hexagonmath.org/2611.00642}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank3.pdf}{2611.00642v3} (2026).
+\bibitem{R3} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 3}, \href{https://hexagonmath.org/2611.00642v4}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank3.pdf}{2611.00642v4} (2026).
 
-\bibitem{R6} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 6}, \href{https://hexagonmath.org/2611.01078}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6.pdf}{2611.01078v4} (2026).
+\bibitem{R6} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 6}, \href{https://hexagonmath.org/2611.01078v5}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6.pdf}{2611.01078v5} (2026).
 
-\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
+\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459v2}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
 
 \bibitem{SchopierayBlock} A. Schopieray, \href{https://arxiv.org/abs/2609.35287}{\emph{The dimension block of a spherical fusion category}}, arXiv:2609.35287 (2026).
 

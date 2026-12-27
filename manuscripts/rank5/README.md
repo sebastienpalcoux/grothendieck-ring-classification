@@ -1,6 +1,6 @@
 # Grothendieck rings of complex fusion categories: rank 5
 
-[Revised PDF · 27 pages](../revised/rank5.pdf) · [LaTeX](../revised/rank5.tex) · [Reproduction package](../revised/verification/rank5-reproduction.zip) · [Verification guide](../revised/verification/rank5/README.md)
+[Revised PDF · 29 pages](../revised/rank5.pdf) · [LaTeX](../revised/rank5.tex) · [Reproduction package](../revised/verification/rank5-reproduction.zip) · [Verification guide](../revised/verification/rank5/README.md)
 
 The revised classification gives a proof by hand for all 17 rings.
 

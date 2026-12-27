@@ -1,5 +1,7 @@
 # Index of exact checks for rank eight
 
+For the constructions, use the [verification of all seven subfactors](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8-subfactors/verification/README.md). Use the [even-part tests](../evenparts/README.md) for the comparison with the eight rings, the multiplicities from the graphs and the two reductions in the common center. The original subfactor programs below remain available as separate checks.
+
 Each row links to the calculation and its output in the full [transcript](expected.txt).
 The last column links to selected companion files, including shared inputs and source code.
 The [guide](../README.md) describes the calculations and software requirements.
@@ -10,11 +12,11 @@ Use the names in the first column to select other calculations.
 The [selective driver](replay.py) includes the shared preliminary output of
 `goldenframes` for `goldenproduct` and of `goldenwindow` for `goldenfivebound` and `goldenplain`.
 Some checks also run earlier constructions on which they depend.
-For the entire proof calculation, use `python3 -B checks/run.py`.
+For the 582 calculations in the following table, use `python3 -B checks/run.py`.
 To release memory between groups, use `python3 -B checks/replay.py --batch all`.
 Use `--batch all --list` to see the groups, or `--batch 1` to run just the first one.
 
-For the role of each test see [Chapter XXXVII](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.pdf) of the manuscript, starting on page 2159. The [proof index](../PROOFS.md) identifies the classification argument and the realization of each ring.
+For the role of each test see [Chapter XXXVII](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.pdf#page=2156) of the manuscript, starting on page 2156. The [proof index](../PROOFS.md) identifies the classification argument and the realization of each ring.
 
 | Calculation | Transcript lines | Companion files |
 | --- | --- | --- |

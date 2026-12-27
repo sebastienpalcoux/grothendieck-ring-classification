@@ -1,6 +1,6 @@
 # Rank-eight current supplement
 
-**27 December 2026.** All 4,500 rings in the published rank-eight census through multiplicity three have a decision. There are **4,404 general exclusions and 96 unitary realizations**.
+**28 December 2026.** All 4,500 rings in the published rank-eight census through multiplicity three have a decision. There are **4,404 general exclusions and 96 unitary realizations**.
 
 | Exact multiplicity | Rings | General exclusions | Unitary models | Open |
 |---:|---:|---:|---:|---:|
@@ -13,14 +13,16 @@ The [joint paper](../../manuscripts/revised/rank8.pdf) classifies [134 distinct 
 
 | Paper row | Earlier label or Atlas profile | Construction |
 |---:|---|---|
-| 94 | A1 · [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) | [Quaternion ring by a unitary associator](../../manuscripts/revised/rank8.pdf#page=1297) |
-| 96 | [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) | [Fibonacci Hecke dual H₄](../../manuscripts/revised/rank8.pdf#page=211) |
-| 98 | [Rank8-D10P](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-D10P) | [Liu’s fixed point planar algebra and the symmetric square](../../manuscripts/revised/rank8.pdf#page=420) |
-| 103 | [Rank8-H40](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-H40) | [Two regular orbits over Fibonacci and semion](../../manuscripts/revised/rank8.pdf#page=286) · [Certificate](../../manuscripts/revised/verification/rank8/checks/he40.py) |
-| 127 | A2 | [Unitary graph construction for ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1310) |
-| 129 | [Rank8-Q17](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-Q17) | [Bimodules over 1 + U₇, with the same center as Nos. 124 and 128](../../manuscripts/revised/rank8.pdf#page=1008) |
-| 131 | A3 | [Morita dual of ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1315) |
-| 134 | A4 | [Near-group category C₇ + 42](../../manuscripts/revised/rank8.pdf#page=1334) |
+| 94 | A1 · [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) | [Quaternion ring by a unitary associator](../../manuscripts/revised/rank8.pdf#page=1294) |
+| 96 | [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) | [Fibonacci Hecke dual H₄](../../manuscripts/revised/rank8.pdf#page=217) |
+| 98 | [Rank8-D10P](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-D10P) | [Liu’s fixed point planar algebra and the symmetric square](../../manuscripts/revised/rank8.pdf#page=425) |
+| 103 | [Rank8-H40](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-H40) | [Two regular orbits over Fibonacci and semion](../../manuscripts/revised/rank8.pdf#page=292) · [Certificate](../../manuscripts/revised/verification/rank8/checks/he40.py) |
+| 127 | A2 | [Unitary graph construction for ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1307) |
+| 129 | [Rank8-Q17](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-Q17) | [Bimodules over 1 + U₇, with the same center as Nos. 124 and 128](../../manuscripts/revised/rank8.pdf#page=1011) |
+| 131 | A3 | [Morita dual of ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1312) |
+| 134 | A4 | [Near-group category C₇ + 42](../../manuscripts/revised/rank8.pdf#page=1331) |
+
+The [subfactor paper](../../manuscripts/revised/rank8-subfactors/Seven_subfactors.pdf) constructs the eight models in rows 102, 121–124, 128, 129 and 133. The [identification and center checks](../../manuscripts/revised/verification/rank8/evenparts/README.md) accompany §§184 and 208–210.
 
 The [verification package](../../manuscripts/revised/verification/rank8/README.md) accompanies the census-free proofs. A separate comparison gives the [96 Atlas basis maps](../../manuscripts/revised/catalogues/rank8-atlas.json). Run `python3 manuscripts/revised/catalogues/compare_rank8.py` from the repository root to check all 49,152 structure constants against the earlier profiles. The [model guide](../../site/dist/data/rank8_models.json) keeps the original supplementary identifiers and gives the current manuscript row in the `number` field.
 

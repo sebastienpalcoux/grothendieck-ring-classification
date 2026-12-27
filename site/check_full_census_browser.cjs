@@ -154,6 +154,8 @@ async function noOverflow(page, width, route) {
       assert.match(await revised.getByRole('link',{name:'Rank 8 PDF'}).getAttribute('href'), /manuscripts\/revised\/rank8\.pdf$/);
       assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 6'}).innerText(), /61\s+95/);
       assert.match(await revised.getByRole('link',{name:'Rank 7 PDF'}).getAttribute('href'), /manuscripts\/revised\/rank7\.pdf$/);
+      assert.equal(await revised.locator('a[href$="/Seven_subfactors.pdf"]').count(), 1);
+      assert.equal(await revised.locator('a[href="./constructions.html#seven-subfactors"]').count(), 1);
       await atlas.locator('#atlas-paper-archive summary').click();
       const rank7Card = atlas.locator('.paper-card').filter({hasText:'Rank-seven Grothendieck rings'});
       assert.match(await rank7Card.innerText(), /10,006 analyzed; 28 models/);
@@ -163,7 +165,7 @@ async function noOverflow(page, width, route) {
       await atlas.locator('#rank-seven-m5 details[open]').waitFor();
       assert.match(await atlas.locator('#rank-seven-m5').innerText(),/9,978 admit no complex categorification/);
       assert.match(await atlas.locator('#review-classification-scope').innerText(), /ranks 2–8.*ranks 9–12/);
-      const reviewedRank5 = atlas.locator('#rank-five').getByRole('link', {name:'27-page paper',exact:true});
+      const reviewedRank5 = atlas.locator('#rank-five').getByRole('link', {name:'29-page paper',exact:true});
       assert.match(await reviewedRank5.getAttribute('href'), /manuscripts\/revised\/rank5\.pdf$/);
       await atlas.goto(base+'/index.html?rank=8&m=3#rings', {waitUntil:'networkidle'});
       await atlas.locator('#ring-cards .ring-card').first().waitFor();
