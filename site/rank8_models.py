@@ -23,7 +23,7 @@ DIGESTS = {
     QUATERNION_CHECK: "50da67b5fc7e3e778c161af71f5fb90d2cb93bd9a4494a29f5693dc95f8fddc8",
     PREVIOUS: "21f9a521f62af320952b838ada8714a5fc0762c1d36627d0c0e5e832fb546dcf",
 }
-EDITION = "main"
+EDITION = "6679ca09c6c6eacda6356a4a9bbb8edab2ca6f32"
 BLOB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/" + EDITION + "/"
 SUBFACTORS = PAPER + "rank8-subfactors/"
 # The eight unitary models constructed by the seven inclusions.

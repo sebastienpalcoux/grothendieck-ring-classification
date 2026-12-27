@@ -7,7 +7,7 @@ from pathlib import Path
 CATALOGUE = Path("manuscripts/revised/catalogues/rank7.json")
 MANUSCRIPT = Path("manuscripts/revised/rank7.tex")
 BLOB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/"
-SOURCE = BLOB + "main/"
+SOURCE = BLOB + "6679ca09c6c6eacda6356a4a9bbb8edab2ca6f32/"
 PINNED_CATALOGUE = "c69f79c8dad269f373b736cdcb9b220c9b773d9ff32365fd344dee4a1806ff0e"
 PINNED_MANUSCRIPT = "21f9a521f62af320952b838ada8714a5fc0762c1d36627d0c0e5e832fb546dcf"
 RANK = 7
