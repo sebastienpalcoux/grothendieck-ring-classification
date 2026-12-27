@@ -41,7 +41,7 @@
 \renewcommand{\headrulewidth}{0.35pt}
 \setlength{\emergencystretch}{2em}\allowdisplaybreaks[2]
 % Stable links to the calculations used in this edition.
-\newcommand{\rankfile}[2]{\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8/#1}{#2}}
+\newcommand{\rankfile}[2]{\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank8/#1}{#2}}
 \hypersetup{pdftitle={Grothendieck rings of complex fusion categories: rank 8},pdfauthor={Sébastien Palcoux and Kai Wang}}
 \title{Grothendieck rings of complex fusion categories:\\rank 8}
 \author{S\'ebastien Palcoux \and Kai Wang}
@@ -379,8 +379,8 @@ The sharp bound on $\mu$ follows from the complete list.
 We use the lower-rank theorems and the local and global
 induction results of the preceding papers. For the
 finite calculations in those papers see the
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6-reproduction.zip}{rank-six} and
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7-reproduction.zip}{rank-seven} reproduction packages.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank6-reproduction.zip}{rank-six} and
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank7-reproduction.zip}{rank-seven} reproduction packages.
 For rank eight we derive the reductions and their ranges
 in the text. No rank-eight census or assumed bound on
 multiplicities or dimensions enters an exhaustiveness argument.
@@ -394,16 +394,16 @@ $\SU(2)_{15}$.
 
 The source rows of \rankfile{models.tex}{Table~\ref*{tab:realized}}
 and \rankfile{pending.tex}{Table~\ref*{tab:evenoctic}} are in the
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8-reproduction.zip}{reproduction archive}
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank8-reproduction.zip}{reproduction archive}
 with the \rankfile{checks/index.md}{programs}, input data,
 \rankfile{checks/index.md}{certificates} and \rankfile{checks/expected.txt}{expected output} for the exact calculations.
 See the \rankfile{README.md}{instructions} and
 Section~\ref{sec:checks} for a complete or selective replay.
 
 For comparison with the \href{https://github.com/sebastienpalcoux/fusion-ring-census/blob/1b8494093de41c3ca23bb8e4b836fe5be649944e/results/rank8/tables.txt.gz}{rank-eight census through multiplicity three}
-and its \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/supplements/rank8}{verification files},
-the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/compare_rank8.py}{comparison program}
-checks the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank8-atlas.json}{changes of basis}
+and its \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/supplements/rank8}{verification files},
+the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/catalogues/compare_rank8.py}{comparison program}
+checks the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/catalogues/rank8-atlas.json}{changes of basis}
 for all $96$ Atlas entries. In particular
 \href{https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928}{\texttt{R8\_3\_928}} and \href{https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154}{\texttt{R8\_3\_1154}}
 correspond to Nos.~94 and~96. This comparison uses the
@@ -201801,7 +201801,7 @@ We describe the \rankfile{checks/index.md}{exact calculations} used in the proof
 follows the verification guide.}
 \section{Guide to the exact calculations}
 \label{sec:checks}
-The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank8-reproduction.zip}{reproduction archive} contains the programs,
+The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank8-reproduction.zip}{reproduction archive} contains the programs,
 inputs and certificates. The \rankfile{PROOFS.md}{proof index} identifies the arguments for each ring.
 The \rankfile{checks/index.md}{calculation index} links each program to its output in the
 \rankfile{checks/expected.txt}{transcript}. Selected files are linked below.
@@ -202012,7 +202012,7 @@ outputs before the final arguments of the theorem.
 \paragraph{Quartic orders.}
 The program \rankfile{checks/quartic.py}{\texttt{quartic.py}} uses the quartic field
 and lattice arithmetic in \rankfile{checks/quartic_field.py}{\texttt{quartic\_field.py}},
-adapted from the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7-reproduction.zip}{verification files} of \cite{R7}.
+adapted from the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/verification/rank7-reproduction.zip}{verification files} of \cite{R7}.
 The program verifies the witnesses for generators
 of relative units supplied in~\cite{R7}.
 For the field selection, scale tests and rotation
@@ -203829,10 +203829,10 @@ in the upper bound \eqref{eq:octpure}.
 
 \paragraph{Even parts of the four subfactors.}
 The comparisons in \eqref{eq:sfmatch} use the five printed
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8-subfactors/verification/fusion.json}{tables} of \cite[Appendix~A]{SF}. For an independent check
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/rank8-subfactors/verification/fusion.json}{tables} of \cite[Appendix~A]{SF}. For an independent check
 on all $5\cdot8^3$ coefficients, the programs described
 here and in the paragraphs on Q4 and discriminant eight
-start with the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8-subfactors/verification/README.md}{connections}. The path bases for Q4 and
+start with the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/59a6ccc7540607e4a13291efadc0bdbf21cf1ea9/manuscripts/revised/rank8-subfactors/verification/README.md}{connections}. The path bases for Q4 and
 $\mathcal S_5$ also enter the construction of further
 Morita duals.
 
