@@ -70,8 +70,8 @@ function context(search="") {
 const caseSource=read("cases.js");
 const caseEnd="  init();\n})();";
 assert.equal(caseSource.split(caseEnd).length,2,"Expected one case application entry point");
-function casesFor(search) {
-  const sandbox=context(search);vm.createContext(sandbox);
+function casesFor(search, catalogue) {
+  const sandbox=context(search);sandbox.RingCatalogue=catalogue;vm.createContext(sandbox);
   vm.runInContext(caseSource.replace(caseEnd,
     "  globalThis.testCases={parseFilters,scopeText,matchesFilters,caseURL,downloadLink,safeURL,isProfileID,categoryClosure,categoryExclusionText,categoryDiagram,braidedStatusText,renderBraidedStatus,renderCategorification,renderResearch,renderSources};\n})();"),sandbox);
   sandbox.testCases.parseFilters();return sandbox.testCases;
@@ -352,6 +352,10 @@ const fetchCatalogue=async url=>({ok:true,json:async()=>structuredClone(payloads
 const catalogueContext=context();catalogueContext.document.querySelector=()=>null;catalogueContext.fetch=fetchCatalogue;
 vm.createContext(catalogueContext);vm.runInContext(read("catalogue.js"),catalogueContext);
 const catalogue=await catalogueContext.RingCatalogue.load();
+sandbox.RingCatalogue=catalogueContext.RingCatalogue;
+const currentCases=casesFor("", catalogueContext.RingCatalogue);
+const rankEightBase="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/" + catalogue.rankEight.edition + "/manuscripts/revised/";
+assert.equal(catalogueContext.RingCatalogue.rankEightBase,rankEightBase);
 for (const file of ["BRAIDED_CATEGORIFICATION.md", "CATEGORIFICATION_SCOPE.md"]) {
   const guide = "site/" + file;
   const hash = createHash("sha256").update(fs.readFileSync(path.join(dist, "..", file))).digest("hex");
@@ -598,6 +602,11 @@ for(const [id, number] of [["R8_3_928","94"],["R8_3_1154","96"],["Rank8-D10P","9
   assert(card, `Missing Table 1 reference for ${id}`);
   app.state.profile=model; app.state.profileTab="source"; app.renderRingProfile();
   assert(links(doc.querySelector("#ring-profile")).some(a=>a.href===model.report_url));
+  for (const panel of [doc.querySelector("#ring-profile"),currentCases.renderSources(model)]) {
+    const destinations=links(panel).map(a=>a.href);
+    assert(destinations.includes(rankEightBase+"rank8.pdf"),id+" must link the catalogue edition of the paper");
+    assert.equal(destinations.includes(rankEightBase+"catalogues/rank8-atlas.json"), !model.outside_census,id);
+  }
 }
 app.state.rank="all";app.state.allModels=false;
 app.renderTheoreticalUpdate();

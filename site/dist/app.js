@@ -117,7 +117,7 @@ function addRankEightModels(edition) {
       throw new Error("Rank-eight realization count mismatch");
     if (multiplicity>3) state.data.grothendieck_rows.push({
       rank:8,multiplicity,rings,outside_census:true,is_lower_bound:false,
-      source:`${state.data.classification_repository}/blob/main/manuscripts/revised/rank8.pdf`
+      source:`${state.data.classification_repository}/blob/${edition.edition}/manuscripts/revised/rank8.pdf`
     });
   }
   state.rankEightTotal=records.length;
@@ -863,13 +863,14 @@ function renderRingProfile() {
       panel.append(block);
     }
     if (ring.rank===8) {
+      const editionBase=globalThis.RingCatalogue?.rankEightBase || "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/";
       if (!ring.report_url)
         panel.append(link("Earlier rank-eight census paper ↗","./papers/rank8.pdf"));
       else if (!ring.outside_census)
         panel.append(link((ring.report_label || "Construction")+" ↗",ring.report_url));
-      panel.append(link("Rank-eight classification ↗","https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/rank8.pdf"));
+      panel.append(link("Rank-eight classification ↗",editionBase + "rank8.pdf"));
       if (!ring.outside_census)
-        panel.append(link("Maps to the rank-eight catalogue ↗","https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/catalogues/rank8-atlas.json"));
+        panel.append(link("Maps to the rank-eight catalogue ↗",editionBase + "catalogues/rank8-atlas.json"));
     } else {
       panel.append(link(ring.report_url ? (ring.report_label || "Rank-nine/ten research report") + " ↗" : `Rank-${ring.rank} manuscript ↗`,ring.report_url || rankPaper(ring)));
     }

@@ -23,7 +23,7 @@ DIGESTS = {
     QUATERNION_CHECK: "50da67b5fc7e3e778c161af71f5fb90d2cb93bd9a4494a29f5693dc95f8fddc8",
     PREVIOUS: "e3e03b167f8f2d340a6a0a37d8643e42c4456e07f410f1727d90ff0616865e12",
 }
-EDITION = "main"
+EDITION = "a3424210c21ffe156e4759e4d7c9d4a79bd2e5aa"
 BLOB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/" + EDITION + "/"
 # Label, number and page for the unitary constructions cited in this guide.
 THEOREMS = {

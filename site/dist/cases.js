@@ -553,9 +553,10 @@
     const node = section("sources", "Sources & provenance", "05 / COMPLETE RECORDED EVIDENCE");
     const actions = el("div", "case-source-actions");
     if (ring.rank === 8) {
-      actions.append(link("Rank-eight classification ↗", "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/rank8.pdf"));
-      if (ring.status !== "excluded" && ring.status !== "unresolved")
-        actions.append(link("Maps to the rank-eight catalogue ↗", "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a2ff0aaefbd8984083e0767589234adbdf7685ec/manuscripts/revised/catalogues/rank8-atlas.json"));
+      const editionBase = globalThis.RingCatalogue?.rankEightBase || "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/";
+      actions.append(link("Rank-eight classification ↗", editionBase + "rank8.pdf"));
+      if (!ring.outside_census && ring.status !== "excluded" && ring.status !== "unresolved")
+        actions.append(link("Maps to the rank-eight catalogue ↗", editionBase + "catalogues/rank8-atlas.json"));
       if (ring.report_url) actions.append(link((ring.report_label || "Construction") + " ↗", ring.report_url));
       else actions.append(link("Earlier rank-eight census paper ↗", "./papers/rank8.pdf"));
       actions.append(recordDownload(ring));
@@ -658,7 +659,7 @@
     const snapshot = ring.snapshot;
     const classificationURL = `https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/${snapshot.classification_commit}/${snapshot.classification_summary}`;
     if (ring.rank === 8) {
-      const latest = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/";
+      const latest = globalThis.RingCatalogue?.rankEightBase || "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/";
       classification.append(rankEightGuide(ring.profile?.id));
       if (ring.profile && ring.status !== "excluded" && ring.status !== "unresolved")
         classification.append(link("Rank-eight basis maps ↗", latest + "catalogues/rank8-atlas.json"), document.createTextNode(" · "));

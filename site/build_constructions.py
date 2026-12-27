@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "site/dist"
 DATA = DIST / "data"
 OUTPUT = DIST / "constructions.html"
-EDITION = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/"
+EDITION = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a3424210c21ffe156e4759e4d7c9d4a79bd2e5aa/manuscripts/revised/"
 PAPERS = {r: EDITION + f"rank{r}.pdf" for r in range(2, 9)}
 GITHUB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/"
 esc = html.escape
@@ -344,7 +344,7 @@ GUIDE = '''
                     <div><dt>EH₃</dt><dd>≈ 2.6511</dd></div>
                     <div><dt>EH₄</dt><dd>≈ 6.3022</dd></div>
                   </dl>
-                  <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.pdf#page=556">Rank 8 · Thm. 77.1 ↗</a>
+                  <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a3424210c21ffe156e4759e4d7c9d4a79bd2e5aa/manuscripts/revised/rank8.pdf#page=556">Rank 8 · Thm. 77.1 ↗</a>
                 </details>
               </aside>'''
 
@@ -440,9 +440,9 @@ PAGE = Template('''<!doctype html>
         <div class="reading-tools">
           <details class="scope" id="meaning-of-new"><summary>What does “new” mean here?</summary>
             <p>$coverage</p>
-            <p>Three rank-eight examples illustrate how we identify earlier constructions. <a href="https://arxiv.org/pdf/1909.09843#page=28">Bruillard et al.</a> describe the quotient of two PSU(2)₆ factors (no. 64). <a href="https://orca.cardiff.ac.uk/id/eprint/58819/8/Pugh%20spectral_measures_G2-CMP_submitted.pdf#page=23">Evans and Pugh</a> give the full induced system for the conformal embedding (G₂)₃ ⊂ (E₆)₁ (no. 87). For <a href="./index.html?ring=Rank8-D10P">no. 98</a>, <a href="https://arxiv.org/pdf/1507.06030v3#page=50">Liu’s fixed point construction</a> gives a unitary model. <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.pdf#page=420">Theorem 59.17</a> determines its duality and gives a second construction starting from <a href="https://arxiv.org/pdf/1608.04119#page=9">Xu’s rank-ten fusion rules</a>. All three appear in the full Atlas.</p>
+            <p>Three rank-eight examples illustrate how we identify earlier constructions. <a href="https://arxiv.org/pdf/1909.09843#page=28">Bruillard et al.</a> describe the quotient of two PSU(2)₆ factors (no. 64). <a href="https://orca.cardiff.ac.uk/id/eprint/58819/8/Pugh%20spectral_measures_G2-CMP_submitted.pdf#page=23">Evans and Pugh</a> give the full induced system for the conformal embedding (G₂)₃ ⊂ (E₆)₁ (no. 87). For <a href="./index.html?ring=Rank8-D10P">no. 98</a>, <a href="https://arxiv.org/pdf/1507.06030v3#page=50">Liu’s fixed point construction</a> gives a unitary model. <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a3424210c21ffe156e4759e4d7c9d4a79bd2e5aa/manuscripts/revised/rank8.pdf#page=420">Theorem 59.17</a> determines its duality and gives a second construction starting from <a href="https://arxiv.org/pdf/1608.04119#page=9">Xu’s rank-ten fusion rules</a>. All three appear in the full Atlas.</p>
             <p>The rank counts the simple objects. The number μ is the largest fusion coefficient, and FPdim is the Frobenius–Perron dimension of the category. Here φ = (1 + √5)/2. The ring properties refer to the Grothendieck ring.</p>
-            <p>The <a href="./index.html?rank=8#rings">full rank-eight catalogue</a> lists 134 rings, including <a href="#Rank8-H40">no. 103 over Fibonacci and semion</a>. This page highlights selected constructions. The numbers follow <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.pdf#page=6">Table 1 of the joint paper by Sébastien Palcoux and Kai Wang</a>. Examples in ranks nine and twelve come from the bounded Atlas census.</p>
+            <p>The <a href="./index.html?rank=8#rings">full rank-eight catalogue</a> lists 134 rings, including <a href="#Rank8-H40">no. 103 over Fibonacci and semion</a>. This page highlights selected constructions. The numbers follow <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/a3424210c21ffe156e4759e4d7c9d4a79bd2e5aa/manuscripts/revised/rank8.pdf#page=6">Table 1 of the joint paper by Sébastien Palcoux and Kai Wang</a>. Examples in ranks nine and twelve come from the bounded Atlas census.</p>
           </details>
           <button id="compact" type="button" aria-pressed="false" hidden>Compact view</button>
         </div>
