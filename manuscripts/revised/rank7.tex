@@ -438,7 +438,7 @@ $X_i X_i^*=\mathbf1$. The least closed subset containing
 the supports of all $X_i X_i^*$ is the adjoint subring.
 It is proper exactly in rows $1$--$6$, $8$--$11$ and
 $14$--$17$. These data are included in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank7.json}{\nolinkurl{realized_rings.json}}.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/catalogues/rank7.json}{\nolinkurl{realized_rings.json}}.
 \end{proof}
 
 \begin{corollary}[Simple generators]\label{cor:generators}
@@ -469,7 +469,7 @@ precisely the simple generators. Test their seven-by-seven
 multiplication matrices for entries in $\{0,1\}$. The maximum
 of their Perron roots occurs at $X_3$ in row $13$, i.e.\ label $6$ of $\mathrm{SU}(2)_{13}$,
 of dimension $\sin(7\pi/15)/\sin(\pi/15)$. Compare the largest
-real roots of the simple dimension polynomials in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank7.json}{catalogue},
+real roots of the simple dimension polynomials in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/catalogues/rank7.json}{catalogue},
 as for Corollary~\ref{cor:r23-bounds}.
 
 For the $107$ generator labels, start with $\{\mathbf1\}$ and
@@ -502,7 +502,7 @@ $j=13$. Both return cutoffs are sharp.
 \end{corollary}
 \begin{proof}
 Split the $107$ generators into orbits under based automorphisms.
-The index in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/tables.pdf}{companion tables} lists one record per orbit.
+The index in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/tables.pdf}{companion tables} lists one record per orbit.
 Count closed walks of length four after adding a loop at each
 vertex to obtain $h$. There are $70$ values of $ah$. The only
 ties in $h$, also the only ties in $(c_1,c_2,c_4)$, are as
@@ -518,7 +518,7 @@ the matrices. The pairs $(3,4)$ and $(8,1)$ have $a=7$ and
 $(c_1,c_2,c_3)=(0,12,0)$ but $c_4=40,32$ respectively.
 Compute $b_j=(M^j)_{00}$ by multiplying the unit row successively
 by $M$. Grouping the records by each stated ring test gives
-one ring per group. The checks are in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/catalogue.py}{\nolinkurl{catalogue.py}}.
+one ring per group. The checks are in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/catalogue.py}{\nolinkurl{catalogue.py}}.
 
 For sharpness, $(8,1)$ and $(13,6)$ both have $a=7$, zero odd
 returns through eleven and even returns $1,2,5,14,42,132$
@@ -914,7 +914,7 @@ even $a$, reduces for odd $a$ to
  =(-1)^{\lfloor([-b]_8+[-(-1)^b c]_8)/8\rfloor+b s(c)}.
 \]
 This follows on substituting $[-t]_8=8s(t)-t$ for $0\le t<8$.
-The file \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/group_models.py}{\texttt{group\_models.py}} also checks both
+The file \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/group_models.py}{\texttt{group\_models.py}} also checks both
 tensorators and the metric associator, hexagons and action
 on all degrees.
 \end{proof}
@@ -954,11 +954,11 @@ often exclude all exponents beyond a threshold at once.
 
 \emph{Finite calculations.}
 The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/0521dc3ecbf08093bb7e2ecd0138ae534b72d0ba/manuscripts/revised/verification/rank7-reproduction.zip}{GitHub reproduction package} contains the code, input data,
-certificates and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/Verification.md}{\nolinkurl{Verification.md}}. Extract the archive and
-work in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/manuscripts/revised/verification/rank7/Rank7_Classification}{\nolinkurl{Rank7_Classification}}. Run \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/replay.py}{\texttt{python3 replay.py --jobs 3}}
-with Python 3.10 or later and assertions enabled. The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank7.json}{GitHub catalogue} gives all
+certificates and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/Verification.md}{\nolinkurl{Verification.md}}. Extract the archive and
+work in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification}{\nolinkurl{Rank7_Classification}}. Run \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/replay.py}{\texttt{python3 replay.py --jobs 3}}
+with Python 3.10 or later and assertions enabled. The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/catalogues/rank7.json}{GitHub catalogue} gives all
 33 multiplication tables. To compare tables up to based isomorphism,
-use \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/catalogue.py}{\texttt{python3 catalogue.py match table.json}}. For comparison, see the
+use \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/catalogue.py}{\texttt{python3 catalogue.py match table.json}}. For comparison, see the
 earlier \href{https://github.com/sebastienpalcoux/fusion-ring-census/blob/4e81914a6772ccd5aa2a2b5fe1b6e2cd06e2d700/results/rank7/tables.txt.gz}{census through multiplicity five}.
  \section{Induction before and after spherical descent}
 \label{sec:common}
@@ -2644,7 +2644,7 @@ $f_i\ge f_{i-1}$ with $2<uf_i\le 2(n-i)+3$, subtracting
 $2/f_i$ from $u$ before recursing. There are respectively $10$ and $284$ leaves.
 Keep $D=1/u$ integral, larger than $f_n$, divisible by all
 $f_i$ and congruent to $r$ modulo sixteen. The script
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/odd_check.py}{\texttt{odd\_check.py}} also repeats this calculation.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/odd_check.py}{\texttt{odd\_check.py}} also repeats this calculation.
 
 First remove the case $D=315$ with a quadratic field factor
 of codegree seven. For any quadratic pair of codegree $f$ the absolute
@@ -2879,7 +2879,7 @@ $I(X)$ at twist one. At a line $X$ fixing a simple we sharpen
 the right side to $2D/\operatorname{ord}(X)$ by
 Lemma~\ref{lem:invertible-induction}.
 
-The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/small_integral.py}{\texttt{small\_integral.py}} tests the $v$-rows by
+The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/small_integral.py}{\texttt{small\_integral.py}} tests the $v$-rows by
 ranging each off-diagonal $v_{ij}$ with $i,j>0$ over multiples
 of $m_iD/\gcd(m_if_j,m_jf_i)$ satisfying
 $m_jv_{ij}^2<m_iD^2$ (the vacuum entry is nonzero).
@@ -2896,7 +2896,7 @@ At remainder $u/v$
 with $k>1$ slots take $v/u<f\le kv/u$ and solve the last slot
 directly. Distinguish the Perron character and partition the
 multiplicities of the remaining codegrees arbitrarily. We use
-the following steps in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/small_integral.py}{\texttt{small\_integral.py}}.
+the following steps in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/small_integral.py}{\texttt{small\_integral.py}}.
 
 \begin{enumerate}
 \item Order the blocks $i>0$ by $m_if_i$. Enumerate the $r-1$
@@ -3323,7 +3323,7 @@ the sharp line bound to all lines since they fix $X$. The
 twist mass bound on nonunit simples of $\mathcal B$ is unchanged
 on dividing by two, as both the non-Perron label dimensions and
 the global dimension have doubled.
-The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/small_integral.py}{\texttt{small\_integral.py}} leaves seven tables with
+The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/small_integral.py}{\texttt{small\_integral.py}} leaves seven tables with
 $N=6,12,12,24,60,60,168$.
 
 Besides the rows in the theorem we need only exclude the
@@ -3677,8 +3677,8 @@ This proves the formula for row $20$.
 \end{proof}
 
 \paragraph{Checking the labels.}
-The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/group_models.py}{\nolinkurl{group_models.py}} computes each integral model
-and compares all $343$ coefficients with its \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank7.json}{catalogue entry}.
+The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/group_models.py}{\nolinkurl{group_models.py}} computes each integral model
+and compares all $343$ coefficients with its \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/catalogues/rank7.json}{catalogue entry}.
 For ordinary group representations it forms the class algebra
 modulo a prime $p\equiv1\bmod |G|$ and diagonalizes a separating
 element. At a class $C$ the eigenvalue of its sum is
@@ -3725,7 +3725,7 @@ representations. The groups have seven conjugacy classes
 \cite[Theorem~2.2]{Poland}, using faithful actions in the
 semidirect products. The moments of
 Proposition~\ref{prop:recognition} distinguish the rings.
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/group_models.py}{The script} reads the maxima from the tensors.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/group_models.py}{The script} reads the maxima from the tensors.
 At $42$ the degree-six simple squares to the regular object
 of the lines plus five copies of itself. In the strict cases
 all dimensions are less than four and
@@ -5068,7 +5068,7 @@ An entry in a descent column applies only to $E<D$.
 \end{proposition}
 \begin{proof}
 Here and below the short finite comparisons are given in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py}{\texttt{upper\_sextic.py}}. The calculations use integers and
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py}{\texttt{upper\_sextic.py}}. The calculations use integers and
 fractions, rounding radicals outwards in the sieve at scale $10^{12}$.
 For $\mathcal H$ use $x+l$ if $x\ge2(z-l)$, and
 $z+x^2/(4(z-l))$ otherwise. This function is nondecreasing
@@ -5131,7 +5131,7 @@ $Ap+q+y$ are at most $3.2/\sqrt{300}$, the cubic one at most
 $.841$ since $\lambda_2\ne1$ at $b=7,9,13,19$ and otherwise
 $b\ge31$. Thus $A s+t+Q\ge2.5$ violates the displayed test.
 
-The remaining calculation in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L185}{\texttt{sieve}} proceeds as follows.
+The remaining calculation in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L185}{\texttt{sieve}} proceeds as follows.
 \begin{enumerate}
 \item Loop over the $3420$ conductor pairs below $300$. For a
 single prime-power cubic conductor, two is inert at $b=9$ or
@@ -5243,7 +5243,7 @@ and $N=112^6$ for the indicated range at $a=28$.
 28,\ N(E)\ge112^6&7&.000002&(36,4,5.5,36,5)
 \end{array}
 \]
-Here is a direct verification, implemented in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L213}{\texttt{ratios}}.
+Here is a direct verification, implemented in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L213}{\texttt{ratios}}.
 Apply the joint estimate to
 \[
   A p_0+B q_0+C y_0-p_j+R q_j+Y y_j.
@@ -5331,8 +5331,8 @@ two smallest values off zero, $q_i<.46$ by $B_1(q)$ implies
          .46c'+(6/7-.460002)e'\le\sum p_i=6/7 .
 \]
 
-For reproduction see \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L263}{\texttt{low\_periods}} and
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L271}{\texttt{high\_periods}}. Use
+For reproduction see \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L263}{\texttt{low\_periods}} and
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L271}{\texttt{high\_periods}}. Use
 $2|U|^2=\sum_{i<j}(u_i-u_j)^2$ and
 $|3u_i-\sum u_j|\le2|U|$, likewise for $v$.
 For norm tests on periods of a prime $p$ reduce $\zeta_p$ to ten
@@ -5366,7 +5366,7 @@ $6\Tr(X^2)\le(12m)^2+5\cdot13m^2$,
 hence $6\sum c_j^2\le5m^2$ and $|c_j|\le5m/6$.
 At $m=2,5,6,7,8$ put the least coefficient first and use
 the sum to determine the last. None of the $17293$ vectors
-gives $N(X)\equiv1\bmod\Phi_{13}(10)$ (\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L295}{\texttt{thirteen}}).
+gives $N(X)\equiv1\bmod\Phi_{13}(10)$ (\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L295}{\texttt{thirteen}}).
 
 At $f=16$ the bound is $N(D)\ge32^6\Delta$ by
 Lemma~\ref{lem:upper-six-two}, since two is inert, and at
@@ -5427,7 +5427,7 @@ Indeed the ternary character is primitive at nine, so use
 the second line of \eqref{eq:three-bound} with $a=J_0,b=0$.
 
 Here are the substitutions in \eqref{eq:upper-six-third}, verified
-in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L336}{\texttt{positive}}. For the $W$ bound take $A=A_0e_0$,
+in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/upper_sextic.py\#L336}{\texttt{positive}}. For the $W$ bound take $A=A_0e_0$,
 $B=B_0e_0$, $J_0=1$, with $e_i$ coordinate vectors.
 Subtract $A_0/D+B_0\sqrt{7/D}$ after division by six.
 \[
@@ -5808,7 +5808,7 @@ Transport the category to maximize $E$. Then $\alpha=E/D<1$
 has its strict minimum at this embedding, by
 Lemma~\ref{lem:common-fields} and prime degree.
 All finite tests in this subsection are reproduced by
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/cubic_certificate/cubic_r23_descent.py}{\texttt{cubic\_r23\_descent.py}}, using the common parameters of
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/cubic_certificate/cubic_r23_descent.py}{\texttt{cubic\_r23\_descent.py}}, using the common parameters of
 Section~\ref{sec:r23-cubic-shapes}.
 
 \begin{lemma}\label{thm:r8-cubic-intrinsic}\label{thm:cubic-rational-E}
@@ -6361,7 +6361,7 @@ $37$ and $.444$ thereafter. This gives $D<U$ with
 $U=6000,1200$ respectively.
 
 Here is the entire divisor test, reproduced together with
-the split test in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/cubic_certificate/cubic_r23_units.py}{\nolinkurl{cubic_r23_units.py}}. Take
+the split test in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/cubic_certificate/cubic_r23_units.py}{\nolinkurl{cubic_r23_units.py}}. Take
 $4\le\ell<910$, since $\ell^3\le n<20U^2$, and take the four
 $f_i$ among its divisors. Require their lcm to be $\ell$,
 $3/20\le s\le2/\sqrt c$, and odd multiplicity of a positive
@@ -6738,9 +6738,9 @@ of $Z$, preliminary spectra and final spectra are
 \end{array}
 \]
 This gives the asserted double table. All the integer calculations
-are in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/cubic_certificate/cubic_r23_units.py}{\texttt{cubic\_r23\_units.py}}.
+are in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/cubic_certificate/cubic_r23_units.py}{\texttt{cubic\_r23\_units.py}}.
 
-The rational enumeration in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/cubic_certificate/cubic_r23_units.py}{the code} includes four further
+The rational enumeration in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/cubic_certificate/cubic_r23_units.py}{the code} includes four further
 spectra at nine with a three-row. Discard them by
 Theorem~\ref{thm:r15-cubic-three-exclusion}. We reduce the
 remaining $26$ rational spectra as follows.
@@ -6825,7 +6825,7 @@ $4c^2(j^2-jl+l^2)\le L^2$, so $|j|,|l|\le L/(c\sqrt3)$.
 The trace determines $i$. Require $i$ integral, $Y/Z$ even
 integral and $|\Tr Y|\le L$, the last bound by unitarity
 of $V$ on the normalized sum of the Perron labels.
-The displayed tests in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/cubic_certificate/cubic_r23_units.py}{\nolinkurl{cubic_r23_units.py}} leave three
+The displayed tests in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/cubic_certificate/cubic_r23_units.py}{\nolinkurl{cubic_r23_units.py}} leave three
 entries, all at seven with $k=5$. Two have $(f_i)=(4,4,8,28)$
 and one has $(f_i)=(4,7,7,8)$. In this order the pairs
 $(217,20252),(345,39828),(269,27746)$ are the third and
@@ -7621,7 +7621,7 @@ $2(\max(p_i,p_k)-p_0)$ by
    P(b)+P(c),\qquad P(a)+m_b\max(P(b),P(c))
 \]
 respectively, with $m_b=\sqrt2$ for cyclic fields and one otherwise.
-In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py\#L34}{the certificate} round those square roots including their multipliers
+In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py\#L34}{the certificate} round those square roots including their multipliers
 up to the next multiple of $10^{-5}$, and round each lower bound
 $l(d)$ down to this precision.
 
@@ -7734,7 +7734,7 @@ $x=.015,t-.015$, giving the contradiction.
 \label{sec:r23-quartic-rays}
 
 We describe the common calculation in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py}{\nolinkurl{arithmetic_certificate/quartic_r23_fields.py}}.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py}{\nolinkurl{arithmetic_certificate/quartic_r23_fields.py}}.
 Enumerate a totally positive integral $d$-number $W$ up to rational
 scaling, assuming its conjugates $W_0,W_1,W_2,W_3$ satisfy
 \[
@@ -7803,7 +7803,7 @@ field of fundamental discriminant $d$, we use
  B^2=mr,\qquad N(B)=m
 \]
 with $m$ squarefree. Include $r=1$. For each trace encountered the
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py}{code} checks that such $m\mid d$ exists and $k_0\mid y$.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py}{code} checks that such $m\mid d$ exists and $k_0\mid y$.
 Thus $B$ is integral and primitive by its squarefree norm.
 Any positive integral element with quotient by its conjugate equal
 to $r$ is a positive integer multiple of $B$.
@@ -7847,7 +7847,7 @@ it. As in Lemma~\ref{lem:compact-height},
 Consequently every nonzero logarithm vector has length greater than
 $\log(c/\sqrt d)/\sqrt2$.
 
-For each field \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py}{the file} gives a witness $U$ in the indicated basis,
+For each field \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py}{the file} gives a witness $U$ in the indicated basis,
 tabulating $4U$. It verifies integrality, positivity, $Uj(U)=1$,
 $U>1$, and
 \[
@@ -7890,7 +7890,7 @@ and require
          1/S^2\le rR_*/R=(W_1/\min(W_2,W_3))^2\le T^2 .
 \]
 As before these tests may be weakened by outward rounding.
-For $X=R,R_*$ \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py}{the code} bounds $X$ by $\lfloor X+1/X\rfloor\pm1$.
+For $X=R,R_*$ \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py}{the code} bounds $X$ by $\lfloor X+1/X\rfloor\pm1$.
 For the lower comparison $1/S^2\le rR_*/R$, at least one of
 $W_2,W_3$ is at most $S$. For the upper comparison take the
 disjunction $rR_*/R\le S^2$ or $R_*\le S$. The latter option
@@ -7934,8 +7934,8 @@ $K_0(\mathrm{SU}(2)_{13}^{\mathrm{ad}})$.
 It suffices to treat the absence of a pseudo-unitary conjugate at
 all dimensions and the positive case through the indicated bound.
 We use the preceding enumeration. Run
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_descent.py}{\nolinkurl{arithmetic_certificate/quartic_r23_descent.py}}, which uses
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_dimensions.py}{\nolinkurl{quartic_r23_dimensions.py}} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py}{\nolinkurl{quartic_r23_fields.py}}
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_descent.py}{\nolinkurl{arithmetic_certificate/quartic_r23_descent.py}}, which uses
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_dimensions.py}{\nolinkurl{quartic_r23_dimensions.py}} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_fields.py}{\nolinkurl{quartic_r23_fields.py}}
 in the same directory. All calculations use integers and fractions.
 
 \paragraph{Fixing the ordinary scale.}
@@ -8095,7 +8095,7 @@ kernel after that coordinate is removed. Similarly impose
 $\tau(v)=0$ exactly to obtain the rank-six lattice $L\cap1^\perp$.
 
 Enumerate all vectors of squared length one in the latter lattice.
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_descent.py}{The script} reduces a basis by integer transvections and exchanges,
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_r23_descent.py}{The script} reduces a basis by integer transvections and exchanges,
 rechecks its Gram matrix, and uses exact Gram--Schmidt coefficients
 $\mu_{ji}$ and squared lengths $h_i$. Assign coordinates $n_i$ from
 last to first, retaining
@@ -8274,7 +8274,7 @@ sphericality.
 
 It remains to treat $D>10^{60}$ in
 Section~\ref{sec:q23-modes}. We give the arithmetic details of
-the sieve in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_high.py}{\nolinkurl{quartic_high.py}}. In
+the sieve in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_high.py}{\nolinkurl{quartic_high.py}}. In
 \eqref{eq:q23-H} and \eqref{eq:q23-J} the error is below
 $10^{-12}$ for all the coefficients used below. Use $s\ge2/5$
 with $(l,m)=(1,0)$ and
@@ -8937,7 +8937,7 @@ the Hensel test on $y$ modulo four. For each survivor test
 the displayed conditions on $x$ modulo eight. Its constant
 coordinate can be set to zero by subtracting an integer,
 which preserves all these congruences. The calculations here and
-in the next lemma use \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_high_dyad.py}{\nolinkurl{quartic_high_dyad.py}}.
+in the next lemma use \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/quartic_high_dyad.py}{\nolinkurl{quartic_high_dyad.py}}.
 \end{proof}
 
 For the remainder of this subsection and the next put
@@ -9248,7 +9248,7 @@ Suppose that the Grothendieck ring is noncommutative of rank
 seven and that $D$ is irrational. Then the category has a
 positive conjugate. Up to based isomorphism the only possible
 ring is row $33$. With $\phi=(1+\sqrt5)/2$ its dimensions,
-in the order of the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank7.json}{catalogue}, are
+in the order of the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/catalogues/rank7.json}{catalogue}, are
 \[
  (1,8+12\phi,1+3\phi,1+3\phi,3+6\phi,2+3\phi,2+3\phi).
 \]
@@ -9651,7 +9651,7 @@ give row $33$. For example $h_{XY5}=1$ and the ordered
 products are $XY=H+U_6$ and $YX=H+U_5$.
 Existence will follow
 from Theorem~\ref{thm:r23-hecke-bridge}.
-The arithmetic of this section can also be checked using \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/noncommutative.py}{\nolinkurl{arithmetic_certificate/noncommutative.py}}.
+The arithmetic of this section can also be checked using \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/noncommutative.py}{\nolinkurl{arithmetic_certificate/noncommutative.py}}.
 Its square test also treats $f=3$, excluded above by ramification.
 \end{proof}
  \section{Spherical descent in quadratic degree by two moment determinants}
@@ -10173,7 +10173,7 @@ $.4995$.
 
 We give the ranges, tests and last reconstructions so that the
 calculation can be repeated independently. The certificate is
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/uniform_quadratic.py}{\nolinkurl{arithmetic_certificate/uniform_quadratic.py}}. All comparisons
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/uniform_quadratic.py}{\nolinkurl{arithmetic_certificate/uniform_quadratic.py}}. All comparisons
 are of integers or rational numbers.
 
 \paragraph{Dimension data.}
@@ -10224,7 +10224,7 @@ the divisors of
 \]
 \item In the second case use the indices of
 Lemma~\ref{lem:r23-ud-short} and put $l=k/k_I$.
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/uniform_quadratic.py}{The code} first checks that $z+v+t=1-1/G$ fits the separate
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/uniform_quadratic.py}{The code} first checks that $z+v+t=1-1/G$ fits the separate
 signed and mixed estimates by Cauchy--Schwarz, using
 $s/t=q C_n/C_e$ and the lower bound on $j$.
 At $i=0$ omit that test and require $c<100$, since then
@@ -11083,7 +11083,7 @@ $n=1,2,4,5$, $d<150$, $f\mid d$. The other pair $G_i(h)$
 has $a_i/h=1/2-1/f-a_n/d$, so $h\mid d$ forces $i\le10$.
 Impose divisibility by $G,G_i(h)$ and that $f5^{n+i}$ is a
 square by the regular discriminant. This and the subsequent
-arithmetic checks are in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_one.py}{\nolinkurl{arithmetic_certificate/q_one.py}}.
+arithmetic checks are in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_one.py}{\nolinkurl{arithmetic_certificate/q_one.py}}.
 
 \paragraph{Bounding the other two pairs.}
 Write $G=G_j(k)\le H=G_i(h)<D=G_n(d)$ and $s=s_D$.
@@ -11763,7 +11763,7 @@ sixth coordinate vanishes.
 \label{sec:q-two-range}
 
 We give the complete search in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_two.py}{\nolinkurl{arithmetic_certificate/q_two.py}}. Its three stages are
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_two.py}{\nolinkurl{arithmetic_certificate/q_two.py}}. Its three stages are
 bounds on $H$, then on $h$, and a congruence calculation.
 All radical comparisons can be made with upper and lower
 multiples of $10^{-10}$.
@@ -12359,7 +12359,7 @@ $\Psi_6=11+18\phi$. Restoring positive signs gives
 \]
 Character inversion gives the stated ring, with maximum
 multiplicity ten, as checked in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/five_four_five_positive.py}{\nolinkurl{arithmetic_certificate/five_four_five_positive.py}}. This proves the uniqueness in
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/five_four_five_positive.py}{\nolinkurl{arithmetic_certificate/five_four_five_positive.py}}. This proves the uniqueness in
 Theorem~\ref{thm:r23-five-twenty-unique}.
 \hfill$\square$
  \section{One moving pair}
@@ -12429,7 +12429,7 @@ equation gives $a,b$ integral, $b$ even and $u>4\sqrt c$.
 This suffices at $c\ge33$ and at $17$ use $u=33+8\sqrt{17}$.
 
 For transparency here is the whole two-column calculation
-in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_four_residues.py}{\nolinkurl{arithmetic_certificate/q_four_residues.py}}.
+in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_four_residues.py}{\nolinkurl{arithmetic_certificate/q_four_residues.py}}.
 Place $P,P'$ and the three tails among the two four-blocks
 and at most one further even block. Every even block needs
 at least two labels. Odd tails are separate and their
@@ -12544,7 +12544,7 @@ $\prod f_i/\Delta$ on this lattice. Finally $T_n-2=\Delta j^2$
 and $T_n^2-4$ is $c$ times a square.
 
 \emph{Height progressions.}
-The file \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_static.py}{\nolinkurl{arithmetic_certificate/q_static.py}} uses the
+The file \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_static.py}{\nolinkurl{arithmetic_certificate/q_static.py}} uses the
 following elementary tests. One has $B_n=1$ for even $n$
 and $B_n=B_1$ for odd $n$, by factoring $1+u^n$.
 To compute $T_1$ use continued fractions for the Pell unit
@@ -12684,7 +12684,7 @@ For a direct check substitute $\sqrt2=w^3+w^{-3}$,
 $\sqrt3=w^2+w^{-2}$ and $\delta^{-1}=(\sqrt{15}-3)/6$.
 Reduce first $t^2$, then $(\sqrt5)^2$ and finally
 $w^8=w^4-1$. All six and all $36$ differences have zero
-remainder, as recorded in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/near_six.py}{\nolinkurl{near_six.py}}. These are the
+remainder, as recorded in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/near_six.py}{\nolinkurl{near_six.py}}. These are the
 conditions for a $C^*$ near-group category.
 \end{proof}
  \subsection{Four equal static codegrees}
@@ -12795,7 +12795,7 @@ $Q\ge3/7-\sqrt{7/f}$ by the four odd rows. Both contradict
 using $T_n\ge\sqrt{c+4}$.
 
 Here is the entire enumeration of
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_repeat.py}{\nolinkurl{arithmetic_certificate/q_repeat.py}}. For
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_repeat.py}{\nolinkurl{arithmetic_certificate/q_repeat.py}}. For
 $6\le g\le13$, $4\le f<500$ and fundamental $c\le216$,
 apply \eqref{eq:q-static-scale}, the height progressions,
 \eqref{eq:sq-window} and \eqref{eq:sq-div}, looping over
@@ -13217,7 +13217,7 @@ triples above. Otherwise take $k_H=C_b/s\le40C_b$ and
 solve for $f,h,k$ among divisors of $2k_HB_b$.
 
 \paragraph{Arithmetic certificate.}
-The file \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_multi.py}{\nolinkurl{arithmetic_certificate/q_multi.py}} gives the
+The file \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_multi.py}{\nolinkurl{arithmetic_certificate/q_multi.py}} gives the
 following counts. Sort $f,h$ in $\mathrm M$ and the auxiliary
 and extra codegrees separately in $\mathrm R,\mathrm K$,
 recording $c,b,k_H$ for the quadratic extras. In the first
@@ -13982,9 +13982,9 @@ parameter when possible.
 \]
 \end{proposition}
 \begin{proof}
-We give the complete procedure. In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate}{\nolinkurl{arithmetic_certificate}}
-the files \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_arithmetic.py}{\nolinkurl{q_five_arithmetic.py}}, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_moments.py}{\nolinkurl{q_five_moments.py}}
-and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_frames.py}{\nolinkurl{q_five_frames.py}} implement the three stages.
+We give the complete procedure. In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate}{\nolinkurl{arithmetic_certificate}}
+the files \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_arithmetic.py}{\nolinkurl{q_five_arithmetic.py}}, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_moments.py}{\nolinkurl{q_five_moments.py}}
+and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_frames.py}{\nolinkurl{q_five_frames.py}} implement the three stages.
 Run the last to reproduce the full calculation.
 
 \paragraph{Size bounds.}
@@ -14592,7 +14592,7 @@ leaving squared norm $1/3$. On this space $\Re(S-U)\le 2I/3$ by the same lemma, 
 
 In all these progressions $D>10^8$ and $W>.083$.
 Choose a nonunit position minimizing $v_i$.
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_frames.py\#L574}{The certificate} gives $|H_i|<3$ and $w=v_i^2/B$ in
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_frames.py\#L574}{The certificate} gives $|H_i|<3$ and $w=v_i^2/B$ in
 $[1/72,1/18]$ for $(4,5,5,16,16)$ and $(5,5,8,8,8)$,
 with $w=9/196$ for $(4,5,8,8,36)$ and $1/119$ for
 $(4,7,7,8,28)$. Substitution at the first index considered,
@@ -14604,7 +14604,7 @@ All codegrees except $D$ are at most $36$.
 Thus \eqref{eq:q-rot} gives $(W-x^2/D)x\le12$, impossible.
 
 Substitute the remaining exact heights as in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_frames.py}{\nolinkurl{q_five_frames.py}}. At $c=24,60$ the parameters
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_frames.py}{\nolinkurl{q_five_frames.py}}. At $c=24,60$ the parameters
 $48/25,15/16$ disagree with the forced residues $2/25,31/16$
 modulo two. At $c=5$, $n=6$ gives $\gamma=40/81$, $B=18$
 in every matching frame. After relabeling,
@@ -14631,8 +14631,8 @@ $(2s-1/12)/3=1/12$, impossible.
 At $c=8$ the index two gives $\gamma=2/9$.
 The resulting tensor agrees entry by entry with the
 triality-zero $\mathrm{SU}(3)_5$ Pieri calculation of
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/realized_inventory.py}{\nolinkurl{realized_inventory.py}} under the permutation
-$(0,5,6,4,3,2,1)$ in the coordinate order of \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_frames.py\#L478}{the certificate}.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/realized_inventory.py}{\nolinkurl{realized_inventory.py}} under the permutation
+$(0,5,6,4,3,2,1)$ in the coordinate order of \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/arithmetic_certificate/q_five_frames.py\#L478}{the certificate}.
 \end{proof}
  \section{Four quadratic realizations}\label{sec:quadratic-models}
 \subsection{Realization of the dihedral extension table}
@@ -14872,7 +14872,7 @@ $R_{13}$ with normal $t^3e_1-e_3$ by $R_{13}R_{23}$. This
 sends the normal as a column to $t(e_1-e_2)$ since
 $t^4+t^2=1$. Hence $P$ exchanges slots one and two, cancelling
 the final swap. Both cycles act trivially. The file
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/hecke_module_certificate/verify.py}{\nolinkurl{hecke_module_certificate/verify.py}} also checks them
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/hecke_module_certificate/verify.py}{\nolinkurl{hecke_module_certificate/verify.py}} also checks them
 entry by entry.
 
 \emph{Identifying the action.}
@@ -15055,7 +15055,7 @@ For triples $111,116,166,666$ the coefficients of the unit
 are $5,7,8,10$ respectively, by summing the products of the
 three character values divided by their codegrees.
 The products are also checked in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/hecke_module_certificate/gram.py}{\nolinkurl{hecke_module_certificate/gram.py}}.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/hecke_module_certificate/gram.py}{\nolinkurl{hecke_module_certificate/gram.py}}.
  \end{proof}
 
 We next construct smaller modules for this same tensor category.
@@ -15271,7 +15271,7 @@ by $u\ne1$. Thus the letters are distinct. If $ab\simeq ba$,
 the braid gives $b\oplus ab\simeq aba\simeq bab\simeq a\oplus ab$,
 contrary to cancellation. Likewise $bc\not\simeq cb$.
 
-The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/hecke_module_certificate/bridge.py}{\nolinkurl{hecke_module_certificate/bridge.py}} checks
+The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/hecke_module_certificate/bridge.py}{\nolinkurl{hecke_module_certificate/bridge.py}} checks
 the crossing equations directly as a second verification.
 
 The reduced-word argument of Section~\ref{sec:r23-hecke-module}
@@ -15525,7 +15525,7 @@ $N_{ij}^k\le\min(d_i,d_j,d_k)$ by reciprocity.
 Finally $[A^2:A]=\|EA\|^2-[EA:A]-1=24-4-1$.
 
 The independent calculation in
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/hecke_module_certificate/gram.py}{\nolinkurl{hecke_module_certificate/gram.py}} recovers all $343$
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/hecke_module_certificate/gram.py}{\nolinkurl{hecke_module_certificate/gram.py}} recovers all $343$
 entries of each ring by multiplying action matrices.
  \end{proof}
  \subsection{A Morita dual from two near-group actions}
@@ -16318,10 +16318,10 @@ crossings are exactly the $C_A$.
 \begin{remark}
 The star projections and all calculations with the two trivalent
 maps use only the displayed matrices. As an optional check,
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/star_certificate/star_morita.py}{\nolinkurl{star_certificate/star_morita.py}} carries out the calculations with exact
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/star_certificate/star_morita.py}{\nolinkurl{star_certificate/star_morita.py}} carries out the calculations with exact
 coefficients, including direct transport at all twelve edges
 of $H$. The Gram calculation and multiplication tables are
-checked separately in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank7/Rank7_Classification/star_certificate/star_rings.py}{\nolinkurl{star_certificate/star_rings.py}}.
+checked separately in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/304f04f6e7c2c1071755376e9f62802caae6c91e/manuscripts/revised/verification/rank7/Rank7_Classification/star_certificate/star_rings.py}{\nolinkurl{star_certificate/star_rings.py}}.
 \end{remark}
 
 \begin{corollary}\label{cor:r22-forty-simple}

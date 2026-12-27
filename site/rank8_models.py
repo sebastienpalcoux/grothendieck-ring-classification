@@ -19,9 +19,9 @@ QUATERNION_CHECK = PAPER + "verification/rank8/checks/a1.py"
 DIGESTS = {
     CATALOGUE: "9fce2a5cdad376f68123630c1ae9509f6617518b3539e4d8819aa69af131c014",
     MAPS: "b92aada3ecef5c434ccc26c9cf1ba53ace2b34730edaa109073f7000d54afb45",
-    MANUSCRIPT: "73189698aba51572170a55a9cac5fd8a8028bca2e465b69d5f38c4d6903642a0",
+    MANUSCRIPT: "f0d39acab81e67b95702abf382c23db670427cbb1da5907fad42f7de55c5ee3a",
     QUATERNION_CHECK: "50da67b5fc7e3e778c161af71f5fb90d2cb93bd9a4494a29f5693dc95f8fddc8",
-    PREVIOUS: "30ae354021e19aa6e64e8fffa2ff0dba45b2a88fe4854bc8926a0520064c5b45",
+    PREVIOUS: "21f9a521f62af320952b838ada8714a5fc0762c1d36627d0c0e5e832fb546dcf",
 }
 EDITION = "main"
 BLOB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/" + EDITION + "/"
