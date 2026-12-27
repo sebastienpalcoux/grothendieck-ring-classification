@@ -39,8 +39,8 @@ def spans():
 def batches(table):
     """Keep shared computations in the same process and free earlier caches."""
     names = list(table)
-    ends = (20, 39, 56, 69, 92, 105, 117, 124, 134, 142, 145, 157,
-            165, 173, 182, 190, 201, 225, 246, 262, 278, 294, 335)
+    ends = (20, 38, 55, 68, 91, 104, 116, 123, 133, 141, 144, 156,
+            164, 172, 181, 189, 200, 224, 245, 261, 277, 293, 334)
     parts = [names[a:b] for a, b in zip((0,) + ends, ends)]
     # The last three families are interleaved in the manuscript. The first
     # reuses the same C++ calculation for all fourteen of its conclusions.

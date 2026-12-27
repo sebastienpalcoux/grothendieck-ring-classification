@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm,top=18mm,bottom=17mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2}
+\usepackage[default]{sourcesanspro}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,microtype}
+\definecolor{ink}{HTML}{132E46}
+\definecolor{accent}{HTML}{006C69}
+\definecolor{muted}{HTML}{486478}
+\definecolor{fog}{HTML}{F1F5F7}
+\definecolor{faint}{HTML}{9BACB9}
+\definecolor{heat}{HTML}{AD371B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=accent,
+            pdfauthor={Sébastien Palcoux},
+            pdfsubject={AI-assisted tables. Complete human verification is pending.},
+            pdftitle={Rank seven | Fusion tables and recognition data}]{hyperref}
+\DeclareMathOperator{\Rep}{Rep}
+\renewcommand{\Vec}{\operatorname{Vec}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{2pt}
+\newcommand{\tagline}[1]{{\color{accent}\small\bfseries
+  \textls[100]{RANK SEVEN}\enspace\textcolor{faint}{/}\enspace #1}}
+\newcommand{\peak}[1]{\textcolor{heat}{\bfseries #1}}
+\newcommand{\refno}[1]{\hyperlink{item.#1}{\bfseries #1}}
+\newcommand{\sectionline}[2]{\par\vskip 16pt
+ \hbox to\linewidth{\large\bfseries #1\hfil{\normalfont\normalsize\color{accent}#2}}
+ \vskip4pt{\color{faint}\hrule height .45pt}\vskip8pt}
+\newcommand{\profile}[8]{%
+ \pdfbookmark[1]{#1  #3}{b.#1}\hypertarget{item.#1}{}%
+ \tagline{FUSION TABLES}\hfill\hyperlink{index}{\bfseries All 33 rings}\par\vskip14pt
+ {\LARGE\color{accent}\bfseries #1}\hspace{10pt}{\LARGE\bfseries #2}\par\vskip 6pt
+ {\color{muted}#4\quad$\cdot$\quad #5\quad$\cdot$\quad \texttt{#3}}\par
+ \sectionline{Simple objects}{$D=#6\qquad \mu=#7$}%
+ \if\relax\detokenize{#8}\relax\else\textcolor{muted}{#8}\par\vskip4pt\fi}
+\newcommand{\objname}[1]{\color{muted}#1}
+\newcommand{\objects}[1]{%
+ {\renewcommand{\arraystretch}{1.32}\small
+ \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccccc@{}}
+ #1\end{tabular*}}\par}
+\newcommand{\rowlabel}[1]{\textcolor{accent}{\bfseries #1}}
+\newcommand{\blank}{\textcolor{faint}{$\cdot$}}
+\newcommand{\fusionblock}[2]{%
+ \begingroup\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.18}%
+ \begin{tabular}{@{}*{8}{>{\centering\arraybackslash}m{18.4pt}}@{}}
+ \rowcolor{fog}\textcolor{ink}{$N_{#1}$}
+ &\rowlabel0&\rowlabel1&\rowlabel2&\rowlabel3&\rowlabel4&\rowlabel5&\rowlabel6\\
+ #2\end{tabular}\endgroup}
+\newcommand{\exampleline}[1]{\hbox to\linewidth{\hfil$\displaystyle #1$\hfil}}
+\newcommand{\detail}[2]{\par\noindent
+ \makebox[101pt][l]{\textcolor{muted}{#1}}#2\par\vskip5.2pt}
+
+\newcommand{\nav}[3]{\vfill{\color{faint}\hrule height .45pt}\vskip 6pt
+ \hbox to\linewidth{\hbox to 96pt{\ifnum#1>0\hyperlink{item.#1}{$\leftarrow$ Ring #1}\fi\hfil}%
+ \hfil\hyperlink{index}{Index}\quad\textcolor{muted}{#3 of 33}\quad\hyperlink{gen1}{Generators}\hfil
+ \hbox to 96pt{\hfil\ifnum#2<34\hyperlink{item.#2}{Ring #2 $\rightarrow$}\fi}}%
+ \clearpage}
+
+\newcommand{\graphs}[6]{%
+\pdfbookmark[0]{Generator index #1}{b.gen#1}\hypertarget{gen#1}{}%
+\tagline{GENERATOR INDEX}\hfill\hyperlink{index}{\bfseries All 33 rings}\par\vskip 12pt
+{\huge\bfseries Fusion graphs}\hfill{\large\textcolor{muted}{#1 of 2}}\par\vskip 7pt
+Select a ring number to open its multiplication matrices.
+Each row lists a single orbit of simple generators $X$ under based automorphisms.
+For the matrix $M$ of left multiplication by $X$, the closed walk counts
+$c_j=\operatorname{Tr}(M^j)$ use all starting vertices.
+Rows are sorted by $h=\operatorname{Tr}((I+M)^4)$.\par\vskip 11pt
+{\small\renewcommand{\arraystretch}{\ifnum#1=1 1.25\else1.18\fi}
+\setlength{\tabcolsep}{6.5pt}
+\begin{tabular}{W{r}{38pt}W{r}{23pt}W{r}{37pt}W{r}{17pt}W{c}{23pt}W{l}{75pt}W{c}{19pt}W{r}{22pt}W{r}{\dimexpr\linewidth-371pt\relax}}
+\arrayrulecolor{accent}\toprule
+$h$ & $c_2$ & $c_4$ & $c_1$ & \textbf{Ring} & \textbf{Labels of $X$} & $m_1$ & $a(X)$ & $b_{14}$\\
+\midrule
+#6
+\bottomrule
+\end{tabular}}\par\vskip 12pt
+{\small
+\textbf{Recognition.}
+Either $h$ or $(c_2,c_4,c_1)$ identifies the graph.
+Six graphs occur twice. Multiplying $h$ by the number $m_1$ of
+self-dual simples identifies the ring and generator orbit.
+Either $(m_1,c_2,c_4)$ or $(m_1,b_{14})$ determines the ring.\par\vskip5pt
+\textbf{Powers.}
+The return count $b_{14}=(M^{14})_{00}$ is the multiplicity of the unit in $X^{14}$.
+The threshold $a(X)$ is the first exponent at which a power of $X$ contains
+all simples in its universal grading component.}
+\vfill{\color{faint}\hrule height .45pt}\vskip6pt
+\hyperlink{index}{Ring index}\hfill\textcolor{muted}{Generator orbits #2--#3 of 70}\hfill
+\hyperlink{gen#4}{#5}\clearpage}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Index}{b.index}\hypertarget{index}{}%
+\tagline{GROTHENDIECK RINGS}\hfill\textcolor{muted}{Companion tables\quad 13 December 2026}\par\vskip 9pt
+{\huge\bfseries Fusion tables and recognition data}\par\vskip4pt
+Select a ring number to open its table.\hfill\hyperlink{gen1}{\bfseries Index by generator $\rightarrow$}
+\par\vskip8pt
+{\small\renewcommand{\arraystretch}{1.23}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{W{c}{16pt}W{l}{140pt}W{r}{64pt}W{c}{16pt}W{c}{23pt}W{c}{40pt}W{r}{20pt}W{r}{30pt}W{r}{\dimexpr\linewidth-439pt\relax}}
+\arrayrulecolor{accent}\toprule
+\textbf{No.}&\textbf{Realization}&$D$&$\mu$&\textbf{C/N}&$e$& $m_1$ & $m_2$ & $m_3$ \\
+\midrule
+%!rows
+\bottomrule
+\end{tabular}}
+\vskip 9pt
+{\small
+\textbf{Reading the tables.}
+$X_0=\mathbf1$ and $N_0=I_7$. In $N_i$, row $j$ gives the coefficients of $X_iX_j$
+in columns $k=0,\ldots,6$. Dots denote zero. Rust marks a maximum $\mu>1$.
+C and \peak{N} distinguish commutative and noncommutative rings.
+$D$ is global Frobenius--Perron dimension and $L_n=n/(4\sin^2(\pi/n))$.\par\vskip5pt
+\textbf{Recognition.}
+For $W=\sum_i X_i^2$, let $m_j=[\mathbf1]W^j$.
+Either $m_3$ or the pair $(m_1,m_2)$ distinguishes the 33 rows.
+$P_n(x)=\prod_{\dim V=n}(x-f_V)$ records formal codegrees of simple complex ring modules.\par\vskip5pt
+\textbf{Structure.}
+Grading components start with the adjoint subring. Proper subrings omit the unit subring.
+A simple ring has no other proper fusion subrings. A perfect ring has no nonidentity invertibles.
+The values of $e$ give all possible
+symmetric center dimensions. A dash means no braiding, $e=1$ means modular and $e=D$ means symmetric.}
+\clearpage
+%!pages
+%!generators
+\end{document}
+

@@ -604,11 +604,13 @@ def run():
     count = [0, 0, 0, 0, 0]
     values = Counter()
     unique = set()
+    counts = Counter()
     for y, P, n, Z in driver(S):
         H, I, f, g, t, l, j, s, K, u = y
         assert H[0] == 1 and I[0] in (1, 3) and (t == 1 or (t in (8, -8) and f == g == 8))
         if l > 1:
             assert H == I and t == 1
+        counts[local_end(y,n,Z)] += len(Z)
         count[0] += 1
         for z in Z:
             count[1] += 1
@@ -632,5 +634,53 @@ def run():
     print('  distinct coordinate lists', len(unique))
     print('  first cube', *(str(k) + ' (' + str(v) + ')' for k, v in sorted(values.items())))
     assert count == [12, 72, 398, 398, 392]
+    assert counts=={(2,24):3,(2,48):1,(3,120):6,(3,210):7,
+                    (4,144):42,(6,800):6,(6,1008):7}
+
+def local_end(y,n,Z):
+    """Local obstructions before constructing any simultaneous character table."""
+    H,I,f,g,t,l,j,s,L,U=y
+    k,rem=divmod(C(n)*L,U)
+    assert not rem and j==n%2
+    if k in (144,800,1008):
+        data=list(total(y,prog(y)))
+        assert data and all(A in (0,2) and B%4==0 for _,_,_,_,A,B,*rest in data)
+    for z in Z:
+        p=(1,)+tuple(r for h,u,r,d in z)
+        q=(0,)+tuple(d for h,u,r,d in z)
+        assert min(q[1:])>0 and dot(q,q)*4==k*A(n)[0]
+        if n==2:
+            assert H==(1,6) and I==(1,12) and k in (24,48)
+            assert dot(q,q)<7*9
+        elif n==3:
+            assert H==I==(1,6) and t==1
+            if k==120:
+                assert (f,g)==(5,20)
+            else:
+                assert k==210 and f==g==7
+                assert any((r+u*d)%7 in (3,4) for r,d in zip(p,q) for u in (3,-3))
+        elif n==4:
+            assert k==144 and H==I==(1,8) and (f,g)==(4,72)
+            assert any(d%3 for d in q)
+        elif (n,k)==(6,800):
+            assert H==I==(1,8) and (f,g)==(4,400)
+            if all(d%5==0 for d in q):
+                x=tuple((r+12)%25-12 for r in p)
+                assert sorted(abs(r) for r in x)==[0,1,1,5,5,5,7,7]
+                assert dot(x,x)==175 and dot(x,x)+25*(25-14)>400
+        else:
+            assert (n,k)==(6,1008) and H==(1,8) and I==(3,56) and (f,g)==(4,8)
+            assert sum(r%2 for r in p)==4
+            # Integral rows, prescribed parity and unit entry, squared length 4 or 8.
+            rows=[(1,)]
+            for r in p[1:]:
+                rows=[w+(a,) for w in rows for a in range(r%2-2,3,2)
+                      if dot(w,w)+a*a<=8]
+            options=[v for v in rows if dot(p,v)==dot(q,v)==0]
+            assert len(options)<=2 and all(dot(v,v)==8 for v in options)
+            if len(options)==2:
+                assert dot(*options)==4
+    return n,k
+
 if __name__ == '__main__':
     run()

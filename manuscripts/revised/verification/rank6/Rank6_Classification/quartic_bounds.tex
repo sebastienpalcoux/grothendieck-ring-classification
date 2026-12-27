@@ -1,0 +1,210 @@
+\section{The quartic field}\label{four:start}
+Suppose $k=4$. We prove the following assertion before recovering
+any multiplication tables.
+\begin{theorem}\label{four:descent}
+Every rank-six fusion category with $[\Q(D):\Q]=4$ has a
+pseudo-unitary Galois conjugate.
+\end{theorem}
+
+Both dimension character fields equal $K$ by Lemma~\ref{lem:fields}
+and the rank bound. In each algebra two dimensions remain, so both
+are commutative. The three nontrivial characters of $\Gamma$ have
+conductors $a\le b\le c$. Put $\Delta=\disc K=abc$. Throughout,
+$i=0$ denotes the identity place, and
+\[
+      x_i=i(1/D),\quad q_i=i(1/E),\quad
+      \alpha_i=x_i/q_i .
+\]
+Maximize $E$ as in Section~\ref{sec:central}. We continue to write
+composition of automorphisms by juxtaposition. We will use a single list of
+69 possible spectra for two purposes. A comparison with the signed
+order proves descent. A second calculation then reconstructs the
+basis in the positive model.
+
+\subsection{The two complementary rows}
+\begin{lemma}\label{four:mass}
+Rational complementary codegrees are at least four in both orders.
+We have $s,t\ge1/2$. For a pair of distinct quadratic complementary
+codegrees $F,F'$ put
+\[
+       h=\disc\Q(F),\quad u=1/F+1/F',\quad v=1/F-1/F',
+       \quad B=F/F'+F'/F .
+\]
+Then $F+F'\in h\Z_{\ge2}$, $B\in\Z_{\ge3}$ and the pair
+contributes $2v^2$ to $P_R$ or $P_T$ at conductor $h$.
+\end{lemma}
+\begin{proof}
+For rational complementary codegrees Lemma~\ref{lem:ordinary}
+gives the lower bound four in both orders, so their reciprocal
+mass in either order is at most $1/2$.
+
+For a distinct quadratic pair the two rows are conjugate in
+$\Q(F)$ and differ in at least two positions by orthogonality
+to the nowhere-zero dimension character. Their squared distance
+$F+F'$ gives the divisibility. The ratio $F/F'$ is a totally
+positive unit. Direct Fourier transformation and
+Lemma~\ref{lem:projection} give
+\[
+  2h v^2\le\gcd(h,4),\qquad
+  v^2=u^2(B-2)/(B+2),\qquad
+  h u^2\le\gcd(h,4)/2+2u ,
+\]
+using $u^2-v^2=4u/(F+F')$. Hence $u\le1/2$ for $h\ge12$.
+At five any excess would require $B=3$ (the trace four gives
+field discriminant twelve), hence $u=5/(F+F')\le1/2$.
+At eight, $B\equiv2\bmod4$ by powers of $3+2\sqrt2$.
+An excess gives $F+F'<2(B+2)$, so $F+F'\le2(B-2)$ by
+divisibility by eight. Yet $(F+F')^2\ge4(B^2-4)$ by the
+bound on $v$. This proves the lemma.
+\end{proof}
+
+\subsection{A primitive dimension ratio}
+Assume $E<D$. We claim $\alpha=E/D$ generates $K$.
+It cannot be rational by integrality. If it generates a quadratic
+field $H$, let $j\ne0$ fix $H$. By Lemma~\ref{lem:fields} the
+subcategory $\cA$ where $e_X=d_X$ is proper and its dimension
+character field $F$ contains $D/j(D)\ne1$, the dimension of
+$U_j$. This quotient is inverted by $j$. Since $[F:\Q]\le3$
+and $F\subset K$, $F$ is a second quadratic field. Writing
+$\delta=1+D/j(D)$ gives
+\[
+         D=\delta w,\quad E=\delta v,\qquad
+         w,v\in H,\qquad \Tr_F(1/\delta)=1.
+\]
+
+Each simple of $\cA$ acts by identical matrices in the two orders.
+Indeed the ordinary matrix dominates the signed one entrywise,
+and their difference pairs to zero between the positive Perron
+left and signed dimension right eigenvectors. Hence the regular
+idempotent of $\cA$ has the same rank in both, one per action
+component by Perron--Frobenius. It selects the two dimension
+embeddings fixing $F$ in each quartic factor. If these exhaust
+its rank, its unit coefficients give
+$\Tr_{K/F} x=\Tr_{K/F} q$ and $s=t$.
+
+Otherwise there are three components of rank two, as each
+affords both embeddings of $F$. Thus $\cA$ has the Fibonacci
+ring \cite{ostrik2}. Now $D/j(D)=1+n\phi$ with
+$n\in\Z_{>0}$ by restriction of $U_j$, and norm one gives
+$n=1$. So $\delta=2+\phi=\FPdim\cA$. The signed complement
+contains $F$ and thus equals it. Its character selected by
+the idempotent has reciprocal codegree
+$1/\delta-\Tr_{K/F}q=(1-t)/\delta$. Its value $\beta$ on $V$
+is a totally positive integer of $F$, so
+$\Tr_F(\beta/\delta)\ge1$ by the unit coefficient in
+$\Z[\phi]=\cO_F$. Taking the unit coefficient of $V$ now gives
+$1-s=(1-t)\Tr_F(\beta/\delta)\ge1-t$.
+
+In either case $s\le t$. On $H$ we have $v\ge v'$ by maximality
+of $E$ and $\alpha\le\alpha'$ by \eqref{eq:min}. Consequently
+\[
+  \Tr_H\alpha\le
+   2\Tr_H(\alpha/v)/\Tr_H(1/v)=2s/t\le2 ,
+\]
+contrary to its positive integral norm. Thus $\alpha$ is primitive
+and $\alpha_0<\alpha_i$ for all $i\ne0$.
+
+\subsection{Bounds on the other three embeddings}
+For a pair of places use the quadratic character whose kernel
+contains their difference, or either faithful character when
+their difference generates a cyclic quartic group. Write
+$d_0$ for its conductor, $m=1$ in the quadratic case and
+$m=\sqrt2$ otherwise. For any real four-vector $z$, the absolute
+difference of the sums on the pair and its complement is
+at most $m|\wh z|$. For adjacent pairs on the cycle use the
+sum or difference of real and imaginary parts. Quadratic
+conductors start at five, even ones at eight. A faithful
+conductor is at least fifteen, and if even at least sixteen,
+since the character is even of order four.
+
+In a positive model it follows at once that
+\[
+       x_i\ge(1/2-1/\sqrt5)/4>1/76\quad(i\ne0).
+\]
+Suppose $E<D$ and let $v$ be the sum of $q$ on the pair.
+At odd conductor $t\le2v+m/\sqrt{d_0}$ gives $v>0.026$.
+At even conductor the sum of $y$ on the pair is at most
+$v+\sqrt{5v}$ by Cauchy--Schwarz, since orthogonality on
+$z-\one$ for the indicator class gives
+$\sum_i(y_i-q_i)^2/q_i\le5$. Lemmas~\ref{lem:constant}
+and~\ref{lem:rotation} at $(l,m)=(2,1)$ give
+\[
+  1\le t+Q\le m|\wh q+\wh y|+4v+2\sqrt{5v}
+     \le1/\sqrt2+4v+2\sqrt{5v}.
+\]
+Thus $v>1/300$, giving $q_i>1/600$ for $i\ne0$.
+
+Also $x_i>1/1000$ for $i\ne0$. Otherwise
+$m|\wh x|\ge s-0.004\ge0.496$ for the pair $\{0,i\}$.
+By Lemma~\ref{lem:projection} this requires conductor eight
+or faithful conductor sixteen, and $s\le0.504$. At either,
+\[
+ m^2|\wh q|^2\le1/2-2(0.496)^2<(0.09)^2 .
+\]
+Both pairs therefore have $q$-mass above $0.2$. With $j,l$ the
+other places, $N_K(\alpha)\ge1$ and $\alpha_0<\alpha_i$ give
+\[
+ x_i\ge q_i\sqrt{q_jq_l/(x_jx_l)}
+    >0.1\sqrt{(0.2-1/600)/600}\,/\,0.252>0.001 .
+\]
+
+\begin{lemma}\label{four:bound}
+For $E<D$ at all dimensions and for $E=D$ through $D=10^{35}$,
+\[
+                  D\le N_K(D)<10^{41}.
+\]
+In both branches, at all dimensions, $b<500$.
+\end{lemma}
+\begin{proof}
+All conjugates exceed one by the reciprocal sum. In the positive
+case $N_K(D)<76^3D$. Otherwise choose a nonidentity involution $j$
+fixing the two signed complementary values of $V$. Such a $j$
+exists by \eqref{eq:uv}, since these values lie in $K$ and
+form a Galois-stable pair. Then $V-U_j^{-1}V_j$ is supported
+on the quartic factor with value $w=\alpha-j(\alpha)\ne0$.
+Multiply by $V^i$ to get $\Tr_K(w\alpha^i/E)\in\Z$.
+If $P$ is the minimal polynomial of $\alpha$, then
+\[
+          \sum_g g(w/E)\frac{P(X)}{X-g(\alpha)}
+\]
+has integral coefficients by synthetic division. Its value at
+$\alpha$ shows $wP'(\alpha)/E$ integral. In decreasing order
+the four values of $\alpha$ are below $600,600,8,1$, using
+$\max q_i\ge1/8$. The norm of $wP'(\alpha)$ is the product of
+the six squared differences and two more on disjoint pairs.
+Thus $N_K(D)\le N_K(E)<600^{14}8^2<10^{41}$.
+
+For the conductor bound suppose $b\ge500$. Lemma~\ref{lem:index}
+gives $\Delta\mid N_K(D)$ and $N_K(E)\ge N_K(D)\ge3\Delta$,
+so $x_0,q_0\le(8/(3\Delta))^{1/3}<0.013$. Let $j$ be the
+involution in the kernel at $a$ and $i,l$ the other nonidentity places.
+By Fourier inversion, using subscripts on transforms for conductors,
+\[
+ \begin{split}
+ x_j-x_0&\le\sqrt{2/b}<0.064,\qquad
+ |\wh x_a|\ge s-4x_0-2\sqrt{2/b}>0.320,\\
+ x_i-x_0,\ x_l-x_0&\le(|\wh x_a|+2/\sqrt b)/2<0.295,\\
+ q_i,\ q_l&\ge t/2-q_0-\sqrt{2/b}>0.173 .
+ \end{split}
+\]
+Thus $a<20$. For $E<D$, take the relative discriminant
+over the field of conductor $a$, using the order generated
+by $\alpha$. Since
+$\alpha_h-\alpha_0\le(x_h-x_0)/q_h$,
+\begin{equation}\label{four:relative}
+  \sqrt{bc/a}\le|(\alpha_0-\alpha_j)(\alpha_i-\alpha_l)|
+   \le \frac{(x_j-x_0)\max(x_i-x_0,x_l-x_0)}
+              {q_j\min(q_i,q_l)}<66 ,
+\end{equation}
+a contradiction. In the positive case
+$x_i,x_l\ge(0.5-\sqrt{2/b})/4>0.109$ and $x_j>1/76$.
+Hence $D\ge3\Delta x_i x_j x_l>550$. But Fourier inversion
+and $|y_0|\le1/D+\sqrt{5/D}$ give
+\begin{equation}\label{four:positive}
+  \tfrac53\le 2s+Q\le
+  12/D+4\sqrt{5/D}+\sum_{\eta\ne1} H_\eta(2,1).
+\end{equation}
+The term at $a$ is below $0.895$ (check $5,8,12$, then
+use $3/\sqrt{13}$) and the others are at most $3/\sqrt b$,
+giving a contradiction.
+\end{proof}

@@ -45,12 +45,12 @@ def labels(A=1000,tt=10000):
             yield (I,H),y.numerator,y.denominator,L,None,max(i,m)
 
 def large():
-    for i,b in base(10**6,10):
-        if f.big(i,b,1000):
-            v=Q(C[i],b)
-            y=Q(2,3)-v
-            if y>Q(1,15):
-                yield ((1,3),(i,b)),y.numerator,y.denominator,lcm(3,b),None,i
+    for i,b in base(20000,5):
+        if b%2 or not f.big(i,b,1000):
+            continue
+        if b < 5*C[i] < 2*b:
+            y=Q(2,3)-Q(C[i],b)
+            yield ((1,3),(i,b)),y.numerator,y.denominator,lcm(3,b),None,i
 
 def sweeps():
     P=set(labels())
@@ -58,7 +58,7 @@ def sweeps():
     assert Q0<=P
     yield P-Q0,100
     yield Q0,10000
-    yield set(large()),15
+    yield set(large()),14
 
 def spectral(L,tt):
     for (I,H),n,e,j,q,l,k in f.two_free(sorted(L),tt,50):

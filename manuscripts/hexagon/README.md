@@ -2,9 +2,27 @@
 
 The [revised series through rank eight](../revised/README.md) lists the PDFs, standalone LaTeX and submission ZIPs with their [deposit metadata](../revised/hexagon/metadata.json).
 
+## GitHub editions and earlier deposits
+
+The revised papers cite the forthcoming Hexagon versions in the third column. In each such reference, “Hexagon” opens the public record and the numbered link opens the cited PDF on GitHub. Historical citations retain the original version and pagination.
+
+| Paper | GitHub edition | Forthcoming version | Earlier deposit |
+|---|---|---|---|
+| Local integrality and Brauer theory | [85 pages](../revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) | 2612.06459v2 | [2612.06459v1](https://hexagonmath.org/2612.06459v1) |
+| New supertransitive subfactors | [19 pages](../revised/rank8-subfactors/Four_subfactors.pdf) | 2612.06441v2 | [2612.06441v1](https://hexagonmath.org/2612.06441v1) |
+| Rank 2 | [2 pages](../revised/rank2.pdf) | 2611.00641v3 | [2611.00641v2](https://hexagonmath.org/2611.00641v2) |
+| Rank 3 | [4 pages](../revised/rank3.pdf) | 2611.00642v3 | [2611.00642v2](https://hexagonmath.org/2611.00642v2) |
+| Rank 4 | [11 pages](../revised/rank4.pdf) | 2611.00645v4 | [2611.00645v3](https://hexagonmath.org/2611.00645v3) |
+| Rank 5 | [27 pages](../revised/rank5.pdf) | 2611.00986v4 | [2611.00986v3](https://hexagonmath.org/2611.00986v3) |
+| Rank 6 | [95 pages](../revised/rank6.pdf) | 2611.01078v4 | [2611.01078v3](https://hexagonmath.org/2611.01078v3) |
+| Rank 7 | [189 pages](../revised/rank7.pdf) | 2612.01766v2 | [2612.01766v1](https://hexagonmath.org/2612.01766v1) |
+| Rank 8 | [2211 pages](../revised/rank8.pdf) | 2612.04377v4 | [2612.04377v3](https://hexagonmath.org/2612.04377v3) |
+
 ## Rank-eight revision
 
-[Hexagon 2612.04377v1](https://hexagonmath.org/2612.04377v1) records the first submission. [Hexagon 2612.04377v2](https://hexagonmath.org/2612.04377v2), published on 20 December 2026, gives 131 realized rings, including all four candidates from that submission. The [GitHub revision](../revised/rank8.pdf) by Sébastien Palcoux and Kai Wang adds Nos. 98 and 128 and gives a proof of completeness for all 133 rings in 2,222 pages. Review is ongoing. The [source ZIP](../revised/hexagon/rank8-source.zip) contains only the manuscript, with the bibliography embedded. Compile `main.tex` with `part-two.tex` in the same folder. The [catalogue](../revised/catalogues/rank8.json), [data and exact checks](../revised/verification/rank8/README.md) are hosted separately on GitHub.
+[Version 1](https://hexagonmath.org/2612.04377v1) listed four candidates. [Version 2](https://hexagonmath.org/2612.04377v2) realized all four and gave 131 rings. [Version 3](https://hexagonmath.org/2612.04377v3) by Sébastien Palcoux and Kai Wang added two rings. The [GitHub edition](../revised/rank8.pdf) includes one further ring, No. 103. The [proof index](../revised/verification/rank8/PROOFS.md) gives all 134 identifications and the numbering in v3.
+
+The [rank-eight source ZIP](../revised/hexagon/rank8-source.zip) contains only the manuscript, with the bibliography embedded. Compile `main.tex` with `part-two.tex` in the same folder. The [catalogue](../revised/catalogues/rank8.json), [data and exact checks](../revised/verification/rank8/README.md) are hosted separately on GitHub.
 
 ## Earlier submission packages
 

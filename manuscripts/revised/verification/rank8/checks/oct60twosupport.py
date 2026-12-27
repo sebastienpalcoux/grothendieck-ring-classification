@@ -94,8 +94,8 @@ def check(transcript):
         "Joint separation 8 12 3",
         "Projection costs 4 2 6 3",
         "Indicator contact 2 4 2",
-        "Split support 219 104 336 286 34 9 33 2 2 1",
-        "Final orbits 312 583 18 38 17 10156 122 45 24 2 0"]
+        "Split support 219 82 156 138 87 18 33 2 2 1",
+        "Final orbits 312 583 18 38 17 24 192 2 0"]
     assert lines[-len(expected):] == expected
 
 

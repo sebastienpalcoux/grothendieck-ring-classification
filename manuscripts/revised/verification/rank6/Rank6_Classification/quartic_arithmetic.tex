@@ -1,0 +1,281 @@
+\subsection{The finite calculation in degree four}
+The calculation in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py}{\code{quartic.py}} uses only integers and rational
+numbers. We describe it in detail to make the bounds reproducible.
+First we enumerate the fields, then the dimensions up to rational
+scaling. We use the induction units to determine the scale and
+compare the two spectra. Only after this comparison will we search
+for the basis of simple classes.
+
+\subsubsection*{Fields}
+For a biquadratic field enumerate the two smallest positive
+quadratic discriminants $a<b<500$. The third is the discriminant
+of $\Q(\sqrt{ab})$. For a cyclic field write the quadratic
+subfield as $\Q(\sqrt k)$ with $k>1$ squarefree of discriminant
+$a$. Every odd prime of $k$ is one modulo four. For squarefree
+$n$ prime to $k$ take $b=c<500$ given by
+\[
+ c=\begin{cases}
+    2an & k\text{ even},\\
+    an & kn\text{ odd and } [(k\equiv1\bmod8)\iff(n\equiv1\bmod4)],\\
+    4an & \text{otherwise}.
+ \end{cases}
+\]
+Indeed an order-four local character at an odd prime
+is tame, has quadratic square and is even exactly at primes one
+modulo eight. Extra odd factors are quadratic. The dyadic character
+has conductor sixteen if its square is nontrivial, and conductor
+one, four or eight otherwise. The product of the odd quartic factors is even exactly when
+their primes multiply to one modulo eight. Even parity of the full character
+gives the formula. For instance, at $(a,c)=(5,40)$ the quartic
+character at five is odd. The factor at two must be the odd
+primitive character of conductor eight, $\bigl(\frac{-8}{\cdot}\bigr)$.
+The product is even.
+
+Here are two quick tests on these fields. For a character of
+conductor $d_0$ put
+\[
+ B_{d_0}=\sqrt{\gcd(d_0,2)/d_0},\qquad
+ C_{d_0}=m\sqrt{\gcd(d_0,4)/d_0}.
+\]
+For $E<D$, let $u\le v\le w$ be the three lower bounds
+on $q_i$ for $i\ne0$ given by
+\[
+ \max\{1/600,\ (1/2-C_{d_0})/4,\
+                (1/2-C_{d_0})/2-(8/(3\Delta))^{1/3}\}.
+\]
+Any two of the actual $q_i$ with $i\ne0$ sum to at least
+$2w_*=\max(2/600,\max_{d_0}(1/2-C_{d_0})/2)$.
+Indeed this bound holds on both complementary pairs for the
+strongest character, and $q_0$ is least. Thus the product of
+any two is at least $u\max(v,2w_*-u)$.
+Require the first two inequalities of \eqref{four:relative},
+using this product and bounding twice the two numerator factors
+by $B_b+B_c$ and $B_a+m_b\max(B_b,B_c)$ respectively,
+where $m_b=\sqrt2$ for cyclic fields and one otherwise.
+
+In the positive case start with $D_0=\lfloor(3\Delta)^{1/4}\rfloor$.
+Five times increase $D_0$ to at least the floor of $3\Delta$
+times the product of the three lower bounds
+\[
+        \max\{(1/2-m/\sqrt{d_0})/4,\
+                         (1/2-m/\sqrt{d_0})/2-1/D_0\}
+\]
+on $x_i$, using $D=N_K(D)\prod_{i\ne0}x_i$. Test
+\eqref{four:positive} and $1/2\le4/D_0+\sum 1/\sqrt{d_0}$,
+using $D_0$ for $D$. In $H_\eta(2,1)$ use numerators two at even
+conductors and quadratic conductors five modulo eight, $\sqrt5$
+at odd faithful conductors with $a\equiv5\bmod8$ since
+$\eta(2)=\pm i$, and three otherwise.
+Round bounds outwards on the $10^{-6}$ grid.
+
+The union of these tests gives 72 biquadratic and 20 cyclic
+triples. For the cyclic ones $a\in\{5,8,13,17\}$, with one
+field per triple since only one local factor has order four.
+Its coordinates use $1,\sqrt a,Y,Z$, with
+\[
+ Y^2=r+(rh/a)\sqrt a,\quad Z^2=r-(rh/a)\sqrt a,\quad
+ YZ=(rl/a)\sqrt a,\qquad
+ \begin{array}{c|rrrr}
+ a&5&8&13&17\\\hline
+ h&1&2&3&4\\
+ l&2&2&2&1\\
+ r/n&10&8&26&17
+ \end{array}
+\]
+and positive radicals. A generator $\sigma$ sends $(Y,Z)$ to
+$(Z,-Y)$. To verify the field at $n=1$, note that $a=8$
+gives the real field of conductor sixteen by the cosine formula.
+At $5,13$ the radicand $Y^2/4$ is integral of norm $a$, so
+the relative discriminant divides $4(Y^2/4)$, forcing $c\mid4a$
+and hence $c=4a$ by parity. At $17$ the radicand $Y^2$ of norm
+$17$ is one modulo four, giving odd conductor. Multiplying both
+radicals by $\sqrt n$ twists the faithful character by the
+corresponding quadratic character.
+
+All integral elements have coordinates in $\tfrac1{16}\Z^4$.
+This follows from the trace determinant, giving index $16r/c$
+for the span. When this is greater than sixteen, $Y/2,Z/2$
+are integral and the enlarged span has index eight. For
+biquadratic fields use $1,\sqrt a,\sqrt b,\sqrt c$ and take the
+three relative traces. In either basis \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{the script} tests integrality
+by the characteristic polynomial. Signs are exact by comparing
+squares of the parts fixed and negated by an involution, after
+determining the sign of the latter by multiplying by a positive
+radical negated by that involution.
+
+\subsubsection*{Positive elements up to scale}
+In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{\code{quartic_fields.py}} let $W$ now be a totally positive
+integral $d$-number, with
+\[
+       1<W_i\le W_0\le P,\qquad W_i\le T\quad (i\ne0).
+\]
+For $D$ take $P=10^{41}$ and $T=1000$, and for $E$ take
+$P=\Tr_K D$, $T=\min(P,600)$. Here a norm, product or trace is computed in the indicated
+field, with repetitions if necessary. We want only the ray, represented
+by the primitive integral point. To obtain that point remove
+the gcd from integral coordinates of any representative after
+clearing denominators. Then test the divisors of sixteen as
+denominators in decreasing order.
+
+For a real quadratic discriminant $d_0$ enumerate positive
+norm-one units $\rho=(u+v\sqrt{d_0})/2$ in the indicated size
+range. For $1/L\le\rho\le H$ the trace bound is $H+1$ if
+$v\ge0$, $L+1$ otherwise. At $5,8,12,13$ take powers of the
+least solutions $(u,v)=(3,1),(6,2),(4,1),(11,3)$ of
+$u^2-d_0v^2=4$ with $v>0$. Otherwise $u/|v|$ differs from
+$\sqrt{d_0}$ by less than $1/(2v^2)$, so use continued fraction
+convergents by Legendre's criterion, allowing also their doubles
+since the gcd divides two. Write
+\[
+ u+2=m z^2,\qquad B=(mz+(v/z)\sqrt{d_0})/2,\qquad B^2=m\rho .
+\]
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{The script} checks $m$ squarefree dividing $d_0$ and $z\mid v$
+in every use. Thus $B$ is integral of norm $m$. Every positive
+integral element with quotient $\rho$ by its conjugate is an
+integer multiple of $B$ by the squarefree norm.
+
+In a biquadratic field label the involutions by the subfields
+they fix. For $\{i,j,l\}=\{1,2,3\}$ enumerate
+\[
+            \rho_i=\frac{W_0W_i}{W_jW_l}\in [1/T,PT] .
+\]
+These are quadratic units by the $d$-number property. The
+corresponding $B_i$ have common norm $m$, with $W_0W_i=hB_i$
+since $N_K(W)=mh^2$. Require $\rho_i/\rho_j\le T^2$.
+Set $A=B_1B_2B_3/m$ and $B=A+B_1+B_2+B_3$. Then
+$W_0^2=hA$ and $W_0\Tr_K W=hB$. Test $B^2=A\Tr_K B$
+and take the ray of $B$.
+
+\subsubsection*{The relative units in a cyclic field}
+Write the embeddings in order $1,\sigma^2,\sigma,\sigma^3$.
+The totally positive units $R$ with $\sigma^2R=1/R$ give a
+discrete subgroup of the plane via $(\log R,\log\sigma R)$,
+since bounded conjugates allow only finitely many algebraic
+integers. It is invariant by a quarter turn. Each nonidentity
+$R$ generates the field. By the relative discriminant argument
+of \eqref{four:relative},
+\[
+              |(R-1/R)(\sigma R-1/\sigma R)|\ge c/\sqrt a ,
+\]
+so any nonzero vector has length above $\log(c/\sqrt a)/\sqrt2$.
+A shortest vector and its quarter turn generate, by nearest-integer
+rounding in those orthogonal coordinates.
+
+For each field \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{the file} supplies $4U$ for a proposed generator
+of this square lattice. It checks integrality, positivity,
+$U\sigma^2 U=1$, $U>1$ and
+\[
+       U+1/U=(x+y\sqrt a)/2,\qquad y>0,\qquad x^2 a^3<c^6 .
+\]
+Thus $|\log\sigma U|\le\log U<3\log(c/\sqrt a)$, so the
+sublattice generated by $U,\sigma U$ has index below 36 by
+the squared length comparison. If an odd prime $p$ divides that
+index, some $U^i(\sigma U)^j$ for a projective point $(i:j)$
+over $\mathbb F_p$ is a $p$th power. Test each line at auxiliary
+primes $\ell\le1009$ prime to $2\Delta$ with $p\mid \ell^4-1$.
+A $p$th power raised to $(\ell^4-1)/p$ must reduce to one, since all
+residue degrees divide four. These tests exclude all lines.
+At two the kernel is stable by interchange, so would contain
+$(1,1)$. If $U\sigma U=V^2$ in the relative group, then
+$B=2+U\sigma U+(U\sigma U)^{-1}=(V+1/V)^2$ in the quadratic
+field. Both $N(B)$ and $\Tr B+2\sqrt{N(B)}$ must be integer
+squares. This fails in every field.
+
+Now enumerate
+\[
+ R=W_0/W_1=U^i(\sigma U)^j,\qquad
+ R_*=\max(\sigma R,1/\sigma R),\qquad
+ \rho=W_0 W_1/(W_2 W_3).
+\]
+Since $1\le R\le P$ and $R_*\le T$, inversion in the
+orthogonal logarithm basis gives
+$\max(|i|,|j|)\le\log(PT)/\log U$. Use the integer lower
+bound $\lfloor U+1/U\rfloor-1$ on $U$.
+Take $\rho\in[1/T,PT]$ as in the biquadratic case and require
+$T^{-2}\le \rho R_*/R\le T^2$. The associated quadratic $B$
+gives $A=B(2+R+1/R)$ proportional over $\Q$ to $(W_0+W_1)^2$.
+Thus $N(A)$ in the quadratic field is square. Take the ray of
+\[
+                  B(1+R)\big(A'+\sqrt{N(A)}\big),
+\]
+proportional to $W_0$ by multiplying out.
+
+Size tests may enlarge the lists. Bound $\rho\ge1$ by half
+its trace and the full trace, and invert for $\rho<1$.
+For $R,R_*$ use $\lfloor R+1/R\rfloor\pm1$ and its analogue.
+To discard oversized power products before multiplication use
+$\lfloor\log_2(A+1/A)\rfloor$ for the absolute binary logarithm
+of a positive factor $A$. The error is at most one per factor
+and the floors use integer bit lengths.
+
+\subsubsection*{The scale}
+For a primitive ray $W$ put $n=N_K(W)$, $s_0=\Tr_K(1/W)$.
+In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_spectra.py}{\code{quartic_spectra.py}} set $D=hW$, so
+\[
+ s_0<h\le 2s_0,\quad 3\Delta\le nh^4\le10^{41},\quad
+ \Delta\mid nh^4 .
+\]
+Require $W_0$ strictly largest and the projection bound of
+Lemma~\ref{lem:projection} on the dimension orbit.
+For a nonidentity involution $j$ fixing both complementary
+codegrees, $U_{gj}-U_g$ is supported on that orbit. Thus $h$
+divides every number
+\[
+ \Tr_K\left((gj(1/W)-g(1/W))
+                  \prod_{i\ne0}(W/i(W))^{e_i}\right),
+               \qquad 0\le e_i\le3 .
+\]
+Use both cosets of $j$, rejecting any nonintegral trace. Their
+gcd is nonzero by the positive squared length of $U_j-1$.
+Test divisors in the stated interval directly or by complementary
+divisors. A rational complement requires this for every $j$.
+
+With rational complementary codegrees enumerate $4\le f\le g$
+by $1/f+1/g=1-s$, starting with $f\le2/(1-s)$.
+For an irrational pair use the quadratic field fixed by $j$,
+enumerating $F/F'>1$ through $\Tr_K D$ since $1<F',F\le D$.
+The multiple of its quadratic $B$ is determined by the sum
+of reciprocals. Test Lemma~\ref{four:mass}, $F+F'\le2\Tr_K D$,
+the full ordinary projection bound, and
+$N_K(D)FF'/(\Delta\disc\Q(F))$ an integer square by the order
+discriminant. In both cases require $\tau(U_iU_l)\in\Z_{\ge1}$
+for $i,l\ne0$ using \eqref{eq:uv}. The complementary contribution
+is $1-s$, multiplied by $B-1$ in the notation of
+Lemma~\ref{four:mass} when both indices move the codegrees.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+&Fields&Rays&Scaled $D$&Rational pairs&Mixed pairs\\
+\midrule
+Biquadratic&72&30716&164&31&15\\
+Cyclic&20&17975&30&18&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{four:descent}]
+For all 69 spectra suppose $E<D$. Use the rays above, including
+those with repeated conjugates, now $E=hW$, with
+\[
+     s_0<h\le 2s_0,\qquad E_0=\max E_i<D,\qquad
+     \Tr_K E\le 4\Tr_K D,\qquad N_K(D)\mid N_K(E).
+\]
+Require $\alpha=E/D$ integral with strict minimum at zero.
+There are 470 pairs of proposed dimensions counted with spectra.
+The bounds $d_0|\wh q|^2\le\gcd(d_0,4)$ and
+$d_0(2P_R+|\wh q|^2)\le4$ from Lemma~\ref{lem:projection}
+at each conductor $d_0$ leave eight. Requiring also $i(E)<600$
+at each $i\ne0$, as proved above, leaves two, both at
+$(a,b,c)=(8,12,24)$ with ordinary pair $(4,4)$.
+In the basis $1,\sqrt8,\sqrt{12},\sqrt{24}$ the reciprocals are
+\[
+ 480x=(60,-15,2,-5),\qquad
+ 480q=(60,-12,-16,6)\quad\text{or}\quad (60,-21,-10,7).
+\]
+At conductor $24$ the transform retains four times the last
+term, so $\sqrt{24}\,\wh x=-1$ and $\sqrt{24}\,\wh q$ is
+$6/5$ or $7/5$. Since the rational pair contributes zero,
+$24P_R=1$, contradicting the joint bound
+$\sqrt{24}\,|\wh q|+24P_R\le2$ in the same lemma.
+\end{proof}

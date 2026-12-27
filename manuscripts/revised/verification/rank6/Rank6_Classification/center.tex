@@ -1,0 +1,182 @@
+\section{Simultaneous induction}\label{sec:central}
+\subsection{The two dimension orbits}
+For any spherical category $\cD$ write $F:Z(\cD)\to\cD$ for
+the forgetful functor and $I$ for its right adjoint. In the
+modular center \cite{MugerCenter} let $S$ be the matrix of
+double braiding traces with one label dualized, normalized by
+$\dim\cD$, and $\Theta$ the diagonal twist. Indices of these
+matrices are simple objects of the center, also called labels.
+We identify a label with its coordinate vector and an object
+with its vector of multiplicities. By
+\cite[Proposition~2.4, Theorems~2.5 and~2.13, Example~2.9]{ostrik3}
+the following hold, using the full codegrees of $\cD$.
+\begin{equation}\label{eq:induct}
+ \begin{gathered}
+ FI(X)=\bigoplus_U UXU^*,\qquad
+ I(\one)=\bigoplus_\lambda n_\lambda A_\lambda,\qquad
+ \theta_{A_\lambda}=1,\\
+ \dim A_\lambda=\frac{\dim\cD}{f_\lambda},
+ \qquad S_{Y,A_\lambda}=\frac{\chi_\lambda(FY)}{f_\lambda}.
+ \end{gathered}
+\end{equation}
+The $A_\lambda$ are distinct. The last equality gives the
+label convention, interchanging dual labels if the other
+convention for $S$ is used. Indeed $FY$ is central and its
+scalar on $\lambda$ is the modular character of $A_\lambda$ at
+$Y$. The unit of the center, or vacuum, corresponds to the
+dimension character of $\cD$. Adjunction gives
+\begin{equation}\label{eq:transform}
+       S I(X)=\sum_\lambda\tr_\lambda(X) A_\lambda .
+\end{equation}
+Applying $S$ to the right gives
+$\tau([FY]X)=[I(X^*):Y]$ at $Y$, as required since $S^2$ is
+duality. Thus $S$ and $\Theta$ fix $I(\one)$.
+
+For $\cD=\cS$ we revert to quotient codegrees $f_\lambda$.
+Thus
+\begin{equation}\label{eq:up}
+ \dim A_\lambda=E/f_\lambda,\qquad
+ S_{Y,A_\lambda}=\chi_\lambda(FY)/(2f_\lambda).
+\end{equation}
+In particular all codegrees in either order divide $E$.
+The sign $\varepsilon$ has a central lift $J$ by the unit
+constraints downstairs, since tensoring on either side negates
+the lift decoration. This lift has order two and dimension and
+twist $-1$ by its trivial self-braiding and the ribbon trace
+\cite[(8.42)]{EGNO}. The $JA_\lambda$ are disjoint from the
+$A_\lambda$ since their dimensions have opposite signs. They
+give $I(\varepsilon)=J I(\one)$. Thus the unit coefficient of
+$FA_\lambda$ in \emph{each} order is $n_\lambda$.
+
+Put $\kappa_Y=S_{J,Y}/S_{\one,Y}$, a sign by the modular
+character formula. Call a label ordinary or signed when
+$\kappa_Y$ is $+1$ or $-1$ respectively. Balancing gives
+\begin{equation}\label{eq:kappa}
+ \kappa_{A_\lambda}=\chi_\lambda(\varepsilon),\quad
+ \kappa_{JY}=\kappa_Y,\quad
+ S_{JY,W}=\kappa_W S_{Y,W},\quad
+ \theta_{JY}=\kappa_Y\theta_Y .
+\end{equation}
+Translation by $J$ has no fixed labels since $\dim Y\ne0$.
+
+For cyclotomic automorphisms $g$ set
+\[
+  P_g=A_{ge},\quad O_g=A_{gd},\quad
+  U_g=FP_g,\quad V_g=FO_g,\quad V=V_1,\qquad
+  K=\Q(D),\quad k=[K:\Q].
+\]
+Use the classes of these objects in either order. In a positive
+model, working in $Z(\cC)$ itself, we instead write
+$P_g=A_{gd}$, so $P_1=\one$ in both conventions.
+\begin{lemma}\label{lem:columns}
+In the sphericalization the following formulas hold simultaneously
+for all modules of both orders.
+\begin{equation}\label{eq:uv}
+ \chi_\lambda(U_g)=\frac{f_\lambda}{g(f_\lambda)},\qquad
+ \beta_\lambda:=\chi_\lambda(V)=\frac{f_\lambda\,d(FA_\lambda)}D,
+ \qquad \chi_\lambda(U_g^{-1}V_g)=g(\beta_\lambda).
+\end{equation}
+In particular $U_g$ is a unit. Every $f_\lambda$ lies in the
+totally real abelian field $K$, and is a $d$-number, meaning
+all its conjugates are associates. All $\beta_\lambda$ are
+totally positive algebraic integers. In particular so is
+$\alpha=e(V)=E/D$. We have
+\begin{equation}\label{eq:min}
+ f_\lambda/g(f_\lambda)\le D/g(D),\qquad
+ \alpha\le g(\alpha) .
+\end{equation}
+In a positive model the first formula of \eqref{eq:uv} holds
+with $U_g=FP_g$ in $R$.
+\end{lemma}
+\begin{proof}
+By symmetry $S_{P_g,A_\lambda}=1/(2g(f_\lambda))$ and
+$S_{O_g,A_\lambda}=g(d(FA_\lambda)/D)/2$.
+Comparing with \eqref{eq:up} gives the formulas. The determinant
+of multiplication by $U_g$ is one, since $g$ permutes the
+codegrees with their multiplicities $n_\lambda^2$. This proves
+invertibility and the $d$-number assertion, also obtained from
+\cite{ostrikcode}. When $g$ fixes $D$, $U_g$ has Perron
+dimension one and contains the unit, so is the unit. Thus $g$
+fixes every $f_\lambda$. This proves the field claim. Positivity
+of $\beta_\lambda$ follows on all conjugate modules, and integrality
+from the order. Perron domination on $U_g$ proves \eqref{eq:min},
+using the signed row $e$ for the second inequality. The proof
+in a positive model is the same with \eqref{eq:induct}.
+\end{proof}
+
+All conjugates of a $d$-number $a$ have the same valuation at
+a fixed finite place. In particular $N_K(a)\mid(\Tr_K a)^k$
+for $a\in K$, by integrality of $\Tr_K(a)/a$. Here $N_K,\Tr_K$
+mean norm and trace to $\Q$. We use the notation
+\[
+ x=1/D,\quad q=1/E,\quad s=\Tr_K x,\quad t=\Tr_K q,\qquad
+ \Gamma=\Gal(K/\Q).
+\]
+For a Galois orbit indexed by $\Gamma$ a subscript $i$ often
+denotes evaluation at $i$. When seeking a positive conjugate we
+first transport to maximize $E$ and then choose lifts of positive
+dimension. Then $x,q,\alpha$ all take their minimum at the
+identity, by Perron domination and \eqref{eq:min}.
+
+\begin{lemma}[Fields and sections]\label{lem:fields}
+Both dimension characters generate fields containing $K$.
+With trivial universal grading they both generate $K$.
+In that case $D$ occurs only once among ordinary scalar codegrees
+and occurs on a signed scalar row exactly when there is a
+spherical section.
+If $g$ fixes $\alpha<1$, the constituents of $U_g$ project into
+a proper fusion subcategory. A proper subcategory of rank $b$ has
+Perron character field of degree at most $\min(b,r-b)$.
+\end{lemma}
+\begin{proof}
+The inclusions follow from $D=f_d=E/e(V)$.
+Apply \cite[Proposition~5.20]{LI}. Under the grading
+hypothesis both relative Galois groups are trivial, and
+a signed row of codegree $D$ selects the section by
+taking the lift with positive value on each pair.
+The support and both degree bounds hold without the
+grading hypothesis.
+
+\end{proof}
+
+\begin{lemma}[Descent]\label{lem:mixed}
+Suppose all signed codegrees outside the $e$-orbit are rational.
+If $k\le3$ or $D$ is a unit at a dyadic place, there is a
+positive conjugate. For $k=2$ the inequality $s\le t$ alone
+suffices, without any hypothesis on the other codegrees.
+\end{lemma}
+\begin{proof}
+This is \cite[Proposition~5.19]{LI} for the two quotient orders.
+It does not require the dimension characters to generate the
+same field.
+\end{proof}
+
+\begin{lemma}\label{lem:twodim}
+If the simple Perron dimensions take at most two values, there
+is a positive conjugate.
+\end{lemma}
+\begin{proof}
+Assume $D$ irrational and let $d>1$ be the second dimension.
+The lines act transitively on the other simples. Indeed, if
+$X,Y$ belonged to different orbits, $XY^*$ would contain no
+line, forcing $d^2$ to be an integral multiple of $d$.
+Let $a$ be a stabilizer order and $b$ the number of nonlines.
+The positive lifts of the lines permute the other positive lifts,
+so the latter have a common dimension $z$. Taking $XX^*$ in
+the two orders gives
+\[
+ d^2=a+md,\qquad z^2=a+jz,\qquad |j|\le m,\qquad
+ D=b(a+d^2),\qquad E=b(a+z^2).
+\]
+Here all $a$ lines have the positive sign by reciprocity.
+Lemma~\ref{lem:fields} gives $K\subseteq\Q(z)$, so both fields
+are quadratic and equal to $\Q(d)$. The two equations give
+$\Tr_K(1/D)=\Tr_K(1/E)=1/(ab)$, so
+Lemma~\ref{lem:mixed} applies.
+\end{proof}
+
+In using the two-dimension argument of
+\cite[Lemma~3.1]{nearSch} we keep the Galois qualification
+explicit. For example the Yang--Lee conjugate of a Fibonacci
+category has the same Perron dimensions and smaller intrinsic
+dimension \cite{ostrik2}.

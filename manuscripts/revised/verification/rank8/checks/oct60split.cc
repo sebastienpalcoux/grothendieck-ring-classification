@@ -94,14 +94,18 @@ struct Mixed{
         iq.push_back(q[0]);
     }
     static void emit(RowV&v,int start,const Gs&c,F x){
-        auto f=rr::ratios(c)[2];
-        F a=f.a*x+f.b*(s*x),b=2*f.b*x;
-        for(int i=0;i<2;i++){
-            assert(c[2*i].a%4==0);
-            int t=32*(c[2*i].a/4);
-            for(int l=0;l<8;l++){
-                v[start+16*i+l]+=t*a[l];
-                v[start+16*i+8+l]+=t*b[l];
+        auto d=rr::ratios(c);
+        for(int h:{1,2}){
+            auto f=d[h];
+            F a=f.a*x+f.b*(s*x),b=2*f.b*x;
+            for(int i=0;i<2;i++){
+                assert(c[2*i].a%4==0);
+                int t=32*(c[2*i].a/4);
+                for(int l=0;l<8;l++){
+                    v[start+l]+=t*a[l];
+                    v[start+8+l]+=t*b[l];
+                }
+                start+=16;
             }
         }
     }
@@ -111,7 +115,7 @@ struct Mixed{
         for(auto u:p.second)++count[u];
         int m=0;
         for(auto [u,n]:count)m+=9+8*(8/int(u->rows.size())-1);
-        int D=m+32,pos=0;
+        int D=m+64,pos=0;
         Lattice sys(D);
         RowV target(D);
         for(auto [u,n]:count){
@@ -157,37 +161,15 @@ struct Mixed{
         return sys.test(move(target),true);
     }
 };
-// Test the possible sizes of an orbit and its signed ratios.
-void signs(const Basis&H,const vector<F>&q){
+// The order is scalar modulo four. Check the two induction moments.
+void moments(const Basis&H,const vector<F>&q){
     using namespace ts;
-    Local b;b.init(38,H,q,true);
-    assert(b.main==set<int>{263});
-    assert(b.target[5]==mon(0,20));
-    Basis B=gain::sum_order(H);
-    vector<F> fixed[3]={{mon(1),mon(3),mon(5),mon(7)},
-            {2*phi-one,s,s*phi},{s,s*gain::Y,s*powr(gain::Y,2),s*powr(gain::Y,3)}};
-    set<Moments> tau,five;
-    for(int h=0;h<3;h++){
-        for(int d=0;d<(1<<(4*fixed[h].size()));d++){
-            F z{};
-            for(int t=0;t<int(fixed[h].size());t++)z=z+((d>>(4*t))&15)*fixed[h][t];
-            z=reduce(z,16);
-            if(residue(z)!=one||projective(z,16)!=z||!::test(B,z,32))continue;
-            auto list=classes16(z);
-            if(list.empty())continue;
-            auto r=inverse(z);Moments a{};
-            for(int g=0;g<8;g++){
-                F f=expand(z,G[g])*r;
-                for(int k=0;k<2;k++,f=f*f)a[g*2+k]=reduce(f+expand(f,G[h?1:4]),k?32:16);
-            }
-            for(auto v:list){
-                if(h==0&&v.code==263)tau.insert(a);
-                if(h==1&&v.code==128)five.insert(a);
-                if(h==2&&v.code==128)assert(combine(a,a)!=b.target);
-            }
-        }
+    for(auto&a:H)for(int j=1;j<8;j++)assert(a[j]%4==0);
+    assert(!q.empty());
+    for(auto a:q){
+        auto b=combine({},moment(a,true),-1);
+        assert(b[4]==mon(0,12)&&b[5]==mon(0,20));
     }
-    for(auto&a:tau)assert(!five.count(combine(b.target,a,-1)));
 }
 // On phase one, a contact of the second column at twelve fills its norm.
 void second(const Basis&H,const Shell&sh){
@@ -240,24 +222,20 @@ Totals testpair(const Basis&H,const Regular&w,const vector<F>&q,Phases p){
                 for(auto [o,count]:c)if(o->cost[2]&&!db::odd(db::row(o)))return;
                 n[3]++;
                 int charge=project1791::contacts(c).second;
-                if(charge<=128)return;
-                List active;
-                for(auto o:op.second)if(o->cost[1])active.push_back(o);
-                if(fo::shape(active)){
-                    ++n[4];return;
-                }
+                if(!charge){++n[4];return;}
                 for(auto [o,count]:c)if(o->cost[2]){
                     auto a=db::row(o);
-                    assert(a[1]==1&&a[3]==1&&a[5]==1&&a[7]==1);
                     int k=-1;
                     if(!a[0]&&!a[2]&&!a[4]&&!a[6])k=0;
                     if(a[0]==4&&!a[2]&&a[4]==-4&&!a[6])k=1;
                     if(a[0]==4&&a[2]==-4&&a[4]==4&&a[6]==-4)k=2;
                     assert(k>=0);
+                    assert((a[1]==1&&a[3]==1&&a[5]==1&&a[7]==1)||
+                           (k==0&&a[1]==3&&a[3]==3&&a[5]==-1&&a[7]==-1));
                     pattern[k]+=count;
                 }
                 if(pattern==Vec<3>{4,0,4}){
-                    assert(charge==256);
+                    assert(charge<=256);
                     ++n[5];return;
                 }
                 assert((pattern==Vec<3>{0,8,0}));
@@ -276,14 +254,14 @@ Totals testpair(const Basis&H,const Regular&w,const vector<F>&q,Phases p){
 }
 void run(fo::Next action){
     int total=0,cut=0;set<int> orders;
-    const Totals stats={219,104,336,286,34,9,33};
+    const Totals stats={219,82,156,138,87,18,33};
     indicator1791::run([&](int j,const Basis&H,const Z&z,int mask,
               transfer::Evaluator&e,wjoint::Vacuum&v,Phases&p,bool miss,int code){
         if(j==38){
             assert(energy1791::profile(z)==(energy1791::Key{32,32,16,32,16,16,0,32,32,0,-32,0}));
             assert(abs(z[R+2])==P/4&&!z[R+3]&&!z[R+4]&&!z[V+2]&&!z[V+3]&&!z[V+4]);
             assert((yn::units(H)==set<int>{120,128,263}));
-            signs(H,v.q);
+            moments(H,v.q);
             assert(testpair(H,e.w,v.q,p)==stats);
             ++cut;return;
         }

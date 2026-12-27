@@ -190,26 +190,26 @@ def tables(Z,L,W,M):
 
 def last(Z,L,W,M):
     K = Cubic(7)
-    s = K.sigma
+    s = K.sigma  # inverse Frobenius at two
+    assert s(s(K.r))==sub(K.U,scale(2,K.one))
     assert any(x%2 for x in sub(Z,s(Z)))
-    D = coordinates(K,Z,L)
-    matched = []
-    for U in (W,s(W),s(s(W))):
-        B = scale(L//M,U)
-        if any(x%2 for x in sub(Z,scale(-1,B))):
-            continue
-        matched.append(U)
-        for x in ellipsoid(mat(K,B),8*L):
-            z = K.mul(x,B)
-            for rho in (s,lambda a:s(s(a))):
-                y = sub(rho(sub(Z,scale(-1,B))),z)
-                t = K.mul(y,D)
-                if any(v%L for v in t):
-                    continue
-                e = tuple(v//L for v in t)
-                assert K.tr(K.mul(e,y))+K.tr(K.mul(x,z))!=8*L-2*L//7
-    assert len(matched)==1
-    print("Double cubic, last dyadic match",matched[0],"no indicator vector")
+    assert L==169*M and M==14
+    matched = [U for U in (W,s(W),s(s(W)))
+               if all((a+169*b)%2==0 for a,b in zip(Z,U))]
+    assert matched==[(3,-1,-1)]
+    W = matched[0]
+    assert all(x%2==0 for x in coordinates(K,W,M))
+    v = (616,-152,-274)
+    vh = K.mul(v,W)  # scaled by M
+    pair = tuple(K.tr(K.mul(vh,b)) for b in (K.one,K.r,K.U))
+    assert pair==scale(M,(146,-65,29))
+    vp = K.tr(K.mul(K.mul(v,v),Z))  # L Tr(v^2 p)
+    assert vp==6*M
+    t = s(sub(Z,scale(-169,W)))
+    for image,n in ((t,105*169-11),(s(t),199*169-7)):
+        a = K.tr(K.mul(v,image))
+        assert a==n*M and min(a%(2*L),(-a)%(2*L))**2>8*vp*L
+    print("Double cubic, last dyadic match",W,"no indicator vector")
 
 
 def run():

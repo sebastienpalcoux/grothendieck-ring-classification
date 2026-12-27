@@ -616,7 +616,7 @@
     const guide = el("p", "case-small-note");
     const entry = globalThis.RingCatalogue?.rankEightRows?.get(id);
     if (entry) guide.append(link(`Table 1 · No. ${entry.number} ↗`, entry.table_url), " · ");
-    guide.append(link("All 133 rank-eight models →", "./index.html?rank=8#rings"), " · ",
+    guide.append(link("All 134 rank-eight models →", "./index.html?rank=8#rings"), " · ",
       link("Rank-eight proof and review status →", "./review.html#rank-eight-m3"));
     return guide;
   }

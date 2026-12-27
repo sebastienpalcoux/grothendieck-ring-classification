@@ -1,0 +1,478 @@
+\section{A single orbit of length six}\label{sec:sextic}
+\begin{theorem}\label{thm:sextic}
+In degree six every category has a positive conjugate.
+The rings are $\cP_{11}$ and $\Fib\boxtimes\cP_5$, respectively
+$(1,34)$ and $(1,38)$. Each is preserved by categorical
+Morita equivalence.
+\end{theorem}
+
+Here the two dimension characters identify the rational algebras
+with $K$. All simples are self-dual, and
+$\Gamma$ is cyclic of order six. Use $x,q,y$ as in
+Section~\ref{sec:rotation} for the sphericalization, with $E$
+maximized. We have
+\[
+   \Tr_K x=\Tr_K q=\Tr_K y=1,\quad x\le q,\quad
+   |y|\le q+\sqrt{5q},\qquad
+   N_K(D)=\Delta h^2,\quad N_K(E)=\Delta H^2 .
+\]
+The first two traces follow from the orders and the third from
+\eqref{eq:insert}, or Lemma~\ref{lem:constant}. The size estimate
+uses Cauchy--Schwarz on the five nonunit indicator entries.
+Here $\Delta=\disc K$, $h,H$ are the indices of $R,T$ in
+$\cO_K$, and $h\mid H$ since $D\mid E$. The strategy is to
+bound $H$ unless $q<10^{-6}$, where comparing the two orders
+directly gives a contradiction.
+
+\subsection{Three simultaneous estimates}
+Let $a,b,c$ denote the conductors of the quadratic, cubic and
+faithful characters. Then
+\[
+       c=\lcm(a,b),\qquad \Delta=ab^2c^2
+\]
+since characters of coprime orders cannot cancel on a local
+subgroup. The quadratic discriminant $a$ is a product of
+distinct primes $1\bmod4$, possibly times eight. Indeed the
+quadratic subfield $F=\Q(\sqrt m)$ acts by self-adjoint
+operators on $R_\Q$, of dimension three over $F$. The rational
+pairing is the trace of a symmetric $F$-form $B$ defined by
+$\Tr_F(zB(u,v))=\langle zu,v\rangle$. Diagonalize over $F$.
+Modulo rational squares the rational discriminant is
+$m^3N_F(\det B)$, and it equals one. Thus $m$ is a norm.
+Dividing by $N_F(\sqrt m)$ shows $-1$ is a norm, so $m$
+is a sum of two rational squares. No prime $3\bmod4$ divides
+the squarefree part. Similarly the cubic conductor $b$ is
+a product of distinct primes $1\bmod3$, possibly times nine,
+by the unit groups of prime powers.
+
+For a nontrivial character $\eta$ of conductor $d$ write
+$X=\widehat x$, $Q'=\widehat q$, $Y=\widehat y$. Define
+\[
+  \Phi(u,v,w)=\max_{0\le t\le1}\{ut+vt^2+w(1-t^2)\}.
+\]
+For $u\ge0$ it is $u+v$ if $u\ge2(w-v)$, and otherwise
+$w+u^2/(4(w-v))$.
+\begin{lemma}\label{lem:sixjoint}
+For arbitrary complex $A,B,C$ we have
+$\sqrt d\,|AX+BQ'+CY|\le J_\eta(A,B,C)$, where
+\[
+ J_\eta=
+ \begin{cases}
+ \Phi\big(|A|,|B+\eta(2)C|,\max\{|B-\eta(2)C|,|C|\}\big),
+       & d\text{ odd},\\
+ \Phi\big(\sqrt2|A|,0,2\max\{|B|,|C|\}\big),&d\text{ even}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Apply \cite[Corollary~6.21]{LI} with $P_R=|X|^2$, since
+the Perron orbit exhausts the ordinary rows. For odd $d$ let
+$t^2$ be the parameter $h$ there. Thus $t$ is the norm of the
+projection of $(v-Jv)/\sqrt2$ onto the $+1$ eigenspace of the
+local $S$ on $E_1$ at two. Then $\sqrt d\,|X|\le t$ and
+\[
+ \sqrt d\,|BQ'+CY|\le t^2|B+\eta(2)C|
+             +(1-t^2)\max\{|B-\eta(2)C|,|C|\}.
+\]
+At even $d$ put $t=\sqrt{d/2}\,|X|$. Then $0\le t\le1$ and
+$\sqrt d\,(|Q'|+|Y|)\le 2-d|X|^2=2(1-t^2)$.
+The triangle inequality gives both maxima.
+\end{proof}
+
+
+\subsection{The six pairs of conductors}
+Set $d_0=\gcd(a,2)$. By Lemma~\ref{lem:projection} each
+conjugate of $x$ is at least
+\[
+     m=(1-\sqrt{d_0/a}-2/\sqrt b-2\sqrt{d_0/c})/6 .
+\]
+If $m>0$, then $\Delta m^5(1-5m)\le1$ by moving all excess
+over $m$ to one entry. For $a\ge578$ we have
+$a/d_0,c/d_0\ge289$, giving $m>9/850$, and
+$\Delta\ge49\cdot578^3$ contradicts this inequality. For
+$b\ge121$ use $d_0/a\le1/4$, $c/d_0\ge b$ to obtain $m\ge1/44$
+and $\Delta\ge5\cdot121^4$, again impossible. Within this
+rectangle the same test leaves 41 pairs.
+
+Here are the details of the remaining small calculation,
+implemented in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py}{\code{checks/sextic_bounds.py}}. For any lower
+bound $q\ge w$ estimate the product of the conjugates by their
+partial sums. Put
+\[
+  (A,B,C)=\big(d_0/\sqrt a,1/\sqrt b,d_0/\sqrt c\big),\qquad
+  \begin{aligned}
+  L_1&=A+2B+2C,\\
+  L_2&=\max\{2B+2\sqrt3C,2(A+B+C),4B\},\\
+  L_3&=\max\{3A,A+4C,A+2\sqrt3 B+2C\}.
+  \end{aligned}
+\]
+Set $L_{6-j}=L_j$ and $L_6=0$. By Fourier inversion the
+sum of any $j$ conjugates of $q$ is at least $(j-L_j)/6$.
+Indeed $A,B,C$ bound the three modes by
+Lemma~\ref{lem:projection}. For pairs take the three distances
+in the cycle. Triples are alternating, consecutive, or contain
+an opposite pair. Define
+\[
+      r_0=0,\qquad r_j=\max\{r_{j-1}+w,(j-L_j)/6\}.
+\]
+Then $r_6=1$ is necessary and
+\begin{equation}\label{eq:sixpartial}
+          \Delta H^2\prod_{j=1}^6(r_j-r_{j-1})\le1 .
+\end{equation}
+Indeed the $r_j$ bound the increasing partial sums below.
+Sorting their increments can only lower these partial sums.
+Thus the increments majorize the conjugates, proving the
+product inequality by concavity of the logarithm.
+
+If $N_K(D)$ is odd, we already have a positive conjugate by
+Lemma~\ref{lem:prime}, with $q=x$, $H=h$ and $a$ odd.
+Use $w\ge\max(0,m)$. For $b\le19$ two is inert in the
+cubic field. By Lemma~\ref{lem:coprime} with inverse Frobenius
+$\rho$, pair inversion gives
+\[
+   2q+\sqrt{5q}\ \ge\ q+\rho(q)\ \ge\
+ \begin{cases}
+ (1-1/\sqrt b-\sqrt{3/c})/3,&a\equiv5\bmod8,\\
+ (1-1/\sqrt a-1/\sqrt b-1/\sqrt c)/3,&a\equiv1\bmod8 .
+ \end{cases}
+\]
+Use the implied lower bound as well. Equation~\eqref{eq:sixpartial}
+leaves $(5,7),(5,9),(13,13)$ with $h\le15,2,4$, respectively.
+
+For even norm use the following rule. Any lower bound $M$
+on $Ax+Bq+Cy$ for nonnegative coefficients gives
+\begin{equation}\label{eq:sixrule}
+       (A+B+C)q+C\sqrt{5q}\ge M,\qquad
+       M=\frac{A+B+C-\sum_{\eta\ne1}J_\eta(A,B,C)/\sqrt{d_\eta}}6,
+\end{equation}
+where the indicated $M$ comes from Lemma~\ref{lem:sixjoint}
+at the conductors $d_\eta$. For an odd conductor use
+$\Re\eta(2)$ equal to $(-1)^{(a^2-1)/8}$ at $a$, to $-1/2$
+at $b\le19$, and to their product at odd $c$. At $b>19$
+allow both $1,-1/2$ in the cubic position. Take the strongest
+lower bound on $q$ from
+\[
+     (A,B,C)=(0,1,0),(0,1,1),(1,1,1),(2,2,1),
+                       (2,1,1),(1,0,0),(3,2,1).
+\]
+Require $H\ge8$ when $a$ is odd, since equal valuations and
+nonramification make $2^6\mid N_K(D)$. Now \eqref{eq:sixpartial}
+leaves
+\begin{equation}\label{eq:sixtable}
+     (a,b)=(5,7),(5,9),(13,13),(8,7),(8,9),(8,13).
+\end{equation}
+All square roots in the estimates can be rounded upwards with
+denominator $10^{10}$, using
+$w=(2M/(\sqrt{5C^2+4(A+B+C)M}+\sqrt{5C^2}))^2$
+when $M>0$. For $\Phi$ use monotonicity in its three arguments.
+
+\subsection{The residue field at two}
+Assume even norm throughout this subsection. Write $L$
+for the cubic subfield and $\iota$ for the nontrivial element
+over $L$. At two, $L$ is unramified of degree three. For odd
+$a$ the quadratic field is unramified of degree two, so in
+every case in \eqref{eq:sixtable} there is one dyadic place.
+
+\begin{lemma}\label{lem:sixlocal}
+At two both orders have residue field $\F_8$ and contain
+the local integers of $L$. For $a$ odd the dyadic valuations
+of $h,H$ are three. For $a=8$ they are zero.
+\end{lemma}
+\begin{proof}
+Apply the argument to either order, with corresponding
+codegree $D$ or $E$ denoted by $J$. Its reciprocal has trace
+one and the order contains $J/g(J)$ by Lemma~\ref{lem:columns}.
+In particular $J$ need not generate $K$. The local order
+contains the unramified integer ring with its residue field,
+by Hensel lifting. Here and below traces and norms in a local
+calculation use the completions at two.
+
+For $a$ odd write $J=2^e/v$ with $v$ a unit, $e\ge1$. The
+index has valuation $3e$. The norm formula gives
+$N_K(v)\equiv1\bmod4$ and $\Tr_K v=2^e$. The residue image is
+a proper subfield of $\F_{64}$ by the index. It contains
+$\bar v$ by taking Frobenius for $g$. If the image has degree
+one or two then $\bar v=1$ by the trace, and $3e\ge4$ by
+codimension. But then $N_K(v)\equiv1+\Tr_K(v-1)\equiv3\bmod4$.
+Thus the image is $\F_8$. Restrict the integral form
+$\Tr_K(v\,\cdot\,)/2^e$ to $\cO_L$. The unimodular trace
+pairing there gives $\Tr_{K/L}v\equiv0\bmod 2^e$.
+The relative trace is onto with kernel
+$\sqrt a\,\cO_L$, so $v\equiv u\sqrt a\bmod2^e$ with $u$ a
+unit in $\cO_L$. If $e\ge2$ this gives
+$N_K(v)\equiv(-a)^3 N_L(u)^2\equiv3\bmod4$. Hence $e=1$.
+
+For $a=8$ the norm formula gives
+$J=2^e(2\sqrt2)/v$ with $e\ge0$ and index of valuation $3e$,
+since $v_2(\Delta)=9$ and the residue degree is three.
+Write $v=A+B\sqrt2$ in $\cO_L[\sqrt2]$. Then
+\[
+    \Tr_L B=2^e,\qquad N_L(A^2-2B^2)=N_K(v)\equiv3\bmod4 .
+\]
+If the residue image were $\F_2$, then $e>0$ by the index and
+$\bar A=1$ by $J/g(J)$ for a Frobenius lift. But in that case
+$N_K(v)\equiv1-2\Tr_L(B^2)\equiv1\bmod4$.
+Thus the residue field is $\F_8$. Restricting the integral
+trace form to $\cO_L$ now gives $2^e\mid B$. The norm
+congruence forces $e=0$.
+\end{proof}
+
+Consequently both orders reduce modulo two to
+$\F_8[\epsilon]/(\epsilon^2)$. Indeed for $a$ odd the order
+lies in $\cO_L+2\cO_K$ locally, hence equals it by the index
+eight. For $a=8$ it is $\cO_L[\sqrt2]$. In the first case
+take as $\epsilon$ twice a complementary basis element over
+$\cO_L$, and in the second take $\sqrt2$.
+
+
+\subsection{The cubic component at two}
+Let $\zeta=e^{\pi i/3}$. Choose the generator $g$ of $\Gamma$
+inducing direct Frobenius at two on $L$ and put
+$x_i=g^{-i}x$, similarly for $y,q,\alpha$. Mode $j$ has
+$\eta(g)=\xi=\zeta^j$, so that inversion at $i$ uses
+$\xi^i$. The three dyadic blocks in either order are the
+pairs indexed by $i,i+3$, and matching across the two
+orders is a cyclic shift since the reductions commute with
+Frobenius. Lemma~\ref{lem:blocks} and \eqref{eq:blockmoment}
+give on mode two, for some $r\in\{0,1,2\}$,
+\begin{equation}\label{eq:sixcubic}
+             X=\zeta^{2r}Q',\qquad Y=\zeta^2 Q'.
+\end{equation}
+Indeed the pair sums of $x$ and $q$ agree after the matching,
+and those of $y$ are inverse Frobenius applied to those of $q$.
+We may therefore replace $J_\eta(A,B,C)$ on this mode by
+$|A\zeta^{2r}+B+C\zeta^2|$ and use the conjugate phases on
+mode four.
+
+With this replacement take $(1,1,1)$ in \eqref{eq:sixrule}
+for $a=8$, using the weakest of the three shifts. For odd $a$
+we temporarily assume $q\ge10^{-6}$. Then \eqref{eq:sixpartial}
+gives, in the order of \eqref{eq:sixtable},
+\[
+                  H\le784,\ 139,\ 144,\ 51,\ 9,\ 1 .
+\]
+We next justify the temporary assumption.
+
+\subsection{When the intrinsic dimension exceeds a million}
+Suppose $a$ odd, $N_K(D)$ even and $q<\epsilon=10^{-6}$.
+We first show $E=D$. Here $\eta(2)=\xi$ at every frequency.
+To bound $\alpha_i$ above by $R$ for $i\ne0$, apply
+Lemma~\ref{lem:sixjoint} with \eqref{eq:sixcubic} to
+\[
+                  Ax+Bq+Cy+R q_i-x_i .
+\]
+Thus in \eqref{eq:sixrule} add $R-1$ to the numerator and
+use $A-\xi^i,B+R\xi^i,C$ at each frequency. If the resulting
+lower bound exceeds
+\[
+       (\max(A,0)+B+C)\epsilon+C\sqrt{5\epsilon}
+\]
+for $B,C\ge0$, then $\alpha_i<R$. A dash in the next table
+means a contradiction without the $i$-terms. All the tests
+are recorded as rational triples in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py\#L223}{\code{high()}} of
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py}{\code{checks/sextic_bounds.py}}.
+\[
+\begin{array}{cc|ccc}
+ a&b&r=0&r=1&r=2\\\hline
+ 5&7&(1.6,1.6,1.1,1.2,1.1)&(3,.7,.9,11.6,.6)&-\\
+ 5&9&-&-&-\\
+13&13&(1.4,1.6,1.1,1,.8)&-&-
+\end{array}
+\]
+For instance $(A,B,C)=(10.87,22.64,7.55)$ works for
+$i=4$, $R=11.6$ in the middle of the first row.
+
+The integer $\alpha\in T$ and its translate by $\iota$ agree
+modulo two since the residue image is $\F_8$ in the unramified
+sextic field. Therefore $u=(\alpha+\iota\alpha)/2$ is a totally
+positive algebraic integer in $L$. For $r=0$ the trace of $u$
+is less than four since $\alpha_0\le1$. Thus $u=1$ and
+$\alpha=1$ by AM--GM. For $r=1$ use $\alpha_0\le\alpha_5<.6$.
+Then $N_L(u)<.75\cdot7.3\cdot.65<4$. Since two and three
+are inert in the cubic field of conductor seven, this norm is
+one. As $u^2\ge\alpha\iota\alpha$ at every embedding, equality
+holds everywhere and $\alpha=u$. Its trace is less than
+$.6+3+.6<5$. Every nonrational integer $w$ in that field has
+$3\Tr_L(w^2)-(\Tr_L w)^2\ge14$ by the trace form of
+Section~\ref{sec:cubunits}. For a totally positive one of trace
+at most four the pair products sum to at least three, giving
+at most $2\cdot4^2-18=14$ with equality requiring all conjugates
+equal. Hence again $\alpha=1$. The strict bounds
+$\alpha_5<.6$ for $(5,7),r=1$ and $\alpha_5<.8$ for
+$(13,13),r=0$ exclude those entries. Only $(5,7),r=0$ remains.
+
+\paragraph{The third rotation forces a proper subcategory.}
+Use the positive center, retaining the same symbols $x,y$ there.
+The cubic Fourier vector is fixed by the full dyadic factor,
+since it is a combination of the three pair sums in
+Lemma~\ref{lem:blocks}. In Lemmas~\ref{lem:rotation}
+and~\ref{lem:third} use only the trivial dyadic summand
+on that mode. We give the numerical details since this
+restriction makes the subcategory visible.
+
+On mode $j=3,2,1$ of conductor $d_j=5,7,35$ let $(u,v)$ range
+through $(1,1),(-1/2,1),(0,-1)$, using only $(1,1)$ for
+$j=2$. Write $m_j=1,2,2$ respectively. Fourier inversion of
+$2x+y+x_i$ gives
+\[
+    6(2x+y+x_i)\ge
+     4-\sum_{j=1}^3 \frac{m_j}{\sqrt{d_j}}\,
+                \max_{u,v}|(2+\xi^i)u+\xi v|.
+\]
+Here and in the next formula $\xi=\zeta^j$. With
+$x<10^{-6}$ and $|y|\le x+\sqrt{5x}$ substitution gives
+$x_i>.10$ for $1\le i\le5$ and $x_3>.12$.
+Also $\eta(3)=\bar\xi$, since the two Frobenius elements are
+inverse on the cubic field and both interchange the quadratic
+embeddings. Take $6x+6y+W$, with $W$ as in Lemma~\ref{lem:third}
+and $\Tr_K W=1$ by full degree. The three subtracted maxima are
+\[
+  \max_{u,v,w,t}|6uw+6\xi vw+\bar\xi ut|
+       =17/2,\ 5,\ \sqrt{109}
+       \quad (j=3,2,1),
+\]
+where $(w,t)$ runs over $(1,1),(-1/3,1),(0,1)$. Consequently
+\[
+  6(6x+6y+W)\ge13-\frac{17}{2\sqrt5}
+          -\frac{10}{\sqrt7}-2\sqrt{109/35},
+  \qquad W>.30 .
+\]
+Lemma~\ref{lem:third-gap} now gives
+\[
+             d_X(.30-d_X^2/D)<2\sqrt{10}.
+\]
+If $d_X\ge22$ then $d_X^2/D>.01$, so $d_X>100$ and applying
+the same estimate again gives $d_X^2/D>.2367$ and $d_X>484$.
+Thus the simples of dimension below 22 form a fusion subcategory
+since $22^2=484$. It is proper since $D>10^6$, and it contains
+a nonunit since $5\cdot.2367>1$.
+
+Its rational algebra is a subfield $F$ of $K$ of degree its
+rank, thus two or three. By the lower-rank classifications
+the subcategory has ring $\Fib$ or $\cP_5$ respectively.
+In fact the dimension map is injective and the rational algebra
+is a field. Restricting the unit coefficient gives
+$\Tr_{K/F} x=1/D_F$, with $D_F$ the dimension of the subcategory.
+In rank three this says $x+x_3=1/F_7<.11$, impossible.
+In rank two the quadratic coefficient of $x$ is $-1/\sqrt5$.
+Saturation in Lemma~\ref{lem:rotation} gives $Y=-X$ on that
+mode. At the cubic mode $|X+Y|\le1/\sqrt7$ and at the faithful
+one $|X+Y|\le\sqrt{3/35}$. Thus
+$6(x+y)\ge2-2/\sqrt7-2\sqrt{3/35}$, another contradiction.
+This proves the required bound.
+
+
+\subsection{Trace lattices of rank six}
+It remains to enumerate the possible $x$. The invariant
+integral ideal $D\mathfrak D_K^{-1}$ in \eqref{eq:different}
+has norm $h^2$. Outside the prime $p$ below $b$ ($p=3$ for
+$b=9$) every ramification index is one or two. The valuations
+of $h$ there are multiples of three by invariance. Use
+$h\mid H$, the bounds after \eqref{eq:sixpartial} and
+\eqref{eq:sixcubic}, and Lemma~\ref{lem:sixlocal}. The full
+calculation in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic.py}{\code{checks/sextic.py}} is as follows.
+\[
+\begin{array}{cc|l|r|r}
+a&b&h&\text{vectors}&\text{correct norm}\\\hline
+5&7&1,7,8,56,216,392&14547&6\\
+5&9&1,8,24,72&917&0\\
+13&13&1,8,104&192&6\\
+8&7&1,7,27,49&4647&0\\
+8&9&1,3,9&247&0\\
+8&13&1&21&0
+\end{array}
+\]
+We specify the enumeration to make the integrality tests
+reproducible. For $(13,13)$ take the power basis of
+$u=\zeta_{13}+\zeta_{13}^{-1}$. In the other fields take
+$1,u,u^2$ times $1,w$ with $w=\phi,\sqrt2$ for $a=5,8$,
+and $u$ a root of
+\[
+       z^3+z^2-2z-1,\qquad z^3-3z+1,\qquad z^3+z^2-4z+1
+\]
+at $b=7,9,13$ respectively. Discriminants verify the bases.
+Write $h=k^3p^j$ with $p\nmid k$. Then
+$D\mathfrak D_K^{-1}=\gamma\cO_K$ with
+\[
+ \gamma=k\begin{cases}
+ (2-u)^{2j}&(a,b)=(13,13),\\
+ (2-u)^j&b=7,\\
+ (-1-u)^j&b=9,\\
+ 1&(a,b)=(8,13).
+ \end{cases}
+\]
+This follows from norms and total ramification in the cubic
+factor, or in the full field when $a=b$. In the product case
+the indicated cubic uniformizer has invariant extended ideal.
+
+Now $x$ belongs to the trace dual of $\gamma\cO_K$. At two
+for odd $a$, its trace to $L$ is integral by the inclusion of
+the local cubic order, also true at odd index by maximality
+at two. Impose this by pairing with $z+\iota z$ for every
+integral basis element $z$ and requiring integrality at two.
+Impose $\Tr_K x=1$ by the same row operations over $\Z$ after
+clearing denominators. On this affine lattice enumerate
+\[
+        6\Tr_K(x^2)\le1+\gcd(a,2)/a+2/b+2\gcd(a,2)/c
+\]
+by Parseval. \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic.py}{The script} reduces the basis by integral exchanges
+and transvections, then completes squares successively in five
+variables. Finally test $N_K(x)=1/(\Delta h^2)$.
+Each nonempty answer is a single orbit with $h=1$.
+For $(5,7)$ the representative is $(3-\phi)(2-u)/35$ and
+for $(13,13)$ it is $(2-u)/13$. These are the reciprocal
+dimensions of the two models, by the usual sine formula at
+levels $3,5,11$. The norms are odd, so there is a positive
+conjugate by Lemma~\ref{lem:prime}. This also shows that
+in either example the primes dividing $N_K(D)$ are precisely
+the ramified primes.
+
+\begin{proposition}\label{prop:fullmorita}
+For a spherical category of rank $r=[\Q(D):\Q]$, every
+indecomposable module category and every Morita dual has
+rank $r$. The canonical algebras of the duals have the same
+underlying object in the common center. All the dimension
+orders have conductor $D\mathfrak D_K^{-1}$. If one is maximal,
+their based rings coincide.
+\end{proposition}
+\begin{proof}
+The rational ring is $K$. On an indecomposable module it acts
+with multiplicity one by Perron--Frobenius on the sum of the
+simple action matrices. The module therefore has rank $r$.
+The spherical character is an embedding of $K$, so transport
+to a positive conjugate. Both $D$ and $E$ are Morita invariant
+\cite[Theorem~2.15 and Corollary~8.14]{eno}, so the duals are
+pseudo-unitary as well. Identify the braided centers
+\cite[Chapter~8]{EGNO} with their unique positive spherical structure.
+Each canonical algebra is an integral $S$-fixed vector
+containing the vacuum once, by \eqref{eq:transform}. It is
+therefore invariant under the signed Galois permutations.
+The entire vacuum orbit occurs once. Its dimensions $D/g(D)$
+already sum to $D$. Positivity leaves no other constituent.
+The multiplicities in central induction now show every dual
+has rank $r$ and rational ring $K$. Transport back.
+
+The conductor formula is \eqref{eq:different}. All indices
+equal $\sqrt{N_K(D)/\disc K}$. At index one the positive
+vectors of squared length one in $\cO_K$ for the pairing
+$\Tr_K(uv/D)$ are exactly the basis, since an orthonormal
+integral basis has no other unit vectors except their negatives.
+Here positive means positive at the distinguished embedding.
+\end{proof}
+
+The same uniqueness of the basis applies directly to the two
+reciprocal dimensions just found. This proves
+Theorem~\ref{thm:sextic}. In particular only the product admits
+a proper nontrivial subcategory, since every nonunit of
+$\cP_{11}$ generates the label two by its square.
+
+\begin{corollary}\label{cor:spherical}
+Every complex fusion category of rank six admits a spherical
+structure.
+\end{corollary}
+\begin{proof}
+Apply the weak integrality theorem in degree one and the
+preceding arguments one degree at a time for degrees two
+through six. Transporting a section or a spherical structure
+back along a field automorphism preserves sphericality.
+\end{proof}

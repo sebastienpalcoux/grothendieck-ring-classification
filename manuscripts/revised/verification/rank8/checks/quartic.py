@@ -350,30 +350,24 @@ def high():
     return allowed
 
 def small_pair():
-    # q_0+q_1 <= 10^-6. Grid coordinates for q_3,p_2,p_1.
-    # The upper endpoints have one extra unit in each index.
-    n=200
-    counts=[0,0]
-    for x in range(n//20,14*n//100+1):
-        j=n//2-2-x   # q_2 >= j/n
-        t=isqrt(20*((j-1)**2+(x-1)**2))
-        if t>2*n:
-            continue
-        for y in range(n//2+1):
-            h=20*max(0,y-1)**2
-            if h+n*t>2*n*n:
-                break
-            for z in range(n//10,n//2-y+1):
-                w=max(0,abs(2*z+y-n//2)-4)
-                if h+20*w**2+n*t>2*n*n:
-                    continue
-                counts[0]+=1
-                a,b=Q(y+1,j),Q(n//2-y-z,x)
-                if (z+2)+(n//2-x)*b+(x+1)*a<3*n//2:
-                    continue
-                counts[1]+=1
-                assert (2*Q(z+1,n)+b/2)*a<Q(1,2)
-    print('Cyclic small-pair boxes after projection and first trace:',*counts)
+    # Verify the margins in the dyadic-column argument without boxes.
+    r, half = Q(1, 10**6), Q(1, 2)
+    assert (half - 2*r)**2 > Q(4, 17)
+    assert 2*(half - 2*r)**2 > Q(16, 33)
+    # For the cyclic case, p1 <= .1 would contradict the layer bound.
+    minP2 = (half - 2*(r+Q(1,10)))**2/2
+    assert 10*(half-2*r)**2 > (2 - 20*minP2)**2
+    assert Q(1,20)**2 + (half-r-Q(1,20))**2 > Q(1,5) + Q(1,10**5)
+    # From X^2 > 1/2 - X, then subtract the two column relations.
+    X = Q(366,1000)
+    assert X**2 + X < half
+    qh, qk = X-r, half-X
+    assert 6*r < Q(3,1000)**2
+    assert qh-qk-r-Q(6,1000) > Q(224,1000)
+    assert 2*qh-half > Q(23,100)
+    assert (Q(23,100)+Q(218,1000))**2*24 > 4
+    assert (Q(499,1000)+Q(218,1000))**2*20 > 8
+    print('Dyadic column inequalities at the two small positions verified.')
 
 
 def vectors(r,k=5):

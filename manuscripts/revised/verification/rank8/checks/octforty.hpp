@@ -203,27 +203,20 @@ void verifygens(){
         assert(n==(j==8?-4:j==9?25:1)*one);
     }
     assert(prod(rho,F{1,0,0,0,-1,0,1,-1})==2*one);
-    // Reduction using T_1 at eight degree-one primes.
-    int P[][2]={{41,5},{41,9},{41,13},{41,15},{41,26},{79,8},{79,14},{79,60}};
-    set<int> masks={0};
-    for(auto& row:P){
-        int p=row[0],x=row[1];
-        int t[9]={2,x};
-        for(int j=2;j<=8;j++)t[j]=(t[j-1]*x-t[j-2])%p;
-        assert((t[8]-t[4]+1)%p==0);
-        int m=0;
-        for(int i=0;i<8;i++){
-            int v=gen[i][0];
-            for(int k=1;k<8;k++)v+=gen[i][k]*t[indexK[k]];
-            int y=1;
-            for(int j=0;j<p/2;j++)y=y*(p+(v%p))%p;
-            assert(y==1||y==p-1);
-            if(y!=1)m+=1<<i;
-        }
-        auto o=masks;
-        for(int old:o)masks.insert(old^m);
+    // The seven nonscalar units and r5 have independent square
+    // classes modulo four. Minus one is a square modulo four.
+    assert(power(x,12,4)==3*one);
+    set<F> squares;
+    for(int m=0;m<256;m++){
+        F t{};
+        for(int j=0;j<8;j++)t[j]=(m>>j)&1;
+        squares.insert(mul(t,t,4));
     }
-    assert(masks.size()==256);
+    for(int m=1;m<256;m++){
+        F t=(m&1)?r5:one;
+        for(int j=1;j<8;j++)if((m>>j)&1)t=mul(t,gen[j],4);
+        assert(!squares.count(residue(t,4)));
+    }
 }
 F normal(F w,int q){
     for(int x:w)if(x%2)return residue(invodd(x,q)*w,q);

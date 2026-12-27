@@ -53,10 +53,7 @@ def signed(c):
         for e,q,d in gaps(c,T,B,n):
             # L=1 in the signed determinant calculation.
             assert d%B[e]==0
-            x=isqrt(d*(T[e]-2)//B[e])
-            assert x*x*B[e]==d*(T[e]-2)
-            g=gcd(d//B[e],x,C[e]*(T[e]-2))
-            for l in divisors(g):
+            for l in divisors(d//B[e]):
                 for j in range(2,n):
                     if l*B[e]%B[j]:
                         continue
@@ -64,7 +61,9 @@ def signed(c):
                     if M<=1:
                         continue
                     A=C[e]+l*C[j]
-                    bound=gcd(g*(T[e]-T[j]),4*d*d*(M-1)//B[e])
+                    if A>=50*C[e]:
+                        continue
+                    bound=4*d*d*(M-1)//B[e]
                     if bound<A:
                         continue
                     for bp in range(4,201):
@@ -340,23 +339,12 @@ def run():
         count,d=compare(c)
         print('  Two signed pairs',c,count,d)
         assert d==([(4,6,60,2,15,4,0,4,60)] if c==5 else [])
-    # Remaining dimension at a prescribed signed spectrum, without
-    # assuming divisibility of each dimension into D.
-    A=Frame(4,2,15)
-    cases=[]
-    for v in A.planes():
-        h=A.heights(v)
-        if not h:
-            continue
-        z,step,a,w,W=h
-        y=Q(20,9)
-        assert 320==A.s*W*y*y
-        if (y-z)%step==0:
-            assert fib(h,y,A.s)
-            cases.append((z,step,W))
-    print('  At T_n=322, heights (start, step, W):',cases)
-    assert len(cases)==1
-
+    # At the sole output, the dyadic-unit ordinary pair 15P_2,
+    # 15P_2' does not match the signed pair 15P_4, 15P_4'.
+    T,B,C=units(5)
+    masses=[(15*B[i]*C[i],225*B[i]) for i in (2,4)]
+    assert masses==[(45,225),(105,225)]
+    print('  Dyadic unit pairs (trace,norm), ordinary and signed:',masses)
     cnt=Counter()
     res=[]
     for b,m,k in positive():

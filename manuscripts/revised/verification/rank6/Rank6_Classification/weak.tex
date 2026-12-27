@@ -1,0 +1,110 @@
+\subsection{One new simple}\label{sec:corank}
+\begin{proposition}\label{prop:corank}
+If a rank-six category of irrational $D$ has a rank-five
+subcategory, that subcategory is pointed. With $D$ integral and
+$d_X$ irrational in \eqref{eq:oneoutside}, the rank-five ring
+is either pointed or Tambara--Yamagami on $C_2^2$.
+\end{proposition}
+\begin{proof}
+We may work in a positive conjugate. Indeed $d_X$ is quadratic,
+$D=2M+h d_X$ and, if $h>0$, $\Tr_{\Q(D)}(1/D)=1/M$. Both
+quadratic exceptions in Theorem~\ref{thm:exceptions} have trace
+$1/3$, whereas $M\ge5$. Commutativity follows from
+Theorem~\ref{thm:noncomm}, or from \cite[Lemma~2.1]{Class6Rank5}
+and \eqref{eq:oneoutside}. On the nine integral tables in
+\cite[Table~1]{Class6Rank5} apply \eqref{eq:orbitZ} and
+\eqref{eq:orbitmass} with $a=2$. Here are the numbers of
+simultaneous choices, again from \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}.
+\[
+ \begin{array}{c|rrrrrrrrr}
+ M&5&8&8&14&20&21&24&24&60\\
+ \text{self-dual simples}&1&3&5&5&3&1&3&5&5\\
+ \text{choices}&1&0&6&0&0&0&0&0&0
+ \end{array}
+\]
+Thus only $C_5$ and the all-self-dual ring at eight survive.
+
+In the latter case let $B$ be the simple of dimension two.
+Assume $h>0$. The nontrivial dimension conjugate label has
+forgotten dimension $D/D'=1+(h/8)d_X$, so $8\mid h$.
+All four lines have positive indicator by Lemma~\ref{lem:sign}.
+The row with values $(1,1,1,1,-2,0)$ on the lines, $B,X$
+has codegree eight. If $\nu_B=-1$, its contribution
+$2(6/8)^2$ already violates Lemma~\ref{lem:constant}. Hence
+\[
+ s=1/8,\quad y=(6+\nu_X d_X)/D,\quad Q=3/4
+\]
+since the conjugates of $d_X/D$ are opposite. The quadratic
+conductor $c$ is divisible by eight, as the discriminant of
+$z^2-hz-8$ has two-adic valuation five. Lemma~\ref{lem:rotation}
+at $(2,1)$ gives
+\[
+ 1=2s+Q\le 2/\sqrt c+(16+2d_X)/D.
+\]
+For $h=8$ use $c=24$ and $d_X=4+2\sqrt6$. For $h\ge16$ use
+$c\ge8$ and $d_X>16$. Both right sides are strictly below one.
+This also recovers the needed special case of \cite{dpw}.
+\end{proof}
+
+\subsection{Eight strictly weakly integral rings}
+We give a short derivation of \cite[Theorem~1.1]{wdl}.
+Assume $D$ integral with some $d_X$ irrational. Every conjugate of
+the dimension row has the same squared length $D$, so all its
+entries attain the Perron bound in modulus. They are real, hence
+$d_X^2\in\Z$ for each $X$. Equality in the triangle inequality
+makes the conjugating signs multiplicative on constituents.
+We obtain a grading by the square classes of the $d_X^2$, with
+integral neutral category. The support is an elementary abelian
+two-group. Each component has the same dimension $M$, so each
+squarefree representative divides $M$.
+
+If there are four components the neutral rank is at most three.
+By \eqref{eq:small-subrings} only $M=6$ has enough squarefree
+divisors. The other three components would each be singletons
+of the same dimension, impossible. Hence there are two components,
+and the neutral rank is at least three by the bound $d_X^2\ge2$
+in odd degree.
+
+At neutral rank three only $M=6$ works, with three odd simples of
+dimension $\sqrt2$. The unique nonidentity line fixes all of them
+since $XX^*$ must contain both lines. It also fixes the remaining
+simple of dimension two, contradicting Lemma~\ref{lem:allfixed}.
+At neutral rank five Proposition~\ref{prop:corank} and
+\eqref{eq:oneoutside} give $(1,7)$ and $(2,69)$, with $h=0$.
+These are realized by the Tambara--Yamagami construction
+\cite{nearTY} and the extension of $\Rep(H_8)$ in
+\cite[\S7.1, Tables~3--4]{modelsCLS}. A second construction
+of $(2,69)$ is in Lemma~\ref{mod:swap}.
+
+At neutral rank four the dimensions in \eqref{eq:small-subrings}
+give three possibilities.
+\begin{itemize}
+\item At twelve the three lines fix the simple of dimension
+three and both odd simples. This is impossible by
+Lemma~\ref{lem:allfixed}.
+\item At ten the neutral ring has two lines and two self-dual
+twos $U,V$, fixed by the involution $g$, with
+$U^2=\one+g+V$ and $V^2=\one+g+U$. The involution must swap
+the two odd simples by Lemma~\ref{lem:allfixed}. Both have
+dimension $\sqrt5$. Since $gU=U$ each column of the action of
+$U$ is constant, and its sum is two. Likewise for $V$.
+\item At four there are four lines and the two odd simples
+have dimension $\sqrt2$. They form one orbit with stabilizer
+of order two by reciprocity. For either $C_4$ or $C_2^2$ this
+determines the action up to group automorphism.
+\end{itemize}
+In the last two cases one may take either duality on the odd
+pair. Reciprocity now determines every odd product. At ten the
+two rings are $(1,10),(1,26)$ and at four they are
+$(1,1),(1,3),(1,9),(1,20)$. Their models from the Ising and
+$\mathrm{SO}(5)_2$ categories and zesting are given in
+\cite[\S\S3.6, 4.3, 4.5--4.6]{lpr}, see also
+Section~\ref{mod:twists}.
+Together with Theorem~\ref{thm:integral} this proves the
+degree-one count of Theorem~\ref{thm:main}.
+
+In particular $D\le168$ in the weakly integral case. Only
+$\Rep(\mathrm{PSL}_2(7))$ attains equality. The squarefree
+values are six and ten. They give the two pointed rings and
+$\mathrm{TY}(C_5)$. Inspection of the dimensions in
+Table~\ref{tab:models} also rules out $84$.

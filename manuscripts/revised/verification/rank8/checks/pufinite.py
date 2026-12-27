@@ -257,6 +257,7 @@ def run():
     orthogonal = 0
     full = 0
     remaining = Counter()
+    signs = Counter()
     odd = []
     for r in spectra():
         spectrum_count += 1
@@ -286,7 +287,14 @@ def run():
                         if not products(r, d, w, G):
                             continue
                         remaining[F, c, n] += 1
+                        assert (c, n, T, B, k) == (105, 2, 6722, 1, 840)
+                        assert (7, -7) in w
+                        signs[tuple(4*a-41*b for _, _, a, b in d)] += 1
                         assert next(indicator(r, d, w, G), None) is None
+    assert signs == {
+        (-4, 4, 4, 0, -12, -12, 16): 12,
+        (-13, 2, 2, 13, -1, 7, -14): 2,
+    }
     print("  bounded: spectra, spectra with dimensions, dimensions",
           spectrum_count, with_dimension, total)
     print("  odd norm for comparison", odd)

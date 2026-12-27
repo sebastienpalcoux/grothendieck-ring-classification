@@ -67,7 +67,7 @@ int pairing(F a,F b){
 }
 F normed(F a,int q){return residue(invodd(a[0],q)*a,q);}
 F rho=2*one+x;
-array<F,7> units={phi,(-1)*one-s,one-xp,one+x,one+s-phi,xp-phi,x-phi};
+array<F,7> units;
 F delta;
 array<F,4> rhoj;
 array<Basis,4> twist;
@@ -85,22 +85,14 @@ void prepare(){
         assert(tr(table[i][j])==pairing(basis[i],basis[j]));
     }
     delta=prod(2*phi-one,power(phi,3));
-    // Verify unit norms and real sign rank.
-    set<int> signs={0,255};
-    for(F u:units){
-        F y=one;int w=0;
-        for(int g=0;g<8;g++){
-            F a=act(g,u); y=prod(y,a);
-            assert(a[5]==0&&a[6]==0&&a[7]==0);
-            int b=1000*a[0]+1847*a[1]+1414*a[2]+765*a[3]+1618*a[4];
-            assert(abs(b)>abs(a[1])+abs(a[2])+abs(a[3])+abs(a[4]));
-            if(b<0)w|=1<<g;
-        }
-        assert(y==one||y==(-1)*one);
-        auto before=signs;
-        for(int v:before)signs.insert(v^w);
+    // The eighth translate is determined by the norm -1.
+    F y=one;
+    for(int g=0;g<8;g++){
+        F v=act(g,x-phi);
+        y=prod(y,v);
+        if(g<7)units[g]=v;
     }
-    assert(signs.size()==256);
+    assert(y==(-1)*one);
     for(int j=0;j<4;j++){
         rhoj[j]=power(rho,j);
         for(int g=0;g<8;g++){
@@ -804,18 +796,9 @@ void finish(int j,int e,const Constraints& z){
     }
     assert(e==5&&z.r==-7*Q/16);
     assert(m[1]==Q/2&&m[2]==Q/2&&m[7]==Q/2&&m[8]<=Q/2&&m[4]<=Q/2);
-    if(m[5]==3*Q/4){
-        assert(m[3]==Q&&m[4]==0);
-        assert(third_lower(z,5,128));
-        cases[1]++;
-    }else if(m[3]==Q/2){
-        assert(m[5]==Q&&third_lower(z,9,134));
-        cases[2]++;
-    }else{
-        assert(m[3]==Q&&m[5]==Q&&z.x[1]==-2);
-        assert(third_lower(z,20,135));
-        cases[3]++;
-    }
+    assert((m[4]==0&&m[8]==Q/2)||(m[4]==Q/2&&m[8]==Q/4));
+    assert(third_lower(z,11,128));
+    cases[m[5]==3*Q/4 ? 1 : m[3]==Q/2 ? 2 : 3]++;
 }
 
 void trial(const OrderList& o){

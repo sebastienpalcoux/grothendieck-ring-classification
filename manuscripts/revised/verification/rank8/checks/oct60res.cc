@@ -313,14 +313,17 @@ struct Solver {
 #ifndef OCT60_RES_NO_BASE
 struct Select{
    vector<Z> list;
+   bool missing=false;
    void operator()(const Basis&,const Regular&,const Z&z,array<ll,12>&){
-      if(z[R]==P||!z[T]||!z[T+1]||!z[T+2]||!z[T+3]||!z[T+4])return;
+      if(z[R]==P||!z[T]||!z[T+1]||!z[T+4])return;
+      if(missing!=(!z[T+2]||!z[T+3]))return;
       list.push_back(z);
    }
 };
 using Counts=array<int,3>;
-Counts solve_order(int j,const Basis&H){
+Counts solve_order(int j,const Basis&H,bool missing=false){
    Select all;
+   all.missing=missing;
    oct60scan::run(H,all);
    D5 cap{};cap.fill(2048);
    auto orbits=angle60::enumerate(H,cap,true);

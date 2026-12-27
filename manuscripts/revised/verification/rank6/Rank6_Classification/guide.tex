@@ -1,0 +1,78 @@
+\subsection*{How to use the list}
+A single integer identifies a ring on this list. Put
+\[
+ W_n=\sum_{X\in\Irr\cC} X^n,\qquad
+ M_{2,6}=[W_2 W_6:\one]=\sum_{X,Y\in\Irr\cC}\dim\Hom(X^2,Y^6).
+\]
+For example in $\Vec_G$ one counts the solutions of $g^2=h^6$.
+For groups of order six this counts the elements of order one
+or two six times. It gives $12$ for $C_6$ and $24$ for $S_3$.
+At the other extreme, use $X^2=\sum_g g+40X$ to get
+$4\,173\,160\,260$ for $C_5+40$. The integer determines
+the row for a fusion category, but for a proposed abstract
+ring one must still check its full multiplication table.
+
+The pair $(\mu,j)$ records the identifier $\mathrm{R6}\_\mu\_j$
+in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/supplements/rank6/merged/census/census_through9.json.gz}{bounded census} of \cite{palatlas}. A dash indicates that the
+coefficient exceeds the census range. Write $N_X$ for the
+matrix of multiplication by $X$. The number $D$ is the largest
+root of the characteristic polynomial of $\sum_X N_XN_X^{\mathsf T}$
+by the common positive eigenvector. We display it to two
+decimal places when irrational. The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank6.json}{GitHub catalogue}
+gives all coefficients, including both orders of multiplication
+in the noncommutative cases.
+
+\paragraph{Models.}
+Write $\cP_l=\Ad(\SU(2)_l)$, $\cI$ for Ising and $\cH$ for
+half-$E_6$. In a zested model the indicated category is modified
+by a graded twist. Write $\boxtimes_f$ for modules over
+$\one\oplus(f\boxtimes f')$ for the specified central fermions.
+For a conformal inclusion we use all modules over the vacuum
+algebra, restricted to the neutral component when marked
+``even''. In the ADE entries we indicate separately when
+modules are local. For groups we write $D_{2n}$ for the dihedral
+group of order $2n$ and $\cC(G,H)$ for $H$-bimodules in $\Vec_G$,
+with trivial cocycles unless specified. The actions in the three
+semidirect products are inversion, scalar multiplication and the
+regular action on the eight nonzero vectors, respectively.
+
+\paragraph{References in Table~\ref{tab:models}.}
+G gives the entry in \cite[Appendix~A.2.1]{abdp} and L the
+entry in \cite[\S3.6]{lpr}. The numbered internal references
+point to constructions and identifications in this paper.
+In particular Section~\ref{mod:models} recognizes the older
+models using short invariants of the necessary list. No
+completeness assertion from a bounded census is used.
+
+\subsection*{Verification}
+The proof has three kinds of finite calculation. The first
+starts with a proved bound and enumerates the possibilities
+left by the argument. For example, quadratic descent uses only
+the discriminant, the norm and the two integral orders until
+the last comparison. The second checks constructions. The
+largest one substitutes explicit algebraic numbers into all
+$6\,553\,600$ cubic equations for $C_5+40$. The third compares
+finite lists, including the products and the invariants in
+Table~\ref{tab:models}.
+
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6-reproduction.zip}{The accompanying \code{rank6-reproduction.zip}}
+contains \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf}{\code{rank6-companion.pdf}}, the code, inputs and
+certificates. Unpack it and run the tests beside \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\code{verify.py}} as follows.
+\begin{center}
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{python3 -B -E -S verify.py}}
+\end{center}
+Use Python $3.10$ or later. To see intermediate counts add
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{--verbose}}. The guide \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/Verification.md}{\code{Verification.md}} relates
+the calculations to the proofs, including those for the
+results in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf}{companion paper}. The optional programs in
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/manuscripts/revised/verification/rank6/Rank6_Classification/independent}{\code{independent/}} check the two largest systems by a second
+method. All input data for the tests are included.
+
+\paragraph{Example of identification.}
+If $M_{2,6}=4376$, the entry is $(2,71)$.
+Its six dimensions are $1,1,1,1,2,4$. The twisted
+group-theoretical category of Proposition~\ref{prop:twisted-S4}
+realizes this ring.
+The command \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{python3 verify.py --moment 4376}} retrieves
+the table. With the unit first, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{--identify}} compares
+a supplied tensor with all rows up to permutations fixing the unit.

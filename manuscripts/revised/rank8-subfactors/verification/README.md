@@ -11,7 +11,14 @@ python3 verify.py
 python3 -B check_exposition.py
 ```
 
-The [exposition check](check_exposition.py) reads the [source](../Four_subfactors.tex) and [drawings](../figures/). It compares the edges of Figures 1–4 with the incidence matrices and checks the odd ranks and the six-decimal approximations to the indices. For each shading it counts length-2n walks from the root back to itself. The counts agree with the Catalan numbers through the stated supertransitivity and first exceed them at the next step. It also checks the ring numbers, dualities, largest coefficients and all 2,560 entries of the five expanded fusion tables. Only the display check of the six-decimal indices uses floating-point arithmetic.
+The [exposition check](check_exposition.py) reads the [source](../Four_subfactors.tex) and [drawings](../figures/). It compares the edges of Figures 1–4 with the incidence matrices and checks the odd ranks and the six-decimal approximations to the indices. For each shading it counts length-2n walks from the root back to itself. The counts agree with the Catalan numbers through the stated supertransitivity and first exceed them at the next step. It also checks the ring labels, dualities, largest coefficients and all 2,560 entries of the five expanded fusion tables. Only the display check of the six-decimal indices uses floating-point arithmetic.
+
+To generate the five tensors directly from the four connections, use the following commands. The first command works in a directory containing only the four GP files and `verify.py`. It does not read `fusion.json`. The second compares the result with this edition.
+
+```sh
+python3 -B verify.py --emit > rebuilt.json
+cmp rebuilt.json fusion.json
+```
 
 For a shorter first test or for parallel replay on a machine with adequate memory, use either of the following commands.
 
@@ -53,10 +60,17 @@ The index values in the table are the largest roots of the Gram polynomials belo
 
 The driver verifies these polynomials using exact integer traces. Identifying their largest roots, positivity of the specified real metrics, the categorical interpretation of the matrix identities, and passage to a subfactor are arguments for the text. This calculation does not classify fusion categories, prove uniqueness of any realization, or compute Drinfeld centers.
 
-## Sources and changes
-
-Sébastien Palcoux and Kai Wang, *Grothendieck rings of complex fusion categories: rank 8*, [Hexagon 2612.04377, v3](https://hexagonmath.org/2612.04377v3), sections 184, 208, 209.1, 217 and 219. The [archived manuscript](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/aa77e1c60d112ec43cf1daa5421a139795ab6883/manuscripts/revised/rank8.pdf) and [computational sources](https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/aa77e1c60d112ec43cf1daa5421a139795ab6883/manuscripts/revised/verification/rank8) give the original notation and data.
-
 For the passage from a unitary multifusion category with two simple units and a generating arrow to a finite-depth subfactor planar algebra, see Grossman, Morrison, Penneys, Peters and Snyder, [Corollary 3.53](https://arxiv.org/pdf/1810.06076#page=31), using the canonical spherical dual functor. For reconstruction see Guionnet, Jones and Shlyakhtenko, [Theorem 8](https://arxiv.org/pdf/0712.2904#page=29).
 
-The four GP files adapt the same-named source programs. The [reverse calculation](q4.gp#L330-L346) incorporates the initial closure calculation of [q2.gp](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/aa77e1c60d112ec43cf1daa5421a139795ab6883/manuscripts/revised/verification/rank8/checks/q2.gp) through `D=dualtest()`. The rest of the latter file concerns different algebra objects and is omitted. The S1/S5 program already closes from both roots. For B27 and S4 the reverse-root runs are added here by interchanging the two sectors. The additional output in all four files records the incidence and odd-duality matrices. The driver and tests of these outputs are specific to this supplement. The comparison file extracts the five records numbered 132, 127, 102, 122 and 121 from the original [rank8-rings.json](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/aa77e1c60d112ec43cf1daa5421a139795ab6883/manuscripts/revised/verification/rank8/rank8-rings.json), retaining the label, number, duality, maximum multiplicity and tensor.
+## Acknowledgments
+
+The connection data and the original path calculations appeared in Sébastien Palcoux, [*Grothendieck rings of complex fusion categories: rank 8*, v1](https://hexagonmath.org/2612.04377v1). The links in the last column open the programs distributed with that version. The present programs adapt this material under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+| Construction | Original calculation in v1 | Original programs |
+| --- | --- | --- |
+| B27 | [§184](https://hexagonmath.org/pdf/2612.04377v1#page=884) | [b27.gp](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/6ce3120ce55ba7bf5c27174b70f3509d9c876ac9/manuscripts/revised/verification/rank8/checks/b27.gp) |
+| Q16R | [§208](https://hexagonmath.org/pdf/2612.04377v1#page=965) and [§209.1, Changing the starting sector](https://hexagonmath.org/pdf/2612.04377v1#page=969) | [q4.gp](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/6ce3120ce55ba7bf5c27174b70f3509d9c876ac9/manuscripts/revised/verification/rank8/checks/q4.gp) and [q2.gp](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/6ce3120ce55ba7bf5c27174b70f3509d9c876ac9/manuscripts/revised/verification/rank8/checks/q2.gp) |
+| S1 and S5 | [§217](https://hexagonmath.org/pdf/2612.04377v1#page=998) | [silverpair.gp](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/6ce3120ce55ba7bf5c27174b70f3509d9c876ac9/manuscripts/revised/verification/rank8/checks/silverpair.gp) |
+| S4 | [§219](https://hexagonmath.org/pdf/2612.04377v1#page=1002) | [silverfourth.gp](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/6ce3120ce55ba7bf5c27174b70f3509d9c876ac9/manuscripts/revised/verification/rank8/checks/silverfourth.gp) |
+
+The original calculation for S1 and S5 treated both starting sectors. For Q16R, the calculation on the opposite side in §209.1 gives the even part of rank twelve. The present programs combine the two Q16R calculations, check the opposite starting sector also for B27 and S4, and record the incidence and odd-duality matrices in all four cases. They reconstruct the five rank-eight multiplication tables directly from the connections.

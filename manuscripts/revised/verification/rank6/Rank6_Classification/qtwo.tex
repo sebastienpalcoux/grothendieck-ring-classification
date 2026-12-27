@@ -1,0 +1,280 @@
+\subsection{Two moving pairs}\label{quad:twopairs}
+
+Now write $D=bP_n$, $H=kP_m$ for the two larger members,
+$D>H$, with statics $f\le g$. Put
+\[
+     z=1/H+1/H'=C_m/k,\qquad R=s+z=1-1/f-1/g .
+\]
+We will obtain exactly $(3,218)$ and $(6,1712)$.
+In addition to \eqref{quad:group} use the constant coefficient
+of $R_2$ as in Section~\ref{quad:staticcheck}. Group equal
+statics, so a group of $r_i$ rows at $f_i$ gives the integer
+$b_i=\sum\chi(\nu)$. Put $w=\sum b_i/f_i$,
+$N_0=\sum b_i^2/(r_i f_i)$. Then
+\begin{equation}\label{quad:twoind}
+ Q+Q_H=1-w,\qquad
+ (1-w)^2/2+2\sum b_i^2/(r_i f_i^2)\le1,\qquad N_0\le6 .
+\end{equation}
+Use projection onto each group sum for the inequality.
+Moreover in \eqref{quad:masssum} we can replace $6$ by $6-N_0$
+by subtracting the statics from Parseval's identity.
+
+\begin{lemma}\label{quad:twobounds}
+We have $c\in\{5,8,12\}$, $H\le1024$, $g<128$.
+\end{lemma}
+\begin{proof}
+Now $R\ge1/2$, so $c\rho_1 R^2\le2$ yields $c\rho_1\le8$.
+For $c\ge21$ this fails since $T_1\ge\sqrt{c+4}\ge5$.
+At $13,17$ use $T_1=11,66$ respectively.
+
+Suppose $H>1024$, so $p=x+1/H<1/512$.
+Then $R\le\sqrt{2/c}+2p$, excluding $12$ and forcing
+$f=g=4$ at eight. At five use $w\le1$ from \eqref{quad:twoind}
+and \eqref{quad:masssum} with $(4,1,3)$ to get
+$4R\le3\sqrt{2/5}+8p+2\sqrt{6p}<2.14$.
+Thus again $f=g=4$. If $w=1$, the entire vector
+$R_2(P+P')$ is the sum of the two four-labels, by equality
+in the norm bound. Pairing with $SP$ gives $s=1/2$, impossible.
+Hence $Q+Q_H\ge1/4$. This contradicts \eqref{quad:masssum},
+using $(4,1,3)$ at five and $(2,1,2)$ at eight.
+
+For the second bound observe that $z\le1/2$.
+Indeed $c\rho_m z^2<1$ suffices except at five and $m=1,2$.
+There $z=1/k$ at $m=1$, and $z=3/k\le3/10$ at $m=2$
+since $5\mid k$ and $k=5$ exhausts the bound.
+Suppose $g\ge128$. Then $s>3/20$, hence $x<1/2400$
+by $D\ge g^2s-2/s$. Now
+\[
+       R-2x\le\sqrt{(1+1/\rho_m)/c}
+\]
+by Cauchy--Schwarz. This excludes $8,12$ and also $m\ge3$
+at five. At $m=2$ the lower bound
+$(R-2x-z)^2+5z^2/9$ at $z\le3/10$ already exceeds $1/5$.
+Thus $c=5$, $m=1$. Since $\Delta_D\le1/\sqrt5$, we have
+$k=2,3$, and $f=4$ at $k=3$. Moreover
+\[
+ 1/f=1-1/g-z-\Delta_D-2x
+      >1/2-1/128-1/\sqrt5-1/1200>1/23.
+\]
+Thus $f\le22<g$ and the two static rows are distinct rational
+characters.
+
+The $g$-row contributes at most $\sqrt{6/g}<0.217$ to $w$.
+The $f$-row contributes at most $1/2$ at four, otherwise
+$1/\sqrt2$ by Lemma~\ref{lem:constant}. At $k=3$ we have
+$Q_H=z=1/3$ by odd norm. At $k=2$ we have
+$Q_H=\gamma_H=0$ as in Section~\ref{quad:threepairs}. The
+argument there with the two perpendicular vectors and
+\eqref{quad:group} works without any assumption on the statics.
+Thus
+\[
+    4\Delta_D+\gamma_D
+       \ge4s+1-w-Q_H-8x-2\sqrt{6x}.
+\]
+At $k=3$ this exceeds $3/\sqrt5$. At $k=2$ it exceeds one
+both at $f=4$ and for $f\ge5$. But then one is the upper
+bound after subtracting the $H$ contribution as in
+\eqref{quad:tight}. This proves both bounds.
+\end{proof}
+
+\smallskip
+\noindent\emph{Two fours.}
+If two rational four-rows have different supports, they need
+separate dyadic blocks. Two does not split in any of the three
+fields. Hence if a moving row has a four-row residue then its
+conjugate does too, since the residue is rational.
+Each block therefore consists of a four and a moving pair.
+This requires $1/4+z$ integral at two. Also at five we need
+$3\mid m$ since $u$ has order three in the dyadic residue
+field and $F(P')$ has value one on the four.
+Whenever either requirement fails the four-rows must have
+the same support or be Gaussian, and $w=0$ by
+Section~\ref{quad:denominator}.
+
+\smallskip
+\noindent\emph{Enumeration.}
+The check is \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/two.py}{\code{checks/quadratic/two.py}}.
+It uses the following steps.
+
+\begin{enumerate}
+\item Loop over $m,k$ in Lemma~\ref{quad:twobounds} with
+$c\mid N_K(H)$ and $c\mid\Tr_K(H)$. Both $T_m$ and $k$
+are less than $H$. Take $4\le f\le g<128$ by
+Section~\ref{quad:smallthree}.
+Let $L=\lcm(f,g,k)$ and $A=Ls$.
+Use $s>0$ and \eqref{quad:energy}, \eqref{quad:qupper}
+with $L_0=s^2+z^2+2/f^2+2/g^2$, bounding $x$ from above by
+\[
+       1/H,\qquad s(1-\sqrt{\rho_m})/2,\qquad
+       (L^2 s-2/s)^{-1}
+\]
+where the last is used only at positive denominator and follows
+from $L\mid b$. To stop either loop early, note that
+$\Delta_D=s-2/D\ge s-2/g\ge 1-z-4/f$ by $D\ge g$.
+The two lower bounds increase with $g$ and $f$, respectively,
+and $\Delta_D^2\le1/c-\rho_m z^2$.
+Test \eqref{quad:twoind} with $b_i=r_i$ at odd $f_i$, even
+$b_i$ for a single even row and $|b_i|\le f_i$.
+For two fours impose also the conditions just proved, including
+$w\ne1$. Use \eqref{quad:masssum} with $6-N_0$ and
+$(4,1,3)$ at odd $c$, $(2,1,2)$ at even $c$.
+At $H=2(2+\phi)$ use also $Q=1-w$ in the constant bounds and
+$4s+1-w\le1+8x+2\sqrt{(6-N_0)x}$.
+This gives $193$ choices of $(c,m,k,f,g)$.
+
+\item Take both parities of $n$ and let $e$ be one for two
+rational rows, or their quadratic discriminant if they form a
+pair. Use the restrictions of Section~\ref{quad:denominator}.
+By the order discriminant $B_n B_m f g|e|$ is a square.
+Since $A\mid C_n$, $T_n\equiv-2\bmod A^2 B_n$.
+Thus \eqref{quad:Wmoment} requires
+\[
+      \gcd(L,A^3 B_n)\mid 4A-Lz(T_m-2).
+\]
+There are 69 profiles left, including the parity and the field
+choice.
+
+\item As in Section~\ref{quad:staticcheck} construct the static
+rows. In the two-four case require matching supports when
+forced. Write $H=(M+V\sqrt c)/2$ and $\chi_H=(a+b_1\sqrt c)/2$.
+Construct $b_1,a$ orthogonal to the statics, with
+\[
+      \|b_1\|^2=M/c,\quad \|a\|^2=M,\quad a^tb_1=V,\qquad
+      a\equiv c b_1\pmod2,\quad a_0=2,\ (b_1)_0=0 .
+\]
+These equations follow by pairing the two conjugate rows.
+There are 2,776 arrays. Use the two pairs of known rows
+to project onto the remaining plane. Denote its coordinates
+by $d=H_0+\alpha v$, $B=\|v\|^2$ as in
+\eqref{quad:coordinates}, with $H_0$ replacing $H$.
+Only the formulas involving $j$ change. We now use
+\[
+      r_*=(\alpha+\alpha')/B,\qquad
+      r_*^2=\frac{T_n-2}{sB^3},\qquad
+      t^2=\frac{T_n+2}{csB},\qquad
+      \alpha-\alpha'=t\sqrt c,\quad t\in\Z_{>0}.
+\]
+Indeed $v$ is primitive, and $\alpha^2=u^n/(sB)$,
+$\alpha\alpha'=-1/(sB)$ still hold.
+Thus $s B c B_n$ must be a square. With this test and the
+plane checks of Section~\ref{quad:staticcheck} there are
+185 arrays. The same tensor formula and residue test apply,
+omitting the denominator test that used $j$ integral.
+This leaves 103 arrays.
+
+\item Both parities of the integral part of $r_*$, the sign
+test, the odd static rows, $Q=sH_0^t\nu\ge q(s,L_0)$
+and Lemma~\ref{lem:coprime} at $H$ of odd norm leave
+344 choices. Here
+\[
+   \Delta_H/\sqrt c=V/N_K(H),\qquad
+   \gamma_H/\sqrt c=
+       (V a^t\nu-M b_1^t\nu)/(2N_K(H)).
+\]
+Check \eqref{quad:energy} and \eqref{quad:group} on the two
+pairs. For $n\ge60$ the same slack as in
+Section~\ref{quad:staticcheck} at $\Delta_D=s,\gamma_D=Q$
+eliminates every choice.
+For $m\le n<60$ use $b=C_n/s$, $D>H$, the scale and norm
+conditions preceding \eqref{quad:Wmoment}, $L\mid b$,
+$c\mid\Tr_K D$, and \eqref{quad:Wmoment} itself.
+Require $r_*$ rational with the prescribed residue and parity,
+$t$ integral, dimensions at least one and integral over $\Z$,
+and all fusion coefficients nonnegative. Use
+$\Delta_D=s\sqrt{\rho_n}$ and
+$\gamma_D=Q\sqrt{\rho_n}-2v^t\nu\sqrt{s/(B(T_n+2))}$.
+\end{enumerate}
+
+There are just five outputs. In the last column we give the
+ring or the group of lines in a Morita dual used to exclude it.
+\[
+\begin{array}{rrrrr|l}
+ c&m&k&(f,g)&n&\text{output}\\\hline
+ 5&1&2&(5,5)&2&(3,218)\\
+ 5&1&2&(5,5)&4&D_{10}\\
+ 5&1&3&(4,4)&3&S_3\\
+ 5&1&4&(5,5)&4&(6,1712)\\
+ 8&1&6&(4,4)&1&S_3
+\end{array}
+\]
+
+\subsection{Two dihedral groups in the Morita dual}
+\label{quad:dihedral}
+All three unnamed outputs are self-dual with basis
+$\one,g,A,B,X,gX$, where the line $g$ fixes $A,B$.
+Reuse the bimodule category over $\one+g$ of
+Section~\ref{quad:morita}, with its line $h$. A useful
+simplification here is that on any one-dimensional trivalent
+invariant space with all three legs fixed by $g$, the gap
+operators commute automatically. Thus each participating leg
+splits into four bimodules, since the commutator on that leg
+is the commutator of the two neighboring insertions.
+
+\smallskip
+\noindent\emph{Two objects of dimension two.}
+In the $D_{10}$ row both $A,B$ have dimension two, with
+$[A^2:B]=[B^2:A]=1$. Hence both split into four lines. With
+$\one,h$ the dual has ten lines, and the other two objects
+$x,hx$ from the free orbit have dimension $w=d_X$ with
+$w^2=5+15w$. The group is nonabelian, since conjugation by
+$h$ flips both signs on each quartet. It is the dihedral group
+of order ten. Left and right multiplication on $x,hx$ have
+the same kernel $C_5$. Thus $x$ commutes with the lines and
+\[
+                xx^*=\sum_{r\in C_5}r+a x+b_0 h x,\qquad
+                   a+b_0=15 .
+\]
+Both objects are self-dual since otherwise $a=b_0$.
+Interchange them so that $m_0=a-b_0>0$. The sign character
+of the lines extends to scalar characters with $x\mapsto\lambda$,
+$\lambda^2=5+m_0\lambda$. Their codegrees $10+2\lambda^2$
+belong to $K$ by Lemma~\ref{lem:columns} and divide the
+unchanged global dimension. Hence $m_0^2+20$ must be a square
+or five times a square. For positive odd $m_0\le15$ this leaves
+$5,15$. At five the codegrees $45\pm15\sqrt5$ have norm
+$900$, which does not divide $N_K(D)=4900$. At fifteen
+$C_5,x$ give a near-group subcategory forbidden by
+Theorem~\ref{near:five}.
+
+\smallskip
+\noindent\emph{One object of dimension two.}
+In the $S_3$ rows we have
+\[
+ d_A=2,\quad A^2=\one+g+A,\quad AX=B,\quad
+ d_X=w,\quad w^2=1+t_0 w,\qquad
+ (c,t_0)=(5,4),(8,2).
+\]
+Thus $A$ gives four lines and together with $\one,h$ they
+form $S_3$ by the same noncommutation. Let $x$ be one of the
+two bimodules from $X+gX$. Its product with each of the four
+lines over $A$ has underlying object a summand of $2B$ of
+dimension $2w$, hence $B$. No nonidentity line fixes $x$, so
+there are four distinct lifts over $B$ and the six nonlines
+are a regular orbit on both sides. They exhaust the dual by
+dimension.
+
+Choose $x$ in this orbit commuting with the lines. Indeed
+the two regular actions differ by an automorphism of $S_3$,
+necessarily inner. The choice is unique since $S_3$ has
+trivial center, so $x=x^*$. Consequently
+\[
+    x^2=\one+(a+b_0 T+d_0 C)x,\qquad
+    a+3b_0+2d_0=t_0 ,
+\]
+where $T,C$ are the sums of the transpositions and the
+three-cycles. On an irreducible group representation $\pi$
+the central coefficient acts by a scalar $m_\pi$. Extending
+by $x=\lambda I$ with $\lambda^2=1+m_\pi\lambda$ gives
+codegree $6(1+\lambda^2)/\dim\pi$ by group orthogonality.
+For sign and standard these scalars are $t_0-6b_0$ and
+$a-d_0$. Both codegrees must lie in $K$.
+At $t_0=2$ this rules out $d_0=1$ and at $t_0=4$ it rules
+out $b_0=1$ and $d_0=2$. With $b_0=d_0=0$ the object
+$x$ would generate a forbidden rank-two ring \cite{ostrik2}.
+
+It remains that $a=2,b_0=0,d_0=1$ at $t_0=4$.
+The even permutations and their translates by $x$ form a
+commutative rank-six subcategory with three lines acting freely.
+Proposition~\ref{prop:threefree} forces $w=\phi$, contradicting
+$w^2=1+4w$. This finishes the quadratic case under the
+hypotheses of Section~\ref{quad:positive}.

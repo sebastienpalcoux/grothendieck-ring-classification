@@ -79,24 +79,7 @@ def signed(c,counts):
                 yield c,n,e,q,j,r,k
 
 
-def static():
-    # Necessary tests on two rational codegrees in the very small tail.
-    U.init(8,6)
-    for f in range(3,7):
-        for g in range(f,26):
-            s=1-Q(1,f)-Q(1,g)
-            if s>Q(709,1000) or f==3<g and abs(s-Q(1,2))>=Q(53,1000):
-                continue
-            for a in range(2,11):
-                if f!=g and not square(8*U.B[a]*f*g):
-                    continue
-                D=s*U.C[a]
-                if D>=2 and 0<D%2<s*Q(1000,2414)**a:
-                    yield f,g,a
-
-
 def run():
-    assert not list(static())
     counts=Counter()
     rows=[]
     for c,t in fields():

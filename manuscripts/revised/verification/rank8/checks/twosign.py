@@ -353,27 +353,20 @@ def choices(k,w,F,m):
                     yield ((i,r,(a//2,b//2)),)+tail
 
 
-def powers(x):
-    y=mul(x,x)
-    return (1,0),x,y,mul(x,y)
-
-
 def integral(k,rows):
-    points=[]
+    # k times the unit coefficients of L^2,L^3. The negative pair gives k/2.
+    u2=u3=k//2
     for i,r,x in rows:
-        if i==-1:
-            points.append((r,(1,0),powers(x),powers((1,0))))
+        y=mul(x,x)
+        if i<0:
+            c=r
+            v=(1,0)
         else:
-            w=T[i]//2,isqrt((T[i]**2-4)//8)
-            points.append((2*r//B[i],conj(prim(i)),powers(x),powers(w)))
-    for a,b,h in [(0,1,0),(1,0,1),(2,0,0),(1,1,0)]+[
-            (a,b,h) for a in range(4) for b in range(4) for h in range(4)]:
-        num=k//2
-        for r,v,x,w in points:
-            num+=r*mul(mul(v,w[h]),mul(x[a],conj(x[b])))[0]
-        if num%k:
-            return False
-    return True
+            c=2*r//B[i]
+            v=conj(prim(i))
+        u2+=c*mul(v,y)[0]
+        u3+=c*mul(v,mul(x,y))[0]
+    return u2%k==u3%k==0
 
 
 def projections(k,w,F,v):

@@ -14,12 +14,15 @@
       "authors": [
         "Sébastien Palcoux"
       ],
-      "latex_abstract": "We give a short proof of sphericality and of Ostrik's based-ring\nclassification in rank two. A summand of the induced unit in the\nsphericalization has dimension in\n$1+d\\Z$, where $d$ is a lifted dimension. Comparing $d$ with\nthe Frobenius--Perron character forces a spherical section. The first twist moment\nthen bounds the unique free fusion coefficient.",
+      "latex_abstract": "We derive Ostrik's based-ring classification in rank two from\na general criterion for spherical descent. The second indicator gives the\ngolden ratio as the sharp upper bound for the\nFrobenius--Perron dimension of the nonunit simple. We compute all higher Frobenius--Schur\nindicators and show that a quadratic polynomial in the first\nfive distinguishes the four tensor categories.",
       "pages": 2,
       "hexagon_revision_of": "2611.00641",
       "source": "hexagon/rank2-source.zip",
       "pdf": "rank2.pdf",
-      "sha256": "10a72b2afc98f90e8828cadae16abcc456c5f869d7b198219dbeb7301dc35cbb"
+      "sha256": "8fae4c0df3d1947a09add9c679cfa303c9f696c5da3eb8078407236bbed1301e",
+      "tools": [
+        "GPT-6.3 Astra"
+      ]
     },
     {
       "key": "3",
@@ -28,12 +31,15 @@
       "authors": [
         "Sébastien Palcoux"
       ],
-      "latex_abstract": "Every complex fusion category of rank three has a pseudo-unitary\nGalois conjugate. We prove this by comparing the ordinary and\nsigned character tables in the sphericalization. The first two\ntwist moments of the center give a uniform bound on the\nFrobenius--Perron dimension. This recovers the five based rings\nwithout a multiplicity cutoff. The sharp dimension bound is\n$6+2\\sqrt3$, attained only by the $E_6$ ring.",
+      "latex_abstract": "Every complex fusion category of rank three has a pseudo-unitary\nGalois conjugate. We use a descent criterion for the\nsigned dimension character and two twist moments to recover all five\nGrothendieck rings. The sharp Frobenius--Perron dimension bound is\n$6+2\\sqrt3$, attained only by the $E_6$ ring. The unit coefficient\nof the sum of fourth powers of the basis elements decides\ncategorifiability and identifies each realized ring.",
       "pages": 4,
       "hexagon_revision_of": "2611.00642",
       "source": "hexagon/rank3-source.zip",
       "pdf": "rank3.pdf",
-      "sha256": "82f3ba7a7c4c4733651ce288029f6c79ab6fa9292cbe1ddf136936a8ef220796"
+      "sha256": "047ff8a0626c68087e183c5d36d593f738adcf317bc0c3d0de5951b464019b82",
+      "tools": [
+        "GPT-6.3 Astra"
+      ]
     },
     {
       "key": "4",
@@ -49,7 +55,10 @@
       "hexagon_revision_of": "2611.00645",
       "source": "hexagon/rank4-source.zip",
       "pdf": "rank4.pdf",
-      "sha256": "e9d7ba768dbc8e02694d34d2b7d477254d1569920bfcf6be1e8513096aa14816"
+      "sha256": "b648ba13bde859db4acdca848f4edab1c610c90feae89ce1f106304df2ff9e70",
+      "tools": [
+        "GPT-6.3 Astra"
+      ]
     },
     {
       "key": "5",
@@ -58,12 +67,15 @@
       "authors": [
         "Sébastien Palcoux"
       ],
-      "latex_abstract": "There are seventeen Grothendieck rings of complex fusion categories\nof rank five. Every such category has a pseudo-unitary Galois\nconjugate, and each ring has a unitary realization.\nThe sharp bounds for the largest fusion coefficient and the\nFrobenius--Perron dimension are $4$ and $48+24\\sqrt3$.\nWe give a proof by hand. The induced unit in the center compares\ntwo character tables. The Galois orbit of the vacuum turns the\nsecond indicator into an estimate on the dimension field. We recover\nthe fusion rules directly, including the cubic case from a\ntrace form over $\\Q(\\zeta_7)^+$.",
-      "pages": 30,
+      "latex_abstract": "There are seventeen Grothendieck rings of complex fusion categories\nof rank five. Every such category has a pseudo-unitary Galois\nconjugate, and each ring has a unitary realization.\nThe sharp bounds for the largest fusion coefficient and the\nFrobenius--Perron dimension are $4$ and $48+24\\sqrt3$.\nWe give a proof by hand. The induced unit in the center compares\ntwo character tables. The Galois orbit of the vacuum turns the\nsecond indicator into an estimate on the dimension field. We recover\nthe fusion rules directly, including the cubic case from a\ntrace form over $\\mathbb{Q}(\\zeta_7)^+$.",
+      "pages": 27,
       "hexagon_revision_of": "2611.00986",
       "source": "hexagon/rank5-source.zip",
       "pdf": "rank5.pdf",
-      "sha256": "9e3bbbb790f16b1174674f0bfed54f9a0a40c76dde735dc355e283d33575f2f4"
+      "sha256": "8c9171de7e1bbf0f08f2bf855806c51f24aec09931cc1adb8ebf79ae84a4b7b6",
+      "tools": [
+        "GPT-6.3 Astra"
+      ]
     },
     {
       "key": "6",
@@ -73,11 +85,14 @@
         "Sébastien Palcoux"
       ],
       "latex_abstract": "We prove that every complex fusion category of rank six admits\na spherical structure. There are exactly $61$ Grothendieck\nrings up to based isomorphism. The proof compares the two\ncharacter tables from sphericalization and bounds several\nrotations in the center simultaneously. It uses no prior\nmultiplicity bound. We give models for all the rings, including\na Morita pair and a unitary realization of the near-group\nrule $C_5+40$. This rule alone attains the sharp bounds\n$40$ on multiplicity and $810+360\\sqrt5$ on Frobenius--Perron\ndimension. Parts of the proof use exact computation.",
-      "pages": 98,
+      "pages": 95,
       "hexagon_revision_of": "2611.01078",
       "source": "hexagon/rank6-source.zip",
       "pdf": "rank6.pdf",
-      "sha256": "bc405ee482550eaa0f72967097a52c8d40f3f180b8474efcbf06dcbf9e670c60"
+      "sha256": "109bfcfaa6b4f990f7a5fc463efbb7d482ac511fac7e7afcb32a059fd5efa1a2",
+      "tools": [
+        "GPT-6.3 Astra"
+      ]
     },
     {
       "key": "6companion",
@@ -91,7 +106,10 @@
       "hexagon_revision_of": null,
       "source": "hexagon/rank6-companion-source.zip",
       "pdf": "rank6-companion.pdf",
-      "sha256": "25fd17375aa13faa6305c06f4b0b4c727f44677281fbbd4539ec8b09e0286e61"
+      "sha256": "9bc93805f8a9ff5a6fc6755668e12a4e2b455ebe5ee4aab701ebea2d1e7dd492",
+      "tools": [
+        "GPT-6.3 Astra"
+      ]
     },
     {
       "key": "7",
@@ -101,11 +119,14 @@
         "Sébastien Palcoux"
       ],
       "latex_abstract": "There are exactly $33$ Grothendieck rings of complex fusion\ncategories of rank seven, up to based isomorphism. Of these,\n$17$ are integral, five are strictly weakly integral and\neleven have irrational global Frobenius--Perron dimension.\nEvery complex fusion category of rank seven admits a spherical\nstructure and has a pseudo-unitary Galois conjugate.\nEach ring has a unitary realization, $18$ admit a braided\nrealization and seven occur for modular categories.\nThe sharp upper bounds on global Frobenius--Perron dimension,\nsimple Frobenius--Perron dimension and fusion multiplicity\nare $560+392\\sqrt2$, $14+6\\sqrt5$ and $19$, respectively.\n\nWe compare the ordinary and signed orders of the sphericalization\nusing local trace forms, induction and prime-power rotations.\nIn quadratic degree short character rows and indicator bounds\ncontrol the unbounded unit powers left by the reciprocal equations.\nWe attain the global dimension bound by taking the Morita dual\nof a rank-fifteen category generated by two near-group actions\non a five-vertex star. Two different rings of dimension\n$540+240\\sqrt5$ arise as duals of the Fibonacci Hecke category\nof type $A_3$. We construct the corresponding actions on\nmodule categories of ranks ten and two.",
-      "pages": 200,
-      "hexagon_revision_of": null,
+      "pages": 189,
+      "hexagon_revision_of": "2612.01766",
       "source": "hexagon/rank7-source.zip",
       "pdf": "rank7.pdf",
-      "sha256": "133ab560608fae75de6947a03ab8a3fc92d3fa3b3c07855a7cf6aca9e52d7ce1"
+      "sha256": "f268e9bc74ae8117de44d0b068b2af7bd113da9c13def353e91ad776c88d8297",
+      "tools": [
+        "GPT-6.3 Astra"
+      ]
     },
     {
       "key": "hecke",
@@ -157,12 +178,12 @@
         "Sébastien Palcoux",
         "Kai Wang"
       ],
-      "latex_abstract": "We classify the Grothendieck rings of complex fusion categories\nof rank eight up to based isomorphism. There are exactly\n$133$ rings, of which $98$ are commutative and $35$ are\nnoncommutative. Table 1 gives a construction\nfor each ring.\nThe largest fusion multiplicity is $42$, attained only by\nthe near-group ring $C_7+42$.\n\nOf the $133$ rings, $115$ have a proper nontrivial fusion\nsubcategory, $104$ have a nonidentity invertible object\nand $54$ admit a nontrivial faithful grading.\nThere are $39$ integral and seven strictly weakly integral\nrings. The numbers of rings for which the global\nFrobenius--Perron dimension $D$ has degree one through\neight are $46,62,6,16,0,2,0,1$, respectively.\nThe field norm of $D$ is odd in exactly $17$ cases.\n\nThe proof uses no rank-eight census, multiplicity cutoff or\npivotality assumption. We compare the two character orders of\nthe sphericalization and use the modular action on induction.\nWe prove that the prime-to-$p$ part of the twist is constant\non geometric $p$-blocks. The structural reductions lead to\nexact finite calculations. In degree eight, for example,\nwe exclude $\\mathbb{Q}(\\sqrt2,\\sqrt3,\\sqrt5)$ at even norm by\ncombining congruences at three and five with a bound on\na sum of four squares. An independent proof of finiteness\nuses common divisors of differences of units.\n\nThe even part of Liu's fixed point construction at $N=4$\nand an equivariantization from the symmetric square embedding\n$\\mathrm{SU}(4)_6\\subset\\mathrm{SU}(10)_1$ realize the same ring of dimension\n$100+40\\sqrt5$. We construct the near-group categories\n$C_7+14$ and $C_7+42$ and identify two rank-eight duals\nof the Fibonacci Hecke category of type $A_3$.\nA stability estimate for the pentagon equation yields\nunitary categorifications of the quaternion ring and a\ncommutative ring of maximum multiplicity $15$. A Morita\ndual of the latter category contains a Fibonacci object\nand has maximum multiplicity $21$.\n\nAt quadratic discriminant thirteen we construct three\nMorita equivalent unitary categories of maximum multiplicities\n$10$, $16$ and $17$ and determine the modular data of their\ncommon center of rank $26$. In cubic degree a connection\non a graph with eight even and six odd vertices gives a\nunitary category of maximum multiplicity $27$. Its center\nhas rank $42$ and uniquely determined modular data.",
-      "pages": 2222,
+      "latex_abstract": "We classify the Grothendieck rings of complex fusion categories\nof rank eight up to based isomorphism. There are exactly\n$134$ rings, of which $99$ are commutative and $35$ are\nnoncommutative. Table 1 gives a construction\nfor each ring.\nThe largest fusion multiplicity is $42$, attained only by\nthe near-group ring $C_7+42$.\n\nOf the $134$ rings, $116$ have a proper nontrivial fusion\nsubcategory, $105$ have a nonidentity invertible object\nand $54$ admit a nontrivial faithful grading.\nThere are $39$ integral and seven strictly weakly integral\nrings. The numbers of rings for which the global\nFrobenius--Perron dimension $D$ has degree one through\neight are $46,62,6,17,0,2,0,1$, respectively.\nThe field norm of $D$ is odd in exactly $17$ cases.\n\nThe proof uses no rank-eight census, multiplicity cutoff or\npivotality assumption. We compare the two character orders of\nthe sphericalization and use the modular action on induction.\nLocal integrality separates the prime-power factors of the\ntwist and controls the support of the resulting columns. The structural reductions lead to\nexact finite calculations. In degree eight, for example,\nwe exclude $\\mathbb{Q}(\\sqrt2,\\sqrt3,\\sqrt5)$ at even norm by\ncombining congruences at three and five with a bound on\na sum of four squares. A separate proof of finiteness\nuses common divisors of differences of units.\n\nThe even part of Liu's fixed point construction at $N=4$\nand an equivariantization from the symmetric square embedding\n$\\mathrm{SU}(4)_6\\subset\\mathrm{SU}(10)_1$ realize the same ring of dimension\n$100+40\\sqrt5$. We construct the near-group categories\n$C_7+14$ and $C_7+42$ and identify two rank-eight duals\nof the Fibonacci Hecke category of type $A_3$.\nWe also construct a unitary category with two regular orbits\nover the product of Fibonacci and semion. Its global dimension\ngenerates the cyclic quartic field of conductor $40$.\nA stability estimate for the pentagon equation yields\nunitary categorifications of the quaternion ring and a\ncommutative ring of maximum multiplicity $15$. A unitary\nMorita dual of the latter category contains a Fibonacci\nobject and has maximum multiplicity $21$.\n\nFour subfactors supply five rank-eight rings.\nAt discriminant thirteen we obtain three Morita\nequivalent unitary categories of maximum multiplicities\n$10$, $16$ and $17$ and determine the modular data of their\ncommon center of rank $26$. In cubic degree a connection\non a graph with eight even and six odd vertices gives a\nunitary category of maximum multiplicity $27$. Its center\nhas rank $42$ and uniquely determined modular data.",
+      "pages": 2211,
       "hexagon_revision_of": "2612.04377",
       "source": "hexagon/rank8-source.zip",
       "pdf": "rank8.pdf",
-      "sha256": "e293f66532672d52ff9ed078dbad654e529d5c672563d2748e0610424b7b4725",
+      "sha256": "a9bac112679f7ac16cf2443b324686ad3885ea7483e731719c914bae8ade1212",
       "tools": [
         "GPT-6.3 Astra"
       ],

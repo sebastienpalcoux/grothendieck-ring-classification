@@ -1,7 +1,7 @@
 # Index of exact checks for rank eight
 
 Each row links to the calculation and its output in the full [transcript](expected.txt).
-The last column links to additional files sharing the same stem.
+The last column links to selected companion files, including shared inputs and source code.
 The [guide](../README.md) describes the calculations and software requirements.
 
 From the extracted directory, use `python3 -B checks/replay.py inventory pueight`
@@ -13,6 +13,8 @@ Some checks also run earlier constructions on which they depend.
 For the entire proof calculation, use `python3 -B checks/run.py`.
 To release memory between groups, use `python3 -B checks/replay.py --batch all`.
 Use `--batch all --list` to see the groups, or `--batch 1` to run just the first one.
+
+For the role of each test see [Chapter XXXVII](https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank8.pdf) of the manuscript, starting on page 2159. The [proof index](../PROOFS.md) identifies the classification argument and the realization of each ring.
 
 | Calculation | Transcript lines | Companion files |
 | --- | --- | --- |
@@ -41,8 +43,7 @@ Use `--batch all --list` to see the groups, or `--batch 1` to run just the first
 | [ncstatic](ncstatic.py) | [324–326](expected.txt#L324-L326) |  |
 | [ncplanes](ncplanes.py) | [327–333](expected.txt#L327-L333) |  |
 | [ncmoving](ncmoving.py) | [334–342](expected.txt#L334-L342) |  |
-| [psecond](psecond.py) | [343–350](expected.txt#L343-L350) |  |
-| [pthue](pthue.py) | [351–353](expected.txt#L351-L353) |  |
+| [psecond](psecond.py) | [343–353](expected.txt#L343-L353) |  |
 | [twoeight](twoeight.py) | [354–359](expected.txt#L354-L359) |  |
 | [twozero](twozero.py) | [360–365](expected.txt#L360-L365) |  |
 | [twosign](twosign.py) | [366–368](expected.txt#L366-L368) |  |
@@ -84,7 +85,7 @@ Use `--batch all --list` to see the groups, or `--batch 1` to run just the first
 | [fibheight](fibheight.py) | [534](expected.txt#L534) |  |
 | [fibunits](fibunits.py) | [535–536](expected.txt#L535-L536) |  |
 | [freestatic](freestatic.py) | [537–538](expected.txt#L537-L538) |  |
-| [paulilog](paulilog.py) | [539–547](expected.txt#L539-L547) |  |
+| [paulires](paulires.py) | [539–547](expected.txt#L539-L547) |  |
 | [golden](golden.py) | [548–556](expected.txt#L548-L556) |  |
 | [lowmass](lowmass.py) | [557–559](expected.txt#L557-L559) |  |
 | [fourblocks](fourblocks.py) | [560–578](expected.txt#L560-L578) |  |
@@ -151,7 +152,7 @@ Use `--batch all --list` to see the groups, or `--batch 1` to run just the first
 | [pumidsymbol](pumidsymbol.py) | [1012–1021](expected.txt#L1012-L1021) |  |
 | [pumidfinite](pumidfinite.py) | [1022–1028](expected.txt#L1022-L1028) |  |
 | [thirteendata](thirteendata.py) | [1029–1032](expected.txt#L1029-L1032) | [thirteendata.gp](thirteendata.gp) |
-| [q4](q4.py) | [1033–1038](expected.txt#L1033-L1038) | [q4.gp](q4.gp), [q4tube.gp](q4tube.gp), [q2.gp](q2.gp), [q17.gp](q17.gp) |
+| [q4](q4.py) | [1033–1038](expected.txt#L1033-L1038) | [q4.gp](q4.gp) · [q4tube.gp](q4tube.gp) · [q2.gp](q2.gp) · [q17.gp](q17.gp) |
 | [pudozen](pudozen.py) | [1039–1051](expected.txt#L1039-L1051) |  |
 | [pudozenstatic](pudozenstatic.py) | [1052–1063](expected.txt#L1052-L1063) |  |
 | [pusilverstatic](pusilverstatic.py) | [1064–1075](expected.txt#L1064-L1075) |  |
@@ -424,13 +425,13 @@ Use `--batch all --list` to see the groups, or `--batch 1` to run just the first
 | [oct60contactcost](oct60contactcost.py) | [2225](expected.txt#L2225) | [oct60contactcost.cc](oct60contactcost.cc) |
 | [octmultifiveseven](octmultifiveseven.py) | [2226](expected.txt#L2226) | [octmultifiveseven.cc](octmultifiveseven.cc) |
 | [octmultilift](octmultilift.py) | [2227](expected.txt#L2227) | [octmultilift.cc](octmultilift.cc) |
-| [octmultialone](octmultialone.py) | [2228](expected.txt#L2228) | [octmultialone.cc](octmultialone.cc) |
+| [octmultialone](octmultialone.py) | [2228](expected.txt#L2228) | [octmultialone.cc](octmultialone.cc) · [octmultilossrow.cc](octmultilossrow.cc) |
 | [oct60quantum](oct60quantum.py) | [2229](expected.txt#L2229) | [oct60quantum.cc](oct60quantum.cc) |
 | [oct60halfstep](oct60halfstep.py) | [2230](expected.txt#L2230) | [oct60halfstep.cc](oct60halfstep.cc) |
 | [octmultiwaverows](octmultiwaverows.py) | [2231](expected.txt#L2231) | [octmultiwaverows.cc](octmultiwaverows.cc) |
 | [octmultiwavefull](octmultiwavefull.py) | [2232](expected.txt#L2232) | [octmultiwavefull.cc](octmultiwavefull.cc) |
 | [octmultiwaveblock](octmultiwaveblock.py) | [2233](expected.txt#L2233) | [octmultiwaveblock.cc](octmultiwaveblock.cc) |
-| [octmultifork](octmultifork.py) | [2234](expected.txt#L2234) | [octmultifork.cc](octmultifork.cc) |
+| [octmultifork](octmultifork.py) | [2234](expected.txt#L2234) | [octmultifork.cc](octmultifork.cc) · [octmultilossrow.cc](octmultilossrow.cc) · [octmultifivepairbound.py](octmultifivepairbound.py) · [octmultiedge.txt](octmultiedge.txt) |
 | [octmultiregular](octmultiregular.py) | [2235](expected.txt#L2235) | [octmultiregular.cc](octmultiregular.cc) · [octmultiregular.txt](octmultiregular.txt) |
 | [octmultiwaveend](octmultiwaveend.py) | [2236](expected.txt#L2236) | [octmultiwaveend.cc](octmultiwaveend.cc) |
 | [oct60imaginary](oct60imaginary.py) | [2237](expected.txt#L2237) | [oct60imaginary.cc](oct60imaginary.cc) |
@@ -598,3 +599,4 @@ Use `--batch all --list` to see the groups, or `--batch 1` to run just the first
 | [octmultipaircodes](octmultipaircodes.py) | [2399](expected.txt#L2399) | [octmultipaircodes.cc](octmultipaircodes.cc) |
 | [octmultipairlastangle](octmultipairlastangle.py) | [2400](expected.txt#L2400) |  |
 | [octmultifamilies](octmultifamilies.py) | [2401](expected.txt#L2401) |  |
+| [he40](he40.py) | [2402–2410](expected.txt#L2402-L2410) | [he40.cc](he40.cc) · [he40.json](he40.json) |

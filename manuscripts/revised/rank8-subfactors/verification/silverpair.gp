@@ -1,4 +1,4 @@
-\\ Extracted from Palcoux and Wang, rank 8, v3. See README.md.
+\\ Exact connection and closure. Credits and license in README.md.
 \\ Rank eight at index 4+sqrt(2), two graphs on 8+6 vertices.
 P0='Z^4+6*'Z^2+16;
 z=Mod('Z/2,P0);

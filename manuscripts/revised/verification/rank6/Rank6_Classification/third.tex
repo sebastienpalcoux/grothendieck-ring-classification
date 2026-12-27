@@ -1,0 +1,92 @@
+\subsection{Adding the third rotation}
+Assume commutativity for the rest of this section. In a positive
+model write $R_j=S\Theta^j S$, $Z=(R_3+R_{-3})/2$
+and let $W=Z_{\one,\one}$. The matrix $Z$ is the Hermitian
+part of $R_3$, since $S^2$ is charge conjugation and commutes with
+$\Theta$. On rows $P_g=A_{gd}$ it gives real parts entrywise
+by the reality of the dimension characters. On the square indexed
+by this orbit we have
+\[
+               Z_{P_g,P_i}=gi(W),\qquad W\in K .
+\]
+Indeed for any twist-one insertion the third rotation has cube
+one and its trace has rational real part. Apply \eqref{eq:insert}
+on one index and symmetry on the other. Put $U=\Tr_K W$.
+This is the expectation of $Z$ on the normalized sum of the
+$P_g$. If $L$ is the squared mass of its $S$-image on induction,
+then $U\ge2L-1$ since $\Re\theta^3\ge-1$. If all complementary
+codegrees are rational and prime to three, $U=s$ by
+Lemma~\ref{lem:coprime} and invariance of the induction sum.
+
+\begin{lemma}\label{lem:third}
+For a nontrivial character $\eta$ of conductor $c$, complex $l,m$
+and real $h\ge0$,
+\[
+ |l\widehat x+m\widehat y+h\widehat W|
+ \le
+ \begin{cases}
+ \displaystyle\max\Big\{\frac h{\sqrt c},
+     \max_{r=1,-1/3}H_\eta(rl+h\eta(3),rm)\Big\},&3\nmid c,\\[4pt]
+ \max\{3h/(2\sqrt c),H_\eta(l,m)\},&3\mid c .
+ \end{cases}
+\]
+When the source Fourier vector is invariant under the full
+dyadic factor, the odd-conductor maximum in $H_\eta(l,m)$
+can use just $|l+\eta(2)m|/\sqrt c$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:rotation}, compress $lS+mR_2+hZ$
+between inverse diagonal types fixed by the upper unipotents.
+At primes other than three the two last rotations $R_{\pm3}$
+compress to the same operator as $S$ up to the corresponding
+character phases at $\pm3$.
+
+Write $3^a\Vert c$. At $a=0$, the two phases away from three
+agree by evenness. At three $[S]$ has eigenvalues $1,-1/3$
+on $E_1$ by \eqref{eq:triv}, with $[R_2]=[S]$ and
+$[R_{\pm3}]=I$ there. Off $E_1$ only the last rotations
+contribute. This gives the first bound using
+Lemma~\ref{lem:rotation} on the other primes.
+
+For $a\ge1$ factor $\eta=\lambda\eta'$ into its character at
+three and the remaining characters. Take local level $3^n$ with
+$n\ge a+1$. Since $\eta'(-3)=\lambda(-1)\eta'(3)$ by evenness
+and $R_j=H(-1)L(-j)$, the compression of $Z$ is the tensor
+product of $\eta'(3)[S]$ away from three with
+\[
+ \tfrac12\big([L(3)]+\lambda(-1)[L(-3)]\big)
+   =\left[\operatorname{avg}_{u\in(\Z/3^n)^\times}
+                      \overline{\lambda(u)}\,L(3u)\right].
+\]
+Indeed for $u\equiv1\bmod3$ use the factorization following
+\eqref{eq:unipotent} to get $[L(\pm3u)]=\lambda(u)[L(\pm3)]$.
+Negation gives the other coset. The primitive Gauss sum over
+all units vanishes unless the lower unipotent character has
+conductor $3^{a+1}$, and there its normalized modulus is
+$3^{a/2}/\varphi(3^a)$ \cite[proof of Lemma~6.19]{LI}.
+Here averaging over both cosets works also at $a=1$.
+Thus this compression kills $E_a$ on both sides, whereas
+$[S]$ and $[R_2]$ are supported there by \eqref{eq:kernel}.
+The other primes
+give a factor at most $1/\sqrt{c/3^a}$, so the two orthogonal contributions give the
+second bound. The refinement at two uses the trivial local summand
+throughout.
+\end{proof}
+
+\begin{lemma}\label{lem:third-gap}
+If all codegrees off the single row $d$ are at most $M$, then
+for each simple $X$,
+\[
+                  d_X(W-d_X^2/D)\le2\sqrt M .
+\]
+\end{lemma}
+\begin{proof}
+Compare $\Re\nu_3(X)\le [X^3:\one]$. Inverting
+\eqref{eq:insert} gives
+$\nu_3(X)=\sum_\chi\overline{\chi(X)}(R_3)_{\one,A_\chi}$.
+Off $d$ the absolute value of this sum is at most $\sqrt M$
+by unitarity and $\sum_\chi|\chi(X)|^2/f_\chi=1$.
+The corresponding remainder in
+$\sum_\chi\chi(X)^3/f_\chi$ has the same bound by
+$|\chi(X)|\le\sqrt{f_\chi}$. The Perron terms give the result.
+\end{proof}

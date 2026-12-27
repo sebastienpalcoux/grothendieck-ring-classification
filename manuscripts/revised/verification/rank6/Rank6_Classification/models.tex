@@ -1,0 +1,412 @@
+\section{Recognizing the models}\label{mod:models}
+
+Once necessity has been proved, very little of a model's
+multiplication table is needed for sufficiency. For example,
+among the possible rings with $78<D<79$ there is just one.
+In what follows we use the necessary list of
+Table~\ref{tab:models}, comparing $D$ by the characteristic
+polynomial in the guide to the table. No bound on multiplicity
+is needed in these identifications.
+
+\subsection{Even parts and quotients}\label{mod:even}
+
+For $G=C_n$, $n=4,5$, take the $3^G$ subfactor
+\cite{mod:IzumiLR,mod:Izumi3}, using Theorem~9.2 of the latter
+for $C_4$. Put $d=(n+\sqrt{n^2+4})/2$ and $r=|G[2]|$.
+The even part dual to the generalized Haagerup side
+has dimension $n(1+d^2)$ and simple dimensions
+\[
+       1,\ d\quad(r\text{ copies each}),\qquad
+       d+1,\ d-1\quad((n-r)/2\text{ copies each}).
+\]
+Indeed the calculation through (7.1) of \cite{mod:Izumi3}
+gives $\beta_z,\widehat\rho\beta_z$ for $z\in G[2]$,
+one $\pi_g$ for each remaining inverse pair, and objects
+of dimensions $n_j(d-1)$ with $\sum n_j^2=(n-r)/2\le2$.
+Thus $n_j=1$. This uses both families over $G[2]$, one
+of which drops out of the printed statement of Proposition~7.4.
+Both ranks are six, giving $(2,98)$ and $(2,143)$.
+For the first table see also \cite[p.~27]{modelsIMP}.
+
+For $\mathcal{AH}_1$, put $u=4+\sqrt{17}$. In the order
+$\one,\psi,\chi,\sigma,\zeta,\tau$ of the multiplication table
+in \cite[Table~1]{modelsGS}, the dimensions are
+$1,(u-1)/2,(u+1)/2,(u+3)/2,u,(3u-1)/2$.
+Indeed they give a positive eigenvector for multiplication
+by $\psi$, with eigenvalue $(u-1)/2$. Thus
+$D=136+32\sqrt{17}$, giving $(6,1764)$.
+For $\mathcal{EH}_1$, rank six, one invertible and $\mu=7$ in
+\cite[\S2.1]{ehcat} identify $(7,2274)$.
+
+In the unitary $C_5+5$ model of \S\ref{near:unit-five}
+equivariantize by inversion. Each fixed simple, the unit and
+the noninvertible, has two lifts and the two other orbits
+give one each by \cite{burNat}. Thus the rank is six and
+$D=45+15\sqrt5$, giving $(3,218)$.
+
+In Theorem~\ref{thm:exceptions} take $\sigma$ to be the
+identity for $(2,40)$ and complex conjugation for $(2,97)$.
+These choices preserve unitarity. The latter table is also
+the ring $R'$ of the dual even part of $3311$
+\cite[\S5.1, Figure~2]{modelsIJMS}.
+
+The relative center $Z_{\Fib}(\mathcal{TT}_3)$ is the dual
+of a product \cite[Remark~2.4]{gnn}, so has dimension
+$(2+\phi)(20+8\sqrt5)$ with $\phi=(1+\sqrt5)/2$. To see its
+rank, use Proposition~\ref{prop:fib} and let $f$ generate
+$\Fib$. For induction $I$ and restriction $U$ we have
+$UI(Y)=Y+fYf$, the semisimple coend of $aYa^*$ over $\Fib$.
+The center $Z(\Fib)$ embeds fully faithfully in this relative center.
+Its four simples restrict to $\one,f,f,\one+f$ by the
+nondegenerate Fibonacci braiding.
+The Gram matrix of the inductions of $X,fX,Xf,fXf$ is
+\[
+ \begin{pmatrix}
+ 1&0&0&1\\0&1&1&1\\0&1&1&1\\1&1&1&2
+ \end{pmatrix}.
+\]
+Thus two further simples restrict to $X+fXf$ and
+$fX+Xf+fXf$. This exhausts the inductions, giving $(6,1712)$.
+
+For $\cH\boxtimes_f\cP_6$ use the central fermions of
+Theorem~\ref{thm:exceptions} and Proposition~\ref{prop:graded}.
+The diagonal line acts freely, so the twelve simples yield
+six, with $D=(6+2\sqrt3)(8+4\sqrt2)/2$. This gives $(4,322)$.
+
+\begin{lemma}\label{mod:swap}
+One signed swap construction gives $(2,69)$ and $(4,249)$.
+\end{lemma}
+\begin{proof}
+Take $\cE=\cI$ or $\cH$, with central fermion $f$ and
+remaining simple $x$ of dimension $d$. In $\cE\boxtimes\cE$
+take modules over $A=\one+b$ for the central boson
+$b=f\boxtimes f$, using the same contraction $f^2\simeq\one$
+in both places. The swap of factors together with the algebra
+identification acting by $-1$ on $b$ gives a tensor action of
+$C_2$ on the modules. Indeed it preserves the central structure
+and the algebra identification squares to the identity.
+Of the four free orbits the two lines are fixed and the
+images of $x\boxtimes\one,\one\boxtimes x$ are interchanged.
+The two modules on $x\boxtimes x$ are also interchanged.
+Their right $b$-actions are $\pm(t\boxtimes t)$ where $t:xf\to x$
+is normalized to contract $f^2$ on iteration. The bare swap
+leaves each action unchanged and the chosen sign reverses it.
+Thus equivariantization has four lines and two other dimensions
+$2d,d^2$. This gives $D=16$ with an irrational simple dimension
+or $D=(6+2\sqrt3)^2$, respectively.
+\end{proof}
+
+\subsection{Grading twists}\label{mod:twists}
+Here is a uniform unitary realization of the twists.
+For even $n$, write $\zeta=\exp(2\pi i/n)$ and use
+$\Vec_{C_n}^{\omega}$ with
+$\omega(a,b,c)=\zeta^{2a\lfloor(b+c)/n\rfloor}$ on least
+nonnegative representatives. Then $p=n/2$ is a central fermion
+with half-braiding $\zeta^{-x}$ at $x$. Indeed
+$\omega(p,x,y)=1$ and $\omega(x,p,y)=\omega(x,y,p)$ give the
+half-braiding equation, while $\omega(x,p,p)\zeta^{-2x}=1$
+gives the central square. For a boson use trivial data instead.
+
+Given a $C_2$-graded category and a neutral central line $f$
+of order two and self-braiding $\pm1$, use $n=4$ with
+the same sign as $f$.
+Take the subcategory of the product on pairs of equal parity
+and condense $f\boxtimes p$. Since the action is free,
+simple labels can use representatives of second coordinate
+zero or one. Thus exactly the odd-odd product is multiplied by
+$f$. This realizes the twists of Proposition~\ref{prop:graded}
+and of $\mathrm{SO}(5)_2$ using the nontrivial neutral line.
+
+In the $E_6$ module category over $\SU(2)_{10}$ let $F$ be
+the central free functor for $0+6$ \cite[\S7]{kirOstrik}.
+The fermion $F(10)$ is a nontrivial line. By adjunction the
+six simples are
+\[
+   F(0),F(10),F(2),\qquad F(1),F(9),F(3)-F(9).
+\]
+Indeed the first five are orthonormal, $F(3)$ has squared norm
+two and meets only $F(9)$, once. The squares of the dimensions
+$1,1,1+\sqrt3,\sqrt{2+\sqrt3},\sqrt{2+\sqrt3},\sqrt2$
+exhaust $12+4\sqrt3$. All are self-dual, giving $(2,75)$.
+The twist makes $F(1)$ and $F(9)$ dual, giving
+$(2,14)$. The neutral part gives a unitary $\cH$ with its
+central fermion. Indeed $F(2)^2=F(0)+F(10)+2F(2)$ by
+reciprocity and dimensions.
+
+For $D=8$ similarly match Ising with a pointed category on
+$P$ below, graded by parity in the indicated factor. Use the
+fermionic data above on the factor containing $p$ and trivial
+data elsewhere, and condense the pair of fermions.
+\[
+\begin{array}{c|cccc}
+ & (1,1)&(1,3)&(1,9)&(1,20)\\\hline
+ P&C_8&C_4\times C_2&C_4\times C_2&C_2^3\\
+ \text{parity factor}&1&2&1&1\\
+ p&4&(2,0)&(0,1)&(0,0,1)
+\end{array}
+\]
+The lines form the parity kernel and the two other simples
+are odd elements $y$ modulo $p$. Such a simple is self-dual
+exactly when $2y\in\langle p\rangle$.
+
+\subsection{A quotient of an order-eight near-group model}\label{mod:lift8}
+
+For $(2,49)$ use the first $(C_2\times C_4)+8$ solution of
+\cite[Table~2]{mod:EG}. Here is a radical form of the data
+in the conventions of \cite[Theorem~9.1 and Remark~9.2]{modelsIzumi}.
+Write $g=(u,v)$, $h=(x,y)$, $r=\sqrt2$, $s=\sqrt3$,
+$z=2r$ and $d=4+2rs$. Set
+\[
+ \eta=(1+i)/r,\quad c'=(-s-i)/(2z),\quad\chi(g,h)=(-1)^{ux}i^{vy},\quad a(g)=(-i)^u \eta^{-v^2}.
+\]
+Put
+\[
+ P=(1+r-s+i(1-rs+s))/2,\, Q=P-1-is,
+ \quad H=\sqrt{7+3rs+5r+4s},\quad K=(2r+s-2-rs)H .
+\]
+For $B_g=zb(g)$ take
+\[
+ \begin{array}{c|ccc}
+   u\backslash v&0&1&2\\\hline
+   0&r-s&P(1+iH)/2&i\\
+   1&\eta&Q(1-iK)/2&\bar\eta
+ \end{array}
+ \qquad B_{u,3}=\overline{a(u,1)B_{u,1}}.
+\]
+Then $a(g)a(h)=\chi(g,h)a(g+h)$, $64(c')^3=\sum a(g)$,
+$B_0=-z/d$, $|B_g|^2=1-8[g=0]/d$ and
+$\bar B_g=a(g)B_{-g}$. The two sums in the criterion give
+\[
+ \begin{aligned}
+ c'\sum_g\chi(g,h) B_g&=a(h) B_h,\\
+ \sum_g \bar B_g B_{g+h}B_{g+k}
+   &=z\overline{\chi(h,k)}B_hB_k+B_0/c'.
+ \end{aligned}
+\]
+These small identities can be checked by expanding for
+$h,k\in\{0,1\}\times\{0,1,2,3\}$, replacing $H^2$ by its
+radicand, then $i^2,r^2,s^2$ by $-1,2,3$ respectively.
+Thus a unitary model exists.
+
+All lines lift uniquely by the $k=1$ case
+\cite[Corollary~3.12]{nearSWY}.
+Their pointed associator is trivial up to gauge since all
+lines fix the noninvertible. Their braiding is consequently
+a bicharacter, so the square $(0,2)$ of $(0,1)$ is a central
+boson. Condense it as in \cite[Corollary~5.8]{mengKlein}.
+The four free orbits give the Klein group of lines and the
+fixed simple splits into two by adjunction. The dimension
+$(8+d^2)/2=24+8\sqrt6$ and the Klein group identify $(2,49)$.
+
+\subsection{Conformal inclusions}\label{mod:conformal}
+Write $\cB$ for a WZW category of level $k$, $A$ for the
+vacuum algebra of an inclusion, $F$ for the free module
+functor and $\cL$ for the local modules. The conformal
+inclusions below give connected commutative separable algebras
+\cite[proof of Theorem~4.7]{r9CGGH}. Their local modules are the
+representations of the extending vertex operator algebra as
+braided categories \cite[Theorem~1.3]{mod:CKM}. The conformal
+vector is the same, so the twists agree under restriction.
+We use
+\cite[Corollary~3.32 and \S\S6.1--6.2]{DMNOnear}, in particular
+\[
+ \FPdim(\cB_A)=\sqrt{\FPdim(\cB)\FPdim(\cL)}
+              =d_A\FPdim(\cL).
+\]
+The WZW extension models are unitary. Use \cite[Theorem~5.5]{mod:Tener}
+for WZW and replace a connected separable algebra by a
+$Q$-system \cite[Theorem~3.2]{r9CGGH}. For the rigidity hypothesis
+there, let $\epsilon:A\to\one$ be projection onto the unit.
+The pairing $\epsilon m$ identifies the simple regular right
+module with the dual of the simple regular left module, since
+it is nonzero and associative. The bimodule
+category is unitary and modules over a commutative algebra
+embed tensor fully faithfully into bimodules by the braiding.
+The same argument for central algebras applies to the quotients
+above. The relative center is unitarizable by duality and
+\cite[Corollary~3.8]{r9CGGH}. A group action on a unitarizable
+category can be taken unitary. Replace each autoequivalence
+up to tensor isomorphism and transport the coherence maps,
+which are then unitary \cite[Theorems~1--2]{r6Reutter}.
+Averaging makes each equivariant structure unitary up to
+isomorphism, so the equivariantizations are unitarizable.
+
+We recall the formulas used below. With long roots of
+square length two, $\ell=k+h^\vee$ and $\rho$ the Weyl vector,
+write $h_\lambda$ for the exponent of the twist modulo one.
+Then
+\[
+ h_\lambda=\frac{(\lambda,\lambda+2\rho)}{2\ell},
+ \quad s(\eta)=\prod_{\alpha>0}2\sin\frac{\pi(\eta,\alpha)}{\ell},
+ \quad d_\lambda=\frac{s(\lambda+\rho)}{s(\rho)},
+ \quad \FPdim(\cB)=\frac{|P/\ell Q^\vee|}{s(\rho)^2}
+\]
+with weight and coroot lattices $P,Q^\vee$. When the levels
+of two labels sum to at most $k$, fusion is classical. Every
+classical constituent stays inside the alcove and the ratios
+$S_{\lambda\mu}/S_{0\mu}$ are ordinary characters evaluated at
+$\exp(-2\pi i(\mu+\rho)/\ell)$, so the assertion follows from
+Verlinde's formula \cite[(2.4) and (3.1)]{mod:Gan}.
+
+For $G_2$ use labels $ab$ with long node first and
+$2a+b\le k$. At level three the six labels give $(2,144)$.
+Indeed put $r_j=2\sin(\pi j/21)$, $a_0=r_1r_4r_5$ and
+$b_0=r_2r_8r_{10}$. Then $a_0b_0=1$ by $\Phi_{21}(1)=1$.
+Expanding the two triple products gives
+\[
+ b_0-a_0=2\sum_{\substack{j\bmod21\\j\equiv2\bmod3\\7\nmid j}}
+             \sin(2\pi j/21)=\sqrt3,
+ \qquad a_0^2=(5-\sqrt{21})/2.
+\]
+The full progression has sine sum zero, and the omitted term
+has $j=14$. Now $|P/7Q^\vee|=147$ and
+$s(\rho)=a_0 r_3r_6r_9=\sqrt7\,a_0$.
+For label $02$ the six factors of $s(\lambda+\rho)$ have
+indices $3,3,6,9,12,15$, so their product is seven.
+Hence $D=21(5+\sqrt{21})/2$ and $D/d_{02}^2=3$.
+The modular character at $02$ has that codegree by Verlinde
+orthogonality, so Section~\ref{quad:obthree} applies.
+
+For $(G_2)_4\subset(D_7)_1$ \cite[\S4.5]{modelsCRT},
+the integer weights and the dimension $91-14=77$
+at weight one beyond the currents give $A=00+03$.
+The local category is pointed cyclic of order four with
+generator $g$ of twist exponent $7/8$.
+Now $X=F(01)$ is self-dual simple since
+$(01)^2=00+01+10+02$. These four labels have exponents
+$0,1/4,1/2,7/12$, so $g$ is absent from $X^2$ by adjunction.
+Indeed all constituents of the restriction of a local simple
+have its twist. Thus $gX\ne X$, and the four lines with $X,gX$
+exhaust the dimension $4d_A=24+8\sqrt6=4+2(2+\sqrt6)^2$.
+The cyclic group identifies $(2,4)$.
+
+The same argument verifies the model $\cC_{4,8,4}$ of
+\cite[Theorem~5.2, displayed equivalence and proof]{mod:EM}. For
+$(A_3)_8\subset(D_{10})_1$ take modules of degree zero
+for the $C_4$ grading by number of boxes.
+All local modules lie there. Indeed, the local exponents are
+$0,1/2,1/4,1/4$. In the source, $24h_\lambda$ is congruent
+modulo two to $5j(4-j)/4$ in degree $j$. Indeed
+$\|\omega_j\|^2=j(4-j)/4$ and $2(\rho,\omega_j)=j(4-j)$.
+The congruence is unchanged on adding a root since the lattice
+is even and $(\rho,\alpha)$ is integral. Hence only degree
+zero occurs in those restrictions.
+The adjoint square
+\[
+ (101)^2=000+2(101)+020+210+012+202
+\]
+has respective exponents $0,1/3,1/2,2/3,2/3,5/6$.
+Thus $F(101)$ is simple and distinct from its translate
+by a local spinor. Again these two objects with the four local
+lines account for the whole dimension
+$\sqrt{4\FPdim(\cB)}/4=4+2(5+3\sqrt3)^2$, giving $(6,345)$.
+
+The non-pseudo-unitary model $(2,124)$ uses parameter
+$q=e^{\pi i/9}$ for $\cC(B_2,9,q)_{\rm ad}$
+\cite[Example~1]{nonpseudo}. At level sixteen for $\SU(2)$
+take local modules over $0+16$.
+Even labels give the four free orbits and label eight
+splits into two simples by adjunction. The dimension is
+$9/(4\sin^2(\pi/18))$. One product distinguishes the
+two rings at this dimension. The least nonunit dimension is
+$1+2\cos(\pi/9)$, attained by $F(2)$ and the two summands of
+$F(8)$. Indeed $\sin(3\pi/18)=1/2$, and those summands each
+have half the dimension of label eight. Now
+$F(2)^2=\one+F(2)+F(4)$. In $(2,124)$ none of the three
+simples of this dimension occurs in its own square
+\cite[Example~1]{nonpseudo}. Thus the local modules give $(2,140)$.
+At level eight take all modules over $0+8$. Again there are
+four free orbits and a split fixed point, now giving
+$D=5/(2\sin^2(\pi/10))$ and $(2,128)$.
+
+\begin{lemma}\label{mod:evenincl}
+The even module categories of
+\[
+     (B_2)_7\subset(D_7)_1,\qquad
+     (B_2)_{12}\subset(E_8)_1,\qquad
+     (C_3)_4\subset(B_{10})_1
+\]
+realize $(4,22),(4,629),(4,91)$, respectively.
+\end{lemma}
+\begin{proof}
+Use \cite[\S\S3.5--3.6]{modelsCRT} and the adjoint inclusion
+\cite{modelsCKMP}. Write $ab=(a+b/2,b/2)$ in type $B$,
+$abc=(a+b+c,b+c,c)$ in type $C$, with orthogonal coordinates
+of square length $1$ and $1/2$, respectively. Labels have
+sum at most $k$. Parity is $b$ or $a+c$ modulo two.
+An integer conformal weight requires even parity, so $A$
+is even and the grading passes to modules. Both parities
+occur on free images. We therefore seek rank six in dimension
+$D=\FPdim(\cB_A)/2$.
+
+We find the unit, three further pairwise distinct simples
+$U,V,W$ and an actual object $Z$ orthogonal to all four
+of squared norm at most two. For $B_2$ put $v=10,e=02,w=20,r=12$.
+For $C_3$ write $\one,\psi,\sigma$ for the local Ising simples.
+Use
+\[
+\begin{array}{c|ccc|c}
+ &U&V&W&Z\\\hline
+ (B_2)_7     &Fv&Fe&Fw-Fe&Fr-Fv-Fe\\
+ (B_2)_{12}  &Fv&Fe&Fw&Fr-Fw\\
+ (C_3)_4     &\psi&\sigma&F(010)&F(002).
+\end{array}
+\]
+
+Here are the small inner product calculations. By adjunction
+$\langle Fp,Fq\rangle=\sum_{\lambda}[A:\lambda]N_{pq}^\lambda$,
+since all source labels are self-dual. The products used have
+sum of levels at most $k$, so the ordinary Weyl character
+formula suffices. Explicitly extract $e^{\lambda+2\rho}$ in
+\[
+ \frac{\sum_{u,v\in W_{\rm Weyl}}\det(uv)
+        e^{u(p+\rho)+v(q+\rho)}}{\prod_{\alpha>0}(1-e^{-\alpha})},
+\]
+where the Weyl group consists of signed permutations.
+In type $B$ the nonzero labels of integral
+conformal weight through level six are $22,50$ at $k=7$
+and $32,06$ at $k=12$. In the first case $22$ occurs once
+in $A$ by $91-10=81$ at weight one. The label $50$ never
+appears in these products. The nonzero multiplicities of $22$
+are
+\[
+       (vr,ew,er,w^2,wr,r^2)\longmapsto (1,1,1,1,1,3).
+\]
+In the second case $32,06$ occur once each since
+$248-10=154+84$ is the unique decomposition at weight one.
+The label $32$ occurs once in $wr,r^2$ and $06$ once
+in $r^2$, with no other occurrences.
+
+In type $C$ the local exponents are $0,1/2,5/16$.
+These modules are even since odd parity gives odd numerator
+over $32$. Neither $010$ nor $002$ has local constituents
+on induction, by their exponents $3/8,9/8$. The nonzero
+integral weights are $210,121,004$. Of these, only $004$
+occurs in the three products of $010,002$, once in $(002)^2$.
+The sine formula gives $d_{004}=1$, so the multiplicity
+$[A:004]$ is at most one by adjunction with the free line.
+This gives $\langle Z,Z\rangle=1+[A:004]\le2$.
+These calculations prove the table, including positivity of
+each difference by subtraction of the indicated summands.
+
+For clarity here are the dimension checks. Put
+$t=2\cos(\pi/\ell)$, $\ell=10,15,8$ respectively.
+In the preceding sine products $|P/\ell Q^\vee|=(2\ell)^{\rank\mathfrak g}$
+and $\FPdim(\cL)=4,1,4$ respectively. Substitution gives
+\[
+\begin{array}{c|ccc}
+ \ell&10&15&8\\\hline
+ t^4&5t^2-5&-1+4t+4t^2-t^3&-2+4t^2\\
+ d_U&1-2t+t^3&1-2t+t^3&1\\
+ d_V&-3-2t+2t^2+t^3&1+2t+t^2&\sqrt2\\
+ d_W&1&-2-t+2t^2+t^3&2t+t^2\\
+ d_Z&-4+2t+2t^2&4t+2t^2&-2-4t+2t^2+2t^3\\
+ D&-20-20t+20t^2+12t^3&30t+45t^2+15t^3&16t^2+8t^3
+\end{array}
+\]
+and $D=1+d_U^2+d_V^2+d_W^2+d_Z^2/2$. If $Z$ were simple the
+sum would exceed $D$. Thus $Z$ splits into two distinct
+simples. Their squared dimensions sum to at least $d_Z^2/2$.
+Equality is forced and no other simples remain. The respective dimensions lie in
+$(96,97),(343,344),(105,106)$, proving the identifications.
+\end{proof}

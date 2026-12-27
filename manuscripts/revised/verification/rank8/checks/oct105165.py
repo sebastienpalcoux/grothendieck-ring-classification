@@ -142,7 +142,7 @@ def coeff(d):
                   (3,(7,5,2,1,2,1,4,2))])
     return z
 
-def verify_units(d,C,M,z):
+def verify_units(d,C,M,G):
     for j,(m,v) in enumerate(C):
         if 1<=j<=3:
             p,r = [(3,2),(5,4),(d//3,2)][j-1]
@@ -150,25 +150,29 @@ def verify_units(d,C,M,z):
             assert integral_norm(power(v,r,M),p*m**r,M)==1
         else:
             assert integral_norm(v,m,M)==1
-    # Test the eight unit classes by reduction at degree-one primes.
-    span = {0}
-    for p in range(13,1000,2):
-        if any(p%j==0 for j in range(2,isqrt(p)+1)):
-            continue
-        X = [x for x in range(p) if (x**4-x**3-4*x*x+4*x+1)%p==0]
-        Y = [y for y in range(p) if (y*y-y-(d-1)//4)%p==0]
-        for x,y in product(X,Y):
-            u = [sum(c*x**j for j,c in enumerate(a)) for a in z]
-            phi = [u[i//2]*(1-y if i%2 else y) for i in n]
-            mask = 0
-            for j,(m,v) in enumerate(C[:1]+C[4:]):
-                a = sum(a*b for a,b in zip(phi,v))*pow(m,-1,p)%p
-                assert a
-                mask |= int(pow(a,(p-1)//2,p)!=1)<<j
-            span |= {x^mask for x in span}
-        if len(span)==256:
-            return
-    raise AssertionError("unit classes")
+    # Test positivity and local squareness modulo four. An odd
+    # denominator m is cleared by multiplying the unit by m^2.
+    squares={tuple(x%4 for x in mul(a,a,M)) for a in product((0,1),repeat=8)}
+    units=[one]
+    for m,v in C[:1]+C[4:]:
+        u=tuple(m*x for x in v)
+        units.extend([mul(a,u,M) for a in units])
+    positive=[i for i,a in enumerate(units) if len(positive_minors(a,M,G))==8]
+    local=[i for i,a in enumerate(units) if tuple(x%4 for x in a) in squares]
+    assert set(positive)&set(local)=={0}
+    assert (positive,local)=={21:([0,15],[0,14]),
+                              33:([0,15,49,62],[0,14,50,60])}[d]
+
+def positive_minors(v,M,G):
+    h = [sum(a*b for a,b in zip(row,v)) for row in G]
+    a = [[sum(x*y for x,y in zip(M[i][j],h)) for j in n] for i in n]
+    minors = []
+    for i in range(1,9):
+        u = determinant([r[:i] for r in a[:i]])
+        if u<=0:
+            break
+        minors.append(u)
+    return minors
 
 def square_data(a,p):
     v = 0
@@ -196,9 +200,9 @@ def at_three(v,M):
     assert not r and t%3
     return -1 if (t+8)%3==0 else 1
 
-def classes(d,M,G,z):
+def classes(d,M,G):
     C = coeff(d)
-    verify_units(d,C,M,z)
+    verify_units(d,C,M,G)
     signs = [at_three(v,M) if d==21 else 1 for m,v in C]
     # Scalars are immaterial throughout. The numerator has the same signs.
     allc = [(one,1)]
@@ -211,14 +215,7 @@ def classes(d,M,G,z):
     for v,sgn in allc:
         if sum(v)<=0:
             continue
-        h = [sum(a*b for a,b in zip(row,v)) for row in G]
-        a = [[sum(x*y for x,y in zip(M[i][j],h)) for j in n] for i in n]
-        minors = []
-        for i in range(1,9):
-            u = determinant([r[:i] for r in a[:i]])
-            if u<=0:
-                break
-            minors.append(u)
+        minors=positive_minors(v,M,G)
         if len(minors)!=8:
             continue
         assert isqrt(minors[7])**2==minors[7]
@@ -290,7 +287,7 @@ def caps(d):
 
 def initial(d):
     M,G,z=normal_data(d)
-    C,U=classes(d,M,G,z)
+    C,U=classes(d,M,G)
     H=list(caps(d))
     yield (d,len(C),len(H))
     for a in M:
@@ -304,21 +301,14 @@ def input_data():
     return ''.join(' '.join(map(str,row))+'\n'
                    for d in (21,33) for row in initial(d))
 
-# The endpoints of the interval and all multipliers have denominator 1000.
-# Rows are a,b,x,y,t,r_1,...,r_7 for the energy lower bound.
+# Rows are 40 times x,y,t,r_1,...,r_7 for the energy lower bound.
 planes = {21:[
- (115,143,17288,9869,10204,1350,1121,550,750,1250,800,1700),
- (115,143,18981,12487,10204,1150,700,650,600,850,1450,2200),
- (115,143,17787,11021,10204,1300,700,600,850,950,1200,1890),
- (115,129,28717,17063,14534,1268,1050,550,850,1250,750,1800),
- (115,129,23730,7462,14534,1100,1300,800,500,750,1050,1750),
- (115,129,36205,16912,14534,950,1350,700,700,600,1150,1700),
- (129,143,2697,4758,383,1250,1050,500,847,1300,800,1741),
- (129,143,3701,3834,1434,850,1300,750,700,650,1183,1650)],
+ (1052,776,300,56,36,24,36,52,28,68),
+ (492,172,299,39,53,33,25,25,43,66),
+ (808,420,300,32,52,28,32,24,48,68)],
  33:[
- (115,143,20884,7594,10152,978,700,1300,550,750,1900,1050),
- (115,143,17848,11145,10204,1000,650,1050,550,700,2150,1300),
- (115,143,45125,23810,10204,950,450,1000,750,950,2200,1150)]}
+ (764,320,396,40,28,48,20,32,84,40),
+ (1468,856,396,40,24,40,28,28,88,52)]}
 
 def fourier(j,A):
     # Columns i=1,...,7 are read in inverse order of group elements.
@@ -355,9 +345,13 @@ def upper(z):
 
 def energy(d,spectra):
     zero=(0,)*7
-    x,y=(F(3,2),F(1,2)) if d==21 else (F(2),F(3,4))
-    z=linear(d,x,y,F(1),zero,zero)
-    z1=linear(d,F(31,4),F(19,4),F(1),zero,zero)
+    if d==21:
+        low=F(124,1000)
+        pairs=((F(7,4),F(1,4)),(F(5,2),F(1)))
+    else:
+        low=F(116,1000)
+        pairs=((F(3,2),F(3,4)),(F(31,4),F(19,4)))
+    z=[linear(d,x,y,F(1),zero,zero) for x,y in pairs]
     mixed=[]
     for i in range(7):
         v=I[i][:7]
@@ -366,13 +360,13 @@ def energy(d,spectra):
                       for A,B in ((v,zero),(zero,v),(zero,tuple(-c for c in v)))])
     pure=[]
     for p in planes[d]:
-        a,b,x,y,t,*r=(F(u,1000) for u in p)
+        x,y,t,*r=(F(v,40) for v in p)
         u=linear(d,x,y,t,[-s*s for s in r],[2*s for s in r])
-        h=max(t*z+upper(z) for z in (a,b))
-        pure.append((a,b,u,h))
+        h=max(t*v+upper(v) for v in (low,F(143,1000)))
+        pure.append((u,h))
     worst=F(0)
     for w in spectra:
-        assert max(bound(z,w),bound(z1,w))>F(116,1000)
+        assert max(bound(u,w) for u in z)>low+F(1,10000)
         # Mixed signs. Upper bound the contribution of each position.
         s=F(0)
         for group in mixed:
@@ -381,10 +375,8 @@ def energy(d,spectra):
             s+=max(yp**2,yn**2)/p
         worst=max(worst,s)
         assert s<F(16,5)
-        # Pure signs. Check both halves including their common endpoint.
-        for a,b in ((115,129),(129,143)):
-            assert any(u<=F(a,1000) and F(b,1000)<=v and
-                       bound(h,w)>m+F(1,10**6) for u,v,h,m in pure)
+        # Pure signs. Both endpoints of one interval use the same plane.
+        assert any(bound(u,w)>h+F(1,2500) for u,h in pure)
     print('d =',d,'spectra',len(spectra),'energy below',
           F(floor(1000*worst)+1,1000))
 
@@ -402,8 +394,8 @@ def verify(text):
         else:
             assert tag=='test' and len(v)==10
             rows[d].append(mode_weights(e,v))
-    assert profile==[(21,4,7),(21,5,35),(21,6,0),(33,4,1),
-                     (33,5,5),(33,6,49),(33,7,4)]
+    assert profile==[(21,4,7),(21,5,44),(21,6,0),(33,4,2),
+                     (33,5,5),(33,6,47),(33,7,9)]
     for d,W in rows.items():
         assert len(W)==sum(n for a,e,n in profile if a==d)
         energy(d,W)

@@ -1,0 +1,47 @@
+Numerical checks accompanying the rank-four paper
+These computations do not replace the proofs in the paper.
+
+$ python3 verify.py
+15 rows agree with their models, the product sheet and rings.json.
+All 960 coefficients and 3840 associativity equations checked.
+15 based isomorphism classes and 15 distinct pairs (a,b).
+9 self-dual rings, 6 rings with a nontrivial dual pair.
+All 15 characteristic polynomials and displayed dimensions verified.
+Both sharp bounds are attained only in row 15.
+Selected arithmetic in degrees 2, 3 and 4 and the E8 period basis verified.
+
+$ python3 recognize.py
+h: 5592 self-dual and 160 dual-pair tensors before associativity.
+  15 based classes for the fifteen target values.
+squared norms and a: 66 self-dual and 10 dual-pair tensors before associativity.
+  15 based classes for the fifteen target values.
+(a,b): 3640 self-dual and 27 dual-pair tensors before associativity.
+  19 based classes for the fifteen target values.
+  Additional classes (row sharing the pair, tensor digits in a chosen order):
+  [(7, '0000102020'), (11, '0001011323'), (12, '0000104040'), (12, '0000103131')]
+
+$ python3 recognize.py --digits 2 6110001001
+Valid fusion ring. (a,b) = (2, 192)    Sorted L = [4, 4, 42]    h = 468
+Row 15. Near(C3,6). Input indices for 1, X, Y, Z = (0, 1, 2, 3).
+
+$ python3 recognize.py --digits 4 0000100202
+Valid fusion ring. (a,b) = (4, 160)    Sorted L = [4, 12, 12]    h = 192
+No categorification over C by the rank-four classification.
+
+All 90 product cells and 15 recognition pairs in the rendered sheet agree with the catalogue.
+All 150 tensor digits in each of the two rendered ring tables agree with the catalogue.
+Row, pair, score and ten-digit queries agree for every model.
+All 360 permutations of the model tensors matched. All 360 unit mutations rejected.
+JSON test cases for arrays, records and malformed data passed.
+
+$ g++ -std=c++17 -O2 census/census.cpp -o census-check
+$ ./census-check
+self-dual 8883
+non-self-dual 94
+total 8977
+
+PDF page counts and link destinations checked.
+bounds (3), census (1), products (1), rank4 (11), recognition (4)
+Clean three-pass pdfLaTeX builds agree on extracted text and word positions.
+bounds, census, products, rank4, recognition
+All checks passed.

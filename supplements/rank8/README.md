@@ -1,6 +1,6 @@
 # Rank-eight current supplement
 
-**23 December 2026.** All 4,500 rings in the published rank-eight census through multiplicity three have a decision. There are **4,404 general exclusions and 96 unitary realizations**.
+**27 December 2026.** All 4,500 rings in the published rank-eight census through multiplicity three have a decision. There are **4,404 general exclusions and 96 unitary realizations**.
 
 | Exact multiplicity | Rings | General exclusions | Unitary models | Open |
 |---:|---:|---:|---:|---:|
@@ -9,17 +9,18 @@
 | 3 | 3,527 | 3,508 | 19 | 0 |
 | **Total** | **4,500** | **4,404** | **96** | **0** |
 
-The [joint paper](../../manuscripts/revised/rank8.pdf) classifies [133 distinct rings](../../manuscripts/revised/catalogues/rank8.json), with 37 above the census limit. Complete human verification is pending.
+The [joint paper](../../manuscripts/revised/rank8.pdf) classifies [134 distinct rings](../../manuscripts/revised/catalogues/rank8.json), with 38 above the census limit. Complete human verification is pending.
 
 | Paper row | Earlier label or Atlas profile | Construction |
 |---:|---|---|
-| 94 | A1 · [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) | [Quaternion ring by a unitary associator](../../manuscripts/revised/rank8.pdf#page=1307) |
-| 96 | [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) | [Fibonacci Hecke dual H₄](../../manuscripts/revised/rank8.pdf#page=213) |
-| 98 | [Rank8-D10P](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-D10P) | [Liu’s fixed point planar algebra and the symmetric square](../../manuscripts/revised/rank8.pdf#page=417) |
-| 126 | A2 | [Unitary graph construction for ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1321) |
-| 128 | [Rank8-Q17](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-Q17) | [Bimodules over 1 + U₇, with the same center as Nos. 123 and 127](../../manuscripts/revised/rank8.pdf#page=1015) |
-| 130 | A3 | [Morita dual of ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1326) |
-| 133 | A4 | [Near-group category C₇ + 42](../../manuscripts/revised/rank8.pdf#page=1345) |
+| 94 | A1 · [R8_3_928](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_928) | [Quaternion ring by a unitary associator](../../manuscripts/revised/rank8.pdf#page=1297) |
+| 96 | [R8_3_1154](https://sebastienpalcoux.github.io/grothendieck-ring-classification/case.html?id=R8_3_1154) | [Fibonacci Hecke dual H₄](../../manuscripts/revised/rank8.pdf#page=211) |
+| 98 | [Rank8-D10P](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-D10P) | [Liu’s fixed point planar algebra and the symmetric square](../../manuscripts/revised/rank8.pdf#page=420) |
+| 103 | [Rank8-H40](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-H40) | [Two regular orbits over Fibonacci and semion](../../manuscripts/revised/rank8.pdf#page=286) · [Certificate](../../manuscripts/revised/verification/rank8/checks/he40.py) |
+| 127 | A2 | [Unitary graph construction for ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1310) |
+| 129 | [Rank8-Q17](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-Q17) | [Bimodules over 1 + U₇, with the same center as Nos. 124 and 128](../../manuscripts/revised/rank8.pdf#page=1008) |
+| 131 | A3 | [Morita dual of ℛ₁₅](../../manuscripts/revised/rank8.pdf#page=1315) |
+| 134 | A4 | [Near-group category C₇ + 42](../../manuscripts/revised/rank8.pdf#page=1334) |
 
 The [verification package](../../manuscripts/revised/verification/rank8/README.md) accompanies the census-free proofs. A separate comparison gives the [96 Atlas basis maps](../../manuscripts/revised/catalogues/rank8-atlas.json). Run `python3 manuscripts/revised/catalogues/compare_rank8.py` from the repository root to check all 49,152 structure constants against the earlier profiles. The [model guide](../../site/dist/data/rank8_models.json) keeps the original supplementary identifiers and gives the current manuscript row in the `number` field.
 

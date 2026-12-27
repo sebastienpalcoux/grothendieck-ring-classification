@@ -1,4 +1,4 @@
-\\ Extracted from Palcoux and Wang, rank 8, v3. See README.md.
+\\ Exact connection and closure. Credits and license in README.md.
 \\ Rank eight, the two graphs at index 4+sqrt(13).
 \\ Both sectors use 12..19 for odd vertices. In sector 0 slots 8..11 are unused.
 P0='Z^4-3*'Z^3+'Z^2-3*'Z+1;

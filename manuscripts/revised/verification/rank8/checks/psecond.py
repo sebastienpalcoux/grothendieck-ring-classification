@@ -81,9 +81,18 @@ def run():
                 results = [s for w in W for s in signs(D,w)]
                 print("frames",len(W),"sign tests passed",results)
                 if results:
-                    passed.append((a,b,l))
-    print(f"Second Pell: {count} triples through 2^{pell.BITS}, surviving",passed)
-    assert passed == [(1,3,3)]
+                    passed.append((a,b,l,D,W))
+    survivors = [(a,b,l) for a,b,l,D,W in passed]
+    print(f"Second Pell: {count} triples through 2^{pell.BITS}, surviving",survivors)
+    assert survivors == [(1,3,3)]
+    _,_,_,D,W = passed[0]
+    assert D.K.ds == (8,24,12) and D.w == (1152,384,224,320)
+    coeff = [Q(d*x,8*D.n) for d,x in zip(D.K.ds,D.adj[1:])]
+    assert coeff == [0,-1,-1]
+    assert len(W) == 1 and list(signs(D,W[0])) == [('0','1','0')]
+    print("Second Pell: 16H in the radical basis",D.w)
+    print("Second Pell: basis of the complement, scaled by 16",W[0])
+    print("Second Pell: coefficients at 8, 24, 12",tuple(map(int,coeff)))
 
 
 if __name__ == "__main__":

@@ -150,9 +150,9 @@ async function noOverflow(page, width, route) {
       for (const m of [6,10,12,19]) assert.equal(await bandCell(m).count(),0);
       const revised = atlas.locator('#revised-editions');
       assert.equal(await revised.locator('tbody tr').count(), 7);
-      assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 8'}).innerText(), new RegExp(`\\b133\\s+${rankEightPages}\\b`));
+      assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 8'}).innerText(), new RegExp(`\\b134\\s+${rankEightPages}\\b`));
       assert.match(await revised.getByRole('link',{name:'Rank 8 PDF'}).getAttribute('href'), /manuscripts\/revised\/rank8\.pdf$/);
-      assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 6'}).innerText(), /61\s+98/);
+      assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 6'}).innerText(), /61\s+95/);
       assert.match(await revised.getByRole('link',{name:'Rank 7 PDF'}).getAttribute('href'), /manuscripts\/revised\/rank7\.pdf$/);
       await atlas.locator('#atlas-paper-archive summary').click();
       const rank7Card = atlas.locator('.paper-card').filter({hasText:'Rank-seven Grothendieck rings'});
@@ -163,7 +163,7 @@ async function noOverflow(page, width, route) {
       await atlas.locator('#rank-seven-m5 details[open]').waitFor();
       assert.match(await atlas.locator('#rank-seven-m5').innerText(),/9,978 admit no complex categorification/);
       assert.match(await atlas.locator('#review-classification-scope').innerText(), /ranks 2–8.*ranks 9–12/);
-      const reviewedRank5 = atlas.locator('#rank-five').getByRole('link', {name:'30-page paper',exact:true});
+      const reviewedRank5 = atlas.locator('#rank-five').getByRole('link', {name:'27-page paper',exact:true});
       assert.match(await reviewedRank5.getAttribute('href'), /manuscripts\/revised\/rank5\.pdf$/);
       await atlas.goto(base+'/index.html?rank=8&m=3#rings', {waitUntil:'networkidle'});
       await atlas.locator('#ring-cards .ring-card').first().waitFor();
@@ -173,9 +173,15 @@ async function noOverflow(page, width, route) {
       assert.match(await atlas.locator('#ring-cards').innerText(), /R8_3_1154/);
       assert.match(await atlas.locator('#ring-cards').innerText(), /R8_3_928/);
       await atlas.locator('#catalogue-scope').click();
-      assert.match(await atlas.locator('#catalogue-context').innerText(), /133 realized rings at rank 8/);
-      assert.equal(await atlas.locator('.ring-card').count(),133);
+      assert.match(await atlas.locator('#catalogue-context').innerText(), /134 realized rings at rank 8/);
+      assert.equal(await atlas.locator('.ring-card').count(),134);
       assert.match(await atlas.locator('#ring-cards').innerText(), /Rank8-127/i);
+      for (const q of ['#103', 'H40', 'ℋ₄₀']) {
+        await atlas.locator('#catalogue-search').fill(q);
+        assert.equal(await atlas.locator('.ring-card').count(),1);
+        assert.match(await atlas.locator('#ring-cards').innerText(), /Rank8-H40/i);
+      }
+      await atlas.locator('#catalogue-search').fill('');
       assert.match(await atlas.locator('#ring-cards').innerText(), /Rank8-D10P/i);
       assert.match(await atlas.locator('#ring-cards').innerText(), /Rank8-Q17/i);
       assert.match(await atlas.locator('#ring-cards').innerText(), /Rank8-C7m42/i);

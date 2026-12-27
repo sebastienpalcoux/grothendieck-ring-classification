@@ -1,0 +1,144 @@
+\section{Actions of two or three lines}\label{sec:lines}
+The next two arguments apply before any bound on the dimension.
+The noncommutative cases have been dealt with, so suppose the
+ring commutative.
+
+\subsection{Three lines acting freely}
+\begin{proposition}\label{prop:threefree}
+If the full group of lines has order three and acts transitively
+on the three noninvertibles,
+the ring is $\Fib\boxtimes\Vec_{C_3}$.
+\end{proposition}
+\begin{proof}
+Choose a generator $g$ and the unique self-dual member $X$
+of the free orbit, since duality on that orbit has the form
+$i\mapsto c-i$. Then
+\[
+    X^2=\one+aX+b(gX+g^2X),\qquad k=a+2b,\quad l=a-b .
+\]
+For $b=0$ the rank-two classification gives $a=1$.
+Otherwise $k\ge2$. Put $d=d_X=(k+\sqrt{k^2+4})/2$.
+By Lemma~\ref{lem:twodim} we can take a positive conjugate. We have
+$D=3(1+d^2)$ and $K=\Q(\sqrt{k^2+4})$, of conductor $c$.
+Each nontrivial character of $C_3$ extends with $X$ taking
+either root $z$ of $z^2=1+lz$, giving codegree $3(1+z^2)$.
+These lie in $K$ by Lemma~\ref{lem:columns}. This excludes
+$k=2$, $l=-1$ by the distinct fields.
+
+Only $\one,X$ have nonzero second indicators, with values
+$1,\epsilon$, $\epsilon=\pm1$. Thus the two Fourier coefficients
+at the Perron pair are
+\[
+ \widehat x=-\frac{k}{3\sqrt{k^2+4}},\qquad
+ \widehat y=\frac{2\epsilon-k}{3\sqrt{k^2+4}}.
+\]
+For odd $c$ one has $\eta(2)=-1$ if $c=5$ or $13$. If
+$k=3$ then $c=13$. For $k\ge4$ projection alone gives
+$c\le9+36/k^2\le11.25$, so the only possible conductors are
+five and eight. At eight the choice $(2,1)$ in
+Lemma~\ref{lem:rotation} gives
+\[
+          (3k-2)^2/(k^2+4)\le36/8,
+\]
+false for $k\ge4$. At odd conductor use $(4,1)$ to obtain
+\[
+          (5k-2)^2/(k^2+4)\le81/c .
+\]
+This fails at $k=3$ and at $k>4$. Equality at $k=4$ is
+impossible by Corollary~\ref{lem:allmodes}. Indeed $l=1$
+or $-2$, and $-2$ has the wrong field. On either remaining
+pair for $l=1$ the additional Fourier coefficient of this
+combination has modulus $|5-2\epsilon|/(3\sqrt5)>0$.
+\end{proof}
+
+\subsection{Lines fixing the whole complement}
+\begin{lemma}\label{lem:allfixed}
+If the full line group has order $p=2$ or $3$ and fixes every
+noninvertible, all simple dimensions are integral.
+\end{lemma}
+\begin{proof}
+Each of the $p-1$ nontrivial characters of the group extends
+by zero and has codegree $p$, since the lines in any product
+of two noninvertibles occur with equal multiplicities. Suppose
+some simple dimension is irrational. There is a positive
+conjugate by Theorem~\ref{thm:exceptions}. Indeed $(2,124)$
+has no nonidentity line and in $(2,40)$ and $(2,97)$ the
+involution exchanges $P,Q$. The two orders now coincide and
+$\Q(d)$ has degree at least two. Lemma~\ref{lem:two} excludes
+$p=2$. For $p=3$, Lemma~\ref{lem:ordinary} forces $D$ rational.
+
+Write $g$ for a generator. Commutativity gives $FI(U)=U\sum_X XX^*$,
+so $I(\one),I(g),I(g^2)$ have squared norms six and mutual
+inner products three. The fixed action trivializes the pointed
+associator, so $\nu_3(g)=1$. The twist moments on $I(g)$
+give each cube root weight $D/3$. Neither label of codegree
+three can occur there. It would exhaust the twist-one weight
+with a single label, contradicting the overlap three with
+the multiplicity-free $I(\one)$. The Perron orbit also avoids $I(g)$, since the vacuum
+is absent and \eqref{eq:induct} and symmetry give
+$\psi(FA_{d^\sigma})=1$ for each nontrivial group character
+$\psi$, excluding nonidentity lines from $FA_{d^\sigma}$.
+The same holds for $I(g^2)$. At most two positions in $I(\one)$
+remain. With sum three and squared norm at most six, both
+multiplicity lists there must be $1,2$ up to order.
+Their inner product is at least four, a contradiction.
+\end{proof}
+
+\subsection{A free involution}\label{sec:freeinvolution}
+\begin{proposition}\label{prop:freeinvolution}
+For $D$ quadratic and exactly two lines, a fixed-point-free
+involution gives $\cP_{10}$, ring $(1,24)$.
+\end{proposition}
+\begin{proof}
+Let $g$ be the involution. The orbit quotient $R/(g-1)$ is
+a rank-three based ring, since the unit coefficient is the
+sum at $\one,g$ upstairs and gives the duality delta.
+The Perron row $(1,x,y)$ generates $K$ since its field
+contains $D$ and has degree at most three. The other rows
+are its conjugate and $(1,u,v)$ with integral entries.
+All orbits are therefore self-dual. From $1+ux+vy=0$ and
+$x,y>1$ we have $uv<0$, $\gcd(u,v)=1$.
+Set $F=D/2$, $f=1+u^2+v^2$ and let $h$ be the index
+of the image of the quotient in $\cO_K$.
+Lemma~\ref{lem:index} gives
+\[
+ N_K(F)=cfh^2,\qquad \Tr_K(1/F)=1-1/f,
+ \qquad c=\disc K .
+\]
+The involution fixes $x,R$ in both quadratic exceptions of
+Theorem~\ref{thm:exceptions}, so a positive conjugate exists here.
+Projection on the Perron pair gives
+$c(1/D-1/D')^2\le1$. Thus
+\[
+       c(f-1)^2-4f^2\le4f/h^2,\qquad
+       c(f-1)^2h^2-4f=z^2,\quad z\in\Z ,
+\]
+where the second identity follows by taking
+$z=(F-F')/(h\sqrt c)$ and noting that its square is integral.
+
+At $c\ge5$ the first bound gives $f\le13$, leaving $3,6,11$
+by coprimality. At $c\ge8$ it gives $f=3$ and $c\le12$.
+For $f=11$ we must have $c=5$, $h=1$, $z^2=456$.
+For $f=6$, $z^2=125h^2-24$ forces $3\mid h,z$ modulo three,
+impossible modulo nine. Hence the last row is $(1,1,-1)$
+up to order and $y=x+1$. With orbit classes $U,V$, reciprocity
+and this row give
+\[
+ U^2=\one+k(U+V),\qquad UV=kU+(k+1)V,\qquad
+ V^2=\one+(k+1)(U+V).
+\]
+Thus $x=k+\sqrt{k^2+k+1}$. The radicand is odd and never
+divisible by five. Therefore $c=12$ and the first bound gives
+$h=1$. As $\Z+\Z x$ is the projected order,
+$2\sqrt{k^2+k+1}=\sqrt{12}$ and $k=1$.
+
+The square of a lift of $U$ is self-dual and contains just
+one member of each outside orbit, so both orbits consist of
+self-duals. Choose lifts $X,Y$ with $X^2=\one+X+Y$.
+Reciprocity gives $XY=X+AY$, $Y^2=\one+AX+BY$ with
+$A,B\in\{2,\one+g,2g\}$. Associativity gives $A^2=A+B$.
+Setting $g=-1$ leaves $A=B=2$ or $A=B=\one+g$. The former
+gives a rank-three subcategory excluded by \cite{ostrik3}.
+The latter is realized by labels $10,2,4$ for $g,X,Y$ at
+level ten.
+\end{proof}

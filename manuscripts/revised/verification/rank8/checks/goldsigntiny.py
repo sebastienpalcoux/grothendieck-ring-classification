@@ -96,9 +96,8 @@ def run():
     print("  remaining pairs",sorted(set((g,h,i,k) for g,h,a,b,i,k,*_ in L)))
     S=set(ordinary())
     assert min(S)==Q(1,6) and max(s.numerator for s in S)==77
-    from goldsignlow import primitive
-    for n in range(24,40,3):
-        assert all(s.numerator%primitive(n) for s in S)
+    from goldsignlow import possible_primes
+    assert possible_primes(S,24)=={47}
 
 
 if __name__=="__main__":

@@ -1,0 +1,340 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{13,67,115}
+\usepackage[colorlinks=true,allcolors=ink,linktoc=page]{hyperref}
+\hypersetup{pdftitle={Recognizing categorifiable fusion rings of rank four},
+ pdfsubject={AI-assisted research note. Complete human verification is pending.}}
+\DeclareMathOperator{\Rep}{Rep}
+\newcommand{\Fib}{\mathrm{Fib}}
+\newtheorem{theorem}{Theorem}
+\def\digitgroups#1#2#3#4#5#6#7\stop{\texttt{#1#2#3\,#4#5#6\,#7}}
+\newcommand{\digits}[1]{\digitgroups#1\stop}
+\allowdisplaybreaks
+\raggedbottom
+\title[Recognizing categorifiable fusion rings]{Recognizing categorifiable fusion rings of rank four}
+\dedicatory{\normalfont\small AI-assisted research note. Complete human verification is pending.}
+\date{}
+\thanks{We use the classification and row order of the accompanying paper by
+J.~Dong, S.~Palcoux and A.~Plessis, \emph{Grothendieck rings of
+complex fusion categories: rank 4}, Theorem~1.1 and Table~1.}
+% Preserve large operators and delimiters when copying text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\begin{document}
+\begin{abstract}
+One integer computed from the fusion coefficients decides whether a
+rank-four fusion ring admits a complex categorification. In the affirmative
+case it also determines the based ring. We prove this and a second test
+using only squared matrix norms and duality, assuming the rank-four classification.
+\end{abstract}
+\maketitle
+
+Let $R$ be a fusion ring with distinguished basis $X_0=1,X_1,X_2,X_3$,
+involution $i\mapsto i^*$ and coefficients $N_{ij}^k=[X_iX_j:X_k]$.
+It is commutative, since the complexified regular algebra is closed under
+adjoints, hence semisimple, of dimension four and with a one-dimensional
+representation. Put $a=\#\{i:i=i^*\}$. The following two tests apply to any such ring,
+without a bound on its dimension or multiplicities.
+\[
+ L_{X_i}=\sum_{j,k}(N_{ij}^k)^2,\qquad
+ L=\operatorname{sort}(L_{X_1},L_{X_2},L_{X_3}),\qquad
+ h=a\sum_{i,j,k}(N_{ij}^k)^3 .
+\]
+The classification gives the fifteen rows of Table~\ref{table}. We will show that
+either $(a,L)$ alone or $h$ alone detects membership and identifies the row.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlccrc@{}}
+\toprule
+ & Unitary realization & $a$ & $L$ & $h$ & $t_{ijk}$ \\
+\midrule
+1 & $\mathrm{Vec}_{C_2\times C_2}$ & 4 & $(4,4,4)$ & 64 & \digits{0000100000}\\
+2 & $\mathrm{Vec}_{C_4}$ & 2 & $(4,4,4)$ & 32 & \digits{0001010000}\\
+3 & Tambara--Yamagami on $C_3$ & 2 & $(4,4,6)$ & 36 & \digits{0110001001}\\
+4 & $\Fib\boxtimes\mathrm{Vec}_{C_2}$ & 4 & $(4,6,6)$ & 80 & \digits{0000101010}\\
+5 & $\Rep(D_{10})$ & 4 & $(4,7,7)$ & 88 & \digits{0001010110}\\
+6 & $\Fib\boxtimes\Fib$ & 4 & $(6,6,9)$ & 100 & \digits{1000111011}\\
+7 & $\mathrm{PSU}(2)_6$ & 4 & $(4,8,8)$ & 96 & \digits{0000101111}\\
+8 & Principal even part of $S'$ & 2 & $(4,8,8)$ & 48 & \digits{0001011111}\\
+9 & $\mathrm{PSU}(2)_7$ & 4 & $(7,9,10)$ & 120 & \digits{0011101111}\\
+10 & $\Rep(A_4)$ & 2 & $(4,4,10)$ & 52 & \digits{2110001001}\\
+11 & Haagerup even part $\mathcal H_1$ & 4 & $(8,13,20)$ & 244 & \digits{0011111122}\\
+12 & Principal even part of $2D2$ & 4 & $(4,20,20)$ & 320 & \digits{0000102222}\\
+13 & Near-group $(C_3,3)$ & 2 & $(4,4,15)$ & 90 & \digits{3110001001}\\
+14 & Even part of $E_8$ & 4 & $(6,11,24)$ & 300 & \digits{1000111123}\\
+15 & Near-group $(C_3,6)$ & 2 & $(4,4,42)$ & 468 & \digits{6110001001}\\
+\bottomrule
+\end{tabular*}
+\caption{The two tests. Write $X_2^*=X_3$ for $a=2$.
+The symmetric tensor $t_{ijk}=[X_iX_jX_k:1]=N_{ij}^{k^*}$ is given
+by the digits in lexicographic order
+$111,112,113\,|\,122,123,133\,|\,222,223,233,333$.}
+\label{table}
+\end{table}
+
+For comparison take $W=\sum_i X_i$, $b=[W^4:1]$. The pair $(a,b)$
+separates the fifteen rows, but an abstract ring can give the same pair.
+For example, take the commutative ring on $1,g,X,Y$ with
+$g^2=1$, $gX=Y$ and $X^2=1+2Y$. It has trivial duality and
+$(a,b)=(4,160)$ as in row 7, yet $L=(4,12,12)$ and $h=192$.
+
+\section{Recognition from matrix norms}
+Multiplication by $X$ has squared Frobenius norm
+$L_X=\operatorname{Tr}(N_XN_X^{\mathsf t})$. Each product is nonzero
+by positivity of Frobenius--Perron dimensions. Hence $L_X\ge4$,
+with equality precisely for invertible $X$, since $XX^*$ contains the unit.
+
+\begin{theorem}\label{thm:norms}
+A rank-four fusion ring is categorifiable over $\mathbb C$ if and
+only if the number $a$ of self-dual basis elements and the sorted
+list of $L_X$ for $X\ne1$ occur together in Table~\ref{table}.
+They identify its row uniquely.
+\end{theorem}
+\begin{proof}
+By the classification it suffices to prove uniqueness among
+\emph{all} rank-four fusion rings for every listed entry.
+Write $G$ for the group of invertibles.
+
+\emph{Nontrivial $G$.}
+At order four $a$ distinguishes the two groups. At order three
+the only remaining element $X$ has $X^2=\sum_{g\in G}g+mX$,
+so $L_X=6+m^2$ determines $m$.
+
+Let $G=\{1,g\}$ with remaining elements $X,Y$.
+The entries with $|G|=2$ have $L_X=L_Y=l\in\{6,7,8,20\}$.
+When $gX=Y$ one has $X^2=g^i+pX+qY$, where $i=0$ or $1$
+according as $a=4$ or $2$. Since $l=4+2(p^2+q^2)$,
+only the pairs $(1,0),(1,1),(2,2)$ occur up to order, and
+interchanging $X,Y$ interchanges $p,q$.
+
+When $gX=X$ a dual pair is impossible. Indeed then
+$XY=1+g+p(X+Y)$ and $X^2=pX+qY$ by reciprocity, giving
+$q^2=p^2+2$ from $(X^2)Y=X(XY)$. For self-dual $X,Y$ write
+\[
+ X^2=1+g+pX+qY,\qquad Y^2=1+g+rX+sY,\qquad XY=qX+rY .
+\]
+Associativity and the norms give
+\[
+ 2+pr+qs=q^2+r^2,\qquad l-4=p^2+2q^2+r^2=q^2+2r^2+s^2.
+\]
+At $l=20$, squares modulo eight give $q,r$ even
+($q$ odd would require $p^2+r^2\equiv6$), hence also $p,s$ even.
+This contradicts the first identity modulo four.
+Otherwise $2\le q^2+r^2\le 2(l-4)/3<3$, so $q=r=1$,
+$p=s=0$ and $l=7$.
+
+\emph{Only the unit invertible.}
+All four candidate rows here are self-dual with nonunit norms
+\[
+ (6,6,9),\quad (6,11,24),\quad (7,9,10),\quad (8,13,20).
+\]
+Choose $X\ne1$ minimizing $L_X$. In the order $1,X,Y,Z$ let
+\[
+ N_X=\begin{pmatrix}
+ 0&1&0&0\\ 1&u&b&c\\ 0&b&v&e\\ 0&c&e&w
+ \end{pmatrix},\qquad
+ u^2+v^2+w^2+2(b^2+c^2+e^2)=L_X-2\le6 .
+\]
+In particular $b,c,e\in\{0,1\}$.
+
+If $b=c=0$ then $X^2=1+uX$ with $u>0$. The block on $Y,Z$
+satisfies the irreducible quadratic $t^2-ut-1$, so
+$e=1$, $v+w=u$ and $vw=0$. Thus $L_X=4+2u^2$ forces $u=1$.
+Order $Y,Z$ so $XY=Z$. Then $Y^2=1+pY+qZ$, and
+multiplication by $X$ gives the remaining products. In particular
+\[
+ L_Y=4+2p^2+2pq+3q^2,\qquad
+ L_Z=6+3p^2+8pq+7q^2>L_Y.
+\]
+Thus $L_Y=6$ or $11$, giving $(p,q)=(1,0)$ or $(1,1)$
+respectively.
+
+Otherwise take $b=1$. If $c=1$ and $e=0$, then $v,w>0$
+since $XY=X$ or $XZ=X$ would force an invertible. Hence
+$v=w=1$, so $(XY)Z=X+Z+YZ$ differs from $Y(XZ)=X+Y+YZ$.
+If $c=e=1$ then $u=v=w=0$ and $L_X=8$.
+Now $X^2Y=X(XY)$ gives $Y^2+YZ=1+X+Y+Z$,
+so $L_Y=1+2+4=7$, impossible.
+
+Thus $c=0$. If $e=0$ then $XZ=wZ$ forces $w\ge2$,
+leaving $u=v=0$. But then $XY=X$, again impossible.
+
+\newpage
+The off-diagonal graph is now the path $1,X,Y,Z$ with $b=e=1$, $c=0$
+and $u,v,w\in\{0,1\}$. As $Y=X^2-1-uX$ and $Z=XY-X-vY$,
+$X$ generates. Write the remaining products using symmetry.
+Expanding $YZ=(X^2-1-uX)Z$ with $XZ=Y+wZ$, then comparing
+the $Y$-coefficients of $X(Z^2)$ and $(XZ)Z$, gives
+\[
+ YZ=X+(v+w-u)Y+iZ,\quad Z^2=1+wX+iY+jZ,\quad
+ i=w(w-u),\quad j=v-u+(w-v)i .
+\]
+If $w=0$ then $Z$ is invertible unless $v=1,u=0$, when
+$L_Z=6<L_X=7$. Hence $w=1$. Now $u=1$ would force
+$v=0$ and $j=-1$. Thus $u=0$ and $L_X=7+v^2$
+determines $v$, proving uniqueness in the remaining cases.
+\end{proof}
+
+\section{Recognition from one integer}
+\begin{theorem}\label{thm:cubes}
+A rank-four fusion ring is categorifiable over $\mathbb C$ if and only
+if its integer $h$ occurs in Table~\ref{table}. Its value determines the row.
+\end{theorem}
+\begin{proof}
+By the classification we need only show that each listed $h$ determines
+at most one fusion ring up to based isomorphism.
+Associativity makes $\sum_\ell t_{ij\ell}t_{km\ell^*}$ symmetric
+in $i,j,k,m$. We apply this with $t_{0ij}=\delta_{i,j^*}$.
+Removing terms involving the unit gives
+$w=h/a-10=\sum_{i,j,k>0}t_{ijk}^3\ge6$. Indeed each of the sixteen
+products is nonzero. Thus the candidates are
+\[
+\begin{aligned}
+ a=2&\quad w\in\{6,8,14,16,22,30,34,35,38,40,50,112,140,150,224\},\\
+ a=4&\quad w\in\{6,10,12,14,15,20,51,65,70,107\}.
+\end{aligned}
+\]
+
+\paragraph{A dual pair}
+Write the ten entries as $A,B,B,C,D,C,E,F,F,E$. Then
+$w=A^3+6(B^3+C^3+D^3+F^3)+2E^3$. Pairing the indices of $1122,1123,1223,2233$ gives
+\begin{align*}
+ AC+B(E+F)&=B^2+2CD,&1+AD+2BF&=B^2+C^2+D^2,\\
+ C(E-F)&=B(D-C),& E^2-F^2&=1+D^2-C^2 .
+\end{align*}
+If $C=D$ then $E=1,F=0,C=D=0,B=1$, so $w=8+A^3$
+gives $A=0,2,3,6$. If $C\ne D$ and $B=0$ then $C=0$
+would give $D=1$ and $E^2-F^2=2$. Thus $C>0$, $A=2D$ and
+$C^2-D^2=1$, giving $C=1,D=A=0,E=F$. Here $w=6+8F^3$
+gives $F=0,1$.
+
+Otherwise $1\le C\le3$ and $D\le3$.
+Multiplying the third equation by $E+F$ shows $D-C\mid C$.
+Also $C$ even and $D$ odd would give a difference of squares
+congruent to two modulo four. Excluding $(1,0)$ since $E\ne F$,
+the possibilities for $(C,D)$ are $(1,2),(2,0),(3,0),(3,2)$.
+The last two equations give $(E,F,B)=(2,0,2),(1,2,1),(1,3,2),(0,2,6)$
+respectively. In the first case $A=4$ and $w=182$. The second gives $A=-1$
+and the last two give $w>224$.
+
+\paragraph{All self-dual}
+Put $A_i=t_{iii}$, $b_{ij}=t_{iij}$ for $j\ne i$, and $t=t_{123}$.
+Here $w=\sum A_i^3+3\sum b_{ij}^3+6t^3$, so $b_{ij}\le3$, $t\le2$.
+For distinct $i,j,k$, the pairings of $iijj,iijk$ give
+\begin{align}
+ 1+A_i b_{ji}+A_j b_{ij}+b_{ik}b_{jk}
+  &= b_{ij}^2+b_{ji}^2+t^2,\label{eq:testpair}\\
+ t(A_i-b_{ji}-b_{ki})
+  &= b_{ij}b_{ik}-b_{ij}b_{jk}-b_{ik}b_{kj}.\label{eq:testrow}
+\end{align}
+
+\emph{Case $t=0$.}
+Some row of $b$ vanishes. Indeed if all entries are positive,
+\eqref{eq:testrow} gives both $b_{ik}>b_{jk}$ and the reverse.
+If $b_{ik}=0<b_{ij}$, then $b_{jk}=0$. Unless row $j$ vanishes,
+$b_{ji}>0$ and \eqref{eq:testpair} forces $b_{ki},b_{kj}>0$
+and coprime. But \eqref{eq:testrow} at $k$ then gives
+$1=b_{ij}/b_{kj}+b_{ji}/b_{ki}$, impossible since coprimality
+makes both summands positive integers.
+
+With row $i$ zero, \eqref{eq:testpair} gives
+$b_{ji}=b_{ki}=1,A_i=0$.
+Put $(u,v)=(b_{jk},b_{kj})$, $u\le v$, and $(A,B)=(A_j,A_k)$.
+Then $Av+Bu=u^2+v^2-2$ and $w=6+A^3+B^3+3(u^3+v^3)$.
+For $u=0$ we get $v=2,w=31+B^3$, excluded.
+For $(u,v)=(1,1),(1,2),(1,3),(2,2)$ the values of $w$ at most
+$107$ are respectively $12$, $35$ or $60$, $106$, $63$ or $81$.
+Only $12$ occurs on the list, with $A=B=0$.
+
+\newpage
+\emph{Case $t=2$.}
+Now $b_{ij}\le2$ and some row is even.
+Indeed, modulo two, \eqref{eq:testrow} forbids three rows of
+two odd entries. If row $i$ has just one odd entry $b_{ij}$,
+then $b_{jk}$ is even. Unless row $j$ is even, its only odd entry
+is $b_{ji}$, and \eqref{eq:testrow} now forces row $k$ to be even.
+Take row $i$ even. By \eqref{eq:testpair} modulo two,
+$b_{ji}=b_{ki}=1$. Write $v=b_{jk},u=b_{kj}$.
+If $b_{ij}=b_{ik}=2$ then $w\le107$ gives $u+v\le1$,
+so $A_i=4-u-v\ge3$, contrary to $w\le107$.
+Otherwise take $b_{ij}=0$. The two equations give
+$4-b_{ik}v=A_i=2-b_{ik}u/2$, forcing $b_{ik}=2$ and $2v-u=2$.
+Thus $(u,v)=(0,1)$ or $(2,2)$, giving $A_j=-1$ or $w>107$.
+
+\emph{Case $t=1$ with a zero row $i$.}
+The equations give $A_i=b_{ji}+b_{ki}$ and $b_{ji}b_{ki}=0$.
+Set $b_{ji}=n,b_{ki}=0$, $u=b_{jk},v=b_{kj}$. Then
+\[
+ A_j=v+nu,\qquad A_k=u-nv,\qquad
+ w=6+4n^3+A_j^3+A_k^3+3(u^3+v^3).
+\]
+If $n=0$ then $w=6+4(u^3+v^3)$. The list leaves $w=6,10,14,70$
+from $(u,v)=(0,0),(0,1),(1,1),(2,2)$ respectively, up to order.
+For $n>0$ we may take $u>0$, since otherwise $v=0$ and using
+row $k$ returns to $n=0$. Then $u\ge nv$ and the bound
+$6+4n^3+(nu)^3+3u^3\le107$ leaves
+$(n,u)=(2,1),(1,1),(1,2)$. These give respectively
+$w=50$, $15$ or $24$, $50$ or $65$ for $w\le107$.
+Only $15,65$ remain, with $(n,u,v)=(1,1,0),(1,2,1)$.
+
+\emph{Case $t=1$ without a zero row.}
+If every $b_{ij}>0$, then $6+3\sum b_{ij}^3$ is one of
+$24,45,66,87,102$. The gaps to larger
+listed values are $4,5,6,20,25,27,41,46,62,83$.
+Sorting by the largest cube in $\{0,1,8,27,64\}$ leaves only
+$24+27+0+0$ or $45+27+27+8$.
+In the first case all $b_{ij}=1$ give $A_i=1$, hence $w=27$.
+In the second all $A_i\ge2$ and all $b_{ij}\le2$ contradict
+\eqref{eq:testpair}, since $b_{ij}^2\le2b_{ij}$ and $b_{ik}b_{jk}>0$.
+
+Take $b_{ij}=0$ and put
+$(p,r,v,s,u)=(b_{ik},b_{ji},b_{jk},b_{ki},b_{kj})$.
+Here $p>0$, and $r>0$ by \eqref{eq:testpair} since otherwise
+$v=0$ as well. Our equations give
+\[
+ r(pu-s)=pv,\qquad
+ (A_i,A_j,A_k)=(r+s-pu,\ u+rv-rp-vs,\ p+v+su-ru).
+\]
+Thus $u>0$, since otherwise $s=0$.
+If there is a second zero, take $v=0$ by cyclic relabeling.
+Then $s=pu$ and $u\ge rp$, forcing $p=1$ and $1\le r\le u\le2$.
+The three choices give $w=20,89,90$, leaving just $w=20$.
+
+Finally suppose only $b_{ij}$ vanishes. Then $r\mid pv$,
+$r^2\ge pv$ and $s=pu-pv/r>0$. An entry three would force
+the other four positive entries to be one, violating these conditions.
+If $p=1$, then $s=u-v/r$ gives $u=2,s=1,r=v$,
+hence $w=51$ or $94$. If $p=2$ then $r=2,s=2u-v$,
+so $u=v=s=1$ or $2$, giving $A_j<0$ or $w>107$.
+Thus only $w=51$ survives here.
+
+The surviving cases for $a=2$ give $h=32,36,48,52,90,468$.
+Those for $a=4$ give $h=64,80,88,96,100,120,244,300,320$.
+These sets are disjoint, and each case fixes the entire tensor
+up to a permutation of the nonunit labels.
+\end{proof}
+
+\subsection*{Independent check}
+There is also a small direct verification. Assign nonnegative integers
+to the ten positions in the caption, identifying entries related by
+simultaneous duality. For $h$ impose the sum of cubes above. For $(a,L)$
+fix an ordering of $L$, respecting a possible dual pair, and impose
+$\sum_{j,k>0} t_{ijk}^2=L_{X_i}-2$ for $i>0$.
+For $(a,b)$ replace these by $\sum_{j,k>0} t_{ijk}=r_i-2$ with
+$r_i\ge4$ and $16+\sum_{i>0}r_i^2=b$. Indeed $r_i=[W^2:X_i]$
+is the sum of the entries of $N_{X_i}$ by reciprocity.
+Take one ordering per permutation preserving duality.
+
+For the listed values, before testing associativity, these give
+$5752$, $76$ and $3667$ tensors respectively. Testing pairwise
+commutation of the $N_{X_i}$ and removing isomorphic copies gives
+exactly Table~\ref{table} for each of the first two tests. For the third
+there are four additional classes, all self-dual, sharing the pairs
+of rows $7,11,12,12$. The accompanying program
+\texttt{recognize.py} reproduces these counts.
+\end{document}

@@ -156,7 +156,14 @@ struct Moments{
       }
    };
    map<Stamp,Sumlist,Cmp> data;
-   map<vector<const Sumlist*>,bool> known;
+   using ListKey=vector<const Sumlist*>;
+   struct ListLess{
+      bool operator()(const ListKey& a,const ListKey& b)const{
+         return lexicographical_compare(a.begin(),a.end(),b.begin(),b.end(),
+                                        less<const Sumlist*>{});
+      }
+   };
+   map<ListKey,bool,ListLess> known;
 
    const Sumlist& get(const Pre&A,Mat c){
        auto [n,m,s,a,b,k,code]=A;

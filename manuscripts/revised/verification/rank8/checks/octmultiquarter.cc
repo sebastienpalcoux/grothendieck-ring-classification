@@ -286,6 +286,8 @@ struct Colour{
 };
 map<pair<F,int>,Colour> cache;
 Colour colour(F z,int n){
+    // The omitted power of rho must be totally positive for this signature test.
+    assert(n%2==0);
     z=normal(z,16);
     auto [it,fresh]=cache.try_emplace({z,n});
     if(fresh){

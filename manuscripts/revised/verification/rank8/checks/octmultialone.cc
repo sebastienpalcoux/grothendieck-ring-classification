@@ -1,17 +1,17 @@
 // Just conductor eight at the primitive level. C++17, assertions enabled.
 // Input: octmultisection.cc and octmultilift.cc records, in this order.
-#define OCTMULTILIFT_INCLUDE
-#include "octmultilift.cc"
+#include "octmultilossrow.cc"
 
 namespace alone120{
 using namespace section120;
 using lift120::Signed;
 using section120::Vec;
 
+using lossrow120::RowSystem;
+
 struct Angular{
-   Bounds32 light;
    Line extra;
-   Angular():light(light120::bounds()),extra(make(),true){}
+   Angular():extra(make(),true){}
    static Cut make(){
        constexpr ll x=38571813,y=46965791,t=25036740,h=5000000;
        const ll a[]={4806,7001,12588,9511,6588,16021,14998};
@@ -24,10 +24,11 @@ struct Angular{
    void check(const LowRecord&r){
        Spec a{};auto o=slots();a[o[0]]=D;
        for(int i=1;i<18;i++)a[o[i]]=r.p[i-1];
-       int mask=1023;
-       for(auto&u:light.V)mask&=u.mask(u.val(a,2));
-       mask&=extra.mask(extra.val(a,2)-denom*5895);
-       assert(mask==0);
+       // h=5, c=1179/10000. The energy is measured in units of 1/S.
+       constexpr ll cost=5*1179*(S/10000);
+       static_assert(cost==58950000);
+       // This form alone works at both endpoints of every interval.
+       assert(extra.val(a,2)-denom*cost>extra.high+denom*(99*(S/10000)));
    }
 };
 
@@ -121,6 +122,7 @@ void run(const char*projection,const char*signed_file){
        auto&r=R.at(s.pos-1);auto p=r.p;
        if(!p[3]||p[4]||p[5]||p[6])continue;
        assert(p[3]==D/2&&!p[0]&&!p[1]&&!p[2]);
+       assert(!p[1]&&(p[7]==0||p[7]==D/16||p[7]==D/8));
        count[s.pos]++;
        auto u=s.restore(r);
        assert(u[B(1)]||u[probe::X(1)]);
@@ -133,28 +135,28 @@ void run(const char*projection,const char*signed_file){
     }
     assert(f.eof()&&n==5374583);
     Angular bounds;set<array<int,17>> profiles;
-    using Key=tuple<int,Basis,F>;
-    map<Key,int> memo;
-    map<pair<int,Basis>,System> rows;
+    map<pair<int,Basis>,RowSystem> rows;
     map<Basis,GlobalLists> gs;
     array<int,4> sums{};
+    array<array<int,4>,3> groups{};
     for(auto[k,w]:count){
        auto&r=R.at(k-1);auto&p=r.p;
        if(profiles.insert(light120::power_data(r)).second)bounds.check(r);
        auto[q,fresh]=gs.try_emplace(r.E,r.E,3,2);
        if(fresh)global_test(r.E);
-       F key={p[10],p[11],p[12]!=0,p[13]!=0,p[9]==D,
-              ll(D)*((D+p[9])/2+p[8])==2LL*p[8]*p[8]};
-       auto[it,added]=memo.try_emplace(Key{r.id,r.E,key},0);
-       if(added){
-          auto[h,newrow]=rows.try_emplace(make_pair(r.id,r.E));
-          if(newrow)h->second.parity(O.at(r.id),r.E);
-          auto B=h->second;
-          B.known(p);
-          it->second=packets(B,q->second,p[10]/2048);
+       auto[h,newrow]=rows.try_emplace(make_pair(r.id,r.E));
+       if(newrow)h->second.parity(O.at(r.id),r.E);
+       auto B=h->second;
+       B.known(p);
+       int result=packets(B,q->second,p[10]/2048);
+       for(int i=0;i<=result;i++){
+          sums[i]+=w;groups[16*p[7]/D][i]+=w;
        }
-       for(int i=0;i<=it->second;i++)sums[i]+=w;
     }
+    assert(profiles.size()==146);
+    assert((groups[0]==array<int,4>{494936,494936,76936,69792}));
+    assert((groups[1]==array<int,4>{1728,1728,864,816}));
+    assert((groups[2]==array<int,4>{7456,7456,4544,4544}));
     cout<<"Alone "<<count.size()<<" "<<verified.size()<<" "<<gs.size();
     for(int x:sums)cout<<" "<<x;
     cout<<endl;

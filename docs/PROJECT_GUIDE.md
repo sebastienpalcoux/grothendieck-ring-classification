@@ -1,14 +1,15 @@
 # Project guide
 
-**Rank eight · 23 December 2026.** The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 133 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2172) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
+**Rank eight · 27 December 2026.** The [Fibonacci and semion model](https://sebastienpalcoux.github.io/grothendieck-ring-classification/constructions.html#Rank8-H40) is No. 103. See the [correction and proof](RANK8_CHANGES.md). The [joint manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies all 134 rings. [Table 1](../manuscripts/revised/verification/rank8/models.tex) gives a model for each ring. [Section 748](../manuscripts/revised/rank8.pdf#page=2158) concludes the proof of completeness. **R9_2_137 is the only open case in the released census ranges.** [Current status and proofs](RESEARCH_STATUS.md) · [Open census tensor](../site/dist/downloads/census-open-cases.py)
 
 > **Primarily AI-generated research. Complete human verification is pending.** Exact checks establish only their stated computational scope.
 
 ## Read the project
 
 - [The revised series for ranks 2–8](../manuscripts/revised/README.md) gives unrestricted classifications without an initial pivotality assumption.
-- [Merged rank-six book](../manuscripts/rank6.pdf), [single TeX source](../manuscripts/rank6.tex) and [verification package](../supplements/rank6/merged/README.md) provide the current rank-six result.
-- [Rank-five paper](../manuscripts/rank5.pdf), [reading guide](../manuscripts/rank5/README.md) and [exact replay](../supplements/rank5/sharp/README.md) provide the current rank-five route.
+- [Local integrality and Brauer theory](../manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) gives the local arguments for ranks two through eight. [Four subfactors](../manuscripts/revised/rank8-subfactors/Four_subfactors.pdf) give five models in rank eight.
+- [Rank six](../manuscripts/revised/rank6.pdf), [its companion](../manuscripts/revised/rank6-companion.pdf) and [exact checks](../manuscripts/revised/verification/rank6/README.md) cover the classification and its further properties.
+- [Rank five](../manuscripts/revised/rank5.pdf) and the [verification guide](../manuscripts/revised/verification/rank5/README.md) separate the proof by hand from the computational comparisons.
 - [Public Atlas](https://sebastienpalcoux.github.io/grothendieck-ring-classification/) presents the current classification and case records.
 - [Manuscripts](../manuscripts/README.md) gives one current paper per rank or stated band.
 - [Theory and definitions](https://sebastienpalcoux.github.io/grothendieck-ring-classification/theory.html) introduces fusion rings, fusion categories and the structural filters.
@@ -17,7 +18,7 @@
 
 ## Rank eight
 
-The [construction table](../manuscripts/revised/verification/rank8/models.tex) contains 98 commutative and 35 noncommutative rings. Of the 133 rings, 115 have a nontrivial proper fusion subcategory. Of the 62 rings with quadratic dimension field, nine are simple and commutative. Nos. 75–77 have odd field norm. Nos. 102, 120–123 and 127 have even field norm. The classification uses no census data. [Table 2](../manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](../manuscripts/revised/rank8.pdf#page=2172) shows that No. 48 is the unique ring with dimension field of degree eight.
+The [construction table](../manuscripts/revised/verification/rank8/models.tex) contains 99 commutative and 35 noncommutative rings. Of the 134 rings, 116 have a nontrivial proper fusion subcategory. Of the 62 rings with quadratic dimension field, nine are simple and commutative. Nos. 75–77 have odd field norm. Nos. 102, 121–124 and 128 have even field norm. The classification uses no census data. [Table 2](../manuscripts/revised/verification/rank8/pending.tex) lists the thirteen degree-eight fields excluded in the even-norm case. The [conclusion](../manuscripts/revised/rank8.pdf#page=2158) shows that No. 48 is the unique ring with dimension field of degree eight.
 
 The [independent profile comparison](../manuscripts/revised/catalogues/compare_rank8.py) identifies all 96 earlier Atlas profiles with realized rings. R8_3_928 is the quaternion ring, No. 94, and R8_3_1154 is the Hecke dual H₄, No. 96. The unchanged census contains 4,500 inputs through multiplicity three, with 4,404 exclusions. The realized counts at exact multiplicities one, two and three are 48, 29 and 19.
 
@@ -90,7 +91,7 @@ A model must be categorically constructed and matched to the full tensor by an e
 
 The 1,434,042 classes in the bounded census comprise 1,433,508 exclusions,
 531 unitary models, one other realized ring, one pseudo-unitary model with
-unitarity unproved, and one unresolved case. Models outside the census include two more at rank six, five at rank seven and 37 at rank eight.
+unitarity unproved, and one unresolved case. Models outside the census include two more at rank six, five at rank seven and 38 at rank eight.
 
 ## Construction catalogue
 

@@ -1,0 +1,83 @@
+\documentclass[11pt,letterpaper,landscape]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.67in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{143F60}
+\definecolor{wash}{HTML}{F0F5F8}
+\definecolor{steel}{HTML}{426580}
+\hypersetup{pdftitle={Rank four | Products of the simple classes},
+ pdfauthor={Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis},pdfsubject={AI-assisted. Complete human verification is pending.},
+ colorlinks=true,urlcolor=deep}
+\DeclareMathOperator{\Rep}{Rep}
+\newcommand{\Fib}{\mathrm{Fib}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+% Preserve large operators and delimiters when copying text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\begin{document}
+{\sffamily\color{deep}\large\bfseries RANK FOUR\hfill
+\normalfont\sffamily\small Grothendieck rings of complex fusion categories\enspace / \enspace Products}
+\par\vspace{.9em}
+{\LARGE\bfseries Products of the simple classes}
+\par\medskip
+Products commute. In the basis $1,X,Y,Z$, only $Y$ and $Z$ can be dual to one another.
+This occurs exactly when $a=2$.
+\par\vspace{1em}
+\begingroup
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.45}
+\arrayrulecolor{deep}
+\newcommand{\producttable}{%
+\begin{tabular}{>{\color{steel}\sffamily\small}rlccccccc}
+\toprule
+\rowcolor{white}
+ & \textsf{\bfseries Model} & $(a,b)$ & $X^2$ & $XY$ & $XZ$ & $Y^2$ & $YZ$ & $Z^2$\\
+\midrule
+1 & $\mathrm{Vec}_{C_2\times C_2}$ & $(4,64)$ & $1$ & $Z$ & $Y$ & $1$ & $X$ & $1$\\
+2 & $\mathrm{Vec}_{C_4}$ & $(2,64)$ & $1$ & $Z$ & $Y$ & $X$ & $1$ & $X$\\
+3 & Tambara--Yamagami on $C_3$ & $(2,84)$ & $1+Y+Z$ & $X$ & $X$ & $Z$ & $1$ & $Y$\\
+4 & $\Fib\boxtimes\mathrm{Vec}_{C_2}$ & $(4,104)$ & $1$ & $Z$ & $Y$ & $1+Y$ & $X+Z$ & $1+Y$\\
+5 & $\Rep(D_{10})$ & $(4,130)$ & $1$ & $Y$ & $Z$ & $1+X+Z$ & $Y+Z$ & $1+X+Y$\\
+6 & $\Fib\boxtimes\Fib$ & $(4,169)$ & $1+X$ & $Z$ & $Y+Z$ & $1+Y$ & $X+Z$ & $1+X+Y+Z$\\
+7 & $\mathrm{PSU}(2)_6$ & $(4,160)$ & $1$ & $Z$ & $Y$ & $1+Y+Z$ & $X+Y+Z$ & $1+Y+Z$\\
+8 & Principal even part of $S'$ & $(2,160)$ & $1$ & $Z$ & $Y$ & $X+Y+Z$ & $1+Y+Z$ & $X+Y+Z$\\
+9 & $\mathrm{PSU}(2)_7$ & $(4,246)$ & $1+Z$ & $Y+Z$ & $X+Y$ & $1+X+Y+Z$ & $X+Y+Z$ & $1+Y+Z$\\
+10 & $\Rep(A_4)$ & $(2,112)$ & $1+2X+Y+Z$ & $X$ & $X$ & $Z$ & $1$ & $Y$\\
+11 & Haagerup even part $\mathcal H_1$ & $(4,397)$ & $1+Z$ & $Y+Z$ & $X+Y+Z$ & $1+X+Y+Z$ & $X+Y+2Z$ & $1+X+2Y+2Z$\\
+12 & Principal even part of $2D2$ & $(4,320)$ & $1$ & $Z$ & $Y$ & $1+2Y+2Z$ & $X+2Y+2Z$ & $1+2Y+2Z$\\
+13 & Near-group $(C_3,3)$ & $(2,129)$ & $1+3X+Y+Z$ & $X$ & $X$ & $Z$ & $1$ & $Y$\\
+14 & Even part of $E_8$ & $(4,329)$ & $1+X$ & $Z$ & $Y+Z$ & $1+Y+Z$ & $X+Y+2Z$ & $1+X+2Y+3Z$\\
+15 & Near-group $(C_3,6)$ & $(2,192)$ & $1+6X+Y+Z$ & $X$ & $X$ & $Z$ & $1$ & $Y$\\
+\bottomrule
+\end{tabular}}
+\newsavebox{\measuretable}
+\setlength{\tabcolsep}{0pt}
+\sbox{\measuretable}{\producttable}
+\setlength{\tabcolsep}{\dimexpr(\linewidth-\wd\measuretable)/18\relax}
+\rowcolors{2}{wash}{white}
+\producttable
+\par
+\endgroup
+\vspace{1em}
+\begin{minipage}[t]{.53\linewidth}
+{\sffamily\bfseries\color{deep} Identify a ring on the list}\par\smallskip
+Count its self-dual simples $a$, including the unit.
+For $W=1+X+Y+Z$, square $W$ and add the squares
+of the four coefficients to get $b=\dim\operatorname{End}(W^2)$.
+For a categorifiable ring, $(a,b)$ determines the row.
+\end{minipage}\hfill
+\begin{minipage}[t]{.415\linewidth}
+{\sffamily\bfseries\color{deep} Example \enspace / \enspace Row 15}\par\smallskip
+Here $W^2=4+12X+4Y+4Z$, so $b=192$.
+The invertibles $1,Y,Z$ form $C_3$. The coefficient
+of $X$ in $X^2$ is six, the maximum in rank four.
+\end{minipage}
+\vfill
+{\footnotesize\sffamily\color{steel}J. Dong, S. Palcoux and A. Plessis\enspace $\cdot$\enspace AI-assisted
+\hfill\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\end{document}

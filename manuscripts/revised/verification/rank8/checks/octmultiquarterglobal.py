@@ -1,4 +1,4 @@
-"""Global induction ratios modulo pi^6 at denominator eight, conductor 120."""
+"""Parity of quarter columns at denominator eight, conductor 120."""
 from functools import lru_cache
 import os
 from pathlib import Path
@@ -17,13 +17,6 @@ COUNTS = [
     'Pair 1 32 2324',
     'Pair 3 2 96',
     'Pair 3 32 96',
-    'Regular 0 1193440',
-    'Regular 4 477016',
-    'Regular 8 4536',
-    'Systems 13',
-    'Units 0 2304',
-    'Units 4 130560',
-    'Units 8 559104',
 ]
 
 
@@ -48,7 +41,7 @@ def records():
 
 def run():
     records()
-    print("Conductor 120. The global induction ratios propagate on the four odd quarter columns.")
+    print("Conductor 120. The four odd quarter columns are paired modulo two.")
 
 
 if __name__ == "__main__":

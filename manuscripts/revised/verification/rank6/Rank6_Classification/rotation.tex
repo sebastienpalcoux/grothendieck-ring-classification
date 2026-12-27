@@ -1,0 +1,231 @@
+\section{Bounds from several rotations}\label{sec:rotation}
+We now use $\cD=\cS$ before descent and $\cD=\cC$ in a
+positive conjugate after descent. In either case assume that
+the dimension characters have field $K$ and degree $k>1$.
+The bounds through the second rotation allow matrix blocks.
+Each simple module occurs once in sums, and a row evaluated
+on a central class means its central character. Write
+$\Gamma=\Gal(K/\Q)$, of order $k$. Every character $\eta$
+of $\Gamma$ has Dirichlet conductor $c$ through
+\eqref{eq:galois}, since $K$ lies in the cyclotomic field of
+the representation by the vacuum entry at $A_d$. Set
+\[
+ \widehat a=\sum_{g\in\Gamma}\eta(g)g(a),\qquad
+ P_R=\frac1k\sum_{\lambda\text{ ordinary}}|\widehat{1/f_\lambda}|^2 .
+\]
+Define $P_T$ similarly on signed rows. The orbit of $d$ alone
+contributes $|\widehat x|^2$ to $P_R$, and that of $e$ contributes
+$|\widehat q|^2$ to $P_T$. For background on Dirichlet characters,
+conductors and the conductor--discriminant formula used below,
+see \cite{Washington}.
+
+\subsection{The projection}
+On $\SL_2(\Z/N)$ write $U(b)$ and $L(b)$ for upper and lower
+unipotents with parameter $b$, using the same letters for
+their operators. We call the eigenspace on which $H(a)$ acts
+by $\eta(a)$ the diagonal type $\eta$. For Hermitian products we take the second argument linear.
+
+\begin{lemma}\label{lem:projection}
+In the center of the sphericalization,
+\[
+ c(2P_R+P_T)\le4,\qquad c\max(P_R,P_T)\le\gcd(c,4),\qquad
+ \sqrt c\,|\widehat q|+cP_R\le2.
+\]
+In particular $cP_R\le\gcd(c,2)$. In the center of a spherical
+category, using the field and orbit of its spherical dimension
+character, we have $cP_R\le1$ even without positivity.
+\end{lemma}
+\begin{proof}
+Use \cite[Lemma~6.17]{LI}, extending the projection at
+$l=1$ in \cite[\S4]{SchopierayBlock}.
+Let $\Pi_l$ project onto the fixed space of $U(l)$ in any unitary
+congruence representation. If $\Pi_l v=v$ and $v$ has diagonal
+type $\eta$, then
+\begin{equation}\label{eq:unipotent}
+       \|\Pi_l S v\|^2\le \frac{\gcd(c,l^2)}c\|v\|^2 .
+\end{equation}
+We recall the averaging step for use in equality cases. The
+left side is the mean of $F(t)=\langle v,L(t)v\rangle$ over
+$t\in(l)$. For $b\in(l)$ and $a=1+bt$ a unit,
+$U(b)L(t)=L(t/a)H(a)U(b/a)$ gives $F(t)=\eta(a)F(t/a)$.
+At $l=1$, terms with $c\nmid t$ cancel on each orbit under
+units congruent to one modulo $\gcd(t,N)$, since $\eta$ is
+nontrivial on this subgroup. Equality then forces $L(c)v=v$.
+
+Take $v=k^{-1/2}\sum_g\eta(g)P_g$, where $P_g$ is the
+$g$-translate of the vacuum. By \eqref{eq:galois} this vector
+has type $\eta$ and is twist-fixed. The assertions are
+\cite[Theorem~6.20]{LI}, with $P=P_R$ and $Q=P_T$ there.
+For the joint bound, the ordinary induction differences
+$(A_\chi-JA_\chi)/\sqrt2$ span a space on which $S$ has zero
+compression by \eqref{eq:kappa}. The projection of $Sv$ onto
+this space has squared norm $P_R/2$ by \eqref{eq:up}. Together
+with the coefficient $\widehat q/2$ from $v$ to $\bar v$
+this gives the two-dimensional compression used there.
+\end{proof}
+
+\subsection{Adding the second rotation}
+Put $R_2=S\Theta^2 S$. For a positive model use $y=d(\nu)/D$.
+In the sphericalization put $y=e(z)/E$, with $z$ as in
+\eqref{eq:blockmoment}.
+In either convention
+\begin{equation}\label{eq:r2}
+ (R_2)_{P_g,P_h}=gh(y),\qquad
+ (R_2)_{P_g,JP_h}=0\quad\text{in the two-sector case}.
+\end{equation}
+Indeed \eqref{eq:insert} transports a twist-one insertion by
+Galois conjugation in the vacuum index, since the second
+rotation has integral trace. Use symmetry for the other index.
+For the zero entry, $\Hom(\varepsilon,U^2)=0$ for each simple
+lift $U$ by opposite dimensions. Translation by $J$ commutes
+with $R_2$ by \eqref{eq:kappa}, and a zero still transports for
+twist $-1$ since the rotation trace is in $i\Z$
+\cite[proof of Theorem~6.20]{LI}.
+
+\begin{lemma}\label{lem:rotation}
+For complex $l,m$ define
+\[
+ H_\eta(l,m)=\frac1{\sqrt c}
+ \begin{cases}
+ \max\{|l+\eta(2)m|,|-l/2+\eta(2)m|,|m|\},&c\text{ odd},\\
+ \max\{|l|,2|m|\},&c\text{ even}.
+ \end{cases}
+\]
+Then $|l\widehat x+m\widehat y|\le H_\eta(l,m)$ in a positive
+model, and $|l\widehat q/2+m\widehat y|\le H_\eta(l,m)$ in the
+sphericalization.
+\end{lemma}
+
+\begin{proof}
+Use \cite[Lemma~6.19]{LI} on $lS+mR_2$, compressed between
+the twist-fixed spaces of diagonal types $\eta$ and $\eta^{-1}$.
+Its norm is at most $H_\eta(l,m)$. Take the coefficient from
+$v$ to $\bar v$ using \eqref{eq:r2} and the vacuum entries of $S$.
+\end{proof}
+
+We recall the local formulas from that lemma for later use.
+At level $p^n$, inflated as necessary, use brackets for compression
+between these local types. For the local character $\lambda$ of
+conductor $p^a$, $[S\Theta^hS]=\lambda(h)[S]$ when $p\nmid h$.
+Let $E_j$ project onto the invariants of the kernel of reduction
+modulo $p^j$, with $E_0$ the full invariant projection.
+On source vectors $w$ one has
+\begin{equation}\label{eq:kernel}
+ E_jw=\operatorname{avg}_{t\in(p^j)}L(t)w,\qquad
+ [S]=[S]E_j\qquad(j\ge\max(1,a)).
+\end{equation}
+For trivial $\lambda$,
+\begin{equation}\label{eq:triv}
+              [S]=((p+1)E_0-E_1)/p .
+\end{equation}
+In particular at two the joint eigenvalues of $[S],[R_2]$
+for trivial type are among $(1,1)$, $(-1/2,1)$, $(0,-1)$ and $(0,0)$.
+If instead $a\ge2$ at two, $[S]$ is supported on $E_a$ and
+$[R_2]$ on $E_{a+1}-E_a$, on both source and target
+\cite[(6.16)--(6.18)]{LI}.
+
+\begin{corollary}\label{lem:allmodes}
+Write $b_\psi=\psi(z)/f_\psi$ on signed rows. For every complex
+$l,m$ we have
+\begin{equation}\label{eq:allmodes}
+ \frac{|l|^2}2 P_R+\frac1k\sum_{\psi}
+ \big|\tfrac l2\widehat{1/f_\psi}+m\widehat{b_\psi}\big|^2
+ \le H_\eta(l,m)^2.
+\end{equation}
+In the positive center put $b_\chi=\chi(\nu)/f_\chi$. Then
+$k^{-1}\sum_\chi|l\widehat{1/f_\chi}+m\widehat{b_\chi}|^2
+\le H_\eta(l,m)^2$.
+\end{corollary}
+\begin{proof}
+These are \cite[(6.19)--(6.20)]{LI}. More explicitly,
+$(R_2)_{P_g,A_\psi}=g(b_\psi)$ with $b_\psi\in K$ by
+\eqref{eq:insert}, as for \eqref{eq:r2}. The positive case
+has the same formula with $\chi$ in place of $\psi$.
+In the sphericalization $R_2v$ vanishes at ordinary induction
+labels and their $J$-translates, all of twist one. Thus these
+two sets contribute equally to the $P_R$ term in \eqref{eq:allmodes}.
+\end{proof}
+
+\paragraph{The phase at two.}
+For $(1,34)$ the even labels of $\SU(2)_{11}$ make the distinction
+between $\eta(2)$ and its inverse visible. The square of label six
+contains each even label once. All six indicators are therefore
+one by Lemma~\ref{lem:sign}. Put $\theta=\pi/13$. Summing the
+dimensions $\sin((2j+1)\theta)/\sin\theta$ and their squares gives
+\[
+ 13x=4\sin^2\theta,\qquad 13y=4\sin^2(6\theta).
+\]
+As $6\equiv-2^{-1}\pmod{13}$, we have
+$y=\sigma_{2^{-1}}x$ and $\wh y=\eta(2)\wh x$.
+Take the even character with $\eta(2)=\exp(\pi i/3)$.
+Then $\sqrt{13}|\wh x|=1$, since $13\wh x$ is the negative
+of its Gauss sum. At $l=-\overline{\eta(2)}$, $m=1$ the left
+side of Lemma~\ref{lem:rotation} multiplied by $\sqrt{13}$
+equals $\sqrt3$. Using the inverse phase in $H_\eta$ instead
+would give the false bound $3/2$.
+
+\subsection{The constant coefficient}
+Let $u_\chi=\Tr_K(1/f_\chi)/k$ for every ordinary row $\chi$.
+In this definition a rational or lower-degree value is traced
+with repetitions. Put
+\[
+ L=k\sum_\chi u_\chi^2
+   =s^2+k\sum_{\chi\notin\Gamma d}u_\chi^2,\qquad Q=\Tr_K y .
+\]
+In a positive model use $q=x$ and $t=s$.
+
+\begin{lemma}\label{lem:constant}
+In both settings we have $L\ge k/r$, $Q\le1$ and
+\begin{equation}\label{eq:constant}
+ t+Q\ge3L-1,\qquad Q\ge2|t-k/r|+2k/r-1.
+\end{equation}
+If $k<r$, then
+\begin{equation}\label{eq:jensen}
+ 1-t\le2(1-L),\qquad
+ Q\ge1-4(1-t)+2(1-t)^2/(1-L).
+\end{equation}
+In the positive center, for any collection of rational scalar
+rows off the dimension orbit,
+\[
+      Q^2+k\sum_\chi|\chi(\nu)/f_\chi|^2\le1,\qquad
+      \chi(\nu)\equiv f_\chi\pmod2 .
+\]
+\end{lemma}
+\begin{proof}
+Apply \cite[Proposition~6.22]{LI}, writing $L,Q$ for its $P,M$.
+The first two moments are $t,Q$ for the twist distribution on
+$Sv_+$, where $v_+$ is the normalized sum of the $P_g$ and,
+in the sphericalization, their $J$-translates. The ordinary
+induction coordinates, paired with their translates in the
+latter case, give mass $L$ at twist one. If $k<r$ then $1-t>0$
+by \eqref{eq:tau}, so $1-L>0$ as needed in \eqref{eq:jensen}.
+We will also use the Hermitian form inequality
+$I+\Re(R_2-2S)\ge0$ on the space fixed by the diagonals and
+$\Theta^2$, proved there.
+
+For the last bound use the positive case of
+Corollary~\ref{lem:allmodes} at the trivial character and
+$(l,m)=(0,1)$, retaining the dimension orbit and the specified
+rational scalar rows. A dual pair contributes evenly to the
+squared length of a rational row, and on a self-dual column
+the square agrees with the signed value modulo two.
+\end{proof}
+
+\begin{lemma}[Small rational codegrees]\label{lem:ordinary}
+Suppose $r=6$ and $D$ is irrational. If a scalar character of
+either order has codegree three, both orders are commutative
+and each has a unique such character. In this case both dimension
+characters generate $K$, a quadratic field in which three splits
+or ramifies, and sphericality implies a positive conjugate.
+In particular, when $k\ge3$ and both dimension characters
+generate $K$, all rational codegrees in both orders are at least four.
+\end{lemma}
+\begin{proof}
+By \cite[Theorem~6.13]{LI} the character of codegree three
+is rational and unique in its order, occurs in both orders,
+and the assertions on the fields and conjugation hold. The two
+dimension characters in each orbit and the rational character
+leave no room for a matrix block by \eqref{eq:tau}. When $k\ge3$
+the dimension orbit alone excludes a matrix block. Now apply
+Lemma~\ref{lem:two} and the reciprocal sum in \eqref{eq:tau}.
+\end{proof}

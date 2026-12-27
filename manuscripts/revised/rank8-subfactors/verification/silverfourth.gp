@@ -1,4 +1,4 @@
-\\ Extracted from Palcoux and Wang, rank 8, v3. See README.md.
+\\ Exact connection and closure. Credits and license in README.md.
 \\ S4. Vertices are 1 through 8, edges lexicographic, two loops last.
 req(v)=if(!v,error("check failed"));
 P0='Z^8-32*'Z^6+344*'Z^4-512*'Z^2+1936;

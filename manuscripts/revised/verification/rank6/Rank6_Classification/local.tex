@@ -1,0 +1,218 @@
+\section{Rotation and reduction at a prime}\label{sec:local}
+Until further notice $\cD$ is any spherical category. Use the full codegrees of $\cD$ in \eqref{eq:induct}.
+Let $N$ be the order of $\Theta$. The center gives a unitary
+representation of $\SL_2(\Z/N)$ with standard generators
+\[
+ S=\rho\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad
+ \Theta=\rho\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+ S\Theta S=\Theta^{-1}S\Theta^{-1}
+\]
+by \cite[Proposition~2.12]{eno} and
+\cite[Theorem~6.7]{nearGen}. This is unitarity of the numerical
+matrices and requires no positivity assumption on the dimensions.
+For a unit $a$ modulo $N$ let $H(a)$ denote the action of
+$\operatorname{diag}(a,a^{-1})$ and put
+$\sigma_a(\zeta_N)=\zeta_N^a$. By
+\cite[(4-4), Theorem~II and Remark~4.5]{nearDLN}, $S$ has entries in
+$\Q(\zeta_N)$ and
+\begin{equation}\label{eq:galois}
+ \sigma_a(S)=H(a)S=SH(a)^{-1},\qquad
+ H(a)A_\chi=A_{\sigma_a^{-1}\chi}.
+\end{equation}
+The last equality follows by conjugating the entire column in
+\eqref{eq:induct}. In the sphericalization it holds also for the
+$J$-translates, by \eqref{eq:kappa}. We extend $\sigma_a$ when
+needed. The permutation so obtained is independent of the extension.
+For general simple modules use their conjugate traces in
+\eqref{eq:galois}, with the scalar convention of \eqref{eq:induct}.
+Indeed the traces lie in $\Q(\zeta_N)$ by \eqref{eq:transform}.
+
+\subsection{Indicators}
+Let $\nu_n^Y(X)$ be the trace of the rotation on
+$\Hom(FY,X^{\otimes n})$. Form the class
+$\nu_n^Y=\sum_X\nu_n^Y(X)X$. Write $\nu_n$ for the class at
+the vacuum and abbreviate $\nu=\nu_2$, $\nu_X=\nu_2(X)$.
+For a simple $Y$ of the center the $n$th power of this rotation is
+$\theta_Y^{-1}$, and the traces of all its powers lie in
+$\Q(\zeta_N)$ \cite[Lemmas~2.5, 2.7 and Proposition~5.7]{nearGen}.
+With the convention of \eqref{eq:induct}, the rotation formula
+of \cite[Theorem~5.1(ii)--(iii)]{nearDLN} gives
+\cite[\S5.1 and (5.13)]{LI}
+\begin{equation}\label{eq:insert}
+ \nu_n^Y(X)=(S\Theta^n I(X))_Y,\qquad
+ \nu_n^Y=\sum_W S_{Y,W}\theta_W^n [FW],\qquad
+ (S\Theta^n S)_{Y,A_\chi}=\chi(\nu_n^Y)/f_\chi .
+\end{equation}
+In the last formula $\chi$ is the scalar action of the center
+of the algebra, since $\nu_n^Y$ is central.
+Charge conjugation commutes with $S,\Theta$ and carries $I(X)$ to
+$I(X^*)$. Thus $\nu_n^{Y^*}(X^*)=\nu_n^Y(X)$, with no complex
+conjugation on the right. In particular the twist trace on $I(X)$ is
+$\dim\cD\,\nu_n(X)$ for the $n$th power. On simple objects
+$\nu_1(X)=[X:\one]$ and $\nu_X$ vanishes off the self-duals,
+where it is a sign.
+
+\begin{lemma}\label{lem:sign}
+If a self-dual simple $X$ occurs with odd multiplicity in $WW^*$
+then $\nu_X=1$.
+\end{lemma}
+\begin{proof}
+With $j$ the pivotal structure, the self-duality $j_W\otimes1_{W^*}$
+of $WW^*$ is symmetric since $j_W^*j_{W^*}=1$.
+If the self-duality on $X$ were skew, the induced nondegenerate
+form on its multiplicity space would be alternating, impossible
+in odd dimension.
+\end{proof}
+
+\subsection{Blocks and the local action}
+Fix a place over $p$ in a splitting field and normalize $v(p)=1$.
+For a commutative order a block is the set of characters with
+a given reduction. The block idempotent lifts to the completed
+order by Hensel's lemma. Thus $\sum_{\chi\in B}\chi(u)/f_\chi$
+is integral at this place for every integral class $u$, by
+taking the unit coefficient. A row of unit codegree at this
+place is alone in its block by the idempotent formula.
+
+Factor $S=S_pS_{p'}$ according to the $p$-part of $N$ and its
+complement. Similarly $\Theta_p$ records the $p$-parts of the
+twists, and $H_p(a)$ denotes the local diagonal. We distinguish
+blocks of the fusion ring downstairs from geometric blocks
+of its center. The latter partition the labels by reduction
+of the characters $Y\mapsto S_{Y,Z}/S_{\one,Z}$.
+
+\begin{lemma}\label{lem:blocks}
+If $K_0(\cD)$ is commutative, the sum $\sum_{\chi\in B}A_\chi$
+over a block is fixed by the $p$-primary factor of the congruence
+group. Its $S$-image is supported on twists of order prime to $p$.
+When $K_0(\cS)$ is commutative, at two the ordinary and
+signed rows in each block have equal counts and equal sums
+of reciprocal quotient codegrees. Every odd-norm codegree has
+an equal partner with the same reduction in the opposite order.
+\end{lemma}
+\begin{proof}
+In a commutative order each row reduces to one residue character,
+so the decomposition column for $B$ is its indicator vector.
+Apply \cite[Theorems~5.11 and~5.15]{LI}. For the counts take
+the diagonal entries of the equal Gram matrices there. The two
+quotient orders have the same residue algebra since the two
+values of $\varepsilon$ coincide in characteristic two.
+\end{proof}
+
+\begin{corollary}[The principal block of the center]\label{lem:modblock}
+The projection onto any geometric block of $Z(\cD)$ commutes
+with the local action at $p$. In the block $\cB$ of the vacuum,
+every occurring $p$-part of a twist occurs as a full twist.
+Write $\delta_Y=-v(S_{\one,Y})$, so $\delta_{\one}=v(\dim\cD)$.
+A column of $S_p$ indexed by $Y\in\cB$ with
+$\delta_Y=\delta_{\one}$ has support exactly $\cB$, and all
+entries of $S_p$ on $\cB$ have valuation at least $-\delta_{\one}$.
+
+In particular, if the full codegree $f_\chi$ has norm a power
+of $p$, then $A_\chi\in\cB$ and $SA_\chi=S_p A_\chi$.
+\end{corollary}
+\begin{proof}
+Use \cite[Corollary~2.4, Theorems~3.2, 3.10 and Corollary~3.11]{LI}
+with the canonical lift of the center. The largest defect in
+$\cB$ is $\delta_{\one}$ since categorical dimensions are integral
+over $\Z$. In the last assertion all other local factors fix
+$A_\chi$ by \cite[Corollary~5.12]{LI}. The nonzero vacuum entry
+of $SA_\chi$ then puts $A_\chi$ in $\cB$.
+\end{proof}
+
+\begin{lemma}\label{lem:coprime}
+The primes occurring in twist orders on the $S$-column of $A_\chi$
+are exactly those dividing the norm of the full codegree $f_\chi$.
+If $n$ is coprime to that norm, take a unit $l$ modulo $N$
+congruent to $n$ on the prime powers of $N$ supported on this norm.
+At any twist-one label $P$,
+\begin{equation}\label{eq:coprime}
+ (S\Theta^n S)_{P,A_\chi}=\sigma_l^{-1}(S_{P,A_\chi}),
+ \qquad \chi(\nu_n)/f_\chi=\sigma_l^{-1}(1/f_\chi).
+\end{equation}
+In particular $\chi(\nu)=1$ for an odd rational codegree.
+\end{lemma}
+\begin{proof}
+The support assertion is \cite[Corollary~5.12]{LI}, and permits
+replacing $n$ by $l$. As in \cite[Proposition~5.13]{LI}, use
+\[
+ S\Theta^l S=\Theta^{-l^{-1}}S H(l)\Theta^{-l^{-1}}
+\]
+and \eqref{eq:galois}, then \eqref{eq:insert} at the vacuum.
+\end{proof}
+
+The same replacement on the support applies to a rational sum
+of induction labels, in particular to a block sum. At two write
+$\sigma$ for inverse Frobenius on the odd part, acting trivially
+on the two-part. In the sphericalization let $z$ be the sum in
+$T$ of the lifts with positive second indicator of the self-dual
+simples. Such a simple has two self-dual lifts with opposite
+indicators since changing the lift negates the pivotal transpose.
+If $B_R,B_T$ are the rows of a common block in the commutative
+case and $m_B$ its reciprocal mass in either quotient, then
+\cite[Theorem~5.15 and Corollary~5.16]{LI} give
+\begin{equation}\label{eq:blockmoment}
+ \sum_{\psi\in B_T}\frac{\psi(z)}{f_\psi}=\sigma(m_B),\qquad
+ \sum_{\chi\in B_R}[FA_\chi]_T=\sum_{\psi\in B_T}[FA_\psi]_T.
+\end{equation}
+Here the full indicator upstairs maps to $0,2z$ in $R,T$, and
+the $f_\psi$ in the display are quotient codegrees.
+
+\begin{lemma}[Prime support]\label{lem:prime}
+For every fusion category the norms of $D,E$ have the same prime
+divisors, including those in the norms of all quotient codegrees.
+In the spherical case this set consists exactly of the primes
+dividing the twist order of the center. If $N_K(D)$ is odd,
+there is a spherical section. If also $2k>r$, there is a
+positive conjugate.
+\end{lemma}
+\begin{proof}
+The assertions through spherical descent are
+\cite[Corollary~5.17]{LI}, including the categorical Cauchy
+theorem \cite[Theorem~3.9]{Cauchy}. A section identifies the two
+orders. Both dimension rows have orbits of size at least $k$
+by Lemma~\ref{lem:fields}. For $2k>r$ the orbits therefore meet.
+\end{proof}
+
+\subsection{The boundary case of codegree two}
+\begin{lemma}\label{lem:two}
+Suppose both orders are commutative, $r>3$, and both dimension
+characters generate a common field $L$ of degree $j\ge2$.
+No ordinary codegree is two. A signed codegree two requires
+$j=2$ and $\Tr_L(1/D)=1/2$.
+\end{lemma}
+\begin{proof}
+Such a row is unique in its sector by the reciprocal sum, hence
+integer-valued. Let $A$ be its induction label in $Z(\cS)$ and
+put $b_Y=4S_{Y,A}\in\Z$. By unitarity the squared sum is sixteen,
+divided equally between the two sectors by orthogonality to the
+$JA$ column. Thus on representatives of the $J$-pairs in each
+sector it is four. Take the induction labels as representatives
+whenever possible. In each sector their entries sum to two by
+the unit coefficient of $FA$. At the $j$ ordinary Perron labels
+the entries are positive integers by symmetry and conjugation,
+hence one. At the $j$ signed dimension labels they are also one.
+Consequently $j\le3$.
+
+Twists coincide on ordinary pairs and are opposite on signed
+ones. Thus $S\Theta S=\Theta^{-1}S\Theta^{-1}$ gives
+$\sum_{Y\ {\rm ordinary}/J} b_Y^2\theta_Y=2b_A$.
+If $j=3$ there is a further $-1$ on induction, exhausting the
+norm and forcing $b_A=2$, impossible. At $j=2$, further nonzero
+induction entries in a sector must be $1,-1$. In the ordinary
+sector these again would force $b_A=2$. The same moment gives
+$b_A\ge0$. If $b_A=1$ then $A$ is signed, with the negative
+entry at a signed induction label $C$. Orthogonality to the
+vacuum and $J$ on the signed sector gives
+$\Tr_L(1/E)+1/2-1/f_C=0$, impossible by the reciprocal sum. Thus $b_A=0$
+and all nonzero ordinary entries outside the two induction pairs
+have twist $-1$.
+
+Pair $b$ with the $S$-column of $P$, where $P=O_1$ if $A$ is
+ordinary and $P=\one$ if $A$ is signed. Without twist weights
+the sum on ordinary labels is zero by orthogonality to $P,JP$.
+With twists it is $b_P=1$ since the signed terms cancel.
+Adding gives $2S_{P,O_1}+2S_{P,O_g}=1/2$, for $g$ the other
+embedding. In the signed case this is $\Tr_L(1/D)=1/2$. In the ordinary
+case $2S_{P,A}=1/2$ already, whereas the $r$ ordinary induction
+entries in this row of $2S$ are strictly positive and sum to one.
+\end{proof}

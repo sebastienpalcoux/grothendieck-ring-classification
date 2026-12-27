@@ -1,0 +1,345 @@
+\section{A spherical section in quadratic degree}\label{sec:qdes}
+\begin{theorem}\label{thm:qdes}
+Every complex fusion category of rank six with $K=\Q(D)$
+quadratic admits a spherical structure.
+\end{theorem}
+
+The issue is a signed character table with no row of codegree
+$D$. We compare two copies of a single induction object. The
+first comparison bounds the difference of two unit exponents.
+The second bounds their common size, by a divisibility that
+removes one pair of rows at a time.
+
+\subsection{Reduction to two commutative orders}
+By Proposition~\ref{prop:graded} we may assume trivial universal
+grading. Both dimension characters then have field $K$.
+Write $c$ for its discriminant, primes for its nonidentity
+automorphism $\sigma$, and $W=U_\sigma$.
+Maximize $E$ among conjugates. Assume that there is no spherical
+section, so $E<D$. Thus
+\begin{equation}\label{eq:qgap}
+ 0<\alpha<1<\alpha',\qquad
+ \alpha'-\alpha\in\sqrt c\,\Z_{>0},\qquad
+ \frac ts=\frac{1+E'/E}{\alpha'(1+D'/D)}<\frac2{\sqrt c}.
+\end{equation}
+A matrix block in $T$ would leave just the two scalar dimension
+rows. Its codegree would be rational, contradicting
+Lemma~\ref{lem:mixed}. If $R$ has a matrix block of codegree $h$,
+then $s+2/h=1$ and $D\ge 2h$. By Lemma~\ref{lem:projection},
+\[
+     1-3/h\le x'-x\le\sqrt{\gcd(c,2)/c}\le1/2,
+\]
+so $h\le6$. The tensor $\tau([X,Y]Z)$ of commutators in the
+simple basis is alternating, and even since $R,T$ agree modulo
+two. Its squared norm is $12h$. Indeed in a block of size $b$
+the orthonormal basis of matrix units scaled by $\sqrt{f}$
+gives $2(b^3-b)f$ by taking commutators. Each pair of positions
+in a nonzero triple must occur in another triple, by contraction
+with the positive Perron vector, which represents a central
+class. Thus at least four unordered triples occur, giving
+$12h\ge4\cdot6\cdot4$, impossible. Both orders are commutative.
+
+Every codegree is at most $D$, and $D$ occurs just once, in $R$,
+by Lemma~\ref{lem:fields}. For each codegree $F$ we have
+$F\mid E$, $F/F'\le D/D'$. On its row $W$ takes the value
+$F/F'$ and $V$ the totally positive value $\beta\in K$ of
+\eqref{eq:uv}. There is also a common integral class
+$V^\sigma=W^{-1}V_\sigma$ with values $\beta'$.
+
+\subsection{Pair parameters}\label{sec:pair}
+Let $u>1$ be the least totally positive unit. For $h\ge0$ set
+\[
+ T_h=u^h+u^{-h},\qquad T_h+2=B_h C_h^2,\qquad
+ P_h=(1+u^h)/C_h,\qquad \rho_h=(T_h-2)/(T_h+2),
+\]
+with $B_h$ squarefree and $C_h>0$. Then $P_h^2=B_h u^h$,
+$N_K(P_h)=B_h$. Thus $P_h$ is integral and primitive, since
+its norm is squarefree. The primes of $B_h$ ramify, as $(P_h)$
+is invariant. At even indices $B_h=1$, at odd ones $B_h=B_1$
+by the square identity. Moreover $B_1>1$ by minimality of $u$.
+
+Group irrational codegrees in conjugate pairs $F>F'$,
+called moving pairs. For $F/F'=u^h$ write
+\[
+ F=k_F P_h,\qquad w_F=1/F+1/F'=C_h/k_F,\qquad
+             (1/F'-1/F)^2=\rho_h w_F^2 .
+\]
+Indeed $F/P_h$ is rational and $P_h$ primitive, so $k_F$ is
+a positive integer. Use the same convention for the dimension
+pair if $E=E'$, with $h=0$ and $P_0=1,C_0=2$. Other rational
+codegrees are called static. For a pair whose rows have field
+$K$, the squared distance of the rows is
+$\Tr_K F=c\sum b_i^2$ with $b_i\in\Z$. In a complementary
+pair at least two entries differ by orthogonality to the dimension
+vector, so $\Tr_K F\ge2c$. We only need $c\mid\Tr_K F$ for the
+dimension pair.
+For every moving pair $c\mid N_K(F)$, even if its rows have
+larger field $L$, by Lemma~\ref{lem:index} and
+$c^{[L:K]}\mid\disc L$.
+
+In this section write
+\begin{equation}\label{eq:Dparameters}
+             E=bP_e,\qquad D=(b/j)P_n,\qquad n>e,\qquad j\mid b .
+\end{equation}
+Here $e$ denotes an exponent. Indeed $D/D'>E/E'$ by
+\eqref{eq:qgap}. For any pair $F\mid E$ implies $k_F\mid b$
+and $B_h\mid (b/k_F)B_e$, by taking valuations, as the
+primitive factors have squarefree ramified norms. Static
+codegrees divide $b$. All indices are at most $n$.
+
+In each order write
+\[
+ H=\sum_{\rm pairs}\rho_h w_F^2,\qquad
+ L=\sum_{\rm pairs} w_F^2+2\sum_{\rm static}1/g^2 .
+\]
+The formulas of Lemmas~\ref{lem:projection} and~\ref{lem:constant}
+give
+\begin{align}
+ cH_R&\le\gcd(c,2),\quad cH_T\le\gcd(c,4),\quad
+ c(2H_R+H_T)\le4,\label{eq:qenergy}\\
+ 1-t&\le2(1-L_R),\qquad Q\ge1/3-2t. \label{eq:qconstant}
+\end{align}
+A signed pair contributes $\Tr_K(\beta/F)$ to $\tau(V)=1$.
+If a pair repeats, match the values with their conjugates using
+Galois covariance. By AM--GM and the codifferent this contribution
+is at least $\lceil2/\sqrt{B_h}\rceil/k_F$. Indeed
+$1/P_h=P_h'/B_h$ belongs to the codifferent since $B_h\mid c$
+is squarefree. Static rows contribute at least their reciprocal
+mass in total. The dimension pair contributes $s>t$.
+Thus some supplementary signed pair is moving. For $c=5,8,12$
+an index-one pair costs its full mass since
+$C_1=\lceil2/\sqrt{B_1}\rceil$. In these fields the greatest
+supplementary signed index is at least two.
+
+\subsection{A bound for the gap}
+The projection of the unit onto the signed dimension plane has
+squared norm and unit coordinate $t$. Its inner product with
+$z$ equals $Q$. Since $z$ has unit coefficient one and at most
+five other entries of modulus one, we obtain
+\[
+  1/3-2t\le Q\le t+\sqrt{5t(1-t)},\qquad t>1/64.
+\]
+The last inequality uses $3/64+\sqrt{5/64}<1/3$.
+Consequently, with $a=N_K(\alpha)$ and $d=(\alpha'-\alpha)^2$,
+\begin{equation}\label{eq:gaprange}
+ \alpha'<128s,\qquad a=j^2 B_e/B_n<128,\qquad
+ d=a(T_{n-e}-2)<128^2,\qquad c\le404 .
+\end{equation}
+Indeed $\rho_n\ge1/5$ gives $s^2\le5\gcd(c,2)/c$, so
+$c<128\sqrt{10}$. Also $T_1-1<u\le(\alpha')^2$.
+The bounds $jC_n<b<64 C_e$ make the search finite as soon
+as $T_e$ is bounded.
+
+\subsection{The large exponents}
+Suppose $T_e>5000$.
+Choose a supplementary signed pair $J$ of greatest index $l$,
+mass $v$. Here $J$ denotes a codegree. If the two remaining
+rows are static with rational $\beta$, call this case I.
+Otherwise they form a pair $I$ of index $0\le i\le l$
+and mass $z_0$. Index zero means conjugate irrational values
+of $\beta$ on a common static codegree. Then the two characters
+have field $K$. In this case II,
+\begin{equation}\label{eq:smallpair}
+ t+v+z_0=1,\qquad c\in\{5,8,12\},\qquad
+ i\le1\ \text{or}\ (c,i)=(8,2),\qquad 1/5<z_0\le1/2 .
+\end{equation}
+We justify the restrictions. Here $\rho_n,\rho_e>0.999$ and
+$t/s<1.00021/\sqrt c$ by \eqref{eq:qgap}. If positive-index
+supplements of total mass $w$ are selected, put
+$X=\sum 1/\rho_h$ over them. Cauchy--Schwarz and
+\eqref{eq:qenergy} give
+\[
+ (t+w)^2\le\Phi(X):=\frac1c\min\left\{
+    \gcd(c,4)(1.002+X),\ 4(0.502/c+X)\right\}.
+\]
+Indeed the coefficient of $t^2$ in $2H_R+H_T$ is at least
+$0.999(1+2c/1.00021^2)$. For odd $c\ge13$ one has
+$T_1\ge5$, hence $1/\rho_1\le7/3$, and for even $c\ge24$
+one has $T_1\ge8$, hence $1/\rho_1\le5/3$. In each case
+$\Phi(2/\rho_1)<1$ and $\Phi(1/\rho_1)<(1-2/c)^2$.
+This also excludes $i=0$, since then $z_0\le2/c$ by the row
+distance. At five and twelve the inequality $i\ge2$ fails since
+$\Phi(18/5)<1$ and $\Phi(8/3)<1$, respectively.
+
+At eight, suppose $i\ge3$. Sum over the three larger members
+$F$ of the pairs. Put $p_F=1/F$ and $y_F=\chi_F(z)/F$,
+with $\chi_F$ the corresponding row. Then
+$P=\sum p_F\le1/(1+u^3)<1/198$.
+Corollary~\ref{lem:allmodes} with $(2,1)$ gives
+\[
+ \sum_F |p_{F'}-p_F+y_{F'}-y_F|^2\le4/c-2H_R .
+\]
+The conjugate matching applies to $y_F$ by that corollary.
+The unit coefficients of $\one,z$ are both one and
+$\sum|y_F|\le\sqrt{6P}$ by orthogonality. Hence
+$2\le2P+\sqrt{24P}+\sqrt{12/c}<2$.
+
+For $c=5,8,12$ use $\Phi(1/\rho_2)<0.64$ on $J$ alone.
+Thus $z_0>1/5$. For coincident supplementary moving pairs
+we already have $z_0=v=(1-t)/2<1/2$. Otherwise the two rows
+of $I$ have field $K$ and we may use trace divisibility.
+For $i=1$ one has $z_0\le1/2$ since
+$C_1=1,2,1$ respectively and at eight $8\mid\Tr I$ forces
+the scale even. At $(8,2)$, $C_2=6$ and $4\mid k_I$ by
+the trace. The mass $3/4$ already exhausts the signed bound,
+with no room for the other pairs. This proves \eqref{eq:smallpair}.
+
+\subsection{An integral modulus}
+Put $L_*=1$ in case I and $L_*=k_I$ in case II, so $L_*<30$.
+Write $r_0=b/k_J$ and $m=N_K(E/J)=r_0^2 B_e/B_l$. Set
+\[
+ \mu_h=C_h(T_h-2),\qquad
+ g_*=\gcd\left(d/B_e,\sqrt{d(T_e-2)/B_e},\mu_e\right).
+\]
+We claim
+\begin{equation}\label{eq:modulus}
+ r_0\mid L_*g_*,\qquad b\mid L_*g_*(T_e-T_l),\qquad
+ bB_e\mid4L_*d^2(m-1).
+\end{equation}
+
+Let $A=V-V^\sigma$ have values $\delta,-\delta$ on the
+dimension pair and $\gamma,-\gamma$ on $J,J'$, where
+$\delta=\alpha-\alpha'$, $\gamma=\beta_J-\beta_J'$.
+Write $h=\gamma^2$, $U=E/E'$, $p=E/J$, $p_*=E/J'$, so
+$pp_*=mU$. For any integral class $X$, allowing algebraic
+integer coefficients, take $EL_*\tau(AX)$ modulo the ideal $(E)$.
+Writing $X_F$ for its evaluation on a row gives
+\begin{equation}\label{eq:congr}
+ L_*\{\delta(X_E-U X_{E'})+\gamma(pX_J-p_*X_{J'})\}
+                 \equiv0\pmod E .
+\end{equation}
+Indeed all other terms of $L_*\tau(AX)$ are integral separately.
+Rational $\beta$ kills $A$, and on $I,I'$ its value is divisible
+by $P_i$, being in $\sqrt c\,\Z$.
+
+Divide by $P_e$, changing the modulus to $b$. The last two
+terms are divisible by $r_0$, as $\gamma$ is divisible by
+$P_l,P_l'$. Substitute $X=V-\alpha',\one$ to get divisibility
+by $r_0$ of $L_*d/B_e$ and $L_*\sqrt{d(T_e-2)/B_e}$. Here
+an integer is divisible by $P_e$ exactly when it is divisible
+by $B_e$, and $\delta(1-U)/P_e$ has the stated integral
+absolute value. The third entry of the gcd follows by applying
+$bL_*\tau$ to $W+W^{-1}-2$, which gives a multiple of $b$.
+In fact the $E$ and $J$ contributions are $L_*\mu_e$ and
+$L_*r_0\mu_l$, and the remaining contributions are multiples
+of $b$. Multiplying each test class by $W+W^{-1}-T_l$ kills
+the $J$-terms, replacing the divisibility by $r_0$ with that
+by $b$ and introducing the factor $T_e-T_l$.
+
+For $X=\one,A$, square the two sides after moving the $J$-terms
+to the right, retaining one $L_*$ by taking a difference of
+squares. Multiplying the first by $h$ gives, modulo $E$,
+\[
+ L_*dh(1-U)^2\equiv L_*h^2(p-p_*)^2,\qquad
+ L_*d^2(1+U)^2\equiv L_*h^2(p+p_*)^2 .
+\]
+The tests $X=(V-\alpha')(A^2-h),(V-\beta'_J)(A^2-d)$ give
+$L_*d(d-h)\equiv L_*ph(h-d)\equiv0$.
+Thus we can replace $L_*dh$ by $L_*d^2$ and
+$L_*pp_*h^2$ by $L_*pp_*d^2$. Subtraction gives
+$4L_*d^2 U(1-m)\equiv0$. Since $U$ is a unit this proves
+\eqref{eq:modulus}.
+
+If $m=1$, squarefreeness forces $r_0=1$, $B_e=B_l$, hence
+$e,l$ have the same parity. Also $l<n$, since otherwise
+$J=jD$ contradicts the signed codegree bound. At even gap
+both indices are at most $n-2$. At odd gap $a\ge B_1$.
+Consequently
+\[
+ \frac{t+v}{s}=\frac{\sqrt{T_e+2}+\sqrt{T_l+2}}{\sqrt{a(T_n+2)}}
+ \le1.00021\max(2/u,2/\sqrt{B_1u})<0.765.
+\]
+Use $\sqrt{T_h+2}=u^{h/2}(1+u^{-h})$ at the largest permitted
+index, which is at least $e$. At $T_1=3,4,5$ use $B_1=5,6,7$,
+and thereafter $B_1\ge2$. In case I this contradicts the signed
+unit coefficient since $t+v\ge s$. In case II it contradicts
+$t+v\ge1/2$ since $s\le\sqrt{\gcd(c,2)/(0.999c)}$.
+Therefore $m>1$, and
+\[
+       b\le4L_*^3d^2g_*^2<4\cdot30^3\cdot128^8<10^{23}.
+\]
+Thus $T_e\le404\cdot10^{46}$ and $T_n\le T_e T_{n-e}<10^{64}$,
+also at small height.
+
+
+\subsection{The finite calculation}\label{sec:qcheck}
+Here and in subsequent finite arguments we specify the enumeration
+so that the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/Verification.md}{accompanying code} can be replaced independently.
+The check for this section is \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/descent.py}{\code{checks/descent.py}}.
+
+\begin{enumerate}
+\item For each positive fundamental discriminant $5\le c\le404$,
+solve $T_1^2-cy^2=4$ in increasing $y>0$ up to
+$T_1\le\min(128^2+2,1+5\cdot128^2\gcd(c,2)/c)$.
+There are 57 fields. Use
+$T_{h+2}=T_1T_{h+1}-T_h$ through $10^{64}$.
+Take $0\le e<n$ with $C_e<10^{23}$ and
+$T_{n-e}\le128^2+2$. Take $j$ with $B_n\mid jB_e$ satisfying
+\eqref{eq:gaprange} and $a^2+1<aT_{n-e}$, the condition
+$\alpha<1$.
+
+\item At $T_e\le5000$ take all scales $b$ divisible by $j$ in
+$jC_n<b<64C_e$. Otherwise use \eqref{eq:modulus}, looping over
+$l\le n$ with the stated lower bounds and $r_0\mid L_*g_*$
+with $B_l\mid r_0 B_e$ and $m>1$. In case I,
+$C_e+r_0 C_l\ge j C_n$, strictly since the static rows contribute
+their mass or more and $\beta_J>0$. Also $b\mid\mu_e+r_0\mu_l$
+by the integral $W$-moment below. In case II take $i$ as in
+\eqref{eq:smallpair}, $2C_i\le L_*<5C_i$, $L_*\ge c$ at $i=0$.
+Then $b=L_*(C_e+r_0 C_l)/(L_*-C_i)$.
+Require $L_*,r_0\mid b$ and the same scale bounds.
+Drop auxiliary choices and repetitions. Apply \eqref{eq:qenergy}
+to the two dimension pairs and require their norms and traces
+divisible by $c$. This gives the base counts below.
+
+\item For each spectrum take up to two extra moving pairs
+$(h,r_0)$ representing $(b/r_0)P_h$, with $1\le h\le n$,
+$r_0\mid b$, $B_h\mid r_0B_e$, $(h,r_0)\ne(n,j)$.
+Complete the four remaining positions by static divisors of $b$
+at least two, requiring reciprocal sum one on the full order.
+Use the signed cost bound including the restriction on the
+largest signed index. Impose the norm, trace and individual
+energy bounds above. A moving pair occurring once has row
+field $K$ so the trace condition applies. An irrational
+$\beta$ on two static rows causes no problem here since only
+the mass bound is used.
+
+\item In either order require integrality of
+\[
+ M=\tau(W^2)-1=\tau(W+W^{-1}-2)
+                 =\sum_{\rm pairs}\mu_h/k_F .
+\]
+These equalities follow on expanding \eqref{eq:tau}.
+When no moving pair repeats, the squarefree part of
+$\prod_{\rm pairs}(cB_h)\prod_{\rm static}g$ must divide
+the product of the static codegrees occurring at least twice.
+Indeed the regular discriminant has the squareclass of the
+product of the codegrees. The known field factors contribute
+the displayed copies of $c$. An unknown factor is supported on
+a repeated static codegree, and its ramified primes divide that
+codegree by Lemma~\ref{lem:index}.
+
+\item Combine spectra using the mixed bound of \eqref{eq:qenergy},
+$M_R-M_T\in4\Z_{\ge0}$ by \eqref{eq:norm4} and self-duality of
+$W$, and equality of the multisets of odd-norm codegrees by
+Lemma~\ref{lem:blocks}. At odd $T_1$ the characteristic
+polynomial of $W$ modulo two counts pairs of index prime to
+three, each contributing $X^2+X+1$, all other roots being one.
+Require these counts equal. Finally test $1-t\le2(1-L_R)$.
+\end{enumerate}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Range & Bases & Signed spectra & Joint spectra & After last test\\
+\midrule
+$T_e\le5000$ &14,378&157&1&0\\
+$T_e>5000$ &448&2&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sole joint spectrum has $c=8$, $(n,e,j,b)=(3,1,1,56)$.
+The signed extra pair is $(2,2)$ with statics $2,4$. The ordinary
+statics are $2,4,28,28$. Thus $t=1/28$ and $L_R=519/784$,
+which would require $756\le530$. This proves
+Theorem~\ref{thm:qdes}.\hfill$\square$

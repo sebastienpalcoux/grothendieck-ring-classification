@@ -237,10 +237,14 @@ assert.match(html, /Sections 1–3 describe how these examples arise/);
 assert.match(html, /The four known examples in Section 4 are counted separately/);
 assert.match(html, /A shared C₃ at levels 3 and 6/);
 assert.equal(fourth.jumps[3].title, 'Jump to section 4');
-assert.equal(entries.length, 78);
-assert.match(html, /74 new entries/);
+assert.equal(entries.length, 79);
+const he = shortlist.entries.find(e => e.id === 'Rank8-H40');
+assert.deepEqual([he.level, he.rank, he.row, he.multiplicity], [1, 8, 103, 5]);
+assert(he.links.some(link => link.url.endsWith('/checks/he40.py')));
+assert(he.links.some(link => link.url.endsWith('/checks/he40.json')));
+assert.match(html, /75 new entries/);
 assert.match(html, /Known categories in search of a conceptual model/);
-assert.equal(shortlist.entries.filter(e => !e.earlier && e.rank <= 8).length, 50);
+assert.equal(shortlist.entries.filter(e => !e.earlier && e.rank <= 8).length, 51);
 assert.equal(html.split('class="atlas-additions"').length, 3);
 assert(!shortlist.entries.some(e => ['R8_2_557','R8_3_458'].includes(e.id)));
 assert(shortlist.entries.every(e => Boolean(e.earlier) === (e.level === 4)));
@@ -251,12 +255,12 @@ assert.equal(entries.filter(e => e[0].includes('class="earlier"')).length, earli
 const family = earlier.filter(e => e.title.startsWith('Extended Haagerup'));
 assert.deepEqual(family.map(e => [e.id, e.rank, e.multiplicity, e.row]), [
   ['R6_7_2274', 6, 7, undefined], ['Rank8-98', 8, 4,100],
-  ['Rank8-114', 8, 7, 116], ['Rank8-99', 8, 4, 101],
+  ['Rank8-114', 8, 7, 117], ['Rank8-99', 8, 4, 101],
 ]);
 for (const e of family) {
   assert.deepEqual(e.related.slice().sort(), family.filter(x => x !== e).map(x => x.id).sort());
 }
-assert.deepEqual([1,2,3,4].map(n => shortlist.entries.filter(e => e.level === n).length), [10,19,45,4]);
+assert.deepEqual([1,2,3,4].map(n => shortlist.entries.filter(e => e.level === n).length), [11,19,45,4]);
 assert.deepEqual(entries.map(match => match[1]), shortlist.entries.map(e => e.id));
 for (const [i,e] of shortlist.entries.entries()) {
   const prev = shortlist.entries[i - 1];
@@ -329,4 +333,4 @@ for (const [id, names] of Object.entries(entryGraphs)) {
   }
 }
 
-console.log('Construction catalogue PASS: 74 new entries and 4 known categories, higher-rank disclosures, chapter navigation, compact mode, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');
+console.log('Construction catalogue PASS: 75 new entries and 4 known categories, higher-rank disclosures, chapter navigation, compact mode, outside-census scope, encoded plus identifiers, numeric ordering, search/rank/multiplicity/property filters, shared URLs, reset, empty results, fragment reveal, navigation and readable static fallback.');

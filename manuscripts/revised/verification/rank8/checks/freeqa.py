@@ -1,6 +1,6 @@
 """Four free pairs, rational supplementary lengths in degree two."""
 from math import gcd,lcm,isqrt
-from itertools import combinations, combinations_with_replacement
+from itertools import combinations_with_replacement
 from functools import cache
 from fractions import Fraction as Q
 from collections import Counter
@@ -166,53 +166,29 @@ def tables(counts):
                             yield from make(c,n,f,b,d,T,R,*P,counts)
 
 
-
-def tensor(t):
-    a,b,c,d,e,f,g,h,i,j=t
-    return [(a,b,c),(d,g,h),(f,i,j)],[(b,d,e),(c,e,f),(e,h,i)]
-
-
-def assoc(t):
-    r,l=tensor(t)
-    for h,(i,j) in enumerate(combinations(range(3),2)):
-        if 1+dot(r[i],r[j])!=dot(l[h],l[h]):
-            return False
-        if dot(r[h],l[2-h])!=dot(l[i],l[j]):
-            return False
-    return True
-
-
-def second(t):
-    # Trace of the square of the regular Casimir.
-    r,l=tensor(t)
-    m=[sum(x) for x in zip(*r)]
-    return (16+2*dot(m,m)+sum((4+dot(w,m))**2 for w in r)
-            +2*sum(dot(w,m)**2 for w in l))
-
-
-def negative(row,budget,t=()):
-    if not row:
-        if budget==0 and assoc(t):
-            yield t
-        return
-    i=len(t)
-    weight=(1,3,3,3,6,3,1,3,3,1)[i]
-    x=row[0]
-    for y in range(x%2 if i in (1,2,3) else -x,x+1,2):
-        if weight*y*y<=budget:
-            yield from negative(row[1:],budget-weight*y*y,t+(y,))
-
-
-def complements():
-    # Each moving pair m P_3 has trace 10m and norm 5m^2.
-    for k in (0,1,2):
-        for H in combinations_with_replacement([2,3,5,6,10,15,30],4-2*k):
-            for M in combinations_with_replacement([3,6],k):
-                if sum(x%2 for x in H)+2*sum(m%2 for m in M)!=2:
-                    continue
-                if sum(Q(1,x) for x in H)+sum(Q(2,m) for m in M)!=1:
-                    continue
-                yield H,M
+def last_at_five(rows):
+    # A pair (a,b) denotes a+b*sqrt(5).
+    row,=[r for r in rows if r[:3]==(5,6,5)]
+    assert row[5:7]==((14,14,12),(6,6,6)) and row[-1][-1]==4
+    dims=[(1,0)]+[(Q(a,2),Q(b,2)) for a,b in zip(*row[5:7])]
+    A=2*sum(a*a+5*b*b for a,b in dims)
+    B=4*sum(a*b for a,b in dims)
+    N=A*A-5*B*B
+    assert (A,B,N)==(540,240,3600)
+    print('Full dimension at five',str(A),str(B),'norm',str(N))
+    def column(a,b):
+        # Trace and sqrt(5) times the difference of (a+b*sqrt(5))/D.
+        return 2*Q(A*a-5*B*b,N),10*Q(A*b-B*a,N)
+    for sign in (1,-1):
+        t,z=column(*[(1+sign)*sum(c) for c in zip(*dims)])
+        assert z==-((sign+1)//2)
+        print('Second moment',sign,'trace and scaled difference',str(t),str(z))
+    for tag,(a,b),scale,expected in zip(
+            ('constant','a','b0'),(dims[0],dims[1],dims[3]),(1,2,2),
+            ((Q(3,10),-Q(2,3)),(Q(1,20),-Q(1,12)),(-Q(1,10),Q(1,4)))):
+        t,z=column(Q(a,scale),Q(b,scale))
+        assert (t,z)==expected
+        print('Real third moment',tag,'trace and scaled difference',str(t),str(z))
 
 
 def run():
@@ -222,15 +198,7 @@ def run():
     for z in sorted(rows):
         print(z)
     assert len(rows)==10
-    big,=[r[-1] for r in rows if r[:3]==(5,6,5)]
-    for H,M in complements():
-        a=sum(H)+10*sum(M)
-        b=dot(H,H)+90*dot(M,M)
-        tensors=list(negative(big,a-10))
-        survivors=[t for t in tensors if second(t)==b]
-        print('Negative',H,M,len(tensors),survivors)
-        if survivors:
-            assert (H,M) in [((2,5,5,10),()),((),(3,6))]
+    last_at_five(rows)
 
 
 if __name__=='__main__':

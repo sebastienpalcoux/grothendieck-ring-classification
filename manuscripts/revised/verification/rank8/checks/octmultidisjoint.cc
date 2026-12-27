@@ -253,9 +253,12 @@ struct Trial{
    }
 };
 
-vector<int> reprs(int m){
+vector<int> reprs(int m,bool paired=false){
    bool seen[256]{};vector<int> id;
-   for(int g=0;g<8;g++){
+   // At precision 16 visit g and g+2 consecutively before taking a transversal.
+   const int order[8]={0,2,1,3,4,6,5,7};
+   for(int j=0;j<8;j++){
+      int g=paired?order[j]:j;
       int u=0;for(int i=1;i<8;i++)if((m>>i&1)&&sign(i^3,g)<0)u|=1<<i;
       if(!seen[u]){id.push_back(g);seen[u]=true;}
    }
@@ -450,7 +453,11 @@ struct BG{
        auto[it,f]=L.try_emplace(x);auto&v=it->second;if(!f)return v;
        int s=x[0],b=x[1],m=x[2],n=x[3];F X{};for(int i=0;i<8;i++)X[i]=x[4+i];
        auto c=local_row(X);
-       auto id=m?reprs(m):vector<int>{0,2,4,6};
+       bool paired=m&&s>=4&&m!=204;
+       auto id=m?reprs(m,paired):vector<int>{0,2,4,6};
+       if(m)assert(int(id.size())==s);
+       if(paired)for(int g:id)
+           assert(find(id.begin(),id.end(),g^2)!=id.end());
        Nums inv{};
        F ratio=residue(four120::Space::cv(Z{1,1,1,1}),128);
        for(int g:id){

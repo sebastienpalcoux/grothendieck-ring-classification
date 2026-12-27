@@ -17,6 +17,11 @@ from signedone import Field, divs
 from signedhigh import trace_gcd
 
 
+def slot_key(r):
+    # slots() uses increasing index, then decreasing multiplier.
+    return r[0], -r[1]
+
+
 class Small(Field):
     def __init__(self,c):
         super().__init__(c)
@@ -88,7 +93,7 @@ class Small(Field):
                 continue
             for Z in bymass.get(k-C[e]-a-b,()):
                 j,J,u,m,r=Z
-                if G>Z or v+w+r>cap or (M[e]+d+g+m)%k:
+                if slot_key(G)>slot_key(Z) or v+w+r>cap or (M[e]+d+g+m)%k:
                     continue
                 trip=(A,G,Z)
                 if j<2 or (c==12 and (i+h+j+e)%2):
@@ -145,7 +150,7 @@ class Small(Field):
             if m==0:
                 yield from done((A,G),r)
             for Z in D.get((r,m),()):
-                if G<=Z and A[4]+G[4]+Z[4]<=cap:
+                if slot_key(G)<=slot_key(Z) and A[4]+G[4]+Z[4]<=cap:
                     yield from done((A,G,Z),0)
 
     def gaps(self,tt,lim,sn):

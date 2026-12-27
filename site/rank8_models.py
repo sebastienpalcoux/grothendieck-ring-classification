@@ -17,34 +17,35 @@ MANUSCRIPT = PAPER + "rank8.tex"
 PREVIOUS = PAPER + "rank7.tex"
 QUATERNION_CHECK = PAPER + "verification/rank8/checks/a1.py"
 DIGESTS = {
-    CATALOGUE: "aa71d6d9815d27c49bdade6018f5d8ed0b022de51cef784478548711d5d7ae42",
-    MAPS: "9eec404c0120b2d428cbd2233de6bc1d0576c007f983d407f67bd8f902732742",
-    MANUSCRIPT: "0404724cb449d88a1dba56d2ce4e0114c5a85886c4bfbe5d9081838cbe399c77",
+    CATALOGUE: "cc84f453c5d0d34ca16d0d3e93c0be0aca1241141904fb2c2c87f9daf9e04e32",
+    MAPS: "b92aada3ecef5c434ccc26c9cf1ba53ace2b34730edaa109073f7000d54afb45",
+    MANUSCRIPT: "9d47fce4fc14a47fbc07eac2b174f87e5688d948f11fa62ebbd298b3b2a1a3b5",
     QUATERNION_CHECK: "50da67b5fc7e3e778c161af71f5fb90d2cb93bd9a4494a29f5693dc95f8fddc8",
-    PREVIOUS: "e3b0df68b248035e27291e29a5d8b0f9b6eb4b3145573a09f8931722c218dfd9",
+    PREVIOUS: "1f23f4dc115efe7bbdb499395de3de25a011027286d36e44c1ce72449e3f8237",
 }
-EDITION = "a2ff0aaefbd8984083e0767589234adbdf7685ec"
+EDITION = "main"
 BLOB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/" + EDITION + "/"
 # Label, number and page for the unitary constructions cited in this guide.
 THEOREMS = {
-    "quat": ("quaternionconstruction", "321.1", 1307),
-    "H4": ("hecke", "26.1", 213),
-    "S1": ("silverpair", "217.1", 1046),
+    "quat": ("quaternionconstruction", "321.1", 1297),
+    "H4": ("hecke", "26.1", 211),
+    "S1": ("silverpair", "217.1", 1039),
+    "H40": ("heforty", "38.10", 286),
     "AGL8": ("seven", "8.1", 65),
     "C7m7": ("seven", "8.1", 65),
-    "S3": ("silverthird", "218.1", 1048),
-    "S4": ("silverfourth", "219.1", 1050),
-    "S5": ("silverpair", "217.1", 1046),
-    "thirteen10R": ("q2", "209.1", 1012),
+    "S3": ("silverthird", "218.1", 1039),
+    "S4": ("silverfourth", "219.1", 1042),
+    "S5": ("silverpair", "217.1", 1039),
+    "thirteen10R": ("q2", "209.1", 1005),
     "C7m14": ("seven", "8.1", 65),
-    "R15": ("a2", "326.1", 1321),
-    "thirteen16R": ("q4", "208.1", 1008),
-    "H8": ("hecke", "26.1", 213),
-    "R": ("a3", "328.1", 1326),
-    "cubic-pair": ("b27", "184.1", 925),
-    "C7m42": ("a4", "334.1", 1345),
-    "D10P": ("symfour", "59.17", 417),
-    "thirteen17N": ("q17", "209.4", 1015),
+    "R15": ("a2", "326.1", 1310),
+    "thirteen16R": ("q4", "208.1", 1004),
+    "H8": ("hecke", "26.1", 211),
+    "R": ("a3", "328.1", 1315),
+    "cubic-pair": ("b27", "184.1", 923),
+    "C7m42": ("a4", "334.1", 1334),
+    "D10P": ("symfour", "59.17", 420),
+    "thirteen17N": ("q17", "209.4", 1008),
 }
 UNITARY = "https://doi.org/10.1112/jlms.70532"
 H4 = "R8_3_1154"
@@ -72,6 +73,7 @@ NAMES = {
     "EH2": "Extended Haagerup EH₂",
     "EH4": "Extended Haagerup EH₄",
     "S1": "𝒮₁ · first even part",
+    "H40": "ℋ₄₀ · Fibonacci and semion",
     "M10": "Rep(M₁₀)",
     "AGL8": "Rep(𝔽₈ ⋊ 𝔽₈ˣ)",
     "C36e0": "(C₃ + 6)[1, 1]",
@@ -165,12 +167,17 @@ def edition(root):
     book, comparison = json.loads(raw[CATALOGUE]), json.loads(raw[MAPS])
     rings = book["realized"]
     require(book["rank"] == 8 and book["unit"] == 0, "catalogue basis")
-    require([r["number"] for r in rings] == [str(i) for i in range(1, 134)], "row order")
+    require([r["number"] for r in rings] == [str(i) for i in range(1, 135)], "row order")
     require([r["key"] for r in rings[93:96]] == ["quat", "L11", "H4"], "final census rows")
     require([r["key"] for r in rings if r["mu"] > 3 or r["key"] in PROMOTIONS.values()]
             == list(NAMES), "model names")
     require(rings[97]["key"] == "D10P" and rings[97]["mu"] == 4, "fixed point construction")
-    require(rings[127]["key"] == "thirteen17N" and rings[127]["mu"] == 17 and not rings[127]["commutative"], "bimodules over 1 + U7")
+    he = rings[102]
+    require(he["key"] == "H40" and he["mu"] == 5 and he["commutative"]
+            and he["invertibles"] == [0, 2] and he["dual"][4] == 6
+            and he["N"][4][4] == [0, 0, 1, 0, 1, 2, 1, 2]
+            and he["degree"] == 4 and he["norm"] == 128000, "Fibonacci and semion")
+    require(rings[128]["key"] == "thirteen17N" and rings[128]["mu"] == 17 and not rings[128]["commutative"], "bimodules over 1 + U7")
     require(Counter(str(r["mu"]) for r in rings) == comparison["realized_by_multiplicity"], "counts")
     require(book["unresolved"] == [] and comparison["explicit_candidates"] == {}, "candidate list")
     return book, comparison, raw[MANUSCRIPT].decode().splitlines()
@@ -210,7 +217,7 @@ def morita_unitarity():
 
 
 def hecke_sources():
-    return [citation(PREVIOUS, "Unitary realization of the positive type A₃ source", "#L15575-L15586"),
+    return [citation(PREVIOUS, "Unitary realization of the positive type A₃ source", "#L14684-L14695"),
             morita_unitarity()]
 
 
@@ -296,6 +303,15 @@ def supplemental(row, lines):
     if key in THEOREMS:
         source, report = theorem_source(key, lines)
         evidence.append(source)
+    if key == "H40":
+        evidence.extend([
+            {"label": "Exact unitary associator and pentagon checks",
+             "url": BLOB + PAPER + "verification/rank8/checks/he40.py"},
+            {"label": "Algebraic coefficient data",
+             "url": BLOB + PAPER + "verification/rank8/checks/he40.json"},
+            {"label": "Exact arithmetic for the pentagon and the metric",
+             "url": BLOB + PAPER + "verification/rank8/checks/he40.cc"},
+        ])
     if key == "D10P":
         evidence.extend([
             {"label": "Zhengwei Liu, Theorem 9.8, third principal graph",
@@ -348,12 +364,12 @@ def open_file(profiles):
 
 
 def model_guide(root, profiles):
-    """Collect the two census realizations and the 37 supplementary models."""
+    """Collect the two census realizations and the 38 supplementary models."""
     book, comparison, lines = edition(root)
     records = [{k: v for k, v in profiles[rid].items() if k not in ("research", "source", "evidence")}
                for rid in PROMOTIONS]
     records += [supplemental(row, lines) for row in book["realized"] if row["mu"] > 3]
-    require(len({r["id"] for r in records}) == 39 and not set(profiles).intersection(
+    require(len({r["id"] for r in records}) == 40 and not set(profiles).intersection(
             r["id"] for r in records if r["outside_census"]), "model ID collision")
     return {
         "schema": "rank-eight-model-overlay/v2", "edition": EDITION,

@@ -312,12 +312,12 @@ def low():
     counts = Counter()
     R = []
     for ds in conductors():
+        assert hs(ds, Q(4)) * Q(707107, 10 ** 6) < Q(3471, 1000)
         m = M0(ds, 5)
         if not m:
             continue
         assert case(ds)
         K = Field(ds)
-        assert hs(ds, Q(4)) * Q(707107, 10 ** 6) < Q(3471, 1000)
         for d, f in dlo(K, m, 10 ** 22):
             counts[ds] += 1
             if not pjoint(d, f):

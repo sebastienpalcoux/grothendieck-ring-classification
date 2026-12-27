@@ -144,7 +144,7 @@ def coeff(d):
             (3,(3, 3, 6, 6, 1, 1, 2, 2)),
         ]
 
-def verify_units(d,C,M,z):
+def verify_units(d,C,M,G):
     for j,(m,v) in enumerate(C):
         if 1<=j<=3:
             p,r = [(2,2),(3,2),(5,4)][j-1]
@@ -152,25 +152,29 @@ def verify_units(d,C,M,z):
             assert integral_norm(power(v,r,M),p*m**r,M)==1
         else:
             assert integral_norm(v,m,M)==1
-    # Test the eight unit classes by reduction at degree-one primes.
-    span = {0}
-    for p in range(13,1000,2):
-        if any(p%j==0 for j in range(2,isqrt(p)+1)):
-            continue
-        X = [x for x in range(p) if (x**4-x**3-4*x*x+4*x+1)%p==0]
-        Y = [y for y in range(p) if (y*y-d)%p==0]
-        for x,y in product(X,Y):
-            u = [sum(c*x**j for j,c in enumerate(a)) for a in z]
-            phi = [u[i%4]*(1 if i<4 else y) for i in n]
-            mask = 0
-            for j,(m,v) in enumerate(C[:1]+C[4:]):
-                a = sum(a*b for a,b in zip(phi,v))*pow(m,-1,p)%p
-                assert a
-                mask |= int(pow(a,(p-1)//2,p)!=1)<<j
-            span |= {x^mask for x in span}
-        if len(span)==256:
-            return
-    raise AssertionError("unit classes")
+    # Test positivity and local squareness modulo four. An odd
+    # denominator m is cleared by multiplying the unit by m^2.
+    squares={tuple(x%4 for x in mul(a,a,M)) for a in product((0,1),repeat=8)}
+    units=[one]
+    for m,v in C[:1]+C[4:]:
+        u=tuple(m*x for x in v)
+        units.extend([mul(a,u,M) for a in units])
+    positive=[i for i,a in enumerate(units) if len(positive_minors(a,M,G))==8]
+    local=[i for i,a in enumerate(units) if tuple(x%4 for x in a) in squares]
+    assert set(positive)&set(local)=={0}
+    assert (positive,local)=={2:([0,14,241,255],[0,15,226,237]),
+                              6:([0,14],[0,15])}[d]
+
+def positive_minors(v,M,G):
+    h = [sum(a*b for a,b in zip(row,v)) for row in G]
+    a = [[sum(x*y for x,y in zip(M[i][j],h)) for j in n] for i in n]
+    minors = []
+    for i in range(1,9):
+        u = determinant([r[:i] for r in a[:i]])
+        if u<=0:
+            break
+        minors.append(u)
+    return minors
 
 def square_data(a,p):
     v = 0
@@ -204,7 +208,7 @@ def ratio_square(v,g,M):
 
 def classes(d,M,G,z):
     C = coeff(d)
-    verify_units(d,C,M,z)
+    verify_units(d,C,M,G)
     # Scalar factors of positive sign are immaterial.
     allc = [(one,0)]
     for j,(m,v) in enumerate(C):
@@ -221,14 +225,7 @@ def classes(d,M,G,z):
     for v,j in allc:
         if sum(v[:4])<=0:
             continue
-        h = [sum(a*b for a,b in zip(row,v)) for row in G]
-        a = [[sum(x*y for x,y in zip(M[i][k],h)) for k in n] for i in n]
-        minors = []
-        for k in range(1,9):
-            u = determinant([r[:k] for r in a[:k]])
-            if u<=0:
-                break
-            minors.append(u)
+        minors=positive_minors(v,M,G)
         if len(minors)!=8:
             continue
         assert isqrt(minors[7])**2==minors[7]

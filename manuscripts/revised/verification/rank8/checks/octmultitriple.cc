@@ -165,7 +165,7 @@ void run(const char*projection,const char*signed_file,const char*destination){
        if(h){
           int&k=saved[v.pos];
           if(k<0){
-             assert(!p[0]&&!p[1]&&!p[2]);
+             assert(!p[0]&&!p[1]&&!p[2]&&!p[7]);
              auto& b=data.try_emplace(r.E,r.E).first->second;
              assert(b.valid);
              F mass{};for(int i=0;i<4;i++)mass[i]=p[3+i]/(D/4);

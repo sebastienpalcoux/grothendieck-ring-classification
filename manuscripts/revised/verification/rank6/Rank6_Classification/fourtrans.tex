@@ -1,0 +1,180 @@
+\subsection{One orbit of size two}
+Write $G=\{\one,h,g,gh\}$ where $h$ fixes $X$ and $gX=Y$.
+The product $XX^*$ has pointed part $\one+h$. The remaining
+rules follow by the action of $G$ and duality. We use the notation
+of \cite{mengKlein} with the group specified when necessary:
+\[
+\begin{array}{lll}
+ R(m,n)&X=X^*,\quad Y=Y^*& X^2=\one+h+mX+nY,\\
+ R'(M)&X^*=Y&XY=\one+h+M(X+Y).
+\end{array}
+\]
+\begin{theorem}\label{thm:transitive}
+For $D$ irrational the list up to exchanging $X,Y$ is
+\[
+\begin{array}{c|ll}
+ G&\text{self-dual}&\text{dual pair}\\\hline
+ C_4&R(2,0),\ R(2,2)&\text{none}\\
+ C_2^2&R(2,0),\ R(6,4)&R'(2),\ R'(4).
+\end{array}
+\]
+\end{theorem}
+
+The key to treating both groups together is that at each positive
+parameter surviving our bounds, a rotation inequality is an
+equality. The equality determines the second indicators needed to
+distinguish the groups.
+
+\begin{proof}
+If one self-dual parameter vanishes, take $n=0$. Then
+$\one,h,X$ form a rank-three subcategory, giving $m=2$ by
+\cite[Theorem~1.1]{ostrik3} and irrationality. Take positive
+parameters henceforth. Write $m=M+k$, $n=M-k$ with $0\le k<M$
+in the self-dual case, exchanging $X,Y$ if needed, and take $k=0$
+in the dual-pair case. Put
+\[
+ t=\sqrt{M^2+2},\qquad d=d_X=d_Y=M+t,\qquad D=4td.
+\]
+Thus $d^2=2+2Md$, $\Tr_K(1/D)=1/4$, and
+$\widehat x=-M/(4t)$, where the hat takes the difference of
+the two embeddings.
+
+\paragraph{The cubic spaces.}
+For $V=X,Y$ the left and right actions of $h$ on $V$ anticommute.
+Indeed the existence of the fixed object trivializes the
+associator on $\langle h\rangle$. If the two chosen identifications
+$hV\simeq V\simeq Vh$ commuted, we could normalize their squares
+and obtain a simple $(\one+h)$-bimodule of dimension $d/2$
+in the Morita dual. Its norm $-1/2$ makes that impossible.
+The mixed commutator on $\langle h\rangle^2$ is a sign, so
+it must be $-1$.
+
+On $\Hom(\one,V^{\otimes3})$ insert $hh\simeq\one$ between
+two adjacent factors and contract by these identifications. Use
+cyclic rotation to define the other two operators. Moving the
+cut past the unused leg transports the insertion to the next
+pair, using the pivotal identification with the double dual
+also for $V^*\ne V$. Each square
+is scalar, and any pair anticommutes by the commutator at the
+shared factor. Normalize the first square to one and rotate.
+The three Clifford generators act on a sum of two-dimensional
+modules of two types, preserved by rotation since the volume
+element is fixed. On either type the cyclic permutation is
+implemented by a matrix of order three and trace $-1$. For
+generators $a,b,c$ take $(-1+ab+bc+ca)/2$ or its inverse.
+The remaining operator on the multiplicity space has cube one.
+Thus the cubic dimension is even and the real part of the
+rotation trace is at most one quarter of that dimension. The
+dimensions for $X,Y$ are $m,n$ or $M,M$, respectively. Hence
+\begin{equation}\label{eq:fourcubic}
+ M,k\in\Z,\qquad M\equiv k\pmod2,\qquad
+ u:=\Re\nu_3(X+Y)\le M/2 .
+\end{equation}
+
+\paragraph{The conductors.}
+The two rows with $h=-1$ vanish on $X,Y$ and have codegree
+four. The two with $h=1$, $g=-1$ take opposite values on
+$X,Y$. The $X$ values are $k\pm\sqrt{k^2+2}$ in the self-dual
+case and $\pm\sqrt{-2}$ in the other. If $k>0$, their codegrees
+are $4\sqrt{k^2+2}(\sqrt{k^2+2}\pm k)$ and lie in $K$ by
+Lemma~\ref{lem:columns}. At $k=0$ both codegrees are eight.
+Lemma~\ref{lem:projection} gives for the conductor $c$ of $K$
+\begin{equation}\label{eq:fourproj}
+ \frac{M^2}{M^2+2}+\frac{k^2}{k^2+2}\le\frac{16}{c}.
+\end{equation}
+
+If $M$ is even, $M=2$ gives $c=24,k=0$.
+At $M\ge4$, $c$ is a multiple of eight, with $c\le18$, hence
+$c=8$. Since the unit is the only line of cube one,
+$W=(1+du)/D$. Lemma~\ref{lem:third} at $(l,m,h)=(3,0,1)$,
+using $\eta(3)=-1$, gives
+\begin{equation}\label{eq:sharpfour}
+ \frac{3M}{4t}\le\frac{M-u/2}{t}
+       =|3\widehat x+\widehat W|
+       \le\frac2{\sqrt8}.
+\end{equation}
+Thus $M\le4$. At four equality holds, $u=2$, and $k=2$
+would put $\sqrt6$ in $K=\Q(\sqrt2)$. Again $k=0$.
+
+If $M$ is odd then $M\ge3$, $k\ge1$ and $M^2+2\equiv3\bmod8$.
+Thus $c\ge12$. Equation~\eqref{eq:fourproj} gives $c=12$,
+$k=1$. Write $t=r\sqrt3$. Use the normalized differences $v,w$
+of the two dimension labels and the two labels with $g=-1,h=1$,
+in each case putting the larger codegree first. Both are
+twist-fixed and of diagonal type the character of conductor
+twelve. On their span the matrix of the compression of
+$4\sqrt3\,S$ is
+\[
+ B=\begin{pmatrix}-M/r&-1\\-1&j\end{pmatrix},\qquad
+             j\in\Z,\qquad \|B\|\le2 .
+\]
+Indeed the difference from the vacuum gives the first column.
+For the last entry put $z=\psi(FA_\psi)/(12+4\sqrt3)$ at
+$\psi(X)=1+\sqrt3$. Then $j=4\sqrt3(z-z')$ is integral since
+$1/(12+4\sqrt3)=(3-\sqrt3)/24$ and $\psi(FA_\psi)\in\Z[\sqrt3]$.
+The bound is \eqref{eq:unipotent}. Now $j\le1$ by $2I-B\ge0$,
+and $(2-M/r)(2+j)\ge1$ by $2I+B\ge0$. Thus $M/r\le5/3$,
+or $M\le5$. Only $M=5$ works, with $r=3,j=1$ and
+$B(3,1)^{\mathsf T}=-2(3,1)^{\mathsf T}$.
+
+\paragraph{Equality and the second rotation.}
+In all three cases define a vector $v_*$ of the quadratic
+diagonal type by
+\[
+ \begin{array}{c|ccc}
+ M&2&4&5\\ \hline
+ v_*&v&v&3v+w\\
+ \text{operator attaining its compression bound}&S&3S+Z&S .
+ \end{array}
+\]
+Here $v$ always denotes the normalized difference of the dimension
+labels. For instance at $M=2$ one has
+$|\widehat x|=1/\sqrt{24}$. At two write $2^a\Vert c$.
+Since $a\ge2$ the indicated
+operators compress to zero off $E_a$ at two by \eqref{eq:kernel}
+and the local formula at odd exponents. Equality puts
+$v_*$ in $E_a$, where the compression of $R_2$ vanishes. In
+particular $\langle v_*,R_2v\rangle=0$ since the local
+projection commutes with the representation, even when only
+$3v+w$ is known to lie in $E_a$. For $v_*=v$, all
+induction coordinates of $R_2v$ vanish by the argument of
+Corollary~\ref{lem:allmodes}.
+
+Set $A=\sum_{s\in G}\nu_s$, $\epsilon=\nu_X$ and $\delta=\nu_Y$.
+We have $\nu_h=1$, and $A=2$ in the cyclic case.
+In the Klein case $I(g)$ and $I(gh)$ have overlap two. All
+their squared twists are respectively $\nu_g,\nu_{gh}$ by
+\eqref{eq:insert}, so these are equal and $A=0$ or $4$.
+We have
+\[
+ \langle v,R_2 v\rangle=\widehat y
+       =\frac{-AM+2(\epsilon+\delta)}{4t}.
+\]
+For $M=2,4$ the two further rows have codegree eight.
+For self-dual objects their indicator evaluations differ by
+$2\sqrt2(\epsilon-\delta)$. They must lie in $K$ and be
+fixed by its conjugation, so $\epsilon=\delta$. Thus $M=2$
+requires either $A=2$ and positive exterior signs, or $A=0$
+and a dual pair. At $M=4$ the equation forces $A=0$ and a
+dual pair. At five the additional coefficient is
+\[
+ \langle w,R_2v\rangle=
+      \frac{-(4-A)+2(\epsilon-\delta)}{4\sqrt3}.
+\]
+Consequently $\langle3v+w,R_2v\rangle=0$ gives
+$\epsilon=1+A$, forcing $A=0$. This proves all the exclusions.
+
+\paragraph{Realizations.}
+The two axis rings are the half-$E_6$ category times
+$\Vec_{C_2}$ and its fermionic zesting, $(2,53)$ and $(2,2)$.
+The cyclic $R(2,2)$ is the full module category for
+$(G_2)_4\subset(D_7)_1$, giving $(2,4)$
+by \S\ref{mod:conformal}.
+For the Klein group, $R(6,4)$ is the quantum subgroup category
+$\cC_{4,8,4}$ and $R'(2)$ is obtained by de-equivariantization
+from $(C_2\times C_4)+8$
+\cite[Proposition~5.1 and Corollary~5.8]{mengKlein}. These give
+$(6,345)$ and $(2,49)$ by \S\S\ref{mod:conformal}
+and~\ref{mod:lift8}. For the last one, $R'(4)=(4,155)$,
+we give a construction in Theorem~\ref{thm:construct4}.
+\end{proof}

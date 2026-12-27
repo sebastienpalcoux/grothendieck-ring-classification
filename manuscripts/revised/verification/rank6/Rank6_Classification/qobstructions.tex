@@ -1,0 +1,217 @@
+\subsection{Codegree three and \texorpdfstring{$(G_2)_3$}{G2 at level three}}\label{quad:obthree}
+Suppose a scalar character $\lambda$ of codegree three occurs.
+By Section~\ref{quad:smallthree}, three ramifies in $K$.
+We are in the spherical case of \cite[Theorem~6.18]{LI}, since
+$D$ is irrational and the rank is six. With
+\[
+ w=(3+\sqrt{21})/2,\qquad w^2=3+3w,\qquad D=21(1+w),
+\]
+the five nonunit simples $A,B,X_0,X_1,X_2$ have respective
+dimensions $w+2,w+1,w,w,w$.
+The common reduction of $d$ and $\lambda$ at three in the proof
+of that theorem gives $\lambda(A)=-1,\lambda(B)=1$ and
+$\lambda(X_i)=0$, since the integral row has squared norm three.
+
+Compare the constant term of each dimension in the basis $1,w$
+and evaluate $\lambda$. With $e=[i=j]$ this gives
+\[
+      X_i X_j^*=e\one+A+(1-e)B+V_{ij},
+\]
+where $V_{ij}$ is a sum of $1+e$ of the $X_k$ with repetitions
+allowed. For $i\ne j$, commutativity and reciprocity give
+\[
+  2+\langle V_{ii},V_{jj}\rangle
+   =\langle X_i X_i^*,X_j X_j^*\rangle=\|X_i X_j^*\|^2=3.
+\]
+Thus the three $V_{ii}$ are the three distinct permutations of
+$(0,1,1)$, and their self-duality forces every $X_i$ self-dual.
+If $V_{ii}$ missed $X_i$, then for both $j\ne i$ reciprocity would
+give $V_{ij}=X_i$, so both $V_{jj}$ would miss $X_i$. This is
+impossible. The missed positions therefore form a three-cycle.
+Number modulo three so that $V_{ii}$ misses $X_{i+1}$. Then
+$V_{i,i+1}=X_{i+1}$. Writing $T=\sum X_i$, the same
+constant terms, character and reciprocity give
+\[
+\begin{aligned}
+ AX_i&=A+B+T,& BX_i&=A+B+T-X_i,\\
+ A^2&=\one+2A+2B+T,& B^2&=\one+A+B+T,\\
+ AB&=2A+B+T .
+\end{aligned}
+\]
+These products give $M_{2,6}=58\,863$. This is the ring
+$(2,144)$, realized by $(G_2)_3$ in Section~\ref{mod:conformal}.
+
+\subsection{Resolving fixed objects by a Morita equivalence}
+\label{quad:morita}
+Two further possibilities have the same dimension formula.
+Write $w=2t+\sqrt{1+4t^2}$, $t\in\Z_{>0}$. With basis
+$\one,g,A,B,U,gU$ the rows apart from the conjugate of $d$ are
+\[
+\begin{array}{c|rrrrrr}
+ d&1&1&w+1&w-1&w&w\\
+ 8&1&1&-2&0&1&1\\
+ 8&1&1&0&2&-1&-1\\
+ 4&1&-1&0&0&\lambda&-\lambda\\
+ 4&1&-1&0&0&-\lambda&\lambda
+\end{array}
+\]
+where the row labels give the static codegrees. We have either
+$c=5,\lambda=i$, or $c=17,\lambda=1,t=2$.
+Here $g$ fixes $A,B$, both self-dual, and
+\[
+ A^2,\ B^2=\one+g+t(A+B)+(t\pm1)(U+gU)
+\]
+with the plus sign for $A$. We have $D=8(1+2tw)$,
+$N_K(D)=64(1+4t^2)$ prime to three. Three is inert in either
+field. Lemma~\ref{lem:coprime} on all six rows gives
+\[
+             \nu_3=F(P')=\one+t(A+B+U+gU).
+\]
+In particular rotation on $\Hom(\one,X^3)$ is the identity for
+$X=A,B$, since its trace equals the dimension $t$.
+
+We give details of the consequences for the category $\cD$ of
+bimodules over $R_0=\one+g$. The pointed associator is trivial
+in cohomology, since either fixed object gives a rank-one module
+over the pointed subcategory. Use its regular algebra, so the
+$g$-cup and cap can be chosen mutually inverse and invariant
+under pivotal transposition. Work in the positive spherical
+structure. We use the standard description of Morita duality
+by bimodules, with dimension the underlying dimension divided
+by two. The induced equivalence of centers sends $Z$ to the
+central bimodule with underlying right module $FZ\otimes R_0$
+\cite[Chapters~7 and~8]{EGNO}. It preserves twists by
+pseudo-unitarity and uniqueness of the positive pivotal structure
+\cite{eno}.
+
+For a fixed $X$ choose left and right $g$-actions on $X$,
+normalizing the two squares by the group multiplication.
+They commute up to a scalar. On $\Hom(\one,X^3)$ insert the
+$g$-cup at a gap between successive legs and absorb the ends by
+the right and left actions, respectively. These three invertible
+operators are conjugate by pivotal rotation. This follows by
+naturality of the pivotal transpose, including at the gap across
+the cut, or by sliding the cut past the two actions in the cyclic
+diagram. Hence the three operators coincide. Two neighboring
+insertions commute up to the commutation scalar on their common
+leg, as they have disjoint actions elsewhere. The nonzero space
+therefore forces this scalar to be one.
+
+It follows that each fixed simple gives four bimodules by the
+two independent signs of the actions. On a free orbit there are
+two, with underlying object the orbit sum. Indeed the left
+action identifies the two multiplicity spaces, and the commuting
+right action then leaves one operator with prescribed nonzero
+scalar square, giving two simple choices. Write $h$ for the
+invertible bimodule from the nontrivial sign on the unit orbit.
+Multiplying by $h$ on either side changes the corresponding
+action sign, so on a free orbit either multiplication interchanges
+the two choices. The rank of $\cD$ is twelve.
+
+\smallskip
+\noindent\emph{The Gaussian rows.}
+Write $e=I(\one)$, $m=I(g)$, and $z$ for the sum of the two
+four-labels. Directly $Sm=e-2z$, $\|m\|^2=6$ and
+$\langle m,e\rangle=2$. Since $\nu_2(g)=1$ the supported twists
+on $m$ are signs, each of total $m$-weighted vacuum mass $1/2$.
+Write $m_+$ for its twist-one part. Then
+\[
+       \|m_+\|^2=4-\langle m,z\rangle .
+\]
+Indeed $\langle m,\Theta m\rangle=\langle Sm,S\Theta S\,Sm\rangle
+=\langle Sm,m\rangle$, since $Sm$ is twist-fixed.
+In the common center the vector $l$ induced by the unit of
+$\cD$ satisfies $l\le e+m_+$ entrywise. Forgetting the left
+action embeds the multiplicity space into
+$\Hom_{\cC}(\one,FZ\otimes R_0)$, and $l$ has twist one.
+Also $\|l\|^2=12$ by adjunction.
+
+The two four-labels have equal multiplicity on $m$ by duality.
+If both occur, $\|e+m_+\|^2=12$, forcing $l=e+m_+$, contrary
+to their different vacuum pairings $1$ and $3/2$.
+Hence both are absent. The two overlaps must be on the
+eight-labels since $P,P'$ are absent by the displayed $F(P')$.
+Each occurs once, as a double occurrence would exhaust
+$\|m_+\|^2=4$ while supplying mass only $1/4$.
+At each eight-label $J$ we have $(Sz)_J=0$ by $Sm=e-2z$ and
+$S^2m=m$. The two summands are equal since $J$ is self-dual.
+Thus for either four-label $L$, writing
+$FL=\one+aA+bB+uU+v gU$, the two eight-rows give
+\[
+          1-2a+u+v=1+2b-u-v=0.
+\]
+But $a+b+u+v=4t$ by dimension, whereas these equations give
+$4a-2$. This excludes the entire Gaussian case.
+
+\smallskip
+\noindent\emph{The real rows at $t=2$.}
+Choose self-dual lifts $x,y$ in $\cD$ of $B,A$ respectively.
+Indeed duality interchanges the two signs up to fixed sign changes,
+which must agree since duality squares to the identity. In each
+quartet there are exactly two self-dual lifts.
+For either $a=x,y$, over the same fixed simple as $a$ the only
+possible summand of $a^2$ is $a$, and of $aha$ it is $hah$.
+
+To see this last assertion, compute the multiplicity of
+$h^i a h^j$ in $a h^k a$ by bending the output to the third
+leg. The invariant space in bimodules is the common fixed
+space of the three gap insertions on the underlying trivalent
+space with signs changed at the gaps by $k,j,i$, respectively.
+Indeed relative tensor product at each interior gap projects
+by the separability idempotent, the average of the identity
+and the insertion. A map from $R_0$ into the result is specified
+by its value at $\one$, with the remaining gap condition exactly
+equality of the exterior left and right actions of $g$.
+Twisting any one action by the sign reverses just the corresponding
+insertion. Since the three original insertions coincide, the
+fixed space vanishes unless $k=j=i$. The two eigenspace
+dimensions add to two.
+
+In the following count write $[x],[y],[u]$ for unspecified
+members of the respective quartets and of the two lifts of
+$U+gU$. A coefficient in front of brackets counts summands
+with repetitions. The dimensions are $(w-1)/2,(w+1)/2,w$.
+We obtain
+\[
+\begin{array}{rcl}
+ x^2&=&\one+r x+(r-1)[y]+(2-r)[u],\\
+ xhx&=&(2-r)hxh+(3-r)[y]+(r-1)[u],\\
+ y^2&=&\one+s_0 y+(1+s_0)[x]+(2-s_0)[u],\\
+ yhy&=&(2-s_0)hyh+(1-s_0)[x]+(1+s_0)[u],
+\end{array}
+\qquad 1\le r\le2,\quad 0\le s_0\le1 .
+\]
+Indeed the underlying objects of $a^2$ and $aha$ together
+give the ordinary square, by the two complementary projectors.
+Only $a^2$ has a unit, and neither has $h$. The counts now
+follow by dimensions.
+
+The two products $x h^i y$ have dimensions $2w$ and therefore
+have counts $n_i[x]+n_i[y]+(2-n_i)[u]$, with $n_0+n_1=2$
+by the same projector argument using $BA$. Here $BA$ has two
+copies of each of $A,B,U,gU$.
+The squared norms of the products have the same parity, and
+each is at least two. By reciprocity they are
+\[
+ \|x h^i y\|^2=\langle h^i x^2 h^i,y^2\rangle .
+\]
+The contribution from $[u]$ does not change with $i$.
+If $r=2$ and $s_0=0$ one norm is one, since the single $[x]$
+of $y^2$ is self-dual. If $r=2$ and $s_0=1$, the single
+self-dual $[y]$ of $x^2$ changes the parity. At $r=1,s_0=0$
+the single $[x]$ of $y^2$ changes the parity.
+
+Thus $r=s_0=1$. Put $M_{ij}=[xhx:h^i y h^j]$ and
+$L_{ij}=[y^2:h^i x h^j]$ for $i,j$ modulo two.
+Both matrices are symmetric. By reciprocity $M_{ij},L_{ij}$
+count $hxh^j,h^j y$ respectively in $xh^i y$. The other lifts
+$xh^j,h^j yh$ cannot occur since $x^2$ has no $[y]$ and $yhy$
+no $[x]$. Thus both row sums are $n_i$. If $n_i=2$ then $L_{ii}=2$,
+so $x h^i y$ has a doubled $[y]$ and squared norm at least
+six, whereas the inner product above is at most four.
+Thus $M$ is a permutation matrix. Now $x^2 h x$ contains
+$hxh$ via $xhx$. But $x(xhx)$ cannot contain $hxh$.
+The term $xhxh$ contributes only $hx$ over $B$, and each
+$h^i y h^j$ with $M_{ij}=1$ contributes multiplicity
+$[x h^i y h^j:hxh]=M_{i,j+1}=0$. This contradicts
+associativity and proves the exclusion.

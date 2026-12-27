@@ -48,7 +48,7 @@ def sine(j, q):
 
 @lru_cache(None)
 def targets():
-    cyclo, sqrt = algebra(11)
+    cyclo, sqrt = algebra(13)
     w = cyclo(7)
     v, z, y, d, c, b = (sqrt(j) for j in (2, 3, 5, 13, 7, 53))
     s17, s77 = sqrt(17), sqrt(77)
@@ -56,6 +56,7 @@ def targets():
     phis = [(1+j*y)/2 for j in signs]
     # With p=phi or 1-phi, the two t's solve t^2=1+p^2*t.
     discs = [sqrt(p**4+4) for p in phis]
+    he = [sqrt(2*(2+p)) for p in phis]
     rows = {}
 
     def value(label, root):
@@ -66,12 +67,14 @@ def targets():
         n = 2+p
         B, C = (21+3*j*z*c)/2, 24+12*j*z
         L, h = 8+4*j*v, (39+9*j*d)/2
+        Y = p**3+j*p*he[signs.index(i)]
         x = p**6+3*j*v*p**3
         t = (p**2+j*discs[signs.index(i)])/2
         e = n*(1+t*t)
         for label, root in [
                 ('nL_8', n*L), ('nh', n*h), ('nB_3', n*B),
                 ('nB_6', n*C), ('2n(1+x^2)', 2*n*(1+x*x)),
+                ('2n(1+y^2)', 2*n*(1+Y*Y)),
                 ('2e', 2*e), ('ne', n*e), ('e^2/n', n*(1+t*t)**2),
                 ('D_*', 144+96*i*v+80*j*z+56*i*j*v*z),
                 (r'112+28\sqrt{14}', 112+28*i*j*v*c),

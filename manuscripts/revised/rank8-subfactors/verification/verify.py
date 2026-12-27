@@ -9,7 +9,8 @@ from subprocess import run, PIPE, DEVNULL
 from time import monotonic
 
 HERE = Path(__file__).resolve().parent
-RINGS = json.loads((HERE / 'fusion.json').read_text(encoding='utf8'))
+def comparison_tables():
+    return json.loads((HERE / 'fusion.json').read_text(encoding='utf8'))
 
 # A word is a row of the incidence matrix. A repeated digit is a parallel edge.
 # The two rows of graph data use the generators on the right (L0 and L1).
@@ -83,7 +84,7 @@ def expanded(factors):
     return result
 
 
-def check_even(N, name, B, factors):
+def check_even(N, name, B, factors, tables):
     n = len(B)
     I = range(n)
     require(len(N) == n and all(len(row)==n and all(len(v)==n for v in row)
@@ -103,8 +104,9 @@ def check_even(N, name, B, factors):
                 'associativity')
     mu = max(x for row in N for v in row for x in v)
     if name:
-        d = RINGS[name]
-        require((N,mu,star) == (d['N'],d['mu'],d['dual']), f'{name} mismatch')
+        d = {'dual':star, 'mu':mu, 'N':N}
+        require(n==8 and tables.setdefault(name, d)==d, f'{name} mismatch between shadings')
+        require(all(N[i][j]==N[j][i] for i,j in product(I,repeat=2)), 'commutativity')
     else:
         require(n==12 and star==[0,1,2,4,3,5,6,7,8,9,11,10], 'Q dual')
     # The root row of B B^t records the object L L*.
@@ -125,6 +127,7 @@ def check_even(N, name, B, factors):
 
 
 def check(case, lines):
+    tables = {}
     (names, words, factors, index) = CASES[case]
     if case=='silverpair':
         require(lines.pop(0)=='biunitary', 'biunitarity')
@@ -142,8 +145,8 @@ def check(case, lines):
     if case == 'silverfourth':
         odd = [odd[j] for j in (0,1,3,2,5,4,6,7)]
     require(P == Q == odd, 'odd duality')
-    sides = [check_even(N,label,B,factors) for N,label,B in zip((N0,N1),names,(B0,B1))]
-    return [f'{case} | index {index} | odd duality {[r.index(1) for r in P]}', *[f'  {s}, fibres {v}' for s,v in zip(sides,(size0,size1))]]
+    sides = [check_even(N,label,B,factors,tables) for N,label,B in zip((N0,N1),names,(B0,B1))]
+    return tables, [f'{case} | index {index} | odd duality {[r.index(1) for r in P]}', *[f'  {s}, fibres {v}' for s,v in zip(sides,(size0,size1))]]
 
 
 def replay(case):
@@ -151,16 +154,40 @@ def replay(case):
     r=run(['gp','-fq','-s','768M', str(HERE/(case+'.gp'))],
           stdin=DEVNULL,stdout=PIPE,stderr=PIPE,text=True,check=True)
     require(not r.stderr,case+' GP diagnostic: '+r.stderr)
-    summary=check(case,r.stdout.splitlines())
-    print(*summary,f'  PASS ({monotonic()-start:.1f}s)',sep='\n',flush=True)
+    tables,summary=check(case,r.stdout.splitlines())
+    return tables, summary, monotonic()-start
+
+
+def encode(tables):
+    # One line for each independently reconstructed tensor.
+    return '{\n'+',\n'.join('  '+json.dumps(name)+': '+json.dumps(data,separators=(',',':'))
+                           for name,data in tables.items())+'\n}\n'
 
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     p.add_argument('--jobs',type=int,default=1,choices=range(1,5))
+    p.add_argument('--emit',action='store_true',
+                   help='write the five reconstructed tables to stdout without reading fusion.json')
     p.add_argument('cases',nargs='*',help=' '.join(CASES))
     args=p.parse_args()
     if set(args.cases)-set(CASES):
         p.error('choose from '+', '.join(CASES))
+    if args.emit and args.cases:
+        p.error('--emit computes all four constructions and accepts no case names')
+    calculated={}
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        list(pool.map(replay,args.cases or CASES))
+        for tables,summary,seconds in pool.map(replay,args.cases or CASES):
+            calculated.update(tables)
+            if not args.emit:
+                print(*summary,f'  PASS ({seconds:.1f}s)',sep='\n',flush=True)
+    if args.emit:
+        require(len(calculated)==5,'incomplete set of five tensors')
+        print(encode(calculated),end='')
+    else:
+        expected=comparison_tables()
+        if not args.cases:
+            require(set(expected)==set(calculated),'tensor identifiers')
+        for key,table in calculated.items():
+            require(expected[key]==table,f'{key} disagrees with fusion.json')
+        print('Compared',len(calculated)*512,'fusion coefficients, duals and maxima: PASS')

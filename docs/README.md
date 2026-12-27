@@ -1,6 +1,6 @@
 # Reader guides and historical records
 
-The [rank-eight manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies 133 rings. The [proof guide](VERIFY.md) explains how to inspect the computations, reproduce the checks and verify the independent comparison with all 96 earlier rank-eight Atlas profiles.
+The [rank-eight manuscript](../manuscripts/revised/rank8.pdf) by Sébastien Palcoux and Kai Wang classifies 134 rings. The [proof guide](VERIFY.md) explains how to inspect the computations, reproduce the checks and verify the independent comparison with all 96 earlier rank-eight Atlas profiles.
 
 | Guide | Purpose |
 |---|---|

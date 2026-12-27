@@ -562,8 +562,8 @@ app.addRankEightModels(catalogue.rankEight);
 app.state.rank=8;
 app.state.allModels=true;
 app.renderCatalogue();
-assert.equal(doc.querySelector("#ring-cards").children.length,133);
-assert.equal(app.state.rankEightTotal,133);
+assert.equal(doc.querySelector("#ring-cards").children.length,134);
+assert.equal(app.state.rankEightTotal,134);
 const tableLines=read("../../manuscripts/revised/verification/rank8/models.tex").split("\n");
 const paperIDs=new Map(json("../../manuscripts/revised/catalogues/rank8-atlas.json")
   .matches.map(m=>[m.row,m.atlas_id]));
@@ -576,7 +576,7 @@ for(const [index,model] of indexedModels.entries()) {
   assert.equal(tableLines[line-1].match(/^\d+/)[0],number);
   assert(doc.querySelector("#ring-cards").children[index].textContent.includes("Table 1 · No. "+number));
 }
-for(const [query,id] of [["#128","Rank8-Q17"],["No. 98","Rank8-D10P"],["#94","R8_3_928"]]) {
+for(const [query,id] of [["#103","Rank8-H40"],["H40","Rank8-H40"],["ℋ₄₀","Rank8-H40"],["#129","Rank8-Q17"],["No. 98","Rank8-D10P"],["#94","R8_3_928"]]) {
   doc.querySelector("#catalogue-search").value=query;
   app.renderCatalogue();
   const cards=doc.querySelector("#ring-cards");
@@ -587,10 +587,10 @@ doc.querySelector("#catalogue-search").value="";
 app.renderCatalogue();
 const listed8=app.state.data.grothendieck_rows.filter(row=>row.rank===8);
 assert.equal(listed8.length,42);
-assert.equal(listed8.reduce((count,row)=>count+row.rings,0),133);
+assert.equal(listed8.reduce((count,row)=>count+row.rings,0),134);
 assert(listed8.every(row=>!row.is_lower_bound));
-for (const [m,n] of [[4,6],[17,1],[40,0],[42,1]]) assert.equal(listed8.find(r=>r.multiplicity===m).rings,n);
-for(const [id, number] of [["R8_3_928","94"],["R8_3_1154","96"],["Rank8-D10P","98"],["Rank8-R15","126"],["Rank8-Q17","128"],["Rank8-R","130"],["Rank8-C7m42","133"]]) {
+for (const [m,n] of [[4,6],[5,2],[17,1],[40,0],[42,1]]) assert.equal(listed8.find(r=>r.multiplicity===m).rings,n);
+for(const [id, number] of [["R8_3_928","94"],["R8_3_1154","96"],["Rank8-D10P","98"],["Rank8-H40","103"],["Rank8-R15","127"],["Rank8-Q17","129"],["Rank8-R","131"],["Rank8-C7m42","134"]]) {
   const model=app.state.models.find(r=>r.id===id);
   assert.equal(model.number,number);
   assert.equal(model.status,"unitarily_realized");

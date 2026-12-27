@@ -1,0 +1,264 @@
+\section{An exact construction of the quartic Morita pair}
+\label{four:construction}
+Write $r=\sqrt2$, $h=\sqrt3$ and set
+\[
+ d=2+r+h+rh,\qquad c=3+2r+2h+rh,\qquad
+ D=(6+2h)(1+d^2)=4(1+c^2).
+\]
+At this dimension Theorem~\ref{four:list} gives two possibilities.
+We call them the half-$E_6$ and Ising extensions. The names refer to
+the subcategory in the first column below. Both based rings are
+commutative, the simples are self-dual and $g^2=\one$.
+The last three classes are obtained by multiplying the first three
+by the new generator.
+\begin{equation}\label{four:pair}
+\begin{array}{@{}lll@{}}
+ \cH:\ \one,g,\rho & g\rho=\rho,\quad\rho^2=\one+g+2\rho
+              & y^2=\one+(\one+g+2\rho)y\\
+ \cI:\ \one,g,s & gs=s,\quad s^2=\one+g
+              & x^2=\one+(3+3g+4s)x .
+\end{array}
+\end{equation}
+Here $d_y=d$, $d_x=c$, $d_\rho=1+h$ and $d_s=r$.
+
+\begin{theorem}\label{thm:quartic-pair}
+The rings $(16,\text{--})$ and $(8,1660)$ of \eqref{four:pair}
+admit Morita-equivalent unitary realizations. The same Morita
+class contains a noncommutative rank-eight category.
+\end{theorem}
+
+We construct the first category by a pentagon in $Z(\cH)$.
+Inside it we give two algebras by radicals. We will identify
+their duals by two-dimensional representations on module classes,
+without computing the absolute center.
+
+\subsection{One coefficient object and two pentagons}
+\label{four:coefficient}
+Apply Lemma~\ref{lem:coefficient} to $P\in Z(\cB)$ with
+$H_{11}^0=\one$. Denote the two nontrivial central unitary maps by
+$a=\alpha_{111}^0:P\to P$ and
+$B=\alpha_{111}^1:V\to V$ with $V=\one\oplus P^2$.
+Here $a$ is a morphism, the coefficient object for output zero
+having been set to the unit.
+
+Two equations suffice for coherence. On $V$ put
+$D_a=1\oplus(1_P\otimes a)$ and $C=1\oplus c_{P,P}$.
+On $P\oplus P\oplus P^3$ define
+\begin{itemize}
+\item $L_1$ by $B\otimes1_P$ on the first and third summands
+and by $a$ on the second,
+\item $L_2$ by $1_P\otimes B$ on the second and third
+and by the identity on the first,
+\item $J_0$ by exchanging the first two and acting by
+$c_{P,P}\otimes1_P$ on the third.
+\end{itemize}
+The equations are
+\begin{equation}\label{four:pent}
+         B D_a B=D_a C D_a,\qquad
+         L_1 L_2 L_1=L_2 J_0 L_2.
+\end{equation}
+Indeed in the notation of Lemma~\ref{lem:coefficient} the
+output-zero coefficient space is $V$. The long and short paths
+use respectively the three factors on either side of the first
+equation. At output one order the single copies of $P$ by
+$(s,u)=(0,1),(1,0)$ before $P^3$. The same paths give the
+second equation.
+If the distinguished unit entry $B_{00}$ is positive, the
+exterior generator $\one_1$ is self-dual. Indeed the two cup--cap
+scalars using the unit channel are $B_{00}$ and
+$\overline{B_{00}}$, so scaling cup and cap by $B_{00}^{-1/2}$
+gives the two snake identities. This gives rigidity on both copies.
+
+\subsection{The ambient algebras}
+Use twice-spin labels in $\SU(2)_{10}\boxtimes\SU(2)_2$,
+multiplying the braiding by $-1$ on two odd inputs in the second
+factor. This grading bicharacter changes no associator. Take
+the real Racah matrices in the standard gauge
+$\widetilde F$ of \cite[Appendix A]{r9GarjaniArdonne}, with
+positive quantum integers. Before the sign change our braiding in
+each level $k$ is
+\[
+ R_{ab}^t=(-1)^{(a+b-t)/2}
+  \exp\left(\frac{\pi i}{4(k+2)}
+        [t(t+2)-a(a+2)-b(b+2)]\right).
+\]
+The boson $J=(10,2)$ centralizes the subcategory $\cK$ of labels
+with even sum, which is its full centralizer. Put
+\[
+ H=\one\oplus J,\qquad
+ L=H\oplus (6,0)\oplus(4,2)\oplus(3,1)\oplus(7,1).
+\]
+We use the connected commutative algebra on $L$ specified below,
+and its restriction to $H$. All products have unit the first
+inclusion. Write $m$ for each multiplication. We check
+commutativity, associativity and
+\[
+ m^*m=(1\otimes m)(m^*\otimes1),\qquad
+ mm^*=\dim(L)\,1_L
+\]
+for $L$, and similarly for $H$. The first identity and its
+adjoint are the Frobenius equations. Choose the inclusion
+$H\to L$ with sign $-1$ on $J$, an algebra map.
+
+Write $\cA=\cK_H$, $\cB=\cK_L$ for the two free-module
+completions. Then $\cA$ is modular by de-equivariantization and
+has dimension $(6+2h)^2$. The algebra induced by $L$ in $\cA$
+has dimension $\dim L/2=6+2h$, so it is Lagrangian.
+By transitivity of modules and \cite[Corollary~4.1]{DMNOnear},
+$\cA\simeq Z(\cB)$, the free functor $\cA\to\cB$ becoming
+forgetful. This is the simple-current description of the
+half-$E_6$ center, cf.~\cite{r9Bischoff}.
+Indeed the free $L$-objects on $(0,0),(0,2),(2,0)$ are pairwise
+distinct simples by free-module adjunction. Their dimensions
+$1,1,1+h$ account for $\dim\cB=6+2h$, giving $\cH$.
+The free $H$-objects $X,W$ on $(1,1),(3,1)$ are distinct simples.
+Their restrictions to $\cB$ are $\rho,\one+g+\rho$ by the same
+calculation. Take
+\[
+ P=X\oplus W,\qquad a=\zeta^{28}1_X\oplus1_W,\qquad
+ \zeta=\exp(2\pi i/48).
+\]
+The exterior generator is denoted by $y$.
+The central fermion over $g$ on $\cB$, represented by $(0,2)$,
+has monodromy $-1$ with both summands of $P$. Consequently it
+extends to a central fermion on the new category by multiplying
+its half-braiding with $u_i$ by $(-1)^i$. On the $k$th summand
+of $u_i v_j$ the required monodromy with $H_{ij}^k$ is exactly
+$(-1)^{i+j-k}$.
+
+\paragraph{Coordinates for the two free functors.}
+For either algebra $Q=H,L$ put $\Delta=m^*$. A map from the free
+object on $u$ to the one on $v$ is represented by $f:Qu\to v$ in
+$\cK$. Its lift is $(1_Q\otimes f)(\Delta\otimes1_u)$.
+This is the cofree description of free modules by Frobenius
+duality. Composing two such lifts amounts to
+$f(1_Q\otimes g)(\Delta\otimes1)$. Tensoring $f$ on the right
+with an identity just reassociates the source. For $1_v\otimes f$,
+first move $Q$ through $v$ by $c_{v,Q}^{-1}$. These rules follow
+from coassociativity and braided commutativity of $Q$. Equivalently, the
+choice of crossing makes the lifted $c_{v,w}$ natural for all
+free-module arrows in $w$, as required for the central functor.
+Passing from $H$ to $L$ precomposes with the adjoint of the
+inclusion, hence changes the sign of arrows supported on $J$.
+
+Use representatives
+\[
+       (0,0),\ (0,2),\ (2,0),\ (2,2),\ (4,2),\ (4,0)
+\]
+in that order. For $V$ at a representative $t$ take the ordinary
+trivalent paths $J^e t\to ij$ in lexicographic order
+$(i,j,e)$ with $i,j\in\{X,W\}$ and $e=0,1$. At the tensor unit
+prepend the distinguished unit. They are orthonormal in the free
+$H$-category, since translation by $J$ is unitary and the
+representatives have free $J$-orbits. The blocks of $B$ in this
+basis have sizes $3,2,4,4,4,4$. Their entries in
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{checks/quartic_inputs.json}} satisfy \eqref{four:pent} and
+$B_{00}=1/d$. We detail the exact check below. Thus the rules
+of \S\ref{four:coefficient} give the first unitary realization,
+denoted by $\cE$.
+
+\subsection{Two exact multiplication tables}
+Consider an object $\one\oplus Ny$ of $\cE$ with $N$ represented
+in $\cK$ by
+\[
+ (0,0)\oplus(2,0)\quad\text{or}\quad(0,2).
+\]
+We specify the adjoint of the product. The unit determines the
+two insertions. The remaining two components are
+$b:\one\to N^2$ and $v:N\to N^2P$ in $\cB$.
+On each diagonal pair in $N$, take $b$ to be the unit-channel
+isometry multiplied by $\sqrt{d\,d_i}$ for the corresponding
+simple $i$ of $N$. In this normalization $v$ lies in the same
+radical field as $B$. For the second choice it has just one
+coefficient, namely
+\[
+                 (1+i)\,\sqrt[4]{3}\sqrt{1+r}/\sqrt6 .
+\]
+For the first choice there are $41$ entries. They appear under
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{certificate}.
+
+Here are the equations checked, with reassociations understood.
+Let $v_L$ be $v\otimes1_N$ followed by $1_{N^2}\otimes c_{P,N}$,
+and $v_R=1_N\otimes v$. We have
+\begin{equation}\label{four:algebras}
+ \begin{aligned}
+ (1_{N^3}\otimes a)v_L b &= v_R b,\\
+ (1_{N^3}\otimes B)
+ \binom{b\otimes1_N}{(v_L\otimes1_P)v}
+ &=\binom{1_N\otimes b}{(v_R\otimes1_P)v}.
+ \end{aligned}
+\end{equation}
+These are exactly the two outputs of adjoint associativity on
+three exterior inputs. The resulting algebras are connected and
+the unit pairing is nondegenerate, since each simple in $Ny$ is
+self-dual and each displayed diagonal coefficient is nonzero.
+Thus they are isomorphic to Q-systems and have unitary Morita
+duals by \cite[Theorem~3.2 and Corollary~3.8]{r9CGGH}.
+
+\paragraph{Verification.}
+Run the command
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_construction.py}{\texttt{python3 -B checks/quartic\_construction.py}}. We describe its
+data format and arithmetic so the identities are reproducible.
+\begin{itemize}
+\item In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{canonical}}, a row $(i,j,k,e,t)$ gives the
+coefficient of $ij\to k$ in $m_L$, numbering summands from zero.
+For $e=1,2,-1,-2$ take $1,i,-1,-i$, respectively, times the
+positive square root of entry $t$ in the list, starting at index zero,
+\[
+             1,\quad 2+h,\quad3+h,\quad 1+h,\quad
+             (1+h)/2,\quad(3+h)/2,\quad h,\quad3 .
+\]
+Unlisted entries vanish.
+\item An entry $(p,q)$ of \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{matrices}} is $s_p+i s_q$,
+where $s_0=0$, $s_{-j}=-s_j$ and $s_j$ is the positive square
+root of \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{radicands}} entry $j$. A tuple $(a,b,c,e,n)$ means
+$(a+br+ch+erh)/n$.
+\item Each string $lntijup$ in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} records an arrow
+$ln\to t\to(ij)_u p$ of $LN\to N^2P$, by first-factor labels.
+The second-factor labels of $l,t,p$ are $1$ and all others are
+zero. In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{eight}} the two lists for each
+entry give real and imaginary parts. Sum the indicated tuples
+multiplied by monomials. The prefixed mask in each tuple selects
+by bits, least significant first, from the four positive radicals
+\[
+             \sqrt r,\quad \sqrt h,\quad \sqrt{1+r},\quad\sqrt{1+h}.
+\]
+\end{itemize}
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_construction.py}{The program} uses rational arithmetic in these monomials and $i$.
+It checks the braiding convention against both hexagons by
+the real Racah formula (complex conjugation gives the inverse
+braiding).
+For radicals occurring in Racah matrices and the input, it finds
+a monomial times an element of $\Q(r,h)$, checks the square and
+checks the sign by successive squaring. No linear independence is
+needed to certify vanishing. It acts on fusion paths by the usual
+change from left to right intermediate label. The two sides of
+\eqref{four:pent} are compared as free $H$-arrows, so even at
+fixed points of $J$ there is no need to choose splittings.
+The comparisons in \eqref{four:algebras} use free $L$-arrows.
+All differences vanish coefficient by coefficient.
+
+For later use we also check that $\one\oplus y$ supports no
+connected separable algebra in this model. Its unit pairing
+on $y$ would be nonzero, since otherwise $y$ would be a proper
+submodule of the simple regular module. Normalize it as above.
+There is one possible cubic coefficient $z$. Let $v$ be the map
+represented by the projection of $L$ onto $W=(3,1)$.
+For $N=\one$ the second equation of \eqref{four:algebras}
+requires $B$ to fix $\sqrt d\,\one\oplus z^2(v\otimes v)$.
+Write the difference as $C+z^2 Q$. At the distinguished unit
+coordinate, $C$ has value $\sqrt d(1/d-1)\ne0$.
+
+Now take the $WW$ channel over $(6,0)$. Here $C$ vanishes
+since the distinguished input is supported on the unit orbit.
+The $WW$ coefficients of $\Delta_L$ at $(6,0),(4,2)$ are
+$i\sqrt h,ih$ respectively. The last two entries in the last
+row of the $(4,2)$ block of $B$ are $-i s_{62},-s_{65}$.
+The first of these changes sign on passage to $L$, since only
+the output uses the $J$-branch. The coproduct coefficient for
+$J\otimes(4,2)$ at $(6,0)$ is $i$. Thus the value of $Q$ is
+\[
+  (i s_{62})\,i\,(ih)-(1+s_{65})i\sqrt h
+       =-i\big(hs_{62}+(1+s_{65})\sqrt h\big)\ne0 .
+\]
+This forces $z=0$, contradicting the unit coordinate.

@@ -1,0 +1,259 @@
+\section{A unitary solution for \texorpdfstring{$C_5+40$}{C5+40}}\label{sec:izumi}
+\begin{theorem}\label{thm:construct40}
+The near-group ring $C_5+40$ has a unitary categorification.
+\end{theorem}
+
+We give a direct proof from Izumi's equations. Two commuting
+symmetries make the size manageable. A Fourier rotation of order
+six separates the input into three short tables, and a grading
+by $\F_3^2$ leaves at most one possibility for each missing index.
+A norm estimate makes one calculation modulo a prime power
+sufficient. No search or approximation enters the proof.
+
+\subsection{The equations}
+Let $G=\Z/5$, $\Lambda=\{0,\ldots,7\}$, and
+\[
+ q=e^{2\pi i/5},\quad \xi=e^{\pi i/3},\quad
+ a(g)=q^{2g^2},\quad d=20+9\sqrt5,\quad
+ \epsilon_r=(-1)^r,\quad \bar r=r+\epsilon_r .
+\]
+Put $c_r=\xi$ for $r<4$ and $c_r=\xi^{-1}$ otherwise. Use the
+bicharacter $q^{gh}$, the sign $-1$ and eight trivial characters.
+On the standard basis of $\C^8$ take the diagonal operators
+$A(g)=a(g)I$, $Ce_r=c_re_r$, and the antilinear isometry
+$Je_r=\epsilon_re_{\bar r}$. Then $J^2=-I$, $JC=C^*J$,
+$JA(g)=A(-g)^*J$, and
+\[
+ A(g)A(h)=q^{gh}A(g+h),\qquad
+ 5^{-1/2}\sum_g A(g)=-I=C^{-3}
+\]
+by the quadratic Gauss sum. This supplies the initial data of
+\cite[Lemma~7.4]{modelsIzumi} for $d^2=5+40d$.
+
+Write $b_{rstu}(g)$ for Izumi's $b^{r,s}_{t,u}(g)$,
+$B_g[(r,t),(s,u)]=b_{rstu}(g)$ and $v_{rt}=\delta_{rt}$.
+Let
+\[
+ (\mathcal T M)_{rstu}=-\epsilon_r\epsilon_t c_u M_{s\,\bar t\,\bar r\,u},
+ \qquad
+ (Rf)(g)=\frac1{\sqrt5}\sum_{h\in G}q^{gh-2g^2}f(h).
+\]
+Here $m=|G|\dim\mathcal K_0=5\cdot8=40$. To distinguish the
+flattened matrices $B_g$ from Izumi's maps, the latter send
+$e_u$ to
+$\sum_{r,s,t}b_{rstu}(g)T_0(e_r)T_0(e_s)T_0(e_t)^*$.
+Theorem~8.7 of \cite{modelsIzumi} gives the equivalent coefficient
+system below. The character condition is automatic. Theorems~8.6
+and~4.9 there give sufficiency by the Cuntz algebra construction.
+\begin{gather}
+ Rb=\mathcal T b,\qquad B_0v=B_0^{\mathsf T}v=-v/d,\qquad
+ B_g^*B_g=B_g B_g^*=I/5-\delta_{g0}vv^*/d,\label{eq:izG}\\
+\begin{aligned}
+ \overline{b_{rstu}(g)}
+ &=\epsilon_s\epsilon_u a(g)b_{t\,\bar s\,r\,\bar u}(-g)\\
+ &=\epsilon_t\epsilon_r c_r\overline{c_t}a(g)
+       b_{\bar r\,u\,\bar t\,s}(-g),\\
+ b_{rstu}(g)
+ &=\epsilon_r\epsilon_s\epsilon_t\epsilon_u
+       c_t\overline{c_r}b_{\bar t\,\bar u\,\bar r\,\bar s}(g),
+\end{aligned}\label{eq:izS}\\
+\begin{aligned}
+ &c_r\epsilon_r\sum_{g,j,s,t}\epsilon_t
+    \overline{c_t b_{vwjs}(g)}
+    b_{\bar r\,u\,\bar t\,s}(g+h)b_{pzjt}(g+k)\\
+ &\qquad=\epsilon_u\epsilon_w q^{-hk}
+       \sum_\ell b_{p\ell vr}(k)b_{z\,\bar w\,\ell\,\bar u}(h)
+       -\frac{c_u\epsilon_{\bar p}\epsilon_v}{d\sqrt5}
+        \delta_{ru}\delta_{w,\bar v}\delta_{z,\bar p}.
+\end{aligned}\label{eq:izC}
+\end{gather}
+Here $g,h,k\in G$, all other indices lie in $\Lambda$, and a
+bar on an index exchanges the adjacent members of each pair.
+
+\subsection{The solution}
+The scalar and index rotations satisfy $R^3=\mathcal T^3=-I$.
+Indeed, the kernel of $R^2$ is $-q^{-gh+2h^2}/\sqrt5$ by completing
+the square. For $\lambda=\xi,-1,\xi^{-1}$ set
+\[
+ P_\lambda(U)=\tfrac13(I+\lambda^{-1}U+\lambda^{-2}U^2),
+ \quad f_\lambda^+=P_\lambda(R)\delta_0,\quad
+ f_\lambda^-=P_\lambda(R)\big(iq^{-1}(\delta_1-\delta_{-1})\big).
+\]
+The odd $-1$ projection vanishes by the kernel formula. We have
+$3f_\lambda^+(0)=1+1/\sqrt5$ except at $\lambda=-1$, where it
+is $1-2/\sqrt5$. With positive real square roots put
+\begin{gather*}
+ L=\sqrt5,\qquad V=\sqrt3,\qquad W=\sqrt{10+2L},\qquad
+ H=\sqrt{(L-2)/15},\\
+ \phi=(1+L)/2,\qquad \rho=\sqrt\phi,\qquad \zeta=(V+i)/2,
+\end{gather*}
+\[
+ x=\sqrt{\frac{-120+60L+V(3L-5)W}{480}},\qquad
+ y=x\,\frac{V(L+1)W-4L-8}{8\phi}.
+\]
+Thus $y^2$ changes the sign before $V$ in $x^2$. Use the tables
+$A,S_1,S_5$ below ($A$ without argument denotes $b(0)$). Take
+\begin{equation}\label{eq:izb}
+ b(g)=\sum_{\lambda} f_\lambda^+(g)\,
+ \frac{P_\lambda(\mathcal T) A}{f_\lambda^+(0)}
+ +x f_\xi^-(g)S_1+y f_{\xi^{-1}}^-(g)S_5.
+\end{equation}
+The notation \texttt{rstu/nn} places number $nn$ at $rstu$.
+For $0\le k<12$, number $1+12j+k$ in $A$ means $\zeta^k$ times
+entry $j$, numbered from zero, of
+\[
+ \left(H,\ \phi H,\ 1/\sqrt{15},\ 1/(\phi\sqrt{15})\right).
+\]
+Numbers $49$ through $53$ are, in order, with the plus sign first,
+\[
+ (5-3L)/10,\qquad \pm i(L-2)/\sqrt{15},\qquad
+ (5-2L)/10\pm i/(2\sqrt{15}).
+\]
+In $S_1,S_5$ number $1+12j+k$ is $\rho^j\zeta^k$ for $0\le j\le4$.
+Extend all three tables $M$ by the first two rules below and
+the odd tables by the third as well.
+\begin{align*}
+ M_{\bar t\,\bar u\,\bar r\,\bar s}
+ &=\epsilon_r\epsilon_s\epsilon_t\epsilon_u\,c_r\overline{c_t} M_{rstu},
+ & M_{t\,\bar s\,r\,\bar u}
+ &=\epsilon_s\epsilon_u\overline{M_{rstu}},\\
+ (S_e)_{s\,\bar t\,\bar r\,u}
+ &=-\epsilon_r\epsilon_t\,\xi^e\overline{c_u}\,(S_e)_{rstu},
+ &&e=1,5.
+\end{align*}
+All unlisted orbits are zero.
+\input{izumi40}
+ 
+\subsection{Reduction of the verification}
+Attach to $0,\ldots,7$ the charges
+\[
+ (\alpha_0,\ldots,\alpha_7)=
+ ((1,0),(2,0),(0,1),(0,2),(2,2),(1,1),(1,2),(2,1))
+ \quad\text{in }\F_3^2 .
+\]
+Each seed satisfies $\alpha_r+\alpha_s=\alpha_t+\alpha_u$.
+This property persists throughout the construction since
+$\alpha_{\bar r}=-\alpha_r$. It allows $8^2+8\cdot7^2=456$
+positions. In particular all additive characters give diagonal
+symmetries $e_r\mapsto\chi(\alpha_r)e_r$ preserving the data,
+including $J$. In \eqref{eq:izC} every term vanishes unless
+\[
+ \alpha_r+\alpha_v+\alpha_w=\alpha_u+\alpha_p+\alpha_z.
+\]
+For zero sum there are $8\cdot7=56$ ordered triples
+of nonzero charges. Each nonzero sum occurs $57$ times by
+the transitivity of $\GL_2(\F_3)$ on nonzero vectors.
+This gives $56^2+8\cdot57^2=29\,128$ choices. For each $j$ the only possible charges of $s,t$ are
+$\alpha_v+\alpha_w-\alpha_j$ and $\alpha_p+\alpha_z-\alpha_j$.
+The charge of $\ell$ must be $\alpha_v+\alpha_r-\alpha_p$.
+A zero charge always means an absent term. Thus at most $40$
+products occur on the left and one on the right.
+
+\begin{lemma}\label{lem:iznorm}
+The equations, including the consistency of the orbit rules, can
+be certified by one evaluation modulo $541^{108}$, provided the
+homogeneity test below holds.
+\end{lemma}
+\begin{proof}
+Let $F=\Q(q,\xi)=\Q(\zeta_{15})$. Since $iV=2\xi-1$ and
+$iW=4q-L+1$, we have $x^2\in F$. Under $L\mapsto-\sqrt5$
+its image is negative, since the first two terms of its numerator
+sum to less than $-240$ and the last has modulus less than $60$.
+Every conjugate of a real element of $F$ is real. Thus
+$E=F(x)$ has degree $16$.
+
+We also show that the signs of $i,\rho$ are independent over
+$E$. In $F$ the classes of $-1,\phi$ are independent modulo
+squares. Indeed $i\notin F$ by ramification at two, and
+$\pm\phi$ have mixed signs. If $z\in F$ has real square then
+$\bar z=\pm z$ with the same sign at all embeddings, since
+conjugation is central. Thus $z^2$ cannot have mixed signs.
+Let $\tau$ be the involution of $F/\Q(q)$.
+It takes $x^2$ to $y^2$, and the displayed formula gives
+$(y/x)\tau(y/x)=-1$. Thus $\tau$ extends by $x\mapsto y\mapsto-x$,
+making $E/\Q(q)$ cyclic of order four. If any of $-1,\phi,-\phi$
+became a square in $E$, its square root would generate a second
+quadratic intermediate field over $\Q(q)$, impossible.
+
+Assign to an expression a factor $U=\zeta^a\rho^b$ with
+$a,b\in\{0,1\}$, leaving its quotient by $U$ in $E$. Products
+add the exponents modulo two since $\zeta^2=\xi$,
+$\rho^2=\phi$. Conjugation preserves both exponents. Give
+$i=\zeta^3,V=\zeta+\zeta^{-1},W=(4q-L+1)/i$ the factor $\zeta$,
+and use $H=\rho\phi^{-2}LV/15$. The test accepts an addition
+only between like factors, allowing an empty sum to have any
+factor. In particular the full difference $\Delta$ of each
+equation has a single factor $U$, so we can take the norm of
+$\Delta/U$ in the smaller field $E$.
+
+The entries of $30A,S_e$ and the numbers $60x,60y$ are algebraic
+integers. Indeed $(15H)^2=15(L-2)$ and $3L-5=6\phi-8$ is even.
+The vectors $15 f^\pm_\lambda$ are integral by the formulas for
+$R,R^2$, and $1/(3f^+_\lambda(0))$ is either $(5-L)/4$ or $5+2L$,
+integral after doubling. Hence $900b$ is integral. As
+$1/d=(9L-20)/5$, and $U$ is a unit, $900^3\Delta/U$ is integral
+in $E$.
+
+Under every complex embedding we have $|A_{rstu}|<2$,
+$|(S_e)_{rstu}|<3$ and $|x|,|y|<1$ by their squares. The conjugate
+Fourier operator is unitary, so the conjugate $f_\lambda^\pm$
+have norms at most $1,\sqrt2$, respectively. Consequently
+$|b_{rstu}(g)|<3\cdot6\cdot10+6\sqrt2<200$.
+Using the support count above bounds the absolute norm by
+\[
+ \big|N_{E/\Q}(900^3\Delta/U)\big|
+ \le (2\cdot41\cdot200^3\cdot900^3)^{16}<541^{108}.
+\]
+Here $|U^{-1}|<2$ in all embeddings. The same bound covers
+the shorter sums in \eqref{eq:izG}--\eqref{eq:izS}, orbit
+comparisons and pairwise differences of like-factor entries.
+
+Lift the following simple roots by successive Hensel steps,
+using $q=(L-1+iW)/4$, $\xi=(1+iV)/2$.
+\[
+\begin{array}{c|rrrrrr}
+ &L&V&W&i&\rho&x\\\hline
+ \bmod 541 &196&57&45&52&95&114
+\end{array}
+\]
+The two roots of unity have orders five and six in the lift,
+so they give an embedding of $F$ into $\Q_{541}$. The lifts of $x,i,\rho$ extend it to $E(i,\rho)$, by the
+independence just proved. All denominators are units at $541$.
+After division by the assigned factor the quotient belongs to
+$E$. If $\Delta$ vanishes modulo $541^{108}$ the integer norm is
+divisible by $541^{108}$, and must vanish.
+\end{proof}
+
+\begin{proof}[Verification and conclusion of Theorem~\ref{thm:construct40}]
+The following loops give the complete check, implemented in
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/izumi.py}{\code{checks/izumi.py}}. Complex conjugation is performed on the
+input expressions by changing the sign of $i$.
+\begin{enumerate}
+\item Close each table under the two or three rules, comparing at
+every repeated position. The orbit sizes sum to $392,396,396$.
+Evaluate \eqref{eq:izb} on the $456$ allowed positions. At each
+position the five values have one common factor in the lemma's
+test. The nonzero counts are $392,456,456,456,456$.
+\item For each position apply $R$ and the indicated permutations.
+For each $g$ form both Gram matrices by common support of two
+rows or two columns. Check \eqref{eq:izG}--\eqref{eq:izS},
+including the two sums at zero.
+\item Loop over the $29\,128$ sextuples above. Check that all
+summands on both sides have the same factor. For each of the
+$25$ shifts $(h,k)$ sum over $j$ and the five translates in $g$,
+then subtract the right hand side with its two indicated terms.
+\end{enumerate}
+The homogeneity test passes and all residuals vanish modulo
+$541^{108}$. This proves all $25\cdot8^6$ cubic equations and
+completes the reconstruction. As a further check, there are
+$598$ distinct values including zero. Different nonzero residues
+distinguish entries, and equal nonzero residues have like factors,
+so the lemma applies to their differences.
+\end{proof}
+
+The alternative check \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/independent/c5.py}{\code{independent/c5.py}} expands even the
+positions outside the charge constraint. It uses polynomial
+reduction in $z=e^{2\pi i/60},\rho,60x$ by $\Phi_{60}(z)$,
+$\rho^2-\phi$ and the displayed expression for $3600x^2$.
+It verifies the same cubic identities directly on $64$ rational
+coordinates after clearing denominators by $900^3$.

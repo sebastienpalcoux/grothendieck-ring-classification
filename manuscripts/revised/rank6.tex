@@ -200,9 +200,9 @@ rank-three categories \cite{ostrik2,ostrik3}. In rank six
 previous results cover multiplicity one \cite{lpr}, integral
 and strictly weakly integral dimensions \cite{abdp,wdl}, and
 several families with few orbits of noninvertibles
-\cite{dongnear,mengKlein}. An earlier census \cite{palatlas}
-provided $57$ models. Four more complete the list. We include
-the sphericality proof here, without assuming a pivotal structure,
+\cite{dongnear,mengKlein}. The $57$ models in \cite{palatlas}
+occur among the rings of Table~\ref{tab:models}.
+Our classification assumes neither a pivotal structure nor
 commutativity, a braiding or a bound on the coefficients.
 
 \subsection*{Method}
@@ -211,12 +211,17 @@ character on each. We compare the orders in three ways.
 First, a summand of the central induction of the unit maps to
 elements of both orders with prescribed character values.
 Their products have integral unit coefficients. Second, the
-orders agree modulo two. When both are commutative, the sums of
-reciprocal codegrees agree on each block of characters with
-the same reduction.
-Third, the rotations in the center have a common decomposition
-at each prime. Estimating linear combinations of rotations
-preserves restrictions lost by estimating each separately.
+orders agree modulo two. Local integrality \cite{LI} compares
+their character tables one residue class at a time. In the
+commutative case the reciprocal codegrees have the same sum on
+each class. At odd prime order this local action forces the
+invertibles of irrational near-groups of positive multiplicity
+to lift to the center (Proposition~\ref{near:primelift}).
+At three it identifies the unique ring of irrational dimension
+with a scalar character of codegree three, that of $(G_2)_3$
+(Sections~\ref{quad:smallthree} and~\ref{quad:obthree}).
+Third, estimating linear combinations of rotations preserves
+restrictions lost by estimating each separately.
 
 In rank six these comparisons serve different purposes in
 different degrees. A quadratic field leaves room for two further
@@ -231,10 +236,11 @@ argument allows.
 
 \compactcontents
 
-\subsection*{Scope of this edition}
-Sections 1--24 give the complete classification, including the four
-new constructions. A separate companion studies braidings, centers,
-Morita equivalences and arithmetic of the models.
+\subsection*{Constructions}
+Sections~\ref{sec:construction4}--\ref{sec:izumi} construct a ring
+with a dual pair over $C_2^2$, two Morita-equivalent quartic models and
+$C_5+40$. A \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf}{companion paper} studies the braidings, centers
+and arithmetic of the models.
 \clearpage
  \subsection*{How to use the list}
 A single integer identifies a ring on this list. Put
@@ -256,7 +262,7 @@ coefficient exceeds the census range. Write $N_X$ for the
 matrix of multiplication by $X$. The number $D$ is the largest
 root of the characteristic polynomial of $\sum_X N_XN_X^{\mathsf T}$
 by the common positive eigenvector. We display it to two
-decimal places when irrational. The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/manuscripts/revised/catalogues/rank6.json}{GitHub catalogue}
+decimal places when irrational. The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank6.json}{GitHub catalogue}
 gives all coefficients, including both orders of multiplication
 in the noncommutative cases.
 
@@ -293,17 +299,17 @@ $6\,553\,600$ cubic equations for $C_5+40$. The third compares
 finite lists, including the products and the invariants in
 Table~\ref{tab:models}.
 
-The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/manuscripts/revised/verification/rank6-reproduction.zip}{GitHub reproduction package} contains the exact
-code, inputs and certificates. Unpack it and run all tests from
-the directory containing \code{verify.py}:
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6-reproduction.zip}{The accompanying \code{rank6-reproduction.zip}}
+contains \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf}{\code{rank6-companion.pdf}}, the code, inputs and
+certificates. Unpack it and run the tests beside \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\code{verify.py}} as follows.
 \begin{center}
-\texttt{python3 -B -E -S verify.py}
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{python3 -B -E -S verify.py}}
 \end{center}
-with Python $3.10$ or later. To see intermediate counts add
-\texttt{--verbose}. The file \code{Verification.md} relates
+Use Python $3.10$ or later. To see intermediate counts add
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{--verbose}}. The guide \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/Verification.md}{\code{Verification.md}} relates
 the calculations to the proofs, including those for the
-results in the companion paper. The optional programs in
-\code{independent/} check the two largest systems by a second
+results in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf}{companion paper}. The optional programs in
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/manuscripts/revised/verification/rank6/Rank6_Classification/independent}{\code{independent/}} check the two largest systems by a second
 method. All input data for the tests are included.
 
 \paragraph{Example of identification.}
@@ -311,8 +317,8 @@ If $M_{2,6}=4376$, the entry is $(2,71)$.
 Its six dimensions are $1,1,1,1,2,4$. The twisted
 group-theoretical category of Proposition~\ref{prop:twisted-S4}
 realizes this ring.
-The command \texttt{python3 verify.py --moment 4376} retrieves
-the table. With the unit first, \texttt{--identify} compares
+The command \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{python3 verify.py --moment 4376}} retrieves
+the table. With the unit first, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/verify.py}{\texttt{--identify}} compares
 a supplied tensor with all rows up to permutations fixing the unit.
  \clearpage
 \begingroup\small
@@ -532,39 +538,27 @@ to the resulting distinct minors. The last assertion follows by
 taking the squared absolute determinant of the character table.
 \end{proof}
 
-For later use, if the rational algebra of a commutative order
-$B$ is $\prod_i L_i$ with maximal order $\cO=\prod_i\cO_i$,
-the conductor is
+\begin{lemma}[Local factors]\label{lem:localfactor}
+Suppose either order is commutative, with rational algebra
+$\prod_i L_i$ and maximal order $\cO=\prod_i\cO_i$. Write $B$
+for the order, $f_i$ for the codegree in the indicated embedding
+and $\mathfrak D_{L_i}$ for the different. Then
 \begin{equation}\label{eq:different}
         (B:\cO)=\prod_i f_i\,\mathfrak D_{L_i}^{-1}.
 \end{equation}
-Here $\mathfrak D$ denotes the different and $f_i$ the codegree
-in the indicated embedding. Indeed $B$ is self-dual for
-$\tau(uv)$, so $a\cO\subset B$ is equivalent to
-$\tau(a\cO)\subset\Z$. More generally the lattice in a set of
-factors, zero on the rest, is dual to the projection onto those
-factors. These statements hold locally as well.
-
-
-\begin{lemma}\label{lem:localfactor}
-In a commutative order here, suppose a rational row has codegree
-of $p$-valuation one. Its local block over $\Z_p$ contains just
-one other field factor, totally ramified with maximal projected order.
+If a rational row has codegree of $p$-valuation one, its block
+over $\Z_p$ is the fiber product over $\F_p$ of $\Z_p$ and the
+integers of a totally ramified extension of $\Q_p$. In the latter,
+the conductor is the maximal ideal. Under tame ramification the second
+codegree also has $p$-valuation one.
 \end{lemma}
 \begin{proof}
-In the local block let $B$ be the projection onto the other
-factors. The common quotient in the fiber product of $\Z_p$
-and $B$ is $\Z_p/p\Z_p=B/B^\sharp$, where $\sharp$ denotes the
-dual lattice for the pairing $\tau(uv)$. This follows by the last
-observation after \eqref{eq:different}. Thus $B$ is local with
-maximal ideal $\mathfrak m=B^\sharp$. Duality gives
-$(\mathfrak m:\mathfrak m)=(B:B)=B$. Lift a nonzero element
-of the socle of $B/pB$ and divide by $p$ to obtain $y\notin B$
-with $y\mathfrak m\subset B$. Since
-$y\mathfrak m\not\subset\mathfrak m$, one has $y\mathfrak m=B$.
-Thus the maximal ideal is principal with a non-zero-divisor as
-generator. This makes $B$ a discrete valuation ring of residue
-field $\F_p$, as claimed.
+The unit trace gives a perfect pairing $\tau(uv)$ in either
+order. Apply \cite[Proposition~6.1 and Lemma~6.2]{LI}
+locally. For the rational factor the conductor is $p\Z_p$,
+so the common quotient is $\F_p$. The valuation assertion
+also follows from \cite[Proposition~6.12]{LI}, which applies
+to scalar decomposition columns even without commutativity.
 \end{proof}
 
  \section{Simultaneous induction}\label{sec:central}
@@ -698,60 +692,27 @@ a proper fusion subcategory. A proper subcategory of rank $b$ has
 Perron character field of degree at most $\min(b,r-b)$.
 \end{lemma}
 \begin{proof}
-The inclusions follow from $D=f_d=E/e(V)$. A row of squared
-length $D$ attains the Perron bound on every basis element.
-Its phases on simples upstairs are then multiplicative on every
-constituent, by equality in the triangle inequality. For an
-ordinary row they descend to a grading of $\cC$. For a signed
-row their squares descend, so for trivial universal grading
-the phases are signs. The lifts with phase one give the desired
-section. Conversely a section identifies $T$ with $R$.
-These arguments prove uniqueness in $R$ and show $gd=d$ if
-$gD=D$. Then $P_g$ lies over the unit. Its half-braiding defines
-a tensor automorphism of the identity of $\cS$ with scalar one
-at $\varepsilon$, since $\kappa_{P_g}=-1=\dim J$. The scalars
-are constant on pairs of lifts and therefore give a grading
-downstairs. Thus $P_g=\one$ and $ge=e$.
+The inclusions follow from $D=f_d=E/e(V)$.
+Apply \cite[Proposition~5.20]{LI}. Under the grading
+hypothesis both relative Galois groups are trivial, and
+a signed row of codegree $D$ selects the section by
+taking the lift with positive value on each pair.
+The support and both degree bounds hold without the
+grading hypothesis.
 
-The simples on which $e_X=d_X$ form a fusion subcategory. Indeed
-products of their chosen lifts attain the Perron bound, so
-every constituent has the same property. When $g$ fixes
-$\alpha<1$, the two dimensions of $U_g$ coincide by
-\eqref{eq:uv}, proving the support assertion. Finally every
-indecomposable module on simple classes for a subcategory affords
-its Perron character and all its conjugates, by the common
-positive dimension vector and rationality of the matrices.
-Apply this in the subcategory and on its complement.
 \end{proof}
 
-\begin{lemma}[Mixed traces]\label{lem:mixed}
-Suppose both dimension fields equal $K$. If $g$ fixes all
-signed codegrees outside the $e$-orbit, then
-$\Tr_K(g(\alpha)q)\in s+\Z_{\ge0}$. If all these codegrees
-are rational, $s\le t$, with equality only if the complementary
-values $\beta_\lambda$ are one. In particular for $k=2,3$
-rational complementary signed codegrees imply a positive conjugate.
+\begin{lemma}[Descent]\label{lem:mixed}
+Suppose all signed codegrees outside the $e$-orbit are rational.
+If $k\le3$ or $D$ is a unit at a dyadic place, there is a
+positive conjugate. For $k=2$ the inequality $s\le t$ alone
+suffices, without any hypothesis on the other codegrees.
 \end{lemma}
 \begin{proof}
-In $T$ the $e$-orbit contributes $\Tr_K(q\alpha)=s$ to
-$\tau(V)=1$. In $U_g^{-1}V_g$ the complementary contribution is
-unchanged by hypothesis and \eqref{eq:uv}. Hence
-$1-s+\Tr_K(qg(\alpha))$ is a positive integer. With rational
-complementary codegrees the mean value of $\beta_\lambda$ on
-each such orbit is at least one by AM--GM, giving $1-s\ge1-t$.
-
-In prime degree two or three, suppose $\alpha<1$ after maximizing
-$E$. Then $\alpha$ generates $K$ by integrality. Order the places
-by increasing $q_i$ with the identity first at $i=0$. The cyclic
-shift in this order is a field automorphism, so
-\[
-  0\ge s-\sum_i q_{i-1}\alpha_i
-    =\sum_{i=1}^{k-1}(q_i-q_{i-1})(\alpha_i-\alpha_0).
-\]
-Every second factor is positive. Thus $q$ is rational and $s\le t$
-gives $\Tr_K\alpha\le k$, impossible by its positive integral norm.
+This is \cite[Proposition~5.19]{LI} for the two quotient orders.
+It does not require the dimension characters to generate the
+same field.
 \end{proof}
-
 
 \begin{lemma}\label{lem:twodim}
 If the simple Perron dimensions take at most two values, there
@@ -772,11 +733,9 @@ the two orders gives
 \]
 Here all $a$ lines have the positive sign by reciprocity.
 Lemma~\ref{lem:fields} gives $K\subseteq\Q(z)$, so both fields
-are quadratic and equal to $\Q(d)$. Hence
-\[
- \Z_{>0}\ni N_K(E/D)=\frac{4a+j^2}{4a+m^2}\le1.
-\]
-Thus $j=\pm m$ and $E$ is $D$ or its conjugate.
+are quadratic and equal to $\Q(d)$. The two equations give
+$\Tr_K(1/D)=\Tr_K(1/E)=1/(ab)$, so
+Lemma~\ref{lem:mixed} applies.
 \end{proof}
 
 In using the two-dimension argument of
@@ -821,19 +780,19 @@ the vacuum and abbreviate $\nu=\nu_2$, $\nu_X=\nu_2(X)$.
 For a simple $Y$ of the center the $n$th power of this rotation is
 $\theta_Y^{-1}$, and the traces of all its powers lie in
 $\Q(\zeta_N)$ \cite[Lemmas~2.5, 2.7 and Proposition~5.7]{nearGen}.
-For our convention on $S$, apply \cite[Theorem~5.1(ii)--(iii)]{nearDLN}
-to $(1,0)\gamma=(n,1)$ with
-$\gamma=\left(\begin{smallmatrix}n&1\\-1&0\end{smallmatrix}\right)$.
-Conjugating $\gamma$ by $\operatorname{diag}(1,-1)$ gives the
-matrix acting by $\Theta^n S$. At $(1,0)$ the indicator is
-multiplicity, so transposition and adjunction give
+With the convention of \eqref{eq:induct}, the rotation formula
+of \cite[Theorem~5.1(ii)--(iii)]{nearDLN} gives
+\cite[\S5.1 and (5.13)]{LI}
 \begin{equation}\label{eq:insert}
  \nu_n^Y(X)=(S\Theta^n I(X))_Y,\qquad
  \nu_n^Y=\sum_W S_{Y,W}\theta_W^n [FW],\qquad
  (S\Theta^n S)_{Y,A_\chi}=\chi(\nu_n^Y)/f_\chi .
 \end{equation}
-For the last formula $\chi$ is a scalar character.
-In particular the twist trace on $I(X)$ is
+In the last formula $\chi$ is the scalar action of the center
+of the algebra, since $\nu_n^Y$ is central.
+Charge conjugation commutes with $S,\Theta$ and carries $I(X)$ to
+$I(X^*)$. Thus $\nu_n^{Y^*}(X^*)=\nu_n^Y(X)$, with no complex
+conjugation on the right. In particular the twist trace on $I(X)$ is
 $\dim\cD\,\nu_n(X)$ for the $n$th power. On simple objects
 $\nu_1(X)=[X:\one]$ and $\nu_X$ vanishes off the self-duals,
 where it is a sign.
@@ -850,95 +809,64 @@ form on its multiplicity space would be alternating, impossible
 in odd dimension.
 \end{proof}
 
-\subsection{The support of a sum of columns}
-For the remainder of this section assume the ring of $\cD$
-commutative. Fix a place above a prime $p$ in a cyclotomic splitting field.
-A block means a set of all characters with the same reduction
-modulo this place. Its idempotent in the completed order is integral locally.
-Indeed one may first enlarge the splitting field and separate
-different reductions by a linear combination of basis elements
-with coefficients in the enlarged local integer ring. Over a
-large enough residue field finitely many proper hyperplanes
-cannot cover the coefficient space. Hensel factorization gives idempotents for the corresponding
-clusters of eigenvalues. Integral idempotents cannot separate equal
-reductions. In particular for any integral class $u$ the block
-sum $\sum_{\chi\in B}\chi(u)/f_\chi$ is integral at this place
-by taking the unit coefficient. A character with $p$-unit codegree is alone
-in its block, by its integral primitive idempotent
-$f_\chi^{-1}\sum_X\chi(X^*)X$ at this place.
+\subsection{Blocks and the local action}
+Fix a place over $p$ in a splitting field and normalize $v(p)=1$.
+For a commutative order a block is the set of characters with
+a given reduction. The block idempotent lifts to the completed
+order by Hensel's lemma. Thus $\sum_{\chi\in B}\chi(u)/f_\chi$
+is integral at this place for every integral class $u$, by
+taking the unit coefficient. A row of unit codegree at this
+place is alone in its block by the idempotent formula.
+
+Factor $S=S_pS_{p'}$ according to the $p$-part of $N$ and its
+complement. Similarly $\Theta_p$ records the $p$-parts of the
+twists, and $H_p(a)$ denotes the local diagonal. We distinguish
+blocks of the fusion ring downstairs from geometric blocks
+of its center. The latter partition the labels by reduction
+of the characters $Y\mapsto S_{Y,Z}/S_{\one,Z}$.
 
 \begin{lemma}\label{lem:blocks}
-For a block $B$, the vector $S\sum_{\chi\in B}A_\chi$ is supported
-on twists of order prime to $p$. The block sum before applying $S$
-is fixed by the $p$-primary factor of the congruence group.
-In the sphericalization at two, identify the two quotient bases by
-choosing the same lifts. In every block the ordinary and signed
-numbers of rows agree, as do their sums of reciprocal quotient
-codegrees. In particular a codegree of odd norm has an equal
-partner in the opposite order, with the same residue character.
+If $K_0(\cD)$ is commutative, the sum $\sum_{\chi\in B}A_\chi$
+over a block is fixed by the $p$-primary factor of the congruence
+group. Its $S$-image is supported on twists of order prime to $p$.
+When $K_0(\cS)$ is commutative, at two the ordinary and
+signed rows in each block have equal counts and equal sums
+of reciprocal quotient codegrees. Every odd-norm codegree has
+an equal partner with the same reduction in the opposite order.
 \end{lemma}
 \begin{proof}
-Suppose $p$ divides the order of $\theta_Y$. For any object $X$
-the integer
-\[
- \tau([FY][X]^{p^j})=
- \dim_{\C}\Hom(F(Y^*),X^{\otimes p^j})
-      =\sum_\chi S_{Y,A_\chi}\chi(X)^{p^j}
-\]
-tends to zero $p$-adically. Indeed the rotation on the middle
-space has characteristic polynomial over $\Q(\zeta_N)$ by
-Newton's identities. Every eigenvalue has $p$-part of order
-$p^{j+b}$, where $p^b$ is the $p$-part of the order of
-$\theta_Y$. Thus for $j\ge v_p(N)$ each orbit of eigenvalues
-over that field has size divisible by $p^{j+b-v_p(N)}$.
-The equal multiplicities on each orbit prove the assertion.
-
-Take $j$ through multiples of the residue degree.
-The powers of $\chi(X)$ then converge to the Teichm\"uller
-representative of its reduction, with zero lifting to zero.
-As functions of $X$, these limits for different blocks are
-linearly independent. Their reductions are the distinct residue
-characters, linearly independent by the Chinese remainder theorem
-after extending the residue field. Evaluation on actual objects
-suffices since they include the basis elements. Thus the sum of
-$S_{Y,A_\chi}$ in each block vanishes.
-Thus the original vector is fixed by the local lower unipotents
-by conjugation with $S$. It is fixed by the upper ones since
-the induction twists are one. Together they generate
-$\SL_2(\Z/p^a)$ at the $p$-part $p^a$ of $N$.
-
-At two both signs reduce to one. Apply the assertion to $Y=J$
-of twist $-1$ and use \eqref{eq:up} and \eqref{eq:kappa}.
-This proves the mass equality. The block idempotents in $R,T$
-lift the same idempotents of the common residue algebra. The rank
-of each resulting summand equals its dimension after reduction,
-so the counts agree. The singleton assertion follows.
+In a commutative order each row reduces to one residue character,
+so the decomposition column for $B$ is its indicator vector.
+Apply \cite[Theorems~5.11 and~5.15]{LI}. For the counts take
+the diagonal entries of the equal Gram matrices there. The two
+quotient orders have the same residue algebra since the two
+values of $\varepsilon$ coincide in characteristic two.
 \end{proof}
 
-\begin{corollary}\label{lem:modblock}
-For a modular category $\cM$ which is a Drinfeld center, project
-its modular space onto the coordinates of a residue character
-block of $K_0(\cM)$ at $p$. The projection commutes with the
-$p$-primary action.
+\begin{corollary}[The principal block of the center]\label{lem:modblock}
+The projection onto any geometric block of $Z(\cD)$ commutes
+with the local action at $p$. In the block $\cB$ of the vacuum,
+every occurring $p$-part of a twist occurs as a full twist.
+Write $\delta_Y=-v(S_{\one,Y})$, so $\delta_{\one}=v(\dim\cD)$.
+A column of $S_p$ indexed by $Y\in\cB$ with
+$\delta_Y=\delta_{\one}$ has support exactly $\cB$, and all
+entries of $S_p$ on $\cB$ have valuation at least $-\delta_{\one}$.
+
+In particular, if the full codegree $f_\chi$ has norm a power
+of $p$, then $A_\chi\in\cB$ and $SA_\chi=S_p A_\chi$.
 \end{corollary}
 \begin{proof}
-Apply Lemma~\ref{lem:blocks} to $\cM$. Under
-$Z(\cM)\simeq\cM\boxtimes\cM^{\rm rev}$ the block sum in
-induction has the form $\sum_{i\in B} i\otimes i^*$, possibly
-with the factors exchanged \cite[Example~2.17]{ostrik3}.
-Indeed the forgetful functor is tensor product. The character
-of the pair $(i,i^*)$ on $(X,Y)$ is $\chi_i(X)\chi_i(Y)$
-because the second braiding is reversed. This identifies
-the summand attached to $\chi_i$.
-The second representation is conjugate to the first, so the
-invariant vector corresponds to the coordinate projection times
-charge conjugation, or its transpose. Charge conjugation commutes
-with the representation. This proves the claim.
+Use \cite[Corollary~2.4, Theorems~3.2, 3.10 and Corollary~3.11]{LI}
+with the canonical lift of the center. The largest defect in
+$\cB$ is $\delta_{\one}$ since categorical dimensions are integral
+over $\Z$. In the last assertion all other local factors fix
+$A_\chi$ by \cite[Corollary~5.12]{LI}. The nonzero vacuum entry
+of $SA_\chi$ then puts $A_\chi$ in $\cB$.
 \end{proof}
 
 \begin{lemma}\label{lem:coprime}
-Only primes dividing the norm of $f_\chi$ occur in twist orders
-on the support of the $A_\chi$ column of $S$.
+The primes occurring in twist orders on the $S$-column of $A_\chi$
+are exactly those dividing the norm of the full codegree $f_\chi$.
 If $n$ is coprime to that norm, take a unit $l$ modulo $N$
 congruent to $n$ on the prime powers of $N$ supported on this norm.
 At any twist-one label $P$,
@@ -949,77 +877,53 @@ At any twist-one label $P$,
 In particular $\chi(\nu)=1$ for an odd rational codegree.
 \end{lemma}
 \begin{proof}
-Use Lemma~\ref{lem:blocks} at each excluded prime. The support
-assertion allows us to replace $n$ by $l$. The group identity
+The support assertion is \cite[Corollary~5.12]{LI}, and permits
+replacing $n$ by $l$. As in \cite[Proposition~5.13]{LI}, use
 \[
  S\Theta^l S=\Theta^{-l^{-1}}S H(l)\Theta^{-l^{-1}}
 \]
-gives the first formula by \eqref{eq:galois}, then
-\eqref{eq:insert} at the vacuum gives the second.
+and \eqref{eq:galois}, then \eqref{eq:insert} at the vacuum.
 \end{proof}
 
-
-The same replacement applies to a block sum. At two write
+The same replacement on the support applies to a rational sum
+of induction labels, in particular to a block sum. At two write
 $\sigma$ for inverse Frobenius on the odd part, acting trivially
 on the two-part. In the sphericalization let $z$ be the sum in
 $T$ of the lifts with positive second indicator of the self-dual
-simples. The two lifts of each such simple are self-dual with
-opposite indicators, since changing the lift negates the pivotal
-transpose. Thus the full indicator class upstairs maps to
-$0,2z$ respectively. If $B_R,B_T$ are the rows of a common
-block and $m_B$ its reciprocal mass, then
+simples. Such a simple has two self-dual lifts with opposite
+indicators since changing the lift negates the pivotal transpose.
+If $B_R,B_T$ are the rows of a common block in the commutative
+case and $m_B$ its reciprocal mass in either quotient, then
+\cite[Theorem~5.15 and Corollary~5.16]{LI} give
 \begin{equation}\label{eq:blockmoment}
  \sum_{\psi\in B_T}\frac{\psi(z)}{f_\psi}=\sigma(m_B),\qquad
  \sum_{\chi\in B_R}[FA_\chi]_T=\sum_{\psi\in B_T}[FA_\psi]_T.
 \end{equation}
-The first equality is the vacuum coordinate of $S\Theta^2 S$
-on the block sum, using \eqref{eq:insert}. For the second, the
-$S$-image vanishes at $JA_\phi$ for every signed row $\phi$
-since the twist there is $-1$. Now use symmetry,
-\eqref{eq:kappa} and separation by signed characters.
+Here the full indicator upstairs maps to $0,2z$ in $R,T$, and
+the $f_\psi$ in the display are quotient codegrees.
 
 \begin{lemma}[Prime support]\label{lem:prime}
-For a spherical category with commutative ring, the primes in
-twist orders on the $S$-column of $A_\chi$ are exactly those
-dividing the norm of $f_\chi$. For $\cC$ with commutative
-sphericalization ring and trivial universal grading, $D,E$
-have the same prime support in norm, containing that of every
-codegree. If $N_K(D)$ is odd, there is a spherical section.
-If also $2k>r$, there is a positive conjugate.
+For every fusion category the norms of $D,E$ have the same prime
+divisors, including those in the norms of all quotient codegrees.
+In the spherical case this set consists exactly of the primes
+dividing the twist order of the center. If $N_K(D)$ is odd,
+there is a spherical section. If also $2k>r$, there is a
+positive conjugate.
 \end{lemma}
 \begin{proof}
-Suppose $p$ occurs in no twist order on the column. By the
-proof of Lemma~\ref{lem:coprime} with $n=p$,
-$\chi(\nu_p)$ is a unit. The rotation on
-$\Hom(\one,X^{\otimes p})$ has $p$th power one, so
-$\nu_p(X)^p\equiv\tau(X^p)\bmod p$ in the algebraic integers.
-For $b=\sum_X\chi(X)X$, character orthogonality gives
-$b^2=f_\chi b$. Commutativity gives
-\[
-       \chi(\nu_p)^p\equiv \tau(b^p)=f_\chi^{p-1}\pmod p.
-\]
-Thus $f_\chi$ is a unit at every place above $p$.
-The reverse implication is Lemma~\ref{lem:coprime}.
-This is the regular-element argument of \cite[Proposition~3.5]{Cauchy}
-applied to a single character.
-
-The Perron and vacuum columns have full support, so the two
-dimension norms in the spherical case have the same prime
-divisors. Applying this to $\cS$ settles every odd prime for
-$\cC$. At two, $D\mid E$. If $N_K(D)$ is odd, the partner of
-the Perron row in Lemma~\ref{lem:blocks} gives a spherical section
-by Lemma~\ref{lem:fields}. Now use the spherical case in $\cC$.
-If $2k>r$, the signed orbit of a partner meets the $e$-orbit
-and hence $E$ is conjugate to $D$. Finally every quotient
-codegree divides $E$.
+The assertions through spherical descent are
+\cite[Corollary~5.17]{LI}, including the categorical Cauchy
+theorem \cite[Theorem~3.9]{Cauchy}. A section identifies the two
+orders. Both dimension rows have orbits of size at least $k$
+by Lemma~\ref{lem:fields}. For $2k>r$ the orbits therefore meet.
 \end{proof}
-
 
 \subsection{The boundary case of codegree two}
 \begin{lemma}\label{lem:two}
 Suppose both orders are commutative, $r>3$, and both dimension
-fields are $K$ of degree $k\ge2$. No ordinary codegree is two.
-A signed codegree two requires $k=2$ and $s=1/2$.
+characters generate a common field $L$ of degree $j\ge2$.
+No ordinary codegree is two. A signed codegree two requires
+$j=2$ and $\Tr_L(1/D)=1/2$.
 \end{lemma}
 \begin{proof}
 Such a row is unique in its sector by the reciprocal sum, hence
@@ -1029,22 +933,22 @@ divided equally between the two sectors by orthogonality to the
 $JA$ column. Thus on representatives of the $J$-pairs in each
 sector it is four. Take the induction labels as representatives
 whenever possible. In each sector their entries sum to two by
-the unit coefficient of $FA$. At the $k$ ordinary Perron labels
+the unit coefficient of $FA$. At the $j$ ordinary Perron labels
 the entries are positive integers by symmetry and conjugation,
-hence one. At the $k$ signed dimension labels they are also one.
-Consequently $k\le3$.
+hence one. At the $j$ signed dimension labels they are also one.
+Consequently $j\le3$.
 
 Twists coincide on ordinary pairs and are opposite on signed
 ones. Thus $S\Theta S=\Theta^{-1}S\Theta^{-1}$ gives
 $\sum_{Y\ {\rm ordinary}/J} b_Y^2\theta_Y=2b_A$.
-If $k=3$ there is a further $-1$ on induction, exhausting the
-norm and forcing $b_A=2$, impossible. At $k=2$, further nonzero
+If $j=3$ there is a further $-1$ on induction, exhausting the
+norm and forcing $b_A=2$, impossible. At $j=2$, further nonzero
 induction entries in a sector must be $1,-1$. In the ordinary
 sector these again would force $b_A=2$. The same moment gives
 $b_A\ge0$. If $b_A=1$ then $A$ is signed, with the negative
 entry at a signed induction label $C$. Orthogonality to the
 vacuum and $J$ on the signed sector gives
-$t+1/2-1/f_C=0$, impossible by the reciprocal sum. Thus $b_A=0$
+$\Tr_L(1/E)+1/2-1/f_C=0$, impossible by the reciprocal sum. Thus $b_A=0$
 and all nonzero ordinary entries outside the two induction pairs
 have twist $-1$.
 
@@ -1053,7 +957,7 @@ ordinary and $P=\one$ if $A$ is signed. Without twist weights
 the sum on ordinary labels is zero by orthogonality to $P,JP$.
 With twists it is $b_P=1$ since the signed terms cancel.
 Adding gives $2S_{P,O_1}+2S_{P,O_g}=1/2$, for $g$ the other
-embedding. In the signed case this is $s=1/2$. In the ordinary
+embedding. In the signed case this is $\Tr_L(1/D)=1/2$. In the ordinary
 case $2S_{P,A}=1/2$ already, whereas the $r$ ordinary induction
 entries in this row of $2S$ are strictly positive and sum to one.
 \end{proof}
@@ -1062,10 +966,11 @@ entries in this row of $2S$ are strictly positive and sum to one.
 We now use $\cD=\cS$ before descent and $\cD=\cC$ in a
 positive conjugate after descent. In either case assume that
 the dimension characters have field $K$ and degree $k>1$.
-The first projection below allows matrix blocks. In sums over
-modules each block occurs once. Let
-$\Gamma=\Gal(K/\Q)$, of order $k$. A nontrivial character
-$\eta$ of $\Gamma$ has Dirichlet conductor $c$ through
+The bounds through the second rotation allow matrix blocks.
+Each simple module occurs once in sums, and a row evaluated
+on a central class means its central character. Write
+$\Gamma=\Gal(K/\Q)$, of order $k$. Every character $\eta$
+of $\Gamma$ has Dirichlet conductor $c$ through
 \eqref{eq:galois}, since $K$ lies in the cyclotomic field of
 the representation by the vacuum entry at $A_d$. Set
 \[
@@ -1082,54 +987,48 @@ see \cite{Washington}.
 On $\SL_2(\Z/N)$ write $U(b)$ and $L(b)$ for upper and lower
 unipotents with parameter $b$, using the same letters for
 their operators. We call the eigenspace on which $H(a)$ acts
-by $\eta(a)$ the diagonal type $\eta$. Use the ordinary Hermitian
-norm, with the second argument linear.
+by $\eta(a)$ the diagonal type $\eta$. For Hermitian products we take the second argument linear.
 
 \begin{lemma}\label{lem:projection}
 In the center of the sphericalization,
 \[
- c(2P_R+P_T)\le4,\qquad
- c\max(P_R,P_T)\le\gcd(c,4).
+ c(2P_R+P_T)\le4,\qquad c\max(P_R,P_T)\le\gcd(c,4),\qquad
+ \sqrt c\,|\widehat q|+cP_R\le2.
 \]
-In particular $cP_R\le\gcd(c,2)$. In the center of an already
-spherical category, working on the orbit of its spherical
-dimension character of degree $k$, we have $cP_R\le1$. Here
-the spherical character need not be positive.
+In particular $cP_R\le\gcd(c,2)$. In the center of a spherical
+category, using the field and orbit of its spherical dimension
+character, we have $cP_R\le1$ even without positivity.
 \end{lemma}
 \begin{proof}
-We extend the compression estimate of \cite[\S4]{SchopierayBlock}.
+Use \cite[Lemma~6.17]{LI}, extending the projection at
+$l=1$ in \cite[\S4]{SchopierayBlock}.
 Let $\Pi_l$ project onto the fixed space of $U(l)$ in any unitary
 congruence representation. If $\Pi_l v=v$ and $v$ has diagonal
 type $\eta$, then
 \begin{equation}\label{eq:unipotent}
        \|\Pi_l S v\|^2\le \frac{\gcd(c,l^2)}c\|v\|^2 .
 \end{equation}
-Indeed the squared norm is the average of
-$F(t)=\langle v,L(t)v\rangle$ over the ideal $(l)$.
-For $b\in(l)$ and $a=1+bt$ a unit, use
-\[
- U(b)L(t)=L(t/a)H(a)U(b/a),\qquad F(t)=\eta(a)F(t/a).
-\]
-On each unit orbit of $t$ the allowable $a$ form the same subgroup,
-the units congruent to one modulo $\gcd(lt,N)$. The orbit sum
-therefore vanishes unless $c\mid lt$. Sampling $t=lr$ with $r$
-uniform leaves the fraction in \eqref{eq:unipotent}.
+We recall the averaging step for use in equality cases. The
+left side is the mean of $F(t)=\langle v,L(t)v\rangle$ over
+$t\in(l)$. For $b\in(l)$ and $a=1+bt$ a unit,
+$U(b)L(t)=L(t/a)H(a)U(b/a)$ gives $F(t)=\eta(a)F(t/a)$.
+At $l=1$, terms with $c\nmid t$ cancel on each orbit under
+units congruent to one modulo $\gcd(t,N)$, since $\eta$ is
+nontrivial on this subgroup. Equality then forces $L(c)v=v$.
 
-Take $v=k^{-1/2}\sum_g\eta(g)P_g$. By \eqref{eq:galois} it has
-type $\eta$ and is twist-fixed. In the category's own center use $P_g$ for the translates of
-its actual vacuum. The coordinates of $Sv$ on induction are
-$\widehat{1/f_\lambda}/\sqrt k$. In the sphericalization they are
-half this, with their negatives at the $J$-translates. The latter
-have twist one for ordinary rows. Hence
-$\|\Pi_1 Sv\|^2\ge P_R/2+P_T/4$. Moreover $Jv$ has the same
-diagonal type, and $SJv$ equals $Sv$ times the signs $\kappa$
-coordinatewise. Applying \eqref{eq:unipotent} at $l=2$ to
-$(v\pm Jv)/\sqrt2$ keeps the two sectors separately, with squared
-contributions $P_R,P_T$.
+Take $v=k^{-1/2}\sum_g\eta(g)P_g$, where $P_g$ is the
+$g$-translate of the vacuum. By \eqref{eq:galois} this vector
+has type $\eta$ and is twist-fixed. The assertions are
+\cite[Theorem~6.20]{LI}, with $P=P_R$ and $Q=P_T$ there.
+For the joint bound, the ordinary induction differences
+$(A_\chi-JA_\chi)/\sqrt2$ span a space on which $S$ has zero
+compression by \eqref{eq:kappa}. The projection of $Sv$ onto
+this space has squared norm $P_R/2$ by \eqref{eq:up}. Together
+with the coefficient $\widehat q/2$ from $v$ to $\bar v$
+this gives the two-dimensional compression used there.
 \end{proof}
 
 \subsection{Adding the second rotation}
-Assume both orders commutative from now on in this section.
 Put $R_2=S\Theta^2 S$. For a positive model use $y=d(\nu)/D$.
 In the sphericalization put $y=e(z)/E$, with $z$ as in
 \eqref{eq:blockmoment}.
@@ -1138,15 +1037,14 @@ In either convention
  (R_2)_{P_g,P_h}=gh(y),\qquad
  (R_2)_{P_g,JP_h}=0\quad\text{in the two-sector case}.
 \end{equation}
-Indeed for any twist-one insertion $Y$, $\nu_2^Y$ is integral since
-the rotation squares to one. Thus the entries of $R_2$ from $Y$
-to $P_h$ are the $h$-translates of the entry to the vacuum,
-by \eqref{eq:insert}. Use symmetry in the other index as well.
-At the insertion $J$ the entry to the vacuum is zero since
-$\Hom(\varepsilon,U^2)=0$ for each simple lift $U$ by opposite
-dimensions. For a twist-minus-one insertion the rotation trace is
-in $i\Z$, so one can transport zero after dividing by $i$.
-Finally translation by $J$ commutes with $R_2$ by \eqref{eq:kappa}.
+Indeed \eqref{eq:insert} transports a twist-one insertion by
+Galois conjugation in the vacuum index, since the second
+rotation has integral trace. Use symmetry for the other index.
+For the zero entry, $\Hom(\varepsilon,U^2)=0$ for each simple
+lift $U$ by opposite dimensions. Translation by $J$ commutes
+with $R_2$ by \eqref{eq:kappa}, and a zero still transports for
+twist $-1$ since the rotation trace is in $i\Z$
+\cite[proof of Theorem~6.20]{LI}.
 
 \begin{lemma}\label{lem:rotation}
 For complex $l,m$ define
@@ -1163,60 +1061,32 @@ sphericalization.
 \end{lemma}
 
 \begin{proof}
-We bound the norm of $lS+mR_2$ from the twist-fixed space of
-type $\eta$ to that of inverse type, with orthogonal projection
-on the target. The stated inequalities follow by taking the
-matrix coefficient from $v$ to $\bar v$ in the preceding proof,
-using \eqref{eq:r2}.
+Use \cite[Lemma~6.19]{LI} on $lS+mR_2$, compressed between
+the twist-fixed spaces of diagonal types $\eta$ and $\eta^{-1}$.
+Its norm is at most $H_\eta(l,m)$. Take the coefficient from
+$v$ to $\bar v$ using \eqref{eq:r2} and the vacuum entries of $S$.
+\end{proof}
 
-Split the level into prime powers, increasing it if necessary.
-It suffices to work on tensor products of irreducible local
-representations. On the odd part the two projected operators
-are proportional with ratio $\eta_{\rm odd}(2)$ by the group
-identity in Lemma~\ref{lem:coprime}. The norm of the first
-is at most the reciprocal square root of the odd part of $c$
-by \eqref{eq:unipotent}. We explain the remaining factor.
-
-At $p^n$ denote compression between the indicated upper triangular
-types by brackets. Let $E_j$ project onto invariants of the kernel
-of reduction modulo $p^j$, with $E_0$ the full invariant projection.
-For a source vector $w$ of local diagonal character $\lambda$ of
-conductor $p^a$,
+We recall the local formulas from that lemma for later use.
+At level $p^n$, inflated as necessary, use brackets for compression
+between these local types. For the local character $\lambda$ of
+conductor $p^a$, $[S\Theta^hS]=\lambda(h)[S]$ when $p\nmid h$.
+Let $E_j$ project onto the invariants of the kernel of reduction
+modulo $p^j$, with $E_0$ the full invariant projection.
+On source vectors $w$ one has
 \begin{equation}\label{eq:kernel}
- E_j w=\operatorname{avg}_{t\in(p^j)} L(t)w\quad(j\ge\max(1,a)).
+ E_jw=\operatorname{avg}_{t\in(p^j)}L(t)w,\qquad
+ [S]=[S]E_j\qquad(j\ge\max(1,a)).
 \end{equation}
-This follows by the lower, diagonal, upper factorization of the
-kernel. Since $SL(t)=U(-t)S$, we have $[S]=[S]E_j$.
-For trivial $\lambda$, the two Bruhat cells modulo $p$ have
-relative sizes $1:p$, giving
+For trivial $\lambda$,
 \begin{equation}\label{eq:triv}
               [S]=((p+1)E_0-E_1)/p .
 \end{equation}
-
-At two, $R_2=H(-1)L(-2)$. The unipotent identity used in
-\eqref{eq:unipotent} gives
-$[L(-2u)]=\lambda(u)[L(-2)]$ for every odd $u$.
-If $a=0$, averaging over the odd $u$ gives $[R_2]=2E_1-E_2$
-by \eqref{eq:kernel}. Here we take $n\ge2$. The joint eigenvalue pairs for $[S],[R_2]$
-are therefore among $(1,1),(-1/2,1),(0,-1),(0,0)$,
-giving the odd-conductor assertion.
-
-Otherwise $a\ge2$. We may take $n\ge a+1$.
-Up to sign the second compression is that of
-$\operatorname{avg}_{u\ {\rm odd}}\overline{\lambda(u)}L(-2u)$.
-On lower unipotent characters its eigenvalues are normalized Gauss
-sums, zero except at additive conductor $2^{a+1}$ and then of
-modulus $2^{1-a/2}$. Indeed frequencies of smaller conductor
-cancel by translation of $u$ by $2^{a-1}$, higher ones cancel
-over lifts modulo $2^a$, and all primitive sums have the same
-modulus, determined by Parseval. This operator kills $E_a$,
-whereas $[S]$ is supported on $E_a$ by \eqref{eq:kernel}.
-The projections $E_j$ commute with the representation, so the two
-terms have orthogonal sources and targets. With \eqref{eq:unipotent}
-this proves the even-conductor assertion.
-\end{proof}
-
-
+In particular at two the joint eigenvalues of $[S],[R_2]$
+for trivial type are among $(1,1)$, $(-1/2,1)$, $(0,-1)$ and $(0,0)$.
+If instead $a\ge2$ at two, $[S]$ is supported on $E_a$ and
+$[R_2]$ on $E_{a+1}-E_a$, on both source and target
+\cite[(6.16)--(6.18)]{LI}.
 
 \begin{corollary}\label{lem:allmodes}
 Write $b_\psi=\psi(z)/f_\psi$ on signed rows. For every complex
@@ -1231,18 +1101,32 @@ $k^{-1}\sum_\chi|l\widehat{1/f_\chi}+m\widehat{b_\chi}|^2
 \le H_\eta(l,m)^2$.
 \end{corollary}
 \begin{proof}
-Keep every induction coordinate of $(lS+mR_2)v$ in the proof
-of Lemma~\ref{lem:rotation}. The argument for \eqref{eq:r2}
-gives $(R_2)_{P_g,A_\psi}=g(b_\psi)$ and $b_\psi\in K$,
-since the insertion of $A_\psi$ has twist one and $e$ has
-field $K$. At ordinary induction labels the $R_2$ term is zero,
-as it is at their $J$-translates. The projected coordinates
-already have inverse diagonal type, by
-$\widehat{g(a)}=\eta(g)^{-1}\widehat a$ and the integral class
-defining $b_\psi$. Include the ordinary $J$-translates of twist
-one, doubling their contribution. This gives \eqref{eq:allmodes}.
-In the positive category retain the single set of coordinates.
+These are \cite[(6.19)--(6.20)]{LI}. More explicitly,
+$(R_2)_{P_g,A_\psi}=g(b_\psi)$ with $b_\psi\in K$ by
+\eqref{eq:insert}, as for \eqref{eq:r2}. The positive case
+has the same formula with $\chi$ in place of $\psi$.
+In the sphericalization $R_2v$ vanishes at ordinary induction
+labels and their $J$-translates, all of twist one. Thus these
+two sets contribute equally to the $P_R$ term in \eqref{eq:allmodes}.
 \end{proof}
+
+\paragraph{The phase at two.}
+For $(1,34)$ the even labels of $\SU(2)_{11}$ make the distinction
+between $\eta(2)$ and its inverse visible. The square of label six
+contains each even label once. All six indicators are therefore
+one by Lemma~\ref{lem:sign}. Put $\theta=\pi/13$. Summing the
+dimensions $\sin((2j+1)\theta)/\sin\theta$ and their squares gives
+\[
+ 13x=4\sin^2\theta,\qquad 13y=4\sin^2(6\theta).
+\]
+As $6\equiv-2^{-1}\pmod{13}$, we have
+$y=\sigma_{2^{-1}}x$ and $\wh y=\eta(2)\wh x$.
+Take the even character with $\eta(2)=\exp(\pi i/3)$.
+Then $\sqrt{13}|\wh x|=1$, since $13\wh x$ is the negative
+of its Gauss sum. At $l=-\overline{\eta(2)}$, $m=1$ the left
+side of Lemma~\ref{lem:rotation} multiplied by $\sqrt{13}$
+equals $\sqrt3$. Using the inverse phase in $H_\eta$ instead
+would give the false bound $3/2$.
 
 \subsection{The constant coefficient}
 Let $u_\chi=\Tr_K(1/f_\chi)/k$ for every ordinary row $\chi$.
@@ -1264,7 +1148,7 @@ If $k<r$, then
  1-t\le2(1-L),\qquad
  Q\ge1-4(1-t)+2(1-t)^2/(1-L).
 \end{equation}
-In the positive center, for any collection of rational character
+In the positive center, for any collection of rational scalar
 rows off the dimension orbit,
 \[
       Q^2+k\sum_\chi|\chi(\nu)/f_\chi|^2\le1,\qquad
@@ -1272,96 +1156,47 @@ rows off the dimension orbit,
 \]
 \end{lemma}
 \begin{proof}
-For a signed label $A$ write $A^\pm=(A\pm JA)/\sqrt2$.
-Let $v_\pm$ be the normalized sums of $P_g^\pm$, and $w_-$
-the normalized sum of all $r$ signed induction differences.
-In the positive center omit $J$ and use the labels themselves
-for both signs. In either case
-\[
- Sw_-=w_-,\quad R_2w_-=w_-,\quad
- \langle v_-,Sv_-\rangle=t,\quad
- \langle v_\pm,R_2v_\pm\rangle=Q,\quad
- \langle v_-,w_-\rangle=\sqrt{k/r}.
-\]
-Indeed the compressed $S$ on signed differences has entries
-$2S_{A,B}$. Each column sums to one by the unit coefficient
-of the forgotten label in $T$. Unitarity leaves no other
-component in $Sw_-$. Now $\Theta^2w_-=w_-$, and the expectations
-follow from \eqref{eq:up} and \eqref{eq:r2}.
+Apply \cite[Proposition~6.22]{LI}, writing $L,Q$ for its $P,M$.
+The first two moments are $t,Q$ for the twist distribution on
+$Sv_+$, where $v_+$ is the normalized sum of the $P_g$ and,
+in the sphericalization, their $J$-translates. The ordinary
+induction coordinates, paired with their translates in the
+latter case, give mass $L$ at twist one. If $k<r$ then $1-t>0$
+by \eqref{eq:tau}, so $1-L>0$ as needed in \eqref{eq:jensen}.
+We will also use the Hermitian form inequality
+$I+\Re(R_2-2S)\ge0$ on the space fixed by the diagonals and
+$\Theta^2$, proved there.
 
-The real vector $Sv_+$ gives a probability measure on twists
-by squaring its coordinates. Its masses are rational. In the
-sphericalization it is supported on ordinary labels and is
-antisymmetric under $J$, with values
-$\Tr_K(e(FY)/E)/\sqrt{2k}$ there. Ordinary induction pairs
-give mass $L$ at twist one. For a positive center the same
-formulas hold with $d,D,\sqrt k$ and no pairing. By
-$S\Theta S=\Theta^{-1}S\Theta^{-1}$ and
-$\Theta^{\pm1}v_+=v_-$ the first two moments are $t,Q$.
-Thus $L\ge k/r$ by Cauchy--Schwarz on the $u_\chi$.
-The normalized trace of any root of unity $\xi$ plus its square
-is at least $-1$. For odd order $n>1$ it is
-$2\mu_{\rm Mob}(n)/\varphi(n)$, at twice an odd order it is
-zero, and at multiples of four the first term has trace zero.
-Averaging over conjugation gives $t+Q\ge3L-1$. For $k<r$,
-$1-t>0$. The function $1-\Re\xi$ off induction takes values
-in $[0,2]$ with unnormalized first and second moments
-$1-t,(3+Q-4t)/2$. This proves \eqref{eq:jensen} by
-Cauchy--Schwarz.
-
-On the space fixed by the diagonals and $\Theta^2$ the
-compressions of $\Re(R_2\pm2S)$ are bounded below by $-I$.
-On the odd part the two compressions of $S,R_2$ agree, with
-spectrum in $[-1/3,1]$ by \eqref{eq:triv}. At two the source and target are fixed by the diagonals
-and even upper unipotents. Thus \eqref{eq:kernel} still holds
-at $j=1$, and $SL(t)=U(-t)S$ gives $[S]=[S]E_1$. There $R_2$
-is the identity and $S$ an involution. The joint estimates
-reduce to $3a,-a$ with $-1/3\le a\le1$. On the complement use
-$\|R_2\|=1$. Apply these inequalities to
-$v_--\sqrt{k/r}\,w_-$ to get the second inequality of
-\eqref{eq:constant}.
-
-In the positive case the coordinates of $R_2v_+$ on the
-specified rational rows are $\sqrt k\,\chi(\nu)/f_\chi$ by
-\eqref{eq:insert} and translation. Project also onto $v_+$.
-Finally a dual pair contributes evenly to the squared length
-of a rational row, and on a self-dual column the square agrees
-with the signed value modulo two.
+For the last bound use the positive case of
+Corollary~\ref{lem:allmodes} at the trivial character and
+$(l,m)=(0,1)$, retaining the dimension orbit and the specified
+rational scalar rows. A dual pair contributes evenly to the
+squared length of a rational row, and on a self-dual column
+the square agrees with the signed value modulo two.
 \end{proof}
 
-\begin{lemma}\label{lem:ordinary}
-If all ordinary codegrees off the dimension orbit are rational,
-there are $w_\chi\ge1/f_\chi$ on the complementary rows such
-that for $B=\sum w_\chi$ one has
-\[
- B^2+k\sum w_\chi^2\le3B/2,\qquad
-           s\ge 1-\frac{3(r-k)}{2r}.
-\]
+\begin{lemma}[Small rational codegrees]\label{lem:ordinary}
+Suppose $r=6$ and $D$ is irrational. If a scalar character of
+either order has codegree three, both orders are commutative
+and each has a unique such character. In this case both dimension
+characters generate $K$, a quadratic field in which three splits
+or ramifies, and sphericality implies a positive conjugate.
+In particular, when $k\ge3$ and both dimension characters
+generate $K$, all rational codegrees in both orders are at least four.
 \end{lemma}
 \begin{proof}
-Use the sphericalization. On ordinary induction labels put
-$M_{\chi\psi}=2S_{A_\chi,A_\psi}$. The row sums are one by
-\eqref{eq:tau}. On the $k$ Perron positions, the entries of
-row $\chi$ are the conjugates of $\beta_\chi/f_\chi\in K$
-by \eqref{eq:uv}. Off the orbit take their mean $w_\chi$,
-at least $1/f_\chi$ by AM--GM. Thus for the indicator $a$ of
-the orbit, $Ma$ equals $kw_\chi$ outside and is constant on
-the orbit by Galois permutation. By symmetry of $M$ and the
-row sums, this constant is $1-B$.
-
-Replace each ordinary induction label $A$ by $(A+JA)/\sqrt2$.
-In this basis $M$ is the compression of $S$, and $a$ gives
-a twist-fixed vector with real $S$-image since the orbit rows
-are real. By $S\Theta S=\Theta^{-1}S\Theta^{-1}$ its twist
-moment on that image is $k(1-B)$ and its mass at one is at
-least $\|Ma\|^2$. Hence
-$2k(1-B)^2+2k^2\sum w_\chi^2\le k+k(1-B)$.
-This proves the first inequality. Apply Cauchy--Schwarz and
-$1-s\le B$ for the second.
+By \cite[Theorem~6.13]{LI} the character of codegree three
+is rational and unique in its order, occurs in both orders,
+and the assertions on the fields and conjugation hold. The two
+dimension characters in each orbit and the rational character
+leave no room for a matrix block by \eqref{eq:tau}. When $k\ge3$
+the dimension orbit alone excludes a matrix block. Now apply
+Lemma~\ref{lem:two} and the reciprocal sum in \eqref{eq:tau}.
 \end{proof}
 
  \subsection{Adding the third rotation}
-In a positive model write $R_j=S\Theta^j S$, $Z=(R_3+R_{-3})/2$
+Assume commutativity for the rest of this section. In a positive
+model write $R_j=S\Theta^j S$, $Z=(R_3+R_{-3})/2$
 and let $W=Z_{\one,\one}$. The matrix $Z$ is the Hermitian
 part of $R_3$, since $S^2$ is charge conjugation and commutes with
 $\Theta$. On rows $P_g=A_{gd}$ it gives real parts entrywise
@@ -1419,13 +1254,16 @@ product of $\eta'(3)[S]$ away from three with
    =\left[\operatorname{avg}_{u\in(\Z/3^n)^\times}
                       \overline{\lambda(u)}\,L(3u)\right].
 \]
-Indeed for $u\equiv1\bmod3$ the unipotent identity gives
-$[L(\pm3u)]=\lambda(u)[L(\pm3)]$, and negation gives the
-other coset. As in Lemma~\ref{lem:rotation}, the normalized Gauss sums for
-the primitive character vanish unless the lower character has
-conductor $3^{a+1}$. There their modulus is
-$3^{a/2}/\varphi(3^a)$. This operator kills $E_a$ on both sides. The same projection supports
-$[S]$ and $[R_2]$ by \eqref{eq:kernel}. The other primes
+Indeed for $u\equiv1\bmod3$ use the factorization following
+\eqref{eq:unipotent} to get $[L(\pm3u)]=\lambda(u)[L(\pm3)]$.
+Negation gives the other coset. The primitive Gauss sum over
+all units vanishes unless the lower unipotent character has
+conductor $3^{a+1}$, and there its normalized modulus is
+$3^{a/2}/\varphi(3^a)$ \cite[proof of Lemma~6.19]{LI}.
+Here averaging over both cosets works also at $a=1$.
+Thus this compression kills $E_a$ on both sides, whereas
+$[S]$ and $[R_2]$ are supported there by \eqref{eq:kernel}.
+The other primes
 give a factor at most $1/\sqrt{c/3^a}$, so the two orthogonal contributions give the
 second bound. The refinement at two uses the trivial local summand
 throughout.
@@ -1518,7 +1356,7 @@ a quadratic field. An irrational one $z$ requires
          M_z=\begin{pmatrix}a&b\\ b&c\end{pmatrix},\qquad
    a+c=\Tr(z),\qquad b^2=ac-N(z).
 \]
-In the rank-four list \cite{rankfour} this excludes the
+In the rank-four list \cite[Table~1]{rankfour} this excludes the
 Haagerup ring, where $z=(1+\sqrt{13})/2$ would give $b^2=3$.
 For $C_3+m$, $m=3,6$, the possibilities for $b^2$ are
 $3,5$ and $3,8,11,12$, respectively. The remaining rows are
@@ -1624,7 +1462,7 @@ In ranks two and three use \cite{ostrik2,RankThreeSeries}.
 For a neutral component with just one nonunit dimension up to
 repetition use Lemma~\ref{lem:twodim}. For the Fibonacci
 square take a spherical section of that subcategory
-\cite{rankfour}. In the signed module on the two outside simples
+\cite[Theorem~3.2]{rankfour}. In the signed module on the two outside simples
 the commuting matrices $P',Q'$ of the two Fibonacci generators
 satisfy $t^2=t+1$. The centralizer of $P'$ is $\Q(P')$, so
 $Q'=P'$ or $I-P'$. Only the former agrees modulo two with
@@ -1909,8 +1747,8 @@ also at small height.
 
 \subsection{The finite calculation}\label{sec:qcheck}
 Here and in subsequent finite arguments we specify the enumeration
-so that the accompanying code can be replaced independently.
-The check for this section is \code{checks/descent.py}.
+so that the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/Verification.md}{accompanying code} can be replaced independently.
+The check for this section is \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/descent.py}{\code{checks/descent.py}}.
 
 \begin{enumerate}
 \item For each positive fundamental discriminant $5\le c\le404$,
@@ -2105,7 +1943,7 @@ $\lambda i+\mu k<4d$ for $(\lambda,\mu)=(2,6),(7,4),(11,3),(14,2)$,
 respectively. Indeed $\pi_j\ge1$, $U^4>2^\lambda$ and
 $V^4>2^\mu$ in this embedding, locating $100r$ in the unit
 intervals starting at $124,187,265,350$. All finite checks for
-the cubic field use \code{checks/cubic.py}.
+the cubic field use \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{\code{checks/cubic.py}}.
 
 \subsection{The signed table}
 Take $E$ maximal and suppose $E<D$. Then
@@ -2284,9 +2122,9 @@ $\cP_5\boxtimes\Vec_{C_2}$, already treated by the grading.
 Let $f_1\le f_2\le f_3=F$ be those codegrees,
 $v=1-s=\sum 1/f_i$, $L_0=s^2+3\sum 1/f_i^2$,
 $\ell=\lcm(f_1,f_2,F)$ and $N=N_K(D)$. By
-Lemmas~\ref{lem:two} and~\ref{lem:constant},
+Lemmas~\ref{lem:ordinary} and~\ref{lem:constant},
 \[
- f_1\ge3,\qquad v\le2(1-L_0),\quad
+ f_1\ge4,\qquad v\le2(1-L_0),\quad
  s+Q\ge3L_0-1,\quad L_0\ge s^2+v^2 .
 \]
 Thus $s\ge1/4$ and $c\le64$. When two is inert, use
@@ -2303,13 +2141,9 @@ $\lcm(c^2,\ell^3)\mid N$ since $f_i\mid D$, and
 by the least conjugate being at most $3/s$ and
 $\Tr_K D=N(s^2-P(1/D))/3$.
 
-For $c\ge31$ we have $s<0.36$ and $F<31$. In fact
-\[
-     1+s\ge2L_0\ge2s^2+3(1-s-1/F)^2+6/F^2
-\]
-fails at $0.36,31$ and throughout $s\le0.36$, $F\ge31$ by
-monotonicity. Likewise at $c=63$, $s<0.253$ forces $F\le4$,
-hence three fours. If two splits, every prime dividing $N$
+Since $s\ge1/2-1/F$, at $c\ge31$ we have $s<0.36$ and $F\le7$.
+At $c=63$ we have $s<0.253$, forcing three fours.
+If two splits, every prime dividing $N$
 divides $\ell$. Otherwise by Lemma~\ref{lem:prime} a central
 label has twist order divisible by a missing prime. All three
 complementary induction columns vanish there by
@@ -2383,13 +2217,9 @@ $z_Y=S_{\one,Y}=d(FY)/D$. For every label $Y$ with nontrivial
 $l$-primary twist, $\Tr_K z_Y=0$ by Lemma~\ref{lem:blocks} on
 the Perron block.
 
-We can choose such a $Y$ in the vacuum residue block of the
-\emph{center}. Otherwise the local upper unipotents act trivially
-on this block. It is invariant by Corollary~\ref{lem:modblock},
-so the local group acts trivially as well, being generated by
-these unipotents and their conjugates. The other local groups
-commute with it, so $S\one$ would be fixed. This contradicts
-Lemma~\ref{lem:prime}, since every entry of $S\one$ is nonzero.
+Since $l$ divides the norm of $D$, Lemma~\ref{lem:prime}
+and Corollary~\ref{lem:modblock} give such a $Y$ in the vacuum
+block of the center, with twist of $l$-power order.
 
 Now $a=\sigma(z_Y)/z_Y$ is a unit by the modular $d$-number
 property. Evaluating the vacuum translate $P_\sigma$ at $Y$
@@ -2479,13 +2309,13 @@ For each divisor $L>A$ of $\gcd G(Z)$ require
                 4A\ge L,\quad cP(Z)\le L^2.
 \]
 Write $(L-A)/\delta$ as a sum of three positive divisors
-of $n=L/\delta$ in decreasing order with repeats, each at most
-$n/3$. These divisors are $n/f_i$. The successive counts in
-\code{checks/cubic.py} are
+$n/f_i$ of $n=L/\delta$ in decreasing order with repeats.
+Take $f_i\ge4$ by Lemma~\ref{lem:ordinary}. The successive counts in
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{\code{checks/cubic.py}} are
 \[
 \begin{array}{c|rrr}
 c& Z & (Z,L)&(Z,L,(f_i))\\\hline
-7&33&24&4\\9&20&10&6\\13&17&4&3\\19&14&3&0 .
+7&33&24&4\\9&20&10&3\\13&17&4&2\\19&14&3&0 .
 \end{array}
 \]
 For odd $L$, Lemma~\ref{lem:coprime} gives
@@ -2571,7 +2401,7 @@ The bound follows by taking all three dimension inequalities
 and multiplying them in pairs. The linear equations leave
 two free entries. Match slices on common triples, test
 associativity of $N_{ij}^k=T_{ij\,k^*}$ and identify by
-dimension-preserving permutations. To decide signs the script
+dimension-preserving permutations. To decide signs \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{the script}
 first tests equality in the integral basis, then uses a rational
 interval of width $10^{-12}$ for $r$.
 
@@ -2619,18 +2449,9 @@ Then $F+F'\in h\Z_{\ge2}$, $B\in\Z_{\ge3}$ and the pair
 contributes $2v^2$ to $P_R$ or $P_T$ at conductor $h$.
 \end{lemma}
 \begin{proof}
-Two is excluded by Lemma~\ref{lem:two}. With rational ordinary
-complement Lemma~\ref{lem:ordinary} gives $s\ge1/2$, excluding
-a repeated three. A single three would give an integer-valued
-row, say $A$. Use the ordinary compression $M$ in that lemma.
-Row $3M_{A,*}$ is integral with sum three, squared length at most
-nine and four equal positive entries by conjugation. The latter
-are thus one. The last two entries sum to $-1$. If their squared
-sum is $r$ and the diagonal entry is $z$, the same first-moment
-argument gives $9+3z\ge2(4+r)$. Thus $z\ge1$, then $r\ge5$
-and $z\ge3$, impossible. By Lemma~\ref{lem:blocks} a signed three
-would require an ordinary three, since any such signed
-codegree has odd norm. This treats rational pairs.
+For rational complementary codegrees Lemma~\ref{lem:ordinary}
+gives the lower bound four in both orders, so their reciprocal
+mass in either order is at most $1/2$.
 
 For a distinct quadratic pair the two rows are conjugate in
 $\Q(F)$ and differ in at least two positions by orthogonality
@@ -2803,7 +2624,7 @@ use $3/\sqrt{13}$) and the others are at most $3/\sqrt b$,
 giving a contradiction.
 \end{proof}
  \subsection{The finite calculation in degree four}
-The calculation in \code{quartic.py} uses only integers and rational
+The calculation in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py}{\code{quartic.py}} uses only integers and rational
 numbers. We describe it in detail to make the bounds reproducible.
 First we enumerate the fields, then the dimensions up to rational
 scaling. We use the induction units to determine the scale and
@@ -2830,7 +2651,10 @@ modulo eight. Extra odd factors are quadratic. The dyadic character
 has conductor sixteen if its square is nontrivial, and conductor
 one, four or eight otherwise. The product of the odd quartic factors is even exactly when
 their primes multiply to one modulo eight. Even parity of the full character
-gives the formula.
+gives the formula. For instance, at $(a,c)=(5,40)$ the quartic
+character at five is odd. The factor at two must be the odd
+primitive character of conductor eight, $\bigl(\frac{-8}{\cdot}\bigr)$.
+The product is even.
 
 Here are two quick tests on these fields. For a character of
 conductor $d_0$ put
@@ -2844,7 +2668,7 @@ on $q_i$ for $i\ne0$ given by
  \max\{1/600,\ (1/2-C_{d_0})/4,\
                 (1/2-C_{d_0})/2-(8/(3\Delta))^{1/3}\}.
 \]
-Any two of the three entries sum to at least
+Any two of the actual $q_i$ with $i\ne0$ sum to at least
 $2w_*=\max(2/600,\max_{d_0}(1/2-C_{d_0})/2)$.
 Indeed this bound holds on both complementary pairs for the
 strongest character, and $q_0$ is least. Thus the product of
@@ -2898,14 +2722,14 @@ This follows from the trace determinant, giving index $16r/c$
 for the span. When this is greater than sixteen, $Y/2,Z/2$
 are integral and the enlarged span has index eight. For
 biquadratic fields use $1,\sqrt a,\sqrt b,\sqrt c$ and take the
-three relative traces. In either basis the script tests integrality
+three relative traces. In either basis \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{the script} tests integrality
 by the characteristic polynomial. Signs are exact by comparing
 squares of the parts fixed and negated by an involution, after
 determining the sign of the latter by multiplying by a positive
 radical negated by that involution.
 
 \subsubsection*{Positive elements up to scale}
-In \code{quartic_fields.py} let $W$ now be a totally positive
+In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{\code{quartic_fields.py}} let $W$ now be a totally positive
 integral $d$-number, with
 \[
        1<W_i\le W_0\le P,\qquad W_i\le T\quad (i\ne0).
@@ -2930,7 +2754,7 @@ since the gcd divides two. Write
 \[
  u+2=m z^2,\qquad B=(mz+(v/z)\sqrt{d_0})/2,\qquad B^2=m\rho .
 \]
-The script checks $m$ squarefree dividing $d_0$ and $z\mid v$
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{The script} checks $m$ squarefree dividing $d_0$ and $z\mid v$
 in every use. Thus $B$ is integral of norm $m$. Every positive
 integral element with quotient $\rho$ by its conjugate is an
 integer multiple of $B$ by the squarefree norm.
@@ -2962,7 +2786,7 @@ so any nonzero vector has length above $\log(c/\sqrt a)/\sqrt2$.
 A shortest vector and its quarter turn generate, by nearest-integer
 rounding in those orthogonal coordinates.
 
-For each field the file supplies $4U$ for a proposed generator
+For each field \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_fields.py}{the file} supplies $4U$ for a proposed generator
 of this square lattice. It checks integrality, positivity,
 $U\sigma^2 U=1$, $U>1$ and
 \[
@@ -3011,7 +2835,7 @@ and the floors use integer bit lengths.
 
 \subsubsection*{The scale}
 For a primitive ray $W$ put $n=N_K(W)$, $s_0=\Tr_K(1/W)$.
-In \code{quartic_spectra.py} set $D=hW$, so
+In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_spectra.py}{\code{quartic_spectra.py}} set $D=hW$, so
 \[
  s_0<h\le 2s_0,\quad 3\Delta\le nh^4\le10^{41},\quad
  \Delta\mid nh^4 .
@@ -3064,32 +2888,21 @@ those with repeated conjugates, now $E=hW$, with
 \]
 Require $\alpha=E/D$ integral with strict minimum at zero.
 There are 470 pairs of proposed dimensions counted with spectra.
-Lemma~\ref{lem:projection} using just $|\wh q|^2$ in place of
-$P_T$ leaves eight. For each $i$ take
+The bounds $d_0|\wh q|^2\le\gcd(d_0,4)$ and
+$d_0(2P_R+|\wh q|^2)\le4$ from Lemma~\ref{lem:projection}
+at each conductor $d_0$ leave eight. Requiring also $i(E)<600$
+at each $i\ne0$, as proved above, leaves two, both at
+$(a,b,c)=(8,12,24)$ with ordinary pair $(4,4)$.
+In the basis $1,\sqrt8,\sqrt{12},\sqrt{24}$ the reciprocals are
 \[
-  G_i=\tau_R(U_i^2)-\Tr_K\big((E/i(E))^2/E\big)-(1-t).
+ 480x=(60,-15,2,-5),\qquad
+ 480q=(60,-12,-16,6)\quad\text{or}\quad (60,-21,-10,7).
 \]
-The full signed contribution to $\tau_T(U_i^2)$ off the dimension
-orbit is at least $1-t$, with equality if $i$ fixes both signed
-codegrees by the preceding calculation. The two squared lengths
-differ by a nonnegative multiple of four by \eqref{eq:norm4},
-since the units have real evaluations. Require all $G_i\ge0$,
-leaving five. For an involution fixing the signed codegrees
-also require $G_i\in4\Z$ and
-$\delta_i=\Tr_K(q\,i(\alpha))-s\in\Z$ by Lemma~\ref{lem:mixed}.
-
-Only one involution remains, at $(a,b,c)=(8,12,24)$ with
-ordinary pair $(4,4)$. In the radical basis the calculation gives
-\[
- \begin{aligned}
- 16D&=(278400,98400,80320,56800),&16E&=(9600,3360,1600,1120),\\
- t&=1/2,&(\delta_i)_i&=(0,3/5,14,17/5).
- \end{aligned}
-\]
-Hence the signed pair must be irrational with field of
-discriminant twelve. Yet $u=1/2$ and $F+F'\ge24$ give
-$v^2\ge1/6$, while $|\wh q_{12}|^2=1/12$. Thus
-$12P_T\ge12(1/12+2/6)>4$, impossible.
+At conductor $24$ the transform retains four times the last
+term, so $\sqrt{24}\,\wh x=-1$ and $\sqrt{24}\,\wh q$ is
+$6/5$ or $7/5$. Since the rational pair contributes zero,
+$24P_R=1$, contradicting the joint bound
+$\sqrt{24}\,|\wh q|+24P_R\le2$ in the same lemma.
 \end{proof}
  \section{Recovery of the quartic rings}\label{four:products}
 \begin{theorem}\label{four:list}
@@ -3123,7 +2936,7 @@ there is just one dual pair of simples by the trace of duality.
 Only those two entries differ, so $f/|h|$ is an integer square.
 
 \paragraph{An integral lattice.}
-The file \code{quartic_lattice.py} uses the maximal order $\cO$
+The file \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_lattice.py}{\code{quartic_lattice.py}} uses the maximal order $\cO$
 of $K\times B$ and the positive form
 $(u,v)=\tau(uv^*)$ of \eqref{eq:tau}. For $K$ take all integral
 residue classes modulo the radical span on the denominator-sixteen
@@ -3192,7 +3005,7 @@ Cyclic&20&20&16&4\\
 \bottomrule
 \end{tabular}
 \end{center}
-Only at this point compare tensors with \code{rings.json},
+Only at this point compare tensors with \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank6.json}{\code{rings.json}},
 taking the lexicographic minimum over the $5!$ permutations
 fixing the unit. In the radical coordinates of the preceding
 section the results are as follows.
@@ -3290,7 +3103,7 @@ impossible.
 
 \paragraph{The short finite comparison.}
 Here and in the last two estimates the arithmetic is in
-\code{quartic.py}, function \code{large}. Round upper square
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py}{\code{quartic.py}}, function \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py\#L159}{\code{large}}. Round upper square
 roots upwards to the next multiple of $10^{-9}$. In the range
 just proved require $1/2\le s\le0.751$,
 Lemma~\ref{lem:constant} and \eqref{four:sum} at
@@ -3405,7 +3218,7 @@ If $\cA$ is nonintegral, its Perron entries generate a
 nontrivial subfield of $K$ of degree at most its rank and
 corank by Lemma~\ref{lem:fields}. Thus the degree is two
 and the rank at most four. In the weakly integral case the
-lower-rank lists leave only Ising and Tambara--Yamagami on $C_3$,
+lists \cite{RankThreeSeries,rankfour} leave only Ising and Tambara--Yamagami on $C_3$,
 both with a nonunit line. In the irrational case
 Lemma~\ref{lem:module} and the rank-two classification force a
 nonunit line or a Fibonacci simple. Thus each nonunit dimension
@@ -3460,6 +3273,7 @@ contradicts $28/5$. This proves Theorem~\ref{four:list}.
 A fusion category of rank six cannot have $[\Q(D):\Q]=5$.
 \end{theorem}
 \begin{proof}
+Both dimension characters generate $K$ by the rank bound.
 The ordinary rational algebra must be $K\times\Q$. Write $f$
 for the rational codegree, $h$ for the index of the projection
 to $K$ and $c$ for the conductor of $K$. Each nontrivial
@@ -3612,67 +3426,18 @@ $\sqrt d\,|AX+BQ'+CY|\le J_\eta(A,B,C)$, where
 \]
 \end{lemma}
 \begin{proof}
-Use $v$ from Lemma~\ref{lem:projection} and
-$z_\pm=(v\pm Jv)/\sqrt2$, with $J$ here meaning tensoring by
-the negative line. Then $\Theta z_-=z_+$ and
+Apply \cite[Corollary~6.21]{LI} with $P_R=|X|^2$, since
+the Perron orbit exhausts the ordinary rows. For odd $d$ let
+$t^2$ be the parameter $h$ there. Thus $t$ is the norm of the
+projection of $(v-Jv)/\sqrt2$ onto the $+1$ eigenspace of the
+local $S$ on $E_1$ at two. Then $\sqrt d\,|X|\le t$ and
 \[
- z_-^{\mathsf t}S z_-=Q',\qquad z_-^{\mathsf t}R_2 z_-=Y .
+ \sqrt d\,|BQ'+CY|\le t^2|B+\eta(2)C|
+             +(1-t^2)\max\{|B-\eta(2)C|,|C|\}.
 \]
-The squared projection of $Sz_+$ onto the differences
-$(O_g-JO_g)/\sqrt2$ is $|X|^2$ by \eqref{eq:up}.
-We keep track of the local projections at two from
-Lemma~\ref{lem:rotation}. They commute with complex conjugation
-of vectors since this sends the generators to their inverses
-and hence preserves the congruence kernels.
-
-For odd $d$ decompose $z_-$ first by $E_1$ at two, then
-on $E_1$ by the two eigenspaces of the local $S$. On these
-two pieces the local $R_2$ is the identity. On $1-E_1$ the
-compression of $S$ vanishes by the even unipotent average
-in \eqref{eq:kernel}, while $R_2$ is a contraction.
-At odd primes $R_2$ and $S$ have proportional compressions
-with ratio $\eta(2)$, the latter of norm at most $1/\sqrt d$.
-If $t^2$ is the mass of the $+1$ piece, the triangle inequality
-bounds $\sqrt d\,|BQ'+CY|$ by
-\[
-      t^2 |B+\eta(2)C|
-       +(1-t^2)\max\{|B-\eta(2)C|,|C|\}.
-\]
-Only this $+1$ piece can contribute to the twist-fixed projection
-of $S\Theta z_-$. Indeed a vector on $1-E_1$ remains there and
-is still fixed by even upper unipotents after the local twist,
-so its compression vanishes. On $E_1$ the identity
-$\Theta S\Theta=S\Theta S$ modulo two sends the $-1$ piece
-under $S\Theta$ into the twist $-1$ space. Thus
-$\sqrt d\,|X|\le t$, as required.
-
-Now suppose $2^e\Vert d$ with $e\ge2$ and let $P=E_e$ locally,
-$u=\|Pv\|^2$. The compression of $S$ between twist-fixed
-types is supported on $P$, and that of $R_2$ on $1-P$.
-Thus $\sqrt d\,|Y|\le2(1-u)$.
-The dyadic kernel defining $P$ is generated inside the group
-of even upper and lower unipotents. In the triangular
-factorization the diagonal entries are one modulo four, so
-one uses the identity in \eqref{eq:unipotent} with $t=2$.
-These unipotents commute with both $J$ and its conjugate by $S$,
-by \eqref{eq:kappa}. Thus $Pv$ is orthogonal to the ordinary
-induction differences.
-
-For $u>0$ compress $\sqrt d\,S$ from $Pv/\sqrt u$ and the
-ordinary induction differences of type $\eta$ to their complex
-conjugates. This gives a symmetric contraction with zero block
-on the differences. Its first entry has modulus
-$\sqrt d\,|Q'|/(2u)$ and the remaining part of the first
-column has squared norm $d|X|^2/(2u)$. This follows by
-\eqref{eq:up}, using that the ordinary differences are
-twist-fixed and only the inverse type contributes. For
-$\left(\begin{smallmatrix}r&w^{\mathsf t}\\w&0\end{smallmatrix}\right)$
-a contraction, $|r|+\|w\|^2\le1$ by unitary congruence
-reducing to size two. Hence
-$\sqrt d\,|Q'|+d|X|^2\le2u$, also true for $u=0$.
-Adding gives
-$\sqrt d(|Q'|+|Y|)\le2-d|X|^2$. Set
-$t=\sqrt{d/2}\,|X|$ to conclude.
+At even $d$ put $t=\sqrt{d/2}\,|X|$. Then $0\le t\le1$ and
+$\sqrt d\,(|Q'|+|Y|)\le 2-d|X|^2=2(1-t^2)$.
+The triangle inequality gives both maxima.
 \end{proof}
 
 
@@ -3691,7 +3456,7 @@ and $\Delta\ge5\cdot121^4$, again impossible. Within this
 rectangle the same test leaves 41 pairs.
 
 Here are the details of the remaining small calculation,
-implemented in \code{checks/sextic_bounds.py}. For any lower
+implemented in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py}{\code{checks/sextic_bounds.py}}. For any lower
 bound $q\ge w$ estimate the product of the conjugates by their
 partial sums. Put
 \[
@@ -3865,8 +3630,8 @@ lower bound exceeds
 \]
 for $B,C\ge0$, then $\alpha_i<R$. A dash in the next table
 means a contradiction without the $i$-terms. All the tests
-are recorded as rational triples in \code{high()} of
-\code{checks/sextic_bounds.py}.
+are recorded as rational triples in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py\#L223}{\code{high()}} of
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic_bounds.py}{\code{checks/sextic_bounds.py}}.
 \[
 \begin{array}{cc|ccc}
  a&b&r=0&r=1&r=2\\\hline
@@ -3966,7 +3731,7 @@ $b=9$) every ramification index is one or two. The valuations
 of $h$ there are multiples of three by invariance. Use
 $h\mid H$, the bounds after \eqref{eq:sixpartial} and
 \eqref{eq:sixcubic}, and Lemma~\ref{lem:sixlocal}. The full
-calculation in \code{checks/sextic.py} is as follows.
+calculation in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic.py}{\code{checks/sextic.py}} is as follows.
 \[
 \begin{array}{cc|l|r|r}
 a&b&h&\text{vectors}&\text{correct norm}\\\hline
@@ -4011,7 +3776,7 @@ clearing denominators. On this affine lattice enumerate
 \[
         6\Tr_K(x^2)\le1+\gcd(a,2)/a+2/b+2\gcd(a,2)/c
 \]
-by Parseval. The script reduces the basis by integral exchanges
+by Parseval. \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/sextic.py}{The script} reduces the basis by integral exchanges
 and transvections, then completes squares successively in five
 variables. Finally test $N_K(x)=1/(\Delta h^2)$.
 Each nonempty answer is a single orbit with $h=1$.
@@ -4144,7 +3909,8 @@ In particular the squared total mass of any moving pairs
 is at most the sum of their $1/\rho_j$ divided by $c$.
 Each codegree divides $E$ by induction.
 
-If $E$ is irrational all three pairs move. Thus $c=5$, since
+If $E$ is irrational, our assumption on $H,H'$ makes all three
+pairs moving. Thus $c=5$, since
 $c\rho_1>3$ for other fundamental discriminants. Suppose
 $i\ge2$. If $h\ge2$ then $n\ge3$, impossible since
 $2/\rho_2+1/\rho_3=18/5+5/4<5$. Hence $h=1$, $E=kP_1$,
@@ -4219,7 +3985,9 @@ must be $u^b>1$, so the remaining rows are a moving pair
 of index one. Write $H=k_H(2+\phi)>H'$. The value $\beta$
 on $X$ at $H$ satisfies $\Tr_K(\beta/(2+\phi))=1$ by equality
 in the cost. Thus $\beta=1+B\phi$ for an integer $B$, and
-total positivity gives $\beta=1,u$. Hence $\beta=u$, $b=1$.
+total positivity gives $\beta=1,u$. Since $\beta'\le1$, the
+row extending the Perron character must have codegree $H$.
+Thus $\beta=u$ and $b=1$.
 
 We claim $z=1/k_H=1/2$. Otherwise $z\le1/3$. If $n\ge5$,
 $h=n-2$ and \eqref{eq:npenergy} give
@@ -4561,29 +4329,31 @@ If the full line group has order $p=2$ or $3$ and fixes every
 noninvertible, all simple dimensions are integral.
 \end{lemma}
 \begin{proof}
-By the preceding results take a positive conjugate. Let $g$
-generate the group. In any commutative ring
-$FI(U)=U\sum_X XX^*$. Hence
-$\|I(g^i)\|^2=6$, and the mutual inner products of distinct
-$I(g^i)$ are $6-p$. Each nontrivial character $\psi$ of the
-group extends by zero and has codegree $p$. For any nonidentity
-line $u$ the twist-one part of $I(u)$ has dimension $D/p$.
-Indeed the fixed action trivializes the pointed associator,
-so $\nu_p(u)=1$. The twist trace then forces $p$th roots on
-$I(u)$ and all intervening moments vanish. Thus $A_\psi$ cannot
-occur in $I(u)$ as it would exhaust that dimension, contrary
-to $[I(u):I(\one)]=6-p$.
+Each of the $p-1$ nontrivial characters of the group extends
+by zero and has codegree $p$, since the lines in any product
+of two noninvertibles occur with equal multiplicities. Suppose
+some simple dimension is irrational. There is a positive
+conjugate by Theorem~\ref{thm:exceptions}. Indeed $(2,124)$
+has no nonidentity line and in $(2,40)$ and $(2,97)$ the
+involution exchanges $P,Q$. The two orders now coincide and
+$\Q(d)$ has degree at least two. Lemma~\ref{lem:two} excludes
+$p=2$. For $p=3$, Lemma~\ref{lem:ordinary} forces $D$ rational.
 
-The Perron orbit in $I(\one)$ also avoids $I(u)$. Indeed
-$\psi(FA_{d^\sigma})=1$ by \eqref{eq:induct} and symmetry,
-so no nonidentity line occurs in $FA_{d^\sigma}$.
-If a dimension is irrational then at most $6-(p-1)-2$
-positions of $I(\one)$ remain. For $p=2$ the required sum
-four on three positions forces multiplicities $2,1,1$,
-exhausting the squared norm and contradicting the presence
-of other twists. For $p=3$ the multiplicities for both
-$I(g),I(g^2)$ must be $1,2$ up to order. Their inner product
-is then at least four, a contradiction.
+Write $g$ for a generator. Commutativity gives $FI(U)=U\sum_X XX^*$,
+so $I(\one),I(g),I(g^2)$ have squared norms six and mutual
+inner products three. The fixed action trivializes the pointed
+associator, so $\nu_3(g)=1$. The twist moments on $I(g)$
+give each cube root weight $D/3$. Neither label of codegree
+three can occur there. It would exhaust the twist-one weight
+with a single label, contradicting the overlap three with
+the multiplicity-free $I(\one)$. The Perron orbit also avoids $I(g)$, since the vacuum
+is absent and \eqref{eq:induct} and symmetry give
+$\psi(FA_{d^\sigma})=1$ for each nontrivial group character
+$\psi$, excluding nonidentity lines from $FA_{d^\sigma}$.
+The same holds for $I(g^2)$. At most two positions in $I(\one)$
+remain. With sum three and squared norm at most six, both
+multiplicity lists there must be $1,2$ up to order.
+Their inner product is at least four, a contradiction.
 \end{proof}
 
 \subsection{A free involution}\label{sec:freeinvolution}
@@ -4607,8 +4377,9 @@ Lemma~\ref{lem:index} gives
  N_K(F)=cfh^2,\qquad \Tr_K(1/F)=1-1/f,
  \qquad c=\disc K .
 \]
-In the positive conjugate available by Theorem~\ref{thm:exceptions},
-the projection on the Perron pair gives
+The involution fixes $x,R$ in both quadratic exceptions of
+Theorem~\ref{thm:exceptions}, so a positive conjugate exists here.
+Projection on the Perron pair gives
 $c(1/D-1/D')^2\le1$. Thus
 \[
        c(f-1)^2-4f^2\le4f/h^2,\qquad
@@ -4737,7 +4508,7 @@ dimension. In \eqref{eq:oneoutside} every line fixes $X$.
 
 \subsection{Reconstruction from the rows}
 Here is the full enumeration for $a=1$, implemented in
-\code{checks/integral.py}. The bounds involve only ranks and
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}. The bounds involve only ranks and
 codegrees.
 
 \begin{enumerate}
@@ -4857,14 +4628,20 @@ D&d&\text{non-self-dual}&a&\text{proper nontrivial subring dimensions}\\ \hline
 In each case all simples smaller than the largest span a proper
 fusion subcategory $\mathcal B$. The character of the displayed
 label $A$ agrees with FP dimension there. These checks are reproduced
-in \code{checks/integral.py}, along with comparison of the twelve
+in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}, along with comparison of the twelve
 full tensors under unit-preserving permutations.
 
-Since $FA$ contains the unit, its dimension allows no exterior
-constituent. Hence $A$ centralizes every label lying over $\mathcal B$,
-by the character formula for $S$ and the positive-dimension
-centralization criterion. In particular $A$ generates a symmetric
-subcategory of trivial twist, thus a Tannakian $\Rep(G)$.
+The smallest exterior dimension is at least $a=\FPdim(A)$ in
+each row. Since $FA$ contains the unit, $FA$ belongs to $\mathcal B$.
+Write $\chi$ for the character of $A$. For any central simple $Y$
+with $FY$ in $\mathcal B$, equation~\eqref{eq:induct} gives
+\[
+ S_{Y,A}=\chi(FY)/f_\chi=\FPdim(Y)\FPdim(A)/D .
+\]
+Thus $A$ centralizes $Y$ by the positive-dimension criterion.
+Taking $Y=A$ shows that $A$ generates a symmetric subcategory.
+Since $\theta_A=1$, its twist is trivial, so it is Tannakian,
+say $\Rep(G)$.
 Its dimension $|G|$ divides $D$ by the local-module dimension
 formula \cite[Corollary~3.32]{DMNOnear}. On forgetting, its
 image is $\Rep(K)$ for a subgroup $K\le G$ and the functor is
@@ -4954,9 +4731,18 @@ identity has a monomial basis indexed by the five right
 $H$-orbits of elements $u$ of the double coset, from the
 tensors of fibers at $(u,u^{-1})$. The middle action on
 these pairs is free and the relations use odd-order scalars.
-On this fiber conjugation by $H$ is an ordinary representation
-(the left and right multipliers cancel), with invariant space
-$\Hom_{B\text{-}B}(B,Y)$. Its matrices permute these lines
+Write $l_h,r_h$ for left and right multiplication on $Y$ by
+the basis vector of $B$ in degree $h$. On the identity fiber $Y_1$
+put $T_h=r_h^{-1}l_h$. This gives an ordinary representation.
+Indeed, on $Y_1$,
+\[
+ r_k r_h T_h T_k=r_k l_h T_k=l_h r_k T_k=l_h l_k .
+\]
+By normalization of $\omega$, the two products $r_k r_h$
+and $l_h l_k$ on $Y_1$ have the same multiplier $\psi(h,k)$.
+Thus $T_h T_k=T_{hk}$. Evaluation at the unit identifies
+$\Hom_{B\text{-}B}(B,Y)$ with the invariant space.
+The maps $T_h$ permute the five lines
 transitively with odd-order scalars. The order-two stabilizer
 therefore acts trivially on its line, providing an invariant.
 Thus $X=X^*$, a contradiction.
@@ -5064,18 +4850,14 @@ by simplicity and nonpointedness.
 
 Use positive dimensions in $\cM=Z(\cB)$. These are integers
 by restriction and $d_Y\mid D$ for each simple $Y$, since its
-modular codegree $D^2/d_Y^2$ is an algebraic integer. Apply
-Lemma~\ref{lem:prime} to the vacuum of the commutative ring
-of $\cM$. Since $Z(\cM)\simeq\cM\boxtimes\cM^{\rm rev}$,
-some $X$ in $\cM$ has twist order divisible by $p$.
-
-If $p\mid d_Y$, the codegree of $Y$ is a $p$-unit, so its
-residue block is a singleton. By Corollary~\ref{lem:modblock}
-the operator $S\Theta_p S^{-1}$ preserves the line of $Y$,
-where $\Theta_p$ is the $p$-primary part of the twist.
-Thus $S^{-1}Y$ is a $\Theta_p$-eigenvector with eigenvalue one
-by its nonzero vacuum coordinate. Hence $S_{X,Y}=0$.
-Orthogonality gives
+modular codegree $D^2/d_Y^2$ is an algebraic integer.
+By Lemma~\ref{lem:prime} some $X$ in $\cM$ has twist order
+divisible by $p$. If $p\mid d_Y$, the modular codegree is a $p$-unit.
+Thus $Y$ is alone in its geometric block and its twist order is
+prime to $p$ by \cite[Corollaries~2.4, 3.3 and 3.11]{LI}.
+The local factor therefore fixes $Y$, since the upper unipotents
+act trivially on its invariant line. Thus $SY=S_{p'}Y$ is fixed
+by $\Theta_p$, giving $S_{X,Y}=0$. Orthogonality gives
 \[
   0=1+\sum_{\substack{Y\ne\one\\ p\nmid d_Y}}
                  d_Y\,\frac{S_{X,Y}}{S_{X,\one}} .
@@ -5137,13 +4919,14 @@ is either pointed or Tambara--Yamagami on $C_2^2$.
 \end{proposition}
 \begin{proof}
 We may work in a positive conjugate. Indeed $d_X$ is quadratic,
-$D=2M+h d_X$ and, if $h>0$, $\Tr_{\Q(D)}(1/D)=1/M$. The only
-quadratic exception in Theorem~\ref{thm:exceptions} has trace
-$1/3$, too large. Commutativity follows from
-Theorem~\ref{thm:noncomm} or the rank-five list.
-On the nine tables of rank five apply \eqref{eq:orbitZ} and
+$D=2M+h d_X$ and, if $h>0$, $\Tr_{\Q(D)}(1/D)=1/M$. Both
+quadratic exceptions in Theorem~\ref{thm:exceptions} have trace
+$1/3$, whereas $M\ge5$. Commutativity follows from
+Theorem~\ref{thm:noncomm}, or from \cite[Lemma~2.1]{Class6Rank5}
+and \eqref{eq:oneoutside}. On the nine integral tables in
+\cite[Table~1]{Class6Rank5} apply \eqref{eq:orbitZ} and
 \eqref{eq:orbitmass} with $a=2$. Here are the numbers of
-simultaneous choices, again from \code{checks/integral.py}.
+simultaneous choices, again from \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}.
 \[
  \begin{array}{c|rrrrrrrrr}
  M&5&8&8&14&20&21&24&24&60\\
@@ -5508,8 +5291,8 @@ Here $v$ always denotes the normalized difference of the dimension
 labels. For instance at $M=2$ one has
 $|\widehat x|=1/\sqrt{24}$. At two write $2^a\Vert c$.
 Since $a\ge2$ the indicated
-operators compress to zero off $E_a$ at two, by the proofs of
-Lemmas~\ref{lem:rotation} and~\ref{lem:third}. Equality puts
+operators compress to zero off $E_a$ at two by \eqref{eq:kernel}
+and the local formula at odd exponents. Equality puts
 $v_*$ in $E_a$, where the compression of $R_2$ vanishes. In
 particular $\langle v_*,R_2v\rangle=0$ since the local
 projection commutes with the representation, even when only
@@ -5574,8 +5357,9 @@ The three realizations are the Tambara--Yamagami model
 \cite{nearTY}, the cyclic near-group model \cite[Example~13.8]{modelsIzumi},
 and the construction below. We build on the
 stretched near-group analysis of \cite{nearSWY}, deriving the
-decompositions and moments here. The key is to force lifting by
-comparing the prime divisors of two elements of $\Z[(1+\sqrt5)/2]$.
+decompositions and moments here. For positive multiplicity and
+irrational dimension we prove the lifting statement at every
+odd prime order in Proposition~\ref{near:primelift}.
 
 \subsection{The unitary model for \texorpdfstring{$m=5$}{m = 5}}\label{near:unit-five}
 For clarity we correct the value of $d$ printed in
@@ -5608,22 +5392,28 @@ conjugates it. Inversion of $G$ preserves the parameters and acts
 by an actual involution on Izumi's generators, sending
 $S_g,T_g$ to $S_{-g},T_{-g}$ by \cite[Lemma~13.1]{modelsIzumi}.
 
-\subsection{The six constituents over a line}
-Work in a positive conjugate by Lemma~\ref{lem:twodim}.
-Half-braidings transport under Galois conjugation, and twist
-orders are unchanged. For $m>0$ the adjoint subcategory is the
-whole category, so the pivotal structure is unique.
+\subsection{The constituents over a line}\label{near:over-line}
+Write $C_p+m$ for the same rule with $G=C_p$ at any odd prime
+$p$. Then $d^2=p+md$, $d'=m-d$ and $D=p+d^2$. Work in a positive conjugate
+by Lemma~\ref{lem:twodim}. Half-braidings transport under Galois
+conjugation, and twist orders are unchanged. For $m>0$ the adjoint
+subcategory is the whole category, so the pivotal structure is unique.
 
-The pointed associator is trivializable since $G$ fixes $X$,
-so the indicators of a generator $g$ are $[5\mid n]$.
-Thus each fifth root occurs with weight $D/5$ on $I(g)$,
-by the twist moments and positivity. Also
-$\langle I(g),I(h)\rangle=5[g=h]+1$ by adjunction.
-Consequently $I(g)$ is a sum of six distinct simples, since
-six is a sum of at least five positive squares here. The same
-holds for $I(0)$ by commutativity, all twists there being one.
+The rank-one module on $X$ trivializes the pointed associator,
+so for $g\ne0$ the $j$th indicator of $L_g$ is $[p\mid j]$.
+Fourier inversion of the twist moments on $I(g)$ gives each
+$p$th root weight $D/p$ and no other twists. Also
+$\langle I(g),I(h)\rangle=p[g=h]+1$ by adjunction.
+Consequently $I(g)$ is a sum of $p+1$ distinct simples, since
+at least $p$ squares of positive multiplicities sum to $p+1$.
+The same count holds for $I(0)$ by commutativity, all twists
+there being one.
 
-If $d$ is integral then $(d-m)d=5$ forces $d=5,m=4$.
+Each nontrivial group character $\chi$ extends by zero on $X$
+with codegree $p$. If $d$ is irrational, then
+$\dim A_\chi=D/p\in\Z+\Z d$ forces $m=pn$ with $n\in\Z$.
+
+Return to $p=5$. If $d$ is integral, $(d-m)d=5$ forces $d=5,m=4$.
 The character with $X\mapsto-1$ gives a central label
 of dimension five in $I(0)$. Its restriction contains the unit
 once, so consists of all five lines. This accounts for every
@@ -5646,10 +5436,8 @@ with a common sign. This contradicts
 Lemma~\ref{lem:prime} at three since $D=30$.
 
 \subsection{A quadratic unit}
-Suppose $d$ irrational and $m>0$. Every nontrivial group
-character extends by zero on $X$, with codegree five.
-Its induction label has dimension $D/5\in\Z+\Z d$, so
-$m=5n$. Assume $n\ge2$. For the field discriminant $c$,
+Suppose $d$ irrational and $m>0$, so $m=5n$. Assume $n\ge2$.
+For the field discriminant $c$,
 Lemma~\ref{lem:projection} gives
 \[
     c\le (1/D'-1/D)^{-2}=25+20/n^2\le30 .
@@ -5673,94 +5461,80 @@ $6\mid h$. Conversely the coefficients of
 $\phi^{6j}=(9+4\sqrt5)^j$ show that either $(n,s)=(8,18)$
 or $n\ge144$.
 
-\subsection{Lifting by prime support}
-In $I(g)$ each twist weight for $g\ne0$ has constant term
-two in the basis $1,d$. Any shared label therefore lies over
-just two lines $g,h$ and restricts to $L_g+L_h+nX$. Call it an edge.
-Thus over each line we have four edges and a pair restricting to
+\subsection{Lifting from the principal block}
+\begin{proposition}[Central lifts at odd prime order]\label{near:primelift}
+Let $p$ be an odd prime. In any complex fusion category with
+near-group rule $C_p+m$, $m>0$, and irrational Frobenius--Perron
+dimension $d$ of the noninvertible simple, every invertible has
+a unique lift to an invertible object of the center.
+\end{proposition}
+\begin{proof}
+Use Section~\ref{near:over-line} for this $p$, with $m=pn$ and
+$n>0$. Every two distinct lines $g,h$ share one label, called an
+edge. Its restriction is $L_g+L_h+nX$, since at a nonzero
+endpoint these two lines exhaust the constant term of the
+twist weight $D/p=2+nd$ in the basis $1,d$. Thus the $p-1$
+edges over each $g$ are distinct. The remaining pair restricts to
 \[
-               L_g+bX,\qquad L_g+(n-b)X\qquad(0\le b\le n/2).
+ L_g+b_g X,\quad L_g+(n-b_g)X,\qquad 0\le b_g\le n/2.
 \]
-For $g\ne0$ this follows from the remaining twist weight.
-At zero the pair consists of the unit and its Galois translate
-$B$, with dimensions $1,1+nd$.
+For $g\ne0$ this follows from the one unused twist weight.
+At zero the pair consists of the vacuum and its Galois translate
+$B$, of dimensions $1,D/D'=1+nd$, since the $p-1$ other labels
+in $I(0)$ have dimension $D/p$ and hence are the edges. Thus $b_0=0$.
 
-The unordered coefficients of the pair are independent of
-$g\ne0$. Indeed at the induction row $A_\chi$ of a nontrivial
-group character the pair has entries $\chi(g)/5$.
-Only paired labels have modulus $1/5$ there, since the sum of
-two distinct fifth roots never has modulus one. Galois action
-on the columns by $\sigma_a$ thus sends the pair to that over
-$ag$, with positive sign since $-1$ is not a fifth root.
-On the vacuum entries, conjugation in the quadratic field
-takes $(1+bd)/D$ to $(1+(n-b)d)/D$. This proves the assertion.
+The principal geometric block $\cB$ of the center at $p$ has
+defect one, since $D=p(2+nd)$ and $d$ reduces to zero. For any
+nontrivial group character $\chi$, its codegree $p$ therefore
+gives $SA_\chi=S_pA_\chi$ with support exactly $\cB$ by
+Corollary~\ref{lem:modblock}. The entries $\chi(FY)/p$ are
+nonzero precisely on edges and pairs, as two $p$th roots cannot
+sum to zero. All twists in $\cB$ are $p$th roots. The twist-one
+positions are exactly those of $I(0)$, since the edge over $0,g$
+exhausts that weight for $g\ne0$.
 
-At the nonneutral pairs the eigenvalues of fusion by $B$ are
-$r,r^{-1}$, where
+Let $E_{\cB}$ be the coordinate projection. Both $E_{\cB}$ and
+$S_{p'}$ commute with the local action at $p$, so the compression
+$E_{\cB}S_{p'}|_{\cB}$ also commutes with that action. It preserves
+the twist-one space there, since $\Theta_p=\Theta$ on $\cB$.
+The plane of $\one,B$ is preserved as well, since $S_{p'}$ is
+unitary and fixes the $p-1$ other induction labels by
+\cite[Corollary~5.12]{LI}. On this plane the local diagonal
+$H_p(a)$ interchanges the two labels at nonsquares and fixes
+both at squares modulo $p$ by \eqref{eq:galois}.
+Indeed $p$ ramifies in $\Q(d)=\Q(\sqrt{p(pn^2+4)})$, so inertia
+acts through the unique quadratic character modulo the $p$-part
+of $N$, namely the Legendre symbol. Hence $z=\one-B$ spans the
+nontrivial eigenspace there and the compression takes it to
+$\lambda z$. Since $z$ is supported on $\cB$ and $E_{\cB}$
+commutes with $S_p$, so is $S_pz$, and
 \[
- r=\frac{1+(n-b)d}{1+bd},\qquad
- 1+r=\frac{\alpha}{1+bd}.
+      E_{\cB}Sz=\lambda S_pz.
 \]
-This follows from $S_{B,Z}/S_{\one,Z}$, also giving
-$u^2,u^{-2}$ at the neutral pair, $1$ at the edges and
-$-1$ at every remaining label $W$, called pure since
-$FW=vX$. Thus $r=\phi^{2t}$ for $0\le t\le h$ by
-integrality and total positivity, since $r'=1/r$. Write $\beta=1+r$,
-so $\beta\mid\alpha$. The elementary restrictions before
-any local test are worth recording. With $L=\phi^t+\phi^{-t}$,
-\[
-  1+bd=\alpha/\beta=\phi^{h-t}s/L .
-\]
-Thus $H=s/L$ is integral. Odd $t$ would give a multiple
-of $\sqrt5$ in $L$ and force $5\mid s$, impossible. Hence
-$t$ is even, $H,L$ are rational integers and
-\[
-  H^2=1+5b(n-b),\qquad
-  (n-2b)/H=(\phi^t-\phi^{-t})/\sqrt5\in\Z .
-\]
-These follow by taking norms and subtracting the two split
-dimensions. Thus $L^2-5((n-2b)/H)^2=4$. At $n=8$ this
-still allows $b=0,1,4$.
+The vacuum column and its conjugate agree at the edges. Use
+$(1+b_g d')/D'=(1+(n-b_g)d)/D$. Thus the displayed vector
+vanishes at the edges and has entries $\pm(n-2b_g)d/D$
+on the pair over $g$. In particular $\lambda\ne0$.
 
-We claim that every prime of $\alpha$ divides $\beta$.
-Both ideals are stable under conjugation, so it suffices to
-test rational primes. Suppose $p\mid N_{K/\Q}(\alpha)=s^2$
-and $p\nmid N_{K/\Q}(\beta)$. Since $5\nmid s$, some pure label $W$ has twist order
-divisible by $p$ by Lemma~\ref{lem:prime} applied to $D$. The edges and all four nonneutral pairs
-have twists of order dividing five and $p$-unit codegrees
-in the center, namely $25$ and $25\beta^2,25(\beta')^2$. Each is alone in
-its residue block. By Corollary~\ref{lem:modblock} their $S$-rows
-vanish at $W$, since the local upper unipotents act trivially
-on such a block, hence so do their conjugates.
-In the spectral decomposition of $1+N_B$ at $(W,W)$ only the
-neutral pair can now contribute. Since
-$S_{\one,W}=-S_{B,W}=v/(\sqrt5s)$ this gives
+Write $M=nd/(D|\lambda|)$. The largest modulus of a
+coordinate of $S_p z$ is $M$, attained on both members of the
+pair at zero. These have twist one. In the local representation
+$z$ is fixed by $\Theta_p$ and has diagonal character of conductor
+$p$. Projecting onto the $\Theta_p$-fixed space by $\Pi$,
+\eqref{eq:unipotent} at $l=1$ gives
 \[
-        (1+N_B)_{W,W}=(2+u^2+u^{-2})\frac{v^2}{5s^2}
-                        =\frac{v^2}5 .
+       2M^2\le\|\Pi S_p z\|^2\le 2/p.
 \]
-Yet $5s^2/v^2$ is the integral formal codegree of $W$, so
-$5\nmid v$. This proves the claim.
+But $S_p z$ has squared norm two and is supported on at most
+$2p$ paired positions. Thus all $2p$ entries have modulus
+$1/\sqrt p$, forcing every $b_g=0$. The simple restricting
+to $L_g$ is therefore the unique invertible lift of $g$.
+\end{proof}
 
-It follows that $t=h$. In detail, $s/2>1$ is odd by
-$(s/2)^2-5(n/2)^2=1$ modulo four, excluding $t=0$.
-Write $h=at+j$ with $0\le j<t$. Modulo $\beta$ we have
-$1+(-1)^a\phi^{2j}\equiv0$. Its absolute norm is smaller
-than that of $\beta$, so $j=0$ and $a$ is odd.
-Now $\alpha/\beta=(1+r^a)/(1+r)$ divides $a$.
-It has no prime factors outside $\beta$ and is a unit
-at every prime above two since $a$ is odd. At any odd prime over $p$
-dividing $\beta$, $p\ne5$ is unramified, and the valuation
-of $1+r^a$ exceeds that of $1+r$ by $v_p(a)$.
-This follows by expanding about $r=-1$, first for exponents
-prime to $p$, then for successive $p$th powers.
-But for $a\ge3$, since $t$ is even and at least two,
-\[
-  \sqrt{N_{K/\Q}(\alpha/\beta)}
-    =\frac{u+u^{-1}}{\phi^t+\phi^{-t}}
-    >\frac{\phi^{2(a-1)}}2>a .
-\]
-Thus $a=1$, $b=0$, and every line has a central lift.
+Return to $p=5$ and $n\ge2$ with $s,u,\alpha$ as in the
+quadratic unit calculation. Retain $B$ for the nontrivial
+member of the pair at zero. Call labels outside $\cB$ pure,
+since each restricts to a multiple of $X$.
 
 \subsection{Three twist moments}
 Write $\gamma_g$ for the unique invertible lift of $g$.
@@ -5882,81 +5656,45 @@ Using $|y|\le\sqrt{6x}$ and $\Delta=s-2x$ thus gives
 
 \subsection{The smallest codegrees}\label{quad:smallthree}
 Codegree two is excluded by Lemma~\ref{lem:two}.
-We claim that there is at most one three. If it occurs, three
-ramifies in $K$, $v_3(D)=1$ in the normalization $v_3(3)=1$,
-and among all static codegrees either one or three are divisible
-by three, none by nine.
-
-Indeed for two three-labels $A,B$ put $\beta=3S(A+B)$.
-This vector is integral by Galois invariance and supported on
-three-primary twists by Lemma~\ref{lem:coprime}. The first
-moment of the squares is $3(\beta_A+\beta_B)$ by the twist
-relation. Averaging over conjugates of the twists, the nontrivial
-ones contribute at least $-1/2$ per unit mass, with equality
-only at order three. Hence
-\[
- 8+\beta_A^2+\beta_B^2\le\sum_{\theta=1}\beta_Y^2
- \le 6+2(\beta_A+\beta_B).
-\]
-Here the eight comes from $P,P'$. Thus both entries are one
-and the remaining support has primitive cubic twists.
-The pairings of $\beta$ with $SP$ before and after inserting
-$\Theta$ are zero and two, respectively. Taking real parts,
-the twist-one pairing is $4/3=2s+2/3$, leaving no reciprocal
-mass for the last two rows.
-
-For a unique three-label $A$, put $\beta=3SA$, $a=\beta_A$.
-Now $\sum_{\theta=1}\beta_Y^2\le3+2a$ by the same argument.
-Outside $P,P',A$ this leaves at most $2-(a-1)^2$ at twist one.
-In particular negative entries on induction have total absolute
-value at most one. At three the sum of $\beta$ on any character
-block is three if it contains $A$, zero otherwise. Indeed $A$
-is invariant under all factors away from three, while the
-block vector is invariant at three by Lemma~\ref{lem:blocks}.
-Their pairing after applying $S$ to $A$ thus equals the original
-pairing. The block of $A$ therefore meets $P$ or $P'$.
-
-By Lemma~\ref{lem:localfactor} this block has just one other
-local field factor, totally ramified with conductor its maximal
-ideal. It is a completion of $K$, hence three splits or ramifies.
-Equation~\eqref{eq:different} gives $v_3(D)=1$ in both cases,
-since a ramified quadratic extension here is tame.
-The block sum gives $a=2$ at splitting and $a=1$ at ramification.
-Evaluating the common reduction on $FA_j$, for every induction
-label $j$ we get
+For a scalar character of codegree three we need only assume
+rank six and irrational $D$. Indeed Lemma~\ref{lem:ordinary}
+gives commutativity, uniqueness and rationality of this
+character, and $K$ is quadratic. By Theorem~\ref{thm:qdes}
+there is a spherical structure, so the same lemma gives a positive
+conjugate. Three splits or ramifies in $K$.
+In the split case write $A$ for the corresponding induction
+label. By \cite[Corollary~6.14 and Remark~6.16]{LI} the
+twist-one part of $3SA$ is $P+P'+2A-B$, where $B$ is rational
+of codegree $h\ge12$, and $s=1/h$. The remaining squared mass
+is two, supported on primitive cubic twists. Indeed $3SA$
+is integral with squared norm nine, and the twist moment is
+six. The two remaining signs thus have twists summing to $-1$.
+Hence
 \begin{equation}\label{quad:three}
-             D/f_j\equiv\beta_j\pmod{\mathfrak p}
+   z=A+(I+\Theta+\Theta^{-1})SA=P+P'+3A-B .
 \end{equation}
-at a suitable place over three, interchanging $P,P'$ if needed.
-At ramification the remaining three induction entries sum to
-zero and have squared sum at most two. Any nonzero entries are
-thus a single $1,-1$, necessarily on rational rows by Galois.
-This proves the asserted count in this case.
-
-At splitting exactly one more induction entry occurs, a $-1$
-on a rational label $B$ of codegree $h$. Equality in the mass
-bound forces primitive cubic twists everywhere else on the
-support. Hence $z=P+P'+3A-B=A+(I+\Theta+\Theta^{-1})SA$
-is $S$-fixed. At $P$ this gives $s=1/h$.
-By \eqref{quad:three}, $D/3\equiv2$ and $D/h\equiv-1$.
-Thus $h\equiv3\bmod9$, $h\ge12$. On induction $S(P+P'-B)$
-equals $A$ by the formula for $z$. Put $v=(P+P'+2B)/\sqrt6$.
-The first moment of the squares of $Sv$ is $3/h$. Its
-twist-one mass is therefore at most $(1+3/h)/2$.
-At $P,P',B$ the entries multiplied by $\sqrt6$ are $3/h,3/h,6/h$.
-At the two labels $j$ outside $P,P',A,B$ they are
-$3\Tr_K(1/f_j)$. Thus
+By the twist relation $Sz=z$ since $A$ is self-dual.
+Subtracting $3SA$ in \eqref{quad:three} after applying $S$
+shows that $S(P+P'-B)$ equals $A$ on induction.
+Put $v=(P+P'+2B)/\sqrt6$. On induction $\sqrt6\,Sv$
+therefore equals $3S(P+P')-2A$. This gives entries $3/h,3/h,6/h$
+at $P,P',B$, and $3\Tr_K(1/f_j)$ at each of the two remaining
+positions $j$ outside $P,P',A,B$. The squared coordinates
+of $Sv$ have first twist moment $\langle v,Sv\rangle=3/h$,
+so their twist-one mass is at most $(1+3/h)/2$.
+Since the last two positions have reciprocal mass $2/3-2/h$,
+Cauchy--Schwarz gives
 \[
       (1+3/h)/2\ \ge\ 9/h^2+3(2/3-2/h)^2 ,
 \]
 impossible for $h\ge12$.
 
-If a group of prime order two or three fixes all noninvertibles,
-its nontrivial characters extended by zero give one two or
-two threes. Indeed these correspond to the nontrivial group
-character spaces of the regular module, each one-dimensional.
-Thus throughout the remaining calculation either $G$ is trivial
-or $g$ of order two fixes exactly two simples.
+Thus codegree three requires ramification. We determine its
+ring directly in Section~\ref{quad:obthree}. In all enumerations
+below we may therefore take every static codegree at least four.
+Returning to the hypotheses of this section,
+Lemma~\ref{lem:allfixed} leaves $G$ trivial or of order two
+with its generator fixing exactly two simples.
 
 \subsection{One moving pair and the integral dimension plane}
 \label{quad:plane}
@@ -6019,12 +5757,11 @@ to obtain the two squareclasses.
 
 \subsection{Bounding the last denominator}\label{quad:denominator}
 From $T_n\ge\sqrt{c+4}$ and $c\Delta^2\le1$,
-$s(\sqrt{c+4}-2)\le1$. Since at most one three occurs, $s\ge1/60$.
-Indeed for $a=3,b_0=4$ the two smallest positive possibilities
-come from $(h,k)=(5,5),(4,7)$, and the other prefixes are
-immediate. Thus $c\le3840$. Equation~\eqref{quad:scale}
-gives $a\le8$ and $h\le63$. For the latter use
-$s\ge1-1/a-1/b_0-2/h$ and $c\ge12$ when $a=3$.
+$s(\sqrt{c+4}-2)\le1$. Since the four statics are at least
+four and at least one exceeds four, $s\ge1/20$, giving
+$c\le480$. In \eqref{quad:scale} use $c\ge5$, $L\ge h$
+and the two bounds $s\ge1-4/a$ and $s\ge1/2-2/h$.
+They give $a\le8$ and $h\le40$, respectively.
 
 Here are two additional bounds valid for large $k$. If the
 prefix is $4,5,5$ and $k>5$, then
@@ -6088,7 +5825,7 @@ and norm bounds as before.
 
 For clarity we specify the small rational calculation giving
 $k<1600$. Try the prefixes in the ranges above and the
-fundamental discriminants $c\le3840$. Put
+fundamental discriminants $c\le480$. Put
 $s_0=1-1/a-1/b_0-1/h$. In the range $k\ge1600$ take
 $s\in[s_0-1/1600,s_0]$ and $L\ge1600$.
 Use the lower endpoint for $s$ in \eqref{quad:scale} and
@@ -6102,16 +5839,16 @@ $(4,4,h)$ for $4\le h\le7$ and $(4,5,5)$. None survives them.
 
 \subsection{Recovering the tensor}\label{quad:staticcheck}
 The calculation is specified below. The files
-\code{checks/quadratic/spectra.py}, \code{rows.py} and
-\code{static.py} implement the successive steps. Running the
-last file performs the whole calculation. The common arithmetic
-in \code{arith.py} uses integer square roots with outward
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/spectra.py}{\code{checks/quadratic/spectra.py}}, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/rows.py}{\code{rows.py}} and
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/static.py}{\code{static.py}} implement the successive steps. Running the
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/static.py}{last file} performs the whole calculation. The common arithmetic
+in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/arith.py}{\code{arith.py}} uses integer square roots with outward
 rounding to multiples of $10^{-12}$ in the preliminary bounds.
 
 \begin{enumerate}
 \item For $h\le k<1600$ use the preceding tests with the actual
-$s,L,L_0$ and the restrictions at three, including
-$\gcd(L,A^2)\mid4$. This gives 4,293 choices of $(f,c)$.
+$s,L,L_0$ and $\gcd(L,A^2)\mid4$ from \eqref{quad:scale}.
+This gives $4,042$ choices of $(f,c)$.
 For each parity of $n$ take the divisors $\delta$ in
 \eqref{quad:lattice} with $s\delta$ integral and $\delta\sim cB_n$.
 Discard $s\delta=1$ if $s\ge1/5$. In that case $v$ has one
@@ -6148,8 +5885,8 @@ with discriminants $125$ or $144$. Indeed at six an order-four
 character would require conductor divisible by $16$, while
 for an elementary abelian group the three quadratic conductors
 must have product dividing $6^4$, forcing $3,4,12$.
-There remain $75$ progressions with $129$ orbit choices in total.
-The only remaining orbit of degree above two is cubic at seven.
+There remain $63$ progressions with $114$ orbit choices in total.
+All these orbits have degree one or two.
 
 \item Construct one integer row at a time, ordering nonunit
 columns lexicographically as they become distinguished. For
@@ -6157,19 +5894,15 @@ a rational row the squared norm is $f_i$. For a quadratic
 pair take orthogonal $b_1,a_1$ as above with squared norms
 $2f_i/|e|,2f_i$, unit entries $0,2$ and
 $a_1\equiv e b_1\bmod2$.
-At seven use the integral basis
-$\zeta_7^{2^i}+\zeta_7^{-2^i}$, $0\le i\le2$. Its trace
-Gram matrix is $7I-2J$, with $J$ all ones. The coefficient
-rows have Gram matrix $7(7I-2J)^{-1}=I+2J$ and unit entries
-$-1$. Always take rows orthogonal to all earlier orbits.
-This gives $11,084$ arrays with repetitions.
+Always take rows orthogonal to all earlier orbits.
+This gives $10,324$ arrays with repetitions.
 
 Subtract the static projections to obtain $P_0$, then $H$
 and the primitive vector $v$ from a nonzero row of
 $P_0-sHH^t=vv^t/B$. Require $v\ge0$, $B/s$ among the allowed
 $\delta$, positive integral dimensions on the zeros of $v$,
 at most two ones and duality given by conjugating columns.
-There are 516 such arrays.
+There are $484$ such arrays.
 
 \item In character inversion the term from the plane is
 \[
@@ -6184,7 +5917,7 @@ Contracting three times with a B\'ezout vector of $v$ determines
 $r_*\bmod1$. Its denominator divides the numerator of $sB$.
 Require integrality of every coefficient and nonnegativity
 where the variable term vanishes. Discard a nonunit invertible
-of trace zero. There are 212 arrays left.
+of trace zero. There are $198$ arrays left.
 
 \item For both parities of the integral part of $r_*$ take
 second indicators respecting duality, Lemma~\ref{lem:sign}
@@ -6215,7 +5948,7 @@ Lemma~\ref{lem:constant} has matrix
 \[
         \begin{pmatrix}1+Q-2s&-2/5\\-2/5&2/5\end{pmatrix}.
 \]
-Thus $Q\ge2s-1+2/5$. After these tests there are 418 signed choices.
+Thus $Q\ge2s-1+2/5$. After these tests there are $398$ signed choices.
 
 \item For each $n<60$ in its progression require
 \[
@@ -6242,8 +5975,6 @@ tensor over the permutations fixing the unit.
 \[
 \begin{array}{c|r|l|l}
  f&c&n&\text{possibilities}\\\hline
- (3,7,7,7)&21&2&(2,144)\\
- (3,8,8,8)&12&4&\text{Section~\ref{quad:obthree}}\\
  (4,4,8,8)&5&3&(2,98),\ \text{Gaussian}\\
  (4,4,8,8)&5&\ge60&\text{Gaussian}\\
  (4,4,8,8)&17&1&(6,1764),\ \text{real Morita case}\\
@@ -6253,146 +5984,50 @@ tensor over the permutations fixing the unit.
 \]
 For the Gaussian and real Morita cases the test matches the
 rows and the plane coordinates in Section~\ref{quad:morita}.
-The next two arguments eliminate all the unnamed alternatives.
- \subsection{A three-primary obstruction}\label{quad:obthree}
+We treat these alternatives there.
 
-Consider the exceptional table with $c=12$ and statics $(3,8,8,8)$.
-In the order $\one,X_1,\ldots,X_5$ the data we need are
+\subsection{Codegree three and \texorpdfstring{$(G_2)_3$}{G2 at level three}}\label{quad:obthree}
+Suppose a scalar character $\lambda$ of codegree three occurs.
+By Section~\ref{quad:smallthree}, three ramifies in $K$.
+We are in the spherical case of \cite[Theorem~6.18]{LI}, since
+$D$ is irrational and the rank is six. With
 \[
-\begin{split}
- d&=(1,8+4\sqrt3,3+2\sqrt3,3+2\sqrt3,6+4\sqrt3,7+4\sqrt3),\\
- D&=336+192\sqrt3,\quad x=(7-4\sqrt3)/48,\quad
- \rho=(1,-1,0,0,0,1),
-\end{split}
+ w=(3+\sqrt{21})/2,\qquad w^2=3+3w,\qquad D=21(1+w),
 \]
-where $\rho$ has codegree three.
-All simples are self-dual, each nonunit square contains $X_1$ and
-$X_1^2$ contains every simple. Write $A=A_\rho$. We show that
-the modular space would have a nine-dimensional summand for
-the action at three, on which two different compressions of
-$S$ are incompatible.
+the five nonunit simples $A,B,X_0,X_1,X_2$ have respective
+dimensions $w+2,w+1,w,w,w$.
+The common reduction of $d$ and $\lambda$ at three in the proof
+of that theorem gives $\lambda(A)=-1,\lambda(B)=1$ and
+$\lambda(X_i)=0$, since the integral row has squared norm three.
 
-Let $\beta=3SA$. Its entries $\rho(FY)$ are integers and its
-support consists of twists of three-power order by
-Lemma~\ref{lem:coprime}. On induction it has entries one at
-$P,P',A$ and zero elsewhere. Indeed three and eight both clear the denominators of the
-corresponding mixed entries by symmetry. They must vanish,
-being integral of modulus less than one. The induction entries
-sum to three by the unit coefficient of $FA$.
-The diagonal twist identity gives $\sum\theta_Y\beta_Y^2=3$.
-The exterior squares thus sum to six and have twist sum zero.
-All six nonzero exterior entries are signs, since a square of
-four would outweigh the rest.
-
-Write $q_Y=S_{P,Y}=d(FY)/D$, so $S_{P',Y}=q_Y'$.
-The support of $\beta$ is precisely the principal residue
-block $\cB$ at three in the center. Indeed $P,P',A$ lie in it,
-since $d,d',\rho$ agree on reduction and the three central
-characters are obtained by composition with $F$. The projection
-$E_{\cB}$ commutes with the local action at three by
-Corollary~\ref{lem:modblock}, and $A$ is fixed at all other
-primes by Lemma~\ref{lem:blocks}. Thus $\beta$ lies in $\cB$.
-Conversely on $\cB$ the value $S_{Y,A}/q_Y$ reduces to
-$D/3\equiv1$, which proves equality.
-
-Galois acts on the support by signed permutations fixing $\beta$.
-The action by unit squares on twist values gives orbits of
-size $3^{a-1}$ at order $3^a$, $a>0$. Only orders $1,3,9$ occur. The sum of twists in
-each orbit at nine vanishes. Thus among the six exterior
-positions there are $l$ occurrences of each of $1,\omega,\omega^2$,
-$\omega$ a primitive cube root, for $l=0,1,2$.
-If $l=0$, average $\sum\theta_Y\beta_Y q_Y=1$ over automorphisms fixing $K$,
-using $K\cap\Q(\zeta_9)=\Q$. This gives
-$1=s+1/3=5/8$.
-
-Factor $S=S_3 S_{3'}$ into the local operator and the product
-at the other primes, and use analogous subscripts on $\Theta$.
-Put $C_3=S_3^2$. This local diagonal involution preserves the
-twists, interchanges $P,P'$ and fixes $A$. In $\cB$ any fixed
-position has sign $+1$ since $\beta$ is fixed with nonzero
-entries. The $(-1)$-space of $C_3$ in $\cB$ has even dimension.
-In fact on that space $\det S_3=(\det\Theta_3)^{-3}$ by the
-local twist relation, so this fourth root of unity must be one.
-For $l=1$ the only interchange is $P,P'$, since the remaining
-three positions of order nine have distinct twists. Hence $l=2$.
-Call the additional twist-one positions $U,U'$.
-
-On the $(-1)$-space in $\cB$, let $M$ be the compression of $S_3$
-to $\Theta_3=1$. Then
+Compare the constant term of each dimension in the basis $1,w$
+and evaluate $\lambda$. With $e=[i=j]$ this gives
 \[
- M^*M=I/3 .
+      X_i X_j^*=e\one+A+(1-e)B+V_{ij},
 \]
-Indeed $S_3$ is skew-Hermitian there. Compress
-$S_3\Theta_3 S_3=\Theta_3^{-1} S_3\Theta_3^{-1}$ and take
-Hermitian parts. The two primitive twists have real part $-1/2$,
-giving $-M^*M+(I-M^*M)/2=0$.
-
-Apply \eqref{eq:unipotent} with $l=1$ to $z=(P-P')/\sqrt2$.
-The twist-one bound $1/12$ is exhausted by $P,P'$ since
-$(x-x')^2=1/12$. Thus $q_U,q_{U'}$ are rational.
-Apply the identity for $M$ to $E_{\cB} S_{3'}z$.
-This vector belongs to the indicated space with $\Theta_3=1$,
-and its $S_3$-image is $E_{\cB}Sz$. Hence the squared mass of
-$Sz$ at the four primitive positions is $2/12$.
-
-For any of these positions $Y$, character inversion and
-Lemma~\ref{lem:coprime} give, as vectors in the simple basis,
+where $V_{ij}$ is a sum of $1+e$ of the $X_k$ with repetitions
+allowed. For $i\ne j$, commutativity and reciprocity give
 \[
- FY=q_Y d+q_Y'd'+\beta_Y\rho/3,\quad
- q_Y+q_Y'=-\beta_Y/3,\quad
- q_Y-q_Y'=j_Y\sqrt3/6,\qquad j_Y\in\Z .
+  2+\langle V_{ii},V_{jj}\rangle
+   =\langle X_i X_i^*,X_j X_j^*\rangle=\|X_i X_j^*\|^2=3.
 \]
-The last two assertions follow at the unit and $X_2$.
-The mass just found is $\sum j_Y^2/24$, so $\sum j_Y^2=4$.
-Nonzero entries occur in interchanged pairs since $C_3Sz=-Sz$.
-Thus all four $j_Y$ are signs, $\beta_Y=-1$ by positivity, and
-at each primitive twist there is one entry $(2-\sqrt3)/12$ and
-one $(2+\sqrt3)/12$. For the smaller entry $FY=X_1$.
-
-Parity forces $C_3$ to interchange $U,U'$ as well. The sign is
-positive since their vacuum entries are positive rational numbers.
-From $\sum\beta_Y q_Y=0$ we obtain $\beta_U=\beta_{U'}=1$ and
-$q_U=q_{U'}=1/48$. Thus $FU=FU'=X_5$, the only way to have
-dimension $7+4\sqrt3$ with no unit.
-
-Now $A+(I+\Theta+\Theta^{-1})SA=P+P'+2A+U+U'$ is $S$-fixed
-by the twist relation. For either smaller primitive position $Y$
-this gives
+Thus the three $V_{ii}$ are the three distinct permutations of
+$(0,1,1)$, and their self-duality forces every $X_i$ self-dual.
+If $V_{ii}$ missed $X_i$, then for both $j\ne i$ reciprocity would
+give $V_{ij}=X_i$, so both $V_{jj}$ would miss $X_i$. This is
+impossible. The missed positions therefore form a three-cycle.
+Number modulo three so that $V_{ii}$ misses $X_{i+1}$. Then
+$V_{i,i+1}=X_{i+1}$. Writing $T=\sum X_i$, the same
+constant terms, character and reciprocity give
 \[
- S_{Y,U}+S_{Y,U'}=1/3 .
+\begin{aligned}
+ AX_i&=A+B+T,& BX_i&=A+B+T-X_i,\\
+ A^2&=\one+2A+2B+T,& B^2&=\one+A+B+T,\\
+ AB&=2A+B+T .
+\end{aligned}
 \]
-Galois fixing $K$ fixes $Y$ with positive sign, by uniqueness
-at its twist. Thus the entries on the left belong to $K$, and
-are conjugate by the action of $C_3$ on the column index.
-The central value $S_{Y,U}/q_Y=a+b\sqrt3$ is integral.
-Taking the trace gives $2a-3b=2$, so the two values after division
-by $q_Y$ are
-\[
-       m=1+t(3+2\sqrt3),\qquad d(X_1)-m,\qquad t\in\Z .
-\]
-
-Both values are strictly less than $d(X_5)$. Indeed equality
-would imply centralization of $Y$ and $U$ or $U'$ by positivity
-in the balancing formula. Each generated subcategory maps
-dominantly to $\cC$ since its image contains $X_1$ or $X_5$.
-Both have dimension at least $D$. By M\"uger's dimension formula
-in the center both have dimension $D$, so these dominant functors
-are equivalences \cite[Chapters~6 and~8]{EGNO}.
-In particular $\cC$ inherits a braiding from the one generated
-by $Y$. Its transparent subcategory is proper since the self-dual
-$Y$ has primitive cubic twist, by balancing on the unit in $Y^2$.
-Thus it is trivial, since every nonunit simple generates.
-Modularity would give the codegree $D/d(X_2)^2=16$ by Verlinde
-orthogonality, impossible.
-
-Consequently $0<t<2$, and the two values coincide. Applying Galois
-also to the larger entries shows that $S(U-U')$ vanishes at
-all four primitive positions.
-On the $(-1)$-space in $\cB$, the operator
-$E_{\cB} S_{3'} E_{\cB}$ commutes with $S_3,\Theta_3$. It acts
-by scalars on the two one-dimensional primitive weight spaces,
-both nonzero since $E_{\cB}Sz$ meets both. Hence $S_3(U-U')$
-vanishes on both. This contradicts $M^*M=I/3$.
+These products give $M_{2,6}=58\,863$. This is the ring
+$(2,144)$, realized by $(G_2)_3$ in Section~\ref{mod:conformal}.
 
 \subsection{Resolving fixed objects by a Morita equivalence}
 \label{quad:morita}
@@ -6806,16 +6441,15 @@ Moreover in \eqref{quad:masssum} we can replace $6$ by $6-N_0$
 by subtracting the statics from Parseval's identity.
 
 \begin{lemma}\label{quad:twobounds}
-We have $c\in\{5,8,12,21\}$, $H\le1024$, $g<128$.
+We have $c\in\{5,8,12\}$, $H\le1024$, $g<128$.
 \end{lemma}
 \begin{proof}
-Since $R\ge5/12$ and $R\ge1/2$ when $3\nmid c$, the condition
-$c\rho_1 R^2\le2$ gives the asserted list. Use
-$T_1\ge\sqrt{c+4}$ from $28$ onwards and
-$T_1=11,66,10$ at $13,17,24$ respectively.
+Now $R\ge1/2$, so $c\rho_1 R^2\le2$ yields $c\rho_1\le8$.
+For $c\ge21$ this fails since $T_1\ge\sqrt{c+4}\ge5$.
+At $13,17$ use $T_1=11,66$ respectively.
 
 Suppose $H>1024$, so $p=x+1/H<1/512$.
-Then $R\le\sqrt{2/c}+2p$, excluding $12,21$ and forcing
+Then $R\le\sqrt{2/c}+2p$, excluding $12$ and forcing
 $f=g=4$ at eight. At five use $w\le1$ from \eqref{quad:twoind}
 and \eqref{quad:masssum} with $(4,1,3)$ to get
 $4R\le3\sqrt{2/5}+8p+2\sqrt{6p}<2.14$.
@@ -6834,11 +6468,17 @@ by $D\ge g^2s-2/s$. Now
 \[
        R-2x\le\sqrt{(1+1/\rho_m)/c}
 \]
-by Cauchy--Schwarz. This excludes $8,12,21$ and also $m\ge3$
+by Cauchy--Schwarz. This excludes $8,12$ and also $m\ge3$
 at five. At $m=2$ the lower bound
 $(R-2x-z)^2+5z^2/9$ at $z\le3/10$ already exceeds $1/5$.
 Thus $c=5$, $m=1$. Since $\Delta_D\le1/\sqrt5$, we have
-$k=2,3$, and $f=4$ at $k=3$.
+$k=2,3$, and $f=4$ at $k=3$. Moreover
+\[
+ 1/f=1-1/g-z-\Delta_D-2x
+      >1/2-1/128-1/\sqrt5-1/1200>1/23.
+\]
+Thus $f\le22<g$ and the two static rows are distinct rational
+characters.
 
 The $g$-row contributes at most $\sqrt{6/g}<0.217$ to $w$.
 The $f$-row contributes at most $1/2$ at four, otherwise
@@ -6861,7 +6501,7 @@ bound after subtracting the $H$ contribution as in
 \smallskip
 \noindent\emph{Two fours.}
 If two rational four-rows have different supports, they need
-separate dyadic blocks. Two does not split in any of the four
+separate dyadic blocks. Two does not split in any of the three
 fields. Hence if a moving row has a four-row residue then its
 conjugate does too, since the residue is rational.
 Each block therefore consists of a four and a moving pair.
@@ -6874,15 +6514,14 @@ Section~\ref{quad:denominator}.
 
 \smallskip
 \noindent\emph{Enumeration.}
-The check is \code{checks/quadratic/two.py}.
+The check is \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/two.py}{\code{checks/quadratic/two.py}}.
 It uses the following steps.
 
 \begin{enumerate}
 \item Loop over $m,k$ in Lemma~\ref{quad:twobounds} with
 $c\mid N_K(H)$ and $c\mid\Tr_K(H)$. Both $T_m$ and $k$
-are less than $H$. Take $3\le f\le g<128$ subject to
-Section~\ref{quad:smallthree}. At $f=3$, in particular,
-$27\nmid N_K(H)$ since $H\mid D$.
+are less than $H$. Take $4\le f\le g<128$ by
+Section~\ref{quad:smallthree}.
 Let $L=\lcm(f,g,k)$ and $A=Ls$.
 Use $s>0$ and \eqref{quad:energy}, \eqref{quad:qupper}
 with $L_0=s^2+z^2+2/f^2+2/g^2$, bounding $x$ from above by
@@ -6902,7 +6541,7 @@ $w\ne1$. Use \eqref{quad:masssum} with $6-N_0$ and
 $(4,1,3)$ at odd $c$, $(2,1,2)$ at even $c$.
 At $H=2(2+\phi)$ use also $Q=1-w$ in the constant bounds and
 $4s+1-w\le1+8x+2\sqrt{(6-N_0)x}$.
-This gives 199 choices of $(c,m,k,f,g)$.
+This gives $193$ choices of $(c,m,k,f,g)$.
 
 \item Take both parities of $n$ and let $e$ be one for two
 rational rows, or their quadratic discriminant if they form a
@@ -7090,13 +6729,15 @@ of which drops out of the printed statement of Proposition~7.4.
 Both ranks are six, giving $(2,98)$ and $(2,143)$.
 For the first table see also \cite[p.~27]{modelsIMP}.
 
-For $\mathcal{AH}_1$, the six dimensions in
-\cite[Table~1]{modelsGS}, with $u=4+\sqrt{17}$, are
-$1,(u+1)/2,(u-1)/2,(3u-1)/2,u,(u+3)/2$. Thus
+For $\mathcal{AH}_1$, put $u=4+\sqrt{17}$. In the order
+$\one,\psi,\chi,\sigma,\zeta,\tau$ of the multiplication table
+in \cite[Table~1]{modelsGS}, the dimensions are
+$1,(u-1)/2,(u+1)/2,(u+3)/2,u,(3u-1)/2$.
+Indeed they give a positive eigenvector for multiplication
+by $\psi$, with eigenvalue $(u-1)/2$. Thus
 $D=136+32\sqrt{17}$, giving $(6,1764)$.
-For $\mathcal{EH}_1$, the table in \cite[\S2.1]{ehcat}
-already gives rank six, one invertible and $\mu=7$,
-identifying $(7,2274)$.
+For $\mathcal{EH}_1$, rank six, one invertible and $\mu=7$ in
+\cite[\S2.1]{ehcat} identify $(7,2274)$.
 
 In the unitary $C_5+5$ model of \S\ref{near:unit-five}
 equivariantize by inversion. Each fixed simple, the unit and
@@ -7309,8 +6950,24 @@ $\exp(-2\pi i(\mu+\rho)/\ell)$, so the assertion follows from
 Verlinde's formula \cite[(2.4) and (3.1)]{mod:Gan}.
 
 For $G_2$ use labels $ab$ with long node first and
-$2a+b\le k$. At level three the six labels give
-$D=(105+21\sqrt{21})/2$, hence $(2,144)$.
+$2a+b\le k$. At level three the six labels give $(2,144)$.
+Indeed put $r_j=2\sin(\pi j/21)$, $a_0=r_1r_4r_5$ and
+$b_0=r_2r_8r_{10}$. Then $a_0b_0=1$ by $\Phi_{21}(1)=1$.
+Expanding the two triple products gives
+\[
+ b_0-a_0=2\sum_{\substack{j\bmod21\\j\equiv2\bmod3\\7\nmid j}}
+             \sin(2\pi j/21)=\sqrt3,
+ \qquad a_0^2=(5-\sqrt{21})/2.
+\]
+The full progression has sine sum zero, and the omitted term
+has $j=14$. Now $|P/7Q^\vee|=147$ and
+$s(\rho)=a_0 r_3r_6r_9=\sqrt7\,a_0$.
+For label $02$ the six factors of $s(\lambda+\rho)$ have
+indices $3,3,6,9,12,15$, so their product is seven.
+Hence $D=21(5+\sqrt{21})/2$ and $D/d_{02}^2=3$.
+The modular character at $02$ has that codegree by Verlinde
+orthogonality, so Section~\ref{quad:obthree} applies.
+
 For $(G_2)_4\subset(D_7)_1$ \cite[\S4.5]{modelsCRT},
 the integer weights and the dimension $91-14=77$
 at weight one beyond the currents give $A=00+03$.
@@ -7351,8 +7008,14 @@ $q=e^{\pi i/9}$ for $\cC(B_2,9,q)_{\rm ad}$
 take local modules over $0+16$.
 Even labels give the four free orbits and label eight
 splits into two simples by adjunction. The dimension is
-$9/(4\sin^2(\pi/18))$. This gives $(2,140)$ since
-$(2,124)$ has no pseudo-unitary realization \cite{nonpseudo}.
+$9/(4\sin^2(\pi/18))$. One product distinguishes the
+two rings at this dimension. The least nonunit dimension is
+$1+2\cos(\pi/9)$, attained by $F(2)$ and the two summands of
+$F(8)$. Indeed $\sin(3\pi/18)=1/2$, and those summands each
+have half the dimension of label eight. Now
+$F(2)^2=\one+F(2)+F(4)$. In $(2,124)$ none of the three
+simples of this dimension occurs in its own square
+\cite[Example~1]{nonpseudo}. Thus the local modules give $(2,140)$.
 At level eight take all modules over $0+8$. Again there are
 four free orbits and a split fixed point, now giving
 $D=5/(2\sin^2(\pi/10))$ and $(2,128)$.
@@ -7535,7 +7198,7 @@ For three ones use $2^{-1/2}\bigl(\begin{smallmatrix}-1&1\\1&1\end{smallmatrix}\
 in intermediate order $0,2$. For permutations of $1,1,2$
 at output two and of $1,2,2$ at output one use $-1$.
 These formulas themselves are checked on all triples and
-quadruples by \code{checks/klein4.py}.
+quadruples by \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{\code{checks/klein4.py}}.
 
 \subsection{Six exact blocks}
 Put $z=e^{\pi i/24}$, $w=z^2$ and
@@ -7614,8 +7277,8 @@ B..b..... CBac.aBC. CBBccBa.C B.aDa.adB B.....B.. CB.cba.CA CB.cABc.A BA.b.bDA.
 \end{table}
 
 \begin{proof}[Proof of Theorem~\ref{thm:construct4}]
-Read the six matrices directly from \code{fourcoeff.tex}.
-The script \code{checks/klein4.py} first checks the two hexagons
+Read the six matrices directly from \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/fourcoeff.tex}{\code{fourcoeff.tex}}.
+The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{\code{checks/klein4.py}} first checks the two hexagons
 and all $6^4$ pentagons in the coefficient category, then the
 six unitarity equations. For each $t$ it constructs the simple
 summands of $C_t,J_t$ by the indicated products and assembles
@@ -7624,19 +7287,21 @@ blocks of sizes $9,8,8,8$ at $t=0$ and $68,68$ at $t=1$.
 All entries are rational polynomials in $w$ times one of the
 four prefactors above. Multiply by reducing $z^2=w$, $r^2$
 and $w^8$, and conjugate by $z\mapsto z^{-1}$, $r\mapsto r$.
-The code checks that the prefactors agree at every nonzero
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{The code} checks that the prefactors agree at every nonzero
 addition. No numerical recognition of entries is involved.
 
-The distinguished $g$ entry in the block of size nine is
-$-\xi^{-2}(3-2\sqrt2)\ne0$. Thus for $Q,gQ$ in either order
-the associator from the unit channel to the unit channel is
-nonzero, as the extra factors from the invertible objects are
-phases. Take nonzero cup and cap in these channels. The two
-zigzags are scalar on the respective simples and the scalars
-agree by composing either with the cap. Indeed, for
-$U=Q,V=gQ$ these composites contract the same two disjoint
-$VU$ pairs in $VUVU$, in opposite orders.
-Their nonvanishing allows normalization to the two identities.
+Put $U=Q$, $V=gQ$. In the block of size nine the distinguished
+$g$ entry is $\lambda=-\xi^{-2}(3-2\sqrt2)$. The corners between
+unit channels on $UVU$ and $VUV$ are respectively $\lambda$
+and $i\lambda=\bar\lambda$. Indeed the carrier charges are
+$(0,1,0)$ and $(1,0,1)$. In the latter case moving $g$ past
+the last carrier contributes $-i$. The two reassociations for
+this crossing cancel, and the right tree contributes
+$(-1)^{1\cdot1\cdot1}$. In the former case all these factors
+are one. Thus the two zigzags for $U$ with dual $V$ have
+the same nonzero scalar, since one uses the inverse associator.
+Rescale the cap to get both identities, and interchange $U,V$
+for the other duality.
 This gives duals for $Q,gQ$, hence rigidity since the original
 category and $Q$ generate. The product is a $*$-bifunctor and
 the associator is unitary.
@@ -7650,7 +7315,7 @@ This proves the assertion. Complex conjugation reverses the
 semion orientation.
 \end{proof}
 
-An independent check in \code{independent/klein.py} expands
+An independent check in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/independent/klein.py}{\code{independent/klein.py}} expands
 all $12^4$ pentagons. To reconstruct a channel $x_i y_j\to l_s$
 choose $p$ in $xy$ and a copy $h$ in $H_{ij}^s$ with $l$ in
 $ph$. On the left tree replace $(((xy)h)z)k$ by
@@ -7813,7 +7478,7 @@ prepend the distinguished unit. They are orthonormal in the free
 $H$-category, since translation by $J$ is unitary and the
 representatives have free $J$-orbits. The blocks of $B$ in this
 basis have sizes $3,2,4,4,4,4$. Their entries in
-\code{checks/quartic_inputs.json} satisfy \eqref{four:pent} and
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{checks/quartic_inputs.json}} satisfy \eqref{four:pent} and
 $B_{00}=1/d$. We detail the exact check below. Thus the rules
 of \S\ref{four:coefficient} give the first unitary realization,
 denoted by $\cE$.
@@ -7836,7 +7501,7 @@ coefficient, namely
                  (1+i)\,\sqrt[4]{3}\sqrt{1+r}/\sqrt6 .
 \]
 For the first choice there are $41$ entries. They appear under
-\code{ising} in the certificate.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} in the \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{certificate}.
 
 Here are the equations checked, with reassociations understood.
 Let $v_L$ be $v\otimes1_N$ followed by $1_{N^2}\otimes c_{P,N}$,
@@ -7857,11 +7522,11 @@ Thus they are isomorphic to Q-systems and have unitary Morita
 duals by \cite[Theorem~3.2 and Corollary~3.8]{r9CGGH}.
 
 \paragraph{Verification.}
-The entire construction is checked by
-\texttt{python3 -B }\code{checks/quartic_construction.py}. We describe its
+Run the command
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_construction.py}{\texttt{python3 -B checks/quartic\_construction.py}}. We describe its
 data format and arithmetic so the identities are reproducible.
 \begin{itemize}
-\item In \code{canonical}, a row $(i,j,k,e,t)$ gives the
+\item In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{canonical}}, a row $(i,j,k,e,t)$ gives the
 coefficient of $ij\to k$ in $m_L$, numbering summands from zero.
 For $e=1,2,-1,-2$ take $1,i,-1,-i$, respectively, times the
 positive square root of entry $t$ in the list, starting at index zero,
@@ -7870,14 +7535,14 @@ positive square root of entry $t$ in the list, starting at index zero,
              (1+h)/2,\quad(3+h)/2,\quad h,\quad3 .
 \]
 Unlisted entries vanish.
-\item An entry $(p,q)$ of \code{matrices} is $s_p+i s_q$,
+\item An entry $(p,q)$ of \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{matrices}} is $s_p+i s_q$,
 where $s_0=0$, $s_{-j}=-s_j$ and $s_j$ is the positive square
-root of \code{radicands} entry $j$. A tuple $(a,b,c,e,n)$ means
+root of \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{radicands}} entry $j$. A tuple $(a,b,c,e,n)$ means
 $(a+br+ch+erh)/n$.
-\item Each string $lntijup$ in \code{ising} records an arrow
+\item Each string $lntijup$ in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} records an arrow
 $ln\to t\to(ij)_u p$ of $LN\to N^2P$, by first-factor labels.
 The second-factor labels of $l,t,p$ are $1$ and all others are
-zero. In \code{ising} and \code{eight} the two lists for each
+zero. In \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{ising}} and \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_inputs.json}{\code{eight}} the two lists for each
 entry give real and imaginary parts. Sum the indicated tuples
 multiplied by monomials. The prefixed mask in each tuple selects
 by bits, least significant first, from the four positive radicals
@@ -7885,7 +7550,7 @@ by bits, least significant first, from the four positive radicals
              \sqrt r,\quad \sqrt h,\quad \sqrt{1+r},\quad\sqrt{1+h}.
 \]
 \end{itemize}
-The program uses rational arithmetic in these monomials and $i$.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_construction.py}{The program} uses rational arithmetic in these monomials and $i$.
 It checks the braiding convention against both hexagons by
 the real Racah formula (complex conjugation gives the inverse
 braiding).
@@ -7903,17 +7568,26 @@ For later use we also check that $\one\oplus y$ supports no
 connected separable algebra in this model. Its unit pairing
 on $y$ would be nonzero, since otherwise $y$ would be a proper
 submodule of the simple regular module. Normalize it as above.
-There is one possible cubic coefficient $z$. The second equation
-of \eqref{four:algebras} has the form $C+z^2 Q=0$.
-In the free-arrow coordinates write $v,w$ for the entries of
-$C,Q$ at $((0,0),0,0)$, indexing by the simple and the two path
-numbers starting at zero. At $((6,0),0,0)$ the program gives
+There is one possible cubic coefficient $z$. Let $v$ be the map
+represented by the projection of $L$ onto $W=(3,1)$.
+For $N=\one$ the second equation of \eqref{four:algebras}
+requires $B$ to fix $\sqrt d\,\one\oplus z^2(v\otimes v)$.
+Write the difference as $C+z^2 Q$. At the distinguished unit
+coordinate, $C$ has value $\sqrt d(1/d-1)\ne0$.
+
+Now take the $WW$ channel over $(6,0)$. Here $C$ vanishes
+since the distinguished input is supported on the unit orbit.
+The $WW$ coefficients of $\Delta_L$ at $(6,0),(4,2)$ are
+$i\sqrt h,ih$ respectively. The last two entries in the last
+row of the $(4,2)$ block of $B$ are $-i s_{62},-s_{65}$.
+The first of these changes sign on passage to $L$, since only
+the output uses the $J$-branch. The coproduct coefficient for
+$J\otimes(4,2)$ at $(6,0)$ is $i$. Thus the value of $Q$ is
 \[
- (wC-vQ)_{(6,0),0,0}
- =i\sqrt h\sqrt{1+r}\sqrt{1+h}\,(-12-9r+6h+5rh).
+  (i s_{62})\,i\,(ih)-(1+s_{65})i\sqrt h
+       =-i\big(hs_{62}+(1+s_{65})\sqrt h\big)\ne0 .
 \]
-This minor is nonzero since $1,r,h,rh$ are a rational basis.
-Thus $C,Q$ are linearly independent.
+This forces $z=0$, contradicting the unit coordinate.
  \subsection{Reading the dual from the two-dimensional summand}
 The following arguments apply to \emph{any} realization of either
 ring of \eqref{four:pair}, using the positive conjugate from
@@ -7948,20 +7622,27 @@ and have codegree four. Thus the invariant space has dimension
 four. There are two components, and the multiplicities $u,v$
 of the remaining characters sum to two.
 
-Transport the dual's Lagrangian algebra $L'$ to the original
+The dual is pseudo-unitary, since both global and
+Frobenius--Perron dimension are Morita invariant
+\cite[Theorem~2.15 and Corollary~8.14]{eno}. Transport
+the dual's Lagrangian algebra $L'$ to the original
 center. The forgetful functor to the dual becomes the central
 action on $\cM$, so $L'$ is the internal end of $\id_\cM$.
-Its restriction is the sum of the internal ends of the module
-simples \cite[Example~19]{FSNat}. Its coefficient at $X$ is
-therefore the trace of the action of $X$.
+On forgetting to the original category we obtain the end
+$\int_{m\in\cM}\underline{\Hom}(m,m)$ by
+\cite[Theorem~18(i) and Example~19, (4.33)]{FSNat}. In a semisimple category
+this is the direct sum of the internal ends of the simples.
+Indeed a dinatural family is determined by its values on
+simples, and on a sum of copies of a simple it acts as the
+identity on the multiplicity space. Thus the coefficient at $X$
+is $\sum_m\dim\Hom(Xm,m)$ over simple $m$, the trace of $X$.
 Since $SL'=L'$, equation~\eqref{eq:induct} gives
 \[
  [L':A_\chi]=\chi(F L')/f_\chi=[\C\otimes K_0(\cM):\chi]
 \]
 by orthogonality of the real characters. The indicated labels
 account for the entire dimension since
-$\Tr(1/D)+(u+v)/4=1$. Here the dual is also pseudo-unitary, since its center has
-intrinsic dimension $D^2$. The dual has matrix sizes
+$\Tr(1/D)+(u+v)/4=1$. The dual has matrix sizes
 $1,1,1,1,u,v$, omitting zeros. Its dimension is $D$, so
 Theorem~\ref{four:list} gives the rank-six assertion.
 \end{proof}
@@ -8091,7 +7772,8 @@ copy rule. Moving $y^2$ past $b$ uses the half-braiding of $P$
 on the exterior summand. Thus $y^2=\one+Py$ in the relative
 center. Its action $T$ is a self-dual bimodule endofunctor with
 $T^2=1+PT$ and $T_{10}\ne0$ by indecomposability. On the first component $P$ corresponds to
-$X\oplus W$ in $Z(\cH)$. Taking multiplicity of the identity
+$X\oplus W$ in $Z(\cH)$. Both are self-dual, being free on
+self-dual labels. Taking multiplicity of the identity
 functor in the first block gives
 \[
  \dim\End(T_{00})+\dim\End(T_{10})=1+\dim\Hom(P,T_{00}).
@@ -8125,8 +7807,11 @@ so they anticommute by the traceless matrix identity and their
 product equals the remaining projection up to sign. Exchanging
 $b,gb$ fixes the sign. The sums and differences determine the
 entire tensor, of multiplicity three, recorded as
-\code{R8_3_941} in the Fusion Ring Atlas \cite{palatlas}. The corresponding
-order of simples is $\one,b,gb,g,c',gc',ga,a$.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/7550f96fb60396eaf04f1c618f4ea284a810bd9a/site/dist/downloads/fusion-tensors/R8_3_941.txt}{\code{R8_3_941}} in the Fusion Ring Atlas \cite{palatlas}. The corresponding
+order of simples is $\one,b,gb,g,c',gc',ga,a$. For instance,
+$JK\cdot K=J$ and $K\cdot JK=-J$, so the coefficient at $a$
+exceeds that at $ga$ by one in $bc'$ and is smaller by one
+in $c'b$.
  \section{A unitary solution for \texorpdfstring{$C_5+40$}{C5+40}}\label{sec:izumi}
 \begin{theorem}\label{thm:construct40}
 The near-group ring $C_5+40$ has a unitary categorification.
@@ -8289,8 +7974,10 @@ including $J$. In \eqref{eq:izC} every term vanishes unless
 \[
  \alpha_r+\alpha_v+\alpha_w=\alpha_u+\alpha_p+\alpha_z.
 \]
-There are $29\,128$ choices, by choosing five indices and solving
-for the sixth. For each $j$ the only possible charges of $s,t$ are
+For zero sum there are $8\cdot7=56$ ordered triples
+of nonzero charges. Each nonzero sum occurs $57$ times by
+the transitivity of $\GL_2(\F_3)$ on nonzero vectors.
+This gives $56^2+8\cdot57^2=29\,128$ choices. For each $j$ the only possible charges of $s,t$ are
 $\alpha_v+\alpha_w-\alpha_j$ and $\alpha_p+\alpha_z-\alpha_j$.
 The charge of $\ell$ must be $\alpha_v+\alpha_r-\alpha_p$.
 A zero charge always means an absent term. Thus at most $40$
@@ -8373,7 +8060,7 @@ divisible by $541^{108}$, and must vanish.
 
 \begin{proof}[Verification and conclusion of Theorem~\ref{thm:construct40}]
 The following loops give the complete check, implemented in
-\code{checks/izumi.py}. Complex conjugation is performed on the
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/izumi.py}{\code{checks/izumi.py}}. Complex conjugation is performed on the
 input expressions by changing the sign of $i$.
 \begin{enumerate}
 \item Close each table under the two or three rules, comparing at
@@ -8398,7 +8085,7 @@ distinguish entries, and equal nonzero residues have like factors,
 so the lemma applies to their differences.
 \end{proof}
 
-The alternative check \code{independent/c5.py} expands even the
+The alternative check \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/independent/c5.py}{\code{independent/c5.py}} expands even the
 positions outside the charge constraint. It uses polynomial
 reduction in $z=e^{2\pi i/60},\rho,60x$ by $\Phi_{60}(z)$,
 $\rho^2-\phi$ and the displayed expression for $3600x^2$.
@@ -8435,8 +8122,9 @@ at each step.
 \]
 In the last row, categories with no positive conjugate can have
 only the two quadratic rings of Theorem~\ref{thm:exceptions}.
-Both also occur among the six rings with one moving pair in the
-positive case. Three moving pairs give one
+Both occur among the five rings with one moving pair and
+static codegrees at least four. Codegree three gives $(2,144)$
+by Section~\ref{quad:obthree}. Three moving pairs give one
 ring, and two moving pairs give two more.
 
 Every row has a model by Table~\ref{tab:models}. In particular
@@ -8480,14 +8168,11 @@ The National Natural Science Foundation of China supported this work (Grant~1247
 \raggedright
 \bibitem{abdp} M. A. Alekseyev, W. Bruns, J. Dong and S. Palcoux, Classifying integral Grothendieck rings up to rank 5 and beyond, \emph{Lett. Math. Phys.} \textbf{116} (2026), article 141. \href{https://doi.org/10.1007/s11005-026-02164-7}{doi:10.1007/s11005-026-02164-7}. \href{https://arxiv.org/abs/2507.07023}{arXiv:2507.07023}, \href{https://arxiv.org/src/2507.07023v2/anc/appendices.pdf}{appendices}.
 
-
 \bibitem{arhHI} C. Arhancet, Haagerup symmetries of the $E_8$ theory and conformal nets at central charge eight, \href{https://hexagonmath.org/2611.00034v2}{Hexagon 2611.00034v2} (2026).
-
 
 \bibitem{r9Bischoff} M. Bischoff, A remark on CFT realization of quantum doubles of subfactors: case index $<4$, \emph{Lett. Math. Phys.} \textbf{106} (2016), 341--363. \href{https://doi.org/10.1007/s11005-016-0816-z}{doi:10.1007/s11005-016-0816-z}. \href{https://arxiv.org/abs/1506.02606}{arXiv:1506.02606}.
 
 \bibitem{BJ} M.~Bischoff and C.~Jones, \href{https://doi.org/10.1007/s00029-021-00725-3}{\emph{Computing fusion rules for spherical $G$-extensions of fusion categories}}, Selecta Math. (N.S.) \textbf{28} (2022), Paper No.~26.
-
 
 \bibitem{Cauchy} P. Bruillard, S.-H. Ng, E. C. Rowell and Z. Wang, Rank-finiteness for modular categories, \emph{J. Amer. Math. Soc.} 29 (2016), 857--881, \href{https://arxiv.org/abs/1310.7050}{arXiv:1310.7050}.
 
@@ -8495,14 +8180,13 @@ The National Natural Science Foundation of China supported this work (Grant~1247
 
 \bibitem{burNat} S. Burciu and S. Natale, Fusion rules of equivariantizations of fusion categories, \emph{J. Math. Phys.} \textbf{54} (2013), 013511. \href{https://arxiv.org/abs/1206.6625}{arXiv:1206.6625}.
 
-\bibitem{r9CGGH} S. Carpi, T. Gaudio, L. Giorgetti and R. Hillier, Haploid algebras in $C^*$-tensor categories and the Schellekens list, \emph{Comm. Math. Phys.} \textbf{402} (2023), 169--212. \href{https://doi.org/10.1007/s00220-023-04722-9}{doi:10.1007/s00220-023-04722-9}.
+\bibitem{r9CGGH} S. Carpi, T. Gaudio, L. Giorgetti and R. Hillier, Haploid algebras in $C^*$-tensor categories and the Schellekens list, \emph{Comm. Math. Phys.} \textbf{402} (2023), 169--212. \href{https://doi.org/10.1007/s00220-023-04722-9}{doi:10.1007/s00220-023-04722-9}. \href{https://arxiv.org/abs/2211.12790}{arXiv:2211.12790}.
 
 \bibitem{modelsCKMP} P. Cellini, V. G. Kac, P. M\"oseneder Frajria and P. Papi, Decomposition rules for conformal pairs associated to symmetric spaces and abelian subalgebras of $\mathbb Z_2$-graded Lie algebras, \emph{Adv. Math.} \textbf{207} (2006), 156--204. \href{https://arxiv.org/abs/math-ph/0506043}{arXiv:math-ph/0506043}.
 
 \bibitem{modelsCLS} Y. Choi, D.-C. Lu and Z. Sun, Self-duality under gauging a non-invertible symmetry, \emph{J. High Energy Phys.} \textbf{2024}, no.~1, article 142. \href{https://arxiv.org/abs/2310.19867}{arXiv:2310.19867}.
 
-\bibitem{modelsCRT} R. Coquereaux, R. Rais and E.~H. Tahri, Exceptional quantum subgroups for the rank two Lie algebras $B_2$ and $G_2$, \emph{J. Math. Phys.} \textbf{51} (2010), 092302. \href{https://doi.org/10.1063/1.3476319}{doi:10.1063/1.3476319}.
-
+\bibitem{modelsCRT} R. Coquereaux, R. Rais and E.~H. Tahri, Exceptional quantum subgroups for the rank two Lie algebras $B_2$ and $G_2$, \emph{J. Math. Phys.} \textbf{51} (2010), 092302. \href{https://doi.org/10.1063/1.3476319}{doi:10.1063/1.3476319}. \href{https://arxiv.org/abs/1001.5416}{arXiv:1001.5416}.
 
 \bibitem{mod:CKM} T.~Creutzig, S.~Kanade and R.~McRae,
 Tensor categories for vertex operator superalgebra extensions,
@@ -8512,84 +8196,69 @@ Tensor categories for vertex operator superalgebra extensions,
 
 \bibitem{DMNOnear} A. Davydov, M. M\"uger, D. Nikshych and V. Ostrik, The Witt group of non-degenerate braided fusion categories, \emph{J. Reine Angew. Math.} \textbf{677} (2013), 135--177. \href{https://arxiv.org/abs/1009.2117}{arXiv:1009.2117}.
 
-
 \bibitem{nearDLN} C. Dong, X. Lin and S.-H. Ng, Congruence property in conformal field theory, \emph{Algebra Number Theory} \textbf{9} (2015), 2121--2166. \href{https://arxiv.org/abs/1201.6644}{arXiv:1201.6644}.
+
+\bibitem{rankfour} J.~Dong, S.~Palcoux and A.~Plessis, \emph{Grothendieck rings of complex fusion categories: rank 4}, \href{https://hexagonmath.org/2611.00645}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank4.pdf}{2611.00645v4} (2026).
 
 \bibitem{dpw} J. Dong, S. Palcoux and K. Wang, Grothendieck rings of near-Tambara--Yamagami fusion categories, \href{https://arxiv.org/abs/2610.35574}{arXiv:2610.35574} (2026).
 
-
-\bibitem{rankfour} J. Dong, S. Palcoux and A. Plessis,
-\emph{Grothendieck rings of complex fusion categories: rank 4},
-\href{https://hexagonmath.org/2611.00645}{Hexagon 2611.00645} (2026).
-
 \bibitem{dongnear} J. Dong and A. Schopieray, Near-integral fusion, \href{https://arxiv.org/abs/2407.15955}{arXiv:2407.15955}.
-
 
 \bibitem{LagDGNO} V. Drinfeld, S. Gelaki, D. Nikshych and V. Ostrik, Group-theoretical properties of nilpotent modular categories, \emph{Algebra Number Theory} \textbf{4} (2010), 123--154. \href{https://arxiv.org/abs/0704.0195}{arXiv:0704.0195}.
 
-\bibitem{EJP} C. Edie-Michell, C. Jones and J. Plavnik, Fusion rules for $\Z/2\Z$ permutation gauging, \emph{J. Math. Phys.} \textbf{60} (2019), 102302.
+\bibitem{modelsTT} C. Edie-Michell, A complete classification of unitary fusion categories tensor generated by an object of dimension $\frac{1+\sqrt5}{2}$, \emph{Int. Math. Res. Not. IMRN} \textbf{2022} (2022), 801--845. \href{https://doi.org/10.1093/imrn/rnaa052}{doi:10.1093/imrn/rnaa052}.
 
 \bibitem{edie} C. Edie-Michell, Classifying fusion categories $\otimes$-generated by an object of small Frobenius--Perron dimension, \emph{Selecta Math. (N.S.)} \textbf{26} (2020), article 24. \href{https://doi.org/10.1007/s00029-020-0550-3}{doi:10.1007/s00029-020-0550-3}. \href{https://arxiv.org/abs/1810.05717}{arXiv:1810.05717}.
 
 \bibitem{mod:EM} C. Edie-Michell, Type II quantum subgroups of $\mathfrak{sl}_N$. I. Symmetries of local modules, with an appendix by T. Gannon, \emph{Commun. Amer. Math. Soc.} \textbf{3} (2023), 112--165. \href{https://arxiv.org/abs/2102.09065}{arXiv:2102.09065}.
 
-\bibitem{modelsTT} C. Edie-Michell, A complete classification of unitary fusion categories tensor generated by an object of dimension $\frac{1+\sqrt5}{2}$, \emph{Int. Math. Res. Not. IMRN} \textbf{2022} (2022), 801--845. \href{https://doi.org/10.1093/imrn/rnaa052}{doi:10.1093/imrn/rnaa052}.
-
+\bibitem{EJP} C. Edie-Michell, C. Jones and J. Plavnik, Fusion rules for $\Z/2\Z$ permutation gauging, \emph{J. Math. Phys.} \textbf{60} (2019), 102302. \href{https://arxiv.org/abs/1804.01657}{arXiv:1804.01657}.
 
 \bibitem{EGNO} P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, \emph{Tensor Categories}, Mathematical Surveys and Monographs \textbf{205}, American Mathematical Society, 2015. \href{https://doi.org/10.1090/surv/205}{doi:10.1090/surv/205}.
 
 \bibitem{eno} P. Etingof, D. Nikshych and V. Ostrik, \emph{On fusion categories}, Ann. of Math. (2) \textbf{162} (2005), 581--642. \href{https://doi.org/10.4007/annals.2005.162.581}{doi:10.4007/annals.2005.162.581}; \href{https://arxiv.org/abs/math/0203060}{updated arXiv version}.
 
-\bibitem{enoWGT} P. Etingof, D. Nikshych and V. Ostrik, Weakly group-theoretical and solvable fusion categories, \emph{Adv. Math.} \textbf{226} (2011), 176--205.
-
+\bibitem{enoWGT} P. Etingof, D. Nikshych and V. Ostrik, Weakly group-theoretical and solvable fusion categories, \emph{Adv. Math.} \textbf{226} (2011), 176--205. \href{https://arxiv.org/abs/0809.3031}{arXiv:0809.3031}.
 
 \bibitem{mod:EG} D. E. Evans and T. Gannon, Near-group fusion categories and their doubles, \emph{Adv. Math.} \textbf{255} (2014), 586--640. \href{https://doi.org/10.1016/j.aim.2013.12.014}{doi:10.1016/j.aim.2013.12.014}.
 
-
-\bibitem{FSNat} J. Fuchs and C. Schweigert, Internal natural transformations and Frobenius algebras in the Drinfeld center, \emph{Transform. Groups} \textbf{28} (2023), 733--768. \href{https://doi.org/10.1007/s00031-021-09678-5}{doi:10.1007/s00031-021-09678-5}.
+\bibitem{FSNat} J. Fuchs and C. Schweigert, Internal natural transformations and Frobenius algebras in the Drinfeld center, \emph{Transform. Groups} \textbf{28} (2023), 733--768. \href{https://doi.org/10.1007/s00031-021-09678-5}{doi:10.1007/s00031-021-09678-5}. \href{https://arxiv.org/abs/2008.04199}{arXiv:2008.04199}.
 
 \bibitem{mod:Gan} T.~Gannon, Exotic quantum subgroups and extensions
 of affine Lie algebra VOAs, Part I,
 \href{https://arxiv.org/abs/2301.07287}{arXiv:2301.07287}.
 
+\bibitem{gnn} S. Gelaki, D. Naidu and D. Nikshych, Centers of graded fusion categories, \emph{Algebra Number Theory} \textbf{3} (2009), 959--990. \href{https://arxiv.org/abs/0905.3117}{arXiv:0905.3117}.
 
-\bibitem{r9GarjaniArdonne} B. Majidzadeh Garjani and E. Ardonne, Anyon chains with pairing terms, \emph{J. Phys. A: Math. Theor.} \textbf{50} (2017), 135201, \href{https://arxiv.org/abs/1608.04927}{arXiv:1608.04927}.
-
-
-\bibitem{gnn} S. Gelaki, D. Naidu and D. Nikshych, Centers of graded fusion categories, \emph{Algebra Number Theory} \textbf{3} (2009), 959--990.
-
-\bibitem{ehcat} P. Grossman, S. Morrison, D. Penneys, E. Peters and N. Snyder, The extended Haagerup fusion categories, \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{56} (2023), 589--664. \href{https://smf.emath.fr/publications/les-categories-de-fusion-haagerup-etendues}{Published version}.
+\bibitem{ehcat} P. Grossman, S. Morrison, D. Penneys, E. Peters and N. Snyder, The extended Haagerup fusion categories, \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{56} (2023), 589--664. \href{https://smf.emath.fr/publications/les-categories-de-fusion-haagerup-etendues}{Published version}. \href{https://arxiv.org/abs/1810.06076}{arXiv:1810.06076}.
 
 \bibitem{grossman} P. Grossman and N. Snyder, Quantum subgroups of the Haagerup fusion categories, \emph{Comm. Math. Phys.} \textbf{311} (2012), 617--643.
 
 \bibitem{modelsGS} P. Grossman and N. Snyder, The Brauer--Picard group of the Asaeda--Haagerup fusion categories, \emph{Trans. Amer. Math. Soc.} \textbf{368} (2016), 2289--2331. \href{https://arxiv.org/abs/1202.4396}{arXiv:1202.4396}.
 
-
 \bibitem{Hoshi12} A.~Hoshi, Complete solutions to a family of Thue equations of degree $12$, \emph{J. Th\'eor. Nombres Bordeaux} 29 (2017), 549--568. \href{https://doi.org/10.5802/jtnb.991}{DOI}.
-
 
 \bibitem{huangHI} T.-C. Huang, Haagerup conformal field theory at central charge eight, \href{https://arxiv.org/abs/2610.14441v2}{arXiv:2610.14441v2} (2026).
 
-\bibitem{fibTT} M. Izumi, S. Morrison and D. Penneys, Quotients of $A_2*T_2$, \emph{Canad. J. Math.} \textbf{68} (2016), 999--1022. \href{https://doi.org/10.4153/CJM-2015-017-4}{doi:10.4153/CJM-2015-017-4}.
+\bibitem{modelsIzumi} M. Izumi, A Cuntz algebra approach to the classification of near-group categories, \emph{Proc. Centre Math. Appl. Austral. Nat. Univ.} \textbf{46} (2017), 222--343. \href{https://arxiv.org/abs/1512.04288}{arXiv:1512.04288}.
 
-\bibitem{mod:Izumi3} M. Izumi, The classification of $3^n$ subfactors and related fusion categories, \emph{Quantum Topol.} \textbf{9} (2018), 473--562. \href{https://doi.org/10.4171/QT/113}{doi:10.4171/QT/113}.
+\bibitem{mod:Izumi3} M. Izumi, The classification of $3^n$ subfactors and related fusion categories, \emph{Quantum Topol.} \textbf{9} (2018), 473--562. \href{https://doi.org/10.4171/QT/113}{doi:10.4171/QT/113}. \href{https://arxiv.org/abs/1609.07604}{arXiv:1609.07604}.
 
 \bibitem{mod:IzumiLR} M. Izumi, The structure of sectors associated with Longo--Rehren inclusions. II. Examples, \emph{Rev. Math. Phys.} \textbf{13} (2001), 603--674. \href{https://doi.org/10.1142/S0129055X01000818}{doi:10.1142/S0129055X01000818}.
 
-\bibitem{modelsIJMS} M. Izumi, V.~F.~R. Jones, S. Morrison and N. Snyder, Subfactors of index less than 5, part 3: quadruple points, \emph{Comm. Math. Phys.} \textbf{316} (2012), 531--554. \href{https://doi.org/10.1007/s00220-012-1472-5}{doi:10.1007/s00220-012-1472-5}.
+\bibitem{modelsIJMS} M. Izumi, V.~F.~R. Jones, S. Morrison and N. Snyder, Subfactors of index less than 5, part 3: quadruple points, \emph{Comm. Math. Phys.} \textbf{316} (2012), 531--554. \href{https://doi.org/10.1007/s00220-012-1472-5}{doi:10.1007/s00220-012-1472-5}. \href{https://arxiv.org/abs/1109.3190}{arXiv:1109.3190}.
 
 \bibitem{modelsIMP} M. Izumi, S. Morrison and D. Penneys, Fusion categories between $C\boxtimes D$ and $C*D$, \href{https://arxiv.org/abs/1308.5723}{arXiv:1308.5723} (2013). The abridged published version is \cite{fibTT}.
 
-\bibitem{modelsIzumi} M. Izumi, A Cuntz algebra approach to the classification of near-group categories, \emph{Proc. Centre Math. Appl. Austral. Nat. Univ.} \textbf{46} (2017), 222--343. \href{https://arxiv.org/abs/1512.04288}{arXiv:1512.04288}.
+\bibitem{fibTT} M. Izumi, S. Morrison and D. Penneys, Quotients of $A_2*T_2$, \emph{Canad. J. Math.} \textbf{68} (2016), 999--1022. \href{https://doi.org/10.4153/CJM-2015-017-4}{doi:10.4153/CJM-2015-017-4}.
 
 \bibitem{kirOstrik} A. Kirillov Jr. and V. Ostrik, On a $q$-analogue of the McKay correspondence and the ADE classification of $\widehat{\mathfrak{sl}}_2$ conformal field theories, \emph{Adv. Math.} \textbf{171} (2002), 183--227. \href{https://arxiv.org/abs/math/0101219}{arXiv:math/0101219}.
 
-
 \bibitem{lpr} Z. Liu, S. Palcoux and Y. Ren, Classification of Grothendieck rings of complex fusion categories of multiplicity one up to rank six, \emph{Lett. Math. Phys.} \textbf{112} (2022), article 54. \href{https://doi.org/10.1007/s11005-022-01542-1}{doi:10.1007/s11005-022-01542-1}.
 
+\bibitem{r9GarjaniArdonne} B. Majidzadeh Garjani and E. Ardonne, Anyon chains with pairing terms, \emph{J. Phys. A: Math. Theor.} \textbf{50} (2017), 135201, \href{https://arxiv.org/abs/1608.04927}{arXiv:1608.04927}.
 
 \bibitem{mengKlein} Y. Meng and Z. Yu, Classification of some $\Z/2\Z\times\Z/2\Z$-quadratic fusion categories of rank 6, \href{https://arxiv.org/abs/2608.06064v2}{arXiv:2608.06064v2} (2026).
-
 
 \bibitem{MugerCenter} M. M\"uger,
 \emph{From subfactors to categories and topology II:
@@ -8597,25 +8266,25 @@ The quantum double of tensor categories and subfactors},
 J. Pure Appl. Algebra \textbf{180} (2003), no.~1--2, 159--219.
 \href{https://doi.org/10.1016/S0022-4049(02)00248-7}{doi:10.1016/S0022-4049(02)00248-7}.
 
-
-\bibitem{NS} S.-H. Ng and P. Schauenburg, Frobenius--Schur indicators and exponents of spherical categories, \emph{Adv. Math.} \textbf{211} (2007), 34--71.
-
 \bibitem{nearGen} S.-H. Ng and P. Schauenburg, Congruence subgroups and generalized Frobenius--Schur indicators, \emph{Comm. Math. Phys.} \textbf{300} (2010), 1--46.
+
+\bibitem{NS} S.-H. Ng and P. Schauenburg, Frobenius--Schur indicators and exponents of spherical categories, \emph{Adv. Math.} \textbf{211} (2007), 34--71. \href{https://arxiv.org/abs/math/0601012}{arXiv:math/0601012}.
 
 \bibitem{ostrik2} V. Ostrik, Fusion categories of rank 2, \emph{Math. Res. Lett.} \textbf{10} (2003), 177--183.
 
-\bibitem{ostrik3} V. Ostrik, Pivotal fusion categories of rank 3, \emph{Mosc. Math. J.} \textbf{15} (2015), 373--396.
-
 \bibitem{ostrikcode} V. Ostrik, On formal codegrees of fusion categories, \emph{Math. Res. Lett.} \textbf{16} (2009), 895--901.
 
-\bibitem{Class6Rank5} S. Palcoux, Grothendieck rings of complex fusion categories: rank 5, \href{https://hexagonmath.org/2611.00986}{Hexagon 2611.00986} (2026).
+\bibitem{ostrik3} V. Ostrik, Pivotal fusion categories of rank 3, \emph{Mosc. Math. J.} \textbf{15} (2015), 373--396.
 
-\bibitem{RankThreeSeries} S. Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 3}, \href{https://hexagonmath.org/2611.00642}{Hexagon 2611.00642} (2026).
+\bibitem{RankTwoSeries} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 2}, \href{https://hexagonmath.org/2611.00641}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank2.pdf}{2611.00641v3} (2026).
 
-\bibitem{RankTwoSeries} S. Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 2}, \href{https://hexagonmath.org/2611.00641}{Hexagon 2611.00641} (2026).
+\bibitem{RankThreeSeries} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 3}, \href{https://hexagonmath.org/2611.00642}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank3.pdf}{2611.00642v3} (2026).
 
-\bibitem{palatlas} S. Palcoux, Low-rank Grothendieck rings: an AI-assisted classification project, constructions, and open problems, \href{https://hexagonmath.org/2610.00300v2}{Hexagon 2610.00300v2} (2026). See the associated \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/7905e073e5b01ba6dbe6d772fe9e8eed349d3746/manuscripts/rank6/papers}{census through multiplicity nine} (29 October 2026).
+\bibitem{Class6Rank5} S.~Palcoux, \emph{Grothendieck rings of complex fusion categories: rank 5}, \href{https://hexagonmath.org/2611.00986}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank5.pdf}{2611.00986v4} (2026).
 
+\bibitem{LI} S.~Palcoux, \emph{Local integrality and Brauer theory for modular categories}, \href{https://hexagonmath.org/2612.06459}{Hexagon} \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf}{2612.06459v2} (2026).
+
+\bibitem{palatlas} S. Palcoux, Low-rank Grothendieck rings: an AI-assisted classification project, constructions, and open problems, \href{https://hexagonmath.org/2610.00300v2}{Hexagon 2610.00300v2} (2026). See the associated \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/9efcd372c12bf8f1fc1af2bc335e9af19d282525/supplements/rank6/merged/census/census_through9.json.gz}{census through multiplicity nine} (29 October 2026).
 
 \bibitem{r6Reutter} D.~Reutter, Uniqueness of unitary structure
 for unitarizable fusion categories,
@@ -8624,23 +8293,19 @@ for unitarizable fusion categories,
 
 \bibitem{schGT} P. Schauenburg, A higher Frobenius--Schur indicator formula for group-theoretical fusion categories, \emph{Comm. Math. Phys.} \textbf{340} (2015), 833--849. \href{https://doi.org/10.1007/s00220-016-2770-0}{Erratum}.
 
+\bibitem{nearSch} A. Schopieray, Categorification of integral group rings extended by one dimension, \emph{J. Lond. Math. Soc.} \textbf{108} (2023), 1617--1641.
+
+\bibitem{nonpseudo} A. Schopieray, Non-pseudounitary fusion, \emph{J. Pure Appl. Algebra} \textbf{226} (2022), 106927. \href{https://arxiv.org/abs/2010.02958}{arXiv:2010.02958}.
 
 \bibitem{SchopierayBlock} A. Schopieray, \emph{The dimension block of a spherical fusion category}, \href{https://arxiv.org/abs/2609.35287}{arXiv:2609.35287} (2026).
 
 \bibitem{nearSWY} A. Schopieray, Y. Wang and Z. Yu, Stretched near-groups, \href{https://arxiv.org/abs/2611.11240}{arXiv:2611.11240} (2026).
 
-\bibitem{nearSch} A. Schopieray, Categorification of integral group rings extended by one dimension, \emph{J. Lond. Math. Soc.} \textbf{108} (2023), 1617--1641.
-
-
-\bibitem{nonpseudo} A. Schopieray, Non-pseudounitary fusion, \emph{J. Pure Appl. Algebra} \textbf{226} (2022), 106927.
-
-
 \bibitem{nearTY} D. Tambara and S. Yamagami, Tensor categories with fusion rules of self-duality for finite abelian groups, \emph{J. Algebra} \textbf{209} (1998), 692--707.
 
-\bibitem{mod:Tener} J. E. Tener, Fusion and positivity in chiral conformal field theory, \emph{Geom. Funct. Anal.} \textbf{34} (2024), 1226--1296. \href{https://doi.org/10.1007/s00039-024-00685-8}{doi:10.1007/s00039-024-00685-8}.
+\bibitem{mod:Tener} J. E. Tener, Fusion and positivity in chiral conformal field theory, \emph{Geom. Funct. Anal.} \textbf{34} (2024), 1226--1296. \href{https://doi.org/10.1007/s00039-024-00685-8}{doi:10.1007/s00039-024-00685-8}. \href{https://arxiv.org/abs/1910.08257}{arXiv:1910.08257}.
 
-
-\bibitem{uribe} B. Uribe, On the classification of pointed fusion categories up to weak Morita equivalence, \emph{Pacific J. Math.} \textbf{290} (2017), 437--466.
+\bibitem{uribe} B. Uribe, On the classification of pointed fusion categories up to weak Morita equivalence, \emph{Pacific J. Math.} \textbf{290} (2017), 437--466. \href{https://arxiv.org/abs/1511.05522}{arXiv:1511.05522}.
 
 \bibitem{wdl} K. Wang, J. Dong and L. Li, Grothendieck rings of strictly weakly integral fusion categories of rank six, \href{https://arxiv.org/abs/2609.23559v2}{arXiv:2609.23559v2} (2026).
 

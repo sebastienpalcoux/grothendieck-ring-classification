@@ -1,5 +1,4 @@
 """Four fixed points. The negative pair with difference 2."""
-from itertools import product
 from fractions import Fraction as Q
 from functools import lru_cache
 from math import isqrt, gcd
@@ -138,14 +137,7 @@ def signed(count):
             continue
         s=Q(C[n],l)
         t=Q(C[e],k)
-        # Norm lower bounds on the positive evaluations of L.
         if 2*t>s:
-            continue
-        deficit=s-t
-        for a,h in w[1:]:
-            if a>=2:
-                deficit-=(Q(C[a],h)-Q(2 if B[a]==1 else Q(1414,1000),h))
-        if deficit>0:
             continue
         count[3]+=1
         residual=Q(1,2)-sum(Q(C[a],h) for a,h in w)
@@ -161,113 +153,33 @@ def square(x):
     return isqrt(x)**2==x
 
 
-def multiples(mass,slots,divs,low=5):
-    if slots==0:
-        if mass==0:
+def costs(room,slots):
+    """Each slot is a positive multiple of its stipulated reciprocal mass."""
+    if not slots:
+        if not room:
             yield ()
         return
-    for x in divs:
-        if x<low or x*mass>slots or x*mass<1:
-            continue
-        for tail in multiples(mass-Q(1,x),slots-1,divs,x):
-            yield (x,)+tail
-
-
-def ordinary(n,l,e,k,w,z):
-    budget=(Q(1,8)-cost(e,k)-sum(cost(a,h) for a,h in w))/2-cost(n,l)
-    mass=Q(1,2)-Q(C[n],l)
-    odds=sorted(g for g in z if g%2)
-    free=[]
-    for i in range(1,n):
-        for h in div(k):
-            if k//h*B[e]%B[i] or h*h*B[i]%8 or cost(i,h)>budget or mass*h<=C[i]:
-                continue
-            free.append((i,h))
-    # Two moving extra pairs would cost at least (.5-s)^2/4.
-    if budget>=mass*mass/4:
-        for i,h in free:
-            for j,a in free:
-                if (i,h)<=(j,a) and Q(C[i],h)+Q(C[j],a)==mass and cost(i,h)+cost(j,a)<=budget:
-                    yield ((i,h),(j,a)),()
-    for p in [()]+[(u,) for u in free]:
-        if any(h*B[i]*C[i]%8 for i,h in p):
-            continue
-        if (M[n]*(k//l)+sum(M[i]*(k//h) for i,h in p))%k:
-            continue
-        if (M[n]*T[n]*(k//l)+sum(M[i]*T[i]*(k//h) for i,h in p))%k:
-            continue
-        residual=mass-sum(Q(C[i],h) for i,h in p)
-        for f in multiples(residual,4-2*len(p),div(k)):
-            if [x for x in f if x%2]!=odds:
-                continue
-            if len(f)==len(set(f)):
-                weight=B[n]*(B[p[0][0]] if p else 1)*2**(1+len(p))
-                for h in f:
-                    weight*=h
-                if not square(weight):
-                    continue
-            yield p,f
-
-
-def outputs():
-    counts=Counter()
-    for row in sorted(signed(counts)):
-        n,l,e,k,w,z=row
-        if len(z) and z[0]!=z[1] and not square(B[e]*B[w[0][0]]*z[0]*z[1]):
-            continue
-        yield row,list(ordinary(*row))
-
-
-def dimensions():
-    # p=u+2m sqrt(2) and d_X=2(a+b sqrt(2)).
-    # Sort fixed objects lexicographically by b, then a.
-    for m in range(1,5):
-        for b in product(range(6),repeat=4):
-            if b!=tuple(sorted(b)) or 2*m*m+sum(x*x for x in b)!=35:
-                continue
-            for a in product(range(9),repeat=4):
-                z=139-2*sum(x*x for x in a)
-                if z<1 or not square(z):
-                    continue
-                u=isqrt(z)
-                if u*m+sum(x*y for x,y in zip(a,b))!=49:
-                    continue
-                if any(x==y==0 for x,y in zip(a,b)):
-                    continue
-                if list(zip(b,a))==sorted(zip(b,a)):
-                    yield u,m,a,b
+    cost=slots[0]
+    for x in range(1,1+room//cost):
+        for rest in costs(room-x*cost,slots[1:]):
+            yield (x,)+rest
 
 
 def run():
-    joint=set()
-    spectra=set()
-    for row,rr in outputs():
-        n,l,e,k,w,z=row
-        ms=Q(M[e],k)+sum(Q(M[i],h) for i,h in w)
-        for p,f in rr:
-            mo=Q(M[n],l)+sum(Q(M[i],h) for i,h in p)
-            joint.add((n,l,e,k,mo,ms))
-            if (mo-ms)%4==0:
-                spectra.add((n,l,e,k,p,f))
-    assert all(a[-1].denominator==a[-2].denominator==1 for a in joint)
-    print("Difference two: indices, scales and positive squared lengths")
-    print(sorted(tuple(map(int,a)) for a in joint))
-    assert spectra=={(3,56,1,56,(),(8,8,28,28))}
-    print("Congruent lengths:",sorted(spectra))
-    dims=list(dimensions())
-    print("Dimension vectors (u,m,a,b):",dims)
-    assert dims==[(3,1,(2,3,4,6),(2,2,3,4)),(5,2,(1,2,4,6),(1,1,3,4))]
-    for u,m,a,b in dims:
-        rows=[]
-        for r in product(range(-2,3),repeat=5):
-            if sum(i*i for i in r)+r[0]**2!=6:
-                continue
-            if u*r[0]+sum(x*y for x,y in zip(a,r[1:]))!=-1:
-                continue
-            if 2*m*r[0]+sum(x*y for x,y in zip(b,r[1:]))==0:
-                rows.append(r)
-        print("Rational rows at eight for u =",u,rows)
-        assert len(rows)==1
+    counts=Counter()
+    records=[]
+    for n,l,e,k,w,z in signed(counts):
+        if len(z) and z[0]!=z[1] and not square(B[e]*B[w[0][0]]*z[0]*z[1]):
+            continue
+        opt=list(costs(Q(1,2)-Q(C[n],l),[Q(2,h) for i,h in w]+[Q(1,f) for f in z]))
+        j,h=w[0]
+        records.append((n,l,e,k,j,h,tuple(sorted(set(x[0] for x in opt)))))
+    rows=sorted({tuple(r[:-1])+(x,) for r in records for x in r[-1]})
+    assert len(records)==15 and len(rows)==6
+    print("Difference two: signed records before the unit coefficient",len(records))
+    print("  possible (n, l, e, k, j, h, x) by ordinary index")
+    for i in sorted({r[0] for r in rows}):
+        print(" ",[r for r in rows if r[0]==i])
 
 
 if __name__=="__main__":

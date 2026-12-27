@@ -1,0 +1,149 @@
+\section{Two integral orders}\label{sec:orders}
+The basic arguments apply to any rank $r$. Our conventions for
+fusion categories, their centers, gradings and module categories
+are those of \cite[Chapters~4, 7 and~8]{EGNO}. A character
+will usually mean a scalar representation. When a matrix
+representation is possible we specify whether we take the trace
+or the scalar by which a central element acts.
+
+\subsection{Sphericalization}
+The sphericalization $\cS\to\cC$ has two lifts of each simple,
+interchanged by the negative lift $\varepsilon$ of the unit
+\cite[\S7.21]{EGNO}. Their spherical dimensions are opposite,
+with square the positive squared norm of the simple
+\cite[Theorem~2.3]{eno}. Choose the lift of positive dimension
+$e_X$ unless indicated otherwise. This choice respects duality.
+The two dimension functions on the lifts have values
+\[
+ (d_X,d_X),\quad(e_X,-e_X),\qquad
+ D=\sum_Xd_X^2,\quad E=\sum_Xe_X^2 .
+\]
+We use the two quotient rings
+\[
+ R=K_0(\cS)/(\varepsilon-1)=K_0(\cC),\qquad
+ T=K_0(\cS)/(\varepsilon+1)
+\]
+with bases given by the chosen lifts. Call them ordinary and
+signed. The ordinary and signed structure constants are sums
+and differences of the two multiplicities in a lifted product.
+In particular the two orders agree modulo two. For any actual
+object with images $u_R,u_T$ in the indicated bases we have
+\begin{equation}\label{eq:norm4}
+      \|u_R\|^2-\|u_T\|^2\in4\Z_{\ge0},
+\end{equation}
+since the two multiplicities $a,b$ contribute $4ab$.
+Here and below the basis is orthonormal.
+
+A \emph{spherical section} is a choice of one lift of each simple,
+including the unit, closed under tensor constituents and duals.
+The resulting full subcategory maps equivalently to $\cC$ by
+the bijections on simple morphism spaces. This gives a spherical
+structure. Conversely a spherical structure selects just such a
+section. On a simple $X$ its pivotal map has trace $\pm e_X$,
+which determines it in the one-dimensional space $\Hom(X,X^{**})$.
+Monoidality gives closure. In this basis $T$ has the ordinary multiplication table.
+
+A \emph{positive conjugate} means a Galois conjugate with
+$E=D$, equipped with its canonical positive spherical structure
+\cite[Proposition~8.23]{eno}. Transport of scalars along an
+automorphism of $\C$ extending a prescribed embedding preserves
+the tensor coefficients. We may transport the spherical structure
+back, though positivity may be lost. When $D$ is rational it
+is integral and $\cC$ itself is pseudo-unitary
+\cite[Proposition~8.24]{eno}. This is the weakly integral case.
+
+\subsection{The trace and the fields}
+Let $\tau$ take the coefficient of the unit in either order.
+One has $\tau(XY^*)=\delta_{X,Y}$, since the dual of the chosen
+lift is the chosen lift of the dual. Left multiplication is
+closed under adjoints for the form $\tau(xy^*)$, with $*$
+conjugate-linear on complex scalars. In particular both
+complexified orders are semisimple. For each simple module
+$\lambda$ of degree $n_\lambda$ write $\tr_\lambda$ for its
+trace, $\chi_\lambda$ for its central character and $f_\lambda$
+for its formal codegree, so
+\begin{equation}\label{eq:tau}
+ \tau(u)=\sum_\lambda\frac{\tr_\lambda(u)}{f_\lambda},
+ \quad \sum_\lambda n_\lambda/f_\lambda=1,\quad
+ \sum_\lambda n_\lambda^2=r,\quad
+ \sum_X|\tr_\lambda(X)|^2=n_\lambda f_\lambda .
+\end{equation}
+Indeed $\tau$ is a faithful positive trace, and
+$\sum_X\tr_\lambda(X)X^*$ is $f_\lambda$ times the central
+idempotent of $\lambda$ by trace duality. Taking its trace gives
+the last formula. Its coefficients are algebraic integers since
+all eigenvalues occur in the regular representation. Thus
+$f_\lambda$ is integral and totally positive, by the same
+formula for the conjugate modules. The codegrees of the full
+sphericalization are $2f_\lambda$ from the two lists. The traces
+are cyclotomic by \cite[Theorem~8.51]{eno} for $\cS$.
+
+For a scalar representation we use a single letter $\chi$ for
+both the trace and the module. We have
+$\chi(X^*)=\overline{\chi(X)}$. Each $|\chi(X)|\le d_X$ by
+spectral domination upstairs. The codegrees of $d$ and $e$ are
+$D$ and $E$. On a commutative order the rows $\chi/\sqrt{f_\chi}$
+form a unitary matrix. Duality, extended linearly, exchanges
+conjugate idempotents, so the number of real rows equals the
+number of self-dual simples. The multiplication table is recovered by
+\begin{equation}\label{eq:recover}
+ [XY:Z]=\sum_\chi
+    \frac{\chi(X)\chi(Y)\overline{\chi(Z)}}{f_\chi}.
+\end{equation}
+The possible noncommutative algebra at rank six is
+$\C\oplus\C\oplus M_2(\C)$, since each order has a scalar
+representation. The Casimir element $\sum_X XX^*$ acts on
+$\lambda$ by $n_\lambda f_\lambda$, by trace duality on matrix
+units. In $R$ this is at most $D$ by the positive dimension vector.
+In particular there are at most two conjugate dimension rows
+in a noncommutative order.
+
+\begin{lemma}[The projected order]\label{lem:index}
+For a scalar row $\chi$ let $B$ be the image of its order
+in $L=\Q(\chi)$, let $h=[\cO_L:B]$, and let $M$ be the integral
+kernel. Then
+\[
+    N_{L/\Q}(f_\chi)=|\disc L|\,h^2\det\operatorname{Gram}(M).
+\]
+For a dimension row the last determinant is at least
+$1+\rank M$. In a commutative order the absolute discriminant
+is the product of all codegrees.
+\end{lemma}
+\begin{proof}
+Extend a basis of $M$ by lifts of a basis of $B$ and project the
+lifts orthogonally off $M$. This preserves the full Gram
+determinant one. By \eqref{eq:tau} the projected pairing is
+$\Tr_{L/\Q}(a\bar b/f_\chi)$, of determinant
+$|\disc L|h^2/N_{L/\Q}(f_\chi)$. This proves the formula.
+For a dimension row no vector supported at one position belongs
+to $M$ except zero. Take a nonzero maximal minor of the matrix
+of a basis of $M$ in rows. Each selected column can be replaced
+by one outside the minor while keeping it nonzero. Otherwise a
+linear form killing all other columns would give a vector with
+just one nonzero coordinate in $M\otimes\Q$. Apply Cauchy--Binet
+to the resulting distinct minors. The last assertion follows by
+taking the squared absolute determinant of the character table.
+\end{proof}
+
+\begin{lemma}[Local factors]\label{lem:localfactor}
+Suppose either order is commutative, with rational algebra
+$\prod_i L_i$ and maximal order $\cO=\prod_i\cO_i$. Write $B$
+for the order, $f_i$ for the codegree in the indicated embedding
+and $\mathfrak D_{L_i}$ for the different. Then
+\begin{equation}\label{eq:different}
+        (B:\cO)=\prod_i f_i\,\mathfrak D_{L_i}^{-1}.
+\end{equation}
+If a rational row has codegree of $p$-valuation one, its block
+over $\Z_p$ is the fiber product over $\F_p$ of $\Z_p$ and the
+integers of a totally ramified extension of $\Q_p$. In the latter,
+the conductor is the maximal ideal. Under tame ramification the second
+codegree also has $p$-valuation one.
+\end{lemma}
+\begin{proof}
+The unit trace gives a perfect pairing $\tau(uv)$ in either
+order. Apply \cite[Proposition~6.1 and Lemma~6.2]{LI}
+locally. For the rational factor the conductor is $p\Z_p$,
+so the common quotient is $\F_p$. The valuation assertion
+also follows from \cite[Proposition~6.12]{LI}, which applies
+to scalar decomposition columns even without commutativity.
+\end{proof}

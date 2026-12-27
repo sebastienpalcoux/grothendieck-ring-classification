@@ -1,17 +1,15 @@
 # Local integrality and Brauer theory for modular categories
 
-[Read the paper · 50 pages](Local_Integrality_and_Brauer_Theory.pdf) · [LaTeX source](Local_Integrality_and_Brauer_Theory.tex) · [Computational supplement](#computational-supplement)
+[Read the paper · 85 pages](Local_Integrality_and_Brauer_Theory.pdf) · [LaTeX source](Local_Integrality_and_Brauer_Theory.tex) · [Computational supplement](#computational-supplement)
 
-Extracted from [hexagon:2612.04377v3](https://hexagonmath.org/2612.04377v3) and developed by GPT-6.3 Astra, as suggested by Dmitri Nikshych.
-
-In their rank-eight paper [PW], Sébastien Palcoux and Kai Wang prove local integrality in [Theorem 2.1, p. 27](https://hexagonmath.org/pdf/2612.04377v3#page=27) and identify the blocks as connected components in [Corollary 2.2, p. 28](https://hexagonmath.org/pdf/2612.04377v3#page=28).
+*Suggested by Dmitri Nikshych and prompted by Sebastien Palcoux to GPT-6.3 Astra. Human verification is pending.*
 
 The PDF and the self-contained LaTeX file are two forms of the same manuscript. The source includes the bibliography and the vector figure. No external data files are needed to build the paper.
 
 ## Reading guide
 
-- Part I (Sections 2–8) proves local integrality, constructs the completed block orders and studies defect, height, Frobenius and factorization.
-- Part II (Sections 9–13) uses a Tannakian subcategory to define relative defect groups and construct the normalizer correspondence.
+- Part I (Sections 2–8) proves local integrality, constructs the completed block orders and studies defect, height, Frobenius and factorization. Section 5 relates induction to decomposition numbers, indicators and sphericalization. Proposition 5.19 gives a descent criterion and applies to every fusion category of rank at most three. Section 6 determines the local matrices at half defect in a spherical center and constrains scalar characters of codegree three in either quotient order. Theorem 6.18 determines all possible ranks and dimension lists when three ramifies in the irrational global dimension field under those hypotheses. Lemma 6.19, Theorem 6.20, Corollary 6.21 and Proposition 6.22 give simultaneous estimates on rotations and a direct dimension bound in small rank.
+- Part II (Sections 9–13) uses a Tannakian subcategory to define relative defect groups and construct the normalizer correspondence. Section 13 compares the least heights at a prescribed twist in each sector.
 - Part III (Sections 14–21) compares the categorical blocks with ordinary blocks, treats twisted group doubles and studies the refined height-zero counting conjecture.
 
 ## Building the manuscript

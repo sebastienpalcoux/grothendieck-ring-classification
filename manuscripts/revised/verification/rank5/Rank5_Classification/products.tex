@@ -1,0 +1,95 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a3paper,landscape,margin=.69in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{143F60}
+\definecolor{wash}{HTML}{F0F5F8}
+\definecolor{steel}{HTML}{426580}
+\hypersetup{pdftitle={Rank five | Products of the simple classes},
+ pdfauthor={Sébastien Palcoux},pdfsubject={AI-assisted. Complete human verification is pending.},
+ colorlinks=true,urlcolor=deep}
+\DeclareMathOperator{\Rep}{Rep}
+\renewcommand{\Vec}{\operatorname{Vec}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+% Preserve large operators and delimiters when copying text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\begin{document}
+{\sffamily\color{deep}\large\bfseries RANK FIVE\hfill
+\normalfont\sffamily Grothendieck rings of complex fusion categories\enspace / \enspace Products}
+\par\vspace{1.5em}
+{\LARGE\bfseries Products of the simple classes}
+\par\medskip
+The basis is $1,A,B,X,Y$. Products commute, and the dual of $U$ is the unique $V$ for which $UV$ contains $1$.
+Rows follow Table~1 in the manuscript, expanding the two choices of group where needed.
+\par\vspace{1.35em}
+\begingroup
+\centering
+\normalsize
+\medmuskip=1.5mu
+\renewcommand{\arraystretch}{1.87}
+\arrayrulecolor{deep}
+\newcommand{\producttable}{%
+\begin{tabular}{>{\color{steel}\sffamily\small}rl*{12}{c}}
+\toprule
+\rowcolor{white}
+ & \textsf{\bfseries Model} & $(a,b)$ & $M_{2,4}$ & $A^2$ & $AB$ & $AX$ & $AY$ & $B^2$ & $BX$ & $BY$ & $X^2$ & $XY$ & $Y^2$\\
+\midrule
+1 & $\Vec_{C_5}$ & $(1,125)$ & $5$ & $B$ & $X$ & $Y$ & $1$ & $Y$ & $1$ & $A$ & $A$ & $B$ & $X$\\
+2 & $\mathrm{TY}(C_4)$ & $(3,164)$ & $44$ & $B$ & $X$ & $1$ & $Y$ & $1$ & $A$ & $Y$ & $B$ & $Y$ & $1+A+B+X$\\
+3 & $\mathrm{TY}(C_2^2)$ & $(5,164)$ & $52$ & $1$ & $X$ & $B$ & $Y$ & $1$ & $A$ & $Y$ & $1$ & $Y$ & $1+A+B+X$\\
+4 & $\Rep(\mathrm{AGL}(1,5))$ & $(3,221)$ & $269$ & $B$ & $X$ & $1$ & $Y$ & $1$ & $A$ & $Y$ & $B$ & $Y$ & $1+A+B+X+3Y$\\
+5 & $C_4+4$ & $(3,244)$ & $556$ & $B$ & $X$ & $1$ & $Y$ & $1$ & $A$ & $Y$ & $B$ & $Y$ & $1+A+B+X+4Y$\\
+6 & $C_2^2+4$ & $(5,244)$ & $564$ & $1$ & $X$ & $B$ & $Y$ & $1$ & $A$ & $Y$ & $1$ & $Y$ & $1+A+B+X+4Y$\\
+7 & $\Rep(C_7\rtimes C_3)$ & $(1,317)$ & $165$ & $B$ & $1$ & $X$ & $Y$ & $A$ & $X$ & $Y$ & $X+2Y$ & $1+A+B+X+Y$ & $2X+Y$\\
+8 & $\mathrm{SU}(2)_4$ & $(5,259)$ & $83$ & $1$ & $B$ & $Y$ & $X$ & $1+A+B$ & $X+Y$ & $X+Y$ & $1+B$ & $A+B$ & $1+B$\\
+9 & $\mathrm{LPR}\ 7$ & $(3,259)$ & $75$ & $1$ & $B$ & $Y$ & $X$ & $1+A+B$ & $X+Y$ & $X+Y$ & $A+B$ & $1+B$ & $A+B$\\
+10 & $\Rep(D_{14})$ & $(5,293)$ & $97$ & $1$ & $B$ & $X$ & $Y$ & $1+A+X$ & $B+Y$ & $X+Y$ & $1+A+Y$ & $B+X$ & $1+A+B$\\
+11 & $\Rep(S_4)$ & $(5,419)$ & $211$ & $1$ & $B$ & $Y$ & $X$ & $1+A+B$ & $X+Y$ & $X+Y$ & $1+B+X+Y$ & $A+B+X+Y$ & $1+B+X+Y$\\
+12 & $\mathrm{LPR}\ 11$ & $(3,419)$ & $203$ & $1$ & $B$ & $Y$ & $X$ & $1+A+B$ & $X+Y$ & $X+Y$ & $A+B+X+Y$ & $1+B+X+Y$ & $A+B+X+Y$\\
+13 & $\mathrm{PSU}(2)_8$ & $(5,461)$ & $233$ & $1$ & $B$ & $Y$ & $X$ & $1+A+B+X+Y$ & $B+X+Y$ & $B+X+Y$ & $1+B+X$ & $A+B+Y$ & $1+B+X$\\
+14 & $(C_3+6)^{C_2}$ & $(5,931)$ & $3539$ & $1$ & $B$ & $Y$ & $X$ & $1+A+B$ & $X+Y$ & $X+Y$ & $1+B+3X+3Y$ & $A+B+3X+3Y$ & $1+B+3X+3Y$\\
+15 & $\mathrm{PSU}(2)_9$ & $(5,671)$ & $363$ & $1+B$ & $A+X$ & $B+Y$ & $X+Y$ & $1+B+Y$ & $A+X+Y$ & $B+X+Y$ & $1+B+X+Y$ & $A+B+X+Y$ & $1+A+B+X+Y$\\
+16 & $\mathrm{PSU}(3)_4$ & $(3,658)$ & $390$ & $1+A+B$ & $A+B+X+Y$ & $B+Y$ & $B+X$ & $1+A+2B+X+Y$ & $A+B+X$ & $A+B+Y$ & $A+Y$ & $1+B$ & $A+X$\\
+17 & $\Rep(A_5)$ & $(5,1093)$ & $1069$ & $1+A+B+X+Y$ & $A+2B+X+Y$ & $A+B+Y$ & $A+B+X$ & $1+2A+2B+X+Y$ & $A+B+X+Y$ & $A+B+X+Y$ & $1+B+X$ & $A+B$ & $1+B+Y$\\
+\bottomrule
+\end{tabular}}
+\newsavebox{\measuretable}
+\setlength{\tabcolsep}{0pt}
+\sbox{\measuretable}{\producttable}
+\setlength{\tabcolsep}{\dimexpr(\linewidth-\wd\measuretable)/28\relax}
+\typeout{Table space \the\tabcolsep}
+\rowcolors{2}{wash}{white}
+\producttable
+\par
+\endgroup
+\vspace{1.6em}
+\begin{minipage}[t]{.314\linewidth}
+{\sffamily\bfseries\color{deep} Identify a ring on the list}\par\smallskip
+For $W_j=\sum_U U^j$ the dot product of $W_2$ and $W_4$
+gives the unique identifier $M_{2,4}$. Alternatively take the
+number $a$ of self-dual classes including the unit, and
+$b=\dim\operatorname{End}(W_1^2)$. The pair $(a,b)$ also suffices.
+\end{minipage}\hfill
+\begin{minipage}[t]{.305\linewidth}
+{\sffamily\bfseries\color{deep} Read the model}\par\smallskip
+$\mathrm{TY}$ denotes a Tambara--Yamagami ring, and
+$\mathrm{PSU}$ the adjoint subcategory of $\mathrm{SU}$ at the
+indicated level. LPR~7 and LPR~11 are the modifications of
+rows 8 and 11 constructed in Section~9 of the paper.
+\end{minipage}\hfill
+\begin{minipage}[t]{.305\linewidth}
+{\sffamily\bfseries\color{deep} Example \enspace / \enspace Row 14}\par\smallskip
+Here $W_2=(5,1,3,6,6)$ and $W_4=(45,41,83,252,252)$
+give $M_{2,4}=3539$. All simples are self-dual and
+$W_1^2=(5,5,9,20,20)$ gives $b=931$. This ring attains
+the largest dimension $48+24\sqrt3$.
+\end{minipage}
+\vfill
+{\small\sffamily\color{steel}S. Palcoux\enspace $\cdot$\enspace AI-assisted
+\hfill\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\end{document}

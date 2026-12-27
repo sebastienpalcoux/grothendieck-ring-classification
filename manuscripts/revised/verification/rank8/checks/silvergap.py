@@ -27,15 +27,25 @@ def statics(odd):
                 yield f,g,a,b,x,z,n,c
 
 
-def tail(x,z):
-    for j in range(21):
-        r=Q(j,20)
-        v=1-r*r
-        L=x-Q(1,100000)
-        H=Q(582,100)+v/2
-        bound=v*H*L**2/(H+v)+max(Q(0),z-Q(11,1000)+r*L)**2/3
-        if bound>Q(1,2):return False
-    return True
+corners=[(Q(1,2),1),(Q(5,8),Q(3,4)),(Q(11,16),Q(1,2)),
+         (Q(25,36),Q(4,9)),(Q(3,4),Q(1,5))]
+
+
+def tail_bound(x,z):
+    # One common bound with the larger errors allowed at finite scale.
+    r=Q(3,20)
+    v=1-r*r
+    L=x-Q(15,10**6)
+    H=Q(582,100)+v/2
+    return v*H*L**2/(H+v)+max(Q(0),z-Q(15,1000)+r*L)**2/3
+
+
+def tail(f,g,a,b,x,z):
+    if f==6 and (a-b)%3:
+        return False
+    if (f,g,a,b) not in ((4,8,0,4),(4,16,0,10)):
+        assert any(x>=s and z>=t for s,t in corners)
+    return tail_bound(x,z)<=Q(1,2)
 
 
 def small():
@@ -60,8 +70,9 @@ def small():
 
 
 def run():
+    assert all(tail_bound(x,z)>Q(503,1000) for x,z in corners)
     large=[(f,g,a,b) for odd in (0,1)
-           for f,g,a,b,x,z,_,_ in statics(odd) if tail(x,z)]
+           for f,g,a,b,x,z,_,_ in statics(odd) if tail(f,g,a,b,x,z)]
     print("One fixed signed pair at eight, tail:",large)
     assert large==[(4,8,0,4),(4,16,0,10)]
     counts=Counter()

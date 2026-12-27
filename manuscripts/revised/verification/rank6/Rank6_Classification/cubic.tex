@@ -1,0 +1,585 @@
+\section{Cubic fields and the exceptional dimension}\label{sec:cubic}
+\begin{theorem}\label{thm:cubic}
+In degree three every category admits a spherical structure.
+Either it has a positive conjugate or
+\[
+  E=9,\qquad D^3-81D^2+486D-729=0 .
+\]
+The possible based rings are $(1,23),(2,124),(2,140)$ and
+$(7,2274)$. In the exceptional dimension we reconstruct the
+tensor without using positivity of spherical dimensions.
+\end{theorem}
+
+By Proposition~\ref{prop:graded} we may assume trivial universal
+grading. Both dimension characters have field $K$ and both
+orders are commutative. Write $c$ for the conductor of this
+cyclic cubic field. It is odd, $\disc K=c^2$, and the three
+remaining codegrees in either order are rational or form another
+cubic orbit. In the latter case all six rows are $K$-valued,
+hence all simples are self-dual. For $a\in K$ put
+\[
+  P(a)=(3\Tr_K(a^2)-(\Tr_K a)^2)/2.
+\]
+This is the squared modulus of either nonconstant Fourier
+coefficient. In each order the sum of $P(1/J)$ over irrational
+codegree orbits is at most $1/c$ by Lemma~\ref{lem:projection}.
+Also $c^2\mid N_K(J)$ and $N_K(D)\ge4c^2$ by Lemma~\ref{lem:index}.
+
+\subsection{A gap and three divisibilities}
+For an irrational codegree write $J=L/Z$ with $L$ its least
+positive rational integer multiple. Then $Z$ is a totally positive integral $d$-number
+with no rational prime divisor. Thus its invariant ideal has
+cubefree norm $C$, supported on ramified primes. Write $A,B,C$
+for its elementary symmetric functions. By equal valuations
+$C\mid A^3$, $C^2\mid B^3$, whence $C\mid A^2,B$.
+We have
+\begin{equation}\label{eq:cubgap}
+       P(Z)=A^2-3B\ge A^2/4
+\end{equation}
+with just one exception. In fact $m=4B-A^2>0$ implies
+$Am\le9C$ by Schur's inequality, so $4\le A\le9$ since
+$C\mid m$. With $27C<A^3$ and $3B<A^2$ only $(7,14,7)$
+and $(9,21,3)$ occur by substitution. The discriminants are
+$49,-108$. Thus only the first occurs, at $c=7$, with
+$J=nF_7$ up to conjugacy, where $F_7$ is the largest root of
+$X^3-14X^2+49X-49$. Then $\Tr_K(1/J)=1/n$,
+$P(1/J)=1/(7n^2)$ and $n=L/7\ge2$ since the other three
+rows have positive mass. In particular $s\le2/\sqrt c$.
+
+Write $Z'=\sigma Z$, $Z''=\sigma^2 Z$ for a generator $\sigma$
+of $\Gamma$. Define the integral vector
+\[
+ G(Z)=\frac1C
+ \big(B^2-3AC,\ A^2B-9AC,\ \Tr_K((Z')^3 Z'')-AC\big).
+\]
+Indeed $Z'/Z,Z''/Z$ are units. Subtract one from each of
+$U_\sigma,U_{\sigma^2}$ in Lemma~\ref{lem:columns}.
+On rational-codegree rows these differences vanish. In order,
+take the unit coefficients of their product, the square of
+their sum and the square of the first. The contribution from the
+orbit $L/Z$ is $G(Z)/L$, by expanding the trace. Thus
+$L\mid G(Z)$ entrywise for a single moving orbit. With two
+orbits $L/Z,M/W$ and $M\mid L$, we obtain
+\begin{equation}\label{eq:cubtr}
+    L\mid G(Z)+bG(W),\qquad b=L/M\mid\gcd G(Z).
+\end{equation}
+The Galois representative of each orbit can be chosen independently.
+
+\subsection{Coordinates in the four small fields}\label{sec:cubunits}
+For $c=7,9,13,19$ take $m=-1,0,1,2$ respectively,
+$r$ the positive root of $X^3-mX^2-(m+3)X-1$ and
+$\sigma r=-(1+r)/r$. The polynomial is irreducible by the
+rational-root test and has discriminant $c^2$. These are the
+indicated cyclic cubic fields and $1,r,r^2$ is an integral
+basis. Indeed the prime conductors are minimal, and a cyclic
+cubic field ramified only at three has conductor nine.
+
+Put $U=r^2$, $V=(\sigma r)^2$. They generate the totally
+positive units. To see this, $r,\sigma r$ have independent log
+vectors and with $-1$ give all signatures. Reduce an arbitrary
+unit into their centered logarithmic parallelogram. Its squared
+trace norm is at most
+\[
+      (r+1)+(r+1)^2/r+r(r+1)<32
+\]
+by the three root formulas and $1<r<4$. In the integral basis
+$1,r,\sigma r$ we have
+\[
+ 3\Tr_K((i+jr+k\sigma r)^2)
+  =(3i+m(j+k))^2+2c(j^2-jk+k^2).
+\]
+Hence $|j|,|k|\le2$, $|i|\le5$. Substitution shows that every
+unit in this box with squared trace norm at most 31 is
+$\pm r^a(\sigma r)^b$ with $|a|,|b|\le6$.
+
+Let $p$ be the unique ramified prime. Put $\pi_0=1$,
+$\pi_1=r^2+r+1$, $\pi_2=\pi_1^2/U$, except at nine, where
+$\pi_1=2+r$, $\pi_2=\pi_1^2/V$. These are totally positive with
+$N_K(\pi_j)=p^j$ and $\pi_j^3/p^j=U^{a_j}V^{b_j}$,
+where
+\[
+    (a_0,b_0)=(0,0),\quad(a_1,b_1)=(2,1),\quad(a_2,b_2)=(1,2)
+\]
+with the last two interchanged at nine. By invariant ideals
+every $Z$ above is of the form
+\[
+ Z=\pi_j U^i V^k,\quad C=p^j,\quad
+ g=Z^3/C=U^xV^y,\quad (x,y)=(3i+a_j,3k+b_j).
+\]
+Here $\delta=p^{[j>0]}\mid L$ and the largest rational integer
+dividing $J$ is $L/\delta$. Conjugation sends $(x,y)$ to
+$(-y,x-y)$. The unique conjugate with $x>0$, $y\ge0$ has
+$i,k\ge0$. To enumerate $A<2^d$ take
+$\lambda i+\mu k<4d$ for $(\lambda,\mu)=(2,6),(7,4),(11,3),(14,2)$,
+respectively. Indeed $\pi_j\ge1$, $U^4>2^\lambda$ and
+$V^4>2^\mu$ in this embedding, locating $100r$ in the unit
+intervals starting at $124,187,265,350$. All finite checks for
+the cubic field use \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{\code{checks/cubic.py}}.
+
+\subsection{The signed table}
+Take $E$ maximal and suppose $E<D$. Then
+$\alpha=E/D$ is irrational. By Lemma~\ref{lem:mixed} the signed
+complement has a moving orbit $H$. Put $w=\Tr_K(1/H)=1-t$.
+
+If $E$ is rational, $c^2\mid E^3$ implies $c\mid E$ by the
+possible cubic conductors, products of distinct primes
+$1\bmod3$ and possibly nine. Now $1-3/E\le2/\sqrt c$ leaves
+$E=c=7$ or $9$. At seven $7/H$ is an irrational integer of
+trace four, impossible. Its $P$ is at least seven by the trace
+form, whereas its second symmetric function exceeds three by
+AM--GM. At nine every codegree has odd norm since it divides $E$.
+By Lemmas~\ref{lem:blocks} and~\ref{lem:prime} there is a spherical
+section and the ordinary spectrum is $9,9,9$ together with the
+$H$-orbit, containing $D$. Then $Z=9/D$ has trace six and
+$P(Z)=9$ by the gap and projection, so $B=9$. Its norm is
+a square since $9^3N_K(H)$ is a square by the discriminant
+identity in $K\times K$. It divides $9^3$ and is less than eight,
+hence equals one. Thus $Z$ is conjugate to $r^2$, giving the
+announced polynomial for $D$. This case passes directly to
+reconstruction.
+
+Suppose $E$ irrational. The gap gives $c=7$, since otherwise
+$1=(t+w)^2\le8/c$. For the middle value $q_m$ of the three
+conjugates of $q$,
+\[
+ 1-3q_m\le w+\max q_i-q_m\le w+\sqrt{P(q)}\le\sqrt{5/7}.
+\]
+For the last inequality use Cauchy--Schwarz if
+$w\le2\sqrt{P(1/H)}$. In the exceptional case use
+$w+\sqrt{(1-w^2)/7}\le1/2+\sqrt{3/28}$.
+Hence $q_m>1/20$ and $\Tr_K\alpha<1+s/q_m<17$.
+
+\begin{lemma}\label{lem:cubic-pair}
+Write $m=N_K(E/H)$ and let $a$ be the positive square root of
+the discriminant of the minimal polynomial of $\alpha$. Then
+\[
+                     m\mid a^2,\qquad E\mid a^2(1+m).
+\]
+\end{lemma}
+\begin{proof}
+Both $m,a$ are integers by divisibility and cyclicity.
+Work at any prime of $K$, with integral valuation $v$ and
+uniformizer $\pi$, extending the signed order to the local
+integers. Write $X_i,Y_j$ for the six evaluations, so that
+$\tau(z)=\sum_i X_i(z)/E_i+\sum_j Y_j(z)/H_j$. Put $e=v(E)$, $h=v(H)$ and
+$d=\min_{i\ne j}v(\alpha_i-\alpha_j)$.
+Call evaluations close if they agree on the order modulo
+$\pi^{d+1}$. The three $X_i$ are pairwise nonclose, since
+\eqref{eq:uv} supplies all three cyclic translates of $\alpha$.
+For any nonclose evaluations a difference from an integral
+scalar gives an element vanishing at the second with valuation
+at most $d$ at the first. Isolate $X_i$ from the other two
+$X$'s by two such factors. Integrality of the unit coefficient
+gives $e-h\le2d$.
+
+Suppose $e>5d$. Each $X$ needs a close $Y$, since otherwise
+isolating it by five factors contradicts integrality. This gives
+three pairs. For a pair $X_i,Y_j$ choose four factors vanishing
+at the others, whose product $u$ has valuation $b\le4d$ at $X_i$.
+The unit coefficient of $u(z-Y_j(z))$ for all integral $z$ gives
+agreement of the pair modulo $\pi^{e-b}$. Thus the ratio of
+values at $Y_j,X_i$ of each factor, hence of $u$, is one modulo
+$\pi^{e-b-d}$. The unit coefficient of $u$ now gives
+$E_i/H_j\equiv-1\bmod\pi^{e-5d}$. Multiply over the three
+pairs. Since $v(a)\ge3d$ and $v(m)=3(e-h)$ this proves
+both divisibilities.
+\end{proof}
+
+Write $E=L/Z$, $H=M/W$. Then $M\mid L$,
+$m=b^3 C_W/C_Z$ for $b=L/M$, and $b\mid a$ since $C_Z$
+is cubefree and $m\mid a^2$. By the unit parametrization the
+irrational positive integral $d$-numbers $\alpha$ of trace at
+most sixteen are multiples of primitive ones, giving twelve
+up to conjugacy, with maximum $a=203$. Thus
+$L,M\le a^2(1+a^2)<2^{31}$.
+Take the 924 possibilities of trace below $2^{31}$ for $Z,W$,
+and $b$ dividing some $a$. Set $L=A_Z+b A_W$, $M=L/b$.
+Require both integral, $\delta_Z\mid L,\delta_W\mid M$,
+\eqref{eq:cubtr}, $7(P(Z)+b^2 P(W))\le L^2$, and both norm
+divisibilities by 49. Require $m$ a square by the discriminant
+identity and both tests in Lemma~\ref{lem:cubic-pair} for a
+common $a$. If neither shape is exceptional, the gap applied
+to the other and Cauchy--Schwarz give $P(Z)/A_Z^2\le1/3$ and
+likewise for $W$. Indeed $1\le(1/7)(A_Z^2/P(Z)+4)$.
+Only $Z=W=1+r+r^2$, $L=M=14$ remains. Test all three translates
+of each admissible $\alpha$ with $7P(\alpha Z)\le L^2$ and
+$\Tr_K(\alpha Z)<L$. Both results have $\alpha Z$ conjugate
+to $Z$, contradicting maximality of $E$ and $E<D$.
+This proves sphericality in degree three.
+
+
+\subsection{Two positive cubic orbits}\label{sec:double}
+Work now in a positive conjugate. If there is a second irrational
+orbit with codegree $H$ then $c=7$ as above. For $J=D,H$ put
+$y_J=\chi_J(\nu)/J$, $z_J=2/J+y_J$, choosing the largest
+conjugate in each orbit. Corollary~\ref{lem:allmodes} gives
+\[
+       \sum_J P(y_J)\le1/7,\qquad
+       \sum_J P(z_J)\le3/7,\qquad
+       \sum_J\Tr_K z_J=3 .
+\]
+Indeed the cubic character at two is a primitive cube root, and
+$S,R_2$ fix the induction sum. Put $a=1/D+1/H$.
+The sum of the two selected rows scaled by $1/J$ has squared
+length $a$ and unit entry $a$. Thus
+\[
+ 3\le 3(z_D+z_H)+2\sqrt{6/7}
+     \le 9a+3\sqrt{5a(1-a)}+2\sqrt{6/7}.
+\]
+This fails for $a\le1/50$, whence $D<200$ or $H<70$.
+
+To list an orbit with largest codegree below $K_0=200$ or $70$,
+write $J=M/W$ as before. Then $A_W<M<K_0 C_W^{1/3}<2^{10}$.
+Take $\delta_W\mid M$, $49\mid M^3/C_W$, and test positivity
+of all three elementary symmetric functions of $K_0-J$.
+For $u=1-\Tr_K(1/J)$, $b=1/7-P(1/J)$ require $u^2\le4b$
+or $1/u$ integral and $u^2\le7b$, by the other orbit's gap.
+There are six and two results respectively.
+If $D<200$ then $H\le D$. Pair the six possibilities requiring
+total mass one, the variance bound, $M_H\mid M_D$,
+$N_K(D)/N_K(H)$ an integral square, and \eqref{eq:cubtr}.
+Only $D=H=2F_7$ remains. In general $H<70$ gives $H=2F_7,3F_7$.
+
+For $H=nF_7$ take $\beta=(1,y,y^2-1)$ with $y$ the largest root
+of $Y^3-Y^2-2Y+1$. This is an integral basis, and its conjugate
+rows are orthogonal with squared norms the conjugates of $F_7$.
+Consequently $\chi_H=\beta B$ with $B$ a $3$ by $6$ integral
+matrix with first column $(1,0,0)^{\mathsf t}$ and
+$BB^{\mathsf t}=nI$. At $n=3$ each row has three signs.
+The second and third rows must each meet the two nonunit signs
+of the first in zero or two positions. If one avoids them it
+meets the other row in an odd number of positions. Otherwise
+their partial scalar product is $\pm2$, which cannot be
+canceled. Thus $n=2$. Each row of $B$ is orthogonal to the
+positive dimension vector. The first gives a nontrivial line
+$g$ with values $1,-1$ on the two character orbits. Hence it
+acts freely by its trace. The remaining two rows have disjoint
+supports since they cannot both be orthogonal to a positive
+vector on a common pair. Thus the values occur in pairs
+$\pm1,\pm y,\pm(y^2-1)$.
+
+Consequently $7y_H$ is integral by pairing the signs in
+$\chi_H(\nu)$ and using $7/F_7$ integral. Also
+$\Tr_K y_H=(1-\nu_2(g))/2$ by the weighted orthogonality of
+$\beta$, and $P(7y_H)\le7$. The trace form in
+Section~\ref{sec:cubunits} shows that trace zero forces
+$y_H=0$. Then $\Tr_K z_D=2$, $P(z_D)\le2/7$, impossible for
+$D\ge200$ since $2\le9/D+3\sqrt{5/D}+2\sqrt{2/7}$.
+At trace one for $y_H$, $7y_H$ is a conjugate of $1+r+r^2$,
+saturating the variance bound. Thus $P(y_D)=\Tr_K y_D=0$.
+
+At two the three $H$-characters have distinct reductions since
+$y$ generates the inert residue field. Each needs a partner by
+integrality of the reciprocal mass. Hence the orbits pair.
+Taking $H,D$ in a matched pair, the block version of
+\eqref{eq:coprime} in the positive center gives
+$y_H=\rho(1/D+1/H)$ for inverse Frobenius $\rho$.
+Thus $1/D$ is a conjugate of $2/H$ minus $1/H$. Only the
+identity shift gives a totally positive result, since the least
+conjugate of $1+r+r^2$ is less than half either other one.
+Again $D=2F_7$ at the largest embedding.
+
+The same basis argument on the dimension character gives pairs
+of dimensions $1,y,y^2-1$. With representatives $\one,X,Y$,
+dimensions and reciprocity give
+\[
+ X^2=\one+Y,\qquad XY=X+aY,\qquad Y^2=\one+aX+bY
+\]
+for $a,b\in\{\one,g\}$, choosing $Y$ by the first equation.
+Associativity gives $b=\one$. Replacing $X$ by $aX$ recovers
+$\cP_5\boxtimes\Vec_{C_2}$, already treated by the grading.
+
+\subsection{Three rational complementary codegrees}
+Let $f_1\le f_2\le f_3=F$ be those codegrees,
+$v=1-s=\sum 1/f_i$, $L_0=s^2+3\sum 1/f_i^2$,
+$\ell=\lcm(f_1,f_2,F)$ and $N=N_K(D)$. By
+Lemmas~\ref{lem:ordinary} and~\ref{lem:constant},
+\[
+ f_1\ge4,\qquad v\le2(1-L_0),\quad
+ s+Q\ge3L_0-1,\quad L_0\ge s^2+v^2 .
+\]
+Thus $s\ge1/4$ and $c\le64$. When two is inert, use
+Lemma~\ref{lem:rotation} at $(2,1)$ and Fourier inversion to get
+\begin{equation}\label{eq:cubtriangle}
+ 3L_0+s-1\le 2s+Q
+   \le2\sqrt{3/c}+9/D+3\sqrt{5/D}.
+\end{equation}
+Indeed $d(\nu)\le1+\sqrt{5D}$. Also
+$\lcm(c^2,\ell^3)\mid N$ since $f_i\mid D$, and
+\begin{equation}\label{eq:cubsize}
+ D\ge\sqrt{N/12},\qquad D\ge N(s^2-1/c)/9
+\end{equation}
+by the least conjugate being at most $3/s$ and
+$\Tr_K D=N(s^2-P(1/D))/3$.
+
+Since $s\ge1/2-1/F$, at $c\ge31$ we have $s<0.36$ and $F\le7$.
+At $c=63$ we have $s<0.253$, forcing three fours.
+If two splits, every prime dividing $N$
+divides $\ell$. Otherwise by Lemma~\ref{lem:prime} a central
+label has twist order divisible by a missing prime. All three
+complementary induction columns vanish there by
+Lemma~\ref{lem:coprime}. Invariance of $I(\one)$ then gives
+$\Tr_K(S_{\one,Y})=0$. Yet $S_{\one,Y}^{-2}$ is a modular
+formal codegree by unitarity and the modular character formula.
+Thus $S_{\one,Y}$ has equal valuations at the three dyadic
+primes, by the $d$-number property \cite{ostrikcode}. Dividing
+by the corresponding power of two gives three residues one,
+impossible.
+
+The cubic conductors between 31 and 64 are $31,37,43,61,63$.
+At $31,43$ two splits, and the same obstruction excludes the
+split character pair at 63. In the inert cases $N\ge37^2\cdot4^3$
+since $\ell\ge4$ and $c,\ell$ are coprime. Thus $D>345$ by
+\eqref{eq:cubsize}, contradicting
+\[
+ 23/24\le 6s^2-5s+2\le3L_0+s-1
+            \le2\sqrt{3/37}+9/D+3\sqrt{5/D}.
+\]
+At the remaining conductors $7,9,13,19$ two is inert.
+Now $L_0\ge s^2+3(v-1/F)^2/2$ gives
+\[
+  2s+Q\ge3-7v+\tfrac{15}2v^2-9/F\ge41/30-9/F .
+\]
+If $F\ge4096$ then $D\ge\sqrt{F^3/12}>75000$,
+contradicting \eqref{eq:cubtriangle}. Thus $\ell<2^{36}$.
+We next bound the excess of $N$ over $\ell^3$.
+
+
+\subsection{Excess at the unramified primes}
+Write $D=L/Z$, $L=n\delta$ and $g=Z^3/C=U^xV^y$ as in
+Section~\ref{sec:cubunits}. Set $h=\gcd(x,y)>0$ and
+$u=D/\sigma D$. On the three Perron positions $U_\sigma$ takes
+the three conjugate values of $u$. It takes the value one
+elsewhere. The unit coefficient of
+$(U_\sigma-1)(U_\sigma-\sigma u)(U_\sigma-\sigma^2 u)$ is
+integral over $\Z$, giving
+\begin{equation}\label{eq:cubdiff}
+                 D\mid (u-1)(u-\sigma u)(u-\sigma^2u).
+\end{equation}
+
+Let $l$ be an unramified prime, $e=v_l(D)>v_l(\ell)=e_0$.
+At a fixed place above $l$ put $b_i=l^e/\sigma^iD$. The three
+Perron characters coincide in residue, since a block containing
+just one of them would have a pole in its reciprocal mass.
+Thus the ratios $b_{i+1}/b_i$ reduce to the same cube root
+of unity, since these are the values of $U_\sigma$.
+
+For $l=3$ and $e\ge3$, write $b_i=B_0+3z_i$ with $B_0$
+a rational local unit. This is possible because the common
+residue is fixed by Frobenius. Take the unit coefficient of
+$(U_\sigma-1)^2$ to get
+\[
+             \sum_i b_i(b_{i+1}/b_i-1)^2\in 3^e\Z_3 .
+\]
+Divide by nine and reduce. This gives
+$\sum(\bar z_{i+1}-\bar z_i)^2=-(\sum\bar z_i)^2=0$.
+Consequently $v_3(s)=1-e$ and $e\le e_0+1$. In all cases the
+excess at an unramified three is at most two.
+
+\begin{lemma}\label{lem:cubexception}
+For $l\ne3$ the only possibilities for $(c,l)$ are
+$(7,61),(9,7),(19,67)$.
+\end{lemma}
+\begin{proof}
+The $b_i$ sum to zero in residue, so their common ratio is
+primitive. Thus $U_\sigma$ separates all three Perron characters
+from the other rows. In the positive center put
+$z_Y=S_{\one,Y}=d(FY)/D$. For every label $Y$ with nontrivial
+$l$-primary twist, $\Tr_K z_Y=0$ by Lemma~\ref{lem:blocks} on
+the Perron block.
+
+Since $l$ divides the norm of $D$, Lemma~\ref{lem:prime}
+and Corollary~\ref{lem:modblock} give such a $Y$ in the vacuum
+block of the center, with twist of $l$-power order.
+
+Now $a=\sigma(z_Y)/z_Y$ is a unit by the modular $d$-number
+property. Evaluating the vacuum translate $P_\sigma$ at $Y$
+and at the vacuum shows $a\equiv u$ in residue. The zero trace
+gives $\sigma a=-(1+a)/a$, $\sigma^2 a=-1/(1+a)$.
+Thus $a$ generates $K$ with polynomial
+$X^3-tX^2-(t+3)X-1$, $t=\Tr_K a$. Replacing $a$ by its inverse
+replaces $t$ by $-3-t$ and preserves
+$N_K(a^2+a+1)=t^2+3t+9$. Take $t\ge-1$. Since $-1,0,1,2$
+give our four fields, the coincidence theorem for simplest cubic
+fields \cite[Theorem~5.2]{Hoshi12} gives the respective lists
+\[
+ (-1,5,12,1259),\qquad(0,3,54),\qquad(1,66),\qquad(2,2389).
+\]
+The prime $l$ divides $t^2+3t+9$. Factoring these eleven
+integers proves the claim.
+\end{proof}
+
+At each place above one of these $l$, the two smallest
+valuations of differences among the three conjugates of $u$
+coincide. Apply \eqref{eq:cubdiff} at their common vertex.
+Since $u/\sigma u=\sigma g$ this gives
+$g\equiv1\bmod l^{\lceil e/2\rceil}$, at all places.
+For $W=U,V$ compute
+\[
+    d_W=(W^{l^3-1}-1)/l,\qquad L_W=d_W-ld_W^2/2\bmod l^2.
+\]
+The minors of size two of the columns $L_U,L_V$ in the
+integral basis have gcd with $l^2$ exactly $l$ in all three
+cases. This uses powering modulo $l^3$ only. Since
+$1+ld\mapsto d-ld^2/2\bmod l^2$ is additive on products,
+$U^iV^j\equiv1\bmod l^3$ forces $l\mid i,j$ by the minors.
+Writing $g=w^{l^t}$ with $t=v_l(h)$ gives $w\equiv1\bmod l$
+by injectivity of Frobenius. At some place $v_l(w-1)\le2$
+by the calculation just made. Taking an $l$th power increases
+this valuation by one. Thus $e\le4+2v_l(h)$.
+
+\subsection{The ramified prime and the global bound}
+Write $b=v_{\mathfrak p}(D)$ with $v_{\mathfrak p}(p)=3$
+at the ramified prime. Suppose first $p\ge7$. If $3\mid b$,
+the three units $p^{b/3}/\sigma^iD$ have equal residue. Thus
+$v_p(s)=-b/3$, giving $v_p(n)\le v_p(\ell)$. Otherwise
+$u$ has primitive cube-root residue by tame ramification.
+The three differences of conjugates have the same valuation,
+so \eqref{eq:cubdiff} gives $g\equiv1\bmod p^{\lfloor b/6\rfloor}$.
+
+To extract powers, reduce the integer ring modulo $p$, obtaining
+$\F_p[t]/(t^3)$ with $t=r-d_0$, $d_0=m/3$. On $1+(t)$ take
+the logarithm $1+a\mapsto a-a^2/2$. For $U^{p-1}$ it is
+$-2t/d_0+t^2/d_0^2$. For $V^{p-1}$ substitute
+$\sigma t=t/d_0^2-t^2/d_0^3$. These vectors are independent
+since $d_0^2+d_0+1=0$. Thus $g\equiv1\bmod p$ forces $p\mid h$.
+For $w\equiv1\bmod\mathfrak p$ the binomial theorem gives
+$v_{\mathfrak p}(w^p-1)=3+v_{\mathfrak p}(w-1)$.
+Hence $p^{\lfloor b/6\rfloor}\mid h$ by iteration, yielding
+$v_p(n)\le v_p(\ell)+1+2v_p(h)$.
+
+At conductor nine take $t=1-r$. Then $v_{\mathfrak p}(t)=1$,
+$\sigma t=-2t+t^2$ and $\sigma$ fixes units modulo $t^2$.
+If $w-1$ has valuation $j$ prime to three, then
+$v_{\mathfrak p}(w-\sigma w)=j+1$ by writing $w-1=t^j w_0$
+and using $\sigma t/t\equiv1+t\bmod t^2$.
+If $3\nmid b$ then $v_{\mathfrak p}(u-1)=1$ by the same
+expansion, so $b\le5$ by \eqref{eq:cubdiff}. Otherwise put
+$D=3^{b/3}w$ for a local unit $w$. The traces of $1,t,t^2$
+are $3,3,9$. If $9\mid\Tr_K(1/w)$, the linear coefficient
+of $1/w$ is a unit, giving $v_{\mathfrak p}(u-1)=2$ and
+$b\le2+3+3=8$. Otherwise $v_3(s)=1-b/3$. This proves
+$v_3(n)\le2+v_3(\ell)$.
+
+Combining these bounds gives $n\le9\cdot19\cdot67^4\ell h^2
+<2^{68}h^2$. Some conjugate of the nontrivial totally positive
+unit $g^{1/h}$ exceeds three. Indeed the squared Vandermonde of
+three numbers in $[0,3]$ is at most $3^6/16<49$. Since
+$g=N/D^3$ and every conjugate of $D$ exceeds one, we have
+\[
+     3^h<N\le(19n)^3<2^{219}h^6 .
+\]
+Therefore $h<200$ and $A<L<2^{89}$.
+
+
+\subsection{Finishing the spectrum}
+Take the primitive $Z$ with $A<2^{89}$ and $\gcd G(Z)>A$.
+For each divisor $L>A$ of $\gcd G(Z)$ require
+\[
+   \delta\mid L,A,\quad c^2\mid N=L^3/C,\quad N\ge4c^2,\quad
+                4A\ge L,\quad cP(Z)\le L^2.
+\]
+Write $(L-A)/\delta$ as a sum of three positive divisors
+$n/f_i$ of $n=L/\delta$ in decreasing order with repeats.
+Take $f_i\ge4$ by Lemma~\ref{lem:ordinary}. The successive counts in
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{\code{checks/cubic.py}} are
+\[
+\begin{array}{c|rrr}
+c& Z & (Z,L)&(Z,L,(f_i))\\\hline
+7&33&24&4\\9&20&10&3\\13&17&4&2\\19&14&3&0 .
+\end{array}
+\]
+For odd $L$, Lemma~\ref{lem:coprime} gives
+$\chi_i(\nu)=1$ off the Perron orbit and
+$d(\nu)/D=\rho(1/D)$ for inverse Frobenius $\rho$.
+Apply character orthogonality to $\nu-\one$, of squared norm
+at most five. This gives $\Tr_K((\rho Z-Z)^2/Z)\le5L$.
+We allow either nonidentity shift.
+
+For even $L$ none of the spectra listed has $f_1=f_3$.
+Thus $a_i=\chi_i(\nu)$ is integral since it belongs to $K$
+by translation and its character field has degree at most two.
+At odd $f_i$ it is one, and at a singleton even $f_i$ it is
+even by Lemma~\ref{lem:constant}. Let $k_0$ count self-dual
+simples. It is four or six since duality has the same trace on
+simples and characters and the Perron orbit is real. Pairing
+dual columns gives $d(\nu)^2\equiv D\bmod2$, so $d(\nu)$ is
+even by nonramification. Put $Y=Zd(\nu)$. Then
+\begin{align*}
+ \sqrt{cP(2Z+\varphi Y)}+2\sqrt{cP(Z-\varphi Y)}&\le3L,\\
+ \Tr_K Y=L-\sum_i (L/f_i)a_i,\qquad
+ \Tr_K(Y^2/Z)&=k_0L-\sum_i(L/f_i)a_i^2
+\end{align*}
+for direct Frobenius $\varphi$. The last two identities are
+orthogonality. For the first, in Lemma~\ref{lem:rotation} let
+$A'=l+\eta(2)m$ and $B'=-l/2+\eta(2)m$ vary independently
+in the unit disk. Then $|m|\le1$ and
+$\widehat{\varphi Y}=\eta(2)^{-1}\widehat Y$.
+Maximizing over the two phases proves the inequality, which
+also implies $cP(Y)\le L^2$.
+
+Take $|a_i|\le\sqrt{6 f_i}$ and $Y=2(i+jr+l\sigma r)$
+with $4c^2(j^2-jl+l^2)\le L^2$. Its trace fixes $i$.
+Test the displayed conditions, $Y/Z$ even integral and
+$3L_0-1-s\le\Tr_K Y/L\le1$. The odd and even calculations
+together leave
+\[
+ (c,Z,L,(f_i))=(9,r^2,9,(9,9,9)),\qquad
+                (13,7+5r,65,(5,5,5)).
+\]
+
+\subsection{Recovering the products}\label{sec:cubproducts}
+The first spectrum includes the case $E=9$ from the signed
+table. The following argument works directly in $R$ for either
+spectrum. Choose the conjugate minimizing $Z$ and write $b=(1,r,r^2)$.
+For the matrix $W$ of coordinate columns of the five nonunit
+Perron dimensions we have
+\[
+  WW^{\mathsf t}=L\,\big(\Tr_K(Z b_i b_j)\big)^{-1}
+                       -\operatorname{diag}(1,0,0).
+\]
+Indeed the embedding matrix times the full six-column matrix
+has three orthogonal rows of squared norms the conjugates of
+$L/Z$. Inverting this identity gives the formula. Replacing $W$
+by $MW$ gives the following smaller forms.
+\[
+\begin{array}{c|cc}
+c&M&MWW^{\mathsf t}M^{\mathsf t}\\\hline
+9&\begin{pmatrix}1&-1&1\\1&-1&2\\0&1&-1\end{pmatrix}
+ &\operatorname{diag}(1,1,3)\\[2mm]
+13&\begin{pmatrix}1&0&0\\-1&1&-1\\0&0&1\end{pmatrix}
+ &\begin{pmatrix}4&1&0\\1&4&0\\0&0&5\end{pmatrix}
+\end{array}
+\]
+Enumerate the three integral rows by their norms and scalar
+products. Sort each new row within identical column prefixes
+and insist on nonnegative entries below zero prefixes, using
+column signs and permutations. Undo $M$ and sign each dimension
+positively. Require it to be at least one and to dominate the
+other conjugates in modulus. This gives one dimension multiset
+at nine and two at thirteen.
+
+Choose each involution $i\mapsto i^*$ on the six indices
+preserving dimensions and fixing the unit $0$. The tensor
+$T_{ijk}=\tau(X_iX_jX_k)$ is symmetric and invariant under
+simultaneous duality. For each $i,j$ solve in integers
+\[
+  T_{ij0}=\delta_{i,j^*},\qquad
+  0\le T_{ijk}\le\min(d_i,d_j,d_k),\qquad
+              \sum_k T_{ijk}d_k=d_i d_j.
+\]
+The bound follows by taking all three dimension inequalities
+and multiplying them in pairs. The linear equations leave
+two free entries. Match slices on common triples, test
+associativity of $N_{ij}^k=T_{ij\,k^*}$ and identify by
+dimension-preserving permutations. To decide signs \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/cubic.py}{the script}
+first tests equality in the integral basis, then uses a rational
+interval of width $10^{-12}$ for $r$.
+
+This gives two tables at nine, distinguished by whether none or
+all of the three smallest nonunit simples occur in their own
+squares, and one at thirteen. The models are the adjoint $B_2$
+example $(2,124)$, the local modules of the $D_{10}$ algebra
+at level sixteen $(2,140)$ and extended Haagerup
+$\mathcal{EH}_1$ $(7,2274)$. Together with the graded case,
+this proves Theorem~\ref{thm:cubic}.

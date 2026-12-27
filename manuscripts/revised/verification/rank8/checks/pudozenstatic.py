@@ -1,13 +1,14 @@
 """Six rational codegrees in the positive quadratic case, discriminant 12."""
 from collections import Counter
 from fractions import Fraction as Q
+from functools import cache
 from math import isqrt, lcm
 
 from pumidsymbol import (prefixes, coarse, fields, low_rows, indicators,
                          dyadic, K)
 from pumidproduct import product_bound, divisors, norm_four
-from pumidfinite import assemble, prefixes as bounded, scales
-from pumidrows import small_fields
+from pumidfinite import (higher, positions, prefixes as bounded, scales,
+                         sizes, trace_frames, types)
 from puquadratic import info, trseq
 
 
@@ -96,16 +97,75 @@ def last(frames):
     print("  unit trials, integral scales", trials, 0)
 
 
+@cache
+def matrices(d):
+    # Each entry (a,b) represents a+b*sqrt(3).
+    D = ((1,0),)+d
+    X = min(range(1,8),key=D.__getitem__)
+    a,b = D[X]
+    M = [[0]*8 for _ in range(8)]
+    M[0][X] = M[X][0] = 1
+
+    def row(i):
+        if i==8:
+            yield tuple(map(tuple,M))
+            return
+        u,v = D[i]
+        x,y = a*u+3*b*v,a*v+b*u
+        for j in range(i):
+            x -= M[i][j]*D[j][0]
+            y -= M[i][j]*D[j][1]
+        if x>=0 and y>=0:
+            yield from fill(i,i,x,y)
+
+    def fill(i,j,x,y):
+        if j==8:
+            if x==y==0:
+                yield from row(i+1)
+            return
+        u,v = D[j]
+        assert u>0 and v>0
+        for m in range(min(x//u,y//v)+1):
+            M[i][j] = M[j][i] = m
+            yield from fill(i,j+1,x-m*u,y-m*v)
+
+    return X,tuple(row(1))
+
+
 def finite():
-    S = assemble(r for a, x in bounded(12) for r in scales(a, x, 12))
-    print("  indicator records by lengths", sorted(Counter(z[0][0] for z in S).items()))
-    for r, d, F, nu in S:
-        f = r[0]
-        assert all(g in (6, 8, 12, 24) for g in f if f.count(g) >= 3)
-        assert f.count(24) <= 3
-        if f.count(12) >= 4:
-            assert f == (4, 8, 12, 12, 12, 12) and r[7] == 1
-    assert not small_fields(S)
+    # Same dimension and trace tests as pumidfinite.assemble().
+    cnt = Counter()
+    dims = set()
+    for a,x in bounded(12):
+        for r in scales(a,x,12):
+            cnt[0] += 1
+            f,c,n,T,L,U,A,B,k = r
+            if k*B%2 or (not higher(f) and not types(f,c,B)):
+                continue
+            q = tuple(positions(r))
+            if not any(z[1]<0 for z in q) or not any(z[1]>0 for z in q):
+                continue
+            cnt[1] += 1
+            for d in sizes(L,U,A,q):
+                cnt[2] += 1
+                for F in trace_frames(r,d):
+                    cnt[3] += 1
+                    assert all(w%2==0 for u,v,w,b in d)
+                    D = tuple((w//2,b) for u,v,w,b in d)
+                    dims.add(tuple(sorted(D)))
+                    X,mats = matrices(D)
+                    if mats:
+                        cnt[4] += 1
+                    for M in mats:
+                        cnt[5] += 1
+                        if all(sum(s*t*h for s,row in zip(R,M) for t,h in zip(R,row))==g*R[X]
+                               for g,m,R in F):
+                            cnt[6] += 1
+    print("  spectra, both signs, dimensions, trace systems",*[cnt[i] for i in range(4)])
+    print("  distinct dimension lists with trace systems",len(dims))
+    print("  trace systems admitting a symmetric matrix",cnt[4])
+    print("  matrix choices, after idempotents",cnt[5],cnt[6])
+    assert cnt[6]==0
 
 
 def run():

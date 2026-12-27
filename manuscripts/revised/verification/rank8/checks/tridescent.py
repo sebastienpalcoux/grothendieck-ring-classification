@@ -115,14 +115,15 @@ def columns(c,n,e,q,j,r,k,h):
             N,p=divmod(b*b*x*x-c*z*z,4*b)
             if o or p:
                 continue
-            if 2*(u*C[e]-S+r*(tr*C[j]-x)+l*y)%k:
-                continue
-            if 2*(u*S-a*C[e]+r*(x*tr-N*C[j])+l*y*y)%k:
-                continue
-            if 2*(a*C[e]+r*N*C[j]+l*y*y)%k:
-                continue
-            for w in range(5):
-                if 2*(u**w*C[e]+r*tr**w*C[j]+l*(2*y)**w)%k:
+            # On each pair theta^2=tr(theta)*theta-N(theta).
+            # Iteration gives exactly twice the projected unit
+            # coefficients of L^2 and L^3, multiplied by k.
+            E0,E1=C[e],S
+            F0,F1=C[j],x
+            for power in (2,3):
+                E0,E1=E1,u*E1-a*E0
+                F0,F1=F1,tr*F1-N*F0
+                if 2*(E1+r*F1+l*y**power)%k:
                     break
             else:
                 assert v*x+C[j]*z>0

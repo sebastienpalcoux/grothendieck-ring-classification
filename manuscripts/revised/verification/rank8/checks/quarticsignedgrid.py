@@ -1,6 +1,6 @@
-"""Scalar signed complement with rational lengths or evaluations. Scaled integer intervals."""
+"""Signed complement with rational lengths or evaluations. Scaled integer intervals."""
 from fractions import Fraction as F
-from math import isqrt, lcm, prod
+from math import isqrt, gcd
 from functools import lru_cache
 
 S = 10**22
@@ -196,41 +196,6 @@ def test_products(alpha, offset, add):
     return True
 
 
-def lengths(offset, T):
-    # Normalize g=lcm(f_i); (g^4 prod q_i)^(-1) is a positive integer.
-    lo = max(F(1, 4), max(F(-500*x.h, 118*S) for x in offset[1:]))
-    def visit(r, u, f0, g):
-        if u < lo or (offset[0]+u/4).h <= 0:
-            return
-        if not r:
-            if u > T:
-                return
-            q = [x+u/4 for x in offset]
-            if q[0].h <= 0:
-                return
-            w = prod(q)*g**4
-            if w.l > S:
-                return
-            if w.l > 0 and up(S, w.h) > S//w.l:
-                return
-            yield u, q
-            return
-        z = f0
-        while True:
-            lb = max(lo, u-F(r,z))
-            if lb > T:
-                break
-            q = [x+lb/4 for x in offset]
-            w = prod(x.l for x in q) if all(x.l > 0 for x in q) else 0
-            if z**4*w > S**4:
-                break
-            h = lcm(g, z)
-            if h**4*w <= S**4:
-                yield from visit(r-1, u-F(1,z), z, h)
-            z += 1
-    yield from visit(4, F(1), 3, 1)
-
-
 def evaluations(alpha, offset, add, T):
     # Rational supplementary evaluations give integral traces of X_0 (X_0 - X_j).
     tests = []
@@ -251,13 +216,40 @@ def evaluations(alpha, offset, add, T):
         yield [x+t/4 for x in offset]
 
 
-def faithful_sq(x):
-    h, k = x[0]-x[2], x[1]-x[3]
-    return h*h+k*k
+def lower_square(x):
+    """Lower bound on x**2 multiplied by S."""
+    z = max(x.l, -x.h, 0)
+    return z*z//S
+
+
+def projected(alpha, w, A, B, D, roots, lo, hi):
+    """On one closed interval, use the affine coefficients of p at both ends."""
+    p0, p1 = [[a*(x+t/4) for x,a in zip(w,alpha)] for t in [lo,hi]]
+    def dot(row, c):
+        return sum(x*t for x,t in zip(row,c))
+    def keep(f, *parts):
+        q = p = 0
+        for c in parts:
+            q += lower_square(dot(w,c))
+            a, b = dot(p0,c), dot(p1,c)
+            p += lower_square(I(min(a.l,b.l),max(a.h,b.h)))
+        return (f*q <= gcd(f,4)*S and f*p <= gcd(f,2)*S and
+                f*p + isqrt(f*q*S) <= 2*S)
+    for i,u in enumerate(roots):
+        d = sf(A*A-4*(B-u) or u*u-4*D)
+        f = d if d%4 == 1 else 4*d
+        if len(roots) == 1:
+            re, im = (1,0,-1,0), (0,1,0,-1)
+            return (keep(f,(1,-1,1,-1)) and
+                    ((f%2 and keep(15,re,im)) or keep(max(16,4*d),re,im)))
+        if not keep(f,[1]+[1 if j==i else -1 for j in range(3)]):
+            return False
+    return True
 
 
 def check():
-    counts = [0]*7
+    counts = [0]*6
+    last = []
     for A, B, C, D, roots in polynomials():
         counts[0] += 1
         cyc = len(roots) == 1
@@ -275,21 +267,27 @@ def check():
                     continue
                 counts[3] += 1
                 assert T <= F(2, 3)
-                for t, q in [*lengths(offset,T), *((None,q) for q in evaluations(alpha,offset,add,T))]:
-                    counts[4+(t is None)] += 1
-                    p = [x*y for x,y in zip(q,alpha)]
-                    if t is not None and (A-4)*t == N:
-                        if any(not (sum(p[i]*alpha[add(i,j)] for i in range(4))-t).integer() for j in range(4)):
-                            continue
-                    if cyc:
-                        u = roots[0]
-                        d = sf(A*A-4*(B-u) or u*u-4*D)
-                        Q = faithful_sq(q)
-                        if (d%4 != 1 or 15*Q.l > S) and max(16,4*d)*(Q+2*faithful_sq(p)).l > 4*S:
-                            continue
-                    print('remaining', A,B,C,D,roots,N,t)
-                    counts[6] += 1
-    assert counts == [345, 8517, 166, 14, 35, 3, 0]
+                lo = max(F(1,4), F(-4*offset[0].h,S),
+                         max(F(-500*x.h,118*S) for x in offset[1:]))
+                mid = (lo+T)/2
+                if not any(projected(alpha,offset,A,B,D,roots,x,y)
+                           for x,y in [(lo,mid),(mid,T)]):
+                    continue
+                counts[4] += 1
+                last.append((A,N))
+                if A == 12:
+                    # H |qhat|^2 = j^2 + k^2 is integral on the faithful mode.
+                    assert cyc and N == 4 and T == F(1,2)
+                    u = roots[0]
+                    H = A*A-2*(B+u)
+                    x, y = offset[0]-offset[2], offset[1]-offset[3]
+                    assert H*(x*x+y*y).h < S and A*A-4*(B-u) == 80
+                else:
+                    assert A > 6 and (A-6)*lo > N-1
+                for q in evaluations(alpha,offset,add,T):
+                    counts[5] += 1
+    assert last == [(12,4),(16,4),(20,4),(28,7),(29,8)], last
+    assert counts == [345,8517,166,14,5,0], counts
     return counts
 
 

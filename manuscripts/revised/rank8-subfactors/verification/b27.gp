@@ -1,4 +1,4 @@
-\\ Extracted from Palcoux and Wang, rank 8, v3. See README.md.
+\\ Exact connection and closure. Credits and license in README.md.
 \\ Exact cells of the graph with six odd vertices.
 \\ The outer labels here are zero-based.
 z=Mod('Z,polcyclo(7,'Z));

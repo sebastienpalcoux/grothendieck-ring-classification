@@ -1,0 +1,374 @@
+\section{Positive quadratic dimension with small invertible group}
+\label{quad:positive}
+
+Assume $K=\Q(D)$ is quadratic, the universal grading trivial and
+the ring commutative. Work in a positive spherical conjugate.
+We treat $|G|\le3$, omitting free actions by groups of order two
+or three. We allow Fibonacci objects. We use the pair notation
+of Section~\ref{sec:pair}, with
+\[
+   P=P_1,\qquad P'=P_\sigma,\qquad D=bP_n,\qquad
+   \Delta=x'-x,\qquad \gamma=y'-y,\qquad Q=y+y'.
+\]
+Here $P,P'$ are induction labels and $P_n$ is the algebraic
+integer of Section~\ref{sec:pair}. In particular
+$D/D'=u^n$, $n>0$, and $s=C_n/b$.
+Let $w_h$ denote the mass $1/F+1/F'$ of a pair of index
+$h$, counting pairs separately even when they coincide. Put
+\[
+ L_0=\sum_{\rm pairs} w_h^2+2\sum_{\rm static}1/f^2,\quad
+ q(s,L_0)=\max\left\{\frac13-2s,2s-1,3L_0-1-s,
+                -3+4s+\frac{2(1-s)^2}{1-L_0}\right\}.
+\]
+Lemmas~\ref{lem:projection}, \ref{lem:rotation} and~\ref{lem:constant}
+give
+\begin{align}
+ &c\sum_{\rm pairs}\rho_h w_h^2\le1,\qquad
+ 1-s\le2(1-L_0),\qquad q(s,L_0)\le Q, \label{quad:energy}\\
+ &|\gamma|\le c^{-1/2},\quad
+ |i\Delta-\eta(2)\gamma|\le(1+i/2)c^{-1/2}
+      \quad(i=2,4;\ c\text{ odd}),\label{quad:odd}\\
+ &2\Delta+|\gamma|\le2c^{-1/2}\qquad(c\text{ even}).\label{quad:even}
+\end{align}
+The bound on $|\gamma|$ in \eqref{quad:odd} is for odd $c$.
+Using $|y|\le\sqrt{6x}$ and $\Delta=s-2x$ thus gives
+\begin{equation}\label{quad:qupper}
+ Q\le 2\sqrt{6x}+
+ \begin{cases}
+ \min(c^{-1/2},3c^{-1/2}-4\Delta),& c\equiv5\pmod8,\\
+ c^{-1/2},& c\equiv1\pmod8,\\
+ 2c^{-1/2}-2\Delta,& 2\mid c .
+ \end{cases}
+\end{equation}
+
+\subsection{The smallest codegrees}\label{quad:smallthree}
+Codegree two is excluded by Lemma~\ref{lem:two}.
+For a scalar character of codegree three we need only assume
+rank six and irrational $D$. Indeed Lemma~\ref{lem:ordinary}
+gives commutativity, uniqueness and rationality of this
+character, and $K$ is quadratic. By Theorem~\ref{thm:qdes}
+there is a spherical structure, so the same lemma gives a positive
+conjugate. Three splits or ramifies in $K$.
+In the split case write $A$ for the corresponding induction
+label. By \cite[Corollary~6.14 and Remark~6.16]{LI} the
+twist-one part of $3SA$ is $P+P'+2A-B$, where $B$ is rational
+of codegree $h\ge12$, and $s=1/h$. The remaining squared mass
+is two, supported on primitive cubic twists. Indeed $3SA$
+is integral with squared norm nine, and the twist moment is
+six. The two remaining signs thus have twists summing to $-1$.
+Hence
+\begin{equation}\label{quad:three}
+   z=A+(I+\Theta+\Theta^{-1})SA=P+P'+3A-B .
+\end{equation}
+By the twist relation $Sz=z$ since $A$ is self-dual.
+Subtracting $3SA$ in \eqref{quad:three} after applying $S$
+shows that $S(P+P'-B)$ equals $A$ on induction.
+Put $v=(P+P'+2B)/\sqrt6$. On induction $\sqrt6\,Sv$
+therefore equals $3S(P+P')-2A$. This gives entries $3/h,3/h,6/h$
+at $P,P',B$, and $3\Tr_K(1/f_j)$ at each of the two remaining
+positions $j$ outside $P,P',A,B$. The squared coordinates
+of $Sv$ have first twist moment $\langle v,Sv\rangle=3/h$,
+so their twist-one mass is at most $(1+3/h)/2$.
+Since the last two positions have reciprocal mass $2/3-2/h$,
+Cauchy--Schwarz gives
+\[
+      (1+3/h)/2\ \ge\ 9/h^2+3(2/3-2/h)^2 ,
+\]
+impossible for $h\ge12$.
+
+Thus codegree three requires ramification. We determine its
+ring directly in Section~\ref{quad:obthree}. In all enumerations
+below we may therefore take every static codegree at least four.
+Returning to the hypotheses of this section,
+Lemma~\ref{lem:allfixed} leaves $G$ trivial or of order two
+with its generator fixing exactly two simples.
+
+\subsection{One moving pair and the integral dimension plane}
+\label{quad:plane}
+Write $f=(a,b_0,h,k)$ for the statics in increasing order,
+$L=\lcm(f)$ and $A=Ls$. Let $v$ be the primitive nonnegative
+integer direction of $d-d'$ in the simple basis. This difference
+is nonnegative by Perron domination. In an integral basis of $K$
+one obtains $d=b_1+\xi v$ with $b_1$ integral and $\xi$
+an algebraic integer. Set $B=v^tv$ and decompose
+$d=H+\alpha v$ with $H\perp v$. Let $P_0$ project orthogonally
+onto the plane of $d,d'$, and put $\delta=B/s$. Then
+\begin{equation}\label{quad:coordinates}
+ H=P_0\one/s,\quad \|H\|^2=1/s,\quad
+ \alpha\alpha'=-1/(sB),\quad
+ \alpha^2=u^n/(sB),\quad \alpha+\alpha'=j/s,
+ \qquad F(P')=\one+jv .
+\end{equation}
+Indeed $d,d'$ are orthogonal with squared norms $D,D'$.
+This gives the first four formulas by projection.
+By Lemma~\ref{lem:columns}, $F(P')-\one$ is in the plane,
+with zero unit coordinate, and evaluation at $d$ gives
+$j=s(\alpha+\alpha')$. In particular $j$ is a positive integer.
+
+We will use the following constraints, where $\sim$ denotes
+equality modulo rational squares:
+\begin{align}
+ &T_n-2=\delta j^2,\qquad L\mid T_n-2,\qquad
+       A^2\mid T_n+2,\qquad
+ s^2\le 1/c+4/L^2,\label{quad:scale}\\
+ &\delta\mid L^2,\qquad \delta\mid\prod f_i,\qquad
+ \delta\sim cB_n,\qquad
+ \delta\prod f_i\sim\prod_{\text{static orbits}}|\disc L_i|.
+ \label{quad:lattice}
+\end{align}
+Here $L_i$ is the character field of an orbit.
+The first identity follows from \eqref{quad:coordinates}.
+Since $D/f_i$ is the dimension of an object, it lies in
+$\Z+\Z\xi$. The coefficient of $\xi$ in $D=d^td$ is
+$B(\alpha+\alpha')=\delta j$, divisible by $L$.
+Also $L^2\mid N_K(D)=(T_n+2)/s^2$, giving the next divisibility
+and the last bound of \eqref{quad:scale} via $\Delta^2=s^2-4/N_K(D)$.
+
+The integral plane lattice has basis $b_1,v$ since $v$ is
+primitive and $(b_1)_0=1$. Its Gram determinant is $\delta$.
+Projection of the full integer lattice onto the plane gives
+its dual lattice by primitivity. The matrix $LP_0$ is integral
+by subtracting the static orbit sums in character inversion.
+Thus the quotient of the dual by the plane lattice has exponent
+dividing $L$, proving $\delta\mid L^2$.
+Projection onto the perpendicular space gives a lattice
+of determinant $1/\delta$ for the Euclidean form, by completing
+the plane basis and taking the Schur complement. The integral
+form $\sum_{\rm static}\chi(X)\overline{\chi(Y)}$ on that
+lattice has determinant $\prod f_i/\delta$, since each
+orthogonal direction is rescaled by $f_i$.
+Finally $(T_n-2)(T_n+2)$ is $c$ times a square. Apply
+Lemma~\ref{lem:index} to the full discriminant, using the
+finite index of the order in the product of its maximal orders,
+to obtain the two squareclasses.
+
+\subsection{Bounding the last denominator}\label{quad:denominator}
+From $T_n\ge\sqrt{c+4}$ and $c\Delta^2\le1$,
+$s(\sqrt{c+4}-2)\le1$. Since the four statics are at least
+four and at least one exceeds four, $s\ge1/20$, giving
+$c\le480$. In \eqref{quad:scale} use $c\ge5$, $L\ge h$
+and the two bounds $s\ge1-4/a$ and $s\ge1/2-2/h$.
+They give $a\le8$ and $h\le40$, respectively.
+
+Here are two additional bounds valid for large $k$. If the
+prefix is $4,5,5$ and $k>5$, then
+\[
+ Q\ge1/10-\sqrt{6/k}.
+\]
+The unit coefficient of $\nu$ is one. The fives contribute
+$2/5$ by Lemma~\ref{lem:coprime}, the four contributes at most
+$1/2$ by parity and Lemma~\ref{lem:constant}, and the last
+contribution is at most $\sqrt{6/k}$ by Cauchy--Schwarz.
+
+For prefix $4,4,h$, $h\le7$, $k\ge128$, $c\not\equiv1\bmod8$,
+we have
+\begin{equation}\label{quad:fours}
+   Q\ge 1-b_h-\sqrt{6/k},\qquad
+   (b_4,b_5,b_6,b_7)=(1/2,1/5,2/3,1/7).
+\end{equation}
+We justify this in detail. A rational four-row consists of
+four signs. A conjugate pair of four-rows must be Gaussian.
+Indeed for a quadratic pair of static codegree $f_i$ write
+the rows as $(a_1\pm b_1\sqrt e)/2$ for fundamental discriminant
+$e$. Then $|e|\|b_1\|^2=2f_i$ and $b_1$ is orthogonal to
+the positive dimension vector, so $|e|\le f_i$.
+For negative $e$ the entries of $b_1$ occur in opposite
+pairs by duality, giving $|e|\mid f_i$. A cubic orbit at four
+is impossible as its discriminant must divide $4^3$ and its
+field is abelian.
+
+Two rational four-rows of the same support, or a Gaussian pair,
+sum to $2(\one-g)$ for a simple $g$. In the rational case the
+two signs agree twice, and positivity of $d$ forces the second
+agreement to be negative. In the Gaussian case use the real
+part of squared norm two. Character inversion gives $g$
+eigenvalues $-1$ on these rows and $1$ elsewhere. Thus $g$
+is an involutive invertible fixing two simples by its trace.
+By Lemma~\ref{lem:sign}, $\nu_g=1$, so this pair contributes
+zero to the unit coefficient. If $h=4$ there must be such
+a pair. Otherwise the three distinct rational supports would
+meet pairwise in exactly two positions by orthogonality.
+Their complements would be three disjoint pairs among five
+nonunit positions.
+
+If $h>4$ and the two rational supports differ, they give
+different dyadic residue blocks. Neither block is a singleton
+by reciprocal integrality. Odd statics split off, and a
+rational six cannot share the residue of a four, as congruent
+integer vectors have squared norms congruent modulo four.
+The two dimension rows cannot occupy two different four-blocks
+since two does not split in $K$ and each of the two residues
+is rational. Hence one block consists just of a four and $k$.
+Its sum has odd twist support after applying $S$ by
+Lemma~\ref{lem:blocks}. Applying the replacement in
+Lemma~\ref{lem:coprime} to that block yields
+\[
+              (\chi_4(\nu)-1)/4+(\chi_k(\nu)-1)/k=0.
+\]
+This is impossible since $\chi_4(\nu)$ is even and
+$(1+\sqrt{6k})/k<1/4$. Thus a pair always contributes zero,
+and \eqref{quad:fours} follows from the same parity, odd-row
+and norm bounds as before.
+
+For clarity we specify the small rational calculation giving
+$k<1600$. Try the prefixes in the ranges above and the
+fundamental discriminants $c\le480$. Put
+$s_0=1-1/a-1/b_0-1/h$. In the range $k\ge1600$ take
+$s\in[s_0-1/1600,s_0]$ and $L\ge1600$.
+Use the lower endpoint for $s$ in \eqref{quad:scale} and
+$s(\sqrt{c+4}-2)\le1$, and omit $2/k^2$ in the lower bound on
+$L_0$. Evaluate the lower bounds of \eqref{quad:energy} by
+using the weaker endpoint separately in each term.
+In \eqref{quad:qupper} use $D\ge L^2s-2/s$ from the norm
+and $D\ge(1+\lfloor\sqrt c\rfloor)/s$.
+The only prefixes before the two additional bounds are
+$(4,4,h)$ for $4\le h\le7$ and $(4,5,5)$. None survives them.
+
+\subsection{Recovering the tensor}\label{quad:staticcheck}
+The calculation is specified below. The files
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/spectra.py}{\code{checks/quadratic/spectra.py}}, \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/rows.py}{\code{rows.py}} and
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/static.py}{\code{static.py}} implement the successive steps. Running the
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/static.py}{last file} performs the whole calculation. The common arithmetic
+in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quadratic/arith.py}{\code{arith.py}} uses integer square roots with outward
+rounding to multiples of $10^{-12}$ in the preliminary bounds.
+
+\begin{enumerate}
+\item For $h\le k<1600$ use the preceding tests with the actual
+$s,L,L_0$ and $\gcd(L,A^2)\mid4$ from \eqref{quad:scale}.
+This gives $4,042$ choices of $(f,c)$.
+For each parity of $n$ take the divisors $\delta$ in
+\eqref{quad:lattice} with $s\delta$ integral and $\delta\sim cB_n$.
+Discard $s\delta=1$ if $s\ge1/5$. In that case $v$ has one
+nonzero entry, and $H$ has squared norm at least five from
+the other five dimensions, with equality requiring five
+invertibles.
+
+Compute $T_1$ by continued fractions in $\Z[\sqrt{\operatorname{sf}(c)}]$.
+The least positive Pell unit there is the desired unit or its
+cube, since this suborder contains $2\cO_K$ and the units
+modulo two at odd discriminant have order one or three.
+Test the cube possibility at $c\equiv5\bmod8$ by
+$T_3=T_1^3-3T_1$ and the Pell equation.
+Iterate the reversible recurrence for $T_n$ modulo each prime
+power in $\lcm(L,A^2)$ until the initial pair recurs.
+Keep the indices satisfying \eqref{quad:scale}, combining by
+the Chinese remainder theorem. Each nonempty set is a progression,
+checked directly for each period. For its least positive index
+lowered to $12$ if larger, put $T=T_{\min(n,12)}$.
+Require $cs^2(T-2)\le T+2$ and use $x\le s/T$ in
+\eqref{quad:qupper}.
+
+\item Partition equal codegrees into character orbits subject to
+the last squareclass of \eqref{quad:lattice}.
+For quadratic fields use the discriminant test in
+Section~\ref{quad:denominator}. For higher degrees use
+$|\disc L_i|\mid f_i^{[L_i:\Q]}$ from Lemma~\ref{lem:index}
+and the abelian conductor--discriminant formula.
+At this point a triple requires $f_i\le10$, so a cubic can
+only have conductor $7$ or $9$, respectively at $7$ or $9$.
+A quadruple occurs only at $5$ or $6$. The only possible
+quartic fields have conductor $5$ or $12$ respectively,
+with discriminants $125$ or $144$. Indeed at six an order-four
+character would require conductor divisible by $16$, while
+for an elementary abelian group the three quadratic conductors
+must have product dividing $6^4$, forcing $3,4,12$.
+There remain $63$ progressions with $114$ orbit choices in total.
+All these orbits have degree one or two.
+
+\item Construct one integer row at a time, ordering nonunit
+columns lexicographically as they become distinguished. For
+a rational row the squared norm is $f_i$. For a quadratic
+pair take orthogonal $b_1,a_1$ as above with squared norms
+$2f_i/|e|,2f_i$, unit entries $0,2$ and
+$a_1\equiv e b_1\bmod2$.
+Always take rows orthogonal to all earlier orbits.
+This gives $10,324$ arrays with repetitions.
+
+Subtract the static projections to obtain $P_0$, then $H$
+and the primitive vector $v$ from a nonzero row of
+$P_0-sHH^t=vv^t/B$. Require $v\ge0$, $B/s$ among the allowed
+$\delta$, positive integral dimensions on the zeros of $v$,
+at most two ones and duality given by conjugating columns.
+There are $484$ such arrays.
+
+\item In character inversion the term from the plane is
+\[
+ sH_iH_jH_k+
+ \frac{H_i v_jv_k+v_i H_jv_k+v_i v_jH_k}{B}
+       +r_*v_i v_j v_k,\qquad r_*=\frac{j_0}{sB},
+\]
+where $j_0$ denotes the integer $j$ of \eqref{quad:coordinates}.
+Indeed the first four moments of $\alpha$ with weights $x,x'$
+are $s,0,1/B,j_0/(sB)$.
+Contracting three times with a B\'ezout vector of $v$ determines
+$r_*\bmod1$. Its denominator divides the numerator of $sB$.
+Require integrality of every coefficient and nonnegativity
+where the variable term vanishes. Discard a nonunit invertible
+of trace zero. There are $198$ arrays left.
+
+\item For both parities of the integral part of $r_*$ take
+second indicators respecting duality, Lemma~\ref{lem:sign}
+and $\chi(\nu)=1$ at odd statics. Compute $Q=sH^t\nu$.
+Require \eqref{quad:energy}'s lower bound on $Q$ and the
+following tests. For static orbits of sizes $m_i$ put
+$b_i=\sum_{\chi\text{ in orbit }i}\chi(\nu)$. Then
+\[
+ Q^2+2\sum_i b_i^2/(m_i f_i^2)\le1 .
+\]
+Indeed the corresponding coordinates of $R_2(P+P')$ are
+$2b_i/(m_i f_i)$ by the proof of Corollary~\ref{lem:allmodes}.
+In equality the whole image is supported on induction, so its
+pairing with $SP$ gives $sQ+2\sum_i b_i/f_i^2=s$.
+
+For $(4,5,5,16)$ with conjugate fives, let $w$ be their label
+sum. The entries of $5Sw$ on induction are $2,2$ at $P,P'$,
+$3,3$ at the fives and zero elsewhere. Indeed the entries at
+four and sixteen are multiples of five by symmetry and
+coprimality. Their sum is even since the entries at the fives
+agree by Galois symmetry and the induction entries sum to ten.
+Any nonzero such pair would cost at least $50=\|5Sw\|^2$,
+leaving no room for $P,P'$. The induction
+entries of $R_2 w$ agree with those of $Sw$ by
+Lemma~\ref{lem:coprime}. On $(P+P')/\sqrt2,w/\sqrt2$ the
+positive form $I+\Re R_2-2\Re S$ from the proof of
+Lemma~\ref{lem:constant} has matrix
+\[
+        \begin{pmatrix}1+Q-2s&-2/5\\-2/5&2/5\end{pmatrix}.
+\]
+Thus $Q\ge2s-1+2/5$. After these tests there are $398$ signed choices.
+
+\item For each $n<60$ in its progression require
+\[
+ j_0^2=s(T_n-2)/B,\qquad t^2=(T_n+2)/(sBc)
+\]
+to give positive integers $j_0,t$. Check the dimensions
+$H+(j_0/s+t\sqrt c)v/2$ for integrality and size at least one,
+and $r_*$ for its residue, parity and nonnegativity of the
+fusion tensor. Apply \eqref{quad:energy}--\eqref{quad:even} with
+\[
+  \Delta=s\sqrt{\rho_n},\qquad
+  \gamma=\bigl(Q-2s v^t\nu/(B j_0)\bigr)\sqrt{\rho_n}.
+\]
+For $n\ge60$ test these inequalities at $\Delta=s,\gamma=Q$
+with slack $10^{-9}$ in each unsquared absolute value. This
+is valid since $T_n>(5/2)^{60}$,
+$1-\sqrt{\rho_n}\le4/(T_n+2)$ and
+$|\gamma-Q\sqrt{\rho_n}|\le2\sqrt{6/(T_n+2)}$.
+\end{enumerate}
+
+The following is the output after removing repetitions.
+Ring names are checked only at the end by minimizing the full
+tensor over the permutations fixing the unit.
+\[
+\begin{array}{c|r|l|l}
+ f&c&n&\text{possibilities}\\\hline
+ (4,4,8,8)&5&3&(2,98),\ \text{Gaussian}\\
+ (4,4,8,8)&5&\ge60&\text{Gaussian}\\
+ (4,4,8,8)&17&1&(6,1764),\ \text{real Morita case}\\
+ (4,4,12,12)&12&2&(2,40),(2,97)\\
+ (5,5,5,5)&29&1&(2,143)
+\end{array}
+\]
+For the Gaussian and real Morita cases the test matches the
+rows and the plane coordinates in Section~\ref{quad:morita}.
+We treat these alternatives there.

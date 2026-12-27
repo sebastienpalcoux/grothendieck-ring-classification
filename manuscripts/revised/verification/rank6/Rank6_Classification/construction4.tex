@@ -1,0 +1,168 @@
+\section{A unitary realization of the dual pair}\label{sec:construction4}
+\begin{theorem}\label{thm:construct4}
+There is a unitary category of rank twelve with even component
+of rank six and ring $R'(4)$. Both have associator entries in a
+number field of degree at most $32$.
+\end{theorem}
+
+\subsection{Moving the coefficients}
+We give a construction that will also be used for the two
+quartic rings. Take a unitary fusion category $\cB$ and two
+copies of it, writing $x_i$ for $x$ in copy $i=0,1$. Define
+\begin{equation}\label{eq:coefficients}
+ x_i y_j=\bigoplus_{l=0}^1(xyH_{ij}^l)_l,\qquad
+ H_{0i}^l=H_{i0}^l=\delta_{il}\one,\qquad
+ H_{11}^0=a,\quad H_{11}^1=P ,
+\end{equation}
+where $a,P\in Z(\cB)$ have unitary half-braidings and $a$ is
+invertible. We use their images in $\cB$ in the product. The indices are copy indices,
+not a grading. For three inputs $x_i,y_j,z_k$ move $H_{ij}^s$
+past $z$ by the half-braiding. After reassociation the
+associator at output $t$ is identity on $xyz$ tensored with
+a unitary central map
+\[
+ \alpha_{ijk}^t:\quad \bigoplus_s H_{ij}^s H_{sk}^t
+               \ \longrightarrow\ \bigoplus_s H_{jk}^s H_{is}^t.
+\]
+Use the canonical unit identifications unless $i=j=k=1$.
+The only maps to specify are thus endomorphisms of $Pa$ and
+$a\oplus P^2$. The unit is $\one_0$ and we write $Q=\one_1$.
+
+\begin{lemma}\label{lem:coefficient}
+Only the two pentagons on $Q,Q,Q,Q$ need to be checked.
+For each final index $t$ form
+\[
+ C_t=\bigoplus_{s,u}(H_{11}^s H_{s1}^u)H_{u1}^t,\qquad
+ J_t=\bigoplus_{s,u}(H_{11}^s H_{11}^u)H_{su}^t .
+\]
+On $C_t$ let $A$ act by $\alpha_{111}^u$ on the first pair
+and $B$ by $\alpha_{1s1}^t$ on the last pair. Define
+$D:C_t\to J_t$ and $E:J_t\to C_t$ on the last pair by
+$\alpha_{s11}^t$ and $\alpha_{11s}^t$, respectively. On $J_t$
+let $J$ braid the first two factors and exchange their indices.
+Then the equations are
+\[
+                  A B A=E J D\qquad(t=0,1).
+\]
+\end{lemma}
+\begin{proof}
+In each of the five bracketings move all original objects to the
+left, preserving their order. The hexagon combines two successive
+moves into a move past a product. Naturality of the central maps
+commutes them with these moves. Thus each edge acts as the
+identity on the original objects, tensored with its map on
+coefficients. On the long path these maps act on the first,
+last and first pair, respectively. On the short path the two
+independent products in the middle tree exchange their
+coefficients by the half-braiding. This gives $J$ between the
+two last-pair maps. With any copy index zero the two paths
+reduce to the same map by the unit constraints. On four
+indices one the indicated direct sums and compositions result.
+All last-pair maps include the associators in $\cB$ before
+and after applying the block.
+\end{proof}
+
+\subsection{An Ising category and a semion}
+Take $\cB=\SU(2)_2\boxtimes\mathrm{Sem}$. Label the simples
+$(i,b)$ with $0\le i\le2$ twice the Ising spin and $b=0,1$
+the semion charge. Write $s=(1,0)$, $h=(2,0)$, $g=(0,1)$.
+Thus $s^2=\one+h$, $hs=s$. Use the central lift with
+half-braiding $c_{y,x}^{-1}:xy\to yx$. Thus the crossing
+in $J$ on the ordered pair $A,B$ is $c_{B,A}^{-1}$. Set
+\[
+                 a=g,\qquad P=s+s+gs+gs.
+\]
+Every map in $\cB$ between such lifted objects is central with
+these choices. To specify a gauge put $\xi=e^{\pi i/8}$,
+$C_j=j(j+2)$. The braiding of $(i,b),(j,c)$ at Ising
+output $k$ is
+\[
+       (-1)^{(i+j-k)/2}\xi^{(C_k-C_i-C_j)/2+4bc}.
+\]
+The associator on semion indices is $(-1)^{b_1b_2b_3}$.
+On Ising indices it is one with the following exceptions.
+For three ones use $2^{-1/2}\bigl(\begin{smallmatrix}-1&1\\1&1\end{smallmatrix}\bigr)$
+in intermediate order $0,2$. For permutations of $1,1,2$
+at output two and of $1,2,2$ at output one use $-1$.
+These formulas themselves are checked on all triples and
+quadruples by \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{\code{checks/klein4.py}}.
+
+\subsection{Six exact blocks}
+Put $z=e^{\pi i/24}$, $w=z^2$ and
+\[
+ r=4\sqrt{\frac{-2+2\sqrt2-\sqrt3+\sqrt6}{24}}>0 .
+\]
+The field is $\Q(z,r)$. For instance $w^8=w^4-1$ and
+$3r^2=-4+6w-4w^2+6w^3-2w^5+2w^6-4w^7$.
+Table~\ref{tab:fourcoeff} specifies the two central maps in full.
+It encodes each number as a letter for $p=1,z,r,zr$, respectively
+\texttt{A,B,C,D}, then eight coefficients $n_0,\ldots,n_7$.
+The number is $p\sum_{j=0}^7 n_j w^j/6$. A dot is zero, uppercase
+\texttt{A} through \texttt{R} mean $1$ through $18$,
+and lowercase letters are their negatives. Nine dots denote zero.
+For example \texttt{B.F...f..} is $z(w-w^5)$.
+
+\begin{table}[p]
+\centering
+\caption{Associator blocks for $R'(4)$, read from top to bottom.
+The two blocks on $Pa$ have outputs $(1,0),(1,1)$.
+The four on $a\oplus P^2$ have outputs
+$(0,0),(0,1),(2,0),(2,1)$.
+Rows index right-associated outputs and columns left-associated
+inputs. Use the indicated order of copies of $P$, and on $P^2$
+order pairs of copies lexicographically, retaining the prescribed
+charge. Prepend $a$ at output $(0,1)$.}
+\label{tab:fourcoeff}
+\begin{minipage}{0.98\textwidth}
+\input{fourcoeff}
+ \end{minipage}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:construct4}]
+Read the six matrices directly from \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/fourcoeff.tex}{\code{fourcoeff.tex}}.
+The script \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{\code{checks/klein4.py}} first checks the two hexagons
+and all $6^4$ pentagons in the coefficient category, then the
+six unitarity equations. For each $t$ it constructs the simple
+summands of $C_t,J_t$ by the indicated products and assembles
+the maps of Lemma~\ref{lem:coefficient}. Equality holds on
+blocks of sizes $9,8,8,8$ at $t=0$ and $68,68$ at $t=1$.
+All entries are rational polynomials in $w$ times one of the
+four prefactors above. Multiply by reducing $z^2=w$, $r^2$
+and $w^8$, and conjugate by $z\mapsto z^{-1}$, $r\mapsto r$.
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/klein4.py}{The code} checks that the prefactors agree at every nonzero
+addition. No numerical recognition of entries is involved.
+
+Put $U=Q$, $V=gQ$. In the block of size nine the distinguished
+$g$ entry is $\lambda=-\xi^{-2}(3-2\sqrt2)$. The corners between
+unit channels on $UVU$ and $VUV$ are respectively $\lambda$
+and $i\lambda=\bar\lambda$. Indeed the carrier charges are
+$(0,1,0)$ and $(1,0,1)$. In the latter case moving $g$ past
+the last carrier contributes $-i$. The two reassociations for
+this crossing cancel, and the right tree contributes
+$(-1)^{1\cdot1\cdot1}$. In the former case all these factors
+are one. Thus the two zigzags for $U$ with dual $V$ have
+the same nonzero scalar, since one uses the inverse associator.
+Rescale the cap to get both identities, and interchange $U,V$
+for the other duality.
+This gives duals for $Q,gQ$, hence rigidity since the original
+category and $Q$ generate. The product is a $*$-bifunctor and
+the associator is unitary.
+
+Grade $(i,b)_j$ by $i+j\bmod 2$. The even simples are
+$\one,h,g,gh,X=sQ,Y=gsQ$. We have $hX=X$, $gX=Y$ and
+\[
+ X^2=g+gh+4(X+Y),\qquad XY=\one+h+4(X+Y).
+\]
+This proves the assertion. Complex conjugation reverses the
+semion orientation.
+\end{proof}
+
+An independent check in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/independent/klein.py}{\code{independent/klein.py}} expands
+all $12^4$ pentagons. To reconstruct a channel $x_i y_j\to l_s$
+choose $p$ in $xy$ and a copy $h$ in $H_{ij}^s$ with $l$ in
+$ph$. On the left tree replace $(((xy)h)z)k$ by
+$((xy)z)(hk)$ using $c_{z,h}^{-1}$ and associators.
+The right tree goes from $(x((yz)h'))k'$ to $(x(yz))(h'k')$
+by associators alone. Between these trees apply the carrier
+associator and the indicated coefficient map. The check
+compares $43\,812\,864$ scalar pentagon entries.

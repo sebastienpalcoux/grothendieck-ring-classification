@@ -803,6 +803,7 @@ def ungraded_irrational():
     yield "mat", two_projected("mat")
     yield "quat", two_projected("quat")
     yield "R15", rotated()
+    yield "H40", quadratic(tensor(cyclic(2), fib), [2], [0, 2]+[1, 3]*2)
     yield "R", quadratic(tensor(cyclic(2), fib), [2], [0, 2]*5+[1, 3]*8)
     yield "J6", j6_or_7(6)
     yield "L4", centralizer(4)

@@ -6,9 +6,8 @@ from math import isqrt, prod
 
 from highpu import fundamental as disc
 from signedone import root
-from goldsignone import f, C, T, B, dis
-from signedone import divs
-from math import gcd
+from goldsignone import dis
+from integral import factors
 tt = 3000000
 
 
@@ -61,12 +60,17 @@ def ordinary():
                         yield s,ar
 
 
-def primitive(n):
-    h=C[n]
-    for d in divs(2*n)[:-1]:
-        while gcd(h,T[d]-2)>1:
-            h//=gcd(h,T[d]-2)
-    return h
+def possible_primes(masses, lower):
+    """Primes at which u could have order 2n, with 3 | n and n >= lower."""
+    out=set()
+    for s in masses:
+        for p,_ in factors(s.numerator):
+            if p<2*lower-1:
+                continue
+            cap=(p-1)//2 if p%5 in (1,4) else p+1
+            if cap%6==0 and cap>=2*lower:
+                out.add(p)
+    return out
 
 
 def run():
@@ -78,9 +82,8 @@ def run():
     S=set(s for s,a in ordinary())
     print("  ordinary masses, largest numerator",len(S),max(s.numerator for s in S))
     assert min(S)==Q(1,4) and max(s.numerator for s in S)==337
-    for n in range(15,170,3):
-        z=primitive(n)
-        assert not any(s.numerator%z==0 for s in S)
+    assert possible_primes(S,15)=={47}
+    # u^4 + u^(-4) = 47, so the order there divides sixteen.
 
 
 if __name__=="__main__":

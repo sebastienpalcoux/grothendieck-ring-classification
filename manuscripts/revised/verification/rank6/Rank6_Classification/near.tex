@@ -1,0 +1,273 @@
+\section{Five invertibles}\label{near:section}
+Write $G=C_5$ additively. Denote the line indexed by $g$
+by $L_g$, also writing $g$ when unambiguous.
+The remaining simple $X$ has
+\[
+ gX=Xg=X,\qquad X^2=\sum_{g\in G}g+mX .
+\]
+Write $d=d_X$, $d'=-5/d=m-d$, $D=5+d^2$.
+
+\begin{theorem}\label{near:five}
+The only multiplicities are $0,5,40$. At $40$ every invertible
+lifts to the center, the Frobenius--Schur exponent is $30$,
+and $\nu_2(X)=-1$ in the positive conjugate.
+\end{theorem}
+
+The three realizations are the Tambara--Yamagami model
+\cite{nearTY}, the cyclic near-group model \cite[Example~13.8]{modelsIzumi},
+and the construction below. We build on the
+stretched near-group analysis of \cite{nearSWY}, deriving the
+decompositions and moments here. For positive multiplicity and
+irrational dimension we prove the lifting statement at every
+odd prime order in Proposition~\ref{near:primelift}.
+
+\subsection{The unitary model for \texorpdfstring{$m=5$}{m = 5}}\label{near:unit-five}
+For clarity we correct the value of $d$ printed in
+\cite[Example~13.8]{modelsIzumi} (arXiv version). Put
+$w=e^{2\pi i/5}$, $z=\sqrt5$, $d=(5+3z)/2$, so $d^2=5+5d$.
+Use the parameters of \cite[Lemma~7.4 and Theorem~9.1]{modelsIzumi}
+\[
+ \langle h,k\rangle=w^{hk},\quad a(h)=w^{2h^2},\quad c=-1,
+ \qquad z b(h)=w^{-h^2}-(1+z/d)[h=0].
+\]
+They satisfy $a(h+k)w^{hk}=a(h)a(k)$, $c^3\sum a(h)=z$,
+$\overline{b(h)}=a(h)b(-h)$,
+$|b(h)|^2=1/5-[h=0]/d$ and
+\[
+ \sum_g w^{gh} b(g)=-z\overline{b(h)},\qquad
+ \sum_g b(g+h)b(g+k)\overline{b(g)}
+   =w^{-hk}b(h)b(k)+1/(dz).
+\]
+The first sum follows by completing the square. For the second,
+a zero shift follows from the squared moduli and the first sum.
+After multiplication by $z^3$ both sides, at $h=1$ and
+$k=1,2,3,4$ respectively, are
+\[
+    5/d+z w^2,\quad 5/d+z w^{-2},\quad
+    5/d+z w^2,\quad 5/d+z w^{-1}.
+\]
+This is obtained by $w^4=-1-w-w^2-w^3$, $z=1+2(w+w^{-1})$.
+Simultaneous negation of the shifts preserves the sum and doubling
+conjugates it. Inversion of $G$ preserves the parameters and acts
+by an actual involution on Izumi's generators, sending
+$S_g,T_g$ to $S_{-g},T_{-g}$ by \cite[Lemma~13.1]{modelsIzumi}.
+
+\subsection{The constituents over a line}\label{near:over-line}
+Write $C_p+m$ for the same rule with $G=C_p$ at any odd prime
+$p$. Then $d^2=p+md$, $d'=m-d$ and $D=p+d^2$. Work in a positive conjugate
+by Lemma~\ref{lem:twodim}. Half-braidings transport under Galois
+conjugation, and twist orders are unchanged. For $m>0$ the adjoint
+subcategory is the whole category, so the pivotal structure is unique.
+
+The rank-one module on $X$ trivializes the pointed associator,
+so for $g\ne0$ the $j$th indicator of $L_g$ is $[p\mid j]$.
+Fourier inversion of the twist moments on $I(g)$ gives each
+$p$th root weight $D/p$ and no other twists. Also
+$\langle I(g),I(h)\rangle=p[g=h]+1$ by adjunction.
+Consequently $I(g)$ is a sum of $p+1$ distinct simples, since
+at least $p$ squares of positive multiplicities sum to $p+1$.
+The same count holds for $I(0)$ by commutativity, all twists
+there being one.
+
+Each nontrivial group character $\chi$ extends by zero on $X$
+with codegree $p$. If $d$ is irrational, then
+$\dim A_\chi=D/p\in\Z+\Z d$ forces $m=pn$ with $n\in\Z$.
+
+Return to $p=5$. If $d$ is integral, $(d-m)d=5$ forces $d=5,m=4$.
+The character with $X\mapsto-1$ gives a central label
+of dimension five in $I(0)$. Its restriction contains the unit
+once, so consists of all five lines. This accounts for every
+pairwise overlap. For $g\ne0$ one other label at twist one
+has dimension one, and the other four have dimension six and
+restrict to $g+X$. Indeed the weight per twist is six and no
+second label can contain two different lines. In $I(0)$ the
+four labels besides the common one and the unit have dimension
+six by their codegree five, so also restrict to $\one+X$.
+The twenty labels of dimension six cancel in the second twist
+moment of $I(X)$, as each fifth root occurs four times.
+The remaining labels $W$ restrict to $u_W X$ with
+$\sum u_W^2=(30^2-5^2-5-20\cdot6^2)/25=6$.
+Thus
+\[
+       30\nu_2(X)=5\sum u_W^2\theta_W^2 .
+\]
+Equality in the triangle inequality forces $\theta_W^2=\pm1$
+with a common sign. This contradicts
+Lemma~\ref{lem:prime} at three since $D=30$.
+
+\subsection{A quadratic unit}
+Suppose $d$ irrational and $m>0$, so $m=5n$. Assume $n\ge2$.
+For the field discriminant $c$,
+Lemma~\ref{lem:projection} gives
+\[
+    c\le (1/D'-1/D)^{-2}=25+20/n^2\le30 .
+\]
+Since $5(5n^2+4)$ has valuation one at five, $5\mid c$.
+This forces $c=5$ and $s^2=5n^2+4$ for an integer $s>0$.
+If $n$ were odd, the norm $25s^2$ of $D$ would be odd.
+Lemma~\ref{lem:coprime} would then give
+$1+\nu_2(X)d=1$ or $D/D'=1+nd$, both impossible.
+Thus $n$ and $s$ are even. Put
+\[
+ \phi=(1+\sqrt5)/2,\qquad
+ u=d/\sqrt5=(s+n\sqrt5)/2=\phi^h,\qquad
+ \alpha=D/5=1+u^2=2+nd .
+\]
+Indeed $u$ is a totally positive unit, so $h$ is even.
+Such units are generated by $\phi^2$ since the trace of any
+one greater than one is an integer at least three.
+Since $\phi$ has order three modulo two and $u\in\Z[\sqrt5]$,
+$6\mid h$. Conversely the coefficients of
+$\phi^{6j}=(9+4\sqrt5)^j$ show that either $(n,s)=(8,18)$
+or $n\ge144$.
+
+\subsection{Lifting from the principal block}
+\begin{proposition}[Central lifts at odd prime order]\label{near:primelift}
+Let $p$ be an odd prime. In any complex fusion category with
+near-group rule $C_p+m$, $m>0$, and irrational Frobenius--Perron
+dimension $d$ of the noninvertible simple, every invertible has
+a unique lift to an invertible object of the center.
+\end{proposition}
+\begin{proof}
+Use Section~\ref{near:over-line} for this $p$, with $m=pn$ and
+$n>0$. Every two distinct lines $g,h$ share one label, called an
+edge. Its restriction is $L_g+L_h+nX$, since at a nonzero
+endpoint these two lines exhaust the constant term of the
+twist weight $D/p=2+nd$ in the basis $1,d$. Thus the $p-1$
+edges over each $g$ are distinct. The remaining pair restricts to
+\[
+ L_g+b_g X,\quad L_g+(n-b_g)X,\qquad 0\le b_g\le n/2.
+\]
+For $g\ne0$ this follows from the one unused twist weight.
+At zero the pair consists of the vacuum and its Galois translate
+$B$, of dimensions $1,D/D'=1+nd$, since the $p-1$ other labels
+in $I(0)$ have dimension $D/p$ and hence are the edges. Thus $b_0=0$.
+
+The principal geometric block $\cB$ of the center at $p$ has
+defect one, since $D=p(2+nd)$ and $d$ reduces to zero. For any
+nontrivial group character $\chi$, its codegree $p$ therefore
+gives $SA_\chi=S_pA_\chi$ with support exactly $\cB$ by
+Corollary~\ref{lem:modblock}. The entries $\chi(FY)/p$ are
+nonzero precisely on edges and pairs, as two $p$th roots cannot
+sum to zero. All twists in $\cB$ are $p$th roots. The twist-one
+positions are exactly those of $I(0)$, since the edge over $0,g$
+exhausts that weight for $g\ne0$.
+
+Let $E_{\cB}$ be the coordinate projection. Both $E_{\cB}$ and
+$S_{p'}$ commute with the local action at $p$, so the compression
+$E_{\cB}S_{p'}|_{\cB}$ also commutes with that action. It preserves
+the twist-one space there, since $\Theta_p=\Theta$ on $\cB$.
+The plane of $\one,B$ is preserved as well, since $S_{p'}$ is
+unitary and fixes the $p-1$ other induction labels by
+\cite[Corollary~5.12]{LI}. On this plane the local diagonal
+$H_p(a)$ interchanges the two labels at nonsquares and fixes
+both at squares modulo $p$ by \eqref{eq:galois}.
+Indeed $p$ ramifies in $\Q(d)=\Q(\sqrt{p(pn^2+4)})$, so inertia
+acts through the unique quadratic character modulo the $p$-part
+of $N$, namely the Legendre symbol. Hence $z=\one-B$ spans the
+nontrivial eigenspace there and the compression takes it to
+$\lambda z$. Since $z$ is supported on $\cB$ and $E_{\cB}$
+commutes with $S_p$, so is $S_pz$, and
+\[
+      E_{\cB}Sz=\lambda S_pz.
+\]
+The vacuum column and its conjugate agree at the edges. Use
+$(1+b_g d')/D'=(1+(n-b_g)d)/D$. Thus the displayed vector
+vanishes at the edges and has entries $\pm(n-2b_g)d/D$
+on the pair over $g$. In particular $\lambda\ne0$.
+
+Write $M=nd/(D|\lambda|)$. The largest modulus of a
+coordinate of $S_p z$ is $M$, attained on both members of the
+pair at zero. These have twist one. In the local representation
+$z$ is fixed by $\Theta_p$ and has diagonal character of conductor
+$p$. Projecting onto the $\Theta_p$-fixed space by $\Pi$,
+\eqref{eq:unipotent} at $l=1$ gives
+\[
+       2M^2\le\|\Pi S_p z\|^2\le 2/p.
+\]
+But $S_p z$ has squared norm two and is supported on at most
+$2p$ paired positions. Thus all $2p$ entries have modulus
+$1/\sqrt p$, forcing every $b_g=0$. The simple restricting
+to $L_g$ is therefore the unique invertible lift of $g$.
+\end{proof}
+
+Return to $p=5$ and $n\ge2$ with $s,u,\alpha$ as in the
+quadratic unit calculation. Retain $B$ for the nontrivial
+member of the pair at zero. Call labels outside $\cB$ pure,
+since each restricts to a multiple of $X$.
+
+\subsection{Three twist moments}
+Write $\gamma_g$ for the unique invertible lift of $g$.
+It belongs to $I(g)$, whose edge over $0,g$ already uses up
+the twist-one weight when $g\ne0$. Thus $\theta_{\gamma_g}
+=\kappa^{g^2}$ with $\kappa$ a primitive fifth root, by the
+quadratic form on invertibles. The monodromy of $\gamma_g$
+with the edge over $0,h$ is $\kappa^{gh}$, by bilinearity in
+$g$ and balancing at $g=-h$ (the edge moves to $-h,0$).
+Consequently the edge over $a,b$ has twist $\kappa^{ab}$.
+The label $B$ centralizes all $\gamma_g$ since its translate
+is the other member of the pair at $g$.
+
+The pointed factor is nondegenerate, so the center splits
+as its product with its centralizer \cite[Theorem~8.21.4(i)]{EGNO}.
+In the centralizer we have $\one,B$, the two edges over
+opposite lines, and pure labels $W_j$ of twists $\eta_j$
+and restrictions $v_jX$. Put $M_r=\sum_j v_j^2\eta_j^r$,
+$\nu_r=\nu_r(X)$, and $\varepsilon=(1+2\kappa+2\kappa^{-1})/\sqrt5
+\in\{\pm1\}$. By dimensions and the twist moments of $I(X)$,
+\begin{equation}\label{near:moments}
+ M_0=2+2n^2,\qquad M_r=-n^2/2+\varepsilon_r s(\nu_r-n/2)
+ \quad(5\nmid r),
+\end{equation}
+where $\varepsilon_r=\varepsilon$ for $r\equiv\pm1$ and
+$-\varepsilon$ for $r\equiv\pm2$ modulo five.
+Indeed $5\alpha^2=1+u^4+2\alpha^2+d^2M_0$, and
+\[
+ D\nu_r=\varepsilon_r\sqrt5\big(nu^2+
+                n\alpha(\kappa^r+\kappa^{-r})+dM_r\big)
+\]
+by summing over the five translates. This recovers
+\cite[Theorem~4.12]{nearSWY} in our case.
+
+Let $A,B_2,C$ be the rational Galois means of $\eta,\eta^2,\eta^3$
+for a root of unity $\eta$. With $L=3A+B_2+2$ and $J=1+B_2-A$,
+\[
+  -3L\le C-4A-3\le-L,\qquad
+  -J\le C+2A\le3J .
+\]
+Equality at the first upper bound occurs just at orders $1,2,3$.
+To see this use $A=\mu_{\rm ar}(h)/\varphi(h)$ for order $h$,
+where $\mu_{\rm ar}$ denotes the M\"obius function.
+Check $h=1,2,3,6$ directly. At $4\mid h$ one has $A=C=0$
+and $B_2\ge-1$. Otherwise $|A|\le1/4,\ |C|\le1/2$, with
+$B_2=A$ for odd $h$ and $B_2=-A$ for even $h$.
+These bounds suffice by substitution, since the potential
+extra equality at even $h$ would require $A=-1/4$, impossible
+for twice an odd order.
+
+Sum with weights $v_j^2$. At $\varepsilon=1$ use $L\ge0$
+and at $\varepsilon=-1$ use $J\ge0$ to get respectively
+\[
+  (n+\nu_2)s\le 4+2n^2,\qquad
+  (n-\nu_2)s\le 2+2n^2 .
+\]
+Both fail for $n\ge144$ since $s>\sqrt5 n$. Thus $n=8$,
+and the inequalities force $\nu_2=-\varepsilon$.
+
+Finally the rational mean of $\nu_3$ is $(3b-40)/2$, with
+$b$ the multiplicity of the eigenvalue one on
+$\Hom(\one,X^3)$. Hence the rational mean of $M_3$ is
+$-32$ modulo $27$ by \eqref{near:moments}. The two intervals above give
+\[
+\begin{array}{c|rrr|c}
+ \varepsilon&M_0&M_1&M_2&\text{range for the mean of }M_3\\\hline
+ 1&130&-104&58&[-44,-32]\\
+ -1&130&40&-86&[-84,-68]
+\end{array}
+\]
+Only the first case survives, with equality at the upper bound.
+Thus the pure labels in the centralizer have twist orders $1,2,3$,
+with respective weights $1,81,48$ by the first three columns
+of moments. This gives exponent $30$ \cite[Theorem~5.5]{NS}
+and proves
+Theorem~\ref{near:five}.

@@ -159,13 +159,13 @@ def build():
     known = sorted(records.values(), key=lambda x: (x["mu"], x["scale"], x["family"], x["key"]))
     for i,x in enumerate(known):
         x['number'] = str(i+1)
-    assert len(known) == 133
+    assert len(known) == 134
     pending = []
     assert max(x['scale'] for x in known if x['key'] not in ('R15','R')) < 4700*STEP
     c = Counter((x['family'], len(x['adjoint']) == 8) for x in known)
     assert c == {(families[0], False): 18, (families[0], True): 21,
                  (families[1], False): 7, (families[2], False): 29,
-                 (families[3], True): 58}
+                 (families[3], True): 59}
     return known, pending
 
 
@@ -287,10 +287,10 @@ def subcategories(known, pending):
             fib.append(name)
         elif P-ints:
             other.append(name)
-    assert fib == '10 11 16 21 22 35 37 38 39 40 53 66 67 80 81 82 83 88 111 117 129 130'.split()
+    assert fib == '10 11 16 21 22 35 37 38 39 40 53 66 67 80 81 82 83 88 103 112 118 130 131'.split()
     assert other == ('6 8 23 24 25 26 27 28 29 30 36 59 60 61 62 64 65 78 79 '
-                     '87 105 106 107 108 109 110 112 114').split()
-    assert simple == '48 71 75 76 77 90 95 100 101 102 116 120 121 122 123 127 128 132'.split()
+                     '87 106 107 108 109 110 111 113 115').split()
+    assert simple == '48 71 75 76 77 90 95 100 101 102 117 121 122 123 124 128 129 133'.split()
 
 
 def gradings(known, pending):
@@ -366,8 +366,8 @@ def annotated():
                 labels.add(label)
             item.update(D_tex=label, model_tex=model, reference_tex=ref)
     assert labels == set(targets())
-    assert sum(i['commutative'] for i in known) == 98
-    assert Counter(i['degree'] for i in known)=={1:46,2:62,3:6,4:16,6:2,8:1}
+    assert sum(i['commutative'] for i in known) == 99
+    assert Counter(i['degree'] for i in known)=={1:46,2:62,3:6,4:17,6:2,8:1}
     assert Counter(i['degree'] for i in pending)=={}
     assert Counter(i['degree'] for i in known if i['norm']%2)=={2:7,3:3,4:4,6:2,8:1}
     assert [i['number'] for i in known if i['degree']==6]==['40','71']
@@ -408,8 +408,8 @@ def run():
     order_seven()
     obj = annotated()
     assert obj == json.loads((BASE/'rank8-rings.json').read_text(encoding='utf8'))
-    print('Inventory: 133 realized (98 commutative, 35 noncommutative), 0 unresolved listed candidates')
-    print('All 133 based tensors, dimensions, order and distinct kappa values verified.')
+    print('Inventory: 134 realized (99 commutative, 35 noncommutative), 0 unresolved listed candidates')
+    print('All 134 based tensors, dimensions, order and distinct kappa values verified.')
     print('Realized by maximum multiplicity:', sorted(Counter(x['mu'] for x in obj['realized']).items()))
 
 

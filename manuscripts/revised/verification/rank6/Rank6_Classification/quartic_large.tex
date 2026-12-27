@@ -1,0 +1,210 @@
+\subsection{The large positive case}
+Assume $D>10^{35}$. In particular $x_0<10^{-35}$ and
+$|y_0|\le\sqrt{6/D}$. All estimates below allow $10^{-14}$
+for the terms involving $x_0,y_0$. We now narrow the list of
+complements to four possibilities. A single third-moment
+inequality will apply to all four.
+
+\paragraph{Bounding the two remaining codegrees.}
+For $0\le l\le30$, $|m|\le1$ we have
+\begin{equation}\label{four:sum}
+       ls+mQ\le\sum_{\eta\ne1} H_\eta(l,m)+10^{-14}.
+\end{equation}
+Indeed invert the Fourier transform at zero and use
+Lemma~\ref{lem:rotation}. At the quadratic mode of a real pair
+one can replace $H_\eta$ by
+$\sqrt{H_\eta^2-2(w_+-w_-)^2}$ by \eqref{four:extra}.
+At $(2,1)$ use $2s+Q\ge5/3$ as in \eqref{four:positive}.
+Of the 92 triples just nine remain, namely
+\[
+ \begin{array}{ccc}
+ (5,15,15)&(5,8,40)&(5,20,20)\\
+ (8,16,16)&(8,12,24)&(5,12,60)\\
+ (5,13,65)&(17,17,17)&(5,17,85).
+ \end{array}
+\]
+At $(3,1),(4,1)$ the bounds are below $2.752,3.472$,
+respectively. Thus $s<0.751$ by $Q\ge2s-1$.
+For two rational codegrees $f\le g$ this gives $f\le8$.
+If $g\ge100$ then $f=4$, $0.74\le s<0.75$,
+$L\ge0.74^2+1/4$ and \eqref{eq:jensen} gives
+$Q\ge1-1.04+2(0.25)^2/(1-0.74^2-1/4)>0.577$,
+contrary to $3s+Q<2.752$.
+
+For a mixed pair $F_+>F_-$ suppose $F_+\ge100$.
+At $(4,1)$ the unit coefficient gives
+$5=4s+Q+2w_+-(w_+-w_-)$. Use $|z_+|\le\sqrt{6/F_+}$
+and $\sqrt{H^2-2u^2}+|u|\le\sqrt{3/2}\,H$ in
+\eqref{four:sum}. Since each $H_\eta(4,1)\le\sqrt2$, we obtain
+\[
+       5\le3.472+(\sqrt{3/2}-1)\sqrt2+8/100+2\sqrt{6/100},
+\]
+impossible.
+
+\paragraph{The short finite comparison.}
+Here and in the last two estimates the arithmetic is in
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py}{\code{quartic.py}}, function \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic.py\#L159}{\code{large}}. Round upper square
+roots upwards to the next multiple of $10^{-9}$. In the range
+just proved require $1/2\le s\le0.751$,
+Lemma~\ref{lem:constant} and \eqref{four:sum} at
+\[
+ (1,0),(1,-1),(2,-1),\quad
+   (l,1)\text{ for }l=0,1,2,5/2,3,7/2,4,5,6,8,10,15,30 .
+\]
+
+For an orbit of $k=1,2$ rows of common rational codegree $f$
+put $t_f=f\sum z_\chi$ on that orbit, distinguishing the two
+singletons when necessary. By Lemma~\ref{lem:coprime}, $t_f=k$
+at odd $f$. At even $f$ it is even since the sum of rows is
+an integral vector of squared length $kf$, whose dot product
+with the indicator vector agrees modulo two by duality.
+Moreover
+\[
+                    8t_f^2+(kf-4t_f)^2\le 2kf^2 .
+\]
+Indeed $R_2$ sends the orbit sum to $t_f/f$ on each of
+the four vacuum translates, with the two remaining induction
+entries summing to $k-4t_f/f$. Use $Q=1-\sum t_f/f$ over the
+orbits. For a common codegree $4,5,6,7,8$ the possible quadratic
+discriminants by the preceding row test are respectively
+$\{-4\},\{5\},\varnothing,\{-7\},\{8,-8\}$.
+Test even valuations of $\Delta f g|\disc B|$ away from
+possible total ramification, by the regular discriminant and the
+$d$-number property of $D$. Indeed $v_p(N_K(D))$ is divisible
+by four divided by the ramification index. For a cyclic field
+allow exceptions at primes dividing $a$. For a biquadratic
+field allow two if all quadratic conductors are even.
+
+For a mixed pair use the quadratic enumeration with ratio bound
+100 and integer multiples with trace $T<200$, imposing
+Lemma~\ref{four:mass} and $2h v^2\le1$. Write
+$\chi_\pm(\nu)=(A\pm B\sqrt h)/2$. Enumerate integers $A,B$
+of the correct parity with $A^2,hB^2\le6T$ by Cauchy--Schwarz
+on the sum and difference vectors of squared length $T$.
+Use \eqref{four:extra} in \eqref{four:sum}.
+
+Every mixed result has $T=15$, norm $45$ and $Q=1/3$.
+But Lemma~\ref{lem:coprime} at two permutes the two reciprocals,
+giving $Q=s=2/3$. Among rational codegrees there are two split
+cases to discard immediately. At two sixes we get only the first
+six conductor triples above. Three is inert in their first
+quadratic field. Thus no completion of $K$ there is totally
+ramified. At two split fives we get only the first two triples,
+with a single prime of $K$ over five in each (two is nonsquare
+modulo five). By Lemma~\ref{lem:localfactor} the two rational
+rows require distinct totally ramified partners at three or
+five, respectively. They cannot pair with each other, since
+$2/6$ or $2/5$ would be the nonintegral mass of that block. Here total ramification in the local conclusion
+requires residue field $\mathbb F_p$, as in
+Lemma~\ref{lem:localfactor}.
+
+All remaining cases have $K=\Q(\zeta_{15})^+$ and
+$U=s$ by the coprime formula preceding Lemma~\ref{lem:third}.
+The entries $t_f$ below are listed by orbit.
+\[
+\begin{array}{cclcc}
+\toprule
+ (f,g)&B&t_f&s&Q\\
+\midrule
+ (4,5)&\Q^2&0,1&11/20&4/5\\
+ (4,16)&\Q^2&0,6&11/16&5/8\\
+ (4,20)&\Q^2&0,8&7/10&3/5\\
+ (5,5)&\Q(\sqrt5)&2&3/5&3/5\\
+\bottomrule
+\end{array}
+\]
+
+\paragraph{One estimate at conductor fifteen.}
+Index by powers of inverse Frobenius at two. For real
+four-vectors $X,Y$ write
+$\wh X_j=\sum_{k=0}^3 i^{jk}X_k$ with $i=\sqrt{-1}$.
+For $h\ge0$ put
+\[
+ \begin{aligned}
+ B_2&=\max_{u,v,r}|ur\wh X_2-vr\wh Y_2-uh|/\sqrt5,\\
+ B_1&=\max\left\{\max_{u,v}|u\wh X_1+i v\wh Y_1|/\sqrt{15},
+                                  \ h/\sqrt5\right\},
+ \end{aligned}
+\]
+where $(u,v)=(1,1),(-1/2,1),(0,-1)$ and $r=1,-1/3,0$.
+Then
+\begin{equation}\label{four:support}
+ X\cdot x+Y\cdot y+hW\ge
+        \big(s\sum X_j+Q\sum Y_j+hU-B_2-2B_1\big)/4 .
+\end{equation}
+Indeed apply Lemma~\ref{lem:third} to the three nonconstant
+Fourier terms, relaxing $3h/(2\sqrt{15})$ to $h/\sqrt5$.
+The quadratic character takes value $-1$ at
+two and three. The mode paired with $\wh X_1$ in Fourier
+inversion has value $i$ at two.
+
+Take $X=(29/20,0,0,0)$, $Y=(47/50,0,0,0)$ and $h=1$.
+The scalar contribution is smallest at $s=Q=3/5$, giving
+$W>0.15401$ in all cases. Set $\epsilon=10^{-6}$,
+$v=W-\epsilon$. All codegrees off $d$ are below 100.
+Lemma~\ref{lem:third-gap} gives, for each simple,
+\[
+                 d_X\le20/\epsilon \quad\text{or}\quad
+                 d_X^2\ge vD.
+\]
+The first set forms a proper fusion subcategory since
+$(20/\epsilon)^2<\sqrt{vD}$ and $D>10^{35}$.
+
+In the split cases there is no nontrivial proper subcategory.
+Indeed for an integral one the regular idempotent would give
+$1/\FPdim\cA\ge s>1/2$ by evaluation at the four dimension
+rows. A Fibonacci simple is impossible by the rational row.
+If $\cA$ is nonintegral, its Perron entries generate a
+nontrivial subfield of $K$ of degree at most its rank and
+corank by Lemma~\ref{lem:fields}. Thus the degree is two
+and the rank at most four. In the weakly integral case the
+lists \cite{RankThreeSeries,rankfour} leave only Ising and Tambara--Yamagami on $C_3$,
+both with a nonunit line. In the irrational case
+Lemma~\ref{lem:module} and the rank-two classification force a
+nonunit line or a Fibonacci simple. Thus each nonunit dimension
+is at least $\sqrt{vD}$. The four-row has exactly three signs
+outside the unit. Orthogonality to $d$ forces one dimension
+at least $2\sqrt{vD}-1$, whence $1\ge8v-4/\sqrt D$, impossible.
+
+\paragraph{The real quadratic pair.}
+The two five-rows have indicator evaluation one. All simples
+are self-dual, hence
+\[
+      \sum_j y_j^2/x_j=6-2/5=28/5 .
+\]
+The faithful mode gives
+$x_1,x_3\ge(0.6-\sqrt{2/15})/2-x_0>0.117$ and
+$y_2\le y_0+1/\sqrt{15}$. Thus
+$\wh y_2=2(y_0+y_2)-0.6<-0.083$.
+The quadratic bound $|4\wh x_2+\wh y_2|\le3/\sqrt5$
+gives $x_2>0.14$. By Parseval
+\[
+   \sum_j y_j^2\le(0.36+1/5+2/15)/4,\qquad
+   \sum_{j>0}y_j^2/x_j<1.49 .
+\]
+Consequently $|d(\nu)|^2/D>4.11$. The five nonunit signs agree,
+since otherwise the normalized absolute sum is at most
+$2+1/\sqrt D$ by Cauchy--Schwarz. Likewise every nonunit
+dimension exceeds $0.02\sqrt D$. Thus each of their squares
+is at least $vD$, and $0.154\le v\le0.2$.
+
+The sum of the square roots of five numbers summing to one
+and bounded below by $v$ is smallest with four equal to $v$.
+Apply this to the nonunit squared dimensions divided by $D-1$.
+It gives
+\[
+ \frac{y_0^2}{x_0}
+ \ge(1-x_0)\big(1+12v+8\sqrt{v(1-4v)}\big)-6/\sqrt D
+ \ge 4.0999+\tfrac92 W .
+\]
+For the last step the concave expression in parentheses exceeds
+or equals $4.1+9v/2$ at both endpoints.
+Now take $(c_1,c_2,c_3)=(8/5,13/20,4/5)$ and use
+\eqref{four:support} with
+\[
+ X=(10,-c_1^2,-c_2^2,-c_3^2),\qquad
+ Y=(7,2c_1,2c_2,2c_3),\qquad h=9/2 .
+\]
+Since $y_j^2/x_j\ge2c_j y_j-c_j^2 x_j$, we get
+$\sum_{j>0}y_j^2/x_j+9W/2>1.503$. Adding the two bounds
+contradicts $28/5$. This proves Theorem~\ref{four:list}.

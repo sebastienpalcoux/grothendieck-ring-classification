@@ -1,0 +1,574 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=13mm,top=12mm,bottom=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,array,graphicx}
+\usepackage[table]{xcolor}
+\usepackage[bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Rank six | Products of the simple classes},pdfauthor={Sébastien Palcoux},pdfsubject={AI-assisted. Complete human verification is pending.}}
+\definecolor{ink}{HTML}{143F60}
+\definecolor{accent}{HTML}{1B6C6B}
+\definecolor{shade}{HTML}{E8F1F5}
+\definecolor{ruleink}{HTML}{A8C3CE}
+\DeclareMathOperator{\Rep}{Rep}
+\renewcommand{\Vec}{\operatorname{Vec}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fib}{\mathrm{Fib}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{2pt}
+\setlength{\fboxsep}{3pt}
+\setlength{\arrayrulewidth}{.4pt}
+\newsavebox{\term}
+\newlength{\colwidth}
+\setlength{\colwidth}{\dimexpr(\textwidth-24pt-24pt)/5\relax}
+\newcommand{\entry}[1]{\sbox{\term}{$#1$}\ifdim\wd\term>\colwidth\resizebox{\colwidth}{!}{\usebox{\term}}\else\usebox{\term}\fi}
+\newcolumntype{D}{>{\centering\arraybackslash}m{\colwidth}}
+\newcommand{\sheet}[3]{%
+\pdfbookmark[1]{Rings #1 to #2}{pg#3}
+{\sffamily\large\bfseries\color{ink}RANK SIX\quad\normalfont\Large Products of simple classes\hfill
+\normalsize\sffamily\color{accent}#1--#2\enspace/\enspace61}\par
+\vspace{4pt}
+{\sffamily\small\color{ink}The entry in row $U$ and column $V$ is $UV$. The omitted unit is $1$.
+A dagger marks noncommutative rings.}\par
+\vspace{5pt}}
+\newcommand{\footline}{\vfill
+{\color{ruleink}\hrule}\vspace{4pt}
+{\sffamily\small\color{ink}Table 1 order\quad $(\mu,j)$ is the ring identifier.\quad $M_{2,6}=\sum_{U,V}[U^2 V^6:1]$.
+\hfill Products\quad\thepage\enspace/\enspace9}\par}
+\newcommand{\ring}[5]{%
+\pdfbookmark[2]{Ring #1}{ring#1}
+\colorbox{shade}{\makebox[\dimexpr\textwidth-2\fboxsep\relax][l]{\strut\color{ink}%
+\makebox[53pt][l]{\sffamily\bfseries #1#2}\enspace $#3$\hfill $D#4$\qquad $M_{2,6}=#5$}}\par\nobreak
+\vspace{1pt}
+\begin{tabular}{>{\centering\arraybackslash\color{accent}}m{24pt}*{5}{D}}
+\color{ink}$\cdot$&\color{accent}$A$&\color{accent}$B$&\color{accent}$C$&\color{accent}$X$&\color{accent}$Y$\\[-1pt]
+\arrayrulecolor{ruleink}\hline\noalign{\vskip 1.35pt}}
+\newcommand{\products}[6]{$#1$&\entry{#2}&\entry{#3}&\entry{#4}&\entry{#5}&\entry{#6}\\}
+\newcommand{\closegrid}{\end{tabular}\par}
+% Preserve large operators and delimiters when copying text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\begin{document}
+\medmuskip=1mu
+
+\renewcommand{\arraystretch}{1.025}
+\sheet{01}{07}{1}
+\ring{(1,6)}{}{\Vec_{C_6}}{=6}{12}
+\products{A}{X}{1}{B}{Y}{C}
+\products{B}{1}{C}{Y}{A}{X}
+\products{C}{B}{Y}{X}{1}{A}
+\products{X}{Y}{A}{1}{C}{B}
+\products{Y}{C}{X}{A}{B}{1}
+\closegrid
+\vfill
+\ring{(1,14)}{$^{\dagger}$}{\Vec_{S_3}}{=6}{24}
+\products{A}{B}{1}{Y}{C}{X}
+\products{B}{1}{A}{X}{Y}{C}
+\products{C}{X}{Y}{1}{A}{B}
+\products{X}{Y}{C}{B}{1}{A}
+\products{Y}{C}{X}{A}{B}{1}
+\closegrid
+\vfill
+\ring{(1,4)}{}{\Rep(\mathrm{Dic}_3)}{=12}{276}
+\products{A}{Y}{1}{X}{C}{B}
+\products{B}{1}{Y}{X}{C}{A}
+\products{C}{X}{X}{1+X+Y}{A+B+C}{C}
+\products{X}{C}{C}{A+B+C}{1+X+Y}{X}
+\products{Y}{B}{A}{C}{X}{1}
+\closegrid
+\vfill
+\ring{(1,21)}{}{\Vec_{C_2}\boxtimes \Rep(S_3)}{=12}{284}
+\products{A}{1}{Y}{X}{C}{B}
+\products{B}{Y}{1}{X}{C}{A}
+\products{C}{X}{X}{1+X+Y}{A+B+C}{C}
+\products{X}{C}{C}{A+B+C}{1+X+Y}{X}
+\products{Y}{B}{A}{C}{X}{1}
+\closegrid
+\vfill
+\ring{(2,36)}{}{\cC(A_4,C_2)}{=12}{144}
+\products{A}{2B}{1+C+X+Y}{A}{A}{A}
+\products{B}{1+C+X+Y}{2A}{B}{B}{B}
+\products{C}{A}{B}{1}{Y}{X}
+\products{X}{A}{B}{Y}{1}{C}
+\products{Y}{A}{B}{X}{C}{1}
+\closegrid
+\vfill
+\ring{(1,30)}{}{\Rep(D_{18})}{=18}{509}
+\products{A}{1}{B}{C}{X}{Y}
+\products{B}{B}{1+A+Y}{X+Y}{C+X}{B+C}
+\products{C}{C}{X+Y}{1+A+C}{B+Y}{B+X}
+\products{X}{X}{C+X}{B+Y}{1+A+B}{C+Y}
+\products{Y}{Y}{B+C}{B+X}{C+Y}{1+A+X}
+\closegrid
+\vfill
+\ring{(1,32)}{}{\Rep(C_3^2\rtimes C_2)}{=18}{536}
+\products{A}{1}{B}{C}{X}{Y}
+\products{B}{B}{1+A+B}{X+Y}{C+Y}{C+X}
+\products{C}{C}{X+Y}{1+A+C}{B+Y}{B+X}
+\products{X}{X}{C+Y}{B+Y}{1+A+X}{B+C}
+\products{Y}{Y}{C+X}{B+X}{B+C}{1+A+Y}
+\closegrid
+\footline
+\clearpage
+\renewcommand{\arraystretch}{1.025}
+\sheet{08}{14}{2}
+\ring{(2,71)}{}{\cC(S_4,\langle(12),(34)\rangle) \text{ with twist}}{=24}{4376}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1}{A}{X}{Y}
+\products{C}{B}{A}{1}{X}{Y}
+\products{X}{X}{X}{X}{1+A+B+C}{2Y}
+\products{Y}{Y}{Y}{Y}{2Y}{1+A+B+C+2X+2Y}
+\closegrid
+\vfill
+\ring{(2,11)}{}{\Rep(\F_9^+\rtimes C_4)}{=36}{8338}
+\products{A}{Y}{1}{C}{X}{B}
+\products{B}{1}{Y}{C}{X}{A}
+\products{C}{C}{C}{1+A+B+C+2X+Y}{2C+2X}{C}
+\products{X}{X}{X}{2C+2X}{1+A+B+2C+X+Y}{X}
+\products{Y}{B}{A}{C}{X}{1}
+\closegrid
+\vfill
+\ring{(2,105)}{}{\cC(A_5,D_{10})}{=60}{31560}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1+2B+2C+X+Y}{A+2B+2C+X+Y}{B+C}{B+C}
+\products{C}{B}{A+2B+2C+X+Y}{1+2B+2C+X+Y}{B+C}{B+C}
+\products{X}{X}{B+C}{B+C}{1+A+Y}{X+Y}
+\products{Y}{Y}{B+C}{B+C}{X+Y}{1+A+X}
+\closegrid
+\vfill
+\ring{(3,141)}{}{\cC(A_5,S_3)}{=60}{48518}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1+X+Y}{A+X+Y}{B+C}{B+C+2Y}
+\products{C}{B}{A+X+Y}{1+X+Y}{B+C}{B+C+2Y}
+\products{X}{X}{B+C}{B+C}{1+A+X}{2Y}
+\products{Y}{Y}{B+C+2Y}{B+C+2Y}{2Y}{1+A+2B+2C+2X+3Y}
+\closegrid
+\vfill
+\ring{(7,572)}{}{\Rep(C_3^2\rtimes Q_8)}{=72}{262361}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1}{A}{X}{Y}
+\products{C}{B}{A}{1}{X}{Y}
+\products{X}{X}{X}{X}{1+A+B+C}{2Y}
+\products{Y}{Y}{Y}{Y}{2Y}{1+A+B+C+2X+7Y}
+\closegrid
+\vfill
+\ring{(3,47)}{}{\Rep(\mathrm{PSL}_2(7))}{=168}{427983}
+\products{A}{B+Y}{1+X}{C+X+Y}{A+C+X+Y}{B+C+X}
+\products{B}{1+X}{A+Y}{C+X+Y}{B+C+X+Y}{A+C+X}
+\products{C}{C+X+Y}{C+X+Y}{1+A+B+2C+2X+2Y}{A+B+2C+3X+2Y}{A+B+2C+2X+Y}
+\products{X}{A+C+X+Y}{B+C+X+Y}{A+B+2C+3X+2Y}{1+A+B+3C+3X+2Y}{A+B+2C+2X+2Y}
+\products{Y}{B+C+X}{A+C+X}{A+B+2C+2X+Y}{A+B+2C+2X+2Y}{1+C+2X+2Y}
+\closegrid
+\vfill
+\ring{(1,1)}{}{\cI\boxtimes\Vec_{C_2}\text{ zested }(C_4,\text{ dual pair})}{=8}{40}
+\products{A}{Y}{1}{X}{C}{B}
+\products{B}{1}{Y}{X}{C}{A}
+\products{C}{X}{X}{A+B}{1+Y}{C}
+\products{X}{C}{C}{1+Y}{A+B}{X}
+\products{Y}{B}{A}{C}{X}{1}
+\closegrid
+\footline
+\clearpage
+\renewcommand{\arraystretch}{1.025}
+\sheet{15}{21}{3}
+\ring{(1,3)}{}{\cI\boxtimes\Vec_{C_2}\text{ zested }(C_4,\text{ self-dual})}{=8}{80}
+\products{A}{Y}{1}{X}{C}{B}
+\products{B}{1}{Y}{X}{C}{A}
+\products{C}{X}{X}{1+Y}{A+B}{C}
+\products{X}{C}{C}{A+B}{1+Y}{X}
+\products{Y}{B}{A}{C}{X}{1}
+\closegrid
+\vfill
+\ring{(1,9)}{}{\cI\boxtimes\Vec_{C_2}\text{ zested }(C_2^2,\text{ dual pair})}{=8}{48}
+\products{A}{X+Y}{1+C}{A}{B}{B}
+\products{B}{1+C}{X+Y}{B}{A}{A}
+\products{C}{A}{B}{1}{Y}{X}
+\products{X}{B}{A}{Y}{1}{C}
+\products{Y}{B}{A}{X}{C}{1}
+\closegrid
+\vfill
+\ring{(1,20)}{}{\cI\boxtimes\Vec_{C_2}}{=8}{88}
+\products{A}{1}{Y}{X}{C}{B}
+\products{B}{Y}{1}{X}{C}{A}
+\products{C}{X}{X}{1+Y}{A+B}{C}
+\products{X}{C}{C}{A+B}{1+Y}{X}
+\products{Y}{B}{A}{C}{X}{1}
+\closegrid
+\vfill
+\ring{(1,7)}{}{\mathrm{TY}(C_5)}{=10}{260}
+\products{A}{X}{1}{B}{C}{Y}
+\products{B}{1}{C}{X}{A}{Y}
+\products{C}{B}{X}{A}{1}{Y}
+\products{X}{C}{A}{1}{B}{Y}
+\products{Y}{Y}{Y}{Y}{Y}{1+A+B+C+X}
+\closegrid
+\vfill
+\ring{(2,69)}{}{(\cI\boxtimes_f\cI)^{C_2}\text{ by signed swap}}{=16}{1240}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1}{A}{X}{Y}
+\products{C}{B}{A}{1}{X}{Y}
+\products{X}{X}{X}{X}{1+A+B+C}{2Y}
+\products{Y}{Y}{Y}{Y}{2Y}{1+A+B+C+2X}
+\closegrid
+\vfill
+\ring{(1,10)}{}{\mathrm{SO}(5)_2\text{ zested}}{=20}{800}
+\products{A}{C+X+Y}{1+X+Y}{B}{A+B}{A+B}
+\products{B}{1+X+Y}{C+X+Y}{A}{A+B}{A+B}
+\products{C}{B}{A}{1}{X}{Y}
+\products{X}{A+B}{A+B}{X}{1+C+Y}{X+Y}
+\products{Y}{A+B}{A+B}{Y}{X+Y}{1+C+X}
+\closegrid
+\vfill
+\ring{(1,26)}{}{\mathrm{SO}(5)_2}{=20}{808}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1+X+Y}{A+X+Y}{B+C}{B+C}
+\products{C}{B}{A+X+Y}{1+X+Y}{B+C}{B+C}
+\products{X}{X}{B+C}{B+C}{1+A+Y}{X+Y}
+\products{Y}{Y}{B+C}{B+C}{X+Y}{1+A+X}
+\closegrid
+\footline
+\clearpage
+\renewcommand{\arraystretch}{1.025}
+\sheet{22}{28}{4}
+\ring{(1,11)}{}{\Fib\boxtimes\Vec_{C_3}}{\approx 10.85}{60}
+\products{A}{B}{1}{Y}{C}{X}
+\products{B}{1}{A}{X}{Y}{C}
+\products{C}{Y}{X}{A+X}{1+Y}{B+C}
+\products{X}{C}{Y}{1+Y}{B+C}{A+X}
+\products{Y}{X}{C}{B+C}{A+X}{1+Y}
+\closegrid
+\vfill
+\ring{(1,36)}{}{\Fib\boxtimes\cI}{\approx 14.47}{440}
+\products{A}{1+A}{Y}{X}{C+X}{B+Y}
+\products{B}{Y}{1}{C}{X}{A}
+\products{C}{X}{C}{1+B}{A+Y}{X}
+\products{X}{C+X}{X}{A+Y}{1+A+B+Y}{C+X}
+\products{Y}{B+Y}{A}{X}{C+X}{1+A}
+\closegrid
+\vfill
+\ring{(2,2)}{}{\cH\boxtimes\Vec_{C_2}\text{ zested}}{\approx 18.93}{1680}
+\products{A}{Y}{1}{X}{C}{B}
+\products{B}{1}{Y}{X}{C}{A}
+\products{C}{X}{X}{1+2X+Y}{A+B+2C}{C}
+\products{X}{C}{C}{A+B+2C}{1+2X+Y}{X}
+\products{Y}{B}{A}{C}{X}{1}
+\closegrid
+\vfill
+\ring{(2,14)}{}{E_6\text{ modules, zested}}{\approx 18.93}{1080}
+\products{A}{X+Y}{1+Y}{Y}{B}{A+B+C}
+\products{B}{1+Y}{X+Y}{Y}{A}{A+B+C}
+\products{C}{Y}{Y}{1+X}{C}{A+B}
+\products{X}{B}{A}{C}{1}{Y}
+\products{Y}{A+B+C}{A+B+C}{A+B}{Y}{1+X+2Y}
+\closegrid
+\vfill
+\ring{(2,53)}{}{\cH\boxtimes\Vec_{C_2}}{\approx 18.93}{1688}
+\products{A}{1}{Y}{X}{C}{B}
+\products{B}{Y}{1}{X}{C}{A}
+\products{C}{X}{X}{1+2X+Y}{A+B+2C}{C}
+\products{X}{C}{C}{A+B+2C}{1+2X+Y}{X}
+\products{Y}{B}{A}{C}{X}{1}
+\closegrid
+\vfill
+\ring{(2,75)}{}{E_6\text{ modules of }\SU(2)_{10}}{\approx 18.93}{1088}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1+Y}{A+Y}{Y}{B+C+X}
+\products{C}{B}{A+Y}{1+Y}{Y}{B+C+X}
+\products{X}{X}{Y}{Y}{1+A}{B+C}
+\products{Y}{Y}{B+C+X}{B+C+X}{B+C}{1+A+2Y}
+\closegrid
+\vfill
+\ring{(2,128)}{}{D_6\text{ modules of }\SU(2)_8}{\approx 26.18}{2560}
+\products{A}{1+A}{Y}{X}{C+X}{B+Y}
+\products{B}{Y}{1+X}{Y}{B+Y}{A+C+X}
+\products{C}{X}{Y}{1+C}{A+X}{B+Y}
+\products{X}{C+X}{B+Y}{A+X}{1+A+C+X}{B+2Y}
+\products{Y}{B+Y}{A+C+X}{B+Y}{B+2Y}{1+A+C+2X}
+\closegrid
+\footline
+\clearpage
+\renewcommand{\arraystretch}{1.025}
+\sheet{29}{35}{5}
+\ring{(2,94)}{}{\cI\boxtimes_f\cP_6}{\approx 27.31}{4008}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1+B+C}{A+B+C}{Y}{X+2Y}
+\products{C}{B}{A+B+C}{1+B+C}{Y}{X+2Y}
+\products{X}{X}{Y}{Y}{1+A}{B+C}
+\products{Y}{Y}{X+2Y}{X+2Y}{B+C}{1+A+2B+2C}
+\closegrid
+\vfill
+\ring{(1,15)}{$^{\dagger}$}{\text{Haagerup }\cH_3}{\approx 35.72}{3912}
+\products{A}{B}{1}{Y}{C}{X}
+\products{B}{1}{A}{X}{Y}{C}
+\products{C}{X}{Y}{1+C+X+Y}{A+C+X+Y}{B+C+X+Y}
+\products{X}{Y}{C}{B+C+X+Y}{1+C+X+Y}{A+C+X+Y}
+\products{Y}{C}{X}{A+C+X+Y}{B+C+X+Y}{1+C+X+Y}
+\closegrid
+\vfill
+\ring{(2,34)}{$^{\dagger}$}{\mathcal{TT}_3\text{ of the }2D2\text{ subfactor}}{\approx 37.89}{6504}
+\products{A}{B+Y}{1+X+Y}{A+X}{Y}{A+B+C+Y}
+\products{B}{1+C+Y}{A+Y}{Y}{B+C}{A+B+X+Y}
+\products{C}{Y}{B+X}{1+C}{B}{A+Y}
+\products{X}{A+C}{Y}{A}{1+X}{B+Y}
+\products{Y}{A+B+X+Y}{A+B+C+Y}{B+Y}{A+Y}{1+A+B+C+X+2Y}
+\closegrid
+\vfill
+\ring{(1,37)}{}{\Fib\boxtimes\Rep(S_3)}{\approx 21.71}{1420}
+\products{A}{1+A}{Y}{X}{C+X}{B+Y}
+\products{B}{Y}{1}{C}{X}{A}
+\products{C}{X}{C}{1+B+C}{A+X+Y}{X}
+\products{X}{C+X}{X}{A+X+Y}{1+A+B+C+X+Y}{C+X}
+\products{Y}{B+Y}{A}{X}{C+X}{1+A}
+\closegrid
+\vfill
+\ring{(5,17)}{}{C_5+5}{\approx 39.27}{40260}
+\products{A}{X}{1}{B}{C}{Y}
+\products{B}{1}{C}{X}{A}{Y}
+\products{C}{B}{X}{A}{1}{Y}
+\products{X}{C}{A}{1}{B}{Y}
+\products{Y}{Y}{Y}{Y}{Y}{1+A+B+C+X+5Y}
+\closegrid
+\vfill
+\ring{(2,4)}{}{(G_2)_4\subset (D_7)_1\text{ modules}}{\approx 43.60}{15568}
+\products{A}{Y}{1}{X}{C}{B}
+\products{B}{1}{Y}{X}{C}{A}
+\products{C}{X}{X}{1+2C+2X+Y}{A+B+2C+2X}{C}
+\products{X}{C}{C}{A+B+2C+2X}{1+2C+2X+Y}{X}
+\products{Y}{B}{A}{C}{X}{1}
+\closegrid
+\vfill
+\ring{(2,49)}{}{R'(2)\text{ from }(C_2\times C_4)+8}{\approx 43.60}{15536}
+\products{A}{2A+2B+X+Y}{1+2A+2B+C}{A}{B}{B}
+\products{B}{1+2A+2B+C}{2A+2B+X+Y}{B}{A}{A}
+\products{C}{A}{B}{1}{Y}{X}
+\products{X}{B}{A}{Y}{1}{C}
+\products{Y}{B}{A}{X}{C}{1}
+\closegrid
+\footline
+\clearpage
+\renewcommand{\arraystretch}{1.025}
+\sheet{36}{42}{6}
+\ring{(1,24)}{}{\cP_{10}}{\approx 44.78}{6388}
+\products{A}{1}{Y}{X}{C}{B}
+\products{B}{Y}{1+X+Y}{C+X+Y}{B+C+X}{A+B+C}
+\products{C}{X}{C+X+Y}{1+B+C+X+Y}{A+B+C+X+Y}{B+C+X}
+\products{X}{C}{B+C+X}{A+B+C+X+Y}{1+B+C+X+Y}{C+X+Y}
+\products{Y}{B}{A+B+C}{B+C+X}{C+X+Y}{1+X+Y}
+\closegrid
+\vfill
+\ring{(2,40)}{}{\cH\boxtimes_f\cH\text{ with equal phases}}{\approx 44.78}{7080}
+\products{A}{A+B+C+X+Y}{1+A+B+X+Y}{B}{A+B+Y}{A+B+X}
+\products{B}{1+A+B+X+Y}{A+B+C+X+Y}{A}{A+B+Y}{A+B+X}
+\products{C}{B}{A}{1}{X}{Y}
+\products{X}{A+B+Y}{A+B+Y}{X}{1+C+2X}{A+B}
+\products{Y}{A+B+X}{A+B+X}{Y}{A+B}{1+C+2Y}
+\closegrid
+\vfill
+\ring{(2,97)}{}{\text{Dual even part of }3311}{\approx 44.78}{7088}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1+B+C+X+Y}{A+B+C+X+Y}{B+C+Y}{B+C+X}
+\products{C}{B}{A+B+C+X+Y}{1+B+C+X+Y}{B+C+Y}{B+C+X}
+\products{X}{X}{B+C+Y}{B+C+Y}{1+A+2X}{B+C}
+\products{Y}{Y}{B+C+X}{B+C+X}{B+C}{1+A+2Y}
+\closegrid
+\vfill
+\ring{(2,98)}{}{\text{Dual even part of }3^{C_4}}{\approx 75.78}{33464}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1+B+C+X+Y}{A+B+C+X+Y}{B+C+Y}{B+C+X+2Y}
+\products{C}{B}{A+B+C+X+Y}{1+B+C+X+Y}{B+C+Y}{B+C+X+2Y}
+\products{X}{X}{B+C+Y}{B+C+Y}{1+A+X+Y}{B+C+X+Y}
+\products{Y}{Y}{B+C+X+2Y}{B+C+X+2Y}{B+C+X+Y}{1+A+2B+2C+X+Y}
+\closegrid
+\vfill
+\ring{(3,218)}{}{(C_5+5)^{C_2}\text{ by inversion}}{\approx 78.54}{80840}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1+2B+3C+X+Y}{A+3B+2C+X+Y}{B+C}{B+C}
+\products{C}{B}{A+3B+2C+X+Y}{1+2B+3C+X+Y}{B+C}{B+C}
+\products{X}{X}{B+C}{B+C}{1+A+Y}{X+Y}
+\products{Y}{Y}{B+C}{B+C}{X+Y}{1+A+X}
+\closegrid
+\vfill
+\ring{(4,249)}{}{(\cH\boxtimes_f\cH)^{C_2}\text{ by signed swap}}{\approx 89.57}{199704}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1}{A}{X}{Y}
+\products{C}{B}{A}{1}{X}{Y}
+\products{X}{X}{X}{X}{1+A+B+C+2X+2Y}{2X+4Y}
+\products{Y}{Y}{Y}{Y}{2X+4Y}{1+A+B+C+4X+4Y}
+\closegrid
+\vfill
+\ring{(2,144)}{}{(G_2)_3}{\approx 100.62}{58863}
+\products{A}{1+A+X+Y}{B+C+Y}{B+C+X+Y}{A+C+Y}{A+B+C+X+Y}
+\products{B}{B+C+Y}{1+A+B+Y}{A+C+X+Y}{C+X+Y}{A+B+C+X+Y}
+\products{C}{B+C+X+Y}{A+C+X+Y}{1+A+B+C+X+Y}{A+B+C+Y}{A+B+C+X+2Y}
+\products{X}{A+C+Y}{C+X+Y}{A+B+C+Y}{1+B+X+Y}{A+B+C+X+Y}
+\products{Y}{A+B+C+X+Y}{A+B+C+X+Y}{A+B+C+X+2Y}{A+B+C+X+Y}{1+A+B+2C+X+2Y}
+\closegrid
+\footline
+\clearpage
+\renewcommand{\arraystretch}{1.135}
+\sheet{43}{48}{7}
+\ring{(6,1712)}{}{Z_{\Fib}(\mathcal{TT}_3)}{\approx 137.08}{763280}
+\products{A}{1+A}{Y}{X}{C+X}{B+Y}
+\products{B}{Y}{1+B}{X}{C+X}{A+Y}
+\products{C}{X}{X}{1+2C+2X+Y}{A+B+2C+4X+Y}{C+X}
+\products{X}{C+X}{C+X}{A+B+2C+4X+Y}{1+A+B+4C+6X+2Y}{C+2X}
+\products{Y}{B+Y}{A+Y}{C+X}{C+2X}{1+A+B+Y}
+\closegrid
+\vfill
+\ring{(2,143)}{}{\text{Commutative even part of }3^{C_5}}{\approx 139.81}{143340}
+\products{A}{1+A+X+Y}{C+X+Y}{B+C+X+Y}{A+B+C+X+Y}{A+B+C+X+Y}
+\products{B}{C+X+Y}{1+B+X+Y}{A+C+X+Y}{A+B+C+X+Y}{A+B+C+X+Y}
+\products{C}{B+C+X+Y}{A+C+X+Y}{1+A+B+C+X+Y}{A+B+C+2X+Y}{A+B+C+X+2Y}
+\products{X}{A+B+C+X+Y}{A+B+C+X+Y}{A+B+C+2X+Y}{1+A+B+2C+X+2Y}{A+B+C+2X+2Y}
+\products{Y}{A+B+C+X+Y}{A+B+C+X+Y}{A+B+C+X+2Y}{A+B+C+2X+2Y}{1+A+B+2C+2X+Y}
+\closegrid
+\vfill
+\ring{(4,155)}{}{R'(4)\text{ on }C_2^2}{\approx 139.88}{627248}
+\products{A}{4A+4B+X+Y}{1+4A+4B+C}{A}{B}{B}
+\products{B}{1+4A+4B+C}{4A+4B+X+Y}{B}{A}{A}
+\products{C}{A}{B}{1}{Y}{X}
+\products{X}{B}{A}{Y}{1}{C}
+\products{Y}{B}{A}{X}{C}{1}
+\closegrid
+\vfill
+\ring{(6,345)}{}{R(6,4)\text{ from }\cC_{4,8,4}}{\approx 211.92}{2248088}
+\products{A}{1}{Y}{X}{C}{B}
+\products{B}{Y}{1}{X}{C}{A}
+\products{C}{X}{X}{1+4C+6X+Y}{A+B+6C+4X}{C}
+\products{X}{C}{C}{A+B+6C+4X}{1+4C+6X+Y}{X}
+\products{Y}{B}{A}{C}{X}{1}
+\closegrid
+\vfill
+\ring{(6,1764)}{}{\text{Asaeda--Haagerup }\mathcal{AH}_1}{\approx 267.94}{2873144}
+\products{A}{1+A+Y}{X+Y}{C+X}{B+C+2X+Y}{A+B+X+Y}
+\products{B}{X+Y}{1+B+C+X+Y}{B+X+Y}{A+B+C+3X+2Y}{A+B+C+2X+Y}
+\products{C}{C+X}{B+X+Y}{1+A+C+X}{A+B+C+2X+2Y}{B+2X+Y}
+\products{X}{B+C+2X+Y}{A+B+C+3X+2Y}{A+B+C+2X+2Y}{1+2A+3B+2C+6X+4Y}{A+2B+2C+4X+3Y}
+\products{Y}{A+B+X+Y}{A+B+C+2X+Y}{B+2X+Y}{A+2B+2C+4X+3Y}{1+A+B+C+3X+2Y}
+\closegrid
+\vfill
+\ring{(40,--)}{}{C_5+40}{\approx 1614.98}{4173160260}
+\products{A}{B}{C}{X}{1}{Y}
+\products{B}{C}{X}{1}{A}{Y}
+\products{C}{X}{1}{A}{B}{Y}
+\products{X}{1}{A}{B}{C}{Y}
+\products{Y}{Y}{Y}{Y}{Y}{1+A+B+C+X+40Y}
+\closegrid
+\footline
+\clearpage
+\renewcommand{\arraystretch}{1.025}
+\sheet{49}{55}{8}
+\ring{(1,23)}{}{\Vec_{C_2}\boxtimes\cP_5}{\approx 18.59}{680}
+\products{A}{1}{Y}{X}{C}{B}
+\products{B}{Y}{1+X}{X+Y}{B+C}{A+C}
+\products{C}{X}{X+Y}{1+X+Y}{A+B+C}{B+C}
+\products{X}{C}{B+C}{A+B+C}{1+X+Y}{X+Y}
+\products{Y}{B}{A+C}{B+C}{X+Y}{1+X}
+\closegrid
+\vfill
+\ring{(2,124)}{}{\cC(B_2,9,q)_{\rm ad}}{\approx 74.62}{34380}
+\products{A}{1+X+Y}{B+C}{B+C+X+Y}{A+C}{A+C+Y}
+\products{B}{B+C}{1+A+Y}{A+C+X+Y}{C+X}{B+C+Y}
+\products{C}{B+C+X+Y}{A+C+X+Y}{1+A+B+2C+X+2Y}{A+B+C+Y}{A+B+2C+X+Y}
+\products{X}{A+C}{C+X}{A+B+C+Y}{1+B+Y}{C+X+Y}
+\products{Y}{A+C+Y}{B+C+Y}{A+B+2C+X+Y}{C+X+Y}{1+A+B+C+X+Y}
+\closegrid
+\vfill
+\ring{(2,140)}{}{D_{10}\text{ local modules of }\SU(2)_{16}}{\approx 74.62}{34407}
+\products{A}{1+A+Y}{C+X}{B+X}{B+C+X+Y}{A+X+Y}
+\products{B}{C+X}{1+B+Y}{A+X}{A+C+X+Y}{B+X+Y}
+\products{C}{B+X}{A+X}{1+C+Y}{A+B+X+Y}{C+X+Y}
+\products{X}{B+C+X+Y}{A+C+X+Y}{A+B+X+Y}{1+A+B+C+2X+2Y}{A+B+C+2X+Y}
+\products{Y}{A+X+Y}{B+X+Y}{C+X+Y}{A+B+C+2X+Y}{1+A+B+C+X+Y}
+\closegrid
+\vfill
+\ring{(7,2274)}{}{\text{Extended Haagerup }\mathcal{EH}_1}{\approx 570.25}{22822815}
+\products{A}{1+A+Y}{C+X}{B+C+X+Y}{B+C+2X}{A+C+Y}
+\products{B}{C+X}{1+B+2C+2X+Y}{A+2B+3C+3X+Y}{A+2B+3C+4X+2Y}{B+C+2X+Y}
+\products{C}{B+C+X+Y}{A+2B+3C+3X+Y}{1+A+3B+4C+5X+2Y}{A+3B+5C+6X+3Y}{A+B+2C+3X+Y}
+\products{X}{B+C+2X}{A+2B+3C+4X+2Y}{A+3B+5C+6X+3Y}{1+2A+4B+6C+7X+3Y}{2B+3C+3X+Y}
+\products{Y}{A+C+Y}{B+C+2X+Y}{A+B+2C+3X+Y}{2B+3C+3X+Y}{1+A+B+C+X+Y}
+\closegrid
+\vfill
+\ring{(2,127)}{}{\Fib\boxtimes\cH}{\approx 34.24}{8440}
+\products{A}{1+A}{Y}{X}{C+X}{B+Y}
+\products{B}{Y}{1}{C}{X}{A}
+\products{C}{X}{C}{1+B+2C}{A+2X+Y}{X}
+\products{X}{C+X}{X}{A+2X+Y}{1+A+B+2C+2X+Y}{C+X}
+\products{Y}{B+Y}{A}{X}{C+X}{1+A}
+\closegrid
+\vfill
+\ring{(4,322)}{}{\cH\boxtimes_f\cP_6}{\approx 64.62}{84008}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1+B+C}{A+B+C}{Y}{X+2Y}
+\products{C}{B}{A+B+C}{1+B+C}{Y}{X+2Y}
+\products{X}{X}{Y}{Y}{1+A+2X}{B+C+2Y}
+\products{Y}{Y}{X+2Y}{X+2Y}{B+C+2Y}{1+A+2B+2C+2X+4Y}
+\closegrid
+\vfill
+\ring{(4,22)}{}{(B_2)_7\subset (D_7)_1\text{ even part}}{\approx 96.90}{161640}
+\products{A}{C+X+Y}{1+X+Y}{B}{A+B+Y}{A+B+X+2Y}
+\products{B}{1+X+Y}{C+X+Y}{A}{A+B+Y}{A+B+X+2Y}
+\products{C}{B}{A}{1}{X}{Y}
+\products{X}{A+B+Y}{A+B+Y}{X}{1+C+2Y}{A+B+2X+2Y}
+\products{Y}{A+B+X+2Y}{A+B+X+2Y}{Y}{A+B+2X+2Y}{1+2A+2B+C+2X+4Y}
+\closegrid
+\footline
+\clearpage
+\renewcommand{\arraystretch}{1.135}
+\sheet{56}{61}{9}
+\ring{(4,91)}{}{(C_3)_4\subset (B_{10})_1\text{ even part}}{\approx 105.10}{161600}
+\products{A}{A+B+X+2Y}{1+A+B+2Y}{Y}{B}{2A+2B+C+2Y}
+\products{B}{1+A+B+2Y}{A+B+X+2Y}{Y}{A}{2A+2B+C+2Y}
+\products{C}{Y}{Y}{1+X}{C}{A+B}
+\products{X}{B}{A}{C}{1}{Y}
+\products{Y}{2A+2B+C+2Y}{2A+2B+C+2Y}{A+B}{Y}{1+2A+2B+X+4Y}
+\closegrid
+\vfill
+\ring{(4,629)}{}{(B_2)_{12}\subset (E_8)_1\text{ even part}}{\approx 343.21}{2842660}
+\products{A}{1+X+Y}{B+C+X+Y}{B+C+X+Y}{A+B+C+X+Y}{A+B+C+X+2Y}
+\products{B}{B+C+X+Y}{1+A+2B+C+X+2Y}{A+B+C+2X+2Y}{A+B+2C+2X+2Y}{A+2B+2C+2X+3Y}
+\products{C}{B+C+X+Y}{A+B+C+2X+2Y}{1+A+B+2C+X+2Y}{A+2B+C+2X+2Y}{A+2B+2C+2X+3Y}
+\products{X}{A+B+C+X+Y}{A+B+2C+2X+2Y}{A+2B+C+2X+2Y}{1+A+2B+2C+2X+2Y}{A+2B+2C+2X+4Y}
+\products{Y}{A+B+C+X+2Y}{A+2B+2C+2X+3Y}{A+2B+2C+2X+3Y}{A+2B+2C+2X+4Y}{1+2A+3B+3C+4X+3Y}
+\closegrid
+\vfill
+\ring{(8,1660)}{}{\text{Ising extension}}{\approx 555.50}{26209448}
+\products{A}{1}{C}{B}{X}{Y}
+\products{B}{C}{1+3B+3C+4Y}{A+3B+3C+4Y}{Y}{4B+4C+X+6Y}
+\products{C}{B}{A+3B+3C+4Y}{1+3B+3C+4Y}{Y}{4B+4C+X+6Y}
+\products{X}{X}{Y}{Y}{1+A}{B+C}
+\products{Y}{Y}{4B+4C+X+6Y}{4B+4C+X+6Y}{B+C}{1+A+6B+6C+8Y}
+\closegrid
+\vfill
+\ring{(16,--)}{}{\text{Half-}E_6\text{ extension}}{\approx 555.50}{80250248}
+\products{A}{1}{B}{X}{C}{Y}
+\products{B}{B}{1+A+2B}{Y}{Y}{C+X+2Y}
+\products{C}{X}{Y}{1+C+X+2Y}{A+C+X+2Y}{B+2C+2X+6Y}
+\products{X}{C}{Y}{A+C+X+2Y}{1+C+X+2Y}{B+2C+2X+6Y}
+\products{Y}{Y}{C+X+2Y}{B+2C+2X+6Y}{B+2C+2X+6Y}{1+A+2B+6C+6X+16Y}
+\closegrid
+\vfill
+\ring{(1,38)}{}{\Fib\boxtimes\cP_5}{\approx 33.63}{3400}
+\products{A}{1+A}{Y}{X}{C+X}{B+Y}
+\products{B}{Y}{1+C}{B+C}{X+Y}{A+X}
+\products{C}{X}{B+C}{1+B+C}{A+X+Y}{X+Y}
+\products{X}{C+X}{X+Y}{A+X+Y}{1+A+B+C+X+Y}{B+C+X+Y}
+\products{Y}{B+Y}{A+X}{X+Y}{B+C+X+Y}{1+A+C+X}
+\closegrid
+\vfill
+\ring{(1,34)}{}{\cP_{11}}{\approx 56.75}{11050}
+\products{A}{1+Y}{C+Y}{B+X}{C+X}{A+B}
+\products{B}{C+Y}{1+C+X+Y}{A+B+C+X}{B+C+X+Y}{A+B+X}
+\products{C}{B+X}{A+B+C+X}{1+B+C+X+Y}{A+B+C+X+Y}{C+X+Y}
+\products{X}{C+X}{B+C+X+Y}{A+B+C+X+Y}{1+A+B+C+X+Y}{B+C+X}
+\products{Y}{A+B}{A+B+X}{C+X+Y}{B+C+X}{1+C+Y}
+\closegrid
+\footline
+\end{document}

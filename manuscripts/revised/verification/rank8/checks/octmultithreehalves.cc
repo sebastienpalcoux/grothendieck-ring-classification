@@ -77,10 +77,7 @@ struct Real{
     }
 };
 struct StateThree{
-    int U=0,X=0;
-    array<unsigned,8> bits{};
-    array<int,8> sum{};
-    StateThree(){bits.fill(1);}
+    int U=0,X=0,two=0;
     bool add(const RowMany&y,int s,int k,bool miss){
         if(miss){
             int u=y.u[2]/32;
@@ -88,15 +85,12 @@ struct StateThree{
             X+=s*y.x[2]*y.x[2];
             if(U>=24||X>=1536)return false;
         }
-        int a=s*(y.u[k]/32);
-        assert(a<=32&&sum[k]+a<=32);
-        if(a<32)bits[k]|=bits[k]<<a;
-        sum[k]+=a;
+        if(k==2&&y.u[2])two+=s;
         return true;
     }
     bool indicator()const{
-        for(int k:{2,5,7})if((sum[k]&1)||!(bits[k]>>(sum[k]/2)&1))return false;
-        return true;
+        // One position of signature 2 on the support of U_2 is impossible.
+        return two!=1;
     }
 };
 struct Witness:Exact<32>{

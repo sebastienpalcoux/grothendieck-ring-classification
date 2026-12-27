@@ -2,9 +2,11 @@
 
 [Read the paper](Four_subfactors.pdf) · [LaTeX source](Four_subfactors.tex) · [Graph drawings](figures/) · [Exact verification](verification/README.md) · [Computation log](verification/verified-run.txt)
 
-Extracted from [hexagon:2612.04377](https://hexagonmath.org/2612.04377) by GPT-6.3 Astra.
+Sébastien Palcoux
 
-Four finite-depth subfactors give at least five pairwise tensor-inequivalent unitary fusion categories of rank eight. Theorem 1.1 lists the inclusions. Figures 1–4 show the principal and dual principal graphs. Appendix A gives the fusion rules. Appendix B compares two other uses of graphs in the classification.
+*GPT-6.3 Astra assisted with the research and preparation of this manuscript. Complete human verification is pending.*
+
+Four finite-depth subfactors give at least five pairwise tensor-inequivalent unitary fusion categories of rank eight. Theorem 1.1 lists the inclusions. Lemma 2.1 identifies the fusion coefficients from the return fibres of the path spaces. Figures 1–4 show the principal and dual principal graphs. Appendix A gives the fusion rules.
 
 | Figure | Jones index | Rank-eight even parts | Supertransitivity | Exact calculation |
 |---|---|---|---:|---|
@@ -24,10 +26,10 @@ python3 -B verification/check_exposition.py
 python3 verification/verify.py
 ~~~
 
-The [first check](verification/check_exposition.py) reads the LaTeX tables and SVG drawings. The [second check](verification/verify.py) reconstructs the products from both starting sectors and compares them with the [reference tensors](verification/fusion.json). The [recorded run](verification/verified-run.txt) used four parallel jobs.
+The [first check](verification/check_exposition.py) reads the LaTeX tables and SVG drawings. The [second check](verification/verify.py) reconstructs the products from both starting sectors and compares them with the [tensors](verification/fusion.json). To regenerate those tensors from the connections alone, run `python3 -B verification/verify.py --emit > rebuilt.json`. The [recorded run](verification/verified-run.txt) used four parallel jobs.
 
 To rebuild the PDF, run `pdflatex Four_subfactors.tex` three times in this folder. All vector PDFs are included, together with the editable SVG files.
 
-## Relation to the classification
+## Acknowledgments
 
-The paper adapts the constructions, coefficient tables and proof text of Sébastien Palcoux and Kai Wang, *Grothendieck rings of complex fusion categories: rank 8*, [v3](https://hexagonmath.org/2612.04377v3), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It isolates four existence proofs, explains the subfactor reconstruction and gives compact fusion tables and two-sided checks. The proof is independent of the classification argument. See the [source notes](verification/README.md#sources-and-changes) for the original calculations and changes.
+The four constructions and their coefficient data appeared in Sébastien Palcoux, [*Grothendieck rings of complex fusion categories: rank 8*, v1](https://hexagonmath.org/2612.04377v1), §§184, 208, 209.1, 217 and 219. The [computational supplement](verification/README.md#acknowledgments) identifies the original programs and explains the additional calculations.

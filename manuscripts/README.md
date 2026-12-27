@@ -1,12 +1,12 @@
 # Manuscripts
 
-The [revised series](revised/README.md) contains the six classifications in ranks two through seven, the rank-six and rank-seven companions and the [rank-eight classification](revised/rank8.pdf). The rank-six classification gives all 61 rings and all four new constructions in 98 pages. The rank-seven classification gives all 33 rings.
+The [revised series](revised/README.md) classifies **267 based rings in ranks two through eight**. It uses two independent papers on [local integrality](revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) and [subfactors](revised/rank8-subfactors/Four_subfactors.pdf). Follow the [verification guides](revised/README.md#data-and-verification) for the code, certificates and comparison tables.
 
-The [rank-eight manuscript](revised/rank8.pdf) by Sébastien Palcoux and Kai Wang proposes a classification of **133 rings** without a multiplicity bound. It gives 115 nonsimple and 18 simple rings. The [tables and verification files](revised/verification/rank8/README.md) accompany the census-free proof.
+The [rank-eight paper](revised/rank8.pdf) by Sébastien Palcoux and Kai Wang gives 134 rings, of which 18 are simple. [No. 103](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-H40) has two regular orbits over Fibonacci and semion. The [proof index](revised/verification/rank8/PROOFS.md) connects every row to its construction.
 
 **Only R9_2_137 remains open in the bounded census.** In rank eight, R8_3_928 is the quaternion ring (No. 94), and R8_3_1154 is the Hecke dual H₄ (formerly No. 95, now No. 96). See the [96 basis maps](revised/catalogues/rank8-atlas.json) and [current research status](../docs/RESEARCH_STATUS.md).
 
-> **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
+> **AI-generated research. Independent human verification is pending.** Exact checks establish only their stated computational scope.
 
 The following inventory lists the atlas manuscripts once, in rank order. Counts refer to based rings admitting at least one model, not to inequivalent associators.
 
@@ -15,10 +15,10 @@ The following inventory lists the atlas manuscripts once, in rank order. Counts 
 | Rank two | [PDF](revised/rank2.pdf) | [TeX](revised/rank2.tex) | 2 |
 | Rank three | [PDF](revised/rank3.pdf) | [TeX](revised/rank3.tex) | 4 |
 | Rank four | [PDF](revised/rank4.pdf) | [TeX](revised/rank4.tex) | 11 |
-| Rank five | [PDF](revised/rank5.pdf) | [TeX](revised/rank5.tex) | 30 |
-| Rank six | [PDF](revised/rank6.pdf) | [TeX](revised/rank6.tex) | 98 |
-| Rank seven | [PDF](revised/rank7.pdf) | [TeX](revised/rank7.tex) | 200 |
-| Rank eight, arbitrary multiplicities | [PDF](revised/rank8.pdf) | [TeX](revised/rank8.tex) | 2222 |
+| Rank five | [PDF](revised/rank5.pdf) | [TeX](revised/rank5.tex) | 27 |
+| Rank six | [PDF](revised/rank6.pdf) | [TeX](revised/rank6.tex) | 95 |
+| Rank seven | [PDF](revised/rank7.pdf) | [TeX](revised/rank7.tex) | 189 |
+| Rank eight, arbitrary multiplicities | [PDF](revised/rank8.pdf) | [TeX](revised/rank8.tex) | 2211 |
 | Rank eight, earlier bounded census | [PDF](rank8/paper/rank8.pdf) | [TeX](rank8/paper/rank8.tex) | 153 |
 | Rank-nine and rank-ten multiplicity-one classification | [PDF](../publications/rank9-rank10/paper/rank9-rank10.pdf) | [TeX](../publications/rank9-rank10/paper/rank9-rank10.tex) | 35 |
 | Rank-nine multiplicity-two classification | [PDF](../publications/rank9-m2/paper/rank9-m2.pdf) | [TeX](../publications/rank9-m2/paper/rank9-m2.tex) | 57 |
@@ -29,7 +29,7 @@ The historical [page inventory](../data/current_manuscript_page_counts.json) and
 
 ## Earlier rank-six versions
 
-The [published sphericality paper](rank6/sphericality/Sphericality_in_Rank_Six.pdf), its [source](rank6/sphericality/Sphericality_in_Rank_Six.tex), and [arithmetic checks](../supplements/rank6/sphericality/README.md) are retained. Its entire proof is incorporated in the merged book. **Hexagon [2611.01078](https://hexagonmath.org/2611.01078) has not been updated.**
+The [published sphericality paper](rank6/sphericality/Sphericality_in_Rank_Six.pdf), its [source](rank6/sphericality/Sphericality_in_Rank_Six.tex), and [arithmetic checks](../supplements/rank6/sphericality/README.md) are retained. Its entire proof is incorporated in the merged book. See [rank six v3](https://hexagonmath.org/2611.01078v3) for the earlier Hexagon text.
 
 The [180-page bounded census manuscript](rank6/papers/manuscript.pdf) and its [verification guide](rank6/papers/verification_guide.pdf) are historical evidence; their former open-case counts are superseded by the merged classification. These earlier versions are excluded from the current-manuscript page total.
 

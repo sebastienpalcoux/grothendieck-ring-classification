@@ -14,7 +14,7 @@ COUNTS = [
     "q 16 unit subgroup 32768",
     "Fork residues 2944 0 3584 0",
     "Fork 2 42864 0 0",
-    "Fork 3 1221502 10320 0",
+    "Fork 3 1221502 9744 0",
     "Fork 5 353319 0 0",
     "Fork 7 11040 1050 0",
     "Fork 9 2013308 29008 0",
@@ -23,14 +23,41 @@ COUNTS = [
     "Fork 13 71747 71456 9843",
     "Fork 14 12 0 0",
     "Fork 15 74344 0 0",
+    "Fork loss 24 576 384",
     "Fork left 16194 851 864 4283938",
 ]
+
+
+def angular():
+    # L5=1/8, t=v=7/8. At conductor five only the first two
+    # masses contribute. The remaining mass is at (0,0,0).
+    from fractions import Fraction as Q
+    from octmultifivepairbound import MODE, lists, bound, upper_energy
+    p = [Q(x, 16) for x in (14, 12,4, 12,4, 8,8, 16,0, 8,8, 16,0, -8,14,0,-3)]
+    t, v = p[0], p[-3]
+    assert t == v == Q(7, 8)
+    p[-3] = 2*t - 1  # request the first two masses from lists()
+    data = list(lists(p))
+    assert data.pop()[:2] == (6, Q(1, 8))
+    target = [MODE.index(2)]
+    lo = Q(1285, 10000)
+    assert bound(data, target, [()], 3, 0, 1) > lo + Q(1, 10**5)
+    x, y, h, u, *r = (Q(i, 1000) for i in
+                       (15439,5419,6021,6315, 767,1188,913,529,874,1602,1175))
+    a, b, c, d = (Q(i, 1000) for i in (20194,-217,39940,-97))
+    assert 0 < a <= c
+    weights = {MODE.index(4): (a,b), MODE.index(5): (c,d)}
+    low = bound(data, target, [()], x, y, h, u, r, weights)
+    # The angular penalty is divided by eight as part of the bound.
+    low -= u*u*(1/a+1/c)/64
+    assert all(low > upper_energy(z) + h*z + Q(1, 10000) for z in (lo, Q(1,7)))
 
 
 @lru_cache(maxsize=1)
 def _data():
     if not __debug__:
         raise SystemExit("Assertions are required")
+    angular()
     src = octmultisection.records()
     signed = octmultilift.records()
     folder = TemporaryDirectory()

@@ -1,0 +1,224 @@
+\subsection{Reading the dual from the two-dimensional summand}
+The following arguments apply to \emph{any} realization of either
+ring of \eqref{four:pair}, using the positive conjugate from
+Theorem~\ref{four:descent}. Galois transport preserves module
+categories and based duals.
+
+\begin{lemma}\label{four:rank}
+Every indecomposable module category $\cM$ has rank six.
+Its dual has rank six or eight. In the former case its ring is
+one of \eqref{four:pair}. In the latter its complexified algebra
+is $\C^4\oplus M_2(\C)$.
+\end{lemma}
+\begin{proof}
+On a component over $\cH$ or $\cI$ let $G,H$ act by the
+line and the remaining simple. Then
+$GH=H$, $H^2=I+G+mH$ with $m=2$ or $0$. The symmetric
+matrix $H$ is irreducible since $G\le H^2$. On the invariants
+of $G$ its two quadratic eigenvalues occur once each by
+Perron simplicity and rational conjugacy. Thus $G$ has two
+orbits. Two singleton orbits would give a symmetric integral
+matrix of trace $m$ and determinant $-2$, with off-diagonal
+square two or three. Two doubletons would make $H$ twice an
+integer matrix on orbit sums, although half its positive
+eigenvalue has norm $-1/2$. Each component therefore has rank
+three, with the regular Ising action or either of the two
+matrices $H_0,H_1$ of \eqref{eq:half-action}, indexed by $a$.
+
+In the whole based module each of the four dimension conjugates
+occurs once by the same Perron argument. The other two
+characters have $g=-1$, take values $\pm1$ on $x$ or $y$,
+and have codegree four. Thus the invariant space has dimension
+four. There are two components, and the multiplicities $u,v$
+of the remaining characters sum to two.
+
+The dual is pseudo-unitary, since both global and
+Frobenius--Perron dimension are Morita invariant
+\cite[Theorem~2.15 and Corollary~8.14]{eno}. Transport
+the dual's Lagrangian algebra $L'$ to the original
+center. The forgetful functor to the dual becomes the central
+action on $\cM$, so $L'$ is the internal end of $\id_\cM$.
+On forgetting to the original category we obtain the end
+$\int_{m\in\cM}\underline{\Hom}(m,m)$ by
+\cite[Theorem~18(i) and Example~19, (4.33)]{FSNat}. In a semisimple category
+this is the direct sum of the internal ends of the simples.
+Indeed a dinatural family is determined by its values on
+simples, and on a sum of copies of a simple it acts as the
+identity on the multiplicity space. Thus the coefficient at $X$
+is $\sum_m\dim\Hom(Xm,m)$ over simple $m$, the trace of $X$.
+Since $SL'=L'$, equation~\eqref{eq:induct} gives
+\[
+ [L':A_\chi]=\chi(F L')/f_\chi=[\C\otimes K_0(\cM):\chi]
+\]
+by orthogonality of the real characters. The indicated labels
+account for the entire dimension since
+$\Tr(1/D)+(u+v)/4=1$. The dual has matrix sizes
+$1,1,1,1,u,v$, omitting zeros. Its dimension is $D$, so
+Theorem~\ref{four:list} gives the rank-six assertion.
+\end{proof}
+
+\begin{lemma}\label{four:plane}
+Suppose the line $g$ has a central lift of order two. It gives
+the same action $G$ from the dual. In rank eight the dual's
+simple classes occur in four free pairs under this line, of
+respective dimensions
+\[
+  1,\quad A=\tfrac12(1+h)(1+d)=c,\quad
+  B=\tfrac12(1+h)(d-1),\quad C=d .
+\]
+On the $G$-negative plane, a representative of each of the three
+nonunit pairs acts by a traceless signed permutation matrix.
+The three matrices are mutually orthogonal for the trace inner
+product. The representative of dimension $C$ acts diagonally
+when the source is the half-$E_6$ extension. The analogous
+statement holds for $A$ when the source is the Ising extension.
+\end{lemma}
+\begin{proof}
+The line acts equally from both sides by transport of the central
+lift through the Morita bimodule, and is nontrivial on it.
+Write $g$ also for the dual line. Of the dual's scalar characters
+at least four are conjugates of dimension, hence all four.
+Their common field is $K=\Q(r,h)$ since they already contain
+$D$. On these four blocks $g$ acts by $+1$ and therefore on the
+matrix block by $-1$. Its regular trace is zero, proving freeness.
+
+The projection by $e=(1+g)/2$ identifies the rational positive
+summand with $K$ by dimension, with inner product
+$\Tr_K(uv/D)$ from \eqref{eq:tau}. The four pair dimensions are
+orthogonal of squared norm $1/2$. So are $1,A,B,C$, by direct
+substitution. If $z=aA+bB+c'C$ is integral with rational
+coefficients, write $z=z_0+z_r r+z_h h+z_{rh}rh$. In the integral
+basis $1,r,h,(r+rh)/2$ of $K$ the relation
+$z_{rh}=z_0-z_h$ shows all four coordinates are integers. Here
+the basis has discriminant $8\cdot12\cdot24$. Thus
+$a=z_h-z_{rh}$, $b=z_r-z_h$ and $c'=z_{rh}-a-b$ are integers.
+Only $A,B,C$ have the required norm and positive sign in this
+lattice.
+
+On the negative plane the action is the defining representation
+of the matrix block, with opposite multiplication for right
+actions. Its natural basis consists of the two differences of
+interchanged module simples. As they have the same length, the
+matrices are integral with duality given by transpose. The
+coefficient trace on this block is one quarter of the matrix
+trace, by its value at $1-e$. Orthogonality of the three
+projected classes to $1-e$ and each other gives three
+orthogonal traceless matrices of squared Frobenius norm two.
+Each is symmetric or skew since the dual lies in the same pair.
+The traceless two-by-two identity now gives orthogonal matrices,
+hence signed permutations.
+
+On the invariant space the actions from either side are identified
+by dimension. Indeed the positive common eigenline and its three
+conjugates span that space. Thus if $R$ is the action of the class
+of dimension $C$ and $Y$ the action of $y$ on the left,
+\[
+                       (I+G)R=(I+G)Y .
+\]
+At any pair of components, the coefficient at their first
+coordinates in $(I+G)R$ is congruent modulo two to the corresponding
+entry of $R$ on the differences, by taking the sum and difference
+of the two pointed coefficients. In rank eight $Y$ acts by $I$
+or $-I$ on the differences by Lemma~\ref{four:rank}.
+This proves the diagonal assertion. For the Ising source
+replace $y$ by $x$ and $C$ by $A$.
+\end{proof}
+
+\begin{proposition}\label{four:dualtest}
+For the model above, a connected separable algebra on
+$\one\oplus y\oplus\rho y$ has Ising-extension dual.
+One on $\one\oplus gy$ has rank-eight dual. These implications
+also hold with $y,gy$ exchanged.
+\end{proposition}
+\begin{proof}
+Let $m$ be the simple unit module. Its internal end over $\cH$
+is trivial, so its component is regular via $b\mapsto bm$.
+Write $Y$ for the action of $y$, with blocks $Y_{ij}$
+indexed by the two components, the regular one first.
+Then
+\[
+       Y^2=I+(I+G+2\operatorname{diag}(H_0,H_j))Y ,
+       \qquad j=0\ \text{or}\ 1 .
+\]
+After exchanging $y$ and $gy$ if necessary, the first diagonal
+block is $I+H_0$ or $I$, respectively. Indeed its first column
+reads the internal end, and it commutes with the regular action.
+Both choices give scalar $+1$ on the first difference. Since
+$Y$ acts by a symmetric involution on the differences,
+$Y_{01}$ kills the second difference. Its first two rows are
+equal and have form $(a,a,b)$.
+
+For $Y_{00}=I+H_0$, the Gram matrix $Y_{01}Y_{01}^{\mathsf T}$
+is $2I+2G_0+4H_0$ with $G_0$ the transposition. Thus $2a^2+b^2=2$
+and the third row starts with two twos. In rank eight the action
+$R_A$ of a representative of dimension $A$ would satisfy
+\[
+                  (I+G)R_A=\operatorname{diag}(H_0,H_j)(I+Y)
+\]
+by dimension on the invariant space. The off-diagonal block
+$H_0Y_{01}$ starts with an even entry. Hence $R_A$ too acts
+diagonally on the differences by Lemma~\ref{four:plane}.
+Two orthogonal traceless diagonal matrices are impossible.
+
+For $Y_{00}=I$ the corresponding Gram matrix is $I+G_0+2H_0$.
+It gives $Y_{01}=H_0$ and then $j=0$ by intertwining.
+Normalize relative dimensions to be one at $m$. They are
+$1,1,1+h$ on the first component and the same times
+$(d-1)/(1+h)=1+r$ on the second, from the first row of $Y$.
+There is no pair of ratio $r$, excluding a right Ising subcategory.
+
+Finally neither dual can be a half-$E_6$ extension.
+If it were, its $\rho'$ and $g'$ would act as $\rho$ and $g$
+on module classes. For the line this follows by transport,
+and for $\rho'$ by dimension on the invariant space and
+vanishing on the differences. In particular the first component
+is regular on both sides. The right functor into endofunctors of
+the regular left module is an equivalence since evaluation at $m$
+gives the three distinct simples. Thus bimodule endofunctors
+of the first component identify with $Z(\cH)$.
+
+The original $y$ commutes canonically with $b\in\cH$ by the
+copy rule. Moving $y^2$ past $b$ uses the half-braiding of $P$
+on the exterior summand. Thus $y^2=\one+Py$ in the relative
+center. Its action $T$ is a self-dual bimodule endofunctor with
+$T^2=1+PT$ and $T_{10}\ne0$ by indecomposability. On the first component $P$ corresponds to
+$X\oplus W$ in $Z(\cH)$. Both are self-dual, being free on
+self-dual labels. Taking multiplicity of the identity
+functor in the first block gives
+\[
+ \dim\End(T_{00})+\dim\End(T_{10})=1+\dim\Hom(P,T_{00}).
+\]
+The underlying object of $T_{00}$ is one of
+$\one,g,\one+\rho,g+\rho$, according to the internal end.
+The restriction of $W$ is too large and that of $X$ is $\rho$.
+Consequently the Hom dimension is at most one and can be one
+only if $T_{00}$ is reducible. In all cases the equality fails.
+\end{proof}
+
+This proves Theorem~\ref{thm:quartic-pair}. In fact it identifies
+the rank-eight partner also. In the order of Lemma~\ref{four:plane}
+take representatives $1,a,b,c'$ of dimensions $1,A,B,C$.
+Modulo $g=1$ multiply the dimensions in the basis $1,A,B,C$.
+In particular $A^2=1+6A+4B+4C$.
+At $g=-1$ take the respective matrices
+\begin{equation}\label{four:pauli}
+           I,\quad J,\quad JK,\quad K,\qquad
+ J=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ K=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation}
+The central lift of $g$ transfers to the Ising extension as a
+lift of its nontrivial line, since it acts nontrivially on
+the connecting bimodule. By transitivity of Morita equivalence
+we can use Lemma~\ref{four:plane} from both rank-six sources.
+It gives a diagonal action for $a$ from one and for $c'$ from
+the other, so both are self-dual. Their negative projections
+are orthogonal involutions,
+so they anticommute by the traceless matrix identity and their
+product equals the remaining projection up to sign. Exchanging
+$b,gb$ fixes the sign. The sums and differences determine the
+entire tensor, of multiplicity three, recorded as
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/7550f96fb60396eaf04f1c618f4ea284a810bd9a/site/dist/downloads/fusion-tensors/R8_3_941.txt}{\code{R8_3_941}} in the Fusion Ring Atlas \cite{palatlas}. The corresponding
+order of simples is $\one,b,gb,g,c',gc',ga,a$. For instance,
+$JK\cdot K=J$ and $K\cdot JK=-J$, so the coefficient at $a$
+exceeds that at $ga$ by one in $bc'$ and is smaller by one
+in $c'b$.

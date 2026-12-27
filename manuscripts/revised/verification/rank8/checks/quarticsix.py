@@ -1,6 +1,6 @@
 """A six in the spherical quartic case. Scalar bounds and the rational lengths."""
 from functools import cache
-from math import prod
+from math import gcd, prod
 from quarticfour import F, high, ds, cyclic, windows, prices, ordp, oddpart
 
 
@@ -34,7 +34,9 @@ def run():
                 for p in short:
                     if s>limit(p):continue
                     u=prod(n)*cyclic(p)
-                    if oddpart(u)!=1 or u//3**ordp(u,3)%3!=1:continue
+                    # Only odd primes dividing a supplementary length are prescribed.
+                    if gcd(prod(n),oddpart(u))!=1:continue
+                    if u//3**ordp(u,3)%3!=1:continue
                     rows.append((n,ds(p)))
                     assert not fits(p,s,1-F(j+1,6*j)-F(1,9))
     assert rows==[((6,90,12,9),(5,b,b)) for b in (15,20)]

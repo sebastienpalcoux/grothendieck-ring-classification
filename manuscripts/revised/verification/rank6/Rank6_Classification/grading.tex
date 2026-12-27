@@ -1,0 +1,194 @@
+\section{Small modules and faithful gradings}\label{sec:grading}
+
+A grading is always taken on its support. Its neutral component
+is a fusion subcategory and the homogeneous components have equal
+Perron dimension \cite[Proposition~8.20]{eno}. We call a simple
+of dimension one a line. We use the lower-rank classifications
+\cite{ostrik2,ostrik3,RankThreeSeries,rankfour,Class6Rank5}.
+In particular the embedded subcategories used below are spherical.
+Write $\cP_l=\Ad(\SU(2)_l)$ for the even part at level $l$,
+$\cI$ for Ising and $\cH$ for half-$E_6$. We use the same symbols
+for their rings when specifying an action. Put
+$\phi=(1+\sqrt5)/2$. The nontrivial Fibonacci class $f$
+satisfies $f^2=\one+f$ and $d_f=\phi$.
+
+\begin{lemma}\label{lem:module}
+Let a proper fusion subcategory $\cB$ of a rank-six category
+have rank three or four and irrational Perron dimension.
+The action on the outside simples is as follows, in a suitable
+order. The same descriptions apply to the right action.
+\begin{enumerate}
+\item In rank three $\cB$ has the rules of $\cP_5$ or $\cH$.
+The action of $\cP_5$ is regular. For $\cH$ write the basis as
+$\one,g,x$ with
+$g^2=\one$, $gx=x$, $x^2=\one+g+2x$. Then $g$ exchanges
+the first two positions and $x$ acts by
+\begin{equation}\label{eq:half-action}
+ \begin{pmatrix}a&a&1\\a&a&1\\1&1&c\end{pmatrix},
+ \qquad (a,c)=(0,2)\ \text{or}\ (1,0).
+\end{equation}
+The former action is regular.
+\item In rank four put
+$P=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$,
+$Q=\left(\begin{smallmatrix}0&1\\1&2\end{smallmatrix}\right)$.
+The full list of possibilities is
+\begin{equation}\label{eq:four-action}
+\begin{array}{@{}lll@{}}
+  \cB&\text{ordered basis}&\text{matrices}\\ \hline
+ \Fib\boxtimes\Vec_{C_2}&\one,g,f,gf&I,I,P,P\\
+ \Fib\boxtimes\Fib&\one,f,h,fh&I,P,P,I+P\\
+ \cP_6&\one,g,x,gx&I,I,Q,Q .
+\end{array}
+\end{equation}
+The two outside simples are self-dual.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $\cP_5$ use the label four with polynomial
+$t^3-t^2-2t+1$. Its symmetric action has trace one, trace of
+the square five and determinant $-1$. Thus there are two
+simple edges and one loop, necessarily at an end by the
+determinant. This is the regular action. For $\cH$ the space
+fixed by $g$ has even dimension since $x$ acts there with
+irreducible polynomial $t^2-2t-2$. Hence $g$ is a transposition.
+The first two rows and columns of the $x$-matrix coincide in
+pairs. With cross entry $b$ in place of the displayed one, trace
+and determinant on the fixed plane give $2a+c=2$, $ac-b^2=-1$.
+This proves \eqref{eq:half-action}.
+
+In rank four the two exterior dimensions are rationally
+independent. Otherwise all subcategory dimensions would be
+rational eigenvalues. Thus a dimension determines its rational
+action matrix from the eigenvector equation. The two actions
+agree, duals act identically and all matrices are symmetric.
+The exterior dimensions are distinct, proving self-duality.
+By Lemma~\ref{lem:fields} the subcategory dimensions generate
+a quadratic field. An irrational one $z$ requires
+\[
+         M_z=\begin{pmatrix}a&b\\ b&c\end{pmatrix},\qquad
+   a+c=\Tr(z),\qquad b^2=ac-N(z).
+\]
+In the rank-four list \cite[Table~1]{rankfour} this excludes the
+Haagerup ring, where $z=(1+\sqrt{13})/2$ would give $b^2=3$.
+For $C_3+m$, $m=3,6$, the possibilities for $b^2$ are
+$3,5$ and $3,8,11,12$, respectively. The remaining rows are
+\eqref{eq:four-action}, with matrices determined by the formula,
+and the principal even parts of $S'$ and $2D2$.
+
+Each of the last two has dimensions $1,1,d,d$,
+$d=j+\sqrt{j^2+1}$ with $j=1,2$ respectively. Its line $g$
+fixes each exterior simple. Such a fixed point always trivializes
+the pointed associator on $\langle g\rangle$, since the span
+of the fixed simple is a rank-one module and its associativity
+cochain has that associator as coboundary. In particular
+$\nu_2(g)=1$ in a positive conjugate of the subcategory.
+Such a conjugate exists by Lemma~\ref{lem:twodim}.
+Let $h$ be the sum of the two noninvertible indicators. It is
+zero for $S'$ by duality and at most two for $2D2$. For this
+subcategory the two coefficients of Lemma~\ref{lem:rotation} are
+\[
+ \widehat x=\frac{-j}{2\sqrt{j^2+1}}=-1/\sqrt c,\qquad
+ \widehat y=\frac{-j+h/2}{\sqrt{j^2+1}},\qquad c=8,5 .
+\]
+At eight the even bound forces $\widehat y=0$. At five, with
+$\eta(2)=-1$, saturation forces $\widehat y=-\widehat x$
+by taking $(l,m)=(1,\pm\epsilon)$ for small positive $\epsilon$.
+Both are impossible.
+\end{proof}
+
+\begin{proposition}\label{prop:graded}
+Exactly nine rings with irrational $D$ admit a nontrivial
+faithful grading in rank six. Every such category has a positive
+conjugate. The table records the component ranks, neutral
+subcategory and the model identifiers used throughout.
+\[
+\begin{array}{@{}lll@{}}
+ \text{ranks}&\text{neutral ring}&(\mu,j)\\ \hline
+ 2,2,2&\Fib&(1,11)\\
+ 3,3&\cP_5&(1,23)\\
+ 3,3&\cH,\ \text{regular action}&(2,53),(2,2)\\
+ 3,3&\cH,\ \text{second action}&(2,75),(2,14)\\
+ 4,2&\Fib\boxtimes\Vec_{C_2}&(1,36)\\
+ 4,2&\Fib\boxtimes\Fib&(2,128)\\
+ 4,2&\cP_6&(2,94)
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+A one-object component would force the neutral dimensions
+integral by its module action, contradicting the common irrational
+component dimension. The grading group has order two or three.
+Neutral rank two gives $\Fib$ of dimension $2+\phi<4$, so the
+other ranks must both be two. The matrix $P$ in each comes from
+$f^2=\one+f$. Normalizing gives a line in each degree, and
+conjugation fixes $f$. This is the product with $\Vec_{C_3}$.
+
+For neutral rank three or four, apply Lemma~\ref{lem:module}.
+On a regular component normalization gives a line $t$ in the
+odd degree. Its conjugation fixes each neutral simple, and
+$t^2$ is a neutral line. This gives the product with $\Vec_{C_2}$
+and, over $\cH$, the additional choice $t^2=g$.
+In the second $\cH$ action the dimensions are
+$\sqrt{2+\sqrt3},\sqrt{2+\sqrt3},\sqrt2$ by normalization.
+They determine the action type and the fixed point of $g$ on
+both sides. Duality either fixes all odd simples or exchanges
+the first two. In \eqref{eq:four-action} the dimensions are
+distinct. In each case the odd products are determined by
+reciprocity. If $u_j^*=u_{J(j)}$ and the matrix of the neutral
+class $b$ is $M_b$, then
+\[
+                    u_i u_j=\sum_b(M_b)_{i,J(j)}\,b.
+\]
+All neutral basis elements in this formula are self-dual. All
+nontrivial gradings considered are universal since the universal
+group has order at most three and surjects onto the grading
+group. The neutral ring, line group and duality now distinguish
+the entries.
+
+\paragraph{Models.}
+Over $\cH$ take first the product, then the category of
+$E_6$ modules, and twist each odd-odd product by $g$ as in
+Section~\ref{mod:twists}. In fact the center of the neutral
+category has invertible group of order two
+\cite[proof of Lemma~3.13]{edie}. Its nontrivial line lifts $g$
+since the neutral category has trivial universal grading.
+For the twist of the $E_6$ model we use the lift to the center
+of the full module category described there.
+The twist exchanges the two squares of $t$ in the regular case
+and the two dualities in the other case.
+
+For \eqref{eq:four-action} take successively
+$\Fib\boxtimes\cI$, the permutation extension interchanging
+two Fibonacci factors \cite[Lemma~2.4 and Proposition~4.1]{EJP},
+and the following quotient. In $\cP_6\boxtimes\cI$ the line
+$(6,\psi)$ for the Ising fermion $\psi$ is a boson, since both
+factors have twist $-1$. Use its braided central structure and
+take modules over $\one+(6,\psi)$ \cite[Theorem~8.23.3]{EGNO}.
+Translation is free, since label six interchanges $0,6$ and
+$2,4$. By adjunction and separability the free modules of
+simples are all the simples, one per orbit. The Ising grading
+descends, with four even and two odd labels as required.
+
+\paragraph{Positive conjugates.}
+In ranks two and three use \cite{ostrik2,RankThreeSeries}.
+For a neutral component with just one nonunit dimension up to
+repetition use Lemma~\ref{lem:twodim}. For the Fibonacci
+square take a spherical section of that subcategory
+\cite[Theorem~3.2]{rankfour}. In the signed module on the two outside simples
+the commuting matrices $P',Q'$ of the two Fibonacci generators
+satisfy $t^2=t+1$. The centralizer of $P'$ is $\Q(P')$, so
+$Q'=P'$ or $I-P'$. Only the former agrees modulo two with
+the common ordinary action. The signed dimension functional
+on this module is nonzero. Hence the two spherical Fibonacci
+dimensions coincide, giving a positive conjugate.
+
+For completeness, positivity passes from the neutral component
+to the extension \cite[Proposition~2.8]{BJ} by a direct argument.
+For a positive neutral lift $Y$ let $M,M'$ be its left actions
+on $R,T$ with source rows. We have $M-M'\ge0$ entrywise,
+$d^{\mathsf t}M=d_Yd^{\mathsf t}$ and $M'e=d_Ye$.
+Thus $d^{\mathsf t}(M-M')e=0$, giving $M=M'$.
+By reciprocity all constituents of a simple lift times its dual
+are then positive neutral lifts. Consequently $e_X^2=d_X^2$
+for every $X$.
+\end{proof}

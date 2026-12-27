@@ -57,8 +57,11 @@ def run():
     import octmultifourpure
     import octmultisevenlead
     import octmultipairbalanced
-    n = totals(octmultisplit.projection(), octmultisevenlead.records(),
-               octmultifourpure.records(), octmultipairbalanced.records(), records())
+    shared = (octmultisplit.projection(), octmultisevenlead.records(),
+              octmultifourpure.records(), octmultipairbalanced.records())
+    previous = totals(*shared, prior.records())
+    n = totals(*shared, records())
+    assert previous == (38562, 546, 181, 103)
     assert n == (38466, 544, 181, 103)
     print("Conductor 120. Separating the primitive columns leaves 102 lifts on disjoint supports.")
 

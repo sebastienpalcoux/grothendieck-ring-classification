@@ -1,0 +1,109 @@
+\section{The classification}\label{sec:intro}
+How often can a simple occur in the product of two simples
+in rank six? The extremal example has five invertibles.
+They fix the remaining simple $X$,
+whose square contains every invertible once and forty copies of
+$X$. Establishing that this rule occurs is part of the problem.
+So is ruling out the infinitely many larger coefficients allowed
+by associativity.
+
+Throughout, $\cC$ is a fusion category over $\C$.
+Module categories are finite semisimple unless stated otherwise.
+We write
+$\Irr\cC$ for a set of representatives of its simple objects and
+identify these with their classes in $K_0(\cC)$. The unit is
+$\one$. Isomorphisms of Grothendieck rings must carry this
+distinguished basis to the distinguished basis. Put
+\[
+ N_{XY}^Z=[XY:Z],\qquad
+ \mu=\max_{X,Y,Z\in\Irr\cC} N_{XY}^Z,\qquad
+ d_X=\FPdim(X),\qquad D=\sum_X d_X^2.
+\]
+The group of invertibles is $G=\{X:d_X=1\}$.
+The intrinsic dimension $E=\dim\cC$ is the sum of the squared
+norms of the simples. We distinguish $D$ from $E$ even when
+the category admits a spherical structure.
+
+\begin{theorem}\label{thm:main}
+For complex fusion categories of rank six the following hold.
+\begin{enumerate}
+\item Every such category has a spherical structure.
+\item There are precisely $61$ Grothendieck rings. In order of
+the degree of $\Q(D)$, the counts are
+\[
+\begin{array}{c|rrrrrr}
+ [\Q(D):\Q]&1&2&3&4&5&6\\ \hline
+ \text{Rings}&21&27&4&7&0&2 .
+\end{array}
+\]
+\item The sharp bounds are $\mu\le40$ and $D\le810+360\sqrt5$.
+Either equality singles out the near-group ring $C_5+40$.
+Among the other sixty, the maximum coefficient is sixteen
+and the largest dimension is the greatest root of
+$z^3-585z^2+8450z-21125$, attained by the extended Haagerup
+ring $\mathcal{EH}_1$.
+\end{enumerate}
+\end{theorem}
+
+\clearpage
+Ocneanu rigidity \cite[Theorem~2.28]{eno} now gives finiteness
+up to tensor equivalence. Distinct tensor categories can have
+the same based ring. A spherical structure is a pivotal structure
+with equal left and right traces, so the first assertion also
+answers the pivotality question \cite[Conjecture~2.8]{eno} in
+this rank. It requires an argument beyond the existence of
+positive dimensions. The adjoint $B_2$ ring at parameter nine
+admits no pseudo-unitary categorification
+\cite[Example~1 and Theorem~1]{nonpseudo}.
+
+\subsection*{The rank series}
+The numbers of based rings in ranks two through five are
+$2,5,15,17$, respectively
+\cite{RankTwoSeries,RankThreeSeries,rankfour,Class6Rank5}.
+Ostrik classified the rank-two categories and the pivotal
+rank-three categories \cite{ostrik2,ostrik3}. In rank six
+previous results cover multiplicity one \cite{lpr}, integral
+and strictly weakly integral dimensions \cite{abdp,wdl}, and
+several families with few orbits of noninvertibles
+\cite{dongnear,mengKlein}. The $57$ models in \cite{palatlas}
+occur among the rings of Table~\ref{tab:models}.
+Our classification assumes neither a pivotal structure nor
+commutativity, a braiding or a bound on the coefficients.
+
+\subsection*{Method}
+Sphericalization gives two integral orders and a dimension
+character on each. We compare the orders in three ways.
+First, a summand of the central induction of the unit maps to
+elements of both orders with prescribed character values.
+Their products have integral unit coefficients. Second, the
+orders agree modulo two. Local integrality \cite{LI} compares
+their character tables one residue class at a time. In the
+commutative case the reciprocal codegrees have the same sum on
+each class. At odd prime order this local action forces the
+invertibles of irrational near-groups of positive multiplicity
+to lift to the center (Proposition~\ref{near:primelift}).
+At three it identifies the unique ring of irrational dimension
+with a scalar character of codegree three, that of $(G_2)_3$
+(Sections~\ref{quad:smallthree} and~\ref{quad:obthree}).
+Third, estimating linear combinations of rotations preserves
+restrictions lost by estimating each separately.
+
+In rank six these comparisons serve different purposes in
+different degrees. A quadratic field leaves room for two further
+quadratic pairs, and even for a matrix block. A cubic field can
+occur twice. This is also the degree in which the exceptional
+non-pseudo-unitary ring occurs. At the other extreme, in degree
+six the full character table is a single orbit, so that a
+trace form on a number field determines the basis. In each
+case we pass from arithmetic to multiplication as late as the
+argument allows.
+
+
+\compactcontents
+
+\subsection*{Constructions}
+Sections~\ref{sec:construction4}--\ref{sec:izumi} construct a ring
+with a dual pair over $C_2^2$, two Morita-equivalent quartic models and
+$C_5+40$. A \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/rank6-companion.pdf}{companion paper} studies the braidings, centers
+and arithmetic of the models.
+\clearpage

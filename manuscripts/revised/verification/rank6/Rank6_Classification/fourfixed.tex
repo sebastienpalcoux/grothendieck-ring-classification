@@ -1,0 +1,138 @@
+\section{Four invertibles}\label{sec:fourlines}
+Assume from now on that $D$ is quadratic irrational and that
+$|G|=4$. We have a positive conjugate and a commutative ring by
+Theorems~\ref{thm:exceptions} and~\ref{thm:noncomm}. The two
+noninvertibles form two fixed points or one orbit.
+
+\subsection{Two fixed points}
+\begin{proposition}\label{prop:fixedfour}
+In the fixed case $G=C_2^2$ and the ring is $(4,249)$.
+\end{proposition}
+\begin{proof}
+Write $P=\sum_{g\in G}g$. The dimensions $x=d_X,y=d_Y$ are
+distinct. Otherwise some exterior product has no line summand
+and forces the common dimension integral. Thus both objects are
+self-dual. By reciprocity
+\begin{equation}\label{eq:fixed}
+ X^2=P+aX+bY,\qquad XY=bX+jY,\qquad Y^2=P+jX+eY.
+\end{equation}
+Here $b,j>0$ by Proposition~\ref{prop:corank}, so $x,y>2$ and
+both are irrational by $xy=bx+jy$. Both objects occur in
+squares, so the adjoint subcategory is the whole category
+and $x,y\in K$. There are three characters
+of codegree four, the nontrivial characters of $G$ extended by
+zero. Besides the dimension pair there is one rational row $\psi$.
+
+If $g$ has order four, neither $I(g)$ nor $I(g^{-1})$ can
+contain a label of one of the three group characters. Indeed the
+twist-one mass is $D/4$ as in \eqref{eq:orbitmass} and the
+overlap with $I(\one)$ is two. One such label would exhaust
+the mass by itself. The dimension labels have no $g$ or $g^{-1}$
+in their restrictions, since their evaluations at the three
+group characters are one by \eqref{eq:uv}. Together with unit
+multiplicity one, finite Fourier inversion forces the pointed
+part to be just the unit.
+So both must contain $A_\psi$ twice, contradicting
+$\langle I(g),I(g^{-1})\rangle=2$.
+
+Now $G=C_2^2$. For $T=X,Y$ the left and right identifications
+$gT\simeq T\simeq Th$ give a projective action of $G\times G$
+in the trivialization of the pointed associator from a fixed
+point. Write these maps $L_g$ and $R_h$. Suppressing
+reassociation, define the mixed commutator by
+\[
+ L_g(1\otimes R_h)=B_T(g,h) R_h(L_g\otimes1).
+\]
+It is a bicharacter, since the scalar discrepancies in composing
+two left or two right maps cancel. Dualizing and inverting gives
+$B_{T^*}(h^{-1},g^{-1})=B_T(g,h)$. Hence it is symmetric and
+$g\mapsto B_T(g,g)$ is a character, trivial on some nonidentity
+$g$ which may depend on $T$. On
+$\langle g\rangle^2$ the cocycle is a coboundary since the
+commutator is trivial. Consequently $T$ underlies a simple
+$(\one+g)$-bimodule. Its dimension in the dual category shows
+that $x/2,y/2$ are algebraic integers.
+
+The two exterior entries of $\psi$ are nonzero by \eqref{eq:fixed}
+and have opposite signs by orthogonality, since $x,y>2$.
+Write them as $dm,-dn$ with $m,n>0$ coprime. Then $ny-mx=4/d$
+and $2/d$ is an integer. Put
+\[
+ S_0=m^2+n^2,\quad F_0=S_0+(2/d)^2,\quad f=d^2F_0,\quad
+ L=nx+my .
+\]
+Thus $f$ is the codegree of $\psi$. By $xx'+yy'=-4$,
+\[
+ LL'=-4F_0,\quad D=(L^2+4F_0)/S_0,\quad D/D'=-L/L'.
+\]
+The conjugate vacuum has restriction $\one+z(nX+mY)$ with
+$z\in\Z_{>0}$, since all four complementary rows take value
+one there by \eqref{eq:uv}. Thus
+\begin{equation}\label{eq:fixedL}
+ L^2=4F_0 zL+4F_0,\qquad K=\Q\big(\sqrt{F_0(F_0z^2+1)}\big),
+ \quad s=\tfrac14-1/f,\quad p:=1/D<s/(2+4F_0z^2).
+\end{equation}
+The bound uses $sD=2+zL$.
+
+Let $\epsilon=\nu_X$, $\delta=\nu_Y$. Since all four lines have
+positive indicator, inversion at the unit gives
+\[
+ Q=1-(4+dm\epsilon-dn\delta)/f,\qquad
+ y_0=p(4+\epsilon x+\delta y)\le\sqrt{6p}.
+\]
+Here $y_0$ denotes the positive-place value of the second
+rotation coefficient of Section~\ref{sec:rotation}. Apply
+Lemma~\ref{lem:rotation} at $(0,1)$ and $(2,1)$ respectively,
+with $c$ the quadratic conductor:
+\begin{equation}\label{eq:fixedmodes}
+ \begin{aligned}
+ Q&\le1/\sqrt c+2y_0&& (c\text{ odd}),\\
+ 2s+Q&\le2/\sqrt c+4p+2y_0&& (c\not\equiv1\pmod 8).
+ \end{aligned}
+\end{equation}
+
+If $d=1$ and $f$ is even, both $m,n$ are odd. The row $\psi$
+is then alone modulo two since $x/2,y/2$ are integral. Its mass
+$1/f$ is not integral there. For odd $f$ use
+Lemma~\ref{lem:coprime} to get $Q=1-1/f$ with $f\ge9$.
+Now $p<(f-4)/(16f^2)\le5/1296$. In odd conductor the first
+bound is below $.752$, in even conductor the second is below
+$1.028$ whereas $2s+Q\ge7/6$.
+
+Thus $d=2$. Write $F=F_0$. We have $p<(F-1)/(16F^2z^2)$ and
+\[
+ Q\ge 1-\frac{2+\sqrt{2(F-1)}}{2F},\qquad
+ 2s+Q\ge\frac32-\frac{3+\sqrt{2(F-1)}}{2F}.
+\]
+For $F\ge17$ apply the first bound in \eqref{eq:fixedmodes}
+at $c\equiv1\bmod8$, hence $c\ge17$, and the second at all
+other $c$. Both fail already at $F=17,z=1$ and improve thereafter.
+For $6\le F<17$ the same estimates exclude $z\ge5$. Indeed
+$2s+Q\ge1$ by $m+n=3$ at six and $3+\sqrt{2(F-1)}\le F$
+thereafter, while $2/\sqrt5+4p+2\sqrt{6p}<.988$.
+For $c\equiv1\bmod8$ we have $Q\ge 7/12$ and
+$1/\sqrt{17}+2\sqrt{6p}<.335$.
+
+For $6\le F<17$ try both orders of $(1,2),(1,3),(2,3)$ and
+$1\le z\le4$. Apply $\psi$ to \eqref{eq:fixed} and compare
+coefficients of $L$ in $xy=bx+jy$ to obtain
+\[
+ \begin{gathered}
+ t=\frac{4Fzmn+2(n^2-m^2)-2m^2S_0}{S_0^2},\qquad
+ b=tn,\quad j=(t+2)m,\\
+ ma=2m^2-2+bn,\qquad ne=2+jm-2n^2 .
+ \end{gathered}
+\]
+Integrality and $b,j>0$, $a,e\ge0$ leave only
+$(m,n,z,c)=(2,1,2,24),(3,1,3,44)$. Both violate the second
+bound since $2s+Q\ge1$, $c\ge24$ and $z\ge2$.
+
+Finally $F=3$, $m=n=1$, $y-x=2$, $s=1/6$,
+$p<1/(72z^2)$. Three ramifies by \eqref{eq:fixedL}, hence
+$c\ge12$, and $c\ge33$ if $c\equiv1\bmod8$. For $z\ge2$
+the bounds exclude $Q\ge2/3$. The remaining signs
+$(\epsilon,\delta)=(1,-1)$ give $Q=1/3$, $y_0=2p$, again
+impossible in \eqref{eq:fixedmodes}. Thus $z=1$,
+$(a,b,j,e)=(2,2,4,4)$. This is $(4,249)$, realized by the
+signed swap of Lemma~\ref{mod:swap}.
+\end{proof}

@@ -1,0 +1,154 @@
+\section{Recovery of the quartic rings}\label{four:products}
+\begin{theorem}\label{four:list}
+For $[\Q(D):\Q]=4$ the only possible rings are
+\[
+   (2,127),\ (4,22),\ (4,91),\ (4,322),\
+   (4,629),\ (8,1660),\ (16,\text{--}) .
+\]
+\end{theorem}
+
+We work in the positive conjugate given by Theorem~\ref{four:descent}.
+The proof has two parts. We recover the products for $D\le10^{35}$
+and then exclude all larger dimensions by comparing the first
+three rotations.
+
+\subsection{Reconstruction from the spectrum}
+Keep the ordinary spectra satisfying $d_0 P_R\le1$ at all
+conductors $d_0$. The rational algebra is $K\times B$ with
+$B$ of dimension two. For complementary codegrees $f,g$ the
+number
+\[
+              N_K(D)fg/(\Delta\,|\disc B|)
+\]
+must be an integer square, using $\disc B=1$ in the split case.
+Distinct conjugate codegrees determine $B$. For rational $f,g$
+try the split case and, when $f=g$, also all quadratic fields
+of fundamental discriminant $h$ with
+$|h|\mid2f$ and $|h|\le f$. Indeed the squared distance of the
+two rows is $2f$ and at least two entries differ. For $h<0$
+there is just one dual pair of simples by the trace of duality.
+Only those two entries differ, so $f/|h|$ is an integer square.
+
+\paragraph{An integral lattice.}
+The file \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/quartic_lattice.py}{\code{quartic_lattice.py}} uses the maximal order $\cO$
+of $K\times B$ and the positive form
+$(u,v)=\tau(uv^*)$ of \eqref{eq:tau}. For $K$ take all integral
+residue classes modulo the radical span on the denominator-sixteen
+grid, checking their count by the trace determinant. For quadratic
+$B$ take the standard basis $1,(e+\sqrt h)/2$ with $e=h\bmod 2$.
+The common units $U_i$ are explicit by \eqref{eq:uv}. Closing
+their span under multiplication by the generators gives the
+sublattice $A=\Z[U_i:i\in\Gamma]$ by row Hermite form.
+Require integral pairings in $A$. Every possible based order
+lies between $A$ and
+\[
+       \{v\in\cO:(v,A)\subset\Z\}.
+\]
+For a basis $v_i$, to impose $(v,u)\in\Z$ clear its denominator
+$m$, prefix $v_i$ by $m(v_i,u)\bmod m$, and add $(m,0,\ldots,0)$.
+The Hermite rows of leading coordinate zero give the new basis.
+Impose $\tau(v)=0$ exactly in the same way, omitting the added row.
+
+In this rank-five lattice enumerate every unit vector. Reduce a
+basis by integral transvections and interchanges and recheck its
+Gram matrix. With Gram--Schmidt coefficients $\mu_{ji}$ and
+squared lengths $h_i$, assign integer coordinates from last to
+first, requiring
+\[
+      h_i\left(x_i+\sum_{j>i}\mu_{ji}x_j\right)^2
+               \le\text{remaining squared length}.
+\]
+An integer square root rounded out by one suffices before the
+exact test. Keep vectors with Perron value at least one. Take
+all orthonormal five-element subsets stable under duality.
+Adjoin the unit and test that every coefficient $(XY,Z)$ is a
+nonnegative integer.
+
+\paragraph{The second indicators.}
+Fix $\nu_2(\one)=1$, try both signs on each other self-dual
+simple, and take zero on non-self-dual simples.
+Require \eqref{eq:constant}, $Q\le1$ and, if $Q=1$, that the
+sum of $z_\chi=\chi(\nu)/f_\chi$ on each complementary orbit
+vanish. Indeed $R_2$ then fixes the normalized sum over the
+dimension orbit.
+
+For a real quadratic pair put $b_\pm=1/f_\pm$ and
+$w_\pm=l b_\pm+m z_\pm$. The $z_\pm$ lie in $K$ by symmetry
+and \eqref{eq:insert} at the twist-one insertion. If the two differ
+their field is therefore contained in $K$. For a quadratic
+character field contained in $K$, at its mode one can strengthen Lemma~\ref{lem:rotation} to
+\begin{equation}\label{four:extra}
+       |l\wh x+m\wh y|^2+2|w_+-w_-|^2\le H_\eta(l,m)^2 .
+\end{equation}
+Indeed the projection of the same column on the two extra labels
+has entries $\pm(w_+-w_-)$. The difference of those labels
+has inverse diagonal type by \eqref{eq:galois}. When the two
+codegrees coincide and their field of character values is outside
+$K$, require $z_+=z_-$ by the same reasoning.
+Use the bounds for $(l,m)=(0,1),(1,\pm1),(2,\pm1),(4,\pm1)$.
+For odd faithful conductors, $\eta(2)=\pm i$ when $a=5,13$
+and $\eta(2)=-1$ at conductor seventeen, since two has order
+eight modulo seventeen.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&Algebras&Bases&Integral tables&After indicators\\
+\midrule
+Biquadratic&31&114&71&4\\
+Cyclic&20&20&16&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only at this point compare tensors with \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/catalogues/rank6.json}{\code{rings.json}},
+taking the lexicographic minimum over the $5!$ permutations
+fixing the unit. In the radical coordinates of the preceding
+section the results are as follows.
+\begin{center}
+\begin{tabular}{@{}clrl@{}}
+\toprule
+$(a,b,c)$&$16D$&$\mu$&Ring\\
+\midrule
+$(5,15,15)$ & $(1440,600,300,180)$&4&$(4,629)$\\
+$(5,20,20)$ & $(480,160,128,96)$&4&$(4,22)$\\
+$(8,16,16)$ & $(512,128,192,64)$&4&$(4,91)$\\
+             & $(1536,512,640,256)$&14&excluded below\\
+$(8,12,24)$ & $(384,96,64,32)$&4&$(4,322)$\\
+             & $(2304,768,640,448)$&8,16&$(8,1660),(16,\text{--})$\\
+$(5,12,60)$ & $(240,48,40,8)$&2&$(2,127)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why the table of multiplicity fourteen fails.}
+Write $t=2\cos(\pi/8)$, so $t^4=4t^2-2$ and
+$D=-32-16t+64t^2+32t^3$. The power basis is integral
+by its discriminant $8\cdot16^2$. In this table an invertible
+$g$ of order two fixes a self-dual simple $Y$ of dimension
+$a=t^2+2t$, with $[Y^3:\one]=2$. The complementary codegrees
+are both four and $N_K(D)=2^{17}$. By Lemma~\ref{lem:coprime},
+subtracting the coefficient of $Y$ in $\one$ gives
+\[
+ \nu_3(Y)=\Tr_K\big((\sigma x-x)a\big)=2,\qquad
+        \sigma(t)=3t-t^3 .
+\]
+Here $\sigma$ is inverse Frobenius at three. The third rotation
+on $\Hom(\one,Y^3)$ is therefore the identity.
+
+The fixed point $Y$ trivializes the associator of $\langle g\rangle$
+by its rank-one module action. Choose an associative multiplication
+$g^2\to\one$ with inverse $\iota$ and normalize $l:gY\to Y$ and
+$r:Yg\to Y$ separately by scalar square roots to give actions of
+$A=\one+g$. They cannot commute. Otherwise $Y$ would be an
+$A$-bimodule of dimension $a/2$ in the dual category
+\cite[Exercise~7.16.9(i)]{EGNO}, impossible by the integral
+basis. Thus their two composites on $gYg$ differ by a nontrivial
+scalar.
+
+On adjacent factors of $Y^3$ apply
+$(r\otimes l)(1_Y\otimes\iota\otimes1_Y)$. The two choices
+of adjacent pair induce invertible operators on the invariant
+space. Their products in opposite orders differ by that same
+nontrivial scalar, since only the middle actions change order.
+But cyclic rotation conjugates one operator to the other by
+naturality on the two-factor block. This contradicts its being
+the identity.

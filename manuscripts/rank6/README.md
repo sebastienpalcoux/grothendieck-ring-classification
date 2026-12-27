@@ -1,8 +1,8 @@
 # Grothendieck rings of complex fusion categories: rank 6
 
-[Revised PDF · 98 pages](../revised/rank6.pdf) · [LaTeX](../revised/rank6.tex) · [Reproduction package](../revised/verification/rank6-reproduction.zip)
+[Revised PDF · 95 pages](../revised/rank6.pdf) · [LaTeX](../revised/rank6.tex) · [Reproduction package](../revised/verification/rank6-reproduction.zip) · [Verification guide](../revised/verification/rank6/README.md)
 
-The 98-page classification includes all 61 rings and the four new constructions. [Rank-six companion](../revised/rank6-companion.pdf).
+The 95-page classification includes all 61 rings and the four new constructions. [Rank-six companion](../revised/rank6-companion.pdf).
 
 ## Previous edition and evidence
 

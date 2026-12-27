@@ -1,0 +1,216 @@
+\subsection{A bound for several moving pairs}\label{quad:sum}
+
+For a moving pair $F>F'$ put
+\[
+ p_F=1/F,\ \, w_F=1/F+1/F',\ \, \Delta_F=w_F-2p_F,\quad
+ y_F=\chi_F(\nu)/F,\ \, Q_F=y_F+y_F',\ \,
+ \gamma_F=Q_F-2y_F .
+\]
+Use $Q_D=Q$. Even when the codegree repeats we have
+$y_F\in K$ by Corollary~\ref{lem:allmodes} and may match
+conjugate values. By that corollary, summed over moving pairs,
+\begin{equation}\label{quad:group}
+ \sum_F (a\Delta_F+\epsilon\gamma_F)^2\le C^2/c,\qquad
+ \begin{cases}
+ (a,\epsilon,C)=(0,1,1),(2,-\eta(2),2),(4,-\eta(2),3)
+                  & 2\nmid c,\\
+ (a,\epsilon,C)=(2,\pm1,2)& 2\mid c .
+ \end{cases}
+\end{equation}
+For any $r$ pairs write $p=\sum p_F$. By Cauchy--Schwarz,
+$\sum|y_F|\le\sqrt{6p}$ using character orthogonality. Thus
+\begin{equation}\label{quad:masssum}
+      a\sum w_F+\epsilon\sum Q_F
+       \le C\sqrt{r/c}+2ap+2\sqrt{6p}.
+\end{equation}
+When using fewer than all pairs on the left we may first
+subtract the known squared contributions from $C^2/c$.
+
+We record some arithmetic valid throughout. For a pair
+$F=kP_m$ we have $1\le m\le n$, $k\mid b$,
+$B_m\mid (b/k) B_n$ by \eqref{eq:min} and $F\mid D$.
+Also $c\mid N_K(F)=k^2 B_m$ as in Section~\ref{sec:pair}.
+At an unrepeated pair the character field is $K$.
+Finally
+\begin{equation}\label{quad:Wmoment}
+      \sum_F w_F(T_m-2)=\tau(F(P')^2)-1\in\Z
+\end{equation}
+by Lemma~\ref{lem:columns}, with $m$ the index of the summand.
+In this formula the $F$ on the right denotes the forgetful functor.
+
+\subsection{Three moving pairs}\label{quad:threepairs}
+
+The sole ring here is $(1,37)$, the product of Fibonacci with
+$K_0\Rep(S_3)$. We prove this without a dimension search.
+By \eqref{quad:energy} we have $c\rho_1\le3$, forcing $c=5$.
+Indeed $T_1\ge\sqrt{c+4}$, and $T_1=6$ at eight.
+Now $u=\phi^2$ and $P_1=2+\phi$ in the pair parametrization.
+Denote this integer by $V$ to distinguish it from the vacuum.
+Order the three larger members as $H\le J<D$, with indices
+$m,l,n$ and respective scales $k,j,b$.
+
+All three $Q_F$ sum to one by the unit coefficient of $\nu$.
+Use $(a,\epsilon,C)=(4,1,3)$ in \eqref{quad:masssum} to get
+\[
+ 5\le3\sqrt{3/5}+8p+2\sqrt{6p},\qquad p>0.12 .
+\]
+Thus $H<25$. Since $H>1+u^m$, $m\le3$. At $m=3$ the
+mass $2/k<1$ gives $H\ge3(1+u^3)/2>25$.
+At $m=2$ we have $H=ku$, $5\mid k$ and $k>5$ by the
+projection bound. Hence $H=kV$, $2\le k\le6$.
+
+\smallskip
+\noindent\emph{A repetition.}
+If $H=J$ then $k\ge3$, $s=1-2/k$. At $n=1$ the inequality
+$D>H$ fails. At $n\ge3$ the bound
+$\rho_n s^2+2/(5k^2)\le1/5$ forces $k=3$.
+At $n=2$ one needs $b=3k/(k-2)$ divisible by both $k$ and
+five, leaving only $k=5$, excluded by the same projection.
+
+Suppose therefore $H=J=3V$. A row $\chi=a+\phi b_1$ over
+$K$ of codegree $kV$ gives two perpendicular integer vectors
+of squared norm $k$, with unit entries $1,0$, by orthogonality
+to its conjugate. If both pairs are over $K$, their four vectors
+are mutually orthogonal. The two $a$-vectors have supports of
+size three meeting at the unit and one other position.
+Each $b_1$-vector must then use all three nonunit positions of
+their union or none. The latter leaves too few positions, and
+two sign triples cannot be perpendicular.
+
+Otherwise the four rows form an orbit over an abelian quartic
+field $L\supset K$, with $|\disc L|\mid45^2$.
+The field must be $K(\omega)$ for a primitive cube root $\omega$.
+Indeed there is no extra ramification above five and only three
+can ramify otherwise. A cyclic quartic character squaring to
+the quadratic character of $K$ would give ramification index
+four at five. In the biquadratic case the extra quadratic
+field can therefore be taken to have conductor three.
+Write $\chi=a+\phi b_1$ with vectors over $\Z[\omega]$,
+using coprimality of discriminants. The same orthogonality
+with Hermitian products gives $\|a\|^2=3$, and orthogonality
+also to the complex conjugates gives $a^ta=0$.
+As $a_0=1$, the two other nonzero entries are a conjugate pair
+of nonreal units (two is not an Eisenstein norm and duality
+conjugates the entries).
+Since $a$ is perpendicular to $d$, both corresponding simples
+have dimension one. This would give at least three lines.
+
+\smallskip
+\noindent\emph{Distinct pairs.}
+All characters are now real, so all simples are self-dual.
+By the squareclass of the discriminant,
+$B_n B_l B_1\sim5^3$, thus $n\equiv l\bmod2$.
+If $k\ge3$ we have $J<72$ from $p>0.12$ and $H\ge3V$.
+For $n\ge5$ this case is already impossible by \eqref{quad:energy}.
+In fact $w_H\le1/3$, $\rho_n\ge121/125$.
+For $l=1,2$ respectively $w_J\le1/4,3/10$ by distinctness
+and the norm condition at five. The minimum of the weighted
+sum of squares on these rectangles is at both upper endpoints
+by differentiation. For $l\ge3$ combine $s,w_J$ first.
+The three lower bounds are
+\[
+ \frac{121}{125}\Big(\frac5{12}\Big)^2+\frac1{45}+\frac1{80},
+ \qquad
+ \frac{121}{125}\Big(\frac{11}{30}\Big)^2+\frac1{45}+\frac1{20},
+ \qquad
+ \frac1{45}+\frac{4/9}{125/121+5/4}.
+\]
+Each exceeds $1/5$.
+
+At $k=2$ the two perpendicular vectors at $H$ are
+$\one-g,X-gX$ up to ordering, since both are perpendicular
+to the positive row. Indeed the second entry of the first
+vector must be $-1$ on a line $g$. The character has value
+$-1$ there, so the two opposite signs of the other vector
+are exchanged by $g$. Write the remaining fixed objects as
+$A,B$. Then $\nu_g=1$ by Lemma~\ref{lem:sign},
+$Q_H=0$ and $\gamma_H=-(\nu_X-\nu_{gX})/\sqrt5$.
+By \eqref{quad:group} this last number vanishes.
+Moreover $\chi_H(X^2)=1+\phi$ forces
+$[X^2:X]-[X^2:gX]=1$, so both indicators are one.
+The $H$ contribution in \eqref{quad:group} at $(4,1,3)$ is
+$4/5$. Consequently
+\begin{equation}\label{quad:tight}
+ (4\Delta_D+\gamma_D)^2+(4\Delta_J+\gamma_J)^2\le1,\qquad
+ 3\le\sqrt2+8p_0+2\sqrt{6p_0},\qquad p_0=1/D+1/J .
+\end{equation}
+In particular $p_0>1/20$ and $J<40$.
+
+Still at $k=2$, suppose $n\ge5$. Then $s<1/2$, $D>247$,
+so $J<22$ and $J=jV$, $3\le j\le6$.
+Here $s=1/2-1/j$ and $D>370$.
+If $j$ is odd then $Q_J=1/j$ by Lemma~\ref{lem:coprime};
+always $Q_J\le1$ by unitarity on $(P+P')/\sqrt2$.
+For $j=3,5,6$ this gives
+\[
+      4\Delta_D+\gamma_D\ge4/3-8/D-2\sqrt{6/D}>1,
+\]
+contrary to \eqref{quad:tight}.
+
+Let $J=4V$. Its row, in the order $\one,g,X,gX,A,B$, has
+the form
+\[
+ a+\phi b_1,\qquad
+ a=(1,1,0,0,-1,1),\qquad b_1=e(0,0,1,1,-1,-1),
+       \quad e=\pm1 .
+\]
+Indeed both vectors are orthogonal to the two at $H$ and
+have squared norm four. A negative pair at $X,gX$ in $a$
+would give another line. Positivity and perpendicularity
+give the displayed signs after interchanging $A,B$.
+Thus $d_A=d_X+1,\ d_B=d_X-1$ and $d_X=\phi^n$ by $D$.
+Now $Q_J=a^t\nu/4$, so $Q_D$ is a nonnegative half-integer.
+If positive the same estimate with $3/2$ replacing $4/3$
+violates \eqref{quad:tight}. Thus $\nu_A=-1,\nu_B=1$ and
+$\gamma_J=(4-4e)/(4\sqrt5)$, forcing $e=1$ by
+\eqref{quad:group}. Equation~\eqref{quad:tight} then requires
+$1-8/D-2\sqrt{6/D}\le\sqrt{4/5}$, excluding $n\ge7$.
+At $n=5$, $d_X^2=1+11d_X$. Comparing dimensions in $X^2$
+gives equal multiplicities $r$ of $A,B$. If $t$ is the total
+multiplicity of $X,gX$, then $t+2r=11$ while the $J$-row gives
+$t-2r=e=1$, impossible.
+
+\smallskip
+\noindent\emph{The first four indices.}
+We give the short enumeration to finish the proof.
+At $n=1$ the reciprocal equation
+$1/k+1/j+1/b=1$ with $k<j<b$ gives $(2,3,6)$.
+At $n=2$ we have $l=2$, $5\mid j$ and $j\ge10$.
+Since $s=3/b<3/j$, we must have $k=2$, $j=10$,
+but $j\nmid b=15$.
+At $n=3$ the case $l=3$ gives $j\ge5$, $b\ge2j$ and
+$1/k\ge1-3/j$, forcing $k=2$ and $J>40$.
+At $l=1$ we have $1-1/k\le3/j$ since $j\mid b$.
+With $k<j$, $s=2/b$ and $1+15s$ integral by
+\eqref{quad:Wmoment}, this leaves $(k,j,b)=(2,6,6)$.
+At $n=4$, $l=4$ would give $J>72$ since
+$\rho_4=45/49$ and $w_J=7/j$. At $l=2$ we have
+$j\ge10$, $5\mid j$, $1-1/k\le10/j$. Also $b>15$ since
+$\rho_4(7/b)^2<1/5$. Substituting
+$k=2,\ldots,6$ in $b=7/(1-1/k-3/j)$ and requiring
+$k,j\mid b$ leaves only $k=2,j=20,b=20$, with $J>40$.
+
+For the remaining case at $n=3$, write the row at $6V$ as
+$a+\phi b_1$. Now
+\[
+ a=(1,1,\epsilon,\epsilon,p,q),\qquad
+ b_1=(0,0,e,e,2r,0)
+\]
+with all five letters signs, after possibly exchanging $A,B$.
+Indeed the two norms are six and entries at $X,gX$ agree.
+A single coefficient of modulus two beyond $\one,g$ in $a$
+would force another line. Orthogonality gives $r=-e$,
+$d_A=d_X$ and $p=\epsilon$. Hence $d_B=3d_X\pm2$.
+From $D=3(1+u^3)$ one gets
+$d_X^2\pm d_X=2+\sqrt5$, so $d_X=\phi$ or $\phi^2$.
+The former leaves dimension less than one after $\one+g$
+in $A^2$. In the latter $X^2$ has residual dimension
+$3d_X-2=d_B$ after the unit, but has to contain $X$.
+This residual dimension is not an integral multiple of $d_X$.
+
+Finally at $(k,j,b)=(2,3,6)$ the same two vectors at $J$ have
+squared norm three. Up to signs and order they are
+$\one+g-A$ and $X+gX-B$. Thus $d_A=2$, $d_B=2d_X$
+and $d_X=\phi$. We get $X^2=\one+X$, $A^2=\one+g+A$
+and $AX=B$ by dimensions and reciprocity. This is the claimed
+tensor product.

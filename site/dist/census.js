@@ -2,7 +2,7 @@
 // Complete census directory. Tensor and band requests are bounded; old research
 // identifiers remain separate aliases with coefficient-verified basis maps.
 globalThis.RingCensus = (() => {
-  const dataVersion = "85f7bdb9c3cfb0063cbb";
+  const dataVersion = "64ec9dcec07970990431";
   const base = "./data/full-census/";
   const fields = ["integral", "weakly_integral", "simple", "perfect", "pointed", "commutative", "self_dual", "multiplicity_free"];
   const codes = {excluded: 1, unitarily_realized: 2, pseudo_unitarily_realized: 3, unresolved: 4, realized: 5};
@@ -242,13 +242,13 @@ globalThis.RingCensus = (() => {
             query.page = 1;
             saveURL();
             controls.count.textContent = "Outside the rank-eight census";
-            controls.note.textContent = "The census ends at multiplicity three. The unrestricted classification gives 37 further rings with multiplicities up to 42.";
+            controls.note.textContent = "The census ends at multiplicity three. The unrestricted classification gives 38 further rings with multiplicities up to 42.";
             root.replaceChildren();
             const band = [...globalThis.RingCatalogue.rankEightRows].some(([id, entry]) =>
               id.startsWith("Rank8-") && entry.multiplicity === query.m);
             if (band) root.append(anchor(`Browse the models at multiplicity ${query.m} →`, `./index.html?rank=8&m=${query.m}#rings`));
             else root.append(text("p", "Table 1 contains no realized ring of this multiplicity.", "case-small-note"));
-            root.append(anchor("All 133 rank-eight models →", "./index.html?rank=8#rings"));
+            root.append(anchor("All 134 rank-eight models →", "./index.html?rank=8#rings"));
             controls.page.value = controls.page.max = "1";
             controls.page.disabled = true;
             document.querySelector("#record-pages").textContent = "of 1";
@@ -288,8 +288,8 @@ globalThis.RingCensus = (() => {
             : query.scope === "profiles" ? "Detailed profiles add constructions, proofs and research history, including two rank-two models and two rank-six models outside the census. The full census view includes every released census ring."
             : "Complete released census at the stated bounds. All eight property filters cover every ring. Detailed profiles provide additional mathematical explanations where available.";
           if (query.rank === 8 || exactCensusID?.rank === 8 || /^(R8_|Rank8-)/i.test(query.q)) {
-            controls.note.textContent = "This census covers rank eight through multiplicity three. It contains 96 realized rings and 4,404 exclusions. The paper gives 37 further models at higher multiplicities. ";
-            controls.note.append(anchor("Browse all 133 rank-eight models →", "./index.html?rank=8#rings"));
+            controls.note.textContent = "This census covers rank eight through multiplicity three. It contains 96 realized rings and 4,404 exclusions. The paper gives 38 further models at higher multiplicities. ";
+            controls.note.append(anchor("Browse all 134 rank-eight models →", "./index.html?rank=8#rings"));
           }
           root.replaceChildren();
           for (const row of result.records) {

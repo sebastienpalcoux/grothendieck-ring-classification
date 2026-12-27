@@ -1,5 +1,5 @@
 """Equal norm with a supplementary pair at eight."""
-from silvergap import statics
+from silvergap import statics, tail as tail_ok
 from silverdata import f,B,C,T,indicators
 from signedone import root
 from fractions import Fraction as Q
@@ -41,16 +41,7 @@ def small(both):
 def tail():
     for odd in (0,1):
         for g,h,a,b,x,z,_,_ in statics(odd):
-            if g==6 and (a-b)%3:
-                continue
-            for j in range(21):
-                r=Q(j,20)
-                v=1-r*r
-                L=x-Q(15,10**6)
-                H=Q(582,100)+v/2
-                if v*H*L*L/(H+v)+max(Q(0),z-Q(15,1000)+r*L)**2/3>Q(1,2):
-                    break
-            else:
+            if tail_ok(g,h,a,b,x,z):
                 yield g,h,a,b
 
 

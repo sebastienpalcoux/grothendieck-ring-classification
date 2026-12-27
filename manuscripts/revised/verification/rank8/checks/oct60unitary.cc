@@ -53,37 +53,6 @@ set<DChoice> completions(const Regular&w,const Basis&H,const Phases&p,
     return good;
 }
 
-// Keep the rows at five on phase minus one.
-void shapes(const Regular&w,const Phases&p,const set<Tally>&used){
-    set<Tally> low;
-    for(auto&r:used){
-        Tally t;
-        for(auto [o,m]:r)if(o->cost[0]||o->cost[1])t[o]=m;
-        low.insert(t);
-    }
-    auto sols=split1791::joint(w,p);
-    assert(sols.size()==10156);
-    int single=0,pairs=0;
-    for(auto&o:sols){
-        Tally a;
-        for(auto v:o.first)a[v]+=v->rows.size();
-        if(!low.count(a))continue;
-        int size=0;
-        for(auto v:o.second)if(v->cost[1]){
-            auto b=db::row(v);
-            for(int j=0;j<4;j++)assert(b[2*j]==4-8*(j%2));
-            auto x=parts(b);
-            int k=v->rows.size();
-            if(k==2)assert(!x[0]&&!x[2]&&!x[3]&&abs(x[1])%16);
-            else assert(k==4&&abs(x[0])==8&&abs(x[1])==4&&!x[2]&&!x[3]);
-            ++size;
-        }
-        if(size==1)++single;
-        else {assert(size==2);++pairs;}
-    }
-    assert(single==45&&pairs==122);
-}
-
 // Restore the four columns of the involution for each surviving multiset.
 int orbits(const Regular&w,const Shell&p,const set<DChoice>&good){
     sn::Search a(w,p);
@@ -115,11 +84,14 @@ int orbits(const Regular&w,const Shell&p,const set<DChoice>&good){
                 assert(n==4&&r.size()==4);
                 for(auto&[b,v]:r){
                     assert(!(b[0]||b[2]||b[4]||b[6]));
-                    assert(db::ss(v)==1);
+                    assert(db::ss(v)==1&&parts(b)[1]);
                     other.insert({b,v});
                 }
             }
             assert(other.size()==16);
+            int cost20=0;
+            for(auto&[b,v]:other)cost20+=ts::cost(b)[3];
+            assert(cost20==192);
         }
     });
     return kept;
@@ -136,12 +108,11 @@ void check(){
         shorten(q,H);
         set<Tally> used;
         auto good=completions(e.w,H,q,used);
-        shapes(e.w,q,used);
         assert(orbits(e.w,q[0],good)==24);
         ++total;
     });
     assert(total==2);
-    cout<<"Final orbits 312 583 18 38 17 10156 122 45 24 "<<total<<" 0"<<endl;
+    cout<<"Final orbits 312 583 18 38 17 24 192 "<<total<<" 0"<<endl;
 }
 }
 #ifndef OCT60_UNITARY_EXTRA

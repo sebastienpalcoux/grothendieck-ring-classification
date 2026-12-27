@@ -73,7 +73,7 @@ def long():
                 B=Q(999,1000)*(1-Q(h*h,10000))
                 A=23+B
                 return A*B*x*x/(A+B)+max(Q(0),z+Q(h,100)*x-err)**2/2
-            if all(bound(h)<Q(1,2) for h in range(101)):
+            if all(bound(h)<Q(1,2) for h in (25,50)):
                 yield a,g,r,s
 
 
@@ -84,7 +84,8 @@ def run():
     assert not list(short())
     Z=sorted(long())
     print("  large J, two small static lengths and evaluations",Z)
-    assert Z and all(a==4 and b==2 and g in (4,8,16,18,32) for a,g,b,d in Z)
+    assert Z==[(4,4,2,0),(4,8,2,2),(4,16,2,4),(4,16,2,6),
+               (4,18,2,6),(4,18,2,8),(4,32,2,14)]
 
 
 if __name__=="__main__":

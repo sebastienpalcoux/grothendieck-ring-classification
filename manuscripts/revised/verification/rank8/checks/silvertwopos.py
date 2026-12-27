@@ -8,25 +8,19 @@ from silvertwojoin import stat as values
 from silvertwoordinary import candidates,spectrum
 
 
-def checks(x,z,m,cap,u=None):
-    # The first price for O is 67.8*t^2/2.  The second is 'cap'.
+def feasible(x,z,m,r,a,cap=0,u=None):
+    """One rational weight on the two signs, one on the asserted lower bound for O."""
     M=Q(1,4*m)
     eps=Q(102,10000)
-    for j in range(22):
-        r=Q(j,50)
-        v=1-r*r
-        for k in (range(1,24) if cap else (0,)):
-            a=Q(k,25)
-            def cost(t,p):
-                c=(1-a)*Q(678,10)*t*t+2*a*cap
-                c+=v*((Q(1,2)-t)**2-M+t*t+p*p+(x-t-p)**2)-Q(14,10**6)
-                if u is None:
-                    return c+max(Q(0),z+r*x-eps)**2/3
-                y=(1+r)*p-u
-                return c+Q(98,100)*(y*y+(z+r*x-y)**2/2)-49*eps**2
-            if minimum(cost)>Q(1,2):
-                return False
-    return True
+    v=1-r*r
+    def cost(t,p):
+        c=(1-a)*Q(678,10)*t*t+2*a*cap
+        c+=v*((Q(1,2)-t)**2-M+t*t+p*p+(x-t-p)**2)-Q(14,10**6)
+        if u is None:
+            return c+max(Q(0),z+r*x-eps)**2/3
+        y=(1+r)*p-u
+        return c+Q(98,100)*(y*y+(z+r*x-y)**2/2)-49*eps**2
+    return minimum(cost)<=Q(1,2)
 
 
 def options():
@@ -36,20 +30,27 @@ def options():
             if a*a-m<0 or 2*isqrt((a*a-m)//2)**2!=a*a-m:continue
             if Q(m-a,2*m)<Q(86,1000):z0.append((m,a))
     assert z0==[(28,26),(49,43)]
-    for g in (4,8,9,16,18,25,32,36,49,50):
+    initial=[]
+    for g in range(4,64):
+        if isqrt(g)**2!=g and isqrt(2*g)**2!=2*g:continue
         x=Q(3,4)-Q(1,g)
         for a,b,z,p,d,D in values((4,g)):
-            if a!=2 or z<=0 or not checks(x,z,28,0):continue
+            if a!=2 or z<=0 or not feasible(x,z,28,Q(1,5),0):continue
+            initial.append((g,b))
             assert x+z>=Q(3,4) and (g==4 or b>=1)
-            assert not checks(x,z,28,Q(46,1000))
+            assert not feasible(x,z,28,Q(1,5),Q(17,25),Q(46,1000))
             for inside in ((0,1) if g!=4 else (0,)):
                 u=0 if inside else Q(b-1,g)
-                if not checks(x,z,28,0,u):continue
-                assert not checks(x,z,28,Q(425,10000),u)
-                if not checks(x,z,71,0,u) or not checks(x,z,71,0):continue
-                upper=Q(11 if inside else 30 if g==18 else 39,1000)
-                assert not checks(x,z,71,upper,u) or not checks(x,z,71,upper)
+                assert not feasible(x,z,28,Q(1,5),Q(17,25),Q(425,10000),u)
+                if not all(feasible(x,z,71,Q(3,25),0,0,t) for t in (None,u)):continue
+                if inside:
+                    assert not feasible(x,z,71,Q(4,25),Q(8,25),Q(11,1000),u)
+                elif g==18:
+                    assert not feasible(x,z,71,0,Q(3,5),Q(30,1000))
+                else:
+                    assert not feasible(x,z,71,Q(1,5),Q(17,25),Q(39,1000),u)
                 yield g,b,inside
+    assert sorted(initial)==[(4,0),(8,2),(16,4),(16,6),(18,6),(18,8),(32,12),(32,14),(36,14)]
 
 
 def mass(A):

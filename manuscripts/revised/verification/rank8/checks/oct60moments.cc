@@ -82,7 +82,7 @@ bool chart(Basis& B){
 }
 
 // A term is either c U_j, with U_0=1, or c times a product of
-// U_j-1 for a string of three or four nonzero digits.
+// U_j-1 for a string of two to four nonzero digits.
 struct Term{int c,word;};
 struct Witness{
     int m;
@@ -106,14 +106,20 @@ struct Witness{
         return rem(ll(dot(a*a*t,tr))<<(k&~1));
     }
     // Interpolation with factorial weights, k = 2v_2(alpha).
-    void check(const Basis& B,int k,int h,int target=0){
-        int modulus=m*h;
+    void check(const Basis& B,int k,int h,int target=0,bool weighted=false){
+        int modulus=m*h*(weighted?4:1);
         int limit=2*(__builtin_ctz(modulus)-k-1);
         if(limit<=0)return;
         auto rec=[&](auto&self,int j,F a,int n)->void{
             if(j==8){
                 checked++;
-                assert(rem(eval(a,k)-target,modulus)==0);
+                int value=eval(a,k);
+                if(weighted){
+                    F r=one;
+                    for(auto& g:G)r=r*expand(a,g);
+                    value=rem(ll(value)*(5-r[0]));
+                }
+                assert(rem(value-target,modulus)==0);
                 return;
             }
             int cost=val(B[j]);assert(cost);
@@ -182,6 +188,7 @@ struct Witness{
     }
 };
 }
+#ifndef OCT60_MOMENTS_EXTRA
 int main(){
     Basis units{};
     for(int i=0;i<7;i++) for(int& t:units[i])cin>>t;
@@ -222,3 +229,4 @@ int main(){
     assert((cin>>ws).eof());
     cout<<j<<" "<<n<<endl;
 }
+#endif

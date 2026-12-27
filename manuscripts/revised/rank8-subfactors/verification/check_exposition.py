@@ -4,7 +4,9 @@ import re
 import xml.etree.ElementTree as ET
 from itertools import product
 from math import comb, cos, pi, sqrt
-from verify import CASES, RINGS, matrix, require
+from verify import CASES, comparison_tables, matrix, require
+
+RINGS = comparison_tables()
 
 BASE=Path(__file__).resolve().parent.parent
 V='{http://www.w3.org/2000/svg}'
@@ -72,12 +74,14 @@ def check_table():
     tex=(BASE/'Four_subfactors.tex').read_text()
     tab=tex.split(r'\label{sec:tables}')[1].split(r'\end{array}')[0]
     keys=['B27','Q16R','S1','S5','S4']
-    headers=[r for r in tab.splitlines() if '&' in r][:4]
-    require(re.findall(r'\((\d+)\)',headers[1])==[str(RINGS[k]['number']) for k in keys],
-            'rank-eight catalogue labels')
-    require(list(map(int,re.findall(r'\d+',headers[3])))==[RINGS[k]['mu'] for k in keys],
+    headers=[r for r in tab.splitlines() if '&' in r][:3]
+    actual=[''.join(x.split()) for x in headers[0].rstrip('\\').split('&')]
+    require(actual==['ij',r'\Bxx',r'\Qx',r'\Sx1',r'\Sx5',r'\Sx4'],
+            'fusion table column headings')
+
+    require(list(map(int,re.findall(r'\d+',headers[2])))==[RINGS[k]['mu'] for k in keys],
             'maximum coefficients')
-    for k,col in zip(keys,headers[2].split('&')[1:]):
+    for k,col in zip(keys,headers[1].split('&')[1:]):
         dual=list(range(8))
         for a,b in re.findall(r'\((\d)\\,(\d)\)',col):
             dual[int(a)],dual[int(b)]=int(b),int(a)
@@ -98,6 +102,9 @@ def check_table():
             a,b,c=sorted((i,j,R['dual'][k]))
             val=int(b==R['dual'][c]) if a==0 else T[a,b,c]
             require(R['N'][i][j][k]==val,'table mismatch')
+        vanishing = sum(R['N'][i][i][i]==0 for i in range(8))
+        if key in ('S4','S5'):
+            require(vanishing=={'S4':1,'S5':2}[key],key+' diagonal invariant')
         print(key,'512 fusion coefficients PASS')
 
 if __name__=='__main__':

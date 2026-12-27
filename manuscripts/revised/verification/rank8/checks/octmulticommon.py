@@ -11,7 +11,7 @@ def check(output):
         'unit classes 32768 with odd projections 32768 reduction at eight 512',
         'q 16 unit subgroup 32768',
         'Orders 7418 5404',
-        'Pair 11020 10964 1708100 66770 6180657 1137975 1427948 683236 484488 1742 0',
+        'Pair 11020 10964 1708100 66770 6180657 1137975 1427948 683236 484488 1742 1466 276',
     ]
 
 

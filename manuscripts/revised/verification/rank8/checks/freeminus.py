@@ -31,44 +31,29 @@ def full():
     print('Excluded by the other four positions',sorted(answer.items()))
 
 
-def ternary(total,weights=(1,3,3,3,6,3,1,3,3,1)):
-    from math import isqrt
-    if not weights:
-        if not total:yield ()
-        return
-    w,*tail=weights
-    lim=isqrt(total//w)
-    for c in range(-lim,lim+1):
-        for rest in ternary(total-w*c*c,tail):
-            yield (c,)+rest
-
-
-def ternary_forms(n):
-    from itertools import combinations_with_replacement as comb, product, permutations
-    t=sum(x*x for x in n)
-    forms=set()
-    for A in ternary(6+4*t):
-        a,b,c,d,e,f,g,h,i,j=A
-        if (a+d+f,b+g+i,c+h+j)!=tuple(2*x for x in n):continue
-        T=dict(zip(comb((1,2,3),3),A))
-        def C(i,j,k):
-            return int(i==j) if not k else T[tuple(sorted((i,j,k)))]
-        def m(i,j,x,y):
-            return sum(C(i,j,l)*C(x,y,l) for l in range(4))
-        if any(m(i,j,k,l)!=m(i,k,j,l) for i,j,k,l in product((1,2,3),repeat=4)):continue
-        if any(sum(n[i-1]*n[j-1]*C(i,j,k) for i,j in product((1,2,3),repeat=2))!=t*n[k-1]
-               for k in (1,2,3)):continue
-        forms.add(min(tuple(C(p[i],p[j],p[k])*s[i]*s[j]*s[k]
-                            for i,j,k in comb(range(3),3))
-                      for p in permutations((1,2,3)) for s in product((-1,1),repeat=3)
-                      if tuple(n[i-1]*x for i,x in zip(p,s))==n))
-    return sorted(forms)
+def repeated_trace(a):
+    w=a*a+1
+    from itertools import combinations_with_replacement as comb,product
+    out=[]
+    # Coordinates of wX,wY,wZ in N,W,Z before the final sign change.
+    M=((a,1,0),(1,-a,0),(0,0,-w))
+    for r in (0,w):
+        # Triple traces in N,W,Z. All others vanish by orthogonality to
+        # the pair-constant subalgebra and the product rule on its complement.
+        tr={(0,0,0):w*w,(0,1,1):r*w,(0,1,2):w,(0,2,2):w-r}
+        row=[]
+        for i,j,k in comb(range(3),3):
+            row.append(sum(M[i][x]*M[j][y]*M[k][z]*tr.get(tuple(sorted((x,y,z))),0)
+                           for x,y,z in product(range(3),repeat=3)))
+        if all(x%w**3==0 for x in row):
+            out.append(tuple(x//w**3 for x in row))
+    return out
 
 
 def run():
     full()
     for n in ((1,1,0),(2,1,0)):
-        print('Repeated pair with two trace coordinates',n,ternary_forms(n))
+        print('Repeated pair with two trace coordinates',n,repeated_trace(n[0]))
 
 
 if __name__=='__main__':

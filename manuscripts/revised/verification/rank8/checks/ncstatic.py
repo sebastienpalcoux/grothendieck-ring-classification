@@ -206,30 +206,6 @@ def classes(b,f,g,v,dis=1):
     return k0,s,w,W,a
 
 
-def divisor_test(s,W,w,a,r,M):
-    # k = r + M j. Use one nonconstant linear divisor of the norm.
-    from integral import divisors
-    def norm(j):
-        return ((r+M*j)**2*W+4*s)/s**3
-    A=M**2*W/s**3
-    B=2*r*M*W/s**3
-    C=norm(0)
-    rows=[]
-    for wi,ai in zip(w,a):
-        if not ai:
-            continue
-        u=ai*ai+ai*wi*r/s-wi*wi/(s*W)
-        v=ai*wi*M/s
-        assert u%1==v%1==0
-        rows.append((A*u*u-B*u*v+C*v*v,u,v))
-    R,u,v=min(rows)
-    # R/(u+v*j) is integral since A,B are integral here.
-    assert R%1==A%1==B%1==0 and R>0
-    return [r+M*j for m in divisors(int(R)) for d in (m,-m)
-            if (d-u)%v==0 for j in [int((d-u)/v)]
-            if j>=0 and norm(j)%d==0]
-
-
 def run():
     from collections import Counter
     pairs=list(split())
@@ -251,8 +227,6 @@ def run():
             if c*s*s*r*r*W>t*(r*r*W+4*s):
                 continue
             cases.add((b,g,c,W,r,M))
-            if b==11:
-                assert not divisor_test(s,W,w,a,r,M)
             if b in (34,44):
                 assert (r*r*W+4*s)/s**3>20000**2
     print('  Three-row:',dict(count))

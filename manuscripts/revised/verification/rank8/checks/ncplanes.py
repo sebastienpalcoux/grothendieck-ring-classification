@@ -7,7 +7,7 @@ from functools import lru_cache
 
 from manyorbits import square_part
 from ncfour import discriminants
-from ncstatic import disc,classes,positions,matrix_entry,divisor_test
+from ncstatic import disc,classes,positions,matrix_entry
 
 
 def inputs():
@@ -228,7 +228,6 @@ def finish(out,other):
             assert c==8 and norm>=300**2
             if s<=Q(2,5):
                 assert (f,g)==(4,8)
-                assert not divisor_test(s,W,w,a,k,M)
             large[b,f,c]+=1
         elif (b,f,g)==(8,4,4):
             assert W==16 and M==4

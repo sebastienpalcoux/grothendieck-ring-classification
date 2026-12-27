@@ -1,4 +1,6 @@
 """A signed matrix complement in degree four. All tests are integral."""
+# Optional independent calculation for the subcase r=b/2 even, r>=6, A<=26.
+# See quarticsignedgrid.py for the general case without these restrictions.
 from math import isqrt
 
 

@@ -39,27 +39,8 @@ def norm(x):
     return mul(x, adj(x))[0]
 
 
-def divides(x, y):
-    return all(z % norm(x) == 0 for z in mul(adj(x), y))
-
-
 def inv(x):
     return scale(adj(x), Fraction(1, norm(x)))
-
-
-def positive(bound):
-    # 4(j^2-jk+k^2) >= 3 max(j^2,k^2), so this box suffices.
-    for j, k in product(range(-bound, bound+1), repeat=2):
-        a = 7*(j*j-j*k+k*k)
-        if a >= bound**2:
-            continue
-        for t in range(1+(-1-j-k) % 3, bound+1, 3):
-            if a >= t*t:
-                continue
-            x = ((t+j+k)//3, j, k)
-            # The trace and second symmetric function are positive.
-            if norm(x) > 0:
-                yield x
 
 
 def square_discriminants(c):
@@ -70,39 +51,42 @@ def square_discriminants(c):
             yield b
 
 
+def add(*xs):
+    return tuple(sum(t) for t in zip(*xs))
+
+
 def run():
-    assert [list(square_discriminants(c)) for c in (7, 9)] == [[14], [18]]
-    G = (6, 3, 1)
-    assert mul(G, (2, -1, 0)) == (7, 0, 0)
-    y = mul(rho(G), rho(G))
-    n = m = 0
-    data = []
-    for A in positive(111):
-        n += 1
-        z = mul(A, y)
-        if any(b % 7 for b in z):
+    assert [list(square_discriminants(c)) for c in (7,9)]==[[14],[18]]
+    one,r=(1,0,0),(0,1,0)
+    x,y=add(one,rho(r)),scale(sigma(r),-1)
+    G=(6,3,1)
+    assert mul(G,(2,-1,0))==scale(one,7)
+    assert mul(rho(G),mul(add(one,r),add(one,r)))==G
+    assert add(one,scale(x,-1),y)==add(one,r)
+    for i,a in enumerate((one,x,y)):
+        for j,b in enumerate((one,x,y)):
+            assert trace(mul(mul(a,b),inv(rho(G))))==int(i==j)
+
+    # F0 is the primitive integral vector on the line F/rho(F)=u^2.
+    data=[]
+    for p,q in product((-1,1),repeat=2):
+        u=add(one,scale(x,p),scale(y,q))
+        if p==q==-1:
+            assert norm(u)==-7
             continue
-        F = tuple(b//7 for b in z)
-        if any((a-b) % 2 for a, b in zip(F, G)):
-            continue
-        if not divides(G, F) or not divides(F, sigma(F)):
-            continue
-        m += 1
-        s = trace(inv(F))
-        if s >= 1:
-            continue
-        g = gcd(*F)
-        choices = [x for x in range(3, g+1, 2) if g % x == 0]
-        for f, l in product(choices, repeat=2):
-            if f > l or s+Fraction(2, f)+Fraction(2, l) != 1:
-                continue
-            e = mul(F, rho(tuple(a+b for a, b in zip(inv(F), inv(G)))))
-            R = trace(mul(mul(e, e), inv(F)))/2+Fraction(1, f)+Fraction(1, l)
-            assert R.denominator != 1 or R > 8
-            data.append((f, l, F, str(R)))
-    assert (n, m, len(data)) == (33007, 18, 4)
-    print("Two fixed points, cubic negative orbit:", n, m, sorted(data))
+        assert abs(norm(u))==1
+        U=mul(u,u)
+        t=add(one,U,mul(U,rho(U)))
+        m=gcd(*t)
+        F=tuple(a//m for a in t)
+        assert mul(rho(F),U)==F and norm(F)>0
+        s=trace(inv(F))
+        A=trace(mul(F,inv(mul(rho(F),rho(F)))))
+        assert s.denominator==(A-s).denominator==1
+        data.append((F,norm(F),int(s),int(A-s)))
+    assert data==[((6,3,1),49,1,2),((2,-1,1),1,5,14),((2,-3,-5),7,3,50)]
+    print("Two fixed points, cubic negative orbit:",data)
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     run()

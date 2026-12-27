@@ -3,12 +3,13 @@ from collections import defaultdict
 from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import product
-from math import lcm
+from math import isqrt,lcm
 
-from signed12end import parts
+from signed12end import parts,integral_at_two
+from signedfour import codegree
 from signedhigh import trace_gcd
 from signedone import divs
-from silverdata import f,T,B,C,M,indicators,root,upper_inverse
+from silverdata import f,T,B,C,M,root,upper_inverse
 
 
 def base(k):
@@ -113,7 +114,7 @@ def blocks(P,fs):
         L=[]
         for subset in z:
             size,wt,u,h,s=map(sum,zip(*(A[j] for j in subset)))
-            if size%2 or wt.denominator%2 or h>1 or (h and s) or ((s or u) and size>2):
+            if size%2 or not integral_at_two(wt) or h>1 or (h and s) or ((s or u) and size>2):
                 break
             L.append((size,wt))
         else:
@@ -121,54 +122,133 @@ def blocks(P,fs):
     return V
 
 
-def zs(P,n,q):
-    W=[Q(C[i],k) for i,k in P]
-    t=W[0]
-    O=Q(q*q*(T[n]-2),B[n]*P[0][1]**2)
-    V=Q(1,2)-2*O
-    R=4*(3*t+root(7*t))
-    A=[]
-    assert len(set(P))==4
-    for j,(i,k) in enumerate(P):
-        L=[]
-        for a,b,u,e,c,v in indicators(i,k):
-            if c+(1-u)**2/(1-W[j])>8:
-                continue
-            cost=2*(v+e)**2,2*(v-e)**2
-            if max(cost)>V:
-                continue
-            h=(u+2*W[j]-(j!=0))**2
-            if h>R:
-                continue
-            L.append((u,c,*cost,h,a,b))
-        A.append(L)
-    H=defaultdict(list)
-    for z in A[0]:
-        H[z[0],z[1]%2].append(z)
-    for z,y,w in product(*A[1:]):
-        if z[1]+y[1]+w[1]>8 or z[2]+y[2]+w[2]>V:
+@lru_cache(128)
+def column(i,b,repeated):
+    """Integral indicator coordinates. Write 2b chi(Z)/F = a + c sqrt(2)."""
+    x,r=codegree(i,1,2)
+    norm=B[i]
+    assert x*x-2*r*r==norm and (2*r)%norm==0
+    u=2*r//norm
+    rows=[]
+    # Q=a/b, epsilon=-c sqrt(2)/b, delta=u sqrt(2)/b.
+    for a in ((C[i],) if isolated(i,b) else range(-b,b+1)):
+        bound=16*b*x-norm*a*a
+        if bound<0:
             continue
-        r=1-z[0]-y[0]-w[0]
-        for u in H[r,(-z[1]-y[1]-w[1])%2]:
-            X=(u,z,y,w)
-            if sum(l[0]**2 for l in X)>1 or sum(l[4] for l in X)>4*(r+2*t):
+        h=isqrt(bound//2)
+        for c in range((-h-r*a+x-1)//x,(h-r*a)//x+1):
+            A,D=x*a+2*r*c,r*a+x*c
+            if A%4 or D%2:
                 continue
-            if sum(l[1] for l in X)>8 or any(sum(l[j] for l in X)>V for j in (2,3)):
+            if not repeated:
+                if (b*x)%4 or (A//2-b*x//2)%2 or (D//2-b*x//4)%2:
+                    continue
+            if 2*(u+abs(c))>=b:
                 continue
-            yield tuple(l[5:] for l in X)
+            p=A*a+2*D*c
+            assert 0<=p<=16*b and x*p==norm*a*a+2*D*D
+            if p*(b-C[i])+2*(b-a)**2>16*b*(b-C[i]):
+                continue
+            rows.append((a,p,2*(u-c)**2,2*(u+c)**2,(A//2,D//2)))
+    return rows
+
+
+def scaled(P,j):
+    """Use k Q, 2k pi, k^2 times both costs and the budget difference."""
+    i,b=P[j]
+    k=P[0][1]
+    l=k//b
+    assert l*b==k
+    for a,p,plus,minus,val in column(i,b,P.count(P[j])>1):
+        v=l*(a+2*C[i])
+        budget=(v-k)**2 if j else v*v-4*k*v
+        yield l*a,l*p,l*l*plus,l*l*minus,budget,val
+
+
+@lru_cache(None)
+def indicator_lists(P,O):
+    k=P[0][1]
+    cap=(Q(1,2)-2*O)*k*k
+    assert cap.denominator==1
+    cap=int(cap)
+    limits={1:16*k,2:cap,3:cap,4:0}
+    rows=[list(scaled(P,j)) for j in range(4)]
+    if not all(rows):
+        return ()
+    # In each inequality charge the minimum cost of the other three columns.
+    for h,limit in limits.items():
+        minima=[min(z[h] for z in L) for L in rows]
+        rest=limit-sum(minima)
+        if rest<0:
+            return ()
+        rows=[[z for z in L if z[h]<=rest+m] for L,m in zip(rows,minima)]
+    # Index the largest list by unit coefficient and Parseval congruence.
+    order=sorted(range(4),key=lambda j:len(rows[j]))
+    by=defaultdict(list)
+    for z in rows[order[-1]]:
+        by[z[0],z[1]%(4*k)].append(z)
+    result=[]
+    for first in product(*(rows[j] for j in order[:3])):
+        q,p,plus,minus,budget=map(sum,zip(*(z[:5] for z in first)))
+        if p>16*k or plus>cap or minus>cap:
+            continue
+        for z in by.get((k-q,(-p)%(4*k)),()):
+            if p+z[1]>16*k or plus+z[2]>cap or minus+z[3]>cap:
+                continue
+            if budget+z[4]>0 or z[0]**2+sum(v[0]**2 for v in first)>k*k:
+                continue
+            values=first+(z,)
+            result.append((p+z[1],tuple(values[order.index(j)][5] for j in range(4))))
+    return tuple(result)
+
+
+def wz(P,Z):
+    # Unit coefficient of W Z. On a pair this is Tr(chi(Z)/F').
+    return sum(Q(2*(x*A+2*r*D),b*B[i])
+               for (i,b),(A,D) in zip(P,Z) for x,r in [codegree(i,1,2)])
 
 
 def run():
+    assert blocks((),(6,6))=={((2,Q(1,3)),)}
+    assert not blocks((),(6,8))
     S=[p for p in small() if necessary(p)]
     L=[(p,z) for p in S for z in f.ordinary(*p)]
-    V=[(p,z) for p,z in L if quick(*p,*z) and blocks(p[0],())&blocks(*z)]
-    A=sorted(set(p for p,z in V))
-    print("Eight, k up to 100000. Signed spectra, joins, after blocks, distinct signed",
-          len(S),len(L),len(V),len(A))
-    J=[(p,z,len(list(zs(*p)))) for p,z in V if any(zs(*p))]
-    print("  remaining spectra and number of indicators",J)
-    assert J==[((((2,112),(1,4),(1,28),(2,16)),3,2),(((3,56),(1,8)),(4,8,8,14)),3)]
-
-
-if __name__=="__main__":
-    run()
+    A=[(p,z) for p,z in L if quick(*p,*z)]
+    V=[(p,z) for p,z in A if blocks(p[0],())&blocks(*z)]
+    counts=len(S),len(L),len(A),len(V),len({p for p,z in V})
+    assert counts==(2653,4492,1649,182,54)
+    assert sum(len(set(p[0]))<4 for p,z in V)==40
+    before=[]
+    after=[]
+    for p,y in V:
+        P,n,q=p
+        O=sum(Q(T[i]-2,B[i]*b*b) for i,b in y[0])
+        options=indicator_lists(P,O)
+        if options:
+            before.append((p,y))
+            # All four distinct pairs have real quadratic row fields.
+            assert len(set(P))==4
+            full=[z for cost,z in options if cost==16*P[0][1]]
+            if full:
+                after.append((p,y,full))
+    p96=(((3,96),(1,6),(1,8),(3,32)),4,1)
+    p168=(((3,168),(1,6),(1,8),(3,28)),4,1)
+    assert {p for p,y in before}=={p96,p168}
+    assert len(before)==26 and len(after)==22
+    assert sum(1 for p,y,Z in after if p==p96)==20
+    left=[]
+    for p,y,Z in after:
+        if p==p96:
+            assert Z==[((-36,-26),(2,1),(4,2),(20,14))]
+            assert wz(p[0],Z[0])==Q(22,3)
+        else:
+            assert p==p168 and len(Z)==5
+            left.append(y)
+    assert sorted(left)==[(((4,168),(2,28)),(4,8,8,12)),
+                          (((4,168),(2,28)),(6,6,8,8))]
+    print("Eight through 100000, signed, joins, preliminary, blocks, distinct signed",*counts)
+    print("  after indicators and full Parseval",len(before),len(after),
+          "WZ at 96",wz(p96[0],((-36,-26),(2,1),(4,2),(20,14))),
+          "ordinary at 168",sorted(left))
+    column.cache_clear()
+    indicator_lists.cache_clear()

@@ -148,10 +148,11 @@ def smaller(d,cap):
 
 
 def pair_indicators(d,T,B,N):
+    # Parseval bounds apply also when the lower bound for T/N changes.
+    cap=isqrt(8*T//d)
     for a in range(-isqrt(8*T),isqrt(8*T)+1):
-        b0=a*B//T
-        for b in range(b0-4,b0+5):
-            if d*b*b>8*T or T*(a*a+d*b*b)-2*d*a*b*B>32*N:
+        for b in range(-cap,cap+1):
+            if T*(a*a+d*b*b)-2*d*a*b*B>32*N:
                 continue
             u=a*T-d*B*b
             if 4*u*u+(2*N-2*u)**2>8*N*N:

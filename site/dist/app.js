@@ -104,12 +104,12 @@ function addRankSevenModels(records) {
 function addRankEightModels(edition) {
   const added=edition.records.filter(r=>r.outside_census);
   const records=[...state.models.filter(r=>r.rank===8),...added];
-  if (records.length!==133 || added.length!==37 || new Set(records.map(r=>r.id)).size!==133 ||
+  if (records.length!==134 || added.length!==38 || new Set(records.map(r=>r.id)).size!==134 ||
       added.some(r=>r.rank!==8 || r.multiplicity<4 || !r.outside_census))
     throw new Error("Rank-eight manuscript models do not match the census snapshot");
   const counts=edition.realized_by_multiplicity;
   const maximum=Math.max(...Object.keys(counts).map(Number));
-  if (maximum!==42 || counts["4"]!==6 || counts["17"]!==1 || counts["42"]!==1)
+  if (maximum!==42 || counts["4"]!==6 || counts["5"]!==2 || counts["17"]!==1 || counts["42"]!==1)
     throw new Error("Rank-eight sharp multiplicity data disagree");
   for (let multiplicity=1; multiplicity<=maximum; multiplicity++) {
     const rings=counts[multiplicity] ?? 0;
@@ -688,7 +688,7 @@ function renderCatalogue() {
   const query=$("#catalogue-search").value.trim().toLowerCase();
   const tableQuery=query.match(/^(?:no\.?\s*|#)(\d+)$/);
   if (query) records=records.filter((r)=>tableQuery ? r.rank===8 && r.number===tableQuery[1] :
-    `${r.id} ${r.name} ${r.model_reference}`.toLowerCase().includes(query));
+    `${r.id} ${r.name} ${r.model_reference} ${r.key === "H40" ? "H40 H_40 H₄₀ ℋ40" : ""}`.toLowerCase().includes(query));
   $("#extended-haagerup-note").hidden=all || chosen?.rank!==6 || chosen?.multiplicity!==7
     || !records.some((r)=>r.id==="R6_7_2274");
   $("#catalogue-context").textContent=all

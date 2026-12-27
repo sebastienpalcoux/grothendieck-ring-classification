@@ -44,7 +44,7 @@ vector<int> positions(){
     for(int i=0;i<sizev;i++)if(find(s.begin(),s.end(),i)==s.end())s.push_back(i);
     return s;
 }
-ll counts[11]{};
+ll counts[12]{};
 struct Search:Mapped{
     const Vac&V;
     const Basis&b;
@@ -69,52 +69,31 @@ struct Search:Mapped{
        u[Nk(6)]=D-2*a[t];
        return u;
     }
-    bool extra(four120::Space&S,Eql&A){
-       auto& st=S.S;
-       // gamma/rho^2, determined modulo sixteen after retraction.
+    void terminal()const{
+       // Two mass patterns and the two residues in the one-vector test.
+       assert(a[t]==0 && a[B(2)]==D/2 && a[B(5)]==D/2);
+       assert(a[B(3)]==0 && a[B(4)]==0);
+       assert((a[B(0)]==D/2 && a[B(1)]==0) ||
+              (a[B(1)]==D/2 && a[B(0)]==0));
+       counts[a[B(0)]?10:11]++;
+       const F r2=::basis[3]-3*::x;
+       const F r30=prod(2*phi-::one,5*::x-::basis[3]);
+       auto allowed=[&](F v,F scale){
+          v=residue(v,4);
+          for(F w:{r2,r30}){
+             F h=times2(scale,w,4);
+             if(v==h || v==residue((-1)*h,4))return true;
+          }
+          return false;
+       };
        auto c=encode(a);
-       auto x=four120::Space::cv(c[0]),y=act(4,four120::Space::cv(c[4]));
-       F z=six120::divide(six120::divide(prod(phi,x)+prod(::one-phi,y)));
-       assert(res(z)==1);
-
-       auto inv=power(z,95,16);assert(times2(z,inv,16)==::one);
-       // The two dyadic rotations on a common stable vector.
-       int mask=st.P[3].st&st.P[2].st;
-       auto& Z8=st.P[3].get(mask);
-       auto& Z4=st.P[2].get(mask);
-       vector<pair<F,F>> tests;
-       auto make=[](const Mat&m){
-          F r{};for(int h=0;h<8;h++){
-             Z v=m[h];assert(!v.b&&!v.c&&!v.d);
-             r[h]=signed_residue(v.a);
-          }
-          return r;
-       };
-       for(int r=0;r<Z8.size();r++){
-           auto b=make(Z8[r]),c=make(Z4[r]);
-           bool ok=true;
-           for(int h=0;h<8;h++){
-              if(b[h]%(1<<18)||c[h]%(1<<17))ok=false;
-              b[h]/=1<<18;c[h]/=1<<17;
-           }
-           if(ok)tests.emplace_back(b,c);
-       }
-       // Evaluate the congruence with denominators 8 and 16.
-       auto test=[&](F u){
-          for(auto&[p,q]:tests){
-             F v{},w{},t=times2(u,u,32);
-             for(int h=0;h<8;h++){
-                v=v+p[h]*act(h,u);w=w+q[h]*act(h,t);
-             }
-             if(residue(v,8)!=F{}||residue(w,16)!=F{})return false;
-             for(int& x:v)x/=8;
-             if(residue(16*times2(v,v,2)-w,32)!=F{})return false;
-          }
-          return true;
-       };
-
-       for(F t:L.Z)if(L.affine(A,t)&&test(times2(t,inv,16)))return true;
-       return false;
+       F p=four120::Space::cv(c[0]),q=act(4,four120::Space::cv(c[4]));
+       F gamma=prod(phi,p)+prod(::one-phi,q);
+       assert(allowed(gamma,::one));
+       // This works even before imposing the final affine conditions.
+       const F rho2=prod(global120::rho,global120::rho);
+       assert(!L.Z.empty());
+       for(F z:L.Z)assert(allowed(times2(z,rho2,4),::one+2*::x));
     }
     void rec(int k,int np,int h){
        if(k==5){
@@ -159,7 +138,7 @@ struct Search:Mapped{
           Eql A=L.H;L.add(A,u);P.beta(A);
           if(!L.ok(A))return;
           counts[9]++;
-          if(extra(P,A))counts[10]++;
+          terminal();
           return;
        }
        int n=o[k],d=step(k),p=initial(a,k);
@@ -202,7 +181,7 @@ void run(){
        lens::last(V,b,5,true);
        Search s(V,b,cost,L);
    }
-   assert(counts[10]==0);
+   assert(counts[9]==counts[10]+counts[11]);
    cout<<"Orders "<<O.size()<<" "<<passed<<endl;
    cout<<"Pair";for(auto m:counts)cout<<" "<<m;cout<<endl;
 }

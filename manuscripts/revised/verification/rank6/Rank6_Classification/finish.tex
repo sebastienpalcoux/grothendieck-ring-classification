@@ -1,0 +1,69 @@
+\section{Proof of the classification}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The degree $k=[\Q(D):\Q]$ is at most six by the character orbit.
+Weakly integral categories are pseudo-unitary
+\cite[Proposition~8.24]{eno}. Theorems~\ref{thm:qdes},
+\ref{thm:cubic}, \ref{four:descent}, \ref{thm:quintic} and
+\ref{thm:sextic} give sphericality in all other cases, since one
+can transport a spherical structure back from a conjugate.
+
+In degree one there are thirteen integral and eight further
+rings by Section~\ref{sec:integral}. In degrees three through
+six Theorems~\ref{thm:cubic}, \ref{four:list},
+\ref{thm:quintic} and~\ref{thm:sextic} give $4,7,0,2$ possibilities.
+Here is the count in degree two, removing the preceding cases
+at each step.
+\[
+\begin{array}{@{}lrl@{}}
+\toprule
+\text{Condition}&\#&\text{Reference}\\\midrule
+\text{Nontrivial grading}&8&\text{Proposition~\ref{prop:graded} (one row is cubic)}\\
+\text{Noncommutative}&2&\text{Theorem~\ref{thm:noncomm}}\\
+ |G|=5&2&\text{Theorem~\ref{near:five}}\\
+ |G|=4&5&\text{Proposition~\ref{prop:fixedfour}, Theorem~\ref{thm:transitive}}\\
+ \text{Free action},\ |G|=2,3&1&\text{Section~\ref{sec:lines}}\\
+ \text{Remaining}&9&\text{Section~\ref{quad:positive}}\\
+\bottomrule
+\end{array}
+\]
+In the last row, categories with no positive conjugate can have
+only the two quadratic rings of Theorem~\ref{thm:exceptions}.
+Both occur among the five rings with one moving pair and
+static codegrees at least four. Codegree three gives $(2,144)$
+by Section~\ref{quad:obthree}. Three moving pairs give one
+ring, and two moving pairs give two more.
+
+Every row has a model by Table~\ref{tab:models}. In particular
+Theorem~\ref{thm:construct4} supplies $(4,155)$,
+Theorem~\ref{thm:quartic-pair} supplies both quartic extensions
+of common dimension, and Theorem~\ref{thm:construct40} supplies
+$C_5+40$. The $61$ distinct integers $M_{2,6}$ prove that the
+bounds on the counts are attained. The models are unitary
+except for $(2,124)$, whose ring admits no pseudo-unitary
+realization. Neither the argument nor the statement requires
+uniqueness of a categorification.
+
+For the bounds, the displayed coefficient is the maximum
+over each full tensor. To verify each rounded $D$, let $C$ be
+the symmetric matrix in the guide to Table~\ref{tab:models}.
+For a proposed interval $(a,b)$ check that $bI-C$ is positive
+definite and $aI-C$ is not positive semidefinite, using principal
+minors. A rational $D$ can be checked by a positive eigenvector.
+The largest three dimension values are in $(1614,1615)$,
+$(570,571)$ and $(555,556)$, respectively. The second is the
+root specified in the theorem by the cubic calculation, and the
+first equals $5+(20+9\sqrt5)^2$.
+\end{proof}
+
+\begin{remark}
+The sum of the exponents in $M_{2,6}$ is least possible among
+single tests $[W_{a_1}\cdots W_{a_l}:\one]$ with positive
+exponents. Indeed, on the $58$ commutative rings order does not
+matter. Evaluating the products for partitions of $1,\ldots,7$
+gives at most $54$ different answers per partition, and for
+partitions of eight only $6+2$ separates these $58$. To reproduce
+the test, form $X^{n+1}$ from $X^n$ by one matrix multiplication
+for each $X$ and $0\le n<8$, sum to get $W_n$ and multiply in
+increasing order of the parts.
+\end{remark}

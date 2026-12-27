@@ -13,7 +13,7 @@ order nine (3, 3) 01111001010111010110
 W (0, 1, 2, 3) (0, 1, 2, 3) pair sums 708 symmetric pairings 9 ['01111001010111010110', '01111001011011101011']
 W (1, 0, 2, 3) (0, 1, 2, 3) pair sums 16 symmetric pairings 0 []
 W (1, 0, 3, 2) (0, 1, 2, 3) pair sums 0 symmetric pairings 0 []
-Pell: 24 fields, 17917 interval triples through 2^16384
+Pell: 24 fields, 81 interval triples through 2^64
 Fields after the stronger 0.9995 bound: [(1, 3), (1, 5), (1, 7), (1, 11), (1, 13), (1, 15), (1, 17), (1, 19), (1, 21), (1, 23), (1, 29), (1, 31), (1, 33), (1, 37), (1, 41), (1, 53), (3, 7), (3, 15), (5, 15), (7, 35)]
 Pell survivor (1, 3, (3, 5, 7), 3)
 Pell survivor (1, 3, (17, 5, 7), 5)
@@ -35,7 +35,7 @@ Cubic 13: 17 primitive elements with gcd above the trace
   Z=(7, 5, 0), L=65, f=5, b=5
   Z=(1819, 825, -360), L=7605, f=5, b=5
 Cubic 19: 14 primitive elements with gcd above the trace
-Cyclic small-pair boxes after projection and first trace: 8334 1448
+Dyadic column inequalities at the two small positions verified.
 Matrix codegree six, arrays before the dimension test: 32
 Quartic fields (biquadratic, cyclic), rays: 396 55 180017
 Matrix codegrees before square and order tests: [(4, 14), (5, 4)]
@@ -334,7 +334,7 @@ Sextic matched dimensions after final tests 0
   Two signed pairs 5 2 [(4, 6, 60, 2, 15, 4, 0, 4, 60)]
   Two signed pairs 8 1 []
   Two signed pairs 12 2 []
-  At T_n=322, heights (start, step, W): [(Fraction(20, 9), 216, 216)]
+  Dyadic unit pairs (trace,norm), ordinary and signed: [(45, 225), (105, 225)]
   Two ordinary pairs {'spectra': 262, 'planes': 540, 'heights': 366, 'divisors': 21, 'square': 8}
   Before excluding a dimension phi, (b,m,k_F,r,height):
     4 1 12 121 11/5
@@ -347,16 +347,16 @@ Second Pell 1 3 (577, 485, 1351) 441 frames 1 sign tests passed []
 Second Pell 1 3 (19601, 4801, 18817) 6401 determinant excluded
 Second Pell 1 11 (577, 197, 199) 169 frames 2 sign tests passed []
 Second Pell 1 17 (99, 35, 33) 29 frames 1 sign tests passed []
-Second Pell: 20362 triples through 2^16384, surviving [(1, 3, 3)]
-Second orbit: the two local sums at 8 are 0 and -8
-Second orbit: Thue solutions for (a,N) = (0,1), (0,9), (1,1), (1,9)
-[[[-1, -1], [-1, 1], [1, -1], [1, 1]], [], [[0, -1], [0, 1]], []]
-Difference two: indices, scales and positive squared lengths
-[(3, 56, 1, 56, 35, 7), (3, 80, 2, 160, 25, 6), (4, 288, 2, 288, 136, 6), (4, 288, 2, 288, 137, 6)]
-Congruent lengths: [(3, 56, 1, 56, (), (8, 8, 28, 28))]
-Dimension vectors (u,m,a,b): [(3, 1, (2, 3, 4, 6), (2, 2, 3, 4)), (5, 2, (1, 2, 4, 6), (1, 1, 3, 4))]
-Rational rows at eight for u = 3 [(0, 0, -1, 2, -1)]
-Rational rows at eight for u = 5 [(0, -1, -2, 1, 0)]
+Second Pell: 86 triples through 2^64, surviving [(1, 3, 3)]
+Second Pell: 16H in the radical basis (1152, 384, 224, 320)
+Second Pell: basis of the complement, scaled by 16 ((48, 16, 8, 16), (32, 8, 8, 8), (32, 16, 8, 8))
+Second Pell: coefficients at 8, 24, 12 (0, -1, -1)
+Difference two: signed records before the unit coefficient 15
+  possible (n, l, e, k, j, h, x) by ordinary index
+  [(3, 56, 1, 56, 2, 28, 1), (3, 144, 2, 288, 2, 36, 1)]
+  [(4, 420, 3, 420, 3, 70, 3)]
+  [(5, 420, 3, 420, 3, 70, 1)]
+  [(8, 6560, 6, 32800, 6, 820, 15), (8, 8160, 6, 40800, 6, 816, 29)]
 Cubic, large dimension [(30, (9, 10, 180)), (30, (10, 15, 20)), (40, (5, 60, 120)), (40, (8, 12, 60)), (40, (8, 20, 20)), (40, (10, 10, 40)), (40, (10, 12, 24)), (42, (7, 14, 84))]
 Cubic, bounded dimension [(7, 8, 56, 21, 35, 7, 448), (7, 16, 784, 245, 2499, 7, 558656), (7, 56, 728, 195, 6851, 1, 706048), (9, 8, 72, 27, 99, 9, 1728)]
 L, H, triples 56 8 []
@@ -405,7 +405,7 @@ Shortest indices [((5, 1), 70), ((5, 2), 55), ((8, 1), 70), ((12, 1), 14)]
 Two quadratic orbits, first pair 54
 Two quadratic orbits, both pairs [(5, 6, 3, 20, 1, 1, 5, 5), (5, 8, 3, 12, 1, 1, 4, 12), (5, 8, 3, 20, 1, 1, 5, 5)]
 Single quartic orbit [(5, 6, 3, 20, 1, 5, 0), (5, 8, 3, 16, 2, 16, 0), (5, 8, 3, 20, 1, 5, 0), (8, 6, 3, 60, 1, 12, 0)]
-Two fixed points, cubic negative orbit: 33007 18 [(3, 21, (42, -21, 21), '34/3'), (5, 5, (30, 15, 5), '56/5'), (7, 7, (14, -21, -35), '60/7'), (21, 21, (42, -21, -63), '40')]
+Two fixed points, cubic negative orbit: [((6, 3, 1), 49, 1, 2), ((2, -1, 1), 1, 5, 14), ((2, -3, -5), 7, 3, 50)]
 Two fixed points, cubic conductor 31: no polynomials
 Two fixed points, rational complement: 7 5 []
 Two fixed points, rational complement: 9 5 []
@@ -493,12 +493,12 @@ Free quadratic rational complement {'lengths': 279, 'planes': 182, 'norms': 24, 
 (37, 1, 3, 3, 1, (14, 10, 12), (2, 2, 2), (5, 4, 5, 4, 4, 4, 3, 3, 4, 4))
 (40, 1, 3, 3, 1, (6, 8, 4), (1, 1, 1), (2, 2, 2, 3, 2, 1, 3, 2, 2, 1))
 (40, 1, 3, 3, 1, (8, 4, 6), (1, 1, 1), (3, 2, 3, 2, 2, 2, 1, 1, 2, 2))
-Negative (2, 3, 10, 15) () 2 []
-Negative (2, 5, 5, 10) () 1 [(0, 1, 1, 1, 0, 0, 0, 1, 0, 0)]
-Negative (3, 3, 6, 6) () 0 []
-Negative (3, 3) (6,) 0 []
-Negative (6, 6) (3,) 0 []
-Negative () (3, 6) 4 [(0, 1, 1, 1, 2, 0, 2, 3, 0, 4), (2, 1, 3, 1, 2, 0, 0, 1, 0, 4)]
+Full dimension at five 540 240 norm 3600
+Second moment 1 trace and scaled difference 3/5 -1
+Second moment -1 trace and scaled difference 0 0
+Real third moment constant trace and scaled difference 3/10 -2/3
+Real third moment a trace and scaled difference 1/20 -1/12
+Real third moment b0 trace and scaled difference -1/10 1/4
 Two moving pairs in the free quotient {'scales': 223, 'rows': 1554, 'positive': 562, 'planes': 500, 'dimensions': 920, 'divisibility': 25, 'tables': 6} 6
 (2, 10, 4, 10, (1, 7, 4), (1, 3, 2), (1, 0, 0, 1, 1, 0, 4, 4, 0, 4))
 (2, 10, 4, 10, (7, 1, 4), (3, 1, 2), (4, 1, 4, 0, 1, 0, 1, 0, 0, 4))
@@ -525,9 +525,9 @@ First length and second cutoff 10580 4096
 Distinct fixed lengths {'first': 287480, 'rows': 614, 'pairs': 3343, 'sums': 23244, 'planes': 1068, 'dyadic': 731, 'congruences': 172, 'independent': 170, 'parameters': 41}
 Fixed coordinate products [((2, 0), ((-1, 0), (0, 0), (0, 0)), (3, 0), ((1, 0), (-1, 0), (0, 0))), ((2, 0), ((-1, 0), (0, 0), (0, 0)), (6, 0), ((1, 0), (0, 0), (2, 0)))]
 Last relative norm test [((4, 0), ((-1, 0), (1, 0), (1, 0)), (12, 0), ((1, 0), (1, -2), (-1, 2)), (-1, 2))]
-Inventory: 133 realized (98 commutative, 35 noncommutative), 0 unresolved listed candidates
-All 133 based tensors, dimensions, order and distinct kappa values verified.
-Realized by maximum multiplicity: [(1, 48), (2, 29), (3, 19), (4, 6), (5, 1), (6, 11), (7, 2), (8, 1), (9, 1), (10, 5), (12, 1), (14, 1), (15, 1), (16, 1), (17, 1), (19, 1), (21, 1), (23, 1), (27, 1), (42, 1)]
+Inventory: 134 realized (99 commutative, 35 noncommutative), 0 unresolved listed candidates
+All 134 based tensors, dimensions, order and distinct kappa values verified.
+Realized by maximum multiplicity: [(1, 48), (2, 29), (3, 19), (4, 6), (5, 2), (6, 11), (7, 2), (8, 1), (9, 1), (10, 5), (12, 1), (14, 1), (15, 1), (16, 1), (17, 1), (19, 1), (21, 1), (23, 1), (27, 1), (42, 1)]
 Moving lengths with positive conjugate {'shapes': 135, 'lengths': 3197, 'reciprocals': 2385, 'traces': 49, 'Gram': 550, 'all coordinates': 272, 'moments': 145} survivors 0
 Fibonacci opposite pairs (xi, after cuts, delta): [[124, 1, 0], [119, 3, 0], [216, 0, 0], [218, 0, 0], [32, 0, 0], [25, 0, 0], [252, 1, 0], [267, 14, 5], [197, 1, 0], [197, 2, 0]]
 Fibonacci opposite pairs, totals: [1647, 22, 5]
@@ -536,15 +536,15 @@ Fibonacci units, totals {'X': 4632, 'Y': 7591, 'pairs': 49586, 'rational': 946, 
 Fibonacci units (d, signed, trace, norm, ordinary, last) [(8, 45, 4433, 9782192, 17, 0), (12, 28, 1457, 13050, 5, 0), (28, 6, 203, 4800, 1, 0), (15, 5, 27, 190, 0, 0), (20, 98, 1027, 134616, 21, 2), (40, 10, 691, 5472, 1, 0)]
 four fours: conductor triples, small intervals 146 7
 four fours: possible modes [((5, 13, 65), '010'), ((5, 13, 65), '01X'), ((5, 17, 85), '001'), ((5, 29, 145), '010')]
-Pauli logarithms: admissible, large, pairs 778 8 12384
-Pauli logarithms 1 3 338058306866219780567226036508630037135218187538674 121389
-Pauli logarithms 1 5 140182747914319121853451468842194310109847011978078 460301
-Pauli logarithms 1 7 580373880132242498655207166413334653261968088307845 1186869
-Pauli logarithms 1 11 149132761403176218087933704048184032532854215035125 199924
-Pauli logarithms 1 13 109252458194083798443742094240785535416925810151123 199990
-Pauli logarithms 1 15 231813661828799111681035910190373372515299789922938 288549
-Pauli logarithms 3 15 114007829454064387692337834653286493974278850409275 162274
-Pauli logarithms 5 15 147503435073346518544423135723375569754337907575098 760172
+Pauli residues: admissible, large, pairs 778 8 12384
+Pauli residues 1 3 1625 [('-1/3', '-2/3')]
+Pauli residues 1 5 1645 []
+Pauli residues 1 7 777 []
+Pauli residues 1 11 743 [('-1', '-2/3')]
+Pauli residues 1 13 778 []
+Pauli residues 1 15 6 []
+Pauli residues 3 15 779 []
+Pauli residues 5 15 2 [('-1', '-1')]
 Golden prefixes 615 5503 222 16122
 Golden arith 588
 Golden cycles 1442
@@ -1057,10 +1057,10 @@ Six static positions, discriminant twelve
   bound from rational sums 409932
   evaluation zero, frames and product bounds 3 221588184 80063556587916059545
   unit trials, integral scales 405 0
-  spectra, both signs, dimensions, trace systems, indicators 695 37 156 1232 7902
-  indicator records by lengths [((4, 6, 6, 8, 8, 48), 305), ((4, 6, 6, 12, 48, 48), 1129), ((4, 6, 6, 24, 24, 24), 784), ((4, 6, 8, 8, 48, 48), 24), ((4, 6, 8, 12, 16, 48), 44), ((4, 6, 8, 12, 24, 24), 50), ((4, 6, 12, 12, 12, 24), 244), ((4, 6, 12, 12, 16, 16), 26), ((4, 8, 8, 8, 16, 48), 1544), ((4, 8, 8, 8, 24, 24), 1065), ((4, 8, 8, 12, 12, 24), 734), ((4, 8, 8, 12, 16, 16), 443), ((4, 8, 12, 12, 12, 12), 217), ((6, 6, 6, 6, 48, 48), 149), ((6, 6, 6, 8, 24, 24), 248), ((6, 6, 6, 12, 16, 16), 79), ((6, 6, 8, 8, 16, 16), 132), ((6, 6, 8, 12, 12, 12), 375), ((6, 8, 8, 8, 12, 12), 227), ((8, 8, 8, 8, 8, 12), 83)]
-  quadratic or smaller: field choices, frames, products 7387 2194 0
-  products by lengths []
+  spectra, both signs, dimensions, trace systems 695 37 156 1232
+  distinct dimension lists with trace systems 7
+  trace systems admitting a symmetric matrix 97
+  matrix choices, after idempotents 1746 0
 Six static positions, discriminant eight
   large fifth length [(4, 6, 6, 6), (4, 6, 6, 7), (4, 6, 6, 8), (4, 6, 6, 9), (4, 6, 6, 10), (4, 6, 6, 11), (4, 6, 6, 12), (4, 6, 6, 13), (4, 6, 6, 14), (4, 6, 6, 15), (4, 6, 6, 16), (4, 6, 7, 7), (4, 6, 7, 8), (4, 6, 7, 9), (4, 6, 7, 10), (4, 6, 7, 11), (4, 6, 8, 8), (4, 6, 8, 9), (4, 7, 7, 7), (4, 7, 7, 8), (4, 7, 7, 9), (6, 6, 6, 6)]
   evaluation two [(4, 6, 6, 12, 12), (4, 6, 7, 7, 21), (4, 6, 7, 9, 514), (4, 6, 7, 9, 622), (4, 6, 7, 9, 706), (4, 6, 7, 9, 766), (4, 6, 7, 9, 850), (4, 6, 7, 9, 958), (4, 6, 8, 8, 12), (4, 6, 9, 9, 9), (4, 7, 7, 7, 14), (4, 7, 7, 9, 578), (4, 7, 7, 9, 622), (4, 7, 7, 9, 626), (4, 7, 7, 9, 674), (4, 8, 8, 8, 8)]
@@ -1135,7 +1135,7 @@ Golden field, four rational formal codegrees, largest at least 10^6
 Golden field, three short lengths and H, records after successive tests [1573, 867, 491, 1287, 385]
   distinct orthogonal frames 155
 Golden field, product test, ordinary, four and three parallel, index lists 144 5 6 43
-  trials with integral scale and correct square class [((4, 10, 10), (1, 3), 285, 2845969), ((4, 10, 10), (3, 6), 285, 2845969)]
+  trials with integral scale and correct square class []
 Golden field, H at least 10^8, with and without five
   possible initial records above 1024 1
   length lists, records with fields and means 165 994
@@ -1184,7 +1184,7 @@ One signed pair in high discriminant, short denominator lists 761
 Twelve, four signed pairs, one small [(1, 4, 6, 2, Fraction(1, 1))]
   two small, max scale lcm, tiny 155 918 [(1, 4, 1, 4, 3, 1, 3, 1)]
   three small, lower bound 255 1/680
-  small E 2 [(((3, 84), (1, 4), (3, 6), (3, 14)), 5, 1), (((3, 120), (3, 10), (3, 8), (3, 10)), 5, 1)]
+  small E 2 [(((3, 84), (1, 4), (3, 14), (3, 6)), 5, 1), (((3, 120), (3, 10), (3, 10), (3, 8)), 5, 1)]
   large E 7 [(((4, 336), (2, 12), (4, 42), (4, 48)), 6, 1), (((4, 756), (4, 36), (4, 42), (4, 54)), 6, 1), (((5, 1012), (1, 4), (5, 22), (5, 46)), 7, 1), (((5, 1320), (3, 8), (5, 30), (5, 44)), 7, 1)]
   compatible ordinary spectra 3 [(((6, 336), (1, 14)), (4, 4, 4, 42)), (((6, 336), (2, 336)), (4, 4, 4, 12)), (((6, 336), (2, 336)), (4, 4, 6, 6))]
 Twelve, one supplementary signed pair, tiny t 59 55/144 True
@@ -1209,9 +1209,9 @@ Twelve, two large pairs, four 125 194
   ordinary masses, largest numerator 267 433
   scales and indices 607 [11, 12, 15, 16, 17, 18, 30]
   signed spectra 0
-Twelve, ordinary join, quick, blocks, distinct signed 299 204 70 9
-  integral X tests [((((0, 912), (2, 12), (5, 38)), 8, 1, (4, 8)), 6), ((((2, 720), (4, 72), (4, 30)), 6, 1, (4, 12)), 7)]
-  simultaneous indicator tests 0
+Twelve, ordinary join, quick, blocks, distinct signed 299 204 27 3
+  k, n, q, e, supplementary pairs and static rows [(48, 4, 1, 0, ((2, 12), (2, 12)), (6, 8)), (240, 6, 1, 4, ((1, 10), (4, 30)), (4, 8)), (912, 8, 1, 0, ((2, 12), (5, 38)), (4, 8))]
+  dyadic conductor exponents for quadratic moving factors [(6, 2, 2, 1, 3), (6, 1, 0, 2, 3), (6, 2, 1, 2, 3)]
 Eight, four signed pairs, small t. Values, spectra of two short pairs 12 10
   ordinary masses, surviving lists 12 0
 Eight, four pairs, t at most 1/2000. Short pairs, scale lcm 37 156
@@ -1222,12 +1222,12 @@ Eight, four pairs, k above 100000. Large H, rows [(1, 12, 8, 4), (1, 16, 10, 4)]
   short H, lists, maximum lcm 3615 15492
   t above 1/2000, lists and signed spectra 774 0
   t above 1/200, lists and signed spectra 2841 2
-Eight, k up to 100000. Signed spectra, joins, after blocks, distinct signed 2653 4492 86 18
-  remaining spectra and number of indicators [((((2, 112), (1, 4), (1, 28), (2, 16)), 3, 2), (((3, 56), (1, 8)), (4, 8, 8, 14)), 3)]
+Eight through 100000, signed, joins, preliminary, blocks, distinct signed 2653 4492 1649 182 54
+  after indicators and full Parseval 26 22 WZ at 96 22/3 ordinary at 168 [(((4, 168), (2, 28)), (4, 8, 8, 12)), (((4, 168), (2, 28)), (6, 6, 8, 8))]
 Eight, one pair, tiny t. Static records, minimum x 43 5/16
   at ordinary energy above .115 [(4, 8, 8, 18), (4, 8, 12, 24), (4, 8, 16, 16), (4, 12, 12, 12), (8, 8, 8, 8)]
   ordinary with only index one outside D 76 22 1/24 95
-  second ordinary index 2 to 9, records 54
+  ordinary index two at valuation four, multipliers [16]
 Eight, irrational X above 10000. Short J, labels, maximum scale and numerator 43 88 153
   large J, two small static lengths and evaluations [(4, 4, 2, 0), (4, 8, 2, 2), (4, 16, 2, 4), (4, 16, 2, 6), (4, 18, 2, 6), (4, 18, 2, 8), (4, 32, 2, 14)]
 Eight, four static positions. Two unequal irrational pairs, labels and spectra 23 2
@@ -1243,9 +1243,9 @@ Eight, four static positions. Two unequal irrational pairs, labels and spectra 2
     (6, 0, 4, 1, 7, 672) (4, 4, 14, 14) 2 six obstruction
 Eight, two supplementary, tiny t. Static choices, short records 27 19
 Eight, three signed pairs, multiplier through 100000 3537
-  with ordinary data 801 11680
-   quick 492 5423
-   dyad 212 1281
+  with ordinary data 801 11671
+   quick 492 5414
+   dyad 212 1278
    fast 95 375
    ready 55 200
   X tests, remaining spectra and choices 16 55
@@ -1300,7 +1300,7 @@ Five, dyadic partners of (1,2) [(1, 6), (1, 10), (2, 10), (2, 30), (2, 50)] [(1,
   tiny t, first and second short pairs 14 [(1, 2)] [(1, 6), (1, 8), (2, 20), (3, 10), (3, 12), (3, 14)]
 Five, four signed pairs above 100000, bound, labels, solutions 100 92 0
 Five, four signed pairs above 100000, bound, labels, solutions 10000 35 0
-Five, four signed pairs above 100000, bound, labels, solutions 15 2169 0
+Five, four signed pairs above 100000, bound, labels, solutions 14 47 0
   below or at 100000, reductions 4222 853 24 0
 Five, two supplementary pairs, tiny t. Static and short records 19 24
   remaining pairs [(4, 4, 3, 10), (4, 4, 3, 12), (4, 4, 3, 14), (4, 16, 1, 3), (4, 20, 1, 3), (4, 36, 1, 3), (8, 8, 1, 3)]
@@ -1322,7 +1322,7 @@ ADE, fixed sources. Dual numbers, objects and algebra classes
 37 22 24
 67 4 4
 96 2 4
-129 16 16
+130 16 16
   static records 49
 Five, two supplementary pairs, medium mass 100000 1200000 600 12 60 0
   static records 118
@@ -1565,7 +1565,7 @@ Large rational length, smaller one below 500 453 177
 Counter({'evaluations': 727267, 'moments': 388622, 'lengths': 47487, 'determinant': 35593, 'third': 13081, 'partners': 9104, 'first': 3022, 'second': 2467, 'sums': 1588, 'heavy': 90})
 Cases with discriminant eight after applying the condition at two 12
 Cases of discriminants five and five after applying local tests 16
-Quartic signed reciprocals [345, 8517, 166, 14, 35, 3, 0]
+Quartic signed reciprocals [345, 8517, 166, 14, 5, 0]
 C7+42 passed 3584 unitarity rows, 42410578 direct pentagon
 entries and 2286144 reduced cubic tests.
   dyadic grid and eleven joint spectral bounds verified
@@ -1881,15 +1881,15 @@ Large rational singleton, mass and moment tests 144 1713 508
 Two failed congruences [(8, 20, 196, 16, 6, 4, 0), (8, 68, 1152, 14, 6, 8, 0)]
 Conductor 60, h=12: 490 orders, 7473 tuples, 16 energy tests.
 The last 1490 tuples all fail the local residue tests.
-row 21 4 48 309 510 48 2206 2208 627 617 7
-row 21 5 64 2416 9616 3040 1024 9680 4344 688 35
-row 21 6 144 0 0 0 0 0 0 0 0
-row 33 4 104 116 156 1 128 128 23 23 1
-row 33 5 128 1415 2274 751 2968 10917 2431 57 5
-row 33 6 248 2042 9695 5186 2565 17600 8442 178 49
-row 33 7 384 11017 98676 2638 288 2638 2638 44 4
-d = 21 spectra 42 energy below 3189/1000
-d = 33 spectra 59 energy below 2481/1000
+row 21 4 48 309 510 377 53 7
+row 21 5 64 2416 9616 8936 724 44
+row 21 6 144 0 0 0 0 0
+row 33 4 104 116 156 100 3 2
+row 33 5 128 1415 2274 1747 28 5
+row 33 6 248 2042 9695 8771 149 47
+row 33 7 384 11017 98676 81010 532 9
+d = 21 spectra 51 energy below 3189/1000
+d = 33 spectra 63 energy below 2481/1000
 Both profiles excluded.
 60 certificates. Quartic supplementary ordinary orbits: 0.
 Other conductors beside the long quadratic pair [(5, 24, 'five'), (5, 24, 'sixes'), (5, 28, 'sixes'), (5, 40, 'sixes'), (8, 13, 'quadratic'), (8, 13, 'sixes'), (8, 17, 'sixes'), (8, 21, 'sixes'), (8, 24, 'sixes')]
@@ -2135,7 +2135,7 @@ order 105 case 3 cells 8192 kept 256
 order 229 case 1 cells 64 kept 0
 order 229 case 2 cells 256 kept 0
 order 229 case 3 cells 4096 kept 256
-Conductor 60, H(0,1) and H(1,0): 433 patterns, 13 energy tests.
+Conductor 60, H(0,1) and H(1,0): three moments, 5208 grid points per order.
 Conductor 60, h=20, class 1791. All eight remaining orders excluded.
 Conductor 60, h=16, class 1791. The mode at fifteen is not fixed at two.
 Eight more orders excluded, leaving 67.
@@ -2144,7 +2144,7 @@ Conductor 60, valuation six. Both codes have 32 targets. No signed orbit survive
 Conductor 60, class 1670. Seven of 73 orders, 3993 tuples, 126 with partial even mass.
 Conductor 120, valuation 15/2. The unit trace and moments leave at most nine orders.
 Conductor 60, h=16, class 1791. The order cannot contain the square root of five.
-Conductor 60, class 1670. All Fourier modes are nonzero. At most six orders, 2164 tuples.
+Conductor 60, class 1670. Positive phase-one masses. At most six orders, 2164 tuples.
 Conductor 120, valuation 15/2. The last rotation excludes dyadic levels above sixteen.
 Conductor 120, valuation 15/2. Five possible orders, seven equal signs and dyadic twist order sixteen.
 Conductor 60. Verified the paired test on four individual rows.
@@ -2353,7 +2353,7 @@ Conductor 120. The two pieces of the Weyl column exclude 192 signed lifts at val
 Conductor 120. Single labels in the first-level column at eight exclude 86 signed lifts at valuation seven.
 Conductor 120. All local induction ratios propagate on the four odd quarter columns.
 Conductor 120. Primitive phases at forty exclude 12 signed lifts at valuation seven.
-Conductor 120. The global induction ratios propagate on the four odd quarter columns.
+Conductor 120. The four odd quarter columns are paired modulo two.
 Conductor 120. Separation at three leaves 4858 lifts on the paired list.
 Conductor 120. Contact at five leaves 2586 lifts on the paired list.
 Conductor 120. Three half masses exclude 3060 signed lifts at valuation seven.
@@ -2399,3 +2399,12 @@ Conductor 120. Two costs on the doubled group below .0403 and .0157.
 Conductor 120. The final support of signature four misses induction at three and five.
 Conductor 120. The final (2,3) angular cost is below .0451.
 Conductor 120. The 1596662 lifts form 54517 sign families, of which 52 split in the later lists.
+Denominators: 12132919668570715143118406256700029431164488 18
+Archimedean bounds: 155334718114077976199416719066417604239723142201287680141773311265566998193268396296587229997010566753948112127354027048719702141174856802199911563531511287557658352025600 41286340765546251530793235561839556983857828128009304816484384062406012682079097290300935234177791181003466749244581412701328591174123029918777344
+Metric parameter > 1839/10000
+Metric parameter > 324/10000
+Metric parameter > 444/10000
+Metric entries: 733
+Pentagon entries: 54725
+Number of primes: 21 product: 2103675924934132130291488514054135567805072321737502917321215535246225124319286357667359578116419281906563868044752151155596954590114198069142975559898646008617179789009302841
+Verified the exact metric, rigidity coefficient and both pentagon families.

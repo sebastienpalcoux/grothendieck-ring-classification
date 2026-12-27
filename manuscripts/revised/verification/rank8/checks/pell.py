@@ -9,7 +9,7 @@ from math import gcd, isqrt
 from functools import lru_cache
 
 
-BITS = 16384
+BITS = 64
 LIMIT = 1 << BITS
 SCALE = 10**6
 

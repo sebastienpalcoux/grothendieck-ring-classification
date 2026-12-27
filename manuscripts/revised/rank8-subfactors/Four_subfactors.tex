@@ -42,22 +42,27 @@
 \setlength{\emergencystretch}{2em}\allowdisplaybreaks[2]
 \definecolor{deep}{HTML}{12344A}
 \definecolor{teal}{HTML}{086960}
-\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={New rank-eight fusion categories from new supertransitive subfactors}}
+\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,pdfauthor={Sébastien Palcoux},pdftitle={New rank-eight fusion categories from new supertransitive subfactors}}
 
 \newcommand{\Bxx}{\mathcal B_{27}}
 \newcommand{\Qx}{\mathcal Q_{16,\mathrm R}}
 \newcommand{\Sx}[1]{\mathcal S_{#1}}
-\newcommand{\diagfigure}[2]{\begin{center}\includegraphics[width=0.81\linewidth,height=42mm,keepaspectratio]{figures/#1}\\[-2pt]{\small\sffamily\color{deep}#2}\end{center}}
+\newcommand{\diagfigure}[2]{\begin{center}\href{\ghbase/blob/\ghrev/\ghdir/figures/#1.pdf}{\includegraphics[width=0.81\linewidth,height=42mm,keepaspectratio]{figures/#1}}\\[-2pt]{\small\sffamily\href{\ghbase/blob/\ghrev/\ghdir/figures/#1.svg}{\color{deep}#2}}\end{center}}
 \newcommand{\pcap}[1]{\par\smallskip{\small\noindent #1\par}}
 \title{\color{deep}New rank-eight fusion categories\\from new supertransitive subfactors}
 \newcommand{\ghbase}{https://github.com/sebastienpalcoux/grothendieck-ring-classification}
-\newcommand{\ghrev}{ae0946183e33d0973f16caa83bc85c50ba6a1da6}
+\newcommand{\ghrev}{main}
 \newcommand{\ghdir}{manuscripts/revised/rank8-subfactors}
 \newcommand{\supp}[2]{\href{\ghbase/blob/\ghrev/\ghdir/verification/#1}{#2}}
 \newcommand{\codefile}[1]{\supp{#1}{\texttt{#1}}}
-\newcommand{\sourcecheck}[2]{\href{\ghbase/blob/\ghrev/manuscripts/revised/verification/rank8/checks/#1}{#2}}
-\author{\normalsize Extracted from \href{https://hexagonmath.org/2612.04377}{hexagon:2612.04377} by GPT-6.3 Astra}
-\date{\small 23 December 2026}
+\author{S\'ebastien Palcoux}
+\date{\small\itshape GPT-6.3 Astra assisted with the research and preparation of this manuscript.\\
+Complete human verification is pending.}
+
+% Preserve extensible delimiters and operators when copying PDF text.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -70,7 +75,7 @@ rules and prove closure by a calculation on paths. Three constructions
 use explicit interchange coefficients. In the fourth, a signed cup
 and a rotation on paths of length two reduce the construction to
 linear systems. We verify the matrix identities in both shadings by
-exact computation.
+\supp{README.md}{exact computation}.
 \end{abstract}
 
 \section{Four inclusions}
@@ -111,15 +116,14 @@ $r$-supertransitive. A repeated symbol records equality of fusion rules.
 We leave open whether the corresponding even parts are tensor equivalent
 and make no uniqueness claim for the standard invariants.
 
-\paragraph{Relation to the classification.}
-The constructions appear in Palcoux and Wang~\cite[\S\S184, 208--209,
-217, 219]{PW}. We retain their notation, coefficient tables, and
-substantial parts of their proofs. Here we isolate the existence
-arguments, give the graphs with a fixed convention for right tensoring,
-and check the two starting sectors separately. The appendix replaces
-the classification's character-table conventions with explicit
-integer coefficients. Neither the exclusions in that work nor its
-assertions about centers enter the proof.
+The construction starts with two finite sets of vertices and
+matrices of Hilbert spaces between them. A unitary interchange
+on paths and a pair of cups give a candidate generator.
+The issue is whether its alternating powers have further simple
+summands. Lemma~\ref{lem:test} reduces this question to a finite
+spanning test. Applying the test at each of the two roots
+determines both even categories, including which side carries
+each fusion table.
 
 \section{From a connection to an inclusion}\label{sec:criterion}
 \subsection{Reading the pictures}
@@ -170,7 +174,11 @@ from $p$. For composable matrices,
 \begin{equation}\label{eq:root}
            [F_i^{pq}F_j^{qr}:F_k^{pr}]=\dim F_j^{qr}(i,k).
 \end{equation}
-We omit sector labels when they are clear.
+More generally, if $W$ is a sum of summands of words of
+type $(p,q)$, evaluating an intertwiner on a chosen generator
+of the root line identifies $\Hom(F_j^{pq},W)$ with $W(0,j)$.
+Dually $\Hom(W,F_j^{pq})$ identifies with the linear dual of
+$W(0,j)$. We omit sector labels when they are clear.
 \end{lemma}
 \begin{proof}
 An intertwiner acts on the root line and commutes with the path maps.
@@ -182,6 +190,8 @@ and projections introduces no new simple types, because the endomorphism
 algebras of these sums are direct sums of full matrix algebras.
 In the root row of $F_i F_j$, only the column $i$ of $F_i$
 contributes. The dimension at $k$ gives \eqref{eq:root}.
+Both Hom identifications hold for $W$ simple by the root condition
+and Schur's lemma, and hence in general by additivity.
 \end{proof}
 
 There are two points about this test that matter in a computer-assisted
@@ -226,13 +236,15 @@ $[F_i^{pq}F_j^{qp}:\one_p]=\dim F_j^{qp}(i,0)$ by \eqref{eq:root}.
 The \supp{README.md}{computational supplement on GitHub} is part
 of the proof. In its \href{\ghbase/tree/\ghrev/\ghdir/verification}{verification directory},
 run \supp{verify.py}{\texttt{python3 verify.py}} to check all four
-constructions in PARI/GP. Each program computes the even products
-before the driver compares them with \codefile{fusion.json}.
-The command \supp{check_exposition.py}{\texttt{python3 check\_exposition.py}}
-checks the \href{\ghbase/tree/\ghrev/\ghdir/figures}{graph drawings}
-in Figures~\ref{fig:b}--\ref{fig:d}, the supertransitivities and
-all $2{,}560$ fusion coefficients in Appendix~\ref{sec:tables}.
-The \supp{verified-run.txt}{verification log} records the results.
+constructions in PARI/GP. \href{\ghbase/tree/\ghrev/\ghdir/verification}{Each program} computes the even products
+before \supp{verify.py}{the driver} compares them with \codefile{fusion.json}.
+The \href{\ghbase/tree/\ghrev/\ghdir/figures}{graph drawings}
+in Figures~\ref{fig:b}--\ref{fig:d} record the two incidence
+matrices in each computation. Appendix~\ref{sec:tables} gives
+the decoding rule for \supp{check_exposition.py}{comparing the $2{,}560$ rank-eight
+coefficients} with \supp{fusion.json}{the calculated tensors}. A
+\supp{verified-run.txt}{verification log} lists the ranks,
+duality permutations and fiber totals.
 Section~\ref{sec:b27} gives the path algorithm used throughout.
 
 \section{A unitary construction at multiplicity twenty-seven}
@@ -499,7 +511,7 @@ $\dim F_j(i,k)=N_{ij}^k$ for the ring $\Bxx$ in
 Appendix~\ref{sec:tables}.
 \end{lemma}
 \begin{proof}
-We specify an exact calculation that constructs
+We specify \supp{b27.gp}{an exact calculation} that constructs
 the isomorphisms, including the identifications on
 revisiting a position. Start with the identity and
 use the positions $j$ in order
@@ -880,7 +892,7 @@ In \codefile{q4.gp} the search for paths uses
 $z=468380$ modulo $1000037$. Every column is
 then evaluated over $\Q(z)$. In particular when
 the same summand is reached along a second edge
-the program uses the paths of its first occurrence
+\supp{q4.gp}{the program} uses the paths of its first occurrence
 and checks every intertwiner identity anew in
 characteristic zero. Independence of the resulting
 square matrices is verified by reduction.
@@ -1199,7 +1211,7 @@ $b=t(e)$ the rotation rule is
 The coefficients are in $E=\Q(r,h,\mathrm i)$. The
 list \supp{silverfourth.gp\#L43}{\texttt{Seeds}} in \codefile{silverfourth.gp}
 gives one coefficient for each of $89$ nonzero orbits.
-All other entries vanish. The program adds one to each vertex
+All other entries vanish. \supp{silverfourth.gp}{The program} adds one to each vertex
 label. Each record starts with the arrow numbers $v,w,e,f$ in
 $\{1,\ldots,28\}$, followed by two blocks of five integers. A block $(a,b,c,d,m)$
 denotes $(a+br+ch+drh)/m$, for the real and imaginary
@@ -1368,6 +1380,15 @@ is the depth of the first branch point
 \cite[Definition~2.2]{MS}. Counting edges from the root in
 Figures~\ref{fig:b}--\ref{fig:d} gives $5,4,5,1$ in order, in both
 shadings. The first branch points have degrees $4,3,4,3$, respectively.
+Indeed the $n$-box dimension counts closed walks of length $2n$
+from the root, by summing squares of the numbers of paths of length
+$n$ to each vertex. Up to the first branch depth these are the
+walks on a half-line, counted by the Catalan number
+$\binom{2n}{n}/(n+1)$. This is the Temperley--Lieb dimension
+since the index exceeds four. At the next depth there is more than
+one continuation of the outward path, so the dimension is strictly
+larger. Equality at any later depth would imply equality here
+by capping off the extra strands.
 
 The maximum fusion coefficients, in the order of the columns of
 Appendix~\ref{sec:tables}, are $27,16,4,10,10$. To distinguish
@@ -1385,7 +1406,9 @@ This tensor is symmetric in all three indices. A row $ij$ lists
 $T_{ijj},T_{ij,j+1},\ldots,T_{ij7}$ in order. Sort a triple of
 positive indices to look it up. Use $T_{0jk}=[j=k^*]$ at the unit.
 For example, the first entry of row $11$ for $\Bxx$ gives
-$N_{11}^{1}=27$. Numbers in parentheses are the labels in~\cite{PW}.
+$N_{11}^{1}=27$. Equivalently, to check an ordered entry
+$N_{ij}^k$, sort the triple $(i,j,k^*)$ and use the indicated
+row or the unit rule.
 
 
 \begin{center}
@@ -1394,7 +1417,6 @@ $N_{11}^{1}=27$. Numbers in parentheses are the labels in~\cite{PW}.
 \resizebox{.96\linewidth}{!}{$
 \begin{array}{c|ccccc}
  ij&\Bxx&\Qx&\Sx1&\Sx5&\Sx4\\
- & (132)&(127)&(102)&(122)&(121)\\
  *&(5\,6)&\mathrm{id}&(6\,7)&(2\,3)(4\,5)&(2\,3)(4\,5)\\
  \max N & 27 & 16 & 4 & 10 & 10\\\hline
 11 & 27,17,13,10,5,5,3 & 1,0,0,0,1,0,0 & 0,0,1,0,0,0,0 & 1,0,0,0,0,1,0 & 0,1,1,0,0,0,0\\
@@ -1429,51 +1451,21 @@ $N_{11}^{1}=27$. Numbers in parentheses are the labels in~\cite{PW}.
 \end{center}
 
 \clearpage
-\section{Two other uses of graphs in rank eight}\label{sec:compare}
-A graph may also organize a search for an associator. These two
-examples explain the scope of Theorem~\ref{thm:main}. We include the
-graphs for comparison. The existence proofs for the underlying
-categories use quantitative estimates in~\cite[\S\S321,326]{PW}
-and are independent of our four constructions.
-
-\subsection{The quaternion ring}
-The \sourcecheck{a1.py}{quaternion calculation} treats the associators on $(c,i,c)$ as a
-connection between two fusion graphs. Each blue line joining distinct
-vertices represents one arrow in each direction. Orange marks additional
-arrows. Each loop counts once. The green arrows form the same directed
-cycle in both panels. The two diagrams encode multiplication inside a
-single fusion ring.
-\begin{center}
-\begin{tabular}{@{}cc@{}}
-\includegraphics[width=.465\linewidth]{figures/quat-left}&
-\includegraphics[width=.465\linewidth]{figures/quat-right}\\
-\small Left multiplication by $c$ &\small Right multiplication by $c$
-\end{tabular}
-\end{center}
-For instance $ca$ contains $gb$ twice and $b$ once, while $ac$
-contains $gb$ once and $b$ twice. Thus the direction of
-multiplication is visible in the extra arrows.
-
-\subsection{The construction of \texorpdfstring{$\mathcal R_{15}$}{R15}}
-Take the order $1,X,Y,Z,g,gX,gY,gZ$. A zero-one
-factorization $I+N_X=BB^{\mathsf T}$ suggests the object $\one+X$.
-The two auxiliary graphs have upper right blocks $B$ and
-$(B_{i^*,j})_{i,j}$, respectively. The filled labels run from $8$ to
-$15$ as in the construction.
-\begin{center}
-\begin{tabular}{@{}cc@{}}
-\includegraphics[width=.477\linewidth]{figures/r15-k}&
-\includegraphics[width=.477\linewidth]{figures/r15-h}\\
-\small Construction graph $K$ & \small Construction graph $H$
-\end{tabular}
-\end{center}
-The row change exchanges $Y$ with $gY$ and $Z$ with $gZ$.
-The \sourcecheck{a2.py}{calculation for $\mathcal R_{15}$} bounds defects of
-intertwiners and corrects an approximate associator. It leaves the
-proposed algebra structure on $\one+X$ undecided. Consequently
-$K,H$ are candidate graphs only, and we assign no subfactor index to
-them.
-\clearpage
+\section*{Acknowledgments}
+\markboth{Acknowledgments and references}{}
+The four constructions, their coefficient data and the original
+path calculations appeared in my paper
+\href{https://hexagonmath.org/2612.04377v1}{\emph{Grothendieck rings of
+complex fusion categories: rank 8}, v1},
+\href{https://hexagonmath.org/pdf/2612.04377v1\#page=884}{\S184},
+\href{https://hexagonmath.org/pdf/2612.04377v1\#page=965}{\S208},
+\href{https://hexagonmath.org/pdf/2612.04377v1\#page=969}{\S209.1},
+\href{https://hexagonmath.org/pdf/2612.04377v1\#page=998}{\S217} and
+\href{https://hexagonmath.org/pdf/2612.04377v1\#page=1002}{\S219}.
+This material is adapted under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The National Natural Science Foundation of China supported this work
+(Grant~12471031).
 
 \begin{thebibliography}{99}
 \bibitem{EH} P. Grossman, S. Morrison, D. Penneys, E. Peters and N. Snyder,
@@ -1485,7 +1477,7 @@ Random matrices, free probability, planar algebras and subfactors,
 \href{https://arxiv.org/abs/0712.2904}{arXiv:0712.2904}.
 \bibitem{Jones} V. F. R. Jones, Quadratic tangles in planar algebras,
 \href{https://arxiv.org/abs/1007.1158}{arXiv:1007.1158}.
-\bibitem{KawaFlat} Y. Kawahigashi, On flatness of Ocneanu's connections on the Dynkin diagrams and classification of subfactors, \emph{J. Funct. Anal.} (1995),
+\bibitem{KawaFlat} Y. Kawahigashi, On flatness of Ocneanu's connections on the Dynkin diagrams and classification of subfactors, \emph{J. Funct. Anal.} \textbf{127} (1995), 63--107,
 \href{https://doi.org/10.1006/jfan.1995.1003}{doi:10.1006/jfan.1995.1003}.
 \bibitem{LittleDesert} S. Morrison and E. Peters, The little desert?
 Some subfactors with index in the interval $(5,3+\sqrt5)$,
@@ -1493,12 +1485,11 @@ Some subfactors with index in the interval $(5,3+\sqrt5)$,
 \bibitem{MS} K. Morrison and N. Snyder,
 Subfactors of index less than 5, part 1: the principal graph odometer,
 \href{https://arxiv.org/abs/1007.1730}{arXiv:1007.1730}.
-\bibitem{PW} S. Palcoux and K. Wang,
-Grothendieck rings of complex fusion categories: rank 8,
-\href{https://hexagonmath.org/2612.04377v3}{Hexagon 2612.04377, v3} (2026).
-\href{\ghbase/blob/\ghrev/manuscripts/revised/rank8.pdf}{Archived manuscript} and \href{\ghbase/tree/\ghrev/manuscripts/revised/verification/rank8}{verification files}.
 \bibitem{Penneys} D. Penneys, Unitary dual functors for unitary
 multitensor categories, \emph{Higher Structures} \textbf{4} (2020),
 \href{https://arxiv.org/abs/1808.00323}{arXiv:1808.00323}.
 \end{thebibliography}
+\par\medskip
+{\small\noindent\textsc{Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing 101408, China}\par
+\noindent\emph{Email address:} \href{mailto:sebastienpalcoux@gmail.com}{\nolinkurl{sebastienpalcoux@gmail.com}}\par}
 \end{document}

@@ -1,0 +1,176 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,microtype}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\microtypesetup{expansion=false}
+\setlength{\emergencystretch}{1.5em}
+\usepackage{longtable,xcolor,multicol}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\FPdim}{FPdim}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Ad}{Ad}
+\renewcommand{\Vec}{\operatorname{Vec}}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Fib}{\mathrm{Fib}}
+\newcommand{\Near}{\mathrm{NG}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\renewcommand{\floatpagefraction}{.50}
+\renewcommand{\topfraction}{.75}
+\renewcommand{\textfraction}{.18}
+\definecolor{ink}{RGB}{13,67,115}
+\usepackage[colorlinks=true,allcolors=ink,linktoc=page,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\ifextras
+  \newcommand{\edition}{Full version}
+\else
+  \newcommand{\edition}{Classification edition}
+\fi
+\hypersetup{pdftitle={Grothendieck rings of complex fusion categories: rank 6 (\edition)},
+ pdfauthor={Sébastien Palcoux},
+ pdfsubject={AI-assisted. Complete human verification is pending.}}
+\title[Grothendieck rings of rank 6]{Grothendieck rings of complex fusion categories: rank 6}
+\author{S\'ebastien Palcoux}
+\address{Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing 101408, China}
+\email{sebastienpalcoux@gmail.com}
+\date{}
+\dedicatory{\normalfont\small\itshape GPT-6.3 Astra assisted with the research and preparation of this manuscript. Complete human verification is pending.}
+\subjclass[2020]{Primary 18M20; Secondary 16T05, 11R18}
+\keywords{Fusion category, spherical structure, formal codegree, central induction}
+\setcounter{tocdepth}{1}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\N}{N}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\id}{id}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wh}{\widehat}
+\newcommand{\code}[1]{\texttt{\nolinkurl{#1}}}
+\newcommand{\ringid}[2]{\ensuremath{(#1,#2)}}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\vp}{v_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bZ}{\mathbb Z}
+\newcommand{\bC}{\mathbb C}
+\newcommand{\bQ}{\mathbb Q}
+\newcommand{\bF}{\mathbb F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cU}{\mathcal U}
+% Preserve large operators and delimiters when copying text from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+
+\makeatletter
+\newcommand{\compactcontents}{%
+  \begingroup
+  \small
+  \par\medskip\centerline{\normalfont\small\bfseries\contentsname}%
+  \setlength{\columnsep}{18pt}%
+  \setlength{\multicolsep}{6pt}%
+  \renewcommand{\l@section}{\@tocline{1}{0pt}{0pt}{2.2em}{}}%
+  \begin{multicols}{2}\@input{\jobname.toc}\end{multicols}%
+  \if@filesw
+    \newwrite\tf@toc
+    \immediate\openout\tf@toc=\jobname.toc\relax
+  \fi
+  \endgroup
+}
+\makeatother
+\begin{document}
+\begin{abstract}
+We prove that every complex fusion category of rank six admits
+a spherical structure. There are exactly $61$ Grothendieck
+rings up to based isomorphism. The proof compares the two
+character tables from sphericalization and bounds several
+rotations in the center simultaneously. It uses no prior
+multiplicity bound. We give models for all the rings, including
+a Morita pair and a unitary realization of the near-group
+rule $C_5+40$. This rule alone attains the sharp bounds
+$40$ on multiplicity and $810+360\sqrt5$ on Frobenius--Perron
+dimension. Parts of the proof use exact computation.
+\end{abstract}
+\maketitle
+\input{intro}
+\input{guide}
+\input{modeltable}
+\input{orders}
+\input{center}
+\input{local}
+\input{rotation}
+\input{third}
+\input{grading}
+\input{quadratic}
+\input{cubic}
+\input{quartic_bounds}
+\input{quartic_arithmetic}
+\input{quartic_tables}
+\input{quartic_large}
+\input{quintic}
+\input{sextic}
+\input{nonpositive}
+\input{noncomm}
+\input{lines}
+\input{integral}
+\input{weak}
+\input{fourfixed}
+\input{fourtrans}
+\input{near}
+\input{qstatic}
+\input{qobstructions}
+\input{qthree}
+\input{qtwo}
+\input{models}
+\input{construction4}
+\input{quartic_construction}
+\input{quartic_duals}
+\input{construction40}
+\input{finish}
+\section*{Acknowledgments}
+The National Natural Science Foundation of China supported this work (Grant~12471031).
+
+\input{refs}
+\end{document}

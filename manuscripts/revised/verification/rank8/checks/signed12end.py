@@ -1,13 +1,10 @@
 """Discriminant 12. The last two supplementary signed pairs."""
-from collections import defaultdict
 from fractions import Fraction as Q
 from functools import lru_cache
-from itertools import permutations,product
+from itertools import permutations
 
 from signed12direct import moderate
-from signed12four import B,C,M,T,f,indicators
-from signed12join import mul,conj,power,one,sub,beta_j,dimensions
-from signedfour import codegree
+from signed12four import C,M,T,f
 from signedone import root
 
 
@@ -40,6 +37,11 @@ def parts(S):
             yield z[:i]+(a+z[i],)+z[i+1:]
 
 
+def integral_at_two(mass):
+    """A reduced rational is 2-adically integral exactly when its denominator is odd."""
+    return mass.denominator%2==1
+
+
 @lru_cache(None)
 def blocks(P,fs,ordinary):
     # (size, reciprocal mass, number of fours, number of sixes)
@@ -49,7 +51,7 @@ def blocks(P,fs,ordinary):
         S=[]
         for row in z:
             t,w,l,h=map(sum,zip(*(A[i] for i in row)))
-            if w.denominator%2 or (ordinary and l>1) or (h and l):
+            if not integral_at_two(w) or (ordinary and l>1) or (h and l):
                 break
             S.append((t,w,l,h))
         else:
@@ -72,87 +74,32 @@ def dyad(p,y):
     return False
 
 
-def Xvalues(p):
-    P,n,q,G=p
-    (e,k),(i,b),(j,g)=P
-    r,l=k//b,k//g
-    A=k-k//G[0]-k//G[1]
-    L=A-q*C[n]
-    alpha=dimensions((n,e,j,q,l,k,A))[3]
-    assert G[0]<G[1]
-
-    def stat(v):
-        for i0 in range(v//(k//G[0])+1):
-            j0,d=divmod(v-i0*(k//G[0]),k//G[1])
-            if d==0:
-                yield i0+1,j0+1
-
-    def res(y,h):
-        return 12*mul(y,conj(codegree(h,1,3)))[0]//B[h]
-
-    def ok(beta,z,gg):
-        X=(alpha,beta,z)
-        for a,h in product(range(4),repeat=2):
-            u=sum((k//b)*res(mul(power(y,a),power(conj(y),h)),i)
-                  for (i,b),y in zip(P,X))
-            if (u+6*sum(k//s*m**(a+h) for m,s in zip(gg,G)))%(6*k):
-                return False
-        for a,h in product(range(1,6),(-1,1,2)):
-            u=0
-            for (i,b),y in zip(P,X):
-                t=sub(power((2,(1 if h>0 else -1)),abs(h)*i),one)
-                u+=k//b*res(mul(power(y,a),t),i)
-            if u%(6*k):
-                return False
-        return True
-
-    for p0,beta in beta_j((n,e,i,q,r,k,A)):
-        for m,z in beta_j((n,e,j,q,l,k,A-p0*r)):
-            for gg in stat(L-p0*r-m*l):
-                if ok(beta,z,gg):
-                    yield alpha,beta,z,gg
-
-
-def Zvalues(p):
-    P,n,q,G=p
-    (e,k),(i,b),(j,g)=P
-    assert (i,b)!=(j,g) and G in ((4,8),(4,12))
-    t,u,w=Q(C[e],k),Q(C[i],b),Q(C[j],g)
-    H=Q(1,3)-2*Q(q*q*(T[n]-2),B[n]*k*k)
-    S=defaultdict(list)
-    for z in indicators(e,k,False):
-        S[z[2]].append(z)
-    for A,D in product(range(-2,3,2),range(-8,9,2)):
-        h0=2*(Q(A+2,G[0])-Q(1,2))**2+2*(Q(D+2,G[1])-Q(1,2))**2
-        p0=8-Q(A*A,G[0])-Q(D*D,G[1])
-        R=1-Q(A,G[0])-Q(D,G[1])
-        for X,Y in product(indicators(i,b,False),indicators(j,g,False)):
-            if X[4]+Y[4]>p0:
-                continue
-            diff=h0+(X[2]+2*u-1)**2+(Y[2]+2*w-1)**2
-            for Z in S[R-X[2]-Y[2]]:
-                h=Z[2]+2*t
-                if diff+h*h>4*h:
-                    continue
-                if p0-Z[4]-X[4]-Y[4] not in (0,2,4,6):
-                    continue
-                if any(3*sum((zz[5]+sg*zz[3])**2 for zz in (X,Y,Z))>H
-                       for sg in (-1,1)):
-                    continue
-                yield A,D,X[:2],Y[:2],Z[:2]
+def conductor_profile(P,static):
+    # One entry per K-factor and per rational factor. At a repeated
+    # supplementary pair this is the split option, see the quartic
+    # argument in the proof for the other option.
+    def v2(k):
+        return (k & -k).bit_length()-1
+    return (tuple(2*v2(b)+i%2-2 for i,b in P)
+            +tuple(v2(f) for f in static))
 
 
 def run():
-    L=[(p,y) for p in moderate() for y in f.ordinary(*p)]
+    # Two sixes together contribute 1/3, one alone contributes 1/6.
+    assert blocks((),(6,6),False)=={((2,Q(1,3),0,2),)}
+    assert not blocks((),(4,4),False)
+    initial=moderate()
+    L=[(p,y) for p in initial for y in f.ordinary(*p)]
     A=[(p,y) for p,y in L if quick(p,y)]
     V=[(p,y) for p,y in A if dyad(p,y)]
-    S=sorted(set(p for p,y in V))
+    S=sorted({(P[0][1],n,q,P[0][0],tuple(sorted(P[1:])),fs)
+              for (P,n,q,fs),y in V})
+    assert (len(initial),len(L),len(A),len(V))==(1632,299,204,27)
+    assert S==[(48,4,1,0,((2,12),(2,12)),(6,8)),
+               (240,6,1,4,((1,10),(4,30)),(4,8)),
+               (912,8,1,0,((2,12),(5,38)),(4,8))]
+    profiles=[conductor_profile(((e,k),)+supp,fs) for k,n,q,e,supp,fs in S]
+    assert all(p.count(1)==1 for p in profiles)
     print("Twelve, ordinary join, quick, blocks, distinct signed",len(L),len(A),len(V),len(S))
-    H=[(p,len(list(Xvalues(p)))) for p in S]
-    print("  integral X tests",[(p,c) for p,c in H if c])
-    print("  simultaneous indicator tests",sum(1 for p,c in H if c for _ in Zvalues(p)))
-    assert not any(c and list(Zvalues(p)) for p,c in H)
-
-
-if __name__=="__main__":
-    run()
+    print("  k, n, q, e, supplementary pairs and static rows",S)
+    print("  dyadic conductor exponents for quadratic moving factors",profiles)

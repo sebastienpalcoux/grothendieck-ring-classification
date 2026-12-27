@@ -290,7 +290,10 @@ struct Sets{
       map<F,Kind> K;
       for(int i=0;i<int(t.rows.size());i++){
          auto&y=t.rows[i];auto&e=K[y.u];e.idx.push_back(i);e.step=min(e.step,y.size);
-         for(int j=0;j<8;j++)e.u[j]=y.u[j]/32;
+         for(int j=0;j<8;j++){
+            assert(y.u[j]%32==0);
+            e.u[j]=y.u[j]/32;
+         }
       }
       for(auto&[u,k]:K)list.push_back(k);
       sort(list.begin(),list.end(),[](const Kind&x,const Kind&y){

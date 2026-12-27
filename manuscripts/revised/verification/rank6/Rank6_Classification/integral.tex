@@ -1,0 +1,494 @@
+\section{Integral dimensions and extensions by one simple}\label{sec:integral}
+\begin{theorem}\label{thm:integral}
+There are thirteen integral rings. Twelve are commutative. The
+only integral category of rank six with no nontrivial invertibles,
+up to tensor equivalence, is $\Rep(\mathrm{PSL}_2(7))$.
+\end{theorem}
+
+We first determine the rings without any group-theoreticity
+hypothesis. The same calculation controls an inclusion of rank
+five in rank six, even when the larger dimension is irrational.
+The categorical identification in the perfect case will use
+a short criterion for finding a simple of prime-power dimension
+in the center.
+
+\subsection{Orbit sums}
+By Theorem~\ref{thm:noncomm} the noncommutative integral ring is
+$\Z[S_3]$. Consider a commutative integral category $\cB$ of
+rank $r\le6$ and dimension $M$. The codegrees are rational by
+Lemma~\ref{lem:columns} and divide $M$. Index the Galois orbits
+of rows by $i$, with $i=0$ for the dimension row $d$. Let
+$m_i,f_i,w_i$ denote the size, common codegree and sum of rows in
+orbit $i$. By character inversion
+\begin{equation}\label{eq:orbitrows}
+ w_i\in\Z^r,\quad w_i(\one)=m_i,\quad
+ w_i\cdot w_j=\delta_{ij}m_if_i,\quad
+ \sum_i w_i/f_i=\one,\quad t:=\sum_iw_i\ge0 .
+\end{equation}
+In this section $t$ is the vector of regular traces. For $i>0$ the
+simples satisfying $w_i(b)=m_id_b$ span a proper fusion subcategory.
+Indeed each summand must attain its Perron bound with positive
+sign, a condition inherited by duals and all product constituents.
+The subcategory dimension divides $M$ by
+\cite[Theorem~7.17.6]{EGNO}. We store the possible dimensions as
+we go, starting with dimension one in rank one.
+
+We use the center of $\cB$ or, in a second application, the
+center of a positive category containing $\cB$ and exactly one
+other simple $X$ of irrational dimension. In the latter setting
+\begin{equation}\label{eq:oneoutside}
+ X=X^*,\qquad bX=Xb=d_bX,\qquad
+ X^2=\sum_{b\in\Irr\cB}d_b b+hX,\quad h\in\Z_{\ge0}.
+\end{equation}
+These formulas follow by reciprocity, and themselves force
+$\cB$ integral. Besides the rows $i>0$, extended by zero,
+we now have two rows restricting to $d$, evaluating at the two
+roots of $z^2=hz+M$. Their reciprocal codegrees sum to $1/M$.
+Let $a=1$ or $2$ denote the number of rows restricting to $d$.
+
+For $i>0$ put $B_i=\sum_{\chi\in i}A_\chi$ and let $Z_i$ be
+the part of $FB_i$ supported on $\cB$. For $\psi$ in orbit
+$j>0$ set
+\[
+ v_{ij}=M(SB_i)_{A_\psi},\qquad c_i=m_iM/f_i .
+\]
+By \eqref{eq:galois} this is independent of $\psi$ and rational,
+since $B_i$ is fixed by the diagonal action. By \eqref{eq:induct}
+it belongs to $(M/f_j)\Z$, and $m_jv_{ij}=m_iv_{ji}$ by
+symmetry. On each of the $a$ exceptional coordinates the analogous
+value is $c_i$. For $a=2$ this follows from the vacuum value by
+Galois action. Inverting on $\cB$ and using the unit coefficient gives
+\begin{equation}\label{eq:orbitZ}
+ \begin{gathered}
+ M Z_i=a c_i d+\sum_{j>0} v_{ij}w_j,\qquad
+ a c_i+\sum_{j>0} m_jv_{ij}=m_iM,\\
+ 0\le Z_i\le t+(a-1)(d-2\one),\qquad Z_i\in\Z^r.
+ \end{gathered}
+\end{equation}
+Indeed $FI(\one)$ restricts to $t+(a-1)d$, and each of the two
+exceptional labels when $a=2$ contributes the unit.
+
+Two bounds make the calculation small.
+\begin{equation}\label{eq:orbitmass}
+ \begin{aligned}
+ 2\big(a c_i^2+\sum_{j>0}m_jv_{ij}^2\big)
+          &\le m_i M(M+v_{ii}),\\
+ 2\sum_{i>0}(M/f_i)Z_i(b)&\le M d_b\qquad(b\ne\one).
+ \end{aligned}
+\end{equation}
+For the first, the mass of $SB_i$ on the induction labels
+is the parenthesized expression divided by $M^2$. Its coordinates
+are real by duality. Its first twist moment is $m_iv_{ii}/M$
+by $S\Theta S=\Theta^{-1}S\Theta^{-1}$, and its total mass is
+$m_i$. For the second, at most half the dimension of $I(b)$ has
+twist one since its twist trace is zero. Divide by the dimension
+of the ambient category, using \eqref{eq:induct}. If $b$ is a
+line fixing a simple, replace the right side by $2M/\ord(b)$.
+Indeed the fixed simple trivializes the associator on the cyclic
+subgroup. The first $\ord(b)-1$ moments vanish and the next
+attains the full dimension. Thus the roots occur with equal
+dimension. In \eqref{eq:oneoutside} every line fixes $X$.
+
+\subsection{Reconstruction from the rows}
+Here is the full enumeration for $a=1$, implemented in
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}. The bounds involve only ranks and
+codegrees.
+
+\begin{enumerate}
+\item List nondecreasing codegrees $\ge2$ of reciprocal sum one,
+each dividing the largest $M$. With remainder $u/v$ and $l>1$
+places left take $v/u<f\le lv/u$, and solve the last place
+directly. In even rank $M$ is even by reduction modulo two.
+Reserve one copy of $M$ for $d$. Partition each remaining
+multiplicity in all ways to obtain the orbit sizes.
+\item Order the blocks $i>0$ by $m_if_i$. Enumerate the $r-1$
+nonunit coordinates of each $w_i$ by the norm and orthogonality
+equations. Use rational elimination against preceding rows, range
+over the free variables inside the norm bound, and solve the
+last quadratic exactly. We can order columns with identical
+prefixes and take the first nonzero entries positive, since
+permutations and sign changes preserve these equations. The
+unit vector identity recovers $d$ and fixes the signs, discarding
+zero dimensions. Test $t\ge0$, the equality subcategories and
+$w_i\cdot\nu=m_i$ for $i>0$ with odd $f_i$ by Lemma~\ref{lem:coprime}.
+Here use $\nu_\one=1$ and
+values $0,\pm1$ elsewhere, disallowing zero at singleton columns
+of $(w_i)_i$ since duals have identical columns.
+\item Try all involutions $a\mapsto a^*$ fixing the unit and
+preserving these columns. Put $T_{abc}=[X_a X_b X_c:\one]$,
+symmetric and invariant under simultaneous duality. Take the
+unit at index zero. For each nonunit $a,b$ form the list of
+integer slices $x_c=T_{abc}$ using
+\[
+ x_0=\delta_{a,b^*},\qquad
+ 0\le x_c\le\min(d_a,d_b,d_c),\qquad
+ w_i\cdot x=w_i(a)w_i(b)\quad (m_i=1).
+\]
+Here $w_0=d$ is included. The bounds follow from dimensions
+and symmetry. Eliminate the coordinates of largest dimensions
+first and enumerate the free coordinates in these intervals.
+For $b=a^*$ demand $x\le t$ since $\sum_a T_{aa^*c}=t(c)$.
+Also $w_i\cdot x$ is zero or at least $m_i$, by AM--GM on
+the conjugate absolute squares.
+\item Match the slices on common triples, trying the shortest
+remaining list first. Check the trace sums, associativity of
+$N_{ab}^c=T_{abc^*}$ and the identities
+$w_i^2=f_i w_i,\ Cw_i=f_iw_i$ for the Casimir matrix
+$C=\sum_a N_aN_a^{\mathsf T}$. Indeed $w_i/f_i$ is an idempotent
+by character inversion. Conversely these idempotents sum to the
+unit and have regular traces $w_i\cdot t/f_i=m_i$, so the tests
+give $C$ the required eigenvalues with multiplicities.
+Identify tables by sorting nonunit indices on dimension,
+self-duality and regular trace, minimizing lexicographically
+over permutations within ties.
+\end{enumerate}
+
+The orbits can now be recovered without field arithmetic.
+Project $\mathbf1$ to the $f$-eigenspace of $C$ by interpolation
+and multiply by $f$, giving the sum $w$ of all rows of codegree
+$f$. To split $w/f$, enumerate integral vectors $u$ with
+$1\le u(1)=m\le w(1)/2$, $|u(X)|\le m d_X$,
+$u\cdot u=u\cdot w=mf$, $Cu=fu$, $u^2=fu$ in the ring.
+Then $u/f$ is a rational subidempotent, by character inversion
+and the dot product with $w$. All sums of orbits of size $m$
+inside $w$ are tested. Remove a minimal one and iterate until
+no splitting is possible.
+
+With these orbits and the actual duality, impose the same
+$\nu$ test, using $+1$ for an involution fixing a simple by
+Lemma~\ref{lem:sign}.
+Finally impose \eqref{eq:orbitZ}--\eqref{eq:orbitmass} together.
+For $i,j>0$ unequal take $v_{ij}$ a multiple of
+$m_iM/\gcd(m_if_j,m_jf_i)$ by weighted symmetry, with
+$m_jv_{ij}^2<m_i M^2$ by unitarity and $c_i>0$. Solve for the
+diagonal by the unit equation and require weighted symmetry
+on the resulting rows.
+
+The intermediate counts are as follows. The columns after
+``rows'' record the trace and subcategory tests, preliminary
+indicator test, dualities admitting nonempty slice lists, tensors,
+isomorphism classes, final indicator test and simultaneous
+restriction test. All the classes pass the test on all proper
+based subrings.
+\[
+\begin{array}{c|rrr|rrr|rrr|rr}
+r&\text{lists}&\text{splits}&\text{rows}&t&\text{subcat.}&\nu&
+ *&T&\text{classes}&\nu&v\\\hline
+2&1&1&1&1&1&1&1&1&1&1&1\\
+3&3&4&2&2&2&2&3&2&2&2&2\\
+4&12&18&7&7&7&6&11&9&4&4&4\\
+5&97&156&44&38&31&27&44&31&14&13&9\\
+6&1568&2256&865&642&382&328&241&184&41&38&16
+\end{array}
+\]
+For ranks one through five the possible dimensions are
+\begin{equation}\label{eq:small-subrings}
+ \{1\},\quad\{2\},\quad\{3,6\},\quad\{4,10,12\},\quad
+ \{5,8,14,20,21,24,60\},
+\end{equation}
+in agreement with \cite[Theorem~1.1]{abdp}.
+
+\subsection{Excluding four tensors by their small central objects}
+Of the sixteen tables returned by the even commutative
+reconstruction, twelve are realized by the models in Table~\ref{tab:models}. Indeed their dimension multisets and
+the dimensions of the non-self-dual simples distinguish them
+except at dimension $18$. In the two inversion models on
+$C_9$ and $C_3^2$, respectively, precisely one and four
+degree-two simples occur in their own squares. This follows
+by doubling an inverse pair of nonzero characters of the odd
+group. The four remaining tables have the following data.
+Here $a$ is the dimension of the only nonunit label of
+$I(\mathbf 1)$ of dimension at most $\sqrt D$.
+\[
+\begin{array}{c|l|l|c|l}
+D&d&\text{non-self-dual}&a&\text{proper nontrivial subring dimensions}\\ \hline
+30 &1^5,5&1^4&5&5\\
+60 &1^2,2^2,5^2&5^2&5&2,10\\
+168&1^2,2,3^2,12&\text{none}&6&2,6,24\\
+462&1^3,3^2,21&1^2,3^2&21&3,21
+\end{array}
+\]
+In each case all simples smaller than the largest span a proper
+fusion subcategory $\mathcal B$. The character of the displayed
+label $A$ agrees with FP dimension there. These checks are reproduced
+in \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/manuscripts/revised/verification/rank6/Rank6_Classification/checks/integral.py}{\code{checks/integral.py}}, along with comparison of the twelve
+full tensors under unit-preserving permutations.
+
+The smallest exterior dimension is at least $a=\FPdim(A)$ in
+each row. Since $FA$ contains the unit, $FA$ belongs to $\mathcal B$.
+Write $\chi$ for the character of $A$. For any central simple $Y$
+with $FY$ in $\mathcal B$, equation~\eqref{eq:induct} gives
+\[
+ S_{Y,A}=\chi(FY)/f_\chi=\FPdim(Y)\FPdim(A)/D .
+\]
+Thus $A$ centralizes $Y$ by the positive-dimension criterion.
+Taking $Y=A$ shows that $A$ generates a symmetric subcategory.
+Since $\theta_A=1$, its twist is trivial, so it is Tannakian,
+say $\Rep(G)$.
+Its dimension $|G|$ divides $D$ by the local-module dimension
+formula \cite[Corollary~3.32]{DMNOnear}. On forgetting, its
+image is $\Rep(K)$ for a subgroup $K\le G$ and the functor is
+restriction, by the transitive-$G$-set description of the
+connected \'etale algebra right adjoint to the unit
+\cite[Lemma~3.5]{DMNOnear}. Every constituent of
+$\operatorname{Ind}_K^G(1)$ has dimension at most
+$\sqrt{|G|}\le\sqrt D$ and occurs once by unit induction.
+Thus this representation is $1+A$. The permutation action
+on $G/K$ is faithful since $A$ generates, and doubly transitive
+since its endomorphism algebra has dimension two. In particular
+$[G:K]=a+1$ and $a\mid|K|$.
+
+At $D=30,462$ this action is sharply doubly transitive of
+degree $n=6,22$ respectively. Such a group has just $n-1$
+derangements by counting nonidentity elements fixing one point.
+The unique element swapping a given ordered pair is an involution,
+and fixes no point since $n-1$ is odd. Counting the swaps
+gives $n-1$ distinct involutions. Yet an element of odd prime
+order dividing $n$ must also be a derangement.
+
+At $60$ the subring dimensions force $|K|=10$, and at $168$
+they give $|K|=6$ or $24$. The choice six in the latter case
+would give a normal Sylow seven subgroup acting regularly,
+hence an embedding $K\hookrightarrow\operatorname{Aut}(C_7)$
+by faithfulness. But the rank-three dimension-six subcategory
+has a degree-two simple. Thus $|G|=D$ in both cases. The
+subcategory $\Rep(G)\subset Z(\cC)$ is Lagrangian. Consequently
+$Z(\cC)\simeq Z(\Vec_G^\omega)$ for some associator $\omega$
+\cite[Theorem~4.5]{LagDGNO}. Morita equivalence and the classification
+of module categories over pointed categories
+\cite[\S\S7.12, 7.13 and 8.12]{EGNO} give the presentation
+$\mathcal C(G,\omega,H,\psi)$, with $\omega|_H$ trivialized
+by $\psi$. Here $H$ is proper since $G$ has an irreducible
+self-dual representation of dimension $a$, the augmentation
+summand of the permutation action. No such self-dual simple occurs
+in the table.
+The identity double coset supplies $\Rep(H)$, and no simple
+has dimension greater than $|H|$ by the double-coset formula. Indeed, over $HuH$ the simples have
+dimension $[H:L]\dim\pi$ for projective irreducibles $\pi$ of
+$L=H\cap uHu^{-1}$ with prescribed multiplier. This follows by
+transporting a bimodule along the two $H$ actions from the fiber
+at $u$ and dividing the total dimension by $|H|$.
+Consequently $|H|=10,24$, respectively. We use only this
+description, without identifying the two groups $G$.
+
+At $60$, $H$ is dihedral of order ten since its representation
+ring has two lines. In the doubly transitive permutation action
+on six points, $K$ is also dihedral. Its cyclic subgroup of
+order five acts regularly on the other five points, so its
+reflections act by $x\mapsto b-x$ on them. Thus $K$ acts
+by even permutations. If the subgroup of even permutations
+were proper, it would be a nontrivial normal subgroup containing
+$K$, contradicting primitivity and faithfulness. All involutions
+therefore fix two points, and are conjugate since the reflections
+in each point stabilizer are conjugate. A Sylow two subgroup
+cannot be cyclic. Indeed there are fifteen involutions, one per
+unordered pair of fixed points, and twenty-four elements of
+order five, four per fixed point. A cyclic Sylow two group would
+require at least thirty elements of order four. Thus a Sylow two
+group is Klein.
+
+It follows that $[\omega]$ has odd order. Indeed restriction to
+a Sylow subgroup detects the corresponding primary part by
+transfer. Every involution is conjugate into $H$, while restriction
+to the three order-two subgroups detects
+$H^3(C_2^2,\C^\times)=H^4(C_2^2,\Z)$, with basis
+$x^2,xy,y^2$ in the two degree-two generators by K\"unneth.
+Also $H^2(H,\C^\times)$ has odd order by the same transfer
+argument at its cyclic Sylow two group. We can thus take
+normalized $\omega,\psi$ valued in odd-order roots of unity.
+Indeed roots of unity compute positive-degree cohomology since
+the quotient of $\C^\times$ is uniquely divisible, and taking
+the odd-primary part preserves the trivialization equation.
+
+The two fives must lie over the same exterior double coset.
+Indeed $[H:L]\dim\pi=5$, $\dim(\pi)^2\le|L|$ for a stabilizer
+$L$, so $|L|=2$ and the coset has size $50$. At least one of
+the two lifts is self-dual, as follows. In the bimodule model
+take the lift $X$ having one-dimensional fibers with all
+transport scalars odd-order roots. This is possible since its
+stabilizer multiplier takes such values, squaring is invertible
+on them, and a choice of transports from one fiber recovers the
+remaining scalars by the action constraints. Put $B$ for the
+twisted algebra on $H$ and $Y=X\otimes_B X$. Its fiber at the
+identity has a monomial basis indexed by the five right
+$H$-orbits of elements $u$ of the double coset, from the
+tensors of fibers at $(u,u^{-1})$. The middle action on
+these pairs is free and the relations use odd-order scalars.
+Write $l_h,r_h$ for left and right multiplication on $Y$ by
+the basis vector of $B$ in degree $h$. On the identity fiber $Y_1$
+put $T_h=r_h^{-1}l_h$. This gives an ordinary representation.
+Indeed, on $Y_1$,
+\[
+ r_k r_h T_h T_k=r_k l_h T_k=l_h r_k T_k=l_h l_k .
+\]
+By normalization of $\omega$, the two products $r_k r_h$
+and $l_h l_k$ on $Y_1$ have the same multiplier $\psi(h,k)$.
+Thus $T_h T_k=T_{hk}$. Evaluation at the unit identifies
+$\Hom_{B\text{-}B}(B,Y)$ with the invariant space.
+The maps $T_h$ permute the five lines
+transitively with odd-order scalars. The order-two stabilizer
+therefore acts trivially on its line, providing an invariant.
+Thus $X=X^*$, a contradiction.
+
+At $168$, $H$ has abelianization of order two, hence is $S_4$.
+Indeed a normal Sylow three subgroup would give a quotient of
+order eight with larger abelianization. Otherwise conjugation on
+the four Sylow three groups has kernel dividing six and prime
+to three, since it cannot contain all four. Image $A_4$ gives
+an impossible quotient of order three, leaving $S_4$.
+The unique exterior double coset has size $144$ and stabilizer
+of order four, with a unique projective irreducible. Thus the
+stabilizer is Klein with nontrivial multiplier. The action on
+$G/H$ is faithful: its kernel has order dividing four, whereas
+any nontrivial normal subgroup acts transitively on the original
+seven points. Hence $H\cap uHu^{-1}$ and $u^{-1}Hu\cap H$
+are both nonnormal in $H$, being stabilizers in its transitive
+action on the other six points. They are conjugate in $S_4$,
+where each nonnormal Klein subgroup comes from a partition into
+two pairs.
+
+Now $\omega$ has odd order up to cohomology by transfer from
+$H$ of odd index. Choose odd-root representatives
+$\omega,\psi_0$ as above and write $\psi=\psi_0\mu$ with
+$\mu$ a two-cocycle. In the double-coset multiplier, the
+odd-order terms vanish in $H^2(C_2^2,\C^\times)=C_2$. The
+remaining part is the quotient of the two transported restrictions
+of $[\mu]$ by the left and right algebra actions
+\cite[\S5]{schGT}. These agree by conjugacy and triviality of
+the automorphism action on this order-two group. This eliminates the last table.
+
+
+
+\subsection{Existence and the perfect case}
+Here are details to identify the integral models in
+Table~\ref{tab:models} without a census. The pointed and product
+models are immediate. For a group acting freely on the nontrivial
+characters of an abelian normal subgroup, one takes the irreducibles
+of the complement and induces once from each free orbit. This
+gives the two inversion models of dimension eighteen, the two
+fours for $\F_9^+\rtimes C_4$ and the single eight for
+$C_3^2\rtimes Q_8$. In the last example take the matrices
+$\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$
+and $\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$
+over $\F_3$. In $\mathrm{Dic}_3=C_3\rtimes C_4$ the central
+involution fixes the two nontrivial characters of $C_3$.
+Extending over that involution and inducing gives two self-dual
+twos. The four lines form $C_4$. The ordinary degrees for
+$\mathrm{PSL}_2(7)$ are $1,3,3,6,7,8$, the threes being dual.
+
+Write $\cC(G,H)$ when both cochains are trivial. In
+$\cC(A_4,C_2)$ the normalizer contributes four self-dual lines
+and the two exterior cosets modulo the normal Klein subgroup
+give mutually dual twos. In $A_5$ the normalizer $D_{10}$
+of a Sylow five subgroup acts transitively on the other five
+such subgroups, giving two exterior fives. They must be self-dual
+by the exclusion at $60$. The subgroup $S_3$ stabilizing a pair
+of letters has two other orbits on pairs, of lengths three and
+six. These give two threes and one six. This leaves just
+$(2,71)$, for which we include an explicit twist
+\cite[cf.\ Theorem~4.12]{dpw}.
+
+\begin{proposition}\label{prop:twisted-S4}
+Take $V$ the standard three-dimensional representation of $S_4$
+and $H=\langle(12),(34)\rangle$. The class corresponding to
+$2c_2(V)$ under $H^3(S_4,\C^\times)\simeq H^4(S_4,\Z)$ gives
+$(2,71)$ for any trivialization over $H$.
+\end{proposition}
+\begin{proof}
+A trivialization exists since $H^4(H,\Z)$ has exponent two.
+The normalizer $P$ is dihedral of order eight. On the cyclic
+subgroup $L$ of order four in $P$ the three weights of $V$ are
+$1,2,3$, so the class restricts to $2u^2\ne0$ for $u$ generating
+$H^2(L,\Z)$. If the subcategory on $P$ were pointed the
+restricted class on $P$ would lie in filtration $F^2$ for
+$H\to P\to C_2$ by \cite[Corollary~3.2]{uribe}. But
+$E_2^{2,1}=H^2(C_2,\widehat H)=0$ since $\widehat H$ is the
+regular $\F_2[C_2]$-module. Thus $F^2=F^3$ consists of inflated
+classes, all restricting to zero on $L$ as $(2u)^2=0$.
+
+The identity coset gives four lines, so the other coset in $P$
+has a nontrivial multiplier on $H$ and gives a single two.
+The distinct conjugates of $H$ intersect trivially. Hence the
+remaining sixteen elements form a single double coset and give
+one four. These dimensions identify the ring.
+\end{proof}
+
+Here is a short application of the local argument in
+Section~\ref{sec:local}. Compare the weak group-theoreticity
+result in \cite[Theorem~4.16]{bdpRank}.
+
+\begin{proposition}\label{prop:perfectprime}
+Let $\cB$ be a nonpointed fusion category without nontrivial
+proper fusion subcategories. Suppose
+$D=\FPdim(\cB)=pq^a r^b$ for distinct primes $p,q,r$ and
+positive integers $a,b$. Then $\cB$ is tensor equivalent to
+the representation category of a finite nonabelian simple group.
+\end{proposition}
+\begin{proof}
+The category is integral. Indeed all conjugates of $d_U$
+are $\pm d_U$ by the Perron bound and $\sum_Ud_U^2=D\in\Z$.
+Thus the constituents of $UU^*$ have integral dimensions by
+equality in the triangle inequality. They generate $\cB$
+by simplicity and nonpointedness.
+
+Use positive dimensions in $\cM=Z(\cB)$. These are integers
+by restriction and $d_Y\mid D$ for each simple $Y$, since its
+modular codegree $D^2/d_Y^2$ is an algebraic integer.
+By Lemma~\ref{lem:prime} some $X$ in $\cM$ has twist order
+divisible by $p$. If $p\mid d_Y$, the modular codegree is a $p$-unit.
+Thus $Y$ is alone in its geometric block and its twist order is
+prime to $p$ by \cite[Corollaries~2.4, 3.3 and 3.11]{LI}.
+The local factor therefore fixes $Y$, since the upper unipotents
+act trivially on its invariant line. Thus $SY=S_{p'}Y$ is fixed
+by $\Theta_p$, giving $S_{X,Y}=0$. Orthogonality gives
+\[
+  0=1+\sum_{\substack{Y\ne\one\\ p\nmid d_Y}}
+                 d_Y\,\frac{S_{X,Y}}{S_{X,\one}} .
+\]
+All quotients are algebraic integers. Reduction above $q$
+forces a nonunit summand with dimension a power of $r$.
+
+No nonunit simple of $\cM$ forgets to copies of the unit.
+Indeed a half-braiding on such a sum assigns a matrix to each
+simple $U$ of $\cB$. Every constituent of $UU^*$ has the
+identity matrix by the hexagon and the unit constituent. These
+generate, so the half-braiding is trivial. In particular
+$d_Y>1$ for $Y\ne\one$, since a nontrivial line downstairs
+would generate a nontrivial pointed subcategory.
+
+By \cite[Corollary~7.2]{enoWGT} the center contains a nontrivial
+symmetric subcategory $\cD$. Its dimension is at most $D$ by
+the centralizer formula. Forgetting to $\cB$ is dominant on
+$\cD$ by simplicity and the observation about the unit.
+Thus $\sum_{U\in\Irr\cD}d(FU)^2\ge D$ with equality only when
+the $FU$ run through the simples exactly once. This gives a
+tensor equivalence. Deligne's theorem
+\cite[Theorem~2.1]{enoWGT} identifies the underlying tensor
+category with $\Rep(H)$, and $H$ is simple and nonabelian.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:integral}]
+Only the ring of $\Rep(\mathrm{PSL}_2(7))$ has just one line.
+Its only fusion subcategories are the trivial and full ones,
+by simplicity of the group. Apply
+Proposition~\ref{prop:perfectprime} with $D=3\cdot2^3\cdot7$.
+The resulting group $H$ has nonidentity centralizer orders
+$8,7,7,4,3$, the corresponding formal codegrees.
+
+For a quick identification, the eight Sylow seven-subgroups
+give a faithful even action. Label one point $\infty$. Its
+stabilizer of order $21$ normalizes a seven-cycle, so on
+$\F_7$ it consists of translations and square multipliers.
+The action is doubly transitive. The stabilizer of
+$\{0,\infty\}$ has order six and is the normalizer of
+$\langle t\rangle$ for $t(x)=2x$, by its fixed points.
+An involution $w$ in it exchanges $0,\infty$. If it commuted
+with $t$, then $tw$ would have order six, impossible by the
+centralizer orders. Thus $w$ inverts $t$. Preserving its two
+three-cycles would give a transposition on each, violating
+evenness. Hence $w(x)=c/x$ on $\F_7^\times$ for a nonsquare
+$c$. Composing with a power of $t$ gives $x\mapsto-1/x$.
+Together with the point stabilizer this generates a transitive
+subgroup of $\mathrm{PSL}_2(7)$ of order at least $8\cdot21$.
+Thus $H=\mathrm{PSL}_2(7)$.
+\end{proof}

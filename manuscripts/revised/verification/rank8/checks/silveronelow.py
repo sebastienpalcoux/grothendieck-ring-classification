@@ -6,7 +6,7 @@ from math import isqrt, prod
 
 from highpu import fundamental as disc
 from signedone import root
-from silverdata import B,C,T,f,primitive
+from silverdata import B,T,primitive
 tt = 1200000
 
 
@@ -74,18 +74,6 @@ def ordinary():
                         yield s,ws,gs
 
 
-def short(i):
-    n=max(8,i+1)
-    for b in range(f.H[i],9*C[i]+1,f.H[i]):
-        w=Q(C[i],b)
-        s=Q(1,2)-w
-        if s<=0:
-            continue
-        O=Q(T[i]-2,B[i]*b*b)+s*s*Q(T[n]-2,T[n]+2)
-        if O<Q(125001,10**6):
-            yield b,s
-
-
 def run():
     L=[(x,o,fs) for x,o,fs in short_bounds() if
         any(determinant(2,j,fs,1) for j in (2,3))]
@@ -103,22 +91,17 @@ def run():
     P={n:primitive(n) for n in range(7,100)}
     assert min(P[n] for n in range(10,100))==269
     assert not any(s.numerator%z==0 for s in S for z in P.values())
-    B0=[(i,b,s) for i in range(2,10) for b,s in short(i)]
-    print("  second ordinary index 2 to 9, records",len(B0))
-    for i,b,s in B0:
-        assert s.numerator<16000
-        assert not any(s.numerator%P[n]==0 for n in range(max(8,i+1),100))
-        if i<=5:
-            assert b<=236
-            for e in range(15,(b+1)//2+1):
-                z=primitive(e)
-                assert pow(b,z.bit_length(),z)
-        else:
-            v=max(2,(b&(-b)).bit_length()-1)
-            assert v<=14
-            # scale b is at most 9*C_i. Direct lattice distance at its valuation.
-            err=3*(Q(1,tt)+Q(34,tt**2)+Q(76,100)*(Q(1,T[i]-1)+Q(1,T[max(8,i+1)]-1)))
-            assert err<1-root(Q(2))*isqrt((4**v)//2)/(2**v)
+    # A signed mass of one half forces v <= 4 by the W-moment.
+    # Check the numerical endpoints and the last ordinary multiplier.
+    t=Q(1,tt)
+    for i,v,z in ((3,4,11),(2,3,5)):
+        assert z*z*2<4**v<(z+1)**2*2
+        err=3*(t+34*t*t+Q(76,100)*(Q(1,T[i]-1)+Q(1,T[3]-1)))
+        assert err<1-root(Q(2))*z/(2**v)
+    caps=[b for b in range(1,43) if b%32==16 and Q(14,100)<Q(6,b)<Q(38,100)]
+    assert caps==[16]
+    assert Q(49,50)*Q(1,8)**2+Q(1,8)>Q(125001,10**6)
+    print("  ordinary index two at valuation four, multipliers",caps)
 
 
 if __name__=="__main__":

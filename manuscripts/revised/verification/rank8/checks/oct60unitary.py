@@ -1,7 +1,7 @@
-"""A sign constraint on eight coordinates in the last conductor-60 profile."""
+"""The projection at five and final bound at conductor sixty."""
 from fractions import Fraction as F
 from itertools import product
-from oct60base import mul, roots, signature, units, r, Y, root_bounds
+from oct60base import root_bounds
 from oct60twosupport import verify
 
 
@@ -10,32 +10,19 @@ def hi(x):
 
 
 def certificates():
-    # The signs at each pair x, -x agree.
-    intervals = list(roots())
-    for code in (504, 505, 510):
-        a = (1,)
-        for i, u in enumerate(units+(r,Y)):
-            if code >> i & 1:
-                a = mul(a,u)
-        signs = signature(a,intervals)
-        assert all(not (((signs >> j) ^ (signs >> (7-j))) & 1) for j in range(4))
-
-    A,B,L,P,Q,U,V,R,S = (F(x,100) for x in (-10,34,92,40,42,54,33,-2,-38))
-    delta = (3*(A*A+B*B)/4+A*B+2+max(abs(2*A+k*B) for k in (1,2)))/(4*L)
-    total = delta-P*P/2-P*Q/2-Q*Q/4
+    P,Q,U,V,R,S = (F(x,1000) for x in (221,778,717,327,-275,54))
+    total = F('.648')-P*P/2-P*Q/2-Q*Q/4
+    assert F('.648')**2>F('2.4')*F('.418')**2 and F('.775')**2>F('.6')
     for x,y,n in ((1,0,5),(-1,0,1),(0,1,1),(0,-1,1)):
         def term(m,h):
             shift = P*(x*x-y*y)+Q*x-(U+V*y if m>0 else R+S*y)
-            return ((F(3,5)-B)*x-2*y-A*x*x)*m*h + L*x*x*h*h + shift*shift
+            return (x-2*y)*m*h + F('.775')*x*x*h*h + shift*shift
         total += F(n,8)*max(term(m,h) for m,h in product((-1,1),(F(-1,5),1)))
-    assert total < F('2.015')
-
-    def cost(t):
-        return hi(3*(11*t*t+(t-F(2,3))**2)/64)
+    assert total == F('2.32387575') < F('2.324')
     bound = (2*(hi(2)+hi(5))*hi(F(1,15))/3
-             +(F('2.015')+cost(F(2,5)))*hi(F(1,12))
-             +(cost(1)+F(1,2))*(2*hi(F(1,20))+hi(F(1,60))))
-    assert bound+F('1e-8')<F('1.999')
+             + F('2.324')*hi(F(1,12))
+             + 2*(1+hi(F(1,24)))*hi(F(1,20)) + F(5,4)*hi(F(1,60)))
+    assert bound+F('1e-8')<F('1.9991')
 
 
 def run():

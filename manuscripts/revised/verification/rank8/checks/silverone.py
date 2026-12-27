@@ -189,10 +189,59 @@ def stages():
     return R,V
 
 
+def local_obstructions(R,V):
+    """The proof uses all seventeen signed lists before computing indicators."""
+    from silveronejoin import pairs_ne,values
+    assert not any(fs.count(L)==4 or list(pairs_ne(p,fs,L)) for p,fs,L in V)
+    target={
+        (3,1,2,56,28):[(4,4,8,8)],
+        (4,0,3,112,28):[(4,4,16,16),(4,8,8,8)],
+        (6,0,4,672,96):[(4,4,14,14)],
+        (6,2,4,840,140):[(4,4,5,20),(4,4,8,8)],
+        (6,2,4,960,60):[(4,6,160,240),(4,6,192,192),(5,6,20,96),(6,8,8,96)],
+        (12,4,8,97920,2880):[(4,6,6,64)],
+        (12,4,8,102816,3024):[(4,4,9,144)],
+        (12,4,8,114240,3360):[(4,4,8,32)],
+        (12,4,8,128520,3780):[(4,6,6,9)],
+        (12,4,8,134640,3960):[(4,4,6,24)],
+        (12,4,8,157080,4620):[(4,4,8,8)],
+        (12,4,4,171360,140):[(4,4,4,144)],
+    }
+    seen={}
+    count=0
+    for p,fs,ordinary_lists in R:
+        X=list(values(p,fs))
+        if not X:
+            continue
+        n,e,j,q,l,k,A=p
+        assert q==1
+        count+=len(X)
+        seen.setdefault((n,e,j,k,k//l),[]).append(fs)
+        if k not in (112,672,102816,114240):
+            continue
+        # Keep only ordinary lists that individually pass the three inequalities.
+        data={(tuple(sorted(W)),g) for W,g in ordinary_lists if screen(p,fs,[(W,g)])}
+        if k==112:
+            assert data=={
+                (((1,14),(2,112),(4,112)),(4,4)),
+                (((2,28),(2,56),(4,112)),(4,8)),
+                (((1,28),(4,112)),(4,4,16,16)),
+                (((1,28),(4,112)),(4,8,8,8)),
+            }
+        else:
+            assert (len(data),min(g.count(6) for W,g in data))=={
+                672:(6,3),102816:(2,3),114240:(4,2)}[k]
+    assert count==26 and {a:sorted(w) for a,w in seen.items()}==target
+
+
+
 def run():
     from silveronejoin import moments
     from silveroneframe import frames_check
-    L=moments(*stages())
+    Z=stages()
+    local_obstructions(*Z)
+    # Additional indicator and character-table checks, independent of the local proof.
+    L=moments(*Z)
     frames_check(L)
 
 

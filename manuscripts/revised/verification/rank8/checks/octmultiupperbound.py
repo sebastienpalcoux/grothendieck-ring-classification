@@ -190,6 +190,9 @@ def balanced(t,h):
                for counts in product(*(range(1+n//2) for n in weights.values())))
 
 
+REPEATED_ELEVEN = ((14,8),(14,12),(60,8),(204,10))
+
+
 def variants(d,t):
     assert d in PROFILES
     assert sum(s*u*u for s,u,*_ in t)==8
@@ -211,7 +214,7 @@ def variants(d,t):
             if h[0]==h[1] and h[0][0]==2:
                 assert t[0]==t[1]
                 _,_,n,m,_,_,_=t[0]
-                if d==11:assert (m,n) in ((14,8),(14,12),(60,8),(60,12),(204,10))
+                if d==11:assert (m,n) in REPEATED_ELEVEN
                 if m==14:assert n in (8,12)
                 continue
         for y in product(*(options(z,c,t,h) for z,c in zip(t,h))):
@@ -234,6 +237,12 @@ def verify():
         rows=[Row(next(f)) for _ in range(int(next(f)))]
         plan=list(read_plan(f))
         assert not f.read().strip()
+    # Identical size-four records admitting the signature with index two.
+    repeated = [(d,t[0]) for d,t in plan if len(t)==2 and t[0]==t[1]
+                and t[0][0]==4 and t[0][6]&4]
+    assert Counter(d for d,r in repeated)=={9:16,11:4}
+    assert tuple(sorted((r[3],r[2]) for d,r in repeated if d==11))==REPEATED_ELEVEN
+    assert all(r[2] in (8,10,12) for d,r in repeated)
     for k in PROFILES:
         patterns={v for d,t in plan if d==k for v in variants(k,t)}
         for j in range(len(INTERVALS)-1):

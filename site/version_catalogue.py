@@ -27,7 +27,7 @@ def rank_eight_index():
                 or line.split('% @ring ')[-1] != entry['key']):
             raise ValueError('Table 1 row does not match the catalogue: ' + str(row))
         table.append([identifiers[row], line_number, entry['mu']])
-    if len(table) != 133 or len(set(identifiers.values())) != 133:
+    if len(table) != 134 or len(set(identifiers.values())) != 134:
         raise ValueError('Incomplete rank-eight table index')
     return json.dumps([overlay['edition'],table],separators=(',',':'))
 def main(check=False):
