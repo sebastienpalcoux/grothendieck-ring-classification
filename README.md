@@ -21,10 +21,10 @@ The [Fibonacci and semion model](https://sebastienpalcoux.github.io/grothendieck
 | 4 | 15 | [PDF · 12 pages](manuscripts/revised/rank4.pdf) | [Catalogue](manuscripts/revised/catalogues/rank4.json) |
 | 5 | 17 | [PDF · 29 pages](manuscripts/revised/rank5.pdf) | [Catalogue](manuscripts/revised/catalogues/rank5.json) |
 | 6 | 61 | [PDF · 95 pages](manuscripts/revised/rank6.pdf) | [Braidings, Morita equivalences and arithmetic](manuscripts/revised/rank6-companion.pdf) · [Catalogue](manuscripts/revised/catalogues/rank6.json) |
-| 7 | 33 | [PDF · 193 pages](manuscripts/revised/rank7.pdf) | [Hecke duals](manuscripts/revised/rank7-hecke.pdf) · [Spider](manuscripts/revised/rank7-spider.pdf) · [Two exclusions at multiplicity four](manuscripts/revised/rank7-obstruction.pdf) · [Catalogue](manuscripts/revised/catalogues/rank7.json) |
+| 7 | 33 | [PDF · 156 pages](manuscripts/revised/rank7-v4.pdf) | [Proof changes](manuscripts/revised/verification/rank7-v4/CHANGES.md) · [Exact checks](manuscripts/revised/verification/rank7-v4/README.md) · [Hecke duals](manuscripts/revised/rank7-hecke.pdf) · [Spider](manuscripts/revised/rank7-spider.pdf) · [Two exclusions at multiplicity four](manuscripts/revised/rank7-obstruction.pdf) · [Catalogue](manuscripts/revised/catalogues/rank7.json) |
 | **8** | **134** | [PDF · 2,207 pages](manuscripts/revised/rank8.pdf) | [TeX](manuscripts/revised/rank8.tex) · [Version history](manuscripts/hexagon/README.md) · [Catalogue](manuscripts/revised/catalogues/rank8.json) · [Code and certificates](manuscripts/revised/verification/rank8/README.md) · [Replay ZIP](manuscripts/revised/verification/rank8-reproduction.zip) |
 
-The rank-six classification contains all four new constructions, including the quartic Morita pair and the near-group model C₅+40. The rank-seven classification includes three noncommutative rings. [LaTeX, submission ZIPs and verification packages](manuscripts/revised/README.md).
+The rank-six classification contains all four new constructions, including the quartic Morita pair and the near-group model C₅+40. The revised rank-seven proof uses [Frobenius divisibility](https://hexagonmath.org/2612.01644v4). It keeps all 33 rings, including the three noncommutative ones. For numbered references in rank eight, use [rank seven v3](https://hexagonmath.org/2612.01766v3). [LaTeX, submission ZIPs and verification packages](manuscripts/revised/README.md).
 
 ### Rank eight
 

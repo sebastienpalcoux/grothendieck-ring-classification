@@ -22,7 +22,9 @@ def read_series(repo):
         raise ValueError("Unexpected revised-series paper inventory")
     for record in papers.values():
         slug = record["slug"]
-        if not re.fullmatch(r"rank[2-8](?:-[a-z]+)?", slug) or record["pdf"] != slug + ".pdf":
+        rank_seven_revision = record["key"] == "7" and slug == "rank7-v4"
+        if ((not rank_seven_revision and not re.fullmatch(r"rank[2-8](?:-[a-z]+)?", slug))
+                or record["pdf"] != slug + ".pdf"):
             raise ValueError("Invalid revised-series paper path")
         if type(record["pages"]) is not int or record["pages"] < 1:
             raise ValueError("Invalid revised-series page count")
@@ -65,6 +67,10 @@ def paper_library(papers):
             {chr(10).join(rows)}
           </tbody>
         </table>
+        <p>The rank-seven revision uses Frobenius divisibility. All 33 rings keep their numbers.
+        <a href="{PAPERS}/verification/rank7-v4/README.md">Reproduce the calculations</a> ·
+        <a href="{PAPERS}/verification/rank7-v4/concordance.tsv">Compare theorem numbers</a> ·
+        <a href="https://hexagonmath.org/2612.01766v3">Hexagon v3, cited in rank eight</a>.</p>
         <p>The <a href="{PAPERS}/rank8.pdf">rank-eight paper by Sébastien Palcoux and Kai Wang</a> includes the <a href="./constructions.html#Rank8-H40">Fibonacci and semion construction</a> missing from <a href="https://hexagonmath.org/2612.04377v3">Hexagon v3</a>. See the <a href="./review.html#rank-eight-m3">verification status</a>, <a href="{PAPERS}/verification/rank8/PROOFS.md">proof index by ring</a> and <a href="{PAPERS}/verification/rank8/README.md">code and certificates</a>.</p>
         <h3 class="series-companion-title">Two independent papers</h3>
         <ul class="series-companions">
@@ -238,7 +244,7 @@ def rank_eight_review(source, papers):
       <p>The {pdf(papers["8"], "joint paper")} by Sébastien Palcoux and Kai Wang gives 134 rings, of which 99 are commutative and 35 noncommutative. Its proof uses no census, multiplicity bound or pivotality assumption. Table 1 includes 38 models above the census limit. Complete human verification is pending.</p>
       <p><strong>No. 103 · <a href="./index.html?ring=Rank8-H40">Fibonacci and semion</a>.</strong> Huixuan He identified an error involving the odd quadratic character at two in Proposition 38.7 of <a href="https://hexagonmath.org/2612.04377v3">Hexagon v3</a>. The <a href="./constructions.html#Rank8-H40">additional model</a> has maximum multiplicity five. <a href="{PAPERS}/rank8.pdf#page=292">Theorem 38.10</a> gives a unitary construction. The <a href="{PAPERS}/verification/rank8/checks/he40.py">exact check</a> verifies the pentagon and the positive metric. The <a href="{PAPERS}/verification/rank8/PROOFS.md">proof index</a> relates all 134 numbers to the previous edition.</p>
       <p><strong>No. 94 · <a href="./case.html?id=R8_3_928">R8_3_928</a>.</strong> A unitary associator realizes the quaternion ring, formerly A1. The <a href="{PAPERS}/verification/rank8/checks/a1.py">exact check</a> certifies the approximation used in the construction. The profile indices map to [0, 3, 7, 2, 6, 5, 1, 4] in the paper.</p>
-      <p><strong>No. 96 · <a href="./case.html?id=R8_3_1154">R8_3_1154</a>.</strong> Theorem 26.1 supplies the Hecke dual H₄, formerly No. 95. The profile indices map to [0, 4, 7, 1, 2, 3, 6, 5]. The <a href="{PAPERS}/rank7.tex#L14922-L14933">unitary Hecke source</a> and <a href="https://doi.org/10.1112/jlms.70532">Corollary 5.13 of Chen et al.</a> give a unitary realization.</p>
+      <p><strong>No. 96 · <a href="./case.html?id=R8_3_1154">R8_3_1154</a>.</strong> Theorem 26.1 supplies the Hecke dual H₄, formerly No. 95. The profile indices map to [0, 4, 7, 1, 2, 3, 6, 5]. The <a href="https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/6679ca09c6c6eacda6356a4a9bbb8edab2ca6f32/manuscripts/revised/rank7.tex#L14922-L14933">unitary Hecke source in rank 7 v3</a> and <a href="https://doi.org/10.1112/jlms.70532">Corollary 5.13 of Chen et al.</a> give a unitary realization.</p>
       <p>The other three former candidates are also realized. The <a href="{PAPERS}/verification/rank8/checks/a2.py">graph construction</a> gives <a href="./index.html?ring=Rank8-R15">No. 127</a> at multiplicity 15. Its <a href="{PAPERS}/verification/rank8/checks/a3.py">Morita dual</a> gives <a href="./index.html?ring=Rank8-R">No. 131</a> at multiplicity 21. The <a href="{PAPERS}/verification/rank8/checks/a4.py">near-group construction C₇ + 42</a> gives <a href="./index.html?ring=Rank8-C7m42">No. 134</a>.</p>
       <p><strong>No. 98 · <a href="./index.html?ring=Rank8-D10P">The fixed point construction</a>.</strong> The even part in <a href="https://arxiv.org/pdf/1507.06030v3#page=50">Liu’s third graph</a> gives a unitary model. <a href="{PAPERS}/rank8.pdf#page=425">Theorem 59.17</a> determines its duality and gives another construction from <a href="https://arxiv.org/pdf/1608.04119#page=9">Xu’s conformal embedding example</a>.</p>
       <p><strong><a href="./constructions.html#seven-subfactors">Seven subfactors.</a></strong> The <a href="{PAPERS}/rank8-subfactors/Seven_subfactors.pdf">construction paper</a> gives the principal and dual principal graphs and determines the <a href="{PAPERS}/rank8-subfactors/Seven_subfactors.pdf#page=28">four Morita classes</a> among the eight models. The rank-eight paper <a href="{PAPERS}/rank8.pdf#page=929">identifies their fusion rules</a> with Nos. 102, 121–124, 128, 129 and 133. The <a href="{PAPERS}/verification/rank8/evenparts/README.md">exact checks</a> include both orders of multiplication for No. 129.</p>
@@ -310,7 +316,10 @@ def review_page(source, papers):
         'Five have multiplicity above the published census cutoff. '
         '<a href="./index.html?rank=7#atlas">Browse all rank-seven counts</a> · '
         f'<a href="{PAPERS}/catalogues/rank7.json">Full catalogue</a> · '
-        f'<a href="{PAPERS}/verification/rank7-reproduction.zip">Proofs and exact checks</a>. '
+        f'<a href="{PAPERS}/verification/rank7-v4-reproduction.zip">Proofs and exact checks</a> · '
+        f'<a href="{PAPERS}/verification/rank7-v4/CHANGES.md">Changes from v3</a>. '
+        'The 156-page GitHub proof uses Frobenius divisibility. For citations in rank eight, '
+        'use the <a href="https://hexagonmath.org/2612.01766v3">193-page Hexagon v3</a>. '
         'The figures below describe the published census through multiplicity five.</p>'
     )
     if 'id="rank-seven-unrestricted"' in source:

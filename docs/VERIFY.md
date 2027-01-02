@@ -10,6 +10,17 @@ For the [seven subfactors](../manuscripts/revised/rank8-subfactors/README.md), f
 
 The [identification checks](../manuscripts/revised/verification/rank8/evenparts/README.md) compare these tables with the rank-eight proof. They include the two orders of multiplication for No. 129, the three inductions and the common center. Follow the directory layout in that guide to run the checks across both papers.
 
+## Rank seven
+
+The [156-page proof](../manuscripts/revised/rank7-v4.pdf) uses Frobenius divisibility and the [same 33 multiplication tables](../manuscripts/revised/catalogues/rank7.json). Extract the [reproduction ZIP](../manuscripts/revised/verification/rank7-v4-reproduction.zip). From the `rank7-v4` directory, check the digests and run the 33 manuscript tasks with Python 3.10 or later and assertions enabled.
+
+~~~sh
+sha256sum -c --quiet SHA256SUMS
+python3 -BES verify.py --jobs 3 --verbose
+~~~
+
+The [verification guide](../manuscripts/revised/verification/rank7-v4/README.md) gives a second suite of 30 checks, including a C++17 interval calculation and a comparison with GAP character products. The two suites share inputs. The [change log](../manuscripts/revised/verification/rank7-v4/CHANGES.md) explains the mathematical dependencies. For numbered citations in rank eight use the [193-page v3](../manuscripts/revised/rank7.pdf) and its [original verification package](../manuscripts/revised/verification/rank7/README.md).
+
 ## Rank eight
 
 The [reproduction package](../manuscripts/revised/verification/rank8-reproduction.zip) includes the source tables, tensors, modular data, code and certificates for the [rank-eight revision](../manuscripts/revised/rank8.pdf). Extract it and run the following from the directory containing the [guide](../manuscripts/revised/verification/rank8/README.md).

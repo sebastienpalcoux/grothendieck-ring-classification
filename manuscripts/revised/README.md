@@ -2,7 +2,7 @@
 
 The seven classification papers give **267 Grothendieck rings** up to based isomorphism. The counts in ranks two through eight are **2, 5, 15, 17, 61, 33 and 134**. The proofs in ranks two through five can be read by hand. The proofs in ranks six through eight use exact finite calculations. Complete human verification is pending.
 
-[Forthcoming Hexagon versions and earlier deposits](../hexagon/README.md) · [Guide to the rank-eight correction](../../docs/RANK8_CHANGES.md)
+[Hexagon editions and earlier deposits](../hexagon/README.md) · [Guide to the rank-eight correction](../../docs/RANK8_CHANGES.md)
 
 ## Two independent papers
 
@@ -23,7 +23,7 @@ Local integrality is used from rank two onward. The [subfactor paper](rank8-subf
 | Grothendieck rings of complex fusion categories: rank 5 | [PDF](rank5.pdf) | 29 | [TeX](rank5.tex) | [ZIP](hexagon/rank5-source.zip) |
 | Grothendieck rings of complex fusion categories: rank 6 | [PDF](rank6.pdf) | 95 | [TeX](rank6.tex) | [ZIP](hexagon/rank6-source.zip) |
 | Braidings, Morita equivalences and arithmetic of rank-six fusion categories | [PDF](rank6-companion.pdf) | 100 | [TeX](rank6-companion.tex) | [ZIP](hexagon/rank6-companion-source.zip) |
-| Grothendieck rings of complex fusion categories: rank 7 | [PDF](rank7.pdf) | 193 | [TeX](rank7.tex) | [ZIP](hexagon/rank7-source.zip) |
+| Grothendieck rings of complex fusion categories: rank 7 | [PDF](rank7-v4.pdf) | 156 | [TeX](rank7-v4.tex) | [ZIP](hexagon/rank7-v4-source.zip) |
 | Rigidity of the exceptional rank-seven ring and two Fibonacci Hecke duals | [PDF](rank7-hecke.pdf) | 19 | [TeX](rank7-hecke.tex) | [ZIP](hexagon/rank7-hecke-source.zip) |
 | A pivotal A₂ spider in rank seven and a second unitary construction | [PDF](rank7-spider.pdf) | 16 | [TeX](rank7-spider.tex) | [ZIP](hexagon/rank7-spider-source.zip) |
 | Two rank-seven fusion rings of dimension 80 + 32√5 | [PDF](rank7-obstruction.pdf) | 7 | [TeX](rank7-obstruction.tex) | [ZIP](hexagon/rank7-obstruction-source.zip) |
@@ -31,7 +31,11 @@ Local integrality is used from rank two onward. The [subfactor paper](rank8-subf
 
 The 95-page rank-six classification contains all four new constructions, including the two Morita-equivalent quartic models and the near-group model $C_5+40$. Its separate companion develops the results on braidings, centers, Morita equivalences and fields of definition.
 
-The rank-seven classification includes the noncommutative cases and the Morita constructions. Its three companion papers address exceptional ring rigidity, the pivotal spider and two exclusions at multiplicity four.
+## Rank seven
+
+The [156-page revision](rank7-v4.pdf) uses [Frobenius divisibility](https://hexagonmath.org/2612.01644v4) and companion results. The 33 rings, their ordering and the sharp bounds are unchanged. See the [proof changes](verification/rank7-v4/CHANGES.md), [theorem concordance](verification/rank7-v4/concordance.tsv) and [verification guide](verification/rank7-v4/README.md).
+
+Numbered references in rank eight use [Hexagon v3](https://hexagonmath.org/2612.01766v3). Its [193-page PDF](rank7.pdf), [TeX](rank7.tex), [source ZIP](hexagon/rank7-source.zip), [programs](verification/rank7/README.md) and [reproduction ZIP](verification/rank7-reproduction.zip) retain their original paths. In particular, v3 gives the full five-vertex star construction. The three companion papers above address exceptional ring rigidity, the pivotal spider and two exclusions at multiplicity four.
 
 ## Rank eight
 
@@ -56,7 +60,7 @@ The [joint paper](rank8.pdf) by Sébastien Palcoux and Kai Wang classifies the r
 | 4 | [JSON](catalogues/rank4.json) | [ZIP](verification/rank4-reproduction.zip) · [Browse the checks](verification/rank4/README.md) |
 | 5 | [JSON](catalogues/rank5.json) | [ZIP](verification/rank5-reproduction.zip) · [Browse the checks](verification/rank5/README.md) |
 | 6 | [JSON](catalogues/rank6.json) | [ZIP](verification/rank6-reproduction.zip) · [Browse the checks](verification/rank6/README.md) |
-| 7 | [JSON](catalogues/rank7.json) | [ZIP](verification/rank7-reproduction.zip) · [Browse the checks](verification/rank7/README.md) |
+| 7 | [JSON](catalogues/rank7.json) | [ZIP](verification/rank7-v4-reproduction.zip) · [Browse the checks](verification/rank7-v4/README.md) · [Concordance](verification/rank7-v4/concordance.tsv) |
 | 8 | [JSON](catalogues/rank8.json) | [ZIP](verification/rank8-reproduction.zip) · [Guide](verification/rank8/README.md) · [Code](verification/rank8/checks) · [Transcript](verification/rank8/checks/expected.txt) |
 
 The reproduction packages preserve the layouts used by the checkers. See the [verification instructions](../../docs/VERIFY.md) and the [582 entries in the rank-eight calculation index](verification/rank8/checks/index.md). For an editable manuscript, use the TeX link or unpack the manuscript ZIP. In the rank-eight ZIP keep `main.tex` and `part-two.tex` together and compile `main.tex`. The separate proof packages stay on GitHub. For the subfactor paper use its complete ZIP to include the graph drawings.

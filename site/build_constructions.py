@@ -15,6 +15,8 @@ DATA = DIST / "data"
 OUTPUT = DIST / "constructions.html"
 EDITION = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/6679ca09c6c6eacda6356a4a9bbb8edab2ca6f32/manuscripts/revised/"
 PAPERS = {r: EDITION + f"rank{r}.pdf" for r in range(2, 9)}
+RANK7_REVISION = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/7082d650cb4074a6a02c15b5af7731cb4adc5032/manuscripts/revised/rank7-v4.pdf"
+PAPERS[7] = RANK7_REVISION
 GITHUB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/main/"
 esc = html.escape
 
@@ -66,7 +68,8 @@ def link(url, text):
 # Keep each index, key and reference with the corresponding diagram(s).
 ROOT_KEY = "★ Root   ○ Even   ● Odd"
 HLP = "https://hexagonmath.org/pdf/2612.01445v2#page="
-R7 = EDITION + "rank7.pdf#page="
+# The two diagrams are worked out in v3. Keep their original page references.
+R7_V3 = EDITION + "rank7.pdf#page="
 EH = "https://arxiv.org/pdf/1810.06076#page="
 
 SF = EDITION + "rank8-subfactors/Seven_subfactors.pdf#page="
@@ -100,7 +103,7 @@ GRAPH_GROUPS = {
              (EDITION + "rank8.tex#L120624-L120635", "Rank 8 · §321")),
     "star": ("Action and fusion graphs", "A double-headed edge carries one arrow each way. Each loop counts once.",
              "The two near-group actions share the star. The A₂ spider gives a second construction of the same category. Neither diagram is a subfactor principal graph.",
-             (R7 + "181", "Rank 7 · §17.4")),
+             (R7_V3 + "181", "Rank 7 v3 · §17.4")),
     "h2": ("Subfactor · Index (7 + 3√5)/2 ≈ 6.854102", ROOT_KEY,
            "The orange arc pairs x₅ with x₆. When the two rooted graphs are identified, odd duality exchanges m₂ and m₅ and fixes the other positions.",
            ("https://hexagonmath.org/pdf/2612.01122v1#page=23", "Noncommutative rank 7 · Fig. 1")),
@@ -112,7 +115,7 @@ GRAPH_GROUPS = {
               (HLP + "12", "He–Liu–Palcoux · Thm. 6.1")),
     "aux": ("Auxiliary graph · Commutation with X", "Undirected edges with explicit loops",
             "The graph of X uses the same ten vertices as the module action above. Its adjacency matrix commutes with all three generators. It is not a principal graph.",
-            (R7 + "171", "Rank 7 · §17.2")),
+            (R7_V3 + "171", "Rank 7 v3 · §17.2")),
     "eh12": ("Extended Haagerup subfactor · Index ≈ 4.377203", ROOT_KEY,
              "The principal even part is EH₂. The dual even part is EH₁.", (EH + "5", "Extended Haagerup · §2")),
     "ehmods": ("Graph planar algebra embeddings", "○ EH₂ₖ   ● EH₁ₖ",
@@ -285,6 +288,9 @@ def render():
             if ref["url"].startswith(GITHUB):
                 path = (ROOT / ref["url"][len(GITHUB):].split("#")[0]).resolve()
                 assert path.is_relative_to(ROOT) and path.is_file(), path
+            elif ref["url"].startswith(RANK7_REVISION + "#page="):
+                assert (ROOT / "manuscripts/revised/rank7-v4.pdf").is_file()
+                assert 1 <= int(ref["url"].split("#page=")[1]) <= 156
             elif ref["url"].startswith(EDITION):
                 path = (ROOT / "manuscripts/revised" / ref["url"][len(EDITION):].split("#")[0]).resolve()
                 assert path.is_relative_to(ROOT) and path.is_file(), path

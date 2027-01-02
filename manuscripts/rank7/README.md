@@ -1,8 +1,10 @@
 # Rank-seven manuscripts
 
-[Revised PDF · 193 pages](../revised/rank7.pdf) · [LaTeX](../revised/rank7.tex) · [Reproduction package](../revised/verification/rank7-reproduction.zip) · [Verification guide](../revised/verification/rank7/README.md)
+[Revised PDF · 156 pages](../revised/rank7-v4.pdf) · [LaTeX](../revised/rank7-v4.tex) · [Reproduction ZIP](../revised/verification/rank7-v4-reproduction.zip) · [Verification guide](../revised/verification/rank7-v4/README.md)
 
-The unrestricted classification gives 33 rings. It includes the noncommutative cases and the Morita constructions. [Rank-seven companions](../revised/README.md).
+The proof uses Frobenius divisibility and independent realizations. All 33 rings keep their original labels, including the three noncommutative cases. [Changes from v3](../revised/verification/rank7-v4/CHANGES.md) · [Rank-seven companions](../revised/README.md#rank-seven).
+
+For numbered references in rank eight, use the [193-page v3](../revised/rank7.pdf) and its [programs](../revised/verification/rank7/README.md). The [concordance](../revised/verification/rank7-v4/concordance.tsv) gives both sets of numbers and pages.
 
 ## Previous edition and evidence
 

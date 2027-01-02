@@ -2,6 +2,8 @@
 
 The [revised series](revised/README.md) classifies **267 based rings in ranks two through eight**. It uses two independent papers on [local integrality](revised/local-integrality-brauer/Local_Integrality_and_Brauer_Theory.pdf) and [subfactors](revised/rank8-subfactors/Seven_subfactors.pdf). Follow the [verification guides](revised/README.md#data-and-verification) for the code, certificates and comparison tables.
 
+The [rank-seven proof](revised/rank7-v4.pdf) uses Frobenius divisibility. Its [concordance](revised/verification/rank7-v4/concordance.tsv) compares the new numbering with the [193-page edition](revised/rank7.pdf) cited in rank eight.
+
 The [rank-eight paper](revised/rank8.pdf) by Sébastien Palcoux and Kai Wang gives 134 rings, of which 18 are simple. [No. 103](https://sebastienpalcoux.github.io/grothendieck-ring-classification/?ring=Rank8-H40) has two regular orbits over Fibonacci and semion. The [proof index](revised/verification/rank8/PROOFS.md) connects every row to its construction.
 
 **Only R9_2_137 remains open in the bounded census.** In rank eight, R8_3_928 is the quaternion ring (No. 94), and R8_3_1154 is the Hecke dual H₄ (formerly No. 95, now No. 96). See the [96 basis maps](revised/catalogues/rank8-atlas.json) and [current research status](../docs/RESEARCH_STATUS.md).
@@ -17,7 +19,7 @@ The following inventory lists the atlas manuscripts once, in rank order. Counts 
 | Rank four | [PDF](revised/rank4.pdf) | [TeX](revised/rank4.tex) | 12 |
 | Rank five | [PDF](revised/rank5.pdf) | [TeX](revised/rank5.tex) | 29 |
 | Rank six | [PDF](revised/rank6.pdf) | [TeX](revised/rank6.tex) | 95 |
-| Rank seven | [PDF](revised/rank7.pdf) | [TeX](revised/rank7.tex) | 193 |
+| Rank seven | [PDF](revised/rank7-v4.pdf) | [TeX](revised/rank7-v4.tex) | 156 |
 | Rank eight, arbitrary multiplicities | [PDF](revised/rank8.pdf) | [TeX](revised/rank8.tex) | 2207 |
 | Rank eight, earlier bounded census | [PDF](rank8/paper/rank8.pdf) | [TeX](rank8/paper/rank8.tex) | 153 |
 | Rank-nine and rank-ten multiplicity-one classification | [PDF](../publications/rank9-rank10/paper/rank9-rank10.pdf) | [TeX](../publications/rank9-rank10/paper/rank9-rank10.tex) | 35 |

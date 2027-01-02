@@ -153,7 +153,12 @@ async function noOverflow(page, width, route) {
       assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 8'}).innerText(), new RegExp(`\\b134\\s+${rankEightPages}\\b`));
       assert.match(await revised.getByRole('link',{name:'Rank 8 PDF'}).getAttribute('href'), /manuscripts\/revised\/rank8\.pdf$/);
       assert.match(await revised.locator('tbody tr').filter({hasText:'Rank 6'}).innerText(), /61\s+95/);
-      assert.match(await revised.getByRole('link',{name:'Rank 7 PDF'}).getAttribute('href'), /manuscripts\/revised\/rank7\.pdf$/);
+      const rankSeven = revised.locator('tbody tr').filter({hasText:'Rank 7'});
+      assert.match(await rankSeven.innerText(), /33\s+156/);
+      assert.match(await rankSeven.getByRole('link',{name:'Rank 7 PDF'}).getAttribute('href'), /manuscripts\/revised\/rank7-v4\.pdf$/);
+      assert.match(await rankSeven.getByRole('link',{name:'Rank 7 LaTeX source'}).getAttribute('href'), /manuscripts\/revised\/rank7-v4\.tex$/);
+      assert.equal(await revised.locator('a[href$="/verification/rank7-v4/concordance.tsv"]').count(), 1);
+      assert.equal(await revised.locator('a[href="https://hexagonmath.org/2612.01766v3"]').count(), 1);
       assert.equal(await revised.locator('a[href$="/Seven_subfactors.pdf"]').count(), 1);
       assert.equal(await revised.locator('a[href="./constructions.html#seven-subfactors"]').count(), 1);
       await atlas.locator('#atlas-paper-archive summary').click();

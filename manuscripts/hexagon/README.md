@@ -2,6 +2,12 @@
 
 The [revised series through rank eight](../revised/README.md) lists the PDFs, standalone LaTeX and submission ZIPs with their [deposit metadata](../revised/hexagon/metadata.json).
 
+## Rank-seven revision on GitHub
+
+The [revised proof](../revised/rank7-v4.pdf) has 156 pages. It uses Frobenius divisibility and companion results, with the same 33 rings in the same order. The GitHub filenames use `rank7-v4` for the revision prepared for Hexagon. The published edition cited in the rank-eight manuscript is [2612.01766v3](https://hexagonmath.org/2612.01766v3), with the [193-page PDF](../revised/rank7.pdf) and [source](../revised/rank7.tex) preserved.
+
+[Revised TeX](../revised/rank7-v4.tex) · [Single-file source ZIP](../revised/hexagon/rank7-v4-source.zip) · [Verification](../revised/verification/rank7-v4/README.md) · [Changes from v3](../revised/verification/rank7-v4/CHANGES.md) · [Concordance](../revised/verification/rank7-v4/concordance.tsv)
+
 ## GitHub editions and earlier deposits
 
 The numbered references in the revised manuscripts use the editions below. In the bibliographies, “Hexagon” links to the version cited and the identifier links to the corresponding GitHub PDF. Historical references retain their original version and pagination. The public records show which versions Hexagon has released.
@@ -15,7 +21,7 @@ The numbered references in the revised manuscripts use the editions below. In th
 | Rank 4 | [12 pages](../revised/rank4.pdf) | [2611.00645v5](https://hexagonmath.org/2611.00645) | [2611.00645v4](https://hexagonmath.org/2611.00645v4) |
 | Rank 5 | [29 pages](../revised/rank5.pdf) | [2611.00986v5](https://hexagonmath.org/2611.00986) | [2611.00986v4](https://hexagonmath.org/2611.00986v4) |
 | Rank 6 | [95 pages](../revised/rank6.pdf) | [2611.01078v5](https://hexagonmath.org/2611.01078) | [2611.01078v4](https://hexagonmath.org/2611.01078v4) |
-| Rank 7 | [193 pages](../revised/rank7.pdf) | [2612.01766v3](https://hexagonmath.org/2612.01766) | [2612.01766v2](https://hexagonmath.org/2612.01766v2) |
+| Rank 7 | [156 pages](../revised/rank7-v4.pdf) · [193 pages, v3](../revised/rank7.pdf) | [2612.01766v3](https://hexagonmath.org/2612.01766v3) | [2612.01766v2](https://hexagonmath.org/2612.01766v2) |
 | Rank 8 | [2,207 pages](../revised/rank8.pdf) | [2612.04377v4](https://hexagonmath.org/2612.04377) | [2612.04377v3](https://hexagonmath.org/2612.04377v3) |
 
 [Local Integrality v2](https://hexagonmath.org/2612.06459v2) retains its original numbering. The [rank-six companion](../revised/rank6-companion.pdf) is published here alongside the classification. Its references use the 95-page edition of rank six.

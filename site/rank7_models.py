@@ -5,11 +5,11 @@ import json
 from pathlib import Path
 
 CATALOGUE = Path("manuscripts/revised/catalogues/rank7.json")
-MANUSCRIPT = Path("manuscripts/revised/rank7.tex")
+MANUSCRIPT = Path("manuscripts/revised/rank7-v4.tex")
 BLOB = "https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/"
-SOURCE = BLOB + "6679ca09c6c6eacda6356a4a9bbb8edab2ca6f32/"
+SOURCE = BLOB + "7082d650cb4074a6a02c15b5af7731cb4adc5032/"
 PINNED_CATALOGUE = "c69f79c8dad269f373b736cdcb9b220c9b773d9ff32365fd344dee4a1806ff0e"
-PINNED_MANUSCRIPT = "21f9a521f62af320952b838ada8714a5fc0762c1d36627d0c0e5e832fb546dcf"
+PINNED_MANUSCRIPT = "0086ea9a5aae4e415e672b0a253b64a028cbc3392de25230dad278346b1849d0"
 RANK = 7
 CUTOFF = 5
 MODELS = {
@@ -85,7 +85,10 @@ def build(site):
         inv.update(additional_invariants(tensor, inv))
         line = manuscript_location(manuscript_lines, marker)
         model_url = f"{manuscript_url}{MANUSCRIPT.as_posix()}#L{line}"
-        citation = {"label": name, "path": MANUSCRIPT.as_posix(), "url": model_url,
+        # Row 31 has a new proof. Keep its historical profile name and
+        # distinguish the spider realization from the star construction.
+        proof = "Unitary A₂ spider realization" if ring_id == "Rank40" else name
+        citation = {"label": proof, "path": MANUSCRIPT.as_posix(), "url": model_url,
                     "sha256": manuscript_sha, "locator": f"Line {line}"}
         records.append({
             "id": ring_id,
@@ -103,7 +106,7 @@ def build(site):
             "source_file": CATALOGUE.as_posix(),
             "source_location": f"Catalogue row {number} ({ring_id})",
             "source_url": f"{catalogue_url}{CATALOGUE.as_posix()}",
-            "model_reference": f"{name}, rank-seven classification, row {number}",
+            "model_reference": f"{proof}, rank-seven classification, row {number}",
             "model_reference_url": model_url,
             "report_url": f"{manuscript_url}{MANUSCRIPT.with_suffix('.pdf').as_posix()}",
             "report_label": "Unrestricted rank-seven classification",
