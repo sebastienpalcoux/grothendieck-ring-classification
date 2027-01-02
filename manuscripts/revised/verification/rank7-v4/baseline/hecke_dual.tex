@@ -1,0 +1,67 @@
+\emph{Braid intertwiners.}
+We give unitary maps $ac\to ca$ and $aba\to bab$, in
+lexicographic path order with source indexing the rows.
+For $ac$ use $R$ at endpoints $44$. For $aba$ use $-1$
+at $66,69,96,88,89,98$ and set
+\[
+ B_{97}=\begin{pmatrix}t&-t^2\\-t^2&-t\end{pmatrix},\qquad
+ B_{55}=R,\qquad
+ B_{79}=\begin{pmatrix}-t^2&t\\-t&-t^2\end{pmatrix}.
+\]
+All other nonempty fibers are singletons with entry one.
+For $bcb\to cbc$ transport the second map's adjoint by
+$(2\,6)(3\,7)$, which exchanges $a,c$ and preserves $b,X$ and the signs.
+
+The morphism equations say that the products around these cycles are identities.
+\[
+\begin{array}{c|cccccccc}
+ \text{position}&0&1&2&3&4&5&6&7\\ \hline
+ ac &acX&caX&cXa&Xca&Xac&aXc\\
+ aba&abaX&babX&baXb&bXab&Xbab&Xaba&aXba&abXa
+\end{array}
+\]
+Each move acts on adjacent letters, using adjoints for inverse
+moves. We may start anywhere and take endpoints in nondecreasing
+order. Indeed path reversal preserves both cycles up to direction,
+taking the crossings and $ac$ map to their adjoints and preserving
+the $aba$ map (at $79,97$ it swaps the $bab$ order only).
+
+Write $R_{ij}$ for $R$ acting in slots $i<j$, numbered from
+one. To read a cycle carry an ordered list of signed paths
+from one position to the next. On a local block of size one,
+carry the path with its coefficient. On a local block of
+size two, continue each path
+along the entry of modulus $t^2$, choosing the new signs
+to make the diagonals $t^2,-t^2$ in list order. The two
+off-diagonals are then $+t$ in all cases in the table.
+Record $R_{ij}$ at this step. Put
+\[
+ L=R_{12}^2,\quad P=R_{13}R_{23}R_{13}R_{23}R_{13},\quad
+ H=R_{13}R_{24},\quad K=R_{12}R_{34}.
+\]
+Here are all endpoint fibers of dimension at least two,
+with starting position, order (lexicographic indices) and
+recorded product. The final list equals the initial list,
+except for a swap of the first two paths in the $P$ rows.
+\[
+\begin{array}{ccc|ll}
+\text{start}&\text{order}&\text{product}&ac&aba\\\hline
+ 0&12&L&19,24,44,46,57&15,17,35,37,44,45\\
+ 0&21&L&33,35,77&29,36,46,49,56\\
+ 0&123&P&49&55\\
+ 0&312&P&&39\\
+ 2&132&P&&58\\
+ 5&123&P&&47\\
+ 0&1234&HKHK&&57\\
+ 0&2143&HKHK&55&\\
+ 1&2143&KHKH&&59
+\end{array}
+\]
+For example, at $39$ for $aba$ the successive lists with endpoints omitted are
+\[
+\begin{array}{lll}
+ (555,541,544)&(355,201,354)&(-359,208,358)\\
+ (-369,278,378)&(-769,678,778)&(776,-699,789)\\
+ (576,-599,589)&(546,559,549)&(541,555,544).
+\end{array}
+\]

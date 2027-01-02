@@ -1,0 +1,259 @@
+Python 3.14.4   Checks 30   Jobs 3
+[ 1/30]  ok    1.81s  catalogue.py
+Verified 33 distinct based rings, all dualities, subrings, adjoint subrings and automorphisms.
+Verified the fiber functor criterion on all 33 rings.
+Verified the sharp support thresholds of all 107 simple generators.
+Verified 70 generator orbits, 64 graphs, all six shared graphs and the closed walk tests.
+Verified generators and consistency of the symmetric center data.
+Verified all 264 dimension polynomials and their largest real roots.
+Verified formal codegrees, universal gradings and recognition by tensor squares.
+Degrees {1: 22, 2: 8, 3: 1, 4: 1, 5: 1}
+Multiplicities {1: 13, 2: 10, 3: 2, 4: 2, 5: 1, 6: 1, 10: 2, 12: 1, 19: 1}
+[ 2/30]  ok    0.16s  tables.py
+All 33 entries and 1617 dimension product identities agree.
+[ 3/30]  ok    2.11s  arithmetic_certificate/realized_inventory.py
+Sharp dimensions, simple subrings, and universal gradings verified.
+33 pairwise nonisomorphic realized tensors. Exact global dimensions and ordering verified. Multiplicity counts: {1: 13, 2: 10, 3: 2, 4: 2, 5: 1, 6: 1, 10: 2, 12: 1, 19: 1}
+[ 4/30]  ok    0.05s  arithmetic_certificate/odd_check.py
+[(105, (7, 7, 7, 15)), (171, (9, 9, 9, 9, 19)), (203, (7, 7, 7, 29, 29)), (315, (7, 7, 7, 21, 45)), (315, (7, 9, 9, 9, 45)), (315, (7, 9, 9, 15, 15)), (22155, (7, 7, 7, 15, 211))]
+Integral matrix block: 4 -> 1 in rank six, 45 -> 17 -> 5 in rank seven.
+Integral odd dimension: [(7, (7, 7, 7)), (39, (3, 13, 13)), (55, (5, 5, 11)), (903, (3, 7, 43))]
+[ 5/30]  ok   37.53s  arithmetic_certificate/small_integral.py
+Commutative, rank 2 {'profiles': 1, 'splits': 1, 'rows': 1, 'trace': 1, 'kernels': 1, 'indicators': 1, 'duals': 1, 'tensors': 1, 'classes': 1, 'subrings': 1, 'fixed': 1, 'final': 1}
+Commutative, rank 3 {'profiles': 3, 'splits': 4, 'rows': 2, 'trace': 2, 'kernels': 2, 'indicators': 2, 'duals': 3, 'tensors': 2, 'classes': 2, 'subrings': 2, 'fixed': 2, 'final': 2}
+Commutative, rank 4 {'profiles': 12, 'splits': 18, 'rows': 7, 'trace': 7, 'kernels': 7, 'indicators': 6, 'duals': 11, 'tensors': 9, 'classes': 4, 'subrings': 4, 'fixed': 4, 'final': 4}
+Commutative, rank 5 {'profiles': 97, 'splits': 156, 'rows': 44, 'trace': 38, 'kernels': 31, 'indicators': 27, 'duals': 44, 'tensors': 31, 'classes': 14, 'subrings': 14, 'fixed': 13, 'final': 9}
+Even commutative, rank 6 {'profiles': 1568, 'splits': 2256, 'rows': 865, 'trace': 642, 'kernels': 382, 'indicators': 328, 'duals': 241, 'tensors': 184, 'classes': 41, 'subrings': 41, 'fixed': 38, 'final': 16}
+Singleton extensions, neutral dimension and self-dual count [(6, 2), (12, 4), (12, 6), (24, 6), (60, 4), (60, 6), (168, 4)]
+Even commutative, rank 7 {'profiles': 7924, 'splits': 18078, 'rows': 25121, 'trace': 15658, 'kernels': 4319, 'indicators': 3627, 'duals': 982, 'tensors': 561, 'classes': 188, 'subrings': 188, 'fixed': 170, 'final': 44}
+Models of even commutative candidates [3, 5, 7, 9, 12, 21, 22, 24, 27, 49, 93]
+Remaining pairs (dimension, self-dual count) [(96, 7), (112, 5), (112, 7), (136, 7), (156, 5), (160, 5), (160, 7), (240, 7), (560, 7), (7224, 7)]
+S forms, triples, triples after the joint inequalities [104, 1245, 101]
+Exclusion data verified for table 37 of dimension 96
+Exclusion data verified for table 43 of dimension 112
+Exclusion data verified for table 44 of dimension 112
+Exclusion data verified for table 51 of dimension 136
+Exclusion data verified for table 56 of dimension 156
+Exclusion data verified for table 58 of dimension 160
+Exclusion data verified for table 59 of dimension 160
+Exclusion data verified for table 184 of dimension 7224
+[ 6/30]  ok    0.24s  arithmetic_certificate/group_models.py
+Fiber functors on braided models: 64 and 512 triples, metric pentagon on 4096 quadruples.
+All 17 integral models agree with the catalogue on all 343 coefficients per ring.
+[ 7/30]  ok    0.05s  arithmetic_certificate/upper_checks.py
+Septic and quintic estimates verified.
+[ 8/30]  ok    4.64s  arithmetic_certificate/upper_sextic.py
+3420 conductor pairs, 35 after the first cut
+positive [(5, 7, 16), (5, 7, 121), (5, 7, 256), (5, 9, 16), (13, 13, 13), (13, 13, 16), (28, 7, 7)]
+descent [(5, 7, 16, 16), (5, 7, 121, 121), (5, 7, 256, 256), (5, 9, 16, 16), (5, 9, 256, 256), (8, 7, 49, 49), (28, 7, 7, 7), (56, 7, 7, 7), (77, 7, 7, 7)]
+Three coordinate-ratio tests passed
+Low seventh periods {(1, 1, (2, 2, 2), (0, 0, 1))}
+High seventh-period candidates before the mass comparison 6
+Thirteenth-period candidates before the modular norm test 17293
+Positive third-moment and energy inequalities passed
+[ 9/30]  ok    0.06s  quintic_certificate/conductor11_ring.py
+The conductor-11 tensor, duality and associativity are verified.
+[10/30]  ok    2.27s  cubic_certificate/cubic_r23_descent.py
+Rational intrinsic dimension 7 [(35, (0, 0, 1), 7, 5)]
+Companions, maximal M, additional primes 7 5282 18571 [13]
+Singleton four, companion count and possible ratios 7 2329 [(9, 12, 4), (3, 8, 4), (9, 24, 12), (1, 4, 4), (3, 12, 12)]
+Ratios, maximal r, bits, primitive elements, triples, spectra 7 (282, 624169, 97, 9485, 55, 4)
+   Z,L,W,M,F,ratios (0, 0, 1) 14 (1, 1, 1) 14 7 []
+   Z,L,W,M,F,ratios (1, 3, 2) 28 (0, 1, 3) 28 7 [(0, -1, 1)]
+   Z,L,W,M,F,ratios (-3, 3, 22) 196 (1, 3, 2) 28 7 []
+   Z,L,W,M,F,ratios (-9, 63, 187) 2366 (1, 1, 1) 14 7 []
+Rational intrinsic dimension 9 [(36, (0, 0, 1), 9, 4)]
+Companions, maximal M, additional primes 9 3237 7803 [7]
+Singleton four, companion count and possible ratios 9 1469 []
+Ratios, maximal r, bits, primitive elements, triples, spectra 9 (14, 477, 45, 1257, 7, 0)
+Rational intrinsic dimension 13 []
+Companions, maximal M, additional primes 13 1147 12168 []
+Singleton four, companion count and possible ratios 13 497 []
+[11/30]  ok   21.03s  cubic_certificate/cubic_r23_units.py
+Cubic conductors at least 31 tested 20
+Companions, maximal M, additional primes 7 5282 18571 [13]
+Double shapes, preliminary, final 7 377 24 4
+  Z, L, W, M, F (0, 0, 1) 14 (1, 1, 1) 14 7
+  Z, L, W, M, F (1, 3, 2) 28 (0, 1, 3) 28 7
+  Z, L, W, M, F (-3, 3, 22) 196 (1, 3, 2) 28 7
+  Z, L, W, M, F (-9, 63, 187) 2366 (1, 1, 1) 14 7
+Four double spectra: trace, residue, lattice and product tests passed.
+Rational shapes, scales, spectra 7 33 35 13
+  Z, L, f_i (3, 8, 4) 56 (4, 8, 8, 8)
+  Z, L, f_i (3, 8, 4) 112 (4, 4, 4, 16)
+  Z, L, f_i (1, 4, 4) 28 (7, 14, 14, 28)
+  Z, L, f_i (1, 4, 4) 56 (4, 4, 7, 56)
+  Z, L, f_i (1, 4, 4) 56 (4, 4, 8, 28)
+  Z, L, f_i (1, 4, 4) 56 (4, 7, 7, 8)
+  Z, L, f_i (35, 100, 48) 784 (4, 4, 8, 16)
+  Z, L, f_i (17, 56, 40) 364 (4, 7, 28, 28)
+  Z, L, f_i (17, 56, 40) 364 (4, 14, 14, 14)
+  Z, L, f_i (17, 56, 40) 364 (7, 7, 7, 28)
+  Z, L, f_i (17, 56, 40) 448 (4, 4, 16, 448)
+  Z, L, f_i (16, 72, 81) 567 (7, 7, 27, 189)
+  Z, L, f_i (16, 72, 81) 567 (7, 9, 27, 27)
+Companions, maximal M, additional primes 9 3237 7803 [7]
+Double shapes, preliminary, final 9 220 2 0
+Rational shapes, scales, spectra 9 20 14 14
+  Z, L, f_i (1, 4, 4) 72 (3, 6, 12, 24)
+  Z, L, f_i (1, 4, 4) 72 (3, 8, 8, 24)
+  Z, L, f_i (1, 4, 4) 72 (4, 4, 12, 24)
+  Z, L, f_i (1, 4, 4) 72 (4, 6, 6, 24)
+  Z, L, f_i (1, 4, 4) 72 (4, 6, 8, 12)
+  Z, L, f_i (1, 4, 4) 72 (4, 8, 8, 8)
+  Z, L, f_i (1, 4, 4) 72 (6, 6, 6, 8)
+  Z, L, f_i (1, 4, 4) 144 (4, 4, 4, 16)
+  Z, L, f_i (3, 8, 4) 144 (4, 4, 4, 48)
+  Z, L, f_i (9, 12, 4) 144 (3, 4, 24, 48)
+  Z, L, f_i (9, 12, 4) 144 (3, 6, 8, 48)
+  Z, L, f_i (9, 12, 4) 144 (4, 4, 8, 48)
+  Z, L, f_i (9, 12, 4) 144 (4, 4, 12, 16)
+  Z, L, f_i (9, 12, 4) 144 (4, 6, 6, 16)
+Companions, maximal M, additional primes 13 1147 12168 []
+Double shapes, preliminary, final 13 157 0 0
+Rational shapes, scales, spectra 13 17 7 3
+  Z, L, f_i (317, 120, -80) 1040 (4, 4, 10, 16)
+  Z, L, f_i (317, 120, -80) 1040 (4, 5, 5, 80)
+  Z, L, f_i (317, 120, -80) 1040 (5, 5, 5, 16)
+Rational shapes, scales, spectra 19 14 5 0
+Cubic indicators on 21 spectra before parity 3
+  c, f_i, k, moments 3 and 4 7 (4, 4, 8, 28) 5 217 20252
+  c, f_i, k, moments 3 and 4 7 (4, 4, 8, 28) 5 345 39828
+  c, f_i, k, moments 3 and 4 7 (4, 7, 7, 8) 5 269 27746
+[12/30]  ok   28.60s  arithmetic_certificate/quartic_r23_descent.py
+Fields 504 56
+Quartic biquadratic (164947, 1041, 130, 33, 91, 157, 1) (172, 11, 1)
+Quartic cyclic (73204, 103, 40, 20, 50, 229, 3) (50, 3, 0)
+Quartic descent complete. The unique table is the level 13 adjoint ring.
+[13/30]  ok   16.56s  arithmetic_certificate/quartic_high.py
+Fields 504 56
+Large-height conductor triples 36
+Mixed tails Counter({'outer': 10}) 2
+Rational tails [((5, 15, 15), 5, 8, 0), ((5, 15, 15), 5, 9, 0), ((5, 15, 15), 7, 7, 1)]
+Rational profiles Counter({'third': 771, 'local': 434}) 11
+Mixed profiles Counter({'outer': 775, 'targets': 461, 'third': 117}) 12
+[14/30]  ok    1.59s  arithmetic_certificate/quartic_high_dyad.py
+Anisotropic [(64, 0), (32, 0), (64, 0), (160, 0), (112, 0)]
+Conductor 20 ([4, 4], 32) 4
+[15/30]  ok    0.15s  arithmetic_certificate/noncommutative.py
+Allowed b,f and discriminants: {(4, 3): [12, 24, 21, 33], (4, 4): [8, 12, 5, 24, 13, 17], (4, 5): [5], (4, 8): [8], (4, 9): [5], (4, 16): [5], (4, 20): [5], (5, 3): [12], (5, 4): [8, 5], (5, 5): [5], (6, 3): [12], (6, 4): [5]}
+Twelve sign choices at f=5,8,20. Unique height and signs: (2, 1, 1)
+Alternating trace reconstruction agrees with row 33 on all 343 entries.
+[16/30]  ok   25.74s  arithmetic_certificate/uniform_quadratic.py
+Small and large height counts [[136778, 5219, 164, 27], [6623, 729, 4, 0]]
+Signed, ordinary, after squares, after cubes (2, 18, 2, 0)
+Signed, ordinary, after squares, after cubes (6, 18, 6, 4)
+Signed, ordinary, after squares, after cubes (1, 4, 0, 0)
+Signed, ordinary, after squares, after cubes (1, 4, 0, 0)
+Signed, ordinary, after squares, after cubes (1, 20, 2, 0)
+12&6&2&240&4,4,10,10,12&[4,4],4,4,4&1&4&0&0
+12&6&2&240&4,6,6,10,10&[4,4],4,4,4&1&4&0&0
+12&6&2&240&[2,20],4,10,10&[4,4],4,4,4&1&20&2&0
+5&6&0&120&[2,12],[2,12],4&[1,60],[4,4],4&-&-&-&-
+8&4&0&112&[1,4],4,4,8&[2,7],[3,4],4&6&18&6&4
+8&4&0&112&[1,4],4,4,8&[3,4],4,4,8&2&18&2&0
+Quadratic descent. No nonspherical pair of orders.
+[17/30]  ok    0.10s  arithmetic_certificate/quadratic_two_descent.py
+Two moving pairs, rational E [26, 4, 1] [(5, 120, 4, 1, 4, 60, 4)] no exception
+[18/30]  ok   15.79s  arithmetic_certificate/q_one.py
+Invariant tests on distinct profiles [(4, 1, 3, 1, 5, 2, Fraction(1, 3), Fraction(1, 5), Fraction(-1, 30)), (4, 1, 3, 3, 10, 2, Fraction(1, 3), Fraction(1, 5), Fraction(-1, 30))]
+Counts Counter({'profiles': 18384, ('finite', True): 536, ('real', True): 24, ('finite', False): 7, ('real', False): 5})
+Repeated [(4, 1, 3, 1), (4, 1, 6, 1), (4, 2, 10, 0), (4, 3, 6, 1), (4, 3, 7, 1), (4, 3, 8, 1), (5, 2, 10, 0), (16, 1, 3, 1), (484, 1, 3, 1)] imaginary [(4, 1, 3, 1)]
+Distinct [(4, 1, 3, 1, 5, 1), (4, 1, 3, 3, 10, 1), (4, 1, 3, 3, 26, 1), (4, 1, 3, 3, 32, 1), (4, 1, 4, 4, 20, 0), (5, 1, 3, 2, 10, 1)]
+No conductor-five three-pair profile remains after the categorical exclusions.
+[19/30]  ok   29.83s  arithmetic_certificate/q_two.py
+Small H [(2, 30, (5, 10, 10)), (2, 50, (5, 5, 25)), (4, 30, (5, 30, 30))]
+Large H [(5, (4, 5, 20), (2, 1, 8)), (8, (4, 6, 12), (2, 0, 6)), (8, (4, 6, 12), (2, 2, 2)), (8, (4, 6, 12), (2, 2, 4))]
+Large h 20 records [(5, 5, 1, 3), (5, 5, 3, 6), (5, 5, 3, 7), (5, 5, 3, 8), (5, 6, 1, 3), (5, 6, 3, 6), (5, 6, 3, 7), (5, 7, 1, 3), (5, 8, 1, 3), (5, 9, 1, 3), (5, 10, 1, 3), (5, 12, 1, 3), (5, 14, 1, 3), (5, 16, 1, 3), (5, 18, 1, 3), (5, 20, 1, 3), (8, 6, 1, 6)]
+Finite counts {'coarse': 76214, 'profiles': 2148, 'final': 49}
+Final records
+5 (4, 4, 5) 3 8 6
+5 (4, 4, 5) 3 16 2
+5 (4, 4, 16) 1 3 6
+5 (4, 4, 16) 3 6 1
+5 (4, 5, 5) 3 16 6
+5 (4, 5, 20) 2 15 1
+5 (4, 8, 8) 3 8 5
+5 (4, 20, 80) 1 3 2
+8 (4, 4, 4) 1 12 1
+8 (4, 4, 4) 1 16 1
+8 (4, 4, 8) 1 8 18
+[20/30]  ok    0.14s  arithmetic_certificate/five_four_five_positive.py
+Perron row [(1, 0), (5, 8), (3, 4), (3, 4), (0, 2), (2, 4), (6, 10)]
+Maximum 10
+[21/30]  ok    0.38s  arithmetic_certificate/q_four_residues.py
+(2, -2, 2, ((0, 0), (1, 1), (1, 1)), 0)
+(2, -2, 2, ((0, 0), (1, 1), (1, 1)), 1)
+(2, 0, 0, ((-1, 1), (-1, 1), (2, 0)), 1)
+(2, 0, 0, ((-1, 1), (0, 2), (1, -1)), 0)
+(2, 0, 2, ((-1, 1), (0, 0), (1, -1)), 0)
+(3, -1, 1, ((-1, 1), (0, 0), (1, 1)), 1)
+(3, -1, 3, ((-1, -1), (0, 0), (1, 1)), 1)
+No separated pair
+[22/30]  ok    0.50s  arithmetic_certificate/near_six.py
+C6+6 verified. All six Fourier equations and 36 cubic equations hold.
+[23/30]  ok    0.33s  arithmetic_certificate/q_repeat.py
+Arithmetic 21
+Projection Counter({(8, 4): 10, (7, 4): 6, (7, 8): 6, (8, 8): 2})
+Sevens [((1, 1, 2, 2, 3, 4), (0, 0, 1, 1, 0, -1), (-4, -4, -3, -3, 8, -1), (0, 0, 0, 0, -1, -1)), ((1, 1, 2, 2, 3, 4), (0, 0, 1, 1, 0, -1), (-4, -4, -3, -3, 8, -1), (0, 0, 0, 0, 1, 1))]
+[24/30]  ok   14.42s  arithmetic_certificate/q_multi.py
+Eliminated by the mixed bicharacter test {(4, 16, 16): 4, (4, 32, 32): 2}
+q_multi {'A': (3050, 170, 0, 0), 'M': (57120, 567, 491, 0), 'R': (2282, 1954, 1756, 15), 'K': (2369, 115, 534, 13)}
+[25/30]  ok    6.36s  arithmetic_certificate/q_five_frames.py
+Large k (4, 5, 5, 8) v2(k) at least 5 Gram [(2, -1, 5)]
+Large k (4, 5, 9, 9) v2(k) at least 4 Gram [(6, -1, 10), (14, 15, 54), (54, -15, 14)]
+Symbolic (311, 38, 4) by field {5: 298, 8: 13} {5: 31, 8: 7}
+Finite (287, 75, 8) by field {5: 231, 8: 41, 12: 5, 13: 1, 21: 2, 24: 2, 28: 1, 40: 2, 60: 1, 140: 1} {5: 36, 8: 29, 12: 4, 13: 1, 21: 1, 24: 2, 28: 1, 60: 1}
+Frame (5, (4, 5, 5, 9, 9), (5,)) 1 ((12, 24, 6),) Q [Fraction(17, 45)]
+Frame (5, (4, 5, 5, 16, 16), (5,)) 9 ((6, 12, 8),) Q [Fraction(7, 20)]
+Frame (5, (4, 5, 5, 16, 16), (5, -4)) 1 ((6, 12, 8),) Q [Fraction(7, 20)]
+Frame (5, (4, 5, 8, 8, 36), ()) 4 ((84, 168, 6),) Q [Fraction(17, 90)]
+Frame (5, (5, 5, 8, 8, 8), (5, 8)) 4 ((6, 12, 8),) Q [Fraction(1, 10), Fraction(7, 20)]
+Frame (5, (5, 5, 8, 8, 8), (5, -8)) 4 ((6, 12, 8),) Q [Fraction(1, 10), Fraction(7, 20)]
+Frame (8, (4, 7, 7, 8, 28), (-7,)) 2 ((12, 24, 8),) Q [Fraction(0, 1)]
+Frame (8, (4, 8, 8, 16, 16), (-4, -8)) 2 ((2, 4, 8),) Q [Fraction(1, 4)]
+PSU(3)_5 relabeling (0, 5, 6, 4, 3, 2, 1)
+Frame (8, (7, 7, 7, 8, 8), (-7, -8)) 4 ((6, 12, 6),) Q [Fraction(1, 14)]
+Frame (12, (4, 8, 8, 8, 12), (8,)) 1 ((4, 8, 8),) Q [Fraction(1, 12)]
+Frame (24, (4, 6, 6, 8, 12), ()) 2 ((2, 4, 8),) Q [Fraction(1, 12)]
+Frame (60, (4, 5, 6, 6, 12), ()) 2 ((2, 4, 4),) Q [Fraction(2, 15)]
+Short substitutions {'twins': 2, 'negative': 1, 'psu': 1, 'twelve': 1}
+[26/30]  ok    0.08s  hecke_module_certificate/verify.py
+ac ca 54 crossing blocks, 124 coefficients
+aba bab 70 crossing blocks, 249 coefficients
+bcb cbc 70 crossing blocks, 249 coefficients
+Exact Fibonacci crossings verified.
+ac 54 fibers 124 entries
+aba 70 fibers 249 entries
+Signed path table, worked example, reversal and vertex involution passed
+[27/30]  ok    0.48s  hecke_module_certificate/bridge.py
+ac ca 47 exact crossing entries
+bab aba 123 exact crossing entries
+bcb cbc 123 exact crossing entries
+a b full column rank 6
+a c full column rank 6
+b c full column rank 6
+ab ba full column rank 14
+bc cb full column rank 14
+[28/30]  ok    1.67s  hecke_module_certificate/gram.py
+Rank-ten module. All seven matrices recovered, determinant of absolute value four.
+Mixed modules. [(0, 0, 0), (4446, 156, 0), (3, 2, 2), (1, 1, 0), (0, 0, 0), (26, 1, 1), (1, 1, 1)] Eight bridge matrices.
+Rank-two module. Gram minor 36, action minor of absolute value twelve.
+HeckeDual agrees at all 343 entries. Maximum 10
+Exceptional agrees at all 343 entries. Maximum 19
+[29/30]  ok    2.66s  star_certificate/star_morita.py
+80 equations of the near-group isometry J
+4352 entries for left and right contractions
+The four middle translations average to I I*
+leg 68 unitary columns
+block 80 unitary columns
+Reflection on V and W, 544 entries each, and all columns of I
+Different H cups and common trivalent, 48 nonzero entries at the centre
+All 169 entries of the central slices verified
+32 Fourier coefficients and both squared norms
+U trivalent, all 12 transport equations
+[30/30]  ok    0.10s  star_certificate/star_rings.py
+Associative fifteen-simple table, exact star matrices, and trivalent condition passed.
+Gram and profiles: [(3, 2, 2, (1, 1)), (4, 1, 2, (1, 1, 1, 1, 1)), (5, 0, 2, (1, 1)), (5, 1, 1, (1, 1, 1, 1))]
+All 343 coefficients of the dual, maximum 10
+All 30 requested checks passed in 72.4s.

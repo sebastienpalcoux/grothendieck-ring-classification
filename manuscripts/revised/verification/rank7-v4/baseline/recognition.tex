@@ -1,0 +1,73 @@
+\subsection{Recognition by tensor squares}\label{sec:recognition}
+
+The list admits a short test for identifying a ring, once one
+knows it comes from a fusion category. Let
+\[
+ W=\bigoplus_{i=0}^6 X_i^{\otimes 2},
+ \qquad m_j=\dim\Hom(\mathbf1,W^{\otimes j})\quad (j\ge1).
+\]
+Thus $m_1$ counts the self-dual simple objects and
+$m_2=\dim\operatorname{End}(W)$, since $W$ is self-dual.
+
+\begin{proposition}\label{prop:recognition}
+Among the entries of Table~\ref{tab:r22-realized}, the pair
+$(m_1,m_2)$ determines the based ring. So does the single
+integer $m_3$.
+\end{proposition}
+\begin{proof}
+Put $w_k=\sum_i N_{ii}^k$, so $w_{k^*}=w_k$. We obtain
+\[
+ m_1=w_0,\quad m_2=\sum_k w_k^2,\qquad
+ m_3=\sum_{i,j,k}w_i w_j w_k N_{ij}^k .
+\]
+The results, in three blocks of eleven rows, are as follows.
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrr@{\qquad}rrrr@{\qquad}rrrr@{}}
+\toprule
+No. & $m_1$ & $m_2$ & $m_3$ & No. & $m_1$ & $m_2$ & $m_3$ & No. & $m_1$ & $m_2$ & $m_3$\\
+\midrule
+1 & 1 & 7 & 49 & 12 & 7 & 119 & 5537 & 23 & 5 & 165 & 18755 \\
+2 & 3 & 30 & 324 & 13 & 7 & 140 & 8260 & 24 & 1 & 55 & 3025 \\
+3 & 7 & 64 & 736 & 14 & 5 & 58 & 1186 & 25 & 7 & 400 & 129892 \\
+4 & 5 & 48 & 608 & 15 & 3 & 52 & 1168 & 26 & 7 & 96 & 2808 \\
+5 & 5 & 56 & 704 & 16 & 7 & 80 & 1400 & 27 & 5 & 88 & 2776 \\
+6 & 3 & 40 & 576 & 17 & 5 & 72 & 1368 & 28 & 3 & 55 & 1849 \\
+7 & 7 & 79 & 1093 & 18 & 1 & 39 & 1521 & 29 & 3 & 66 & 2916 \\
+8 & 7 & 84 & 1680 & 19 & 5 & 95 & 3227 & 30 & 7 & 1154 & 1161216 \\
+9 & 5 & 68 & 1552 & 20 & 5 & 85 & 3859 & 31 & 3 & 1124 & 1241872 \\
+10 & 7 & 85 & 1747 & 21 & 3 & 100 & 8720 & 32 & 7 & 224 & 32504 \\
+11 & 5 & 77 & 1715 & 22 & 7 & 161 & 14721 & 33 & 5 & 1093 & 1159257 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The only repeated values of $m_2$ are $55$ and $85$, both
+separated by $m_1$. All values of $m_3$ are distinct.
+In fact just the $49$ square coefficients give a single
+distinguishing integer $m_2+7m_1$.
+It is $\dim\Hom(W,W\oplus\mathbf1^{\oplus7})$.
+Inspection shows that $7$ is the least nonnegative $a$ for
+which $m_2+a m_1$ separates the rows.
+\end{proof}
+
+There is also a character formula, valid at any rank. For a
+simple module $V$ of the complexified ring write $n_V,f_V$
+for its dimension and formal codegree. For the linear
+anti-involution $\vee$ of duality let $\epsilon_V=1,-1,0$
+according as $V$ admits a nondegenerate symmetric, alternating,
+or no invariant bilinear form. These signs are for modules of
+the algebra. Then
+\begin{equation}\label{eq:squares}
+                 m_j=\sum_V n_V\epsilon_V^j f_V^{j-1}.
+\end{equation}
+Indeed $\sum_i X_i\otimes X_i^\vee$ is the inverse tensor of
+the trace pairing of Section~\ref{sec:common}. In matrix units
+its $V$-term is $f_V\sum_{a,b}E_{ab}\otimes E_{ba}$. Applying
+$\vee$ on the second factor and multiplying gives zero for a
+nonselfdual block. Otherwise write $A^\vee=B A^{\mathsf t}B^{-1}$
+with $B^{\mathsf t}=\epsilon_V B$. The product on this block
+is $f_V B^{\mathsf t} B^{-1}$. Thus $W$ acts by
+$\epsilon_V f_V$, and taking the unit coefficient gives
+\eqref{eq:squares}. For example, in row $31$ only the dimension
+pair and the four-row contribute, giving
+$m_3=1120^2-2\cdot6272+4^2=1241872$.

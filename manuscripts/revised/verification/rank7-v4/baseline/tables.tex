@@ -1,0 +1,2825 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm,top=18mm,bottom=17mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2}
+\usepackage[default]{sourcesanspro}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,microtype}
+\definecolor{ink}{HTML}{132E46}
+\definecolor{accent}{HTML}{006C69}
+\definecolor{muted}{HTML}{486478}
+\definecolor{fog}{HTML}{F1F5F7}
+\definecolor{faint}{HTML}{9BACB9}
+\definecolor{heat}{HTML}{AD371B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=accent,
+            pdfauthor={Sébastien Palcoux},
+            pdfsubject={AI-assisted tables. Complete human verification is pending.},
+            pdftitle={Rank seven | Fusion tables and recognition data}]{hyperref}
+\DeclareMathOperator{\Rep}{Rep}
+\renewcommand{\Vec}{\operatorname{Vec}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{2pt}
+\newcommand{\tagline}[1]{{\color{accent}\small\bfseries
+  \textls[100]{RANK SEVEN}\enspace\textcolor{faint}{/}\enspace #1}}
+\newcommand{\peak}[1]{\textcolor{heat}{\bfseries #1}}
+\newcommand{\refno}[1]{\hyperlink{item.#1}{\bfseries #1}}
+\newcommand{\sectionline}[2]{\par\vskip 16pt
+ \hbox to\linewidth{\large\bfseries #1\hfil{\normalfont\normalsize\color{accent}#2}}
+ \vskip4pt{\color{faint}\hrule height .45pt}\vskip8pt}
+\newcommand{\profile}[8]{%
+ \pdfbookmark[1]{#1  #3}{b.#1}\hypertarget{item.#1}{}%
+ \tagline{FUSION TABLES}\hfill\hyperlink{index}{\bfseries All 33 rings}\par\vskip14pt
+ {\LARGE\color{accent}\bfseries #1}\hspace{10pt}{\LARGE\bfseries #2}\par\vskip 6pt
+ {\color{muted}#4\quad$\cdot$\quad #5\quad$\cdot$\quad \texttt{#3}}\par
+ \sectionline{Simple objects}{$D=#6\qquad \mu=#7$}%
+ \if\relax\detokenize{#8}\relax\else\textcolor{muted}{#8}\par\vskip4pt\fi}
+\newcommand{\objname}[1]{\color{muted}#1}
+\newcommand{\objects}[1]{%
+ {\renewcommand{\arraystretch}{1.32}\small
+ \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccccc@{}}
+ #1\end{tabular*}}\par}
+\newcommand{\rowlabel}[1]{\textcolor{accent}{\bfseries #1}}
+\newcommand{\blank}{\textcolor{faint}{$\cdot$}}
+\newcommand{\fusionblock}[2]{%
+ \begingroup\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.18}%
+ \begin{tabular}{@{}*{8}{>{\centering\arraybackslash}m{18.4pt}}@{}}
+ \rowcolor{fog}\textcolor{ink}{$N_{#1}$}
+ &\rowlabel0&\rowlabel1&\rowlabel2&\rowlabel3&\rowlabel4&\rowlabel5&\rowlabel6\\
+ #2\end{tabular}\endgroup}
+\newcommand{\exampleline}[1]{\hbox to\linewidth{\hfil$\displaystyle #1$\hfil}}
+\newcommand{\detail}[2]{\par\noindent
+ \makebox[101pt][l]{\textcolor{muted}{#1}}#2\par\vskip5.2pt}
+
+\newcommand{\nav}[3]{\vfill{\color{faint}\hrule height .45pt}\vskip 6pt
+ \hbox to\linewidth{\hbox to 96pt{\ifnum#1>0\hyperlink{item.#1}{$\leftarrow$ Ring #1}\fi\hfil}%
+ \hfil\hyperlink{index}{Index}\quad\textcolor{muted}{#3 of 33}\quad\hyperlink{gen1}{Generators}\hfil
+ \hbox to 96pt{\hfil\ifnum#2<34\hyperlink{item.#2}{Ring #2 $\rightarrow$}\fi}}%
+ \clearpage}
+
+\newcommand{\graphs}[6]{%
+\pdfbookmark[0]{Generator index #1}{b.gen#1}\hypertarget{gen#1}{}%
+\tagline{GENERATOR INDEX}\hfill\hyperlink{index}{\bfseries All 33 rings}\par\vskip 12pt
+{\huge\bfseries Fusion graphs}\hfill{\large\textcolor{muted}{#1 of 2}}\par\vskip 7pt
+Select a ring number to open its multiplication matrices.
+Each row lists a single orbit of simple generators $X$ under based automorphisms.
+For the matrix $M$ of left multiplication by $X$, the closed walk counts
+$c_j=\operatorname{Tr}(M^j)$ use all starting vertices.
+Rows are sorted by $h=\operatorname{Tr}((I+M)^4)$.\par\vskip 11pt
+{\small\renewcommand{\arraystretch}{\ifnum#1=1 1.25\else1.18\fi}
+\setlength{\tabcolsep}{6.5pt}
+\begin{tabular}{W{r}{38pt}W{r}{23pt}W{r}{37pt}W{r}{17pt}W{c}{23pt}W{l}{75pt}W{c}{19pt}W{r}{22pt}W{r}{\dimexpr\linewidth-371pt\relax}}
+\arrayrulecolor{accent}\toprule
+$h$ & $c_2$ & $c_4$ & $c_1$ & \textbf{Ring} & \textbf{Labels of $X$} & $m_1$ & $a(X)$ & $b_{14}$\\
+\midrule
+#6
+\bottomrule
+\end{tabular}}\par\vskip 12pt
+{\small
+\textbf{Recognition.}
+Either $h$ or $(c_2,c_4,c_1)$ identifies the graph.
+Six graphs occur twice. Multiplying $h$ by the number $m_1$ of
+self-dual simples identifies the ring and generator orbit.
+Either $(m_1,c_2,c_4)$ or $(m_1,b_{14})$ determines the ring.\par\vskip5pt
+\textbf{Powers.}
+The return count $b_{14}=(M^{14})_{00}$ is the multiplicity of the unit in $X^{14}$.
+The threshold $a(X)$ is the first exponent at which a power of $X$ contains
+all simples in its universal grading component.}
+\vfill{\color{faint}\hrule height .45pt}\vskip6pt
+\hyperlink{index}{Ring index}\hfill\textcolor{muted}{Generator orbits #2--#3 of 70}\hfill
+\hyperlink{gen#4}{#5}\clearpage}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Index}{b.index}\hypertarget{index}{}%
+\tagline{GROTHENDIECK RINGS}\hfill\textcolor{muted}{Companion tables\quad 13 December 2026}\par\vskip 9pt
+{\huge\bfseries Fusion tables and recognition data}\par\vskip4pt
+Select a ring number to open its table.\hfill\hyperlink{gen1}{\bfseries Index by generator $\rightarrow$}
+\par\vskip8pt
+{\small\renewcommand{\arraystretch}{1.23}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{W{c}{16pt}W{l}{140pt}W{r}{64pt}W{c}{16pt}W{c}{23pt}W{c}{40pt}W{r}{20pt}W{r}{30pt}W{r}{\dimexpr\linewidth-439pt\relax}}
+\arrayrulecolor{accent}\toprule
+\textbf{No.}&\textbf{Realization}&$D$&$\mu$&\textbf{C/N}&$e$& $m_1$ & $m_2$ & $m_3$ \\
+\midrule
+\rowcolor{fog}
+\refno{01} & $\Vec_{C_7}$ & $7$ & 1 & C & $1,7$ & 1 & 7 & 49\\
+\refno{02} & $\operatorname{TY}(C_6)$ & $12$ & 1 & C & \textcolor{muted}{--} & 3 & 30 & 324\\
+\rowcolor{fog}
+\refno{03} & $\Rep(D_{16})$ & $16$ & 1 & C & $2,4,8,16$ & 7 & 64 & 736\\
+\refno{04} & $\Rep(\mathrm{SD}_{16})$ & $16$ & 1 & C & $4,8,16$ & 5 & 48 & 608\\
+\rowcolor{fog}
+\refno{05} & $\mathcal E_{-1}$ & $16$ & 1 & C & \textcolor{muted}{--} & 5 & 56 & 704\\
+\refno{06} & $\mathcal E_{3}$ & $16$ & 1 & C & \textcolor{muted}{--} & 3 & 40 & 576\\
+\rowcolor{fog}
+\refno{07} & $\Rep(D_{22})$ & $22$ & 1 & C & $2,22$ & 7 & 79 & 1093\\
+\refno{08} & $\mathrm{SU}(2)_6$ & $16+8\sqrt2$ & 1 & C & $1$ & 7 & 84 & 1680\\
+\rowcolor{fog}
+\refno{09} & Odd-product twist of $\mathrm{SU}(2)_6$ & $16+8\sqrt2$ & 1 & C & $1$ & 5 & 68 & 1552\\
+\refno{10} & $\mathrm{SO}(7)_2$ & $28$ & 1 & C & $1$ & 7 & 85 & 1747\\
+\rowcolor{fog}
+\refno{11} & Odd-product twist of $\mathrm{SO}(7)_2$ & $28$ & 1 & C & \textcolor{muted}{--} & 5 & 77 & 1715\\
+\refno{12} & $\operatorname{Ad}(\mathrm{SU}(2)_{12})$ & $L_{14}$ & 1 & C & $2$ & 7 & 119 & 5537\\
+\rowcolor{fog}
+\refno{13} & $\operatorname{Ad}(\mathrm{SU}(2)_{13})$ & $L_{15}$ & 1 & C & $1$ & 7 & 140 & 8260\\
+\refno{14} & $\Rep(H_{24})$ of Izumi--Kosaki & $24$ & 2 & \peak{N} & \textcolor{muted}{--} & 5 & 58 & 1186\\
+\rowcolor{fog}
+\refno{15} & $\Rep(\mathrm{SL}_2(3))$ & $24$ & 2 & C & $12,24$ & 3 & 52 & 1168\\
+\refno{16} & Equivariantization $\mathcal U_0$ & $24$ & 2 & C & \textcolor{muted}{--} & 7 & 80 & 1400\\
+\rowcolor{fog}
+\refno{17} & Equivariantization $\mathcal U_1$ & $24$ & 2 & C & \textcolor{muted}{--} & 5 & 72 & 1368\\
+\refno{18} & $\Rep(C_{13}\rtimes C_3)$ & $39$ & 2 & C & $39$ & 1 & 39 & 1521\\
+\rowcolor{fog}
+\refno{19} & $\Rep(C_{13}\rtimes C_4)$ & $52$ & 2 & C & $52$ & 5 & 95 & 3227\\
+\refno{20} & $\mathcal C(A_5,1,A_4,1)$ & $60$ & 2 & \peak{N} & \textcolor{muted}{--} & 5 & 85 & 3859\\
+\rowcolor{fog}
+\refno{21} & $\mathrm{PSU}(3)_5$ & $48+32\sqrt2$ & 2 & C & $1$ & 3 & 100 & 8720\\
+\refno{22} & $\Rep(S_5)$ & $120$ & 2 & C & $120$ & 7 & 161 & 14721\\
+\rowcolor{fog}
+\refno{23} & $(\mathrm{SU}(2)_{20})^{\mathrm{loc}}_{1\oplus V_{20}}$ & $L_{22}/2$ & 2 & C & $1$ & 5 & 165 & 18755\\
+\refno{24} & $\Rep(C_{11}\rtimes C_5)$ & $55$ & 3 & C & $55$ & 1 & 55 & 3025\\
+\rowcolor{fog}
+\refno{25} & $\Rep(A_6)$ & $360$ & 3 & C & $360$ & 7 & 400 & 129892\\
+\refno{26} & $\mathcal C(G,1,S_3)$ & $48$ & 4 & C & \textcolor{muted}{--} & 7 & 96 & 2808\\
+\rowcolor{fog}
+\refno{27} & $\mathcal C(G,\omega,S_3)$ & $48$ & 4 & C & \textcolor{muted}{--} & 5 & 88 & 2776\\
+\refno{28} & $\Rep(C_7\rtimes C_6)$ & $42$ & 5 & C & $42$ & 3 & 55 & 1849\\
+\rowcolor{fog}
+\refno{29} & Near-group category $C_6+6$ & $30+6\sqrt{15}$ & 6 & C & \textcolor{muted}{--} & 3 & 66 & 2916\\
+\refno{30} & $A_3$ Hecke dual on ten simples & $540+240\sqrt5$ & 10 & C & \textcolor{muted}{--} & 7 & 1154 & 1161216\\
+\rowcolor{fog}
+\refno{31} & Morita dual on a five-vertex star & $560+392\sqrt2$ & 10 & C & \textcolor{muted}{--} & 3 & 1124 & 1241872\\
+\refno{32} & Dihedral extension of $\Rep(D_{12})$ & $96+48\sqrt3$ & 12 & C & \textcolor{muted}{--} & 7 & 224 & 32504\\
+\rowcolor{fog}
+\refno{33} & $A_3$ Hecke dual on two simples & $540+240\sqrt5$ & 19 & \peak{N} & \textcolor{muted}{--} & 5 & 1093 & 1159257\\
+\bottomrule
+\end{tabular}}
+\vskip 9pt
+{\small
+\textbf{Reading the tables.}
+$X_0=\mathbf1$ and $N_0=I_7$. In $N_i$, row $j$ gives the coefficients of $X_iX_j$
+in columns $k=0,\ldots,6$. Dots denote zero. Rust marks a maximum $\mu>1$.
+C and \peak{N} distinguish commutative and noncommutative rings.
+$D$ is global Frobenius--Perron dimension and $L_n=n/(4\sin^2(\pi/n))$.\par\vskip5pt
+\textbf{Recognition.}
+For $W=\sum_i X_i^2$, let $m_j=[\mathbf1]W^j$.
+Either $m_3$ or the pair $(m_1,m_2)$ distinguishes the 33 rows.
+$P_n(x)=\prod_{\dim V=n}(x-f_V)$ records formal codegrees of simple complex ring modules.\par\vskip5pt
+\textbf{Structure.}
+Grading components start with the adjoint subring. Proper subrings omit the unit subring.
+A simple ring has no other proper fusion subrings. A perfect ring has no nonidentity invertibles.
+The values of $e$ give all possible
+symmetric center dimensions. A dash means no braiding, $e=1$ means modular and $e=D$ means symmetric.}
+\clearpage
+\profile{01}{$\Vec_{C_7}$}{I1}{Integral}{Commutative}{7}{1}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_6$ & $X_5$ & $X_4$ & $X_3$ & $X_2$ & $X_1$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$\\
+\objname{Coefficient in $W$} & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_1X_1=X_5}
+\sectionline{Structure and recognition}{Simple\quad Fiber functor}
+\detail{Invertible labels}{$\{0,1,2,3,4,5,6\}$}
+\detail{Based symmetries}{$\langle (1\,2\,4\,6\,5\,3)\rangle\qquad \text{order }6$}
+\detail{Universal grading}{$C_{7}\qquad \{0\}\ \vert\ \{1\}\ \vert\ \{2\}\ \vert\ \{3\}\ \vert\ \{4\}\ \vert\ \{5\}\ \vert\ \{6\}$}
+\detail{Proper subrings}{$\text{none beyond the unit}$}
+\detail{Simple generators}{$\{1,2,3,4,5,6\}\qquad \text{multiplicity-free }\ \{1,2,3,4,5,6\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{1,7\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-7)^{7}$}
+\detail{Unit moments}{$m_1=1\qquad m_2=7\qquad m_3=49$}
+\nav{00}{02}{01}
+\profile{02}{$\operatorname{TY}(C_6)$}{W12}{Strictly weakly integral}{Commutative}{12}{1}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_5$ & $X_4$ & $X_3$ & $X_2$ & $X_1$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $\sqrt{6}$\\
+\objname{Coefficient in $W$} & 3 & 1 & 3 & 1 & 3 & 1 & 0\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & 1 & 1 & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+X_1+X_2+X_3+X_4+X_5}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,1,2,3,4,5\}$}
+\detail{Based symmetries}{$\langle (1\,5)(2\,4)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,3,4,5\}\ \vert\ \{6\}$}
+\detail{Proper subrings}{$\{0,3\}\quad \{0,2,4\}\quad \{0,1,2,3,4,5\}$}
+\detail{Simple generators}{$\{6\}\qquad \text{multiplicity-free }\ \{6\}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-12)^{2}(x-6)^{5}$}
+\detail{Unit moments}{$m_1=3\qquad m_2=30\qquad m_3=324$}
+\nav{01}{03}{02}
+\profile{03}{$\Rep(D_{16})$}{I3}{Integral}{Commutative}{16}{1}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $2$ & $2$ & $2$\\
+\objname{Coefficient in $W$} & 7 & 1 & 1 & 3 & 0 & 2 & 0\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & 1 & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{6} & \blank & 1 & 1 & \blank & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{5} & 1 & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & 1 & 1 & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{6} & 1 & \blank & \blank & 1 & \blank & 1 & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_5X_5=\mathbf1+X_1+X_2+X_3}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1,2,3\}$}
+\detail{Based symmetries}{$\langle (4\,6),\,(1\,2)\rangle\qquad \text{order }4$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,3,5\}\ \vert\ \{4,6\}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,2\}\quad \{0,3\}\quad \{0,1,2,3\}\quad \{0,1,2,3,5\}$}
+\detail{Simple generators}{$\{4,6\}\qquad \text{multiplicity-free }\ \{4,6\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{2,4,8,16\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-16)^{2}(x-8)^{3}(x-4)^{2}$}
+\detail{Unit moments}{$m_1=7\qquad m_2=64\qquad m_3=736$}
+\nav{02}{04}{03}
+\profile{04}{$\Rep(\mathrm{SD}_{16})$}{I5}{Integral}{Commutative}{16}{1}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_6$ & $X_5$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $2$ & $2$ & $2$\\
+\objname{Coefficient in $W$} & 5 & 3 & 3 & 1 & 2 & 0 & 0\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & 1 & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{5} & \blank & 1 & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & 1 & \blank & \blank & 1 & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{5} & 1 & \blank & \blank & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & 1 & \blank & 1 & \blank & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_4X_4=\mathbf1+X_1+X_2+X_3}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1,2,3\}$}
+\detail{Based symmetries}{$\langle (5\,6),\,(1\,2)\rangle\qquad \text{order }4$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,3,4\}\ \vert\ \{5,6\}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,2\}\quad \{0,3\}\quad \{0,1,2,3\}\quad \{0,1,2,3,4\}$}
+\detail{Simple generators}{$\{5,6\}\qquad \text{multiplicity-free }\ \{5,6\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{4,8,16\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-16)^{2}(x-8)^{3}(x-4)^{2}$}
+\detail{Unit moments}{$m_1=5\qquad m_2=48\qquad m_3=608$}
+\nav{03}{05}{04}
+\profile{05}{$\mathcal E_{-1}$}{I7}{Integral}{Commutative}{16}{1}{$r=-1$ on $C_8$}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_3$ & $X_2$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $2$ & $2$ & $2$\\
+\objname{Coefficient in $W$} & 5 & 5 & 1 & 1 & 0 & 2 & 0\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & 1 & 1 & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{5} & 1 & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{6} & 1 & 1 & \blank & \blank & \blank & 1 & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_5X_5=\mathbf1+X_1+X_2+X_3}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,1,2,3\}$}
+\detail{Based symmetries}{$\langle (4\,6),\,(2\,3)\rangle\qquad \text{order }4$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,3,5\}\ \vert\ \{4,6\}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,1,2,3\}\quad \{0,1,2,3,5\}$}
+\detail{Simple generators}{$\{4,6\}\qquad \text{multiplicity-free }\ \{4,6\}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-16)^{2}(x-8)^{3}(x-4)^{2}$}
+\detail{Unit moments}{$m_1=5\qquad m_2=56\qquad m_3=704$}
+\nav{04}{06}{05}
+\profile{06}{$\mathcal E_{3}$}{I9}{Integral}{Commutative}{16}{1}{$r=3$ on $C_8$}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_3$ & $X_2$ & $X_4$ & $X_6$ & $X_5$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $2$ & $2$ & $2$\\
+\objname{Coefficient in $W$} & 3 & 3 & 3 & 3 & 2 & 0 & 0\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & 1 & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{5} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{5} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_4X_4=\mathbf1+X_1+X_2+X_3}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,1,2,3\}$}
+\detail{Based symmetries}{$\langle (5\,6),\,(2\,3)\rangle\qquad \text{order }4$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,3,4\}\ \vert\ \{5,6\}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,1,2,3\}\quad \{0,1,2,3,4\}$}
+\detail{Simple generators}{$\{5,6\}\qquad \text{multiplicity-free }\ \{5,6\}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-16)^{2}(x-8)^{3}(x-4)^{2}$}
+\detail{Unit moments}{$m_1=3\qquad m_2=40\qquad m_3=576$}
+\nav{05}{07}{06}
+\profile{07}{$\Rep(D_{22})$}{I10}{Integral}{Commutative}{22}{1}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $2$ & $2$ & $2$ & $2$ & $2$\\
+\objname{Coefficient in $W$} & 7 & 5 & 1 & 1 & 1 & 1 & 1\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & 1 & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{3} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & 1\\
+\rowlabel{4} & 1 & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & 1\\
+\rowlabel{5} & 1 & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{6} & 1 & 1 & \blank & \blank & \blank & 1 & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_2X_2=\mathbf1+X_1+X_6}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1\}$}
+\detail{Based symmetries}{$\langle (2\,3\,6\,4\,5)\rangle\qquad \text{order }5$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,1\}$}
+\detail{Simple generators}{$\{2,3,4,5,6\}\qquad \text{multiplicity-free }\ \{2,3,4,5,6\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{2,22\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-22)(x-11)^{5}(x-2)$}
+\detail{Unit moments}{$m_1=7\qquad m_2=79\qquad m_3=1093$}
+\nav{06}{08}{07}
+\profile{08}{$\mathrm{SU}(2)_6$}{SU26}{Irrational global dimension}{Commutative}{16+8\sqrt2}{1}{$[j]=\sin(j\pi/8)/\sin(\pi/8)$}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $[2]$ & $[3]$ & $[4]$ & $[5]$ & $[6]$ & $1$\\
+\objname{Coefficient in $W$} & 7 & 0 & 5 & 0 & 3 & 0 & 1\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & 1 & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{3} & 1 & \blank & 1 & \blank & 1 & \blank & 1\\
+\rowlabel{4} & \blank & 1 & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & 1 & \blank & 1 & \blank & 1\\
+\rowlabel{3} & \blank & 1 & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{4} & 1 & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & 1 & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_3X_3=\mathbf1+X_2+X_4+X_6}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,6\}$}
+\detail{Based symmetries}{$\langle (1\,5)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$C_{2}\qquad \{0,2,4,6\}\ \vert\ \{1,3,5\}$}
+\detail{Proper subrings}{$\{0,6\}\quad \{0,2,4,6\}$}
+\detail{Simple generators}{$\{1,3,5\}\qquad \text{multiplicity-free }\ \{1,3,5\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{1\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-8)^{2}(x-4)(x^{2}-32x+128)^{2}$}
+\detail{Unit moments}{$m_1=7\qquad m_2=84\qquad m_3=1680$}
+\nav{07}{09}{08}
+\profile{09}{Odd-product twist of $\mathrm{SU}(2)_6$}{SU26t}{Irrational global dimension}{Commutative}{16+8\sqrt2}{1}{$[j]=\sin(j\pi/8)/\sin(\pi/8)$}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_5$ & $X_2$ & $X_3$ & $X_4$ & $X_1$ & $X_6$\\
+\objname{FP dimension} & $1$ & $[2]$ & $[3]$ & $[4]$ & $[5]$ & $[6]$ & $1$\\
+\objname{Coefficient in $W$} & 5 & 0 & 3 & 0 & 5 & 0 & 3\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{2} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & 1 & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & 1 & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{3} & 1 & \blank & 1 & \blank & 1 & \blank & 1\\
+\rowlabel{4} & \blank & 1 & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & 1 & \blank & 1 & \blank & 1\\
+\rowlabel{3} & \blank & 1 & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{4} & 1 & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & 1 & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{6} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_3X_3=\mathbf1+X_2+X_4+X_6}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,6\}$}
+\detail{Based symmetries}{$\langle (1\,5)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$C_{2}\qquad \{0,2,4,6\}\ \vert\ \{1,3,5\}$}
+\detail{Proper subrings}{$\{0,6\}\quad \{0,2,4,6\}$}
+\detail{Simple generators}{$\{1,3,5\}\qquad \text{multiplicity-free }\ \{1,3,5\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{1\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-8)^{2}(x-4)(x^{2}-32x+128)^{2}$}
+\detail{Unit moments}{$m_1=5\qquad m_2=68\qquad m_3=1552$}
+\nav{08}{10}{09}
+\profile{10}{$\mathrm{SO}(7)_2$}{W28}{Strictly weakly integral}{Commutative}{28}{1}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $2$ & $2$ & $2$ & $\sqrt{7}$ & $\sqrt{7}$\\
+\objname{Coefficient in $W$} & 7 & 3 & 3 & 3 & 3 & 0 & 0\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & 1 & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{5} & 1 & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & 1 & 1 & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{5} & \blank & 1 & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & 1 & \blank & 1 & 1 & 1 & \blank & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_5X_6=X_1+X_2+X_3+X_4}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,1\}$}
+\detail{Based symmetries}{$\langle (2\,3\,4)(5\,6)\rangle\qquad \text{order }6$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,3,4\}\ \vert\ \{5,6\}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,1,2,3,4\}$}
+\detail{Simple generators}{$\{5,6\}\qquad \text{multiplicity-free }\ \{5,6\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{1\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-28)^{2}(x-7)^{3}(x-4)^{2}$}
+\detail{Unit moments}{$m_1=7\qquad m_2=85\qquad m_3=1747$}
+\nav{09}{11}{10}
+\profile{11}{Odd-product twist of $\mathrm{SO}(7)_2$}{W28t}{Strictly weakly integral}{Commutative}{28}{1}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_6$ & $X_5$\\
+\objname{FP dimension} & $1$ & $1$ & $2$ & $2$ & $2$ & $\sqrt{7}$ & $\sqrt{7}$\\
+\objname{Coefficient in $W$} & 5 & 5 & 3 & 3 & 3 & 0 & 0\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & 1 & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{5} & \blank & 1 & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & 1 & \blank & 1 & 1 & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{5} & 1 & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & 1 & 1 & 1 & \blank & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_5X_5=X_1+X_2+X_3+X_4}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,1\}$}
+\detail{Based symmetries}{$\langle (2\,3\,4)(5\,6)\rangle\qquad \text{order }6$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,3,4\}\ \vert\ \{5,6\}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,1,2,3,4\}$}
+\detail{Simple generators}{$\{5,6\}\qquad \text{multiplicity-free }\ \{5,6\}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-28)^{2}(x-7)^{3}(x-4)^{2}$}
+\detail{Unit moments}{$m_1=5\qquad m_2=77\qquad m_3=1715$}
+\nav{10}{12}{11}
+\profile{12}{$\operatorname{Ad}(\mathrm{SU}(2)_{12})$}{Ad12}{Irrational global dimension}{Commutative}{L_{14}}{1}{$[j]=\sin(j\pi/14)/\sin(\pi/14)$}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $[3]$ & $[5]$ & $[7]$ & $[9]$ & $[11]$ & $1$\\
+\objname{Coefficient in $W$} & 7 & 5 & 5 & 3 & 3 & 1 & 1\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & 1 & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{3} & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{3} & \blank & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{4} & 1 & 1 & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & 1 & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_3X_3=\mathbf1+X_1+X_2+X_3+X_4+X_5+X_6}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,6\}$}
+\detail{Based symmetries}{$\text{trivial}\qquad \text{order }1$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,6\}$}
+\detail{Simple generators}{$\{1,2,3,4,5\}\qquad \text{multiplicity-free }\ \{1,2,3,4,5\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{2\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-7)(x^{3}-84x^{2}+980x-2744)(x^{3}-28x^{2}+196x-392)$}
+\detail{Unit moments}{$m_1=7\qquad m_2=119\qquad m_3=5537$}
+\nav{11}{13}{12}
+\profile{13}{$\operatorname{Ad}(\mathrm{SU}(2)_{13})$}{Ad13}{Irrational global dimension}{Commutative}{L_{15}}{1}{$[j]=\sin(j\pi/15)/\sin(\pi/15)$}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $[3]$ & $[5]$ & $[7]$ & $[9]$ & $[11]$ & $[13]$\\
+\objname{Coefficient in $W$} & 7 & 6 & 5 & 4 & 3 & 2 & 1\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & 1 & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & 1 & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{3} & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{5} & \blank & \blank & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & 1 & \blank & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{3} & \blank & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{4} & 1 & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{5} & \blank & 1 & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{5} & 1 & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & 1 & \blank & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & 1 & 1 & \blank & \blank & \blank & \blank & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_3X_3=\mathbf1+X_1+X_2+X_3+X_4+X_5+X_6}
+\sectionline{Structure and recognition}{Simple\quad Perfect}
+\detail{Invertible labels}{$\{0\}$}
+\detail{Based symmetries}{$\text{trivial}\qquad \text{order }1$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\text{none beyond the unit}$}
+\detail{Simple generators}{$\{1,2,3,4,5,6\}\qquad \text{multiplicity-free }\ \{1,2,3,4,5,6\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{1\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-5)(x^{2}-15x+45)(x^{4}-120x^{3}+3150x^{2}-23625x+50625)$}
+\detail{Unit moments}{$m_1=7\qquad m_2=140\qquad m_3=8260$}
+\nav{12}{14}{13}
+\profile{14}{$\Rep(H_{24})$ of Izumi--Kosaki}{I11}{Integral}{Noncommutative}{24}{2}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_2$ & $X_1$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $2$ & $2$ & $2$ & $3$\\
+\objname{Coefficient in $W$} & 5 & 2 & 2 & 0 & 0 & 0 & 5\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & 1 & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & 1\\
+\rowlabel{4} & 1 & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & 1\\
+\rowlabel{5} & 1 & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{6} & 1 & 1 & 1 & \blank & \blank & \blank & \peak{2}\\
+}}
+\vskip 10pt
+\exampleline{X_1X_3=X_5,\qquad X_3X_1=X_4}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1,2\}$}
+\detail{Based symmetries}{$\langle (3\,4\,5),\,(1\,2)(4\,5)\rangle\qquad \text{order }6$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,6\}\ \vert\ \{3,4,5\}$}
+\detail{Proper subrings}{$\{0,1,2\}\quad \{0,1,2,6\}$}
+\detail{Simple generators}{$\{3,4,5\}\qquad \text{multiplicity-free }\ \{3,4,5\}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-24)^{2}(x-4)\qquad P_{2}(x)=x-3$}
+\detail{Unit moments}{$m_1=5\qquad m_2=58\qquad m_3=1186$}
+\nav{13}{15}{14}
+\profile{15}{$\Rep(\mathrm{SL}_2(3))$}{I12}{Integral}{Commutative}{24}{2}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_2$ & $X_1$ & $X_3$ & $X_5$ & $X_4$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $2$ & $2$ & $2$ & $3$\\
+\objname{Coefficient in $W$} & 3 & 3 & 3 & 0 & 0 & 0 & 5\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & 1 & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & 1 & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & 1 & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{6} & 1 & 1 & 1 & \blank & \blank & \blank & \peak{2}\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+X_1+X_2+2X_6}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1,2\}$}
+\detail{Based symmetries}{$\langle (1\,2)(4\,5)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,6\}\ \vert\ \{3,4,5\}$}
+\detail{Proper subrings}{$\{0,1,2\}\quad \{0,1,2,6\}$}
+\detail{Simple generators}{$\{3,4,5\}\qquad \text{multiplicity-free }\ \{3,4,5\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{12,24\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-24)^{2}(x-6)^{4}(x-4)$}
+\detail{Unit moments}{$m_1=3\qquad m_2=52\qquad m_3=1168$}
+\nav{14}{16}{15}
+\profile{16}{Equivariantization $\mathcal U_0$}{W24p}{Strictly weakly integral}{Commutative}{24}{2}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $2$ & $2$ & $2\sqrt{3}$\\
+\objname{Coefficient in $W$} & 7 & 3 & 1 & 1 & 4 & 2 & 0\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & 1 & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & \peak{2}\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & \peak{2}\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & \peak{2}\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & \peak{2}\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & \peak{2} & \peak{2} & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+X_1+X_2+X_3+2X_4+2X_5}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,1,2,3\}$}
+\detail{Based symmetries}{$\langle (2\,3)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,3,4,5\}\ \vert\ \{6\}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,2\}\quad \{0,3\}\quad \{0,1,2,3\}\quad \{0,1,4\}\quad \{0,1,2,3,4,5\}$}
+\detail{Simple generators}{$\{6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-24)^{2}(x-12)(x-6)^{2}(x-4)^{2}$}
+\detail{Unit moments}{$m_1=7\qquad m_2=80\qquad m_3=1400$}
+\nav{15}{17}{16}
+\profile{17}{Equivariantization $\mathcal U_1$}{W24m}{Strictly weakly integral}{Commutative}{24}{2}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_3$ & $X_2$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $2$ & $2$ & $2\sqrt{3}$\\
+\objname{Coefficient in $W$} & 5 & 5 & 1 & 1 & 4 & 2 & 0\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & 1 & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & \peak{2}\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & \peak{2}\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & \peak{2}\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & \peak{2}\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & \peak{2} & \peak{2} & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+X_1+X_2+X_3+2X_4+2X_5}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,1,2,3\}$}
+\detail{Based symmetries}{$\langle (2\,3)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$C_{2}\qquad \{0,1,2,3,4,5\}\ \vert\ \{6\}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,1,2,3\}\quad \{0,1,4\}\quad \{0,1,2,3,4,5\}$}
+\detail{Simple generators}{$\{6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-24)^{2}(x-12)(x-6)^{2}(x-4)^{2}$}
+\detail{Unit moments}{$m_1=5\qquad m_2=72\qquad m_3=1368$}
+\nav{16}{18}{17}
+\profile{18}{$\Rep(C_{13}\rtimes C_3)$}{I13}{Integral}{Commutative}{39}{2}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_2$ & $X_1$ & $X_6$ & $X_5$ & $X_4$ & $X_3$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $3$ & $3$ & $3$ & $3$\\
+\objname{Coefficient in $W$} & 1 & 1 & 1 & 3 & 3 & 3 & 3\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \peak{2}\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & 1 & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{6} & 1 & 1 & 1 & \blank & 1 & 1 & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & 1 & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & \peak{2} & \blank\\
+\rowlabel{5} & 1 & 1 & 1 & 1 & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{4} & 1 & 1 & 1 & 1 & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \peak{2} & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & \blank & 1 & 1\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & 1 & 1 & 1 & \blank & 1 & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & \blank & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \peak{2} & 1 & \blank & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_3X_3=X_5+2X_6}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1,2\}$}
+\detail{Based symmetries}{$\langle (3\,4\,6\,5),\,(1\,2)\rangle\qquad \text{order }8$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,1,2\}$}
+\detail{Simple generators}{$\{3,4,5,6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{39\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-39)(x-13)^{4}(x-3)^{2}$}
+\detail{Unit moments}{$m_1=1\qquad m_2=39\qquad m_3=1521$}
+\nav{17}{19}{18}
+\profile{19}{$\Rep(C_{13}\rtimes C_4)$}{I27}{Integral}{Commutative}{52}{2}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_3$ & $X_2$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $4$ & $4$ & $4$\\
+\objname{Coefficient in $W$} & 5 & 5 & 3 & 3 & 3 & 3 & 3\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & 1 & 1 & 1 & 1 & \blank & 1 & \peak{2}\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \peak{2} & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \peak{2} & 1 & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \peak{2} & 1\\
+\rowlabel{5} & 1 & 1 & 1 & 1 & \peak{2} & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & 1 & \peak{2}\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \peak{2} & 1 & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & 1 & \peak{2}\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & 1 & \peak{2} & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_4X_4=\mathbf1+X_1+X_2+X_3+X_5+2X_6}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1,2,3\}$}
+\detail{Based symmetries}{$\langle (2\,3)(4\,5\,6)\rangle\qquad \text{order }6$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,1,2,3\}$}
+\detail{Simple generators}{$\{4,5,6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{52\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-52)(x-13)^{3}(x-4)^{3}$}
+\detail{Unit moments}{$m_1=5\qquad m_2=95\qquad m_3=3227$}
+\nav{18}{20}{19}
+\profile{20}{$\mathcal C(A_5,1,A_4,1)$}{I31}{Integral}{Noncommutative}{60}{2}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_2$ & $X_1$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $3$ & $4$ & $4$ & $4$\\
+\objname{Coefficient in $W$} & 5 & 2 & 2 & 5 & 3 & 3 & 3\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & 1 & 1 & \peak{2} & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+\rowlabel{4} & 1 & \blank & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{5} & \blank & 1 & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{5} & 1 & \blank & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{6} & \blank & 1 & \blank & 1 & 1 & 1 & 1\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & 1 & 1\\
+\rowlabel{4} & \blank & 1 & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{5} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{6} & 1 & \blank & \blank & 1 & 1 & 1 & 1\\
+}}
+\vskip 10pt
+\exampleline{X_1X_4=X_6,\qquad X_4X_1=X_5}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1,2\}$}
+\detail{Based symmetries}{$\langle (4\,5\,6),\,(1\,2)(5\,6)\rangle\qquad \text{order }6$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,1,2\}\quad \{0,1,2,3\}$}
+\detail{Simple generators}{$\{4,5,6\}\qquad \text{multiplicity-free }\ \{4,5,6\}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-60)(x-15)(x-4)\qquad P_{2}(x)=x-3$}
+\detail{Unit moments}{$m_1=5\qquad m_2=85\qquad m_3=3859$}
+\nav{19}{21}{20}
+\profile{21}{$\mathrm{PSU}(3)_5$}{PSU35}{Irrational global dimension}{Commutative}{48+32\sqrt2}{2}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_3$ & $X_2$ & $X_4$ & $X_6$ & $X_5$\\
+\objname{FP dimension} & $1$ & $2+2\sqrt{2}$ & $2+\sqrt{2}$ & $2+\sqrt{2}$ & $3+2\sqrt{2}$ & $1+\sqrt{2}$ & $1+\sqrt{2}$\\
+\objname{Coefficient in $W$} & 3 & 4 & 4 & 4 & 5 & 3 & 3\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \peak{2} & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & 1 & \blank & 1 & 1 & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & 1 & 1 & \blank & 1\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & \peak{2} & 1 & 1\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & 1 & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & 1 & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & 1 & \blank & 1 & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{3} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & 1 & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{6} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & \blank & 1 & 1 & \blank & 1\\
+\rowlabel{2} & 1 & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & 1 & \blank & 1\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{5} & \blank & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & 1 & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & 1 & 1 & \peak{2} & 1 & 1\\
+\rowlabel{2} & \blank & 1 & 1 & 1 & 1 & \blank & 1\\
+\rowlabel{3} & \blank & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{4} & 1 & \peak{2} & 1 & 1 & \peak{2} & 1 & 1\\
+\rowlabel{5} & \blank & 1 & \blank & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & 1 & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & 1 & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{3} & \blank & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & 1 & \blank & 1 & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & \blank & \blank & 1\\
+\rowlabel{6} & 1 & 1 & \blank & \blank & \blank & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & 1 & \blank & 1\\
+\rowlabel{2} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & 1 & \blank\\
+\rowlabel{4} & \blank & 1 & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & 1 & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & 1 & \blank & \blank & 1 & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_4X_4=\mathbf1+2X_1+X_2+X_3+2X_4+X_5+X_6}
+\sectionline{Structure and recognition}{Simple\quad Perfect}
+\detail{Invertible labels}{$\{0\}$}
+\detail{Based symmetries}{$\langle (2\,3)(5\,6)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\text{none beyond the unit}$}
+\detail{Simple generators}{$\{1,2,3,4,5,6\}\qquad \text{multiplicity-free }\ \{2,3,5,6\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{1\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-16)^{2}(x-8)^{2}(x-4)(x^{2}-96x+256)$}
+\detail{Unit moments}{$m_1=3\qquad m_2=100\qquad m_3=8720$}
+\nav{20}{22}{21}
+\profile{22}{$\Rep(S_5)$}{I49}{Integral}{Commutative}{120}{2}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $4$ & $4$ & $5$ & $5$ & $6$\\
+\objname{Coefficient in $W$} & 7 & 1 & 3 & 5 & 4 & 6 & 5\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & 1 & \blank & 1 & 1\\
+\rowlabel{3} & \blank & 1 & 1 & \blank & 1 & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & 1 & 1 & 1\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & 1 & \blank & 1 & \blank & 1\\
+\rowlabel{3} & 1 & \blank & \blank & 1 & \blank & 1 & 1\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & 1 & 1 & 1\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & 1 & 1 & 1\\
+\rowlabel{4} & 1 & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{5} & \blank & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & 1 & 1 & \peak{2}\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & 1 & \blank & 1 & 1 & 1\\
+\rowlabel{3} & \blank & \blank & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{5} & 1 & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & 1 & 1 & \peak{2}\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & 1 & 1 & \peak{2}\\
+\rowlabel{5} & \blank & \blank & 1 & 1 & 1 & 1 & \peak{2}\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & \peak{2} & \peak{2} & 1\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+X_1+X_2+X_3+2X_4+2X_5+X_6}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1\}$}
+\detail{Based symmetries}{$\text{trivial}\qquad \text{order }1$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,1\}$}
+\detail{Simple generators}{$\{2,3,4,5,6\}\qquad \text{multiplicity-free }\ \{2,3\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{120\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-120)(x-12)(x-8)(x-6)^{2}(x-5)(x-4)$}
+\detail{Unit moments}{$m_1=7\qquad m_2=161\qquad m_3=14721$}
+\nav{21}{23}{22}
+\profile{23}{$(\mathrm{SU}(2)_{20})^{\mathrm{loc}}_{1\oplus V_{20}}$}{D12loc}{Irrational global dimension}{Commutative}{L_{22}/2}{2}{$[j]=\sin(j\pi/22)/\sin(\pi/22)$}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_6$ & $X_5$\\
+\objname{FP dimension} & $1$ & $[3]$ & $[5]$ & $[7]$ & $[9]$ & $[11]/2$ & $[11]/2$\\
+\objname{Coefficient in $W$} & 5 & 6 & 5 & 6 & 5 & 3 & 3\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & 1 & 1 & \blank\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & 1 & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & 1 & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & \peak{2} & 1 & 1\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & 1 & 1 & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{3} & 1 & 1 & 1 & 1 & \peak{2} & 1 & 1\\
+\rowlabel{4} & \blank & 1 & 1 & \peak{2} & \peak{2} & 1 & 1\\
+\rowlabel{5} & \blank & \blank & 1 & 1 & 1 & \blank & 1\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & 1 & 1 & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{2} & \blank & \blank & 1 & 1 & \peak{2} & 1 & 1\\
+\rowlabel{3} & \blank & 1 & 1 & \peak{2} & \peak{2} & 1 & 1\\
+\rowlabel{4} & 1 & 1 & \peak{2} & \peak{2} & \peak{2} & 1 & 1\\
+\rowlabel{5} & \blank & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{6} & \blank & 1 & 1 & 1 & 1 & \blank & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & 1 & \blank & 1\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & 1 & \blank & \blank & 1\\
+\rowlabel{6} & 1 & \blank & 1 & \blank & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & 1 & \blank & 1\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & 1 & 1 & \blank\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & 1 & \blank & 1\\
+\rowlabel{5} & 1 & \blank & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & \blank & 1 & \blank & 1 & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_3X_3=\mathbf1+X_1+X_2+X_3+2X_4+X_5+X_6}
+\sectionline{Structure and recognition}{Simple\quad Perfect}
+\detail{Invertible labels}{$\{0\}$}
+\detail{Based symmetries}{$\langle (5\,6)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\text{none beyond the unit}$}
+\detail{Simple generators}{$\{1,2,3,4,5,6\}\qquad \text{multiplicity-free }\ \{1,5,6\}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{1\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-11)^{2}(x^{5}-165x^{4}+4235x^{3}-37268x^{2}+131769x-161051)$}
+\detail{Unit moments}{$m_1=5\qquad m_2=165\qquad m_3=18755$}
+\nav{22}{24}{23}
+\profile{24}{$\Rep(C_{11}\rtimes C_5)$}{I30}{Integral}{Commutative}{55}{3}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_4$ & $X_3$ & $X_2$ & $X_1$ & $X_6$ & $X_5$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $1$ & $5$ & $5$\\
+\objname{Coefficient in $W$} & 1 & 1 & 1 & 1 & 1 & 5 & 5\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 2 & \peak{3}\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & 1 & 2 & 2\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & 1 & 1 & 1 & 1 & 1 & 2 & 2\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \peak{3} & 2\\
+}}
+\vskip 10pt
+\exampleline{X_5X_5=2X_5+3X_6}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1,2,3,4\}$}
+\detail{Based symmetries}{$\langle (5\,6),\,(1\,2\,4\,3)\rangle\qquad \text{order }8$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,1,2,3,4\}$}
+\detail{Simple generators}{$\{5,6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{55\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-55)(x-11)^{2}(x-5)^{4}$}
+\detail{Unit moments}{$m_1=1\qquad m_2=55\qquad m_3=3025$}
+\nav{23}{25}{24}
+\profile{25}{$\Rep(A_6)$}{I93}{Integral}{Commutative}{360}{3}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $5$ & $5$ & $8$ & $8$ & $9$ & $10$\\
+\objname{Coefficient in $W$} & 7 & 6 & 6 & 7 & 7 & 9 & 10\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & 1 & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{5} & \blank & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{6} & \blank & 1 & \blank & 1 & 1 & 1 & 2\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & 1 & 1 & \blank\\
+\rowlabel{2} & 1 & \blank & 1 & \blank & \blank & 1 & 1\\
+\rowlabel{3} & \blank & 1 & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{4} & \blank & 1 & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{5} & \blank & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{6} & \blank & \blank & 1 & 1 & 1 & 1 & 2\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{2} & \blank & 1 & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{3} & 1 & 1 & 1 & 2 & 1 & 1 & 2\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & 1 & 2 & 2\\
+\rowlabel{5} & \blank & 1 & 1 & 1 & 2 & 2 & 2\\
+\rowlabel{6} & \blank & 1 & 1 & 2 & 2 & 2 & 2\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{2} & \blank & 1 & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{3} & \blank & 1 & 1 & 1 & 1 & 2 & 2\\
+\rowlabel{4} & 1 & 1 & 1 & 1 & 2 & 1 & 2\\
+\rowlabel{5} & \blank & 1 & 1 & 2 & 1 & 2 & 2\\
+\rowlabel{6} & \blank & 1 & 1 & 2 & 2 & 2 & 2\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{2} & \blank & 1 & 1 & 1 & 1 & 1 & 1\\
+\rowlabel{3} & \blank & 1 & 1 & 1 & 2 & 2 & 2\\
+\rowlabel{4} & \blank & 1 & 1 & 2 & 1 & 2 & 2\\
+\rowlabel{5} & 1 & 1 & 1 & 2 & 2 & 2 & 2\\
+\rowlabel{6} & \blank & 1 & 1 & 2 & 2 & 2 & \peak{3}\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & 1 & \blank & 1 & 1 & 1 & 2\\
+\rowlabel{2} & \blank & \blank & 1 & 1 & 1 & 1 & 2\\
+\rowlabel{3} & \blank & 1 & 1 & 2 & 2 & 2 & 2\\
+\rowlabel{4} & \blank & 1 & 1 & 2 & 2 & 2 & 2\\
+\rowlabel{5} & \blank & 1 & 1 & 2 & 2 & 2 & \peak{3}\\
+\rowlabel{6} & 1 & 2 & 2 & 2 & 2 & \peak{3} & 2\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+2X_1+2X_2+2X_3+2X_4+3X_5+2X_6}
+\sectionline{Structure and recognition}{Simple\quad Perfect\quad Fiber functor}
+\detail{Invertible labels}{$\{0\}$}
+\detail{Based symmetries}{$\langle (3\,4),\,(1\,2)\rangle\qquad \text{order }4$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\text{none beyond the unit}$}
+\detail{Simple generators}{$\{1,2,3,4,5,6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{360\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-360)(x-9)^{2}(x-8)(x-5)^{2}(x-4)$}
+\detail{Unit moments}{$m_1=7\qquad m_2=400\qquad m_3=129892$}
+\nav{24}{26}{25}
+\profile{26}{$\mathcal C(G,1,S_3)$}{I22}{Integral}{Commutative}{48}{4}{$G=Q_8\rtimes S_3$}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $2$ & $2$ & $6$\\
+\objname{Coefficient in $W$} & 7 & 1 & 1 & 3 & 2 & 4 & 4\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & 1 & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & 1 & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & 1 & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & 1 & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & 2 & 2 & \peak{4}\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+X_1+X_2+X_3+2X_4+2X_5+4X_6}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1,2,3\}$}
+\detail{Based symmetries}{$\langle (1\,2)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,2\}\quad \{0,3\}\quad \{0,1,2,3\}\quad \{0,3,5\}\quad \{0,1,2,3,4,5\}$}
+\detail{Simple generators}{$\{6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-48)(x-16)(x-12)(x-6)^{2}(x-4)^{2}$}
+\detail{Unit moments}{$m_1=7\qquad m_2=96\qquad m_3=2808$}
+\nav{25}{27}{26}
+\profile{27}{$\mathcal C(G,\omega,S_3)$}{I24}{Integral}{Commutative}{48}{4}{$G=Q_8\rtimes S_3$}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_3$ & $X_2$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $2$ & $2$ & $6$\\
+\objname{Coefficient in $W$} & 5 & 5 & 1 & 1 & 2 & 4 & 4\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & 1 & 1 & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & 1 & 1 & \blank & \blank\\
+\rowlabel{5} & 1 & 1 & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & 2 & 2 & \peak{4}\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+X_1+X_2+X_3+2X_4+2X_5+4X_6}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,1,2,3\}$}
+\detail{Based symmetries}{$\langle (2\,3)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,1,2,3\}\quad \{0,1,5\}\quad \{0,1,2,3,4,5\}$}
+\detail{Simple generators}{$\{6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-48)(x-16)(x-12)(x-6)^{2}(x-4)^{2}$}
+\detail{Unit moments}{$m_1=5\qquad m_2=88\qquad m_3=2776$}
+\nav{26}{28}{27}
+\profile{28}{$\Rep(C_7\rtimes C_6)$}{I21}{Integral}{Commutative}{42}{5}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_5$ & $X_4$ & $X_3$ & $X_2$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $6$\\
+\objname{Coefficient in $W$} & 3 & 1 & 3 & 1 & 1 & 3 & 5\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & 1 & 1 & \peak{5}\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+X_1+X_2+X_3+X_4+X_5+5X_6}
+\sectionline{Structure and recognition}{Fiber functor}
+\detail{Invertible labels}{$\{0,1,2,3,4,5\}$}
+\detail{Based symmetries}{$\langle (2\,5)(3\,4)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,2,5\}\quad \{0,1,2,3,4,5\}$}
+\detail{Simple generators}{$\{6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{possible symmetric center dimensions }\ \{42\}$}
+\detail{Codegrees}{$P_{1}(x)=(x-42)(x-7)(x-6)^{5}$}
+\detail{Unit moments}{$m_1=3\qquad m_2=55\qquad m_3=1849$}
+\nav{27}{29}{28}
+\profile{29}{Near-group category $C_6+6$}{C6plus6}{Irrational global dimension}{Commutative}{30+6\sqrt{15}}{6}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_5$ & $X_4$ & $X_3$ & $X_2$ & $X_1$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $3+\sqrt{15}$\\
+\objname{Coefficient in $W$} & 3 & 1 & 3 & 1 & 3 & 1 & 6\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & 1 & 1 & \peak{6}\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+X_1+X_2+X_3+X_4+X_5+6X_6}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,1,2,3,4,5\}$}
+\detail{Based symmetries}{$\langle (1\,5)(2\,4)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,3\}\quad \{0,2,4\}\quad \{0,1,2,3,4,5\}$}
+\detail{Simple generators}{$\{6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-6)^{5}(x^{2}-60x+360)$}
+\detail{Unit moments}{$m_1=3\qquad m_2=66\qquad m_3=2916$}
+\nav{28}{30}{29}
+\profile{30}{$A_3$ Hecke dual on ten simples}{HeckeDual}{Irrational global dimension}{Commutative}{540+240\sqrt5}{10}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $9+4\sqrt{5}$ & $5+2\sqrt{5}$ & $5+2\sqrt{5}$ & $1+\sqrt{5}$ & $4+2\sqrt{5}$ & $11+5\sqrt{5}$\\
+\objname{Coefficient in $W$} & 7 & 16 & 13 & 6 & 4 & 12 & 22\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & 5 & 3 & 2 & 1 & 3 & 7\\
+\rowlabel{2} & \blank & 3 & 2 & 2 & 1 & 1 & 3\\
+\rowlabel{3} & \blank & 2 & 2 & 1 & \blank & 2 & 4\\
+\rowlabel{4} & \blank & 1 & 1 & \blank & \blank & 1 & 1\\
+\rowlabel{5} & \blank & 3 & 1 & 2 & 1 & \blank & 3\\
+\rowlabel{6} & \blank & 7 & 3 & 4 & 1 & 3 & 8\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 3 & 2 & 2 & 1 & 1 & 3\\
+\rowlabel{2} & 1 & 2 & 2 & \blank & 1 & 1 & 1\\
+\rowlabel{3} & \blank & 2 & \blank & 1 & \blank & \blank & 2\\
+\rowlabel{4} & \blank & 1 & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & 1 & \blank & \blank & 1 & 2\\
+\rowlabel{6} & \blank & 3 & 1 & 2 & \blank & 2 & 5\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 2 & 2 & 1 & \blank & 2 & 4\\
+\rowlabel{2} & \blank & 2 & \blank & 1 & \blank & \blank & 2\\
+\rowlabel{3} & 1 & 1 & 1 & \blank & \blank & 2 & 2\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{5} & \blank & 2 & \blank & 2 & 1 & \blank & 1\\
+\rowlabel{6} & \blank & 4 & 2 & 2 & 1 & 1 & 4\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & 1 & \blank & \blank & 1 & 1\\
+\rowlabel{2} & \blank & 1 & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{4} & 1 & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & \blank & 1 & \blank & \blank & 2\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & 3 & 1 & 2 & 1 & \blank & 3\\
+\rowlabel{2} & \blank & 1 & 1 & \blank & \blank & 1 & 2\\
+\rowlabel{3} & \blank & 2 & \blank & 2 & 1 & \blank & 1\\
+\rowlabel{4} & \blank & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{5} & 1 & \blank & 1 & \blank & \blank & 2 & 2\\
+\rowlabel{6} & \blank & 3 & 2 & 1 & \blank & 2 & 4\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & 7 & 3 & 4 & 1 & 3 & 8\\
+\rowlabel{2} & \blank & 3 & 1 & 2 & \blank & 2 & 5\\
+\rowlabel{3} & \blank & 4 & 2 & 2 & 1 & 1 & 4\\
+\rowlabel{4} & \blank & 1 & \blank & 1 & \blank & \blank & 2\\
+\rowlabel{5} & \blank & 3 & 2 & 1 & \blank & 2 & 4\\
+\rowlabel{6} & 1 & 8 & 5 & 4 & 2 & 4 & \peak{10}\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+8X_1+5X_2+4X_3+2X_4+4X_5+10X_6}
+\sectionline{Structure and recognition}{Simple\quad Perfect}
+\detail{Invertible labels}{$\{0\}$}
+\detail{Based symmetries}{$\text{trivial}\qquad \text{order }1$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\text{none beyond the unit}$}
+\detail{Simple generators}{$\{1,2,3,4,5,6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-20)(x-5)(x-4)(x^{2}-1080x+3600)(x^{2}-45x+225)$}
+\detail{Unit moments}{$m_1=7\qquad m_2=1154\qquad m_3=1161216$}
+\nav{29}{31}{30}
+\profile{31}{Morita dual on a five-vertex star}{Rank40}{Irrational global dimension}{Commutative}{560+392\sqrt2}{10}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_2$ & $X_1$ & $X_4$ & $X_3$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $5+4\sqrt{2}$ & $5+4\sqrt{2}$ & $2+2\sqrt{2}$ & $2+2\sqrt{2}$ & $10+6\sqrt{2}$ & $11+8\sqrt{2}$\\
+\objname{Coefficient in $W$} & 3 & 11 & 11 & 4 & 4 & 20 & 21\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & 2 & \blank & \blank & 2 & 2\\
+\rowlabel{2} & 1 & 1 & 1 & 1 & 1 & 2 & 2\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{4} & \blank & 1 & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{5} & \blank & 2 & 2 & 1 & 1 & 3 & 4\\
+\rowlabel{6} & \blank & 2 & 2 & 1 & 1 & 4 & 5\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & 1 & 1 & 1 & 1 & 2 & 2\\
+\rowlabel{2} & \blank & 2 & 1 & \blank & \blank & 2 & 2\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & 1 & 1\\
+\rowlabel{4} & \blank & \blank & 1 & \blank & \blank & 1 & 1\\
+\rowlabel{5} & \blank & 2 & 2 & 1 & 1 & 3 & 4\\
+\rowlabel{6} & \blank & 2 & 2 & 1 & 1 & 4 & 5\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{2} & \blank & \blank & 1 & \blank & \blank & 1 & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & 1 & \blank\\
+\rowlabel{4} & 1 & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{5} & \blank & 1 & 1 & \blank & 1 & 1 & 2\\
+\rowlabel{6} & \blank & 1 & 1 & 1 & \blank & 2 & 2\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & 1 & \blank & \blank & \blank & 1 & 1\\
+\rowlabel{2} & \blank & \blank & 1 & \blank & \blank & 1 & 1\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & 1 & 1 & 1 & \blank & 1 & 2\\
+\rowlabel{6} & \blank & 1 & 1 & \blank & 1 & 2 & 2\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & 2 & 2 & 1 & 1 & 3 & 4\\
+\rowlabel{2} & \blank & 2 & 2 & 1 & 1 & 3 & 4\\
+\rowlabel{3} & \blank & 1 & 1 & \blank & 1 & 1 & 2\\
+\rowlabel{4} & \blank & 1 & 1 & 1 & \blank & 1 & 2\\
+\rowlabel{5} & 1 & 3 & 3 & 1 & 1 & 6 & 7\\
+\rowlabel{6} & \blank & 4 & 4 & 2 & 2 & 7 & 8\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & 2 & 2 & 1 & 1 & 4 & 5\\
+\rowlabel{2} & \blank & 2 & 2 & 1 & 1 & 4 & 5\\
+\rowlabel{3} & \blank & 1 & 1 & 1 & \blank & 2 & 2\\
+\rowlabel{4} & \blank & 1 & 1 & \blank & 1 & 2 & 2\\
+\rowlabel{5} & \blank & 4 & 4 & 2 & 2 & 7 & 8\\
+\rowlabel{6} & 1 & 5 & 5 & 2 & 2 & 8 & \peak{10}\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+5X_1+5X_2+2X_3+2X_4+8X_5+10X_6}
+\sectionline{Structure and recognition}{Simple\quad Perfect}
+\detail{Invertible labels}{$\{0\}$}
+\detail{Based symmetries}{$\langle (3\,4),\,(1\,2)\rangle\qquad \text{order }4$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\text{none beyond the unit}$}
+\detail{Simple generators}{$\{1,2,3,4,5,6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-7)^{4}(x-4)(x^{2}-1120x+6272)$}
+\detail{Unit moments}{$m_1=3\qquad m_2=1124\qquad m_3=1241872$}
+\nav{30}{32}{31}
+\profile{32}{Dihedral extension of $\Rep(D_{12})$}{DihedralPlus12}{Irrational global dimension}{Commutative}{96+48\sqrt3}{12}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{FP dimension} & $1$ & $1$ & $1$ & $1$ & $2$ & $2$ & $6+4\sqrt{3}$\\
+\objname{Coefficient in $W$} & 7 & 1 & 1 & 3 & 2 & 4 & 12\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{2} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & 1 & \blank & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & 1 & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{5} & \blank & 1 & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{4} & \blank & 1 & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{5} & 1 & \blank & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{2} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{3} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+\rowlabel{5} & \blank & \blank & \blank & \blank & \blank & \blank & 2\\
+\rowlabel{6} & 1 & 1 & 1 & 1 & 2 & 2 & \peak{12}\\
+}}
+\vskip 10pt
+\exampleline{X_6X_6=\mathbf1+X_1+X_2+X_3+2X_4+2X_5+12X_6}
+\sectionline{Structure and recognition}{}
+\detail{Invertible labels}{$\{0,1,2,3\}$}
+\detail{Based symmetries}{$\langle (1\,2)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\{0,1\}\quad \{0,2\}\quad \{0,3\}\quad \{0,1,2,3\}\quad \{0,3,5\}\quad \{0,1,2,3,4,5\}$}
+\detail{Simple generators}{$\{6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-12)(x-6)^{2}(x-4)^{2}(x^{2}-192x+2304)$}
+\detail{Unit moments}{$m_1=7\qquad m_2=224\qquad m_3=32504$}
+\nav{31}{33}{32}
+\profile{33}{$A_3$ Hecke dual on two simples}{Exceptional}{Irrational global dimension}{Noncommutative}{540+240\sqrt5}{19}{}
+\objects{
+\objname{Basis} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_5$ & $X_6$\\
+\objname{Dual} & $X_0$ & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $X_6$ & $X_5$\\
+\objname{FP dimension} & $1$ & $14+6\sqrt{5}$ & $(5+3\sqrt{5})/2$ & $(5+3\sqrt{5})/2$ & $6+3\sqrt{5}$ & $(7+3\sqrt{5})/2$ & $(7+3\sqrt{5})/2$\\
+\objname{Coefficient in $W$} & 5 & 27 & 6 & 6 & 13 & 7 & 7\\
+}
+\sectionline{Left multiplication}{$X_iX_j=\sum_k (N_i)_{jk}X_k$}
+\hbox to\linewidth{%
+\fusionblock{1}{
+\rowlabel{0} & \blank & 1 & \blank & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & 1 & \peak{19} & 4 & 4 & 9 & 5 & 5\\
+\rowlabel{2} & \blank & 4 & 1 & 1 & 2 & 1 & 1\\
+\rowlabel{3} & \blank & 4 & 1 & 1 & 2 & 1 & 1\\
+\rowlabel{4} & \blank & 9 & 2 & 2 & 4 & 2 & 2\\
+\rowlabel{5} & \blank & 5 & 1 & 1 & 2 & 1 & 1\\
+\rowlabel{6} & \blank & 5 & 1 & 1 & 2 & 1 & 1\\
+}\hfill%
+\fusionblock{2}{
+\rowlabel{0} & \blank & \blank & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 4 & 1 & 1 & 2 & 1 & 1\\
+\rowlabel{2} & 1 & 1 & 1 & \blank & \blank & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & 2 & \blank & \blank & 1 & 1 & \blank\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & \blank & 1 & \blank & \blank & 1\\
+}\hfill%
+\fusionblock{3}{
+\rowlabel{0} & \blank & \blank & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{1} & \blank & 4 & 1 & 1 & 2 & 1 & 1\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{3} & 1 & 1 & \blank & 1 & \blank & \blank & \blank\\
+\rowlabel{4} & \blank & 2 & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{5} & \blank & 1 & 1 & \blank & \blank & 1 & \blank\\
+\rowlabel{6} & \blank & 1 & \blank & \blank & 1 & \blank & \blank\\
+}}
+\vskip 10pt
+\hbox to\linewidth{%
+\fusionblock{4}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{1} & \blank & 9 & 2 & 2 & 4 & 2 & 2\\
+\rowlabel{2} & \blank & 2 & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{3} & \blank & 2 & \blank & \blank & 1 & 1 & \blank\\
+\rowlabel{4} & 1 & 4 & 1 & 1 & 2 & 1 & 1\\
+\rowlabel{5} & \blank & 2 & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{6} & \blank & 2 & 1 & \blank & 1 & 1 & 1\\
+}\hfill%
+\fusionblock{5}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & 1 & \blank\\
+\rowlabel{1} & \blank & 5 & 1 & 1 & 2 & 1 & 1\\
+\rowlabel{2} & \blank & 1 & \blank & 1 & \blank & 1 & \blank\\
+\rowlabel{3} & \blank & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{4} & \blank & 2 & 1 & \blank & 1 & 1 & 1\\
+\rowlabel{5} & \blank & 1 & \blank & \blank & 1 & \blank & 1\\
+\rowlabel{6} & 1 & 1 & \blank & 1 & 1 & \blank & \blank\\
+}\hfill%
+\fusionblock{6}{
+\rowlabel{0} & \blank & \blank & \blank & \blank & \blank & \blank & 1\\
+\rowlabel{1} & \blank & 5 & 1 & 1 & 2 & 1 & 1\\
+\rowlabel{2} & \blank & 1 & \blank & \blank & 1 & \blank & \blank\\
+\rowlabel{3} & \blank & 1 & 1 & \blank & \blank & \blank & 1\\
+\rowlabel{4} & \blank & 2 & \blank & 1 & 1 & 1 & 1\\
+\rowlabel{5} & 1 & 1 & 1 & \blank & 1 & \blank & \blank\\
+\rowlabel{6} & \blank & 1 & \blank & \blank & 1 & 1 & \blank\\
+}}
+\vskip 10pt
+\exampleline{X_2X_3=X_1+X_6,\qquad X_3X_2=X_1+X_5}
+\sectionline{Structure and recognition}{Simple\quad Perfect}
+\detail{Invertible labels}{$\{0\}$}
+\detail{Based symmetries}{$\langle (2\,3)(5\,6)\rangle\qquad \text{order }2$}
+\detail{Universal grading}{$\text{trivial}$}
+\detail{Proper subrings}{$\text{none beyond the unit}$}
+\detail{Simple generators}{$\{1,2,3,4,5,6\}\qquad \text{multiplicity-free }\ \text{none}$}
+\detail{Braiding}{$\text{none}$}
+\detail{Codegrees}{$P_{1}(x)=(x-5)(x^{2}-1080x+3600)\qquad P_{2}(x)=x-4$}
+\detail{Unit moments}{$m_1=5\qquad m_2=1093\qquad m_3=1159257$}
+\nav{32}{34}{33}
+\graphs{1}{1}{34}{2}{Next generators $\rightarrow$}{
+\rowcolor{fog}
+7 & 0 & 0 & 0 & \refno{01} & 1, 2, 3, 4, 5, 6 & 1 & 0 & 1\\
+63 & 4 & 32 & 0 & \refno{09} & 1, 5 & 5 & 5 & 364\\
+\rowcolor{fog}
+71 & 4 & 40 & 0 & \refno{04} & 5, 6 & 5 & 3 & 2016\\
+71 & 4 & 40 & 0 & \refno{06} & 5, 6 & 3 & 3 & 2016\\
+\rowcolor{fog}
+73 & 6 & 30 & 0 & \refno{15} & 4, 5 & 3 & 3 & 1365\\
+111 & 12 & 32 & 0 & \refno{08} & 1, 5 & 7 & 5 & 428\\
+\rowcolor{fog}
+115 & 12 & 36 & 0 & \refno{14} & 3, 4, 5 & 5 & 3 & 1366\\
+115 & 12 & 36 & 0 & \refno{15} & 3 & 3 & 3 & 1366\\
+\rowcolor{fog}
+119 & 12 & 40 & 0 & \refno{03} & 4, 6 & 7 & 3 & 2080\\
+119 & 12 & 40 & 0 & \refno{05} & 4, 6 & 5 & 3 & 2080\\
+\rowcolor{fog}
+142 & 13 & 37 & 1 & \refno{13} & 6 & 7 & 12 & 429\\
+146 & 13 & 41 & 1 & \refno{07} & 2, 3, 4, 5, 6 & 7 & 10 & 1716\\
+\rowcolor{fog}
+151 & 12 & 72 & 0 & \refno{02} & 6 & 3 & 1 & 46656\\
+152 & 3 & 23 & 1 & \refno{21} & 5, 6 & 3 & 8 & 2639\\
+\rowcolor{fog}
+179 & 12 & 100 & 0 & \refno{11} & 5, 6 & 5 & 3 & 58824\\
+199 & 16 & 96 & 0 & \refno{08} & 3 & 7 & 2 & 50688\\
+\rowcolor{fog}
+199 & 16 & 96 & 0 & \refno{09} & 3 & 5 & 2 & 50688\\
+203 & 16 & 100 & 0 & \refno{10} & 5, 6 & 7 & 3 & 58825\\
+\rowcolor{fog}
+258 & 17 & 93 & 1 & \refno{12} & 5 & 7 & 6 & 30525\\
+281 & 6 & 54 & 2 & \refno{18} & 3, 4, 5, 6 & 1 & 5 & 124215\\
+\rowcolor{fog}
+362 & 17 & 93 & 5 & \refno{12} & 1 & 7 & 6 & 30525\\
+375 & 8 & 136 & 2 & \refno{21} & 2, 3 & 3 & 4 & 313600\\
+\rowcolor{fog}
+385 & 18 & 106 & 4 & \refno{23} & 1 & 5 & 5 & 31734\\
+397 & 18 & 102 & 6 & \refno{13} & 1 & 7 & 6 & 30536\\
+\rowcolor{fog}
+427 & 20 & 136 & 4 & \refno{30} & 4 & 7 & 5 & 13675\\
+437 & 10 & 162 & 2 & \refno{23} & 5, 6 & 5 & 4 & 321777\\
+\rowcolor{fog}
+439 & 24 & 288 & 0 & \refno{16} & 6 & 7 & 1 & 2985984\\
+439 & 24 & 288 & 0 & \refno{17} & 6 & 5 & 1 & 2985984\\
+\rowcolor{fog}
+477 & 22 & 202 & 2 & \refno{13} & 5 & 7 & 4 & 652444\\
+658 & 21 & 261 & 3 & \refno{20} & 4, 5, 6 & 5 & 3 & 4473925\\
+\rowcolor{fog}
+660 & 23 & 275 & 3 & \refno{22} & 2 & 7 & 4 & 2238328\\
+670 & 25 & 309 & 3 & \refno{19} & 4, 5, 6 & 5 & 4 & 5227391\\
+\rowcolor{fog}
+692 & 23 & 283 & 3 & \refno{12} & 4 & 7 & 3 & 4502343\\
+724 & 23 & 275 & 5 & \refno{22} & 3 & 7 & 4 & 2238328\\
+}
+\graphs{2}{35}{70}{1}{$\leftarrow$ Previous generators}{
+\rowcolor{fog}
+732 & 23 & 283 & 5 & \refno{12} & 2 & 7 & 3 & 4502343\\
+822 & 25 & 325 & 5 & \refno{13} & 2 & 7 & 3 & 5457440\\
+\rowcolor{fog}
+934 & 25 & 417 & 3 & \refno{12} & 3 & 7 & 2 & 19385783\\
+1000 & 27 & 447 & 3 & \refno{13} & 4 & 7 & 3 & 20244667\\
+\rowcolor{fog}
+1102 & 29 & 469 & 7 & \refno{23} & 2 & 5 & 3 & 14053623\\
+1147 & 28 & 532 & 4 & \refno{13} & 3 & 7 & 2 & 37846314\\
+\rowcolor{fog}
+1188 & 23 & 547 & 5 & \refno{31} & 3, 4 & 3 & 4 & 3359293\\
+1307 & 20 & 632 & 4 & \refno{24} & 5, 6 & 1 & 3 & 110973240\\
+\rowcolor{fog}
+1319 & 32 & 576 & 8 & \refno{21} & 1 & 3 & 3 & 40144896\\
+1329 & 30 & 630 & 4 & \refno{22} & 4 & 7 & 3 & 50862631\\
+\rowcolor{fog}
+1345 & 30 & 630 & 6 & \refno{22} & 5 & 7 & 3 & 50862631\\
+1395 & 32 & 644 & 6 & \refno{25} & 1, 2 & 7 & 3 & 16956031\\
+\rowcolor{fog}
+2208 & 39 & 1159 & 5 & \refno{21} & 4 & 3 & 2 & 559819261\\
+2299 & 40 & 1228 & 4 & \refno{23} & 3 & 5 & 2 & 468426815\\
+\rowcolor{fog}
+2302 & 41 & 1189 & 7 & \refno{33} & 2, 3 & 5 & 3 & 51566617\\
+2406 & 37 & 1297 & 5 & \refno{28} & 6 & 3 & 2 & 1865813431\\
+\rowcolor{fog}
+2407 & 40 & 1312 & 4 & \refno{26} & 6 & 7 & 2 & 1632587776\\
+2407 & 40 & 1312 & 4 & \refno{27} & 6 & 5 & 2 & 1632587776\\
+\rowcolor{fog}
+2422 & 41 & 1313 & 5 & \refno{22} & 6 & 7 & 2 & 653036749\\
+3632 & 51 & 2075 & 7 & \refno{23} & 4 & 5 & 2 & 2952910545\\
+\rowcolor{fog}
+3821 & 46 & 2206 & 6 & \refno{33} & 5, 6 & 5 & 3 & 469062552\\
+3847 & 48 & 2232 & 6 & \refno{29} & 6 & 3 & 2 & 9858552768\\
+\rowcolor{fog}
+6610 & 69 & 4105 & 7 & \refno{25} & 3, 4 & 7 & 2 & 12216796033\\
+8539 & 88 & 5328 & 12 & \refno{30} & 5 & 7 & 4 & 9118084755\\
+\rowcolor{fog}
+10034 & 85 & 6565 & 9 & \refno{25} & 5 & 7 & 2 & 63546645709\\
+12083 & 104 & 8164 & 6 & \refno{30} & 3 & 7 & 4 & 43470770981\\
+\rowcolor{fog}
+12336 & 103 & 8139 & 13 & \refno{30} & 2 & 7 & 3 & 43470658441\\
+14677 & 106 & 10018 & 10 & \refno{25} & 6 & 7 & 2 & 277777779826\\
+\rowcolor{fog}
+18483 & 112 & 12900 & 10 & \refno{31} & 1, 2 & 3 & 3 & 218663494628\\
+35360 & 167 & 26087 & 13 & \refno{33} & 4 & 5 & 2 & 2661346147705\\
+\rowcolor{fog}
+37639 & 168 & 27936 & 12 & \refno{32} & 6 & 7 & 2 & 20339749638144\\
+128839 & 332 & 103732 & 16 & \refno{30} & 1 & 7 & 2 & 333337895444113\\
+\rowcolor{fog}
+144197 & 346 & 116770 & 18 & \refno{31} & 5 & 3 & 2 & 488129255426926\\
+288787 & 500 & 242056 & 22 & \refno{30} & 6 & 7 & 2 & 6478547762492779\\
+\rowcolor{fog}
+295458 & 501 & 247909 & 23 & \refno{31} & 6 & 3 & 2 & 6807293765461829\\
+652054 & 753 & 564993 & 27 & \refno{33} & 1 & 5 & 2 & 125913020052065485\\
+}
+\end{document}
+

@@ -1,0 +1,358 @@
+Python 3.14.4 | tasks 30 | jobs 4
+Group characters via fresh GAP run
+[01/30] PASS quartic_sizes          65.06s
+Fields 504 56
+Raw conductor triples 17241 after directed bounds and 40,80,80 559 other triples in the supplied list []
+Ordinary scales {False: 1041, True: 103}
+Ordinary spectra {(False, 'mixed', 'raw'): 79, (False, 'rational', 'raw'): 130, (False, 'rational', 'kept'): 130, (False, 'mixed', 'kept'): 33, (True, 'mixed', 'raw'): 39, (True, 'mixed', 'kept'): 20, (True, 'rational', 'raw'): 87, (True, 'rational', 'kept'): 40}
+Signed ray counts (8, 12, 24) {('ours', False): 769, ('paper', False): 820}
+Signed dimensions, axes, spectra (8, 12, 24) 172 11 1
+Signed ray counts (5, 40, 40) {('ours', True): 229, ('paper', True): 230}
+Signed dimensions, axes, spectra (5, 40, 40) 50 3 0
+[02/30] PASS integral_all           88.32s
+Codegrees 7924 dimensions 2069 largest 599882556
+Aggregate row search Counter({'frames': 25121, 'splits': 18078, 'profiles': 7924, 'BPS': 6934, 'positive': 3370, 'kernels': 1733, 'sign': 1581})
+Slices and joins Counter({'duals': 668, 'tables': 394, 'unique': 86})
+Center Counter({'S': 92, 'subrings': 86, 'signs': 75, 'v': 38})
+All second and third forms Counter({2: 570, 3: 451})
+Tables with S, S+V, S+U, both, all four PSD conditions 38 34 38 34 18
+Triples before and after 1145 91
+With PSD subsets (mask, tables, triples) [(0, 34, 1145), (1, 33, 1062), (2, 34, 1013), (3, 33, 954), (4, 26, 275), (5, 25, 251), (6, 25, 220), (7, 24, 210), (8, 26, 219), (9, 26, 206), (10, 26, 200), (11, 26, 194), (12, 19, 109), (13, 19, 103), (14, 19, 93), (15, 18, 91)]
+Catalogue by 343 entries [3, 4, 5, 6, 15, 19, 22, 25, 26, 27, 28]
+Unmatched (D, self-duals) [(96, 7), (112, 5), (112, 7), (136, 7), (156, 5), (160, 5), (160, 7)]
+Fusion subring count distribution [(4, 4), (9, 4), (10, 5), (17, 4), (18, 4), (19, 1), (22, 1), (26, 17), (31, 4), (33, 2), (36, 4), (37, 2), (39, 1), (43, 2), (47, 6), (49, 1), (54, 1), (78, 1), (91, 4), (93, 2), (104, 4), (119, 8), (121, 2), (134, 1), (249, 1)]
+All product subrings 4264 restrictions with label 29848 after restricting to support 11297
+Global obstruction 800/9
+Excluded by local condition 5.4 20 2 (1, 3) actions without that condition 0
+Match 5.10 7 (1, 1) (1, -1, 0, 0, 0) rows [10, 11]
+Global obstruction 800/3
+Excluded by local condition 5.17 60 6 (1, 3) actions without that condition 0
+Match 6.1.4 3 (2,) None rows [17]
+Match 6.1.6 6 (1,) None rows [2]
+Match 6.1.21 3 (2,) None rows [16]
+Strict weak integrality Counter({'profiles': 19, 'actions': 18, 'BPS': 17, 'paired': 4}) rings [2, 10, 11, 16, 17]
+Even commutative, rank 7 {'profiles': 7924, 'splits': 18078, 'rows': 25121, 'trace': 15658, 'kernels': 4319, 'indicators': 3627, 'duals': 982, 'tensors': 561, 'classes': 188, 'subrings': 188, 'fixed': 170, 'final': 44}
+v3 at 7224 dims [1, 1, 2, 3, 3, 12, 84] selfdual 7 status [4, 48, 2] quotient failures [] rank six [(1, 1, 2, 3, 3, 12)] not listed [(1, 1, 2, 3, 3, 12)]
+v3 at 7224 dims [1, 1, 2, 3, 3, 12, 84] selfdual 5 status [2, 8, 0] quotient failures [] rank six [(1, 1, 2, 3, 3, 12)] not listed [(1, 1, 2, 3, 3, 12)]
+v3 at 240 dims [1, 1, 2, 6, 6, 9, 9] selfdual 7 status [2, 24, 6] quotient failures [9, 9] rank six [] not listed []
+v3 at 7224 dims [1, 3, 3, 6, 7, 8, 84] selfdual 5 status [2, 16, 0] quotient failures [] rank six [(1, 3, 3, 6, 7, 8)] not listed []
+v3 at 560 dims [1, 1, 2, 2, 10, 15, 15] selfdual 7 status [2, 16, 2] quotient failures [15, 15] rank six [] not listed []
+[03/30] PASS one_arithmetic         131.82s
+Repeated §16 records 43
+Finite §16 single {'prefix': 20518, 'det': 54325, 'progression': 2023} broad 465 with early cut 287
+Extra table 5 (4, 8, 8, 36, 40) 12 12 sign count 0
+Extra table 5 (4, 8, 8, 36, 40) 12 12 sign count 0
+Extra table 5 (4, 8, 8, 40, 40) 6 4 sign count 0
+Extra table 5 (4, 8, 8, 40, 40) 6 4 sign count 0
+§16 all static frames, including earlier conjugations {('single', 'specs'): 178, ('single', 'original'): 1390, ('single', 'orbits'): 1380, ('single', 'orient orbits'): 1970}
+Quotients and products by canonical orientation {('single', 'inputs'): 1970, ('single', 'trials'): 268, ('single', 'quotients'): 112, ('single', 'height'): 112, ('single', 'tables'): 4}
+[04/30] PASS klein                  70.04s
+Denominator tuples (3050, 57120, 2282, 2369)
+Parities (170, 567, 1954, 115) in 906 tuples. With field choices 2956
+Cubic cases [7, 13] frame types 485
+Heights and indicators Counter({'R': 1756, 'K': 534, 'M': 491, 'R!': 15, 'K!': 13})
+Index records with both special Klein tests off Counter({(4, 20, 20): 18, (6, 6, 12): 12, (8, 8, 8): 12, (4, 16, 16): 4, (8, 8, 16): 4, (4, 32, 32): 2, (4, 16, 80): 1})
+High-index records with both special Klein tests off Counter({('K', 4, 20, 20, 5, 2, 20): 12, ('R', 4, 20, 20, 8, 40): 12})
+Extra records by reason Counter({'20': 18, 'units': 6, '80': 1})
+Every fusion subcategory passes, grouped by triple and subcategory count Counter({((8, 8, 8), 5): 9, ((6, 6, 12), 8): 6, ((6, 6, 12), 6): 6, ((4, 16, 16), 7): 4, ((8, 8, 8), 7): 3, ((4, 32, 32), 8): 2, ((8, 8, 16), 4): 2, ((8, 8, 16), 6): 2})
+Associative tables in the ordinary output Counter({((8, 8, 8), 'C4', None): 9, ((6, 6, 12), 'Klein', 32): 6, ((6, 6, 12), 'C4', None): 6, ((8, 8, 8), 'Klein', None): 3, ((8, 8, 16), 'C4', None): 2, ((8, 8, 16), 'Klein', None): 2})
+[05/30] PASS pair_stress            166.61s
+5 {'loose': 2221843, 'indices': 785, 'union': 1205, 'disjoint': 179, 'mixed': 718} 57.88
+8 {'loose': 151489, 'indices': 673, 'union': 578, 'disjoint': 68, 'mixed': 364} 86.081
+12 {'loose': 73498, 'indices': 186, 'union': 200, 'disjoint': 26, 'mixed': 573} 7.619
+13 {'loose': 36969, 'indices': 58, 'union': 64, 'disjoint': 21, 'mixed': 54} 0.465
+17 {'loose': 838, 'indices': 24, 'union': 20, 'disjoint': 12} 0.106
+21 {'loose': 583, 'indices': 16, 'union': 24, 'disjoint': 6} 0.126
+24 {'loose': 394, 'indices': 62, 'union': 40, 'disjoint': 10, 'mixed': 4} 0.144
+28 {'loose': 66, 'indices': 0} 0.138
+29 {'loose': 242, 'indices': 6, 'union': 10, 'disjoint': 6} 0.097
+33 {'loose': 2, 'indices': 0} 0.127
+Expanded ranges {'loose': 2485924, 'indices': 1810, 'union': 2141, 'disjoint': 328, 'mixed': 1713}
+Following only additional rows 1296
+Independent §15 end {'rows': 1296, 'partial': 499, 'completed': 678, 'products': 88, 'parity': 500, 'mode': 68, 'W mod 2': 4, 'Klein': 6, 'cyclic': 58}
+[06/30] PASS one_end                45.48s
+Table repeated 8 (4, 7, 7, 7, 7) 3 1 signs [(1, 0, 0, 1, 1, 0, 0)] match (31, (0, 1, 2, 6, 5, 3, 4))
+Table repeated 8 (4, 7, 7, 7, 7) 3 1 signs [(1, 1, 0, 0, 0, 0, 1)] match (31, (0, 6, 1, 2, 3, 4, 5))
+Table single 5 (4, 5, 5, 16, 16) 6 2 signs [(1, 1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1, -1)] match None
+Twin with static 4 inverted. Simple, all global quotients pass. Modular obstruction identities hold.
+Independent frame order to displayed twin (0, 4, 5, 3, 1, 2, 6)
+Table single 5 (5, 5, 8, 8, 8) 6 2 signs [(1, 1, 1, 1, 0, 0, 1)] match None
+Twin with static 8 inverted. Simple, all global quotients pass. Modular obstruction identities hold.
+Independent frame order to displayed twin (0, 3, 1, 2, 4, 5, 6)
+Table single 8 (4, 8, 8, 16, 16) 2 1 signs [(1, 0, 0, 1, 0, 0, 1)] match (21, (0, 5, 6, 4, 2, 3, 1))
+Table single 12 (4, 8, 8, 8, 12) 4 2 signs [(1, 1, 1, 1, -1, -1, 1)] match None
+Rational 12, indicator evaluation 8, conflicting 1/6 and 1/12
+§16 all static frames, including earlier conjugations {('repeated', 'specs'): 33, ('repeated', 'original'): 727, ('repeated', 'orbits'): 715, ('repeated', 'orient orbits'): 524, ('single', 'specs'): 283, ('single', 'original'): 3093, ('single', 'orbits'): 3081, ('single', 'orient orbits'): 4762}
+Quotients and products by canonical orientation {('repeated', 'inputs'): 514, ('repeated', 'near-group'): 2, ('repeated', 'trials'): 1046, ('repeated', 'quotients'): 398, ('repeated', 'height'): 326, ('repeated', 'tables'): 2, ('repeated', 'with signs'): 2, ('repeated', 'signs'): 2, ('single', 'inputs'): 4762, ('single', 'trials'): 307, ('single', 'quotients'): 79, ('single', 'height'): 79, ('single', 'tables'): 9, ('single', 'with signs'): 4, ('single', 'signs'): 5}
+Twins, central counts -4 -4 capacity 14 < 16
+[07/30] PASS descent_columns        53.38s
+Through c= 5 [{'bases': 47427, 'signed': 2405, 'both': 52, 'last': 4}, {'bases': 1578, 'signed': 145, 'both': 0}]
+Through c= 8 [{'bases': 77423, 'signed': 3863, 'both': 110, 'last': 23}, {'bases': 3145, 'signed': 644, 'both': 0}]
+Through c= 12 [{'bases': 111526, 'signed': 5043, 'both': 157, 'last': 27}, {'bases': 4024, 'signed': 675, 'both': 4}]
+Through c= 13 [{'bases': 114665, 'signed': 5091, 'both': 157, 'last': 27}, {'bases': 4339, 'signed': 675, 'both': 4}]
+§12.6 complete spectra [{'bases': 136778, 'signed': 5219, 'both': 164, 'last': 27}, {'bases': 6623, 'signed': 729, 'both': 4}]
+§12 W^4 by direct substitution 4992457 23695
+§12 c, supplement, assignment and comparison counts 8 (((0, 1), (3, 4)), (4, 4, 8)) (((4, 1), (1, 4)), (4, 4, 8)) [2, 18, 2, 0]
+§12 c, supplement, assignment and comparison counts 8 (((0, 1), (2, 7), (3, 4)), (4,)) (((4, 1), (1, 4)), (4, 4, 8)) [6, 18, 6, 4]
+§12 c, supplement, assignment and comparison counts 12 (((2, 1), (4, 4)), (4, 4, 4)) (((6, 1),), (4, 6, 6, 10, 10)) [1, 4, 0, 0]
+§12 c, supplement, assignment and comparison counts 12 (((2, 1), (4, 4)), (4, 4, 4)) (((6, 1),), (4, 4, 10, 10, 12)) [1, 4, 0, 0]
+§12 c, supplement, assignment and comparison counts 12 (((2, 1), (4, 4)), (4, 4, 4)) (((6, 1), (2, 20)), (4, 10, 10)) [1, 20, 2, 0]
+Four c=8 pairs remain after additional mixed powers 0..6. No half-mass subset.
+[08/30] PASS cubic_shapes           98.42s
+Cubic units 7 trace norm through 31 44
+companions 7 5282 18571 [13]
+rational 7 33 35 13
+double 7 377 24 4
+Cross-comparing every retained tuple at 7
+Cubic units 9 trace norm through 31 32
+companions 9 3237 7803 [7]
+rational 9 20 14 10
+double 9 220 2 0
+Cross-comparing every retained tuple at 9
+Cubic units 13 trace norm through 31 20
+companions 13 1147 12168 []
+rational 13 17 7 3
+double 13 157 0 0
+Cross-comparing every retained tuple at 13
+Cubic units 19 trace norm through 31 14
+rational 19 14 5 0
+Cross-comparing every retained tuple at 19
+Matched 17 + 4 input spectra of the row reconstruction.
+[09/30] PASS descent_bases          37.33s
+§12.6, independent trace and scale enumeration {'fields': 220, 'small': 136778, 'large': 6623}
+[10/30] PASS cubic_end              27.86s
+Ad12 to catalogue (0, 6, 2, 4, 1, 5, 3)
+Verified cubic frames and row systems 7 14 (7,) ((1, 1, 1), 14) {(True, 'frames'): 1, (True, 'gram'): 2}
+Verified cubic frames and row systems 7 28 (7,) ((0, 1, 3), 28) {(True, 'frames'): 13, (True, 'gram'): 26}
+Verified cubic frames and row systems 7 196 (7,) ((1, 3, 2), 28) {(True, 'frames'): 73, (True, 'gram'): 77}
+Verified cubic frames and row systems 7 2366 (7,) ((1, 1, 1), 14) {(True, 'frames'): 74, (True, 'gram'): 79}
+Verified cubic frames and row systems 7 56 (4, 8, 8, 8) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 59, (False, 'gram'): 354}
+Verified cubic frames and row systems 7 28 (7, 14, 14, 28) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 59, (False, 'gram'): 354}
+Verified cubic frames and row systems 7 56 (4, 4, 8, 28) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 145, (False, 'gram'): 526}
+disk sign, then odd exclusion 7 56 ((4, 0), (7, -7), (8, 0)) (1, 0, 0, 1, 1, -1, 1) 2352 9408
+disk sign, then odd exclusion 7 56 ((4, 0), (7, -7), (8, 0)) (1, 0, 0, 1, 1, -1, 1) 2352 9408
+disk sign, then odd exclusion 7 56 ((4, 0), (7, -7), (8, 0)) (1, 1, 1, 1, 0, 0, -1) 2352 9408
+Verified cubic frames and row systems 7 56 (4, 7, 7, 8) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 150, (False, 'gram'): 536}
+Verified cubic frames and row systems 7 784 (4, 4, 8, 16) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 150, (False, 'gram'): 536}
+Verified cubic frames and row systems 7 448 (4, 4, 16, 448) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 318, (False, 'gram'): 620}
+Verified cubic frames and row systems 9 72 (4, 4, 12, 24) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 414, (False, 'gram'): 740}
+Verified cubic frames and row systems 9 72 (4, 6, 6, 24) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 414, (False, 'gram'): 740}
+Verified cubic frames and row systems 9 72 (4, 6, 8, 12) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 414, (False, 'gram'): 740}
+Verified cubic frames and row systems 9 72 (4, 8, 8, 8) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 473, (False, 'gram'): 1094}
+Verified cubic frames and row systems 9 72 (6, 6, 6, 8) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 473, (False, 'gram'): 1094}
+Verified cubic frames and row systems 9 144 (4, 4, 8, 48) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 473, (False, 'gram'): 1094}
+Verified cubic frames and row systems 9 144 (4, 4, 12, 16) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 473, (False, 'gram'): 1094}
+Verified cubic frames and row systems 9 144 (4, 6, 6, 16) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 491, (False, 'gram'): 1094}
+Verified cubic frames and row systems 13 1040 (4, 4, 10, 16) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 491, (False, 'gram'): 1094}
+Verified cubic frames and row systems 13 1040 (4, 5, 5, 80) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 499, (False, 'gram'): 1106}
+Verified cubic frames and row systems 13 1040 (5, 5, 5, 16) () {(True, 'frames'): 74, (True, 'gram'): 79, (False, 'frames'): 507, (False, 'gram'): 1118}
+Counter({(False, 'gram'): 1118, (False, 'frames'): 507, (True, 'gram'): 79, (True, 'frames'): 74})
+{False: Counter({'norm': 430, 'divides': 430, 'all integral': 48, 'all positive': 34, 'integral': 32, 'signs': 30, 'odd first': 26, 'positive': 18, 'disk': 3}), True: Counter({'norm': 16, 'divides': 16, 'all integral': 4, 'all positive': 2, 'integral': 1, 'positive': 1})}
+[11/30] PASS quartic_rays           33.73s
+Fields 504 56
+Raw conductor triples 17241 after directed bounds and 40,80,80 559 other triples in the supplied list []
+Ray counts, False biquadratic and True cyclic {('ours', False): 145223, ('paper', False): 164947, ('ours', True): 71852, ('paper', True): 73204}
+Ordered source rays 8b1eaab2a1155de9b86fac5fbd98234257cc70e2a87c4486e8e689506ee29af0
+[12/30] PASS quartic_lattice        37.79s
+Fields 504 56
+Integral table (5, 15, 15) (480, 120, 60, 60) Pair(singleton=5, disc=5, trace=15, norm=45, ratio_trace=3) signed False odd diagonals 4
+Integral table (8, 12, 24) (526848, 186240, 152064, 107520) Pair(singleton=4, disc=8, trace=48, norm=288, ratio_trace=6) signed False odd diagonals 2
+Integral table (8, 12, 24) (7680, 1920, 1536, 1536) Pair(singleton=4, disc=8, trace=24, norm=72, ratio_trace=6) signed True odd diagonals 1
+Integral table (5, 40, 40) (423680, 189440, 113920, 70400) (5, 8, 8) signed False odd diagonals 1
+Integral table (5, 40, 40) (423680, 189440, 113920, 70400) (5, 8, 8) signed False odd diagonals 1
+Lattice index, full sphere and table checks {('cyclic', 'algebras'): 50, ('cyclic', 'unit vectors'): 1422, ('cyclic', 'frames'): 229, ('cyclic', 'tables'): 3, ('biquadratic', 'algebras'): 91, ('biquadratic', 'unit vectors'): 3796, ('biquadratic', 'frames'): 157, ('biquadratic', 'tables'): 1, ('signed', 'algebras'): 1, ('signed', 'unit vectors'): 12, ('signed', 'frames'): 1, ('signed', 'tables'): 1}
+[13/30] PASS inventory              1.27s
+Both table excerpts match rank7-v4.tex
+All printed catalogue dimensions, identifiers and multiplicities plus 99 moments checked
+33 tensors, all products, associativity, subrings, formal and simple polynomials, moments, maxima OK
+Modular necessary tests (group order and rational polynomial) [1, 8, 9, 10, 11, 13, 21, 23]
+Lines violating the fiber-functor divisibility condition [5, 6, 27]
+231 positive coordinates / all quotient and support comparisons. Proper 157 smaller than adjoint 111 square failures 41
+64 graph classes, ties [[(3, 4), (5, 4)], [(4, 5), (6, 5)], [(8, 3), (9, 3)], [(14, 3), (15, 3)], [(16, 6), (17, 6)], [(26, 6), (27, 6)]]
+64 graph classes, ties [[(3, 4), (5, 4)], [(4, 5), (6, 5)], [(8, 3), (9, 3)], [(14, 3), (15, 3)], [(16, 6), (17, 6)], [(26, 6), (27, 6)]]
+64 graph classes, ties [[(3, 4), (5, 4)], [(4, 5), (6, 5)], [(8, 3), (9, 3)], [(14, 3), (15, 3)], [(16, 6), (17, 6)], [(26, 6), (27, 6)]]
+107 generators / 70 pairs / all return tests, cutoffs and thresholds OK
+[14/30] PASS groups                 4.38s
+[ 7, 1 ] C7 row 1 catalogue to GAP (0, 1, 5, 3, 4, 2, 6)
+[ 16, 7 ] D16 row 3 catalogue to GAP (0, 1, 2, 3, 5, 4, 6)
+[ 16, 8 ] QD16 row 4 catalogue to GAP (0, 1, 2, 3, 4, 5, 6)
+[ 16, 9 ] Q16 row 3 catalogue to GAP (0, 1, 2, 3, 5, 4, 6)
+[ 22, 1 ] D22 row 7 catalogue to GAP (0, 1, 2, 4, 6, 5, 3)
+[ 24, 3 ] SL(2,3) row 15 catalogue to GAP (0, 1, 2, 3, 4, 5, 6)
+[ 39, 1 ] C13 : C3 row 18 catalogue to GAP (0, 1, 2, 3, 6, 4, 5)
+[ 42, 1 ] C7 : C6 row 28 catalogue to GAP (0, 1, 2, 5, 3, 4, 6)
+[ 52, 3 ] C13 : C4 row 19 catalogue to GAP (0, 2, 1, 3, 4, 5, 6)
+[ 55, 1 ] C11 : C5 row 24 catalogue to GAP (0, 1, 3, 2, 4, 5, 6)
+[ 120, 34 ] S5 row 22 catalogue to GAP (6, 0, 1, 5, 2, 4, 3)
+[ 360, 118 ] A6 row 25 catalogue to GAP (0, 1, 3, 5, 6, 2, 4)
+Twelve groups, eleven distinct catalogue tensors, 343 coefficients per group.
+[15/30] PASS partners               0.19s
+Hecke vacuum row over twist one, 60 S: [(Fraction(9, 1), Fraction(-4, 1)), (Fraction(9, 1), Fraction(4, 1)), (Fraction(15, 1), Fraction(0, 1)), (Fraction(12, 1), Fraction(0, 1)), (Fraction(3, 1), Fraction(0, 1)), (Fraction(6, 1), Fraction(-2, 1)), (Fraction(6, 1), Fraction(2, 1))]
+Row 30 reciprocals checked as the seven eigenvalues, one D, rational 4,5,20.
+NC 14 catalogue -> companion (0, 1, 2, 3, 5, 4, 6)
+NC 20 catalogue -> companion (0, 1, 2, 6, 3, 5, 4)
+NC 33 in Appendix A and two data files, catalogue -> companion (0, 6, 1, 2, 5, 3, 4)
+All seven printed spider characters on 49 products. Row 31 order unchanged, graph and T square OK.
+Level 6 recursion, twist, levels 12,13. Row 23 catalogue -> type D (0, 1, 2, 3, 4, 5, 6)
+Row 21, Weyl determinant ratios over cyclotomic 8, catalogue to weights [(0, 0), (1, 1), (0, 3), (3, 0), (2, 2), (1, 4), (4, 1)]
+[16/30] PASS structural             0.53s
+Six faces, five vertices, all 32 endpoint triples in their hull
+Point-mass projection on P^1(Z/4Z) gives the last vertex
+Small exterior matrices, including rank-four Haagerup and adjoint levels 6,7,8, agree
+Cyclic complement 2 prime kernel 11 row 7 catalogue to orbits (0, 1, 2, 4, 6, 5, 3)
+Cyclic complement 3 prime kernel 13 row 18 catalogue to orbits (0, 1, 2, 3, 6, 4, 5)
+Cyclic complement 4 prime kernel 13 row 19 catalogue to orbits (0, 2, 1, 3, 4, 5, 6)
+Cyclic complement 5 prime kernel 11 row 24 catalogue to orbits (0, 1, 3, 2, 4, 5, 6)
+Order 64, class sizes 1^4, 4^15, only the unit class fixed by scaling
+Order five, pairs [(6, 31, 186), (6, 32, 96), (6, 33, 66), (7, 18, 126)] last dimensions [(66, 2, 3)] orbit sums [(1, -1)] fail mod 11
+[17/30] PASS pair_sweep             23.79s
+Independent quadratic scan {'records': 76214, 'indices_seen': 7148040, 'mixed': 500, 'union': 406, 'disjoint': 71, 'max_n': 84, 'overlap': 674, 'enlarged_disjoint_records': 20, 'enlarged_extra_rows': 0}
+Rows, sorted within each prefix, SHA256 295ca99d1e3887b8c452e43d552d0bc6401d0f88ca50c05c89a192f6f8dd1abb
+[18/30] PASS upper_periods          4.12s
+11 5 vectors and 12 nonzero short elements
+7 low 6 one orbit
+7 high 20 {'norm': 60, 'possible positive minimum': 4}
+7 high T 34 (6, 7, 4) (2, 2, -2) norm 729 lower excess in millionths 999810
+7 high T 34 (8, 3, 6) (-2, 0, -2) norm 1 lower excess in millionths 327599
+7 high 34 {'norm': 87, 'possible positive minimum': 3, 'caps': 2}
+7 high T 48 (8, 12, 4) (-2, -4, 1) norm 1 lower excess in millionths 127434
+7 high T 48 (8, 12, 4) (2, 2, -2) norm 64 lower excess in millionths 138238
+7 high T 48 (12, 4, 8) (-4, 1, -3) norm 729 lower excess in millionths 356329
+7 high T 48 (12, 4, 8) (-4, 2, -4) norm 64 lower excess in millionths 778969
+7 high 48 {'norm': 254, 'possible positive minimum': 16, 'caps': 4}
+13 2 31 all orders, 6 least coefficient first
+13 5 4281 all orders, 981 least coefficient first
+13 6 11273 all orders, 2447 least coefficient first
+13 7 23693 all orders, 4952 least coefficient first
+13 8 43973 all orders, 8907 least coefficient first
+13 total 83251 17293 no norm one
+[19/30] PASS upper_end              0.13s
+Ratio lower bounds (billionths) 8 [91572509, 182114841, 82833273, 154843701, 452544791]
+Ratio lower bounds (billionths) 77 [14779005, 92783841, 11980352, 36733263, 183144054]
+Ratio lower bounds (billionths) 28 [192244354, 61535974, 4862538, 189976152, 39613372]
+W and gap (billionths) 5 7 16 140147103 139830091 p off zero > 60523684 billionths
+Energy bounds in billionths, lower 2028052846 upper 2025037279 gap at least 3015568
+W and gap (billionths) 5 9 16 167803629 166968660 p off zero > 90277777 billionths
+W and gap (billionths) 13 13 13 131615281 127227980 p off zero > 55114119 billionths
+Energy bounds in billionths, lower 2370091144 upper 2268660272 gap at least 101430872
+W and gap (billionths) 13 13 16 128810794 127227980 p off zero > 59921813 billionths
+Energy bounds in billionths, lower 2224257810 upper 2091083510 gap at least 133174301
+W and gap (billionths) 5 7 121 182690068 167112028 p off zero > 78602197 billionths
+[20/30] PASS cubic_bound            1.37s
+Unramified primes other than three 7 [61]
+Unramified primes other than three 9 [7]
+Unramified primes other than three 13 []
+Unramified primes other than three 19 [67]
+Outer conductors [31, 37, 43, 61, 63, 67, 73, 79, 91, 97, 103, 109, 117, 127, 133, 139, 151, 157, 163, 171]
+Split 31 {(4, 4, 4): [(0, 31), (1, 62), (3, 248), (4, 496)], (4, 4, 5): [(2, 124), (3, 248), (4, 496)], (4, 4, 6): [(2, 124), (3, 248), (4, 496)], (4, 4, 7): [(2, 124), (3, 248), (4, 496)], (4, 4, 8): [(0, 31), (1, 62)], (4, 5, 5): [(0, 31), (1, 62), (3, 248), (4, 496)], (4, 5, 6): [(0, 31)]}
+Inert 37 {'size': 109, 'parity': 75, 'odd': 74}
+Split 43 {(4, 4, 4): [(0, 43), (1, 86), (3, 344), (4, 688)], (4, 4, 5): [(2, 172), (3, 344), (4, 688)]}
+Inert 61 {'size': 10, 'parity': 6, 'odd': 5}
+Split 61 {(4, 4, 4): [(0, 61), (1, 122), (3, 488), (4, 976)]}
+Inert 63 {'size': 29, 'parity': 18, 'odd': 17}
+Split 63 {(4, 4, 4): [(0, 21), (1, 42), (3, 168), (4, 336)], (4, 5, 6): [(0, 7)]}
+Inert 67 {'size': 4, 'parity': 2, 'odd': 1}
+Split 67 {(4, 4, 4): [(0, 67), (1, 134)]}
+Inert 73 {'size': 4, 'parity': 2, 'odd': 1}
+Inert 79 {'size': 3, 'parity': 1}
+Inert 91 {'size': 5, 'parity': 3, 'odd': 2}
+Inert 97 {'size': 3, 'parity': 1}
+Inert 103 {'size': 2}
+Inert 109 {'size': 2}
+Inert 117 {'size': 3, 'parity': 1, 'odd': 1}
+Inert 127 {}
+Inert 133 {}
+Inert 139 {}
+Inert 151 {}
+Inert 157 {}
+Inert 163 {}
+Inert 171 {}
+[21/30] PASS upper_sieve            3.46s
+Parent cut 3420 35 pairs 35 phase records
+Threshold 256 positive [(5, 7, 16), (5, 7, 121), (5, 7, 256), (5, 9, 16), (13, 13, 13), (13, 13, 16), (28, 7, 7)]
+Threshold 256 descent [(5, 7, 16, 16), (5, 7, 121, 121), (5, 7, 256, 256), (5, 9, 16, 16), (5, 9, 256, 256), (8, 7, 49, 49), (28, 7, 7, 7), (56, 7, 7, 7), (77, 7, 7, 7)]
+Threshold 512 positive [(5, 7, 16), (5, 7, 121), (5, 7, 361), (5, 7, 512), (5, 9, 16), (13, 13, 13), (13, 13, 16), (28, 7, 7)]
+Threshold 512 descent [(5, 7, 16, 16), (5, 7, 121, 121), (5, 7, 361, 361), (5, 7, 512, 512), (5, 9, 16, 16), (5, 9, 512, 512), (8, 7, 49, 49), (28, 7, 7, 7), (56, 7, 7, 7), (77, 7, 7, 7)]
+[22/30] PASS quartic_fields         3.37s
+Fields 504 56
+Raw conductor triples 17241 after directed bounds and 40,80,80 559 other triples in the supplied list []
+Pell coordinates agree for all 559 fields. Relative generators {'fields': 55, 'traces': 471372, 'possible norm': 548, 'maximum cap': 741}
+[23/30] PASS pair_end               24.53s
+All 343 ordered products agree under (0, 4, 5, 2, 3, 1, 6)
+Independent §15 end {'rows': 745, 'partial': 297, 'completed': 369, 'products': 54, 'parity': 294, 'mode': 56, 'Klein': 12, 'cyclic': 41, 'survive': 1, 'five': 2}
+[24/30] PASS quartic_static         0.38s
+Strict lower bound on W, rounded down 7924312873 / 10^11
+Signed column orbits without/with interchange of the eights 11 7
+Oriented signed triple ((-1, -1, 1), (-1, 0, 0), (0, 0, -2), (0, 2, 0), (1, -1, -1), (1, -1, 1)) witness ((5, 3, 2), (9, 12, 2), Fraction(46, 1))
+Oriented signed triple ((-1, -1, 1), (-1, 1, -1), (0, 0, 2), (0, 2, 0), (1, -1, -1), (1, 0, 0)) witness ((3, 4, 6), (9, 9, 5), Fraction(46, 1))
+Oriented signed triple ((-1, -1, 1), (-1, 1, 1), (0, 0, -2), (0, 2, 0), (1, -1, 1), (1, 0, 0)) witness ((2, 4, 6), (9, 12, 2), Fraction(46, 1))
+Oriented signed triple ((-1, 0, 0), (-1, 1, 1), (0, -2, 0), (0, 0, -2), (1, -1, 1), (1, 1, -1)) witness ((3, 4, 1), (9, 9, 5), Fraction(46, 1))
+Before/after short subsets/positive indicator 42 4 2
+Eight LP margins in billionths, rounded down [346606, 422358, 889710, 563126, 917878, 687567, 436257, 436257]
+Triple range and 105 pair resultants 3 16 105 M, L 18480 52178260637931645010732646400
+Triple range and 105 pair resultants 3 16 105 M, L 18480 52178260637931645010732646400
+[25/30] PASS cubic_signed           12.31s
+Rational E, singleton four and ratio count 7 [(35, (0, 0, 1), 7, 5)] 2329 5
+Signed 7 282 ratios, cutoff 97 bits, 9485 primitive elements, 1 nonpositive
+Signed 7 (282, 624169, 97, 9485, 55, 4) {((0, 0, 1), 14, (1, 1, 1), 14, 7): set(), ((1, 3, 2), 28, (0, 1, 3), 28, 7): {(0, -1, 1)}, ((-3, 3, 22), 196, (1, 3, 2), 28, 7): set(), ((-9, 63, 187), 2366, (1, 1, 1), 14, 7): set()}
+Sole survivor ruled out by disjoint minima [((Fraction(17264206438017, 2199023255552), Fraction(69056876007705, 8796093022208)), (Fraction(1354498334337, 4398046511104), Fraction(5418037301529, 17592186044416))), ((Fraction(149378557197403815936, 71536532074782598745), Fraction(74689403703917543424, 35768245521057048325)), (Fraction(138113752015410, 27355128025369), Fraction(34528412876034, 6838774161025))), ((Fraction(25530947024673908313, 418549832590473373273), Fraction(12765611166270482181, 209274849679117379333)), (Fraction(57121475395584, 88821520683289), Fraction(14280365703168, 22205366034049)))]
+Rational E, singleton four and ratio count 9 [(36, (0, 0, 1), 9, 4)] 1469 0
+Signed 9 14 ratios, cutoff 45 bits, 1257 primitive elements, 0 nonpositive
+Signed 9 (14, 477, 45, 1257, 7, 0) {}
+Rational E, singleton four and ratio count 13 [] 497 0
+[26/30] PASS quartic_finite         2.19s
+Relative unit lattice check [(7, 1, 29), (9, 1, 205)]
+Independent quartic finite enlargement {'relative': 1755, 'square_class': 1755, 'trace_ray': 20343}
+First survivors at U_j^2 []
+[27/30] PASS quartic_bridges        15.04s
+Fields 504 56
+Coarse quartic fields 36
+Worst mixed target bound before terms in F_+ 3772330262401/1000000000000
+Coefficients of sqrt(12) in 48*d_i/D [[-1, -1, -1, 0, 0, 0, 2]]
+Signed dimensions 172
+Signed axes 8 17/48 1/8 multiplicity 1
+Signed axes 8 29/108 1681/23328 multiplicity 1
+Signed axes 8 29/72 1681/10368 multiplicity 1
+Signed axes 8 29/96 1681/18432 multiplicity 1
+Signed axes 8 5/12 25/288 multiplicity 1
+Signed axes 8 5/12 49/288 multiplicity 1
+Signed axes 8 7/24 0 multiplicity 1
+Signed axes 8 7/24 49/1152 multiplicity 1
+Signed axes 8 7/24 49/648 multiplicity 1
+Signed axes 12 1/4 121/3888 multiplicity 1
+Signed axes 24 11/36 169/1944 multiplicity 1
+Original finite quartic stage, restricted to one monomial {'nominal': 2060, 'outside_strict_bounds': 966, 'D>P': 7, 'nonprincipal>=223': 961, 'nonprincipal<=1': 0, 'U_j^2_nonintegral': 2060}
+[28/30] PASS triple_scan            50.33s
+Quadratic discriminant 5. Bounded profiles: 18384
+(5, True) indices 161 max n 63
+(5, False) indices 7 max n 10
+  E off the Perron pair (5, 4, 1, 4, 3, 24, 5, Fraction(5, 12), 123)
+  E off the Perron pair (5, 5, 1, 3, 2, 60, 5, Fraction(5, 12), 123)
+  E off the Perron pair (5, 5, 2, 10, 1, 10, 3, Fraction(2, 5), 18)
+  E off the Perron pair (5, 5, 2, 10, 2, 20, 4, Fraction(7, 20), 47)
+  E off the Perron pair (5, 5, 2, 10, 4, 50, 6, Fraction(9, 25), 322)
+  E off the Perron pair (5, 5, 2, 10, 6, 130, 8, Fraction(47, 130), 2207)
+  E off the Perron pair (5, 5, 2, 10, 8, 340, 10, Fraction(123, 340), 15127)
+(8, True) indices 19 max n 15
+Repeated aggregate 2 10 6 ((1, 5, 6), Fraction(9, 2))
+Repeated aggregate 3 6 3 ((1, 5, 5), Fraction(1, 6))
+Repeated aggregate 3 6 3 ((1, 5, 5), Fraction(3, 2))
+Terminal tensor checks {(5, True): Counter({'lambda': 285, 'H': 198, 'fractional': 184, 'G': 159, 'negative_only': 17, 'aggregate': 15, 'lines': 12}), (5, False): Counter({'lambda': 2922, 'H': 210, 'fractional': 210, 'G': 135}), (8, True): Counter({'lambda': 3})}
+Mixed dimension rows by conductor and positive flag Counter({(5, False): 13258, (5, True): 242, (8, True): 1})
+[29/30] PASS one_unbounded          11.90s
+Recomputed symbolic records 311 Counter({5: 298, 8: 13})
+Symbolic: independent blocks, signs and complementary minors {'frames': 144, 'records': 45, 'initial': 1472, 'unique': 60} max n {5: 218, 8: 86}
+Unbounded last codegree {'raw': 311, 'sevens': 7, 'odd cubic': 2, 'initial frames': 1472, 'records': 45, 'frames': 60, 'record-frame pairs': 144}
+Unit bounds {5: 218, 8: 86} record/index pairs 795 traces 47
+Archive trace primes independently rechecked 276 entries for 47 different traces
+Traces 47 max prime in T_n-2 11862575248703
+Trial division of T_n-2 {'records and indices': 795, 'all possible k with repetitions': 7148765, 'different scalar problems': 314, 'k tests': 2927033}
+Before the five-adic test [(60, 9000), (60, 9000), (180, 9000), (180, 9000)]
+[30/30] PASS geometry               17.03s
+frame 1 face 1 certified, cells 15903 max depth 26
+frame 1 face 2 certified, cells 15903 max depth 26
+frame 1 face 3 certified, cells 243 max depth 22
+frame 2 face 1 certified, cells 4777 max depth 19
+frame 2 face 2 certified, cells 14883 max depth 20
+frame 2 face 3 certified, cells 1481 max depth 20
+All 30 selected audit checks passed in 264.3s.

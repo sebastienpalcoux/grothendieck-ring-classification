@@ -1,0 +1,266 @@
+CPython 3.14.4 | archived checksums verified 49 | tasks 33 | jobs 3
+[01/33] PASS baseline/arithmetic_certificate/quartic_high.py 10.67s
+Fields 504 56
+Large-height conductor triples 36
+Mixed tails Counter({'outer': 10}) 2
+Rational tails [((5, 15, 15), 5, 8, 0), ((5, 15, 15), 5, 9, 0), ((5, 15, 15), 7, 7, 1)]
+Rational profiles Counter({'third': 771, 'local': 434}) 11
+Mixed profiles Counter({'outer': 775, 'targets': 461, 'third': 117}) 12
+[02/33] PASS baseline/arithmetic_certificate/quartic_high_dyad.py 1.03s
+Anisotropic [(64, 0), (32, 0), (64, 0), (160, 0), (112, 0)]
+Conductor 20 ([4, 4], 32) 4
+[03/33] PASS baseline/arithmetic_certificate/quartic_r23_descent.py 21.44s
+Fields 504 56
+Quartic biquadratic (164947, 1041, 130, 33, 91, 157, 1) (172, 11, 1)
+Quartic cyclic (73204, 103, 40, 20, 50, 229, 3) (50, 3, 0)
+Quartic descent complete. The unique table is the level 13 adjoint ring.
+[04/33] PASS baseline/cubic_certificate/cubic_r23_descent.py 2.11s
+Rational intrinsic dimension 7 [(35, (0, 0, 1), 7, 5)]
+Companions, maximal M, additional primes 7 5282 18571 [13]
+Singleton four, companion count and possible ratios 7 2329 [(9, 12, 4), (3, 8, 4), (9, 24, 12), (1, 4, 4), (3, 12, 12)]
+Ratios, maximal r, bits, primitive elements, triples, spectra 7 (282, 624169, 97, 9485, 55, 4)
+   Z,L,W,M,F,ratios (0, 0, 1) 14 (1, 1, 1) 14 7 []
+   Z,L,W,M,F,ratios (1, 3, 2) 28 (0, 1, 3) 28 7 [(0, -1, 1)]
+   Z,L,W,M,F,ratios (-3, 3, 22) 196 (1, 3, 2) 28 7 []
+   Z,L,W,M,F,ratios (-9, 63, 187) 2366 (1, 1, 1) 14 7 []
+Rational intrinsic dimension 9 [(36, (0, 0, 1), 9, 4)]
+Companions, maximal M, additional primes 9 3237 7803 [7]
+Singleton four, companion count and possible ratios 9 1469 []
+Ratios, maximal r, bits, primitive elements, triples, spectra 9 (14, 477, 45, 1257, 7, 0)
+Rational intrinsic dimension 13 []
+Companions, maximal M, additional primes 13 1147 12168 []
+Singleton four, companion count and possible ratios 13 497 []
+[05/33] PASS checks/cubic.py 13.14s
+Ad12, permutation to the catalogue (0, 6, 2, 4, 1, 5, 3)
+Four rational codegrees {'spectra': 17, 'frames': 507, 'Gram': 1118, 'Frobenius': 430, 'integral': 32, 'nonnegative': 18, 'indicator signs': 30, 'disk': 3}
+Second cubic orbit {'spectra': 4, 'frames': 74, 'Gram': 79, 'Frobenius': 16, 'integral': 1, 'nonnegative': 1}
+[06/33] PASS baseline/cubic_certificate/cubic_r23_units.py 11.92s
+Cubic conductors at least 31 tested 20
+Companions, maximal M, additional primes 7 5282 18571 [13]
+Double shapes, preliminary, final 7 377 24 4
+  Z, L, W, M, F (0, 0, 1) 14 (1, 1, 1) 14 7
+  Z, L, W, M, F (1, 3, 2) 28 (0, 1, 3) 28 7
+  Z, L, W, M, F (-3, 3, 22) 196 (1, 3, 2) 28 7
+  Z, L, W, M, F (-9, 63, 187) 2366 (1, 1, 1) 14 7
+Four double spectra: trace, residue, lattice and product tests passed.
+Rational shapes, scales, spectra 7 33 35 13
+  Z, L, f_i (3, 8, 4) 56 (4, 8, 8, 8)
+  Z, L, f_i (3, 8, 4) 112 (4, 4, 4, 16)
+  Z, L, f_i (1, 4, 4) 28 (7, 14, 14, 28)
+  Z, L, f_i (1, 4, 4) 56 (4, 4, 7, 56)
+  Z, L, f_i (1, 4, 4) 56 (4, 4, 8, 28)
+  Z, L, f_i (1, 4, 4) 56 (4, 7, 7, 8)
+  Z, L, f_i (35, 100, 48) 784 (4, 4, 8, 16)
+  Z, L, f_i (17, 56, 40) 364 (4, 7, 28, 28)
+  Z, L, f_i (17, 56, 40) 364 (4, 14, 14, 14)
+  Z, L, f_i (17, 56, 40) 364 (7, 7, 7, 28)
+  Z, L, f_i (17, 56, 40) 448 (4, 4, 16, 448)
+  Z, L, f_i (16, 72, 81) 567 (7, 7, 27, 189)
+  Z, L, f_i (16, 72, 81) 567 (7, 9, 27, 27)
+Companions, maximal M, additional primes 9 3237 7803 [7]
+Double shapes, preliminary, final 9 220 2 0
+Rational shapes, scales, spectra 9 20 14 14
+  Z, L, f_i (1, 4, 4) 72 (3, 6, 12, 24)
+  Z, L, f_i (1, 4, 4) 72 (3, 8, 8, 24)
+  Z, L, f_i (1, 4, 4) 72 (4, 4, 12, 24)
+  Z, L, f_i (1, 4, 4) 72 (4, 6, 6, 24)
+  Z, L, f_i (1, 4, 4) 72 (4, 6, 8, 12)
+  Z, L, f_i (1, 4, 4) 72 (4, 8, 8, 8)
+  Z, L, f_i (1, 4, 4) 72 (6, 6, 6, 8)
+  Z, L, f_i (1, 4, 4) 144 (4, 4, 4, 16)
+  Z, L, f_i (3, 8, 4) 144 (4, 4, 4, 48)
+  Z, L, f_i (9, 12, 4) 144 (3, 4, 24, 48)
+  Z, L, f_i (9, 12, 4) 144 (3, 6, 8, 48)
+  Z, L, f_i (9, 12, 4) 144 (4, 4, 8, 48)
+  Z, L, f_i (9, 12, 4) 144 (4, 4, 12, 16)
+  Z, L, f_i (9, 12, 4) 144 (4, 6, 6, 16)
+Companions, maximal M, additional primes 13 1147 12168 []
+Double shapes, preliminary, final 13 157 0 0
+Rational shapes, scales, spectra 13 17 7 3
+  Z, L, f_i (317, 120, -80) 1040 (4, 4, 10, 16)
+  Z, L, f_i (317, 120, -80) 1040 (4, 5, 5, 80)
+  Z, L, f_i (317, 120, -80) 1040 (5, 5, 5, 16)
+Rational shapes, scales, spectra 19 14 5 0
+Cubic indicators on 21 spectra before parity 3
+  c, f_i, k, moments 3 and 4 7 (4, 4, 8, 28) 5 217 20252
+  c, f_i, k, moments 3 and 4 7 (4, 4, 8, 28) 5 345 39828
+  c, f_i, k, moments 3 and 4 7 (4, 7, 7, 8) 5 269 27746
+[07/33] PASS checks/two.py 17.85s
+Initial bounds checked for small H, large H and large h
+HeckeDual, permutation to the catalogue (0, 4, 5, 2, 3, 1, 6)
+h*9 (9, -11, -4, 5, 5, 1, -1) v (0, 1, 2, 2, 2, 4, 5) nu (1, 1, 1, 1, -1, 1, 1)
+Two moving pairs {'prefix': 76214, 'mixed indices': 500, 'union': 406, 'disjoint rows': 71, 'max n': 84, 'indices with B': 1316, 'mixed rows': 674, 'partial': 297, 'static': 369, 'tensors': 54, 'parities': 294, 'modes': 56, 'Klein': 12, 'cyclic': 41, 'four with two fives': 2}
+Survivors [(5, (4, 5, 20), 2, 15, 6, Fraction(4, 3))]
+[08/33] PASS checks/repeat.py 1.31s
+Row 31 (0, 1, 2, 6, 3, 4, 5) signs (1, 0, 0, 1, 0, 0, 1)
+Row 31 (0, 6, 1, 2, 3, 4, 5) signs (1, 1, 0, 0, 0, 0, 1)
+Repeated codegrees {'arithmetic': 43, 'frames': 727, 'oriented': 526, 'B': 516, 'near group': 4, 'seven projections': 12, 'seven quotients': 1, 'quotients': 398, 'height': 326, 'triples': 2}
+[09/33] PASS checks/three.py 15.46s
+  repeated (5, 4, 2, 10, 2, 10, 6) at ((1, 5, 6), Fraction(9, 2))
+  repeated (5, 4, 3, 6, 3, 6, 3) at ((1, 5, 5), Fraction(1, 6))
+  repeated (5, 4, 3, 6, 3, 6, 3) at ((1, 5, 5), Fraction(3, 2))
+5, Perron Counter({'profiles': 18384, 'delta': 418, 'rational': 285, 'rows': 242, 'both': 198, 'spectra': 161, 'first': 159, 'max n': 63, 'repeated': 15, 'invertibles': 12, 'fractional': 3})
+5, other Counter({'rows': 13258, 'rational': 2922, 'both': 210, 'first': 135, 'delta': 12, 'max n': 10, 'spectra': 7})
+8 Counter({'delta': 22, 'spectra': 19, 'max n': 15, 'rational': 3, 'rows': 1})
+All overlapping configurations excluded.
+[10/33] PASS checks/tail.py 4.99s
+Unbounded last codegree {'raw': 311, 'sevens': 7, 'odd cubic': 2, 'initial frames': 1472, 'records': 45, 'frames': 60, 'record-frame pairs': 144}
+Unit bounds {5: 218, 8: 86} record/index pairs 795 traces 47
+Last trial c, prefix, C, n, k, J, v5(k) 5 (4, 5, 8, 20) 10 60 9000 1025919623 3
+Last trial c, prefix, C, n, k, J, v5(k) 5 (4, 5, 8, 20) 10 180 9000 12292215536590077534935149903455623 3
+Last trial c, prefix, C, n, k, J, v5(k) 5 (4, 5, 8, 20) 10 60 9000 1025919623 3
+Last trial c, prefix, C, n, k, J, v5(k) 5 (4, 5, 8, 20) 10 180 9000 12292215536590077534935149903455623 3
+Last-codegree tests {'divisors': 625688, 'codegrees': 4}
+[11/33] PASS checks/extra.py 0.11s
+Quadratic descent at five, fourth powers 4992457 23695
+Cyclic case, size and squared norm lower bound [(13, 57), (10, 52), (7, 47)]
+[12/33] PASS checks/one.py 14.50s
+Terminal 5 (4, 5, 5, 16, 16) index 6 j 2 admissible signs [(1, 1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1, -1)]
+Terminal 5 (5, 5, 8, 8, 8) index 6 j 2 admissible signs [(1, 1, 1, 1, 0, 0, 1)]
+Terminal 8 (4, 8, 8, 16, 16) index 2 j 1 admissible signs [(1, 0, 0, 1, 0, 0, 1)]
+PSU35, permutation to the catalogue (0, 5, 6, 4, 3, 2, 1)
+Terminal 12 (4, 8, 8, 8, 12) index 4 j 2 admissible signs [(1, 1, 1, 1, -1, -1, 1)]
+Finite last codegree {'spectra': 287, 'frames': 3093, 'oriented': 4764, 'with j': 297, 'trials': 307, 'quotients': 79, 'height': 79, 'tables': 9, 'with indicators': 4, 'cubic': 4}
+Survivors before categorical exclusions {'two tables': 2, 'PSU35': 1, 'twelve': 1}
+[13/33] PASS baseline/arithmetic_certificate/quadratic_two_descent.py 0.16s
+Two moving pairs, rational E [26, 4, 1] [(5, 120, 4, 1, 4, 60, 4)] no exception
+[14/33] PASS baseline/arithmetic_certificate/q_four_residues.py 0.28s
+(2, -2, 2, ((0, 0), (1, 1), (1, 1)), 0)
+(2, -2, 2, ((0, 0), (1, 1), (1, 1)), 1)
+(2, 0, 0, ((-1, 1), (-1, 1), (2, 0)), 1)
+(2, 0, 0, ((-1, 1), (0, 2), (1, -1)), 0)
+(2, 0, 2, ((-1, 1), (0, 0), (1, -1)), 0)
+(3, -1, 1, ((-1, 1), (0, 0), (1, 1)), 1)
+(3, -1, 3, ((-1, -1), (0, 0), (1, 1)), 1)
+No separated pair
+[15/33] PASS baseline/arithmetic_certificate/near_six.py 0.25s
+C6+6 verified. All six Fourier equations and 36 cubic equations hold.
+[16/33] PASS baseline/arithmetic_certificate/q_multi.py 10.54s
+Eliminated by the mixed bicharacter test {(4, 16, 16): 4, (4, 32, 32): 2}
+q_multi {'A': (3050, 170, 0, 0), 'M': (57120, 567, 491, 0), 'R': (2282, 1954, 1756, 15), 'K': (2369, 115, 534, 13)}
+[17/33] PASS baseline/arithmetic_certificate/five_four_five_positive.py 0.11s
+Perron row [(1, 0), (5, 8), (3, 4), (3, 4), (0, 2), (2, 4), (6, 10)]
+Maximum 10
+[18/33] PASS baseline/arithmetic_certificate/uniform_quadratic.py 23.28s
+Small and large height counts [[136778, 5219, 164, 27], [6623, 729, 4, 0]]
+Signed, ordinary, after squares, after cubes (2, 18, 2, 0)
+Signed, ordinary, after squares, after cubes (6, 18, 6, 4)
+Signed, ordinary, after squares, after cubes (1, 4, 0, 0)
+Signed, ordinary, after squares, after cubes (1, 4, 0, 0)
+Signed, ordinary, after squares, after cubes (1, 20, 2, 0)
+12&6&2&240&4,4,10,10,12&[4,4],4,4,4&1&4&0&0
+12&6&2&240&4,6,6,10,10&[4,4],4,4,4&1&4&0&0
+12&6&2&240&[2,20],4,10,10&[4,4],4,4,4&1&20&2&0
+5&6&0&120&[2,12],[2,12],4&[1,60],[4,4],4&-&-&-&-
+8&4&0&112&[1,4],4,4,8&[2,7],[3,4],4&6&18&6&4
+8&4&0&112&[1,4],4,4,8&[3,4],4,4,8&2&18&2&0
+Quadratic descent. No nonspherical pair of orders.
+[19/33] PASS checks/strict.py 0.28s
+Fails divisibility 5.4 2 (1, 3)
+5.4 20 10 (1, 1) (1, -1, 1, -1, 0) pairing False
+5.10 14 7 (1, 1) (1, -1, 0, 0, 0) pairing True
+5.11 24 3 (2, 2) (1, -1, 0, -1, 1) pairing False
+5.11 24 3 (2, 2) (1, -1, 0, 1, -1) pairing False
+5.11 24 3 (2, 2) (1, 1, 2, -1, -1) pairing False
+5.12 24 3 (2, 2) (1, 1, 2, -1, -1) pairing False
+Fails divisibility 5.17 6 (1, 3)
+5.17 60 30 (1, 1) (1, 0, 1, -1, -1) pairing False
+6.1.4 12 3 (2,) None pairing True
+6.1.6 6 6 (1,) None pairing True
+6.1.21 12 3 (2,) None pairing True
+6.1.30 18 2 (3,) None pairing False
+6.1.32 18 2 (3,) None pairing False
+6.2.36 12 3 (2,) None pairing False
+6.2.71 24 6 (2,) None pairing False
+6.2.105 60 15 (2,) None pairing False
+6.3.47 168 42 (2,) None pairing False
+6.3.141 60 15 (2,) None pairing False
+6.7.572 72 2 (6,) None pairing False
+Totals {'profiles': 19, 'BPS': 17, 'actions': 18}
+Kept [('5.10', 7, (1, 1), (1, -1, 0, 0, 0)), ('6.1.4', 3, (2,), None), ('6.1.6', 6, (1,), None), ('6.1.21', 3, (2,), None)]
+[20/33] PASS baseline/arithmetic_certificate/group_models.py 0.19s
+Fiber functors on braided models: 64 and 512 triples, metric pentagon on 4096 quadruples.
+All 17 integral models agree with the catalogue on all 343 coefficients per ring.
+[21/33] PASS baseline/arithmetic_certificate/upper_checks.py 0.03s
+Septic and quintic estimates verified.
+[22/33] PASS baseline/arithmetic_certificate/upper_sextic.py 3.01s
+3420 conductor pairs, 35 after the first cut
+positive [(5, 7, 16), (5, 7, 121), (5, 7, 256), (5, 9, 16), (13, 13, 13), (13, 13, 16), (28, 7, 7)]
+descent [(5, 7, 16, 16), (5, 7, 121, 121), (5, 7, 256, 256), (5, 9, 16, 16), (5, 9, 256, 256), (8, 7, 49, 49), (28, 7, 7, 7), (56, 7, 7, 7), (77, 7, 7, 7)]
+Three coordinate-ratio tests passed
+Low seventh periods {(1, 1, (2, 2, 2), (0, 0, 1))}
+High seventh-period candidates before the mass comparison 6
+Thirteenth-period candidates before the modular norm test 17293
+Positive third-moment and energy inequalities passed
+[23/33] PASS baseline/quintic_certificate/conductor11_ring.py 0.08s
+The conductor-11 tensor, duality and associativity are verified.
+[24/33] PASS baseline/catalogue.py 1.80s
+Verified 33 distinct based rings, all dualities, subrings, adjoint subrings and automorphisms.
+Verified the fiber functor criterion on all 33 rings.
+Verified the sharp support thresholds of all 107 simple generators.
+Verified 70 generator orbits, 64 graphs, all six shared graphs and the closed walk tests.
+Verified generators and consistency of the symmetric center data.
+Verified all 264 dimension polynomials and their largest real roots.
+Verified formal codegrees, universal gradings and recognition by tensor squares.
+Degrees {1: 22, 2: 8, 3: 1, 4: 1, 5: 1}
+Multiplicities {1: 13, 2: 10, 3: 2, 4: 2, 5: 1, 6: 1, 10: 2, 12: 1, 19: 1}
+[25/33] PASS baseline/tables.py 0.11s
+All 33 entries and 1617 dimension product identities agree.
+[26/33] PASS baseline/arithmetic_certificate/realized_inventory.py 1.89s
+Sharp dimensions, simple subrings, and universal gradings verified.
+33 pairwise nonisomorphic realized tensors. Exact global dimensions and ordering verified. Multiplicity counts: {1: 13, 2: 10, 3: 2, 4: 2, 5: 1, 6: 1, 10: 2, 12: 1, 19: 1}
+[27/33] PASS checks/local.py 0.74s
+Frobenius quotients (local, adjoint, global) {'simples': 231, 'proper local': 157, 'smaller than adjoint': 111}
+Stronger square condition fails 41 times on rows [7, 12, 14, 15, 18, 19, 20, 22, 24, 25, 26, 27, 28, 31, 33]
+[28/33] PASS checks/models.py 0.19s
+Exceptional NC tensor identical to Morita candidate.
+14 source -> catalogue (0, 1, 2, 3, 5, 4, 6) matches 6
+  catalogue order from source (0, 1, 2, 3, 5, 4, 6)
+20 source -> catalogue (0, 1, 2, 4, 6, 5, 3) matches 6
+  catalogue order from source (0, 1, 2, 6, 3, 5, 4)
+33 source -> catalogue (0, 2, 3, 5, 6, 4, 1) matches 2
+  catalogue order from source (0, 6, 1, 2, 5, 3, 4)
+31 source -> catalogue (0, 1, 2, 3, 4, 5, 6) matches 4
+  catalogue order from source (0, 1, 2, 3, 4, 5, 6)
+[29/33] PASS checks/lower.py 0.13s
+Confirmed 22 integral records from ranks five and six.
+[30/33] PASS checks/planes.py 0.14s
+21	PSU35	3/8	12	32	0,2,1,1,2,1,1	1,-2/3,2/3,2/3,1/3,-1/3,-1/3	12,16,8,8,12,4,4	5	1	1	34	96	256
+29	C6plus6	1/6	1	6	0,0,0,0,0,0,1	1,1,1,1,1,1,0	1,1,1,1,1,1,6	-	disjoint	1	8	60	360
+30	HeckeDual	3/10	54	180	0,4,2,2,1,2,5	1,1/9,5/9,5/9,-11/9,-4/9,-1/9	54,54,30,30,84,24,84	5	4/3	4/3	322	1080	3600
+31	Rank40	5/28	35	196	0,2,2,1,1,3,4	1,-3/5,-3/5,-4/5,-4/5,8/5,-1/5	35,35,35,28,28,140,91	3	1	1	198	1120	6272
+32	DihedralPlus12	1/12	1	12	0,0,0,0,0,0,1	1,1,1,1,2,2,0	1,1,1,1,4,4,12	-	disjoint	1	14	192	2304
+33	Exceptional	3/10	24	80	0,4,1,1,2,1,1	1,2/3,-5/6,-5/6,-2/3,1/6,1/6	24,64,20,20,24,4,4	5	2	2	322	1080	3600
+[31/33] PASS companions/spider/spider.py 8.88s
+New coordinates per round [36, 46, 15, 25, 29, 13, 13, 23, 30, 36, 30, 80, 38, 12, 48]
+Verified inverse, metric and both cyclic eigenvectors. 43 145
+Verified the two-dimensional minor, three character entries and both loops.
+Trivalent equations 584 variables 86 Jacobian rank at 71 62
+Characters and products agree. Maxima [1, 5, 5, 2, 2, 8, 10]
+[32/33] PASS checks/integral.py 28.11s
+Even commutative, rank 7 {'profiles': 7924, 'splits': 18078, 'rows': 25121, 'frobenius': 6934, 'trace': 3370, 'kernels': 1733, 'indicators': 1581, 'duals': 668, 'tensors': 394, 'classes': 86, 'subrings': 86, 'fixed': 75, 'final': 38}
+Models of even commutative candidates [3, 5, 7, 9, 12, 21, 22, 24, 27, 49, 93]
+Remaining pairs (dimension, self-dual count) [(96, 7), (112, 5), (112, 7), (136, 7), (156, 5), (160, 5), (160, 7)]
+S forms, triples, triples after the joint inequalities [92, 1145, 91]
+Exclusion data verified for table 37 of dimension 96
+Exclusion data verified for table 43 of dimension 112
+Exclusion data verified for table 44 of dimension 112
+Exclusion data verified for table 51 of dimension 136
+Exclusion data verified for table 56 of dimension 156
+Exclusion data verified for table 58 of dimension 160
+Exclusion data verified for table 59 of dimension 160
+Local Frobenius restriction tests passed {'rings': 86, 'local pairs': 11297, 'simple labels': 602}
+[33/33] PASS checks/quartic.py 125.57s
+Quartic extra range {'rays': 22869, 'integral multiple': 2284, 'large': 2060, 'exact box': 1094}
+Quartic lower bound for W, rounded down 79243 /10^6
+Quartic oriented static frames 42 4
+Quartic coordinate bounds, thousandths (-167, 198, -49, 149, 8, 72, 37, 37)
+Quartic minor constants M,L 18480 52178260637931645010732646400
+Quartic minor constants M,L 18480 52178260637931645010732646400
+0 0 {'cells': 30027, 'depth': 27}
+0 1 {'cells': 60054, 'depth': 27}
+0 2 {'cells': 60927, 'depth': 27}
+1 0 {'cells': 25491, 'depth': 23}
+1 1 {'cells': 144632, 'depth': 23}
+1 2 {'cells': 155601, 'depth': 23}
+All 33 tasks passed in 125.58s.
