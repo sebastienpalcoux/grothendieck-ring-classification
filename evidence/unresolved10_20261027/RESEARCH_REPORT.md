@@ -404,7 +404,7 @@ have not undergone external mathematical peer review.
 
 ## Primary references
 
-1. L. Vainerman and J.-M. Vallin, *On $\mathbb Z/2\mathbb Z$-extensions
+1. L. Vainerman and J.-M. Vallin, *On* $\mathbb Z/2\mathbb Z$-*extensions
    of pointed fusion categories*, [arXiv:1210.1732](https://arxiv.org/abs/1210.1732),
    §§2.2.1, 2.2.2, 3.1.1.
 2. V. Ostrik, *Pivotal fusion categories of rank 3*,

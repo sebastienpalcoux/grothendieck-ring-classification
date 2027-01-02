@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = Path("data/manuscript_editions/github-math")
-RECEIPT_SHA256 = "16051688751b3fab40db5dea12842c4168c15b68dcf757a42859538ad411d209"
+RECEIPT_SHA256 = "1c1ca7215b4cd6f0a7c24fb585b48ec7f2c1728f73b43870c1bac52bf20e7ab4"
 BASE = "7dc1819dd8d1f230e687ffd91a9ffcdc08401a72"
 
 

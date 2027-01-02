@@ -36,7 +36,7 @@ Write $R=iJ$, where
 J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
 ```
 Then $R^2=1$ and $PR=-RP$, exactly the equivariance condition for a
-right $h_-$-action. Its negative gives the other simple module.
+right $h_{-}$-action. Its negative gives the other simple module.
 
 The half-braiding $c_{h,X}$ is minus the identity on both graded lines.
 Therefore the left action used in the balanced tensor product is $-R$.

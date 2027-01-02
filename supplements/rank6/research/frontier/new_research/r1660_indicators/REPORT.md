@@ -65,8 +65,8 @@ N_{U_i^*,U_j}^{V}=N_{U_j^*,U_i}^{V}.
 Thus
 
 ```math
-[U^*U:V]=\sum_i m_i^2N_{U_i^*,U_i}^{V}
- +2\sum_{i<j}m_im_jN_{U_i^*,U_j}^{V}.
+\left[U^{\ast}U:V\right]=\sum_i m_i^2 N_{U_i^{\ast},U_i}^{V}
+ +2\sum_{i \lt j} m_i m_j N_{U_i^{\ast},U_j}^{V}.
 ```
 
 For the four negative targets the first sum vanishes and the second is

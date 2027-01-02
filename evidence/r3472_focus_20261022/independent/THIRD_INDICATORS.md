@@ -78,41 +78,41 @@ $N=\mathrm{FSexp}(\mathcal C)$.
    $\nu_a(\mathcal C)=\sum_i d_i\nu_a(X_i)$. Ng--Schopieray--Wang,
    Theorem 4.4, equation (4.17), proves that for $(n,N)=1$,
 
-   ```math
-   \nu_{an}(\mathcal C)=\sigma(\nu_a(\mathcal C))
-                         \frac D{\sigma(D)},
-   \quad
-   \sigma(\zeta_N)=\zeta_N^{\widetilde n},\quad
-   n\widetilde n\equiv1\pmod N.
-   \qquad\text{(2)}
-   ```
+```math
+\nu_{an}(\mathcal C)=\sigma(\nu_a(\mathcal C))
+                      \frac D{\sigma(D)},
+\quad
+\sigma(\zeta_N)=\zeta_N^{\widetilde n},\quad
+n\widetilde n\equiv1\pmod N.
+\qquad\text{(2)}
+```
 
-   This is a theorem about every spherical fusion category, via its
-   Drinfeld center; it does not require the source category to be braided.
-   Take $a=1,n=3$. We have $\nu_1(\mathcal C)=1$ and
-   $\widetilde3\equiv3\pmod8$, hence $\sigma(\sqrt2)=-\sqrt2$.
-   Equation (2) therefore gives the **complex equality**
+This is a theorem about every spherical fusion category, via its
+Drinfeld center; it does not require the source category to be braided.
+Take $a=1,n=3$. We have $\nu_1(\mathcal C)=1$ and
+$\widetilde3\equiv3\pmod8$, hence $\sigma(\sqrt2)=-\sqrt2$.
+Equation (2) therefore gives the **complex equality**
 
-   ```math
-   \sum_i d_i\nu_3(X_i)=\frac D{D'}=\delta^2.
-   \qquad\text{(3)}
-   ```
+```math
+\sum_i d_i\nu_3(X_i)=\frac D{D'}=\delta^2.
+\qquad\text{(3)}
+```
 
 3. By definition $\nu_3(X_i)$ is the trace of an operator $E_i$
-   on an $h_i$-dimensional space, with $E_i^3=1$.
-   Consequently $`\mathrm{Re}\,\nu_3(X_i)\le h_i`$.
-   Since every $d_i>0$, equations (1) and (3) imply
+on an $h_i$-dimensional space, with $E_i^3=1$.
+Consequently $`\mathrm{Re}\,\nu_3(X_i)\le h_i`$.
+Since every $d_i>0$, equations (1) and (3) imply
 
-   ```math
-   0=\sum_i d_i\bigl(h_i-\mathrm{Re}\,\nu_3(X_i)\bigr).
-   ```
+```math
+0=\sum_i d_i\bigl(h_i-\mathrm{Re}\,\nu_3(X_i)\bigr).
+```
 
-   Each summand is nonnegative, so every summand vanishes. Every
-   eigenvalue of $E_i$ is a cube root of unity and must have real part
-   one. All its eigenvalues are therefore one. The polynomial $x^3-1$
-   has distinct roots over $\mathbb C$, so $E_i=1$, proving
-   $\nu_3(X_i)=h_i$. This argument neither presupposes that the
-   indicators are real nor assumes unitarity of $\mathcal C$.
+Each summand is nonnegative, so every summand vanishes. Every
+eigenvalue of $E_i$ is a cube root of unity and must have real part
+one. All its eigenvalues are therefore one. The polynomial $x^3-1$
+has distinct roots over $\mathbb C$, so $E_i=1$, proving
+$\nu_3(X_i)=h_i$. This argument neither presupposes that the
+indicators are real nor assumes unitarity of $\mathcal C$.
 
 For the second indicators, the verifier supplies, for each $i$, a
 simple $X_j$ for which $N_{jj}^{i}$ is odd. The
