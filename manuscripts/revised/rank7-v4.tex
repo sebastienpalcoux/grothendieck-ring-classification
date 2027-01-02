@@ -38,8 +38,7 @@
 \hypersetup{pdftitle={Grothendieck rings of complex fusion categories: rank 7},pdfauthor={Sébastien Palcoux}}
 \title{Grothendieck rings of complex fusion categories:\\rank 7}
 \author{S\'ebastien Palcoux}
-\date{\small\itshape GPT-6.3 Astra assisted with the original research and manuscript.\\
-OpenAI Codex assisted with this revision and its verification programs.\\
+\date{\small\itshape GPT-6.3 Astra assisted with the research and preparation of this manuscript.\\
 Complete human verification is pending.}
 % Preserve large operators and delimiters when copying text from the PDF.
 \ifdefined\pdfglyphtounicode
@@ -931,18 +930,17 @@ we work one dimension higher in \eqref{eq:four-product}.
 The determinant argument in Lemma~\ref{lem:q23-588-spin}
 uses four orthogonal rows at once.
 
-To reproduce the finite calculations, unpack the
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/raw/7ab30b82726fc46669bf592c4d589b83044e5cc2/manuscripts/revised/verification/rank7-v4-reproduction.zip}{verification archive}. In the
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/7ab30b82726fc46669bf592c4d589b83044e5cc2/manuscripts/revised/verification/rank7-v4}{\nolinkurl{rank7-v4}} directory, run
-\mbox{\texttt{python3 -BES verify.py -{}-jobs 3}}
-with Python 3.10 or later.
+The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/7ab30b82726fc46669bf592c4d589b83044e5cc2/manuscripts/revised/verification/rank7-v4}{GitHub repository} provides a
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/raw/7ab30b82726fc46669bf592c4d589b83044e5cc2/manuscripts/revised/verification/rank7-v4-reproduction.zip}{verification archive} for the finite calculations.
+Unpack it and run \mbox{\texttt{python3 -BES verify.py -{}-jobs 3}}
+in the \texttt{rank7-v4} directory with Python~3.10 or later.
 The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/7ab30b82726fc46669bf592c4d589b83044e5cc2/manuscripts/revised/verification/rank7-v4/checks}{\nolinkurl{checks}} directory contains the new programs.
 The \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/7ab30b82726fc46669bf592c4d589b83044e5cc2/manuscripts/revised/verification/rank7-v4/baseline}{\nolinkurl{baseline}} directory contains the original
 calculations and the $33$ multiplication tables in
 \href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/7ab30b82726fc46669bf592c4d589b83044e5cc2/manuscripts/revised/verification/rank7-v4/baseline/realized_rings.json}{\nolinkurl{realized_rings.json}}. The
-\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/7ab30b82726fc46669bf592c4d589b83044e5cc2/manuscripts/revised/verification/rank7-v4/README.md}{verification guide} describes a second set
+\href{https://github.com/sebastienpalcoux/grothendieck-ring-classification/blob/7ab30b82726fc46669bf592c4d589b83044e5cc2/manuscripts/revised/verification/rank7-v4/README.md}{verification~guide} describes a second set
 of checks and gives a concordance with version~3.
-Ce Shen's \href{https://github.com/shencebebetterme/FrobeniusDivisibility/blob/f5c46d34e294cb97c82d3e4ba534defc249f2cbd/formalization.yaml}{Lean formalization} covers
+Ce Shen's \href{https://github.com/shencebebetterme/FrobeniusDivisibility/blob/f5c46d34e294cb97c82d3e4ba534defc249f2cbd/formalization.yaml}{Lean~formalization} covers
 the divisibility theorem used above. The rank-seven
 classification rests on the arguments here and on exact
 finite calculations.
