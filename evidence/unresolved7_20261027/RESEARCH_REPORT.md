@@ -42,13 +42,13 @@ replays or bounded certificate-discovery tests, not long associator searches.
 
 For **R9\_2\_1975**, the review checked the opposite-bimodule and
 normalizer conventions, cancellation for arbitrary complex cocycles,
-the strict even-$V_4$ subgroup used in the projective parity argument,
+the strict even-$`V_4`$ subgroup used in the projective parity argument,
 and the normalized character formula for the distinguished Galois
 central object. The required restriction remains
 
-\[
+```math
 F(B)=1+X_0+X_1+X_2+X_3.
-\]
+```
 
 In the rotation branch its multiplicity at $X_0$ is odd, whereas the
 forced anticommuting stabilizer operators require it to be even.
@@ -82,9 +82,9 @@ Let $\mathcal C$ be pseudo-unitary, and let $A$ be a connected separable
 algebra. With its positive module trace, $A$ can be equipped with the
 compatible symmetric separable Frobenius structure. The functor
 
-\[
+```math
 U:{}_A\mathcal C_A\longrightarrow\mathcal C
-\]
+```
 
 is pivotal Frobenius monoidal. It preserves a chosen nondegenerate
 pairing and its pivotal symmetry sign. In particular, if a selfdual
@@ -109,18 +109,18 @@ and Witt equivalence via generalised orbifolds*, Example 4.18.
 Write the invertibles as $1,h,g,hg$, and the other simples as $X,Y$,
 with $X^*=Y$, $hX=X$, $gX=Y$, and
 
-\[
+```math
 XY=1+h+4(X+Y),\qquad X^2=Y^2=g+hg+4(X+Y).
-\]
+```
 
 Put $d=4+3\sqrt2$. Consider a connected separable algebra with
 underlying object $A_k=1+kX+kY$. Four free pointed modules are simple
 and distinct. Subtracting them from the induction Gram matrix leaves
 nonnegative integral vectors $a,b$ with
 
-\[
+```math
 \|a\|^2=\|b\|^2=1+8k-4k^2,\qquad a\cdot b=8k-4k^2.
-\]
+```
 
 Thus $k\le2$. At $k=1$ the only viable residual modules have underlying
 objects $2X+Y$ and $X+2Y$. The other Gram possibilities would contain
@@ -134,9 +134,9 @@ central subalgebra corresponding to the pointed subcategory has
 underlying central object $1+B$, where $B$ is the Galois-unit object.
 Its forgetful algebra splits through its augmentation as
 
-\[
+```math
 F(1+B)\cong1\times A_2,\qquad [A_2]=1+2X+2Y.
-\]
+```
 
 So $A_2$ is forced in any hypothetical categorification. However the
 residual module underlying $X$ has internal end $1+h$. This returns
@@ -154,9 +154,9 @@ is eight, not four. The accepted proof and replay are
 The two remaining possibilities for the negative charge-conjugation
 representation meeting the four spin phases were
 
-\[
+```math
 (16,2)\oplus(20,2),\qquad (44,2).
-\]
+```
 
 The second possibility cannot occur in low frame 0. In that frame all
 high restriction columns have equal $X$ and $gX$ multiplicities.
@@ -214,10 +214,10 @@ forming $1\subset A\subset I(1)$, with $\dim A=D/2$.
 The factor $\mathcal B$ contains exactly one nontrivial such algebra,
 namely $A$, and
 
-\[
+```math
 \mathcal B_A\simeq\mathcal C,\qquad
-\mathcal B_A^0\simeq S^{\rm rev}.
-\]
+\mathcal B_A^0\simeq S^{\mathrm{rev}}.
+```
 
 For **R941**, the fermion centralizer $\mathcal E$ has rank 22,
 dimension $D^2/2$, and integral part exactly sVec. It cannot split as
@@ -236,28 +236,28 @@ full proofs and exact rank checks are in `r8_928_941/REPORT.md`.
 
 The preceding actual equivariantization reduction gives a hypothetical
 rank-ten category with a central sign object $u$ and lifts $x,ux$ of
-$X_4$, satisfying $x^*=ux$. For odd $n$, the two character subspaces of
-$\operatorname{Hom}(1,X_4^n)$ are the rotations on
-$\operatorname{Hom}(1,x^n)$ and $\operatorname{Hom}(1,(ux)^n)$.
-Spherical duality gives equal indicators of $x$ and $x^*$. Therefore
+$X_4$, satisfying $`x^*=ux`$. For odd $n$, the two character subspaces of
+$\mathrm{Hom}(1,X_4^n)$ are the rotations on
+$\mathrm{Hom}(1,x^n)$ and $\mathrm{Hom}(1,(ux)^n)$.
+Spherical duality gives equal indicators of $x$ and $`x^*`$. Therefore
 
-\[
+```math
 \nu_n(X_4)=2\nu_n(x)\quad(n\text{ odd}).
-\]
+```
 
 The same holds for $X_5$. Their lift's cubic vacuum spaces are
 one-dimensional, so their third indicators lie in
-$\{2,2\zeta_3,2\zeta_3^2\}$. This is stronger than allowing an arbitrary
+$`\{2,2\zeta_3,2\zeta_3^2\}`$. This is stronger than allowing an arbitrary
 sum of two cube roots.
 
 Applying these discrete possibilities to the three already retained
 center patterns forces both indicators to be two. Duality, the inner
 autoequivalence, and a second small discrete check then force
 
-\[
+```math
 \boxed{\nu_3(X_i)=2\quad
 i=1,2,4,5,6,7.}
-\]
+```
 
 Each of these six cubic spaces is two-dimensional. Since its rotation
 has order three, trace two means that the rotation is the identity.
@@ -298,10 +298,10 @@ In a category with $GH(C_6,2)$ fusion rules, the six large simples are
 selfdual of dimension $u$. The pointed contribution to that total is
 $1+\nu_2(g^3)$. Morita invariance and irrationality force
 
-\[
+```math
 \nu_2(g^3)=-1,\qquad
 \nu_2(g^j\sigma)=+1\quad(0\le j<6)
-\]
+```
 
 whenever such a category is Morita equivalent to R1768.
 
@@ -334,9 +334,9 @@ an unknown R1768 category itself.
 A second exact RW arithmetic input was also found during the
 construction attempts:
 
-\[
+```math
 \gamma=\begin{pmatrix}85&144\\36&61\end{pmatrix}.
-\]
+```
 
 It supplies another concrete input for a twisted precursor, without
 proving inequivalence to the old one. The new uniform obstruction
@@ -352,9 +352,9 @@ the pointed $D_8$. The canonical étale subalgebra associated to the
 pointed subcategory is forced to be $1+B$, where $B$ is the Galois-unit
 simple. Its forgetful algebra has augmentation and splits as
 
-\[
+```math
 F(1+B)\cong1\times A,\qquad [A]=1+S.
-\]
+```
 
 Thus this nonpointed algebra is forced, not merely a speculative
 construction. Its induction Gram, however, gives eight modules

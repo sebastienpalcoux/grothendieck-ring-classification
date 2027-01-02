@@ -60,11 +60,11 @@ branches.
 
 The source dimension vector is
 
-\[
+```math
 (1,5+2\sqrt5,5+2\sqrt5,10+4\sqrt5,
   8+4\sqrt5,8+4\sqrt5,9+4\sqrt5),
 \qquad D=720+320\sqrt5.
-\]
+```
 
 The source ring is commutative, so its seven characters give seven distinct
 simple summands of the induced unit, each with multiplicity one and

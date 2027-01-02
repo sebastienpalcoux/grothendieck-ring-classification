@@ -4,12 +4,12 @@ This note supplies the categorical existence input for the independent exact ten
 identification in `../r982`. It does not infer categorification merely from an
 associative graph algebra.
 
-Let \(N\subset M\) be the local conformal inclusion associated to
-\(SU(3)_{21}\subset (E_7)_1\). Either chiral alpha-induced system, closed under
+Let $N\subset M$ be the local conformal inclusion associated to
+$`SU(3)_{21}\subset (E_7)_1`$. Either chiral alpha-induced system, closed under
 subobjects and finite sums, is a rigid unitary tensor category of finite-index
-endomorphisms of \(M\). Denote it by \(\mathcal E\). Its unit is the identity
+endomorphisms of $M$. Denote it by $\mathcal E$. Its unit is the identity
 endomorphism. Its fundamental alpha-induced object has fusion graph
-\(\mathcal E^{(24)}\), also denoted \(\mathcal E_{21}\) when the level rather than
+$\mathcal E^{(24)}$, also denoted $`\mathcal E_{21}`$ when the level rather than
 the height is used as subscript.
 
 The original computation is J. Böckenhauer and D. E. Evans, *Modular Invariants,
@@ -37,11 +37,11 @@ cell system up to equivalence for E^(24).
 
 ## Why the exact graph reconstruction identifies a category
 
-Suppose a based fusion ring has a designated unit basis vector \(e_0\) and a
-fundamental object with multiplication matrix \(G\). Its dual has matrix
-\(G^t\). If the vectors \(p(G,G^t)e_0\) span the whole vector space, and
-\(G\) and \(G^t\) commute, each basis vector is represented by such a polynomial.
-Consequently its multiplication matrix is the same polynomial in \(G,G^t\).
+Suppose a based fusion ring has a designated unit basis vector $e_0$ and a
+fundamental object with multiplication matrix $G$. Its dual has matrix
+$G^t$. If the vectors $p(G,G^t)e_0$ span the whole vector space, and
+$G$ and $G^t$ commute, each basis vector is represented by such a polynomial.
+Consequently its multiplication matrix is the same polynomial in $G,G^t$.
 Thus the graph, its unit, and this cyclicity calculation determine the entire
 fusion algebra uniquely. This is a linear-algebra argument; it uses existence of
 the category only to identify the resulting algebra with categorical fusion.
@@ -49,7 +49,7 @@ the category only to identify the resulting algebra with categorical fusion.
 The independent calculation in `../r982` verifies precisely this cyclicity for
 the 24-vertex E21 graph, reconstructs all 24 multiplication matrices, and checks
 every one of the 512 entries of the neutral rank-eight tensor against R8_3_982.
-The neutral triality component is a full fusion subcategory of \(\mathcal E\),
+The neutral triality component is a full fusion subcategory of $\mathcal E$,
 and therefore inherits its unitarity. The triality argument and the dimension
 calculation are also independently recorded in `../unified`.
 
@@ -59,10 +59,10 @@ local sector category; this distinction is explicit in the original paper.
 
 ## A useful algebra object supplied by the construction
 
-If \(V\) is the fundamental object in the degree-one component of
-\(\mathcal E\), then \(V\otimes V^*\) belongs to the neutral component and has
+If $V$ is the fundamental object in the degree-one component of
+$\mathcal E$, then $`V\otimes V^*`$ belongs to the neutral component and has
 its canonical connected separable algebra structure. The E21 fusion tensor gives
-\(V\otimes V^*=1+X_5\) in the canonical R982 labelling. Thus the algebra whose
+$`V\otimes V^*=1+X_5`$ in the canonical R982 labelling. Thus the algebra whose
 module equations had survived the preceding search is realized by this model.
 The corresponding module category is the degree-one component; it is an
 invertible bimodule over the neutral component. Its dual category is accordingly

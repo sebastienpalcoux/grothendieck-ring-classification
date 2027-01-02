@@ -15,14 +15,14 @@ is the nontrivial invertible of C, necessarily form the following packet:
 * Z0*=Z1 and Z2*=Z3;
 * their normalized S block is uniquely forced to be
 
-\[
+```math
  B=\begin{pmatrix}
  -\frac14+\frac i2&-\frac14-\frac i2&\frac14&\frac14\\
  -\frac14-\frac i2&-\frac14+\frac i2&\frac14&\frac14\\
  \frac14&\frac14&-\frac14-\frac i2&-\frac14+\frac i2\\
  \frac14&\frac14&-\frac14+\frac i2&-\frac14-\frac i2
  \end{pmatrix}.
-\]
+```
 
 Their full S columns, and hence all four full fusion matrices, are forced
 by the existing restriction matrix. The replay reconstructs and checks

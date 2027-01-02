@@ -14,9 +14,9 @@ Let C be any complex fusion category, let X,Z be simple, and let H be a subgroup
 
 Then
 
-\[
-\frac{m\operatorname{FPdim}(Z)}{|H|}
-\]
+```math
+\frac{m\,\mathrm{FPdim}(Z)}{|H|}
+```
 
 is an algebraic integer.
 
@@ -32,16 +32,16 @@ The standard dimension normalization is EGNO, *Tensor Categories*, Exercise 7.16
 
 Put a=2 cos(pi/7), the largest root of a^3-a^2-2a+1, and b=a^2-1. Each of the sixteen rings has dimensions
 
-\[
+```math
 1^{\times8},\quad (2a)^{\times2},\quad (2b)^{\times2}.
-\]
+```
 
 Choose X of dimension 2b as specified by the certificate. Its left stabilizer H has order four, H also fixes X on the right, and X occurs once in X X*. Apply the paired criterion with Z=X and m=1. The required algebraic integer would be b/2. But its monic polynomial and field norm are
 
-\[
+```math
 t^3-t^2-\tfrac14t+\tfrac18,\qquad
 N_{\mathbb Q(a)/\mathbb Q}(b/2)=-\tfrac18.
-\]
+```
 
 The norm of an algebraic integer in a number field is a rational integer. This excludes all sixteen cases.
 
@@ -51,9 +51,9 @@ Their input suffixes are 32, 131, 152, 184, 217, 245, 286, 290, 297, 302, 339, 4
 
 Suppose B is any complex fusion category with simples 1,g,T and rules
 
-\[
+```math
 g^2=1,\qquad gT=Tg=T,\qquad T^2=1+g+T.
-\]
+```
 
 Let A=1+g, with its associative algebra structure supplied by the fixed simple T. Then Bimod_B(A) is pointed of dimension six.
 
@@ -69,15 +69,15 @@ Equivalently, the hypothetical action matrix Q would be symmetric, have all row 
 
 Put b=2 cos(pi/9), the largest root of b^3-3b-1, and write
 
-\[
+```math
 x=1+2b,\qquad y=2b^2-2.
-\]
+```
 
 Each of the four rings has type
 
-\[
+```math
 1^{\times4},\quad 2^{\times2},\quad x^{\times4},\quad y^{\times2}.
-\]
+```
 
 The integral subring B_0 has dimension twelve and contains a rank-three subring B of the preceding lemma. The exact labels are:
 
@@ -94,26 +94,26 @@ Assume a categorification C exists, and take the actual algebra A=1+g inside B. 
 
 For a nonintegral orbit {V,gV}, an A-left module has underlying V+gV. A right g-action has two sign choices: after choosing its intertwiner, its square is a nonzero scalar and can be normalized. Equivalently, the two-sided stabilizer is the diagonal C2 and H^2(C2,C*)=0. Thus each free two-element orbit gives exactly two simple A-bimodules with dimension FPdim_C(V). There are two x-orbits and one y-orbit. Consequently C' has precisely
 
-\[
+```math
 1^{\times12},\qquad x^{\times4},\qquad y^{\times2}.
-\]
+```
 
 This statement does not claim that C' is multiplicity free. No full tensor computation in C' is needed.
 
 The elements 1,x,y are linearly independent over Q, and
 
-\[
+```math
 y^2=6+2x+2y.
-\]
+```
 
 For any y-dimensional simple Y in C', comparison of coefficients in this dimension basis shows that Y Y* contains six invertibles, total x-dimensional multiplicity two, and total y-dimensional multiplicity two. The left stabilizer L of Y therefore has order six, as does its right stabilizer R. Each of the left and right group actions permutes only two y-dimensional labels, so L and R fix both of them. Their intersection has order at least three (indeed three or six) inside the group of twelve invertibles, and therefore contains a subgroup H of order three.
 
 Some y-dimensional simple Z occurs in Y Y* with multiplicity m in {1,2}. The subgroup H fixes Y on the left and Z on both sides. The paired stabilizer criterion now requires my/3 to be an algebraic integer. Yet
 
-\[
+```math
 N_{\mathbb Q(b)/\mathbb Q}(y)=-24,\qquad
 N_{\mathbb Q(b)/\mathbb Q}(my/3)=-\frac{8m^3}{9},
-\]
+```
 
 which is not an integer for m=1 or 2. This excludes R12_1_38, R12_1_39, R12_1_218 and R12_1_219.
 

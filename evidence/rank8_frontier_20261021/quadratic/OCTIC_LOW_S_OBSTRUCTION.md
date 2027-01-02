@@ -25,9 +25,9 @@ original ring; each of the other 16 has one character orbit violating
 duality and one ruled out by the formal-codegree norm condition at 3.
 The latter orbit has global-dimension polynomial
 
-\[
+```math
  t^4-240t^3+4560t^2-28800t+57600.
-\]
+```
 
 Every branch is reconstructed and checked by the existing exact signed
 verifier. Thus R8_3_901 has no complex fusion-category categorification,

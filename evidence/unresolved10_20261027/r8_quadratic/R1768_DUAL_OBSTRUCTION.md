@@ -24,26 +24,26 @@ below.
 Continue the notation of `REPORT.md`, and put `z=(0,6)`, `Z=lambda_z`.
 Let
 
-\[
+```math
  p_\eta=\frac1{12}\sum_{l=0}^{11}\zeta_{12}^{-\eta l}
                     \lambda_{(l,l)}.
-\]
+```
 
 The parent `GH(C12,1)` category contains the simple idempotent objects
 `(p_eta,tau)`. Conjugating its `p_0` object by the pointed object indexed
 by 3 gives the `p_6` object: conjugation by `beta_g` changes the projector
 index by `-2g`. This can be checked directly from
 
-\[
- \beta_g\tau\beta_{-g}=\operatorname{Ad}(U_{-g})\tau,
+```math
+ \beta_g\tau\beta_{-g}=\mathrm{Ad}(U_{-g})\tau,
  \qquad U_g\beta_g(p_0)U_{-g}=p_{-2g}.
-\]
+```
 
 The parent trivalent space at `p_6` is one dimensional, spanned by
 
-\[
+```math
               t'_6=12^{-1/2}p_6\sum_{l\in L}T'_l.
-\]
+```
 
 Therefore conjugating the parent algebra gives an algebra whose
 non-unit multiplication lies on this line, with nonzero coefficient.
@@ -53,17 +53,17 @@ In the twisted target, `p_6` and `p_0` are equivalent through `Z`, since
 equivalence is `Z tau(Z)`, with source and target projections inserted.
 As
 
-\[
+```math
                     \tau(Z)=-U_z Z,
-\]
+```
 
 its square transport is `-U_z`. Thus the transported trivalent map is
 
-\[
+```math
  Zt'_6\bigl(Z\tau(Z)\bigr)^{-1}
  =-12^{-1/2}p_0Z\sum_{l\in L}T'_{l-z}
- =-t'_1.                                                   \tag{1}
-\]
+ =-t'_1.                                                   \qquad\text{(1)}
+```
 
 Here `T'_l U_{-z}=T'_{l-z}`, and `z=-z` modulo 12. The original algebra
 lies on the `t'_0` line. Thus conjugation by the target's pointed
@@ -80,17 +80,17 @@ projection and gives (1).
 Normalize the unit-output multiplication to `s` and write the other
 component as
 
-\[
+```math
                  t=a t'_0+b t'_1,
- \qquad a^2-b^2=K:=\frac{c-1}{\sqrt c}\ne0.                 \tag{2}
-\]
+ \qquad a^2-b^2=K:=\frac{c-1}{\sqrt c}\ne0.                 \qquad\text{(2)}
+```
 
 The cubic equation is automatic for both basis vectors. The remaining
 associativity equation has the form
 
-\[
-                  C+a^2Q_{00}+abQ_{01}+b^2Q_{11}=0,         \tag{3}
-\]
+```math
+                  C+a^2Q_{00}+abQ_{01}+b^2Q_{11}=0,         \qquad\text{(3)}
+```
 
 where `C,Q_ij` are fixed morphisms. The original parent-descended algebra
 gives `(a^2,b)=(K,0)`, so `C+K Q00=0`. The conjugate algebra in section 1
@@ -98,9 +98,9 @@ is purely on the second line; equation (2) gives `b^2=-K`, hence
 `C-K Q11=0`. Consequently `Q11=-Q00`, and on the conic (2), (3) reduces
 to
 
-\[
-                              abQ_{01}=0.                  \tag{4}
-\]
+```math
+                              abQ_{01}=0.                  \qquad\text{(4)}
+```
 
 We must have `Q01 != 0`. Otherwise every point of the nondegenerate conic
 (2) gives an associative algebra. Every one of these algebras is
@@ -134,10 +134,10 @@ negative categorical parameter `c`. Let `A` be either algebra. The
 simple right `A` modules are the six free modules `m_g=gA` and two
 additional modules `x,y`. Their underlying FP dimensions are
 
-\[
-          \operatorname{FPdim}(m_g)=1+u,
- \qquad \operatorname{FPdim}(x)=\operatorname{FPdim}(y)=6u.
-\]
+```math
+          \mathrm{FPdim}(m_g)=1+u,
+ \qquad \mathrm{FPdim}(x)=\mathrm{FPdim}(y)=6u.
+```
 
 Indeed the induction factor gives `sigma A=m_0+x+y`; the pointed
 generator interchanges `x,y`, and their sum has dimension `12u`.
@@ -154,9 +154,9 @@ the nontrivial simple summand (otherwise its multiplication to the unit
 would contradict the algebra-map property), so the action is an
 isomorphism. Since
 
-\[
+```math
                    g^j\sigma g^{-j}=g^{2j}\sigma,
-\]
+```
 
 the underlying objects agree only for `j=0,3`. For `j=3`, section 2
 rules out the required algebra isomorphism. For `j=0`, possible
@@ -178,12 +178,12 @@ The construction and obstruction extend to every `1+g^j sigma` in this
 same precursor, rather than just the choice `j=0`. In the parent,
 replace the three intertwiners by
 
-\[
+```math
  r_\eta=12^{-1/2}\sum_{l\in L}\zeta_{12}^{-\eta l}S_l\lambda_l,
  \quad s_\eta=12^{-1/2}\sum_{l\in L}\zeta_{12}^{\eta l}
                                    \lambda_{-l}S'_l,
  \quad t'_\eta=12^{-1/2}p_\eta T'_L.
-\]
+```
 
 The averaging identity remains
 `p_eta T'_L tau(p_eta)=p_eta T'_L`. Also

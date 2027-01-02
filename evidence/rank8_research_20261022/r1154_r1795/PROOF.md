@@ -18,37 +18,37 @@ The earlier common-center comparison in
 
 Both rings have Frobenius--Perron dimension
 
-\[
+```math
  D=540+240\sqrt5.
-\]
+```
 
 First suppose both categories are pseudo-unitary. The complexified R1795 ring
 is commutative with eight distinct scalar characters, whose formal codegrees are
 
-\[
+```math
  4,\quad 20,\quad 10,10,10,10,\quad
  540+240\sqrt5,\quad540-240\sqrt5.
-\]
+```
 
 Ostrik's induction theorem [1, Theorem 2.13] embeds the irreducible
 representations of the complexified Grothendieck ring into the simple objects
 of the Drinfeld center. The object associated to a representation of formal
-codegree \(f\) has categorical dimension \(D/f\). Consequently, the center of
+codegree $f$ has categorical dimension $D/f$. Consequently, the center of
 an R1795 categorification contains **four distinct** simple objects of dimension
 
-\[
+```math
  \delta=D/10=54+24\sqrt5.
-\]
+```
 
 In a pseudo-unitary category these are also their Frobenius--Perron dimensions.
 No assertion about their twists is needed here.
 
 For R1154, the exhaustive center restrictions currently leave patterns
 `6971`, `8766`, and `8772`. The only permitted center dimension type equal to
-\(\delta\) is global type 7, equivalently high-column type 2. Its multiplicity
+$\delta$ is global type 7, equivalently high-column type 2. Its multiplicity
 is zero in all three patterns:
 
-| R1154 pattern | Center rank | Multiplicity of dimension \(54+24\sqrt5\) |
+| R1154 pattern | Center rank | Multiplicity of dimension $54+24\sqrt5$ |
 | --- | ---: | ---: |
 | 6971 | 23 | 0 |
 | 8766 | 21 | 0 |
@@ -71,8 +71,8 @@ need a separate general-to-pivotal theorem for R1795.
 
 `morita_obstruction.py` independently rechecks all eight R1795 characters
 against all 512 fusion coefficients, computes their formal codegrees, and
-checks both FP dimensions and the absence of \(D/10\) from every final R1154
-pattern. Computations use rational pairs for \(\mathbb Q(\sqrt5)\), without
+checks both FP dimensions and the absence of $D/10$ from every final R1154
+pattern. Computations use rational pairs for $\mathbb Q(\sqrt5)$, without
 floating-point arithmetic. Its receipt is `morita_obstruction.json`.
 
 The script binds the canonical tensors and all input receipts by SHA-256.
@@ -102,46 +102,46 @@ exclude any additional pattern or pair histogram**. It constrains the actual
 Galois permutation, and supplies compatible exact witnesses for every current
 survivor.
 
-Use the earlier center labels \(A_0=1,A_1,\ldots,A_4\), normalized modular
-matrix \(s\), and the signed permutation convention
-\(\sigma(s)=Gs\), with \(G_{i,\pi(i)}=\epsilon_i\). Here \(\sigma\)
-restricts to the nontrivial conjugation of \(\mathbb Q(\sqrt5)\); its extension
+Use the earlier center labels $A_0=1,A_1,\ldots,A_4$, normalized modular
+matrix $s$, and the signed permutation convention
+$\sigma(s)=Gs$, with $G_{i,\pi(i)}=\epsilon_i$. Here $\sigma$
+restricts to the nontrivial conjugation of $\mathbb Q(\sqrt5)$; its extension
 to the full cyclotomic field is **not** assumed to have order two.
 
 For every surviving pair histogram, the earlier action reconstruction fixes
 the entire rational matrices
 
-\[
+```math
  M_2=N_{A_2},\qquad K_3=N_{A_3}-N_{A_1},\qquad
  K_4=N_{A_4}+N_{A_1}.
-\]
+```
 
-For any one of these matrices \(M=s\operatorname{diag}(\lambda_j)s^{-1}\),
+For any one of these matrices $M=s\mathrm{diag}(\lambda_j)s^{-1}$,
 Galois covariance gives
 
-\[
+```math
  M=GQ_MG^{-1},\qquad
- Q_M=s\operatorname{diag}(\sigma(\lambda_j))s^{-1}.
-\]
+ Q_M=s\mathrm{diag}(\sigma(\lambda_j))s^{-1}.
+```
 
 All its eigenvalues at high spectral labels are rational. The five low
-spectral columns \(u_0,\ldots,u_4\) are explicitly known, real and orthonormal.
+spectral columns $u_0,\ldots,u_4$ are explicitly known, real and orthonormal.
 Thus the entire matrix on the right is computable exactly:
 
-\[
+```math
  Q_M=M+\sum_{E=0}^4
  (\sigma(\lambda_E)-\lambda_E)u_Eu_E^{\mathsf T}.
-\]
+```
 
-On the dimension class of \(A_2\), consisting of \(A_2\) and four high-type-10
-objects, \((M_2)_{A_2,A_2}=18\), whereas the corresponding other four
-diagonals of \(Q_{M_2}\) equal 16. Its diagonal at \(A_2\) is 18.
+On the dimension class of $A_2$, consisting of $A_2$ and four high-type-10
+objects, $`(M_2)_{A_2,A_2}=18`$, whereas the corresponding other four
+diagonals of $`Q_{M_2}`$ equal 16. Its diagonal at $A_2$ is 18.
 Because the signed Galois permutation preserves this dimension class,
-diagonal covariance forces \(\pi(A_2)=A_2\).
+diagonal covariance forces $\pi(A_2)=A_2$.
 
-Similarly \((K_4)_{A_4,A_4}=24\); every other object in its dimension class
-(high type 7, when present) has diagonal 23 in \(Q_{K_4}\). Hence
-\(\pi(A_4)=A_4\). When the class is a singleton, fixedness already follows
+Similarly $`(K_4)_{A_4,A_4}=24`$; every other object in its dimension class
+(high type 7, when present) has diagonal 23 in $`Q_{K_4}`$. Hence
+$\pi(A_4)=A_4$. When the class is a singleton, fixedness already follows
 from dimensions.
 
 `galois_fixed_review.py` repeats the complete transport-table enumeration on
@@ -163,7 +163,7 @@ python evidence/rank8_research_20261022/r1154_r1795/forced_galois_probe.py > evi
 ```
 
 The independent effect enumeration in `galois_fixed_a2.py` also fixes **both**
-\(A_2\) and \(A_4\), despite its historical filename. It independently gives
+$A_2$ and $A_4$, despite its historical filename. It independently gives
 the same 25 surviving histogram identifiers; the transport reviewer above
 additionally supplies expanded witnesses used by the covariance replay.
 

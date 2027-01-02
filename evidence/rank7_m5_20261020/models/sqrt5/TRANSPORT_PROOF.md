@@ -14,9 +14,9 @@ Write the dimension vector as `d=a+b sqrt(5)`. For the two cases,
 
 Both have global dimension `D=720+320 sqrt(5)`. Their complete transports are
 
-\[
+```math
 T=S+b\bigl(a-\tfrac94 b\bigr)^t.
-\]
+```
 
 In particular, `T e_0=e_0+b=(1,2,2,4,4,4,4)^t`; its positive dimension is
 `161+72 sqrt(5)=D/Dbar`. The matrix includes the action on the non-FP character
@@ -42,10 +42,10 @@ and all 49 multiplication identities for the transported fusion matrices.
 
 Let `B=sum_i N_i N_(i*)` be the Casimir and put
 
-\[
+```math
 F=B\,A(B)^{-1},\qquad
-T_{\bullet i}=\bigl(\operatorname{row}_0(F A(N_i))\bigr)^t.
-\]
+T_{\bullet i}=\bigl(\mathrm{row}_0(F A(N_i))\bigr)^t.
+```
 
 Indeed, the zeroth row extracts the basis coefficients of an element in the
 regular representation. If `C` is the character table (characters in rows),
@@ -53,9 +53,9 @@ regular representation. If `C` is the character table (characters in rows),
 evaluating `A(x)` in a character equals evaluating `x` in the corresponding
 Galois-conjugate character, then evaluation gives
 
-\[
-CT=\operatorname{diag}(f)P_\sigma\operatorname{diag}(1/f)C.
-\]
+```math
+CT=\mathrm{diag}(f)P_\sigma\mathrm{diag}(1/f)C.
+```
 
 Thus the certificate reconstructs the full normalized character transport
 without numerical root choices or an assumed permutation of repeated

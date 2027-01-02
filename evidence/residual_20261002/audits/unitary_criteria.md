@@ -8,12 +8,12 @@ The normalization was checked against Junhwi Lim, *Noncommutative Minkowski inte
 
 For a subset S, put a_n=1 if n is in S and a_n=0 otherwise. Taking p to infinity in (15) gives
 
-\[
+```math
 \max_{l:N_{ij}^{l}>0}\frac{\sum_{n\in S}N_{lk}^{n}d_n}{d_l}
 \ \leq\
 \sum_{\substack{m:N_{jk}^{m}>0\\\exists n\in S:N_{im}^{n}>0}}
 \frac{N_{jk}^{m}d_m}{d_j}.
-\]
+```
 
 Indeed a finite weighted p-norm tends to the largest supported entry, and each right inner term tends to one when its support meets S, and zero otherwise. Thus checking one supported l against the right side is enough for an obstruction. A strictly positive limiting gap also implies failure for some sufficiently large finite p. This is a derived necessary inequality, not an assertion that the paper states a theorem at p=infinity.
 
@@ -23,9 +23,9 @@ The nine support certificates use exactly this formula. Their subsets, left supp
 
 Huang–Liu–Palcoux–Wu, *Complete positivity of comultiplication and primary criteria for unitary categorification*, [arXiv:2210.00792](https://arxiv.org/pdf/2210.00792), Theorem 3.12, equation (3.7), requires
 
-\[
+```math
 Q=\sum_i d_i^{-1}N_i\otimes N_i\otimes N_i\succeq0
-\]
+```
 
 for a unitarily categorifiable fusion ring. Here the regular fusion-matrix operator norm is d_i. Transposing the regular-action convention does not change its quadratic form. All audited tensors satisfy N_{i*}=N_i^T, so Q is self-adjoint. Each recorded integer vector v has an exactly negative value v^T Qv. These are necessary unitary conditions; passing or failing them alone is not a general categorification criterion.
 

@@ -15,9 +15,9 @@ The source SHA256 is
 `0f6d68de67a7287db7dd32a786237f7af9f35ec7c26b3ada2ba50012ff5455c7`.
 The source indices `[0,1,2,5]`, in that order, have rules
 
-\[
+```math
 g^3=1,\qquad gX=Xg=X,\qquad X^2=1+g+g^2+3X.
-\]
+```
 
 The invertible object represented by source index 3 squares to the unit and
 conjugates source indices 1 and 2. It preserves this near-group subcategory.
@@ -40,9 +40,9 @@ invertibility of the maps. It preserves the integral fusion tensor and the
 permutation of labels induced by the functor. Consequently it suffices to
 rule out inversion when the neutral object's spherical dimension is
 
-\[
+```math
 d=(3+\sqrt{21})/2>0,\qquad d^2=3+3d.
-\]
+```
 
 The Fuchs--Runkel--Schweigert theorem in Liu--Palcoux--Ren--Vercleyen,
 *Triangular Prism Equations and Categorification*,
@@ -69,32 +69,32 @@ primitive cube root. Every nondegenerate symmetric bicharacter on C3 is
 the refinement equation at `(1,1)` forces `a(1)=a(2)=w` since these numbers
 are nonzero. Put
 
-\[
+```math
 t=\beta(0)=-1/d=(3-d)/3,\quad x=\beta(1),\quad y=\beta(2),\quad q=1+w.
-\]
+```
 
 The boundary normalization follows from Proposition 2.7, which says the
 remaining scalar system is equivalent to its cubic equation (2.7). The
 product relation and the two cubic instances `(g,h)=(1,0),(2,0)` give
 
-\[
+```math
 xy=w/3,\qquad y^2+qtx=tw,\qquad x^2+qty=tw.
-\]
+```
 
 Subtracting the last two relations gives
 `(y-x)(x+y-qt)=0`. If `x=y`, substitution and squaring the resulting linear
 equation give `6t^2-6t+1=0`. But the dimension equation gives
 `t^2-t-1/3=0`, so the same expression equals 3. Therefore
 
-\[
-x+y=qt,\qquad xy=w/3. \tag{1}
-\]
+```math
+x+y=qt,\qquad xy=w/3. \qquad\text{(1)}
+```
 
 The rotation scalar is forced, rather than chosen:
 
-\[
+```math
 c=\frac{t}{t+x+y}=\frac1{2+w}=\frac{1-w}{3}.
-\]
+```
 
 The executable computes the ideal of all nine cubic equations over Q with
 `d^2-3d-3` and `w^2+w+1` adjoined. Its reduced Gröbner basis is exactly
@@ -110,16 +110,16 @@ two roots never coincide. There are no further `a` or `c` branches.
 Since `q^2=w` and `|q|=1`, the normalized variables `u=x/q`, `v=y/q`
 are the roots of the real polynomial
 
-\[
+```math
 z^2-tz+1/3.
-\]
+```
 
 Its discriminant is `t^2-4/3=-d/3<0`. Thus `v=conjugate(u)` and
 `|u|^2=|v|^2=1/3`. Consequently
 
-\[
+```math
 \overline{x}=y/w,\qquad \overline{y}=x/w,\qquad \overline{t}=t.
-\]
+```
 
 These are exactly the Hermitian scalar conditions (2.9) of the TPE paper.
 Corollary 5.5 now unitarizes the complete associator table. Because the table

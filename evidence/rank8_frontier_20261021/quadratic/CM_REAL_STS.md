@@ -9,10 +9,10 @@ relative twist-trace field when the full character field is
 
 For distinguished central simples, the modular identity gives
 
-\[
+```math
  \sum_Z \theta_Z\chi_A(v_Z)\chi_B(v_Z)
    = f_B\chi_A(v_B).
-\]
+```
 
 Let `pi=(1+conjugation)/2:L->E`. Apply the normalized relative trace to
 E from a common field containing L and the twists. Distinguished
@@ -27,10 +27,10 @@ additional phase field or phase types are silently assumed.
 
 For the low choice `(v,G)`, the added coefficient is
 
-\[
+```math
  \pi\bigl(\chi_A(v)\chi_B(v)
        -\delta_{G,B}f_B\chi_A(v)\bigr).
-\]
+```
 
 The right-hand side is `pi(delta(B,FP) f_B - 1)`: the fixed central unit
 is included exactly once. The high coefficient on a complete duality

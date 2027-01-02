@@ -36,6 +36,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libboost-dev
+      - name: Verify GitHub math pages and restore the original Markdown for evidence checks
+        run: python tools/markdown_edition.py --restore-originals
       - name: Restore checksummed download archives
         run: python tools/restore_data.py
       - name: Build complete census browsing data from pinned released tensors

@@ -34,11 +34,11 @@ come from orders dividing 80. The larger orders give the zero pair.
 
 For F there is a short closed form. Put `xi=zeta_8` and take the three pairs
 
-\[
+```math
 (c_1,c_2)=(1,1),\qquad
 \left(\frac{-1+\delta\sqrt5}{4},
       \frac{-1-\delta\sqrt5}{4}\right),\quad\delta=\pm1.
-\]
+```
 
 The complete domain consists of:
 
@@ -59,10 +59,10 @@ relative trace. Projecting further to `Q(sqrt(5))` would lose these entries.
 The verifier works in `Q[x]/(Phi_80(x))`, of degree 32. The subgroups fixing
 L and F are respectively
 
-\[
+```math
 H_L=\{1,9,11,19,41,49,51,59\},\qquad
 H_F=\{1,9,41,49\}.
-\]
+```
 
 It averages each of the 80 roots and its square over the appropriate
 subgroup, solves for exact field coordinates, and compares the F result
@@ -106,9 +106,9 @@ large prime-power factors occur, the independent actions give a multiple
 of 20. Partitioning by twist order shows that the genuine zero-phase
 multiplicity within each fixed row belongs to
 
-\[
+```math
 4\mathbb Z_{\ge0}+5\mathbb Z_{\ge0}.
-\]
+```
 
 Thus counts 1, 2, 3, 6, 7, and 11 are forbidden. In an integer relaxation
 one may parameterize each zero-phase count as `4x+5y`, with nonnegative

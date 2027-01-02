@@ -23,27 +23,27 @@ Source tensor SHA-256:
 
 Prior categorical arguments in
 `evidence/unresolved_retry_20261024/proofs/unresolved11_20261024/rank9_noncommutative/NEW_RESTRICTIONS.md`
-give a rank-twelve Morita dual whose invertibles are (G=D_8), whose four other
-objects (X_q) are indexed by (Q=G/Z(G)), and whose dimension is
+give a rank-twelve Morita dual whose invertibles are $G=D_8$, whose four other
+objects $X_q$ are indexed by $Q=G/Z(G)$, and whose dimension is
 
-\[
+```math
 d=4+3\sqrt2,\qquad d^2=2+8d.
-\]
+```
 
-Writing (H=Z(G)), its surviving fusion rules are
+Writing $H=Z(G)$, its surviving fusion rules are
 
-\[
+```math
 gX_q=X_qg=X_{q+gH},\quad
 X_pX_q=\sum_{gH=p+q+\alpha}g+2\sum_{t\in Q}X_t,
 \quad X_q^*=X_{q+\alpha}.
-\]
+```
 
-The two surviving choices have \(\alpha\) a reflection coset or the rotation
+The two surviving choices have $\alpha$ a reflection coset or the rotation
 coset. Positive TY sign and the earlier extreme Morita tensor were already
 excluded; these are not new results here. The integral TY subcategory has
 negative sign. The existing all-cochain pairing theorem in the sibling retry
 file `rank9/POINTED_BIMODULE.md` says the four-object component is an invertible
-\(\operatorname{Vec}_G^\omega\)-bimodule and fixes the pointed associator class.
+$\mathrm{Vec}_G^\omega$-bimodule and fixes the pointed associator class.
 
 The new argument uses that component's actual categorical duality. It does
 **not** assume that the full rank-twelve category is group graded: its displayed
@@ -51,134 +51,134 @@ products plainly contain both pointed and nonpointed terms.
 
 ## 2. Explicit conventions and the duality condition
 
-Use (G=\{(x,y,n):x,y,n\in\mathbb F_2\}\) with
+Use $`G=\{(x,y,n):x,y,n\in\mathbb F_2\}`$ with
 
-\[
-(x,y,n)(u,v,m)=(\operatorname{swap}^{m}(x,y)+(u,v),n+m).
-\]
+```math
+(x,y,n)(u,v,m)=(\mathrm{swap}^{m}(x,y)+(u,v),n+m).
+```
 
-Put (p=(1,0,0)), (s=(0,0,1)), (z=(ps)^2=(1,1,0)).
-Let (K=G\times G) act by \((g,k)X=gXk^{-1}\). The stabilizer of (X_0) is
+Put $p=(1,0,0)$, $s=(0,0,1)$, $z=(ps)^2=(1,1,0)$.
+Let $K=G\times G$ act by $(g,k)X=gXk^{-1}$. The stabilizer of $X_0$ is
 
-\[
+```math
 L=G\times_QG\simeq G\times C_2,
 \qquad (g,e)\longmapsto(g,gz^e).
-\]
+```
 
-Write (P=(p,0)), (S=(s,0)), (Z=(z,0)), and (E=(1,1)) in this copy of
-(G\times C_2). The opposite operation is the factor interchange
+Write $P=(p,0)$, $S=(s,0)$, $Z=(z,0)$, and $E=(1,1)$ in this copy of
+$G\times C_2$. The opposite operation is the factor interchange
 
-\[
+```math
 T(g,e)=(gz^e,e).
-\]
+```
 
 These are exactly the pointed bimodule conventions of Vainerman--Vallin,
 *On Z/2Z-extensions of pointed fusion categories*, arXiv:1210.1732,
 §2.2.2 (printed p.11) and §3.1.1 (printed p.14): their right coordinate is
 inverted to obtain our second coordinate. Thus the acting cocycle is
-\(\Omega=p_1^*\omega/p_2^*\omega\), and the opposite stabilizer cochain is
-\((\beta\circ(T\times T))^{-1}\). No additional opposite tensorator has been
+$`\Omega=p_1^*\omega/p_2^*\omega`$, and the opposite stabilizer cochain is
+$(\beta\circ(T\times T))^{-1}$. No additional opposite tensorator has been
 omitted in this convention. Their §2.2.1 (printed p.10) supplies the conjugation
 correction used below. Only the bimodule classification and opposite operation
 are used, not their classification of group-graded extensions.
 
-Choose a lift (q\in G) of the required duality shift \(\alpha\). Conjugation
-by \((q,1)\in K\) induces
+Choose a lift $q\in G$ of the required duality shift $\alpha$. Conjugation
+by $(q,1)\in K$ induces
 
-\[
+```math
 \phi_q(g,e)=(qgq^{-1},e+c_q(g)),
 \qquad qgq^{-1}=gz^{c_q(g)}.
-\]
+```
 
-If \(\omega=i^w\), write the normalizer correction additively as
+If $\omega=i^w$, write the normalizer correction additively as
 
-\[
+```math
 \kappa_q(a,b)=w(q,a,b)+w(qaq^{-1},qbq^{-1},q)
              -w(qaq^{-1},q,b)\pmod4.
-\]
+```
 
-It satisfies \(\delta\kappa_q=w-\operatorname{Ad}_q^*w\). For any stabilizer
-cochain \(\beta=i^b\) with \(\delta b=p_1^*w-p_2^*w\), a duality equivalence
-with shift (qH) therefore requires the ordinary two-cocycle
+It satisfies $\delta\kappa_q=w-\mathrm{Ad}_q^*w$. For any stabilizer
+cochain $\beta=i^b$ with $\delta b=p_1^*w-p_2^*w$, a duality equivalence
+with shift $qH$ therefore requires the ordinary two-cocycle
 
-\[
+```math
 c_q(A,B)=b(\phi_qA,\phi_qB)+\kappa_q(p_1A,p_1B)+b(TA,TB)
-\tag{1}
-\]
+\qquad\text{(1)}
+```
 
-to be a coboundary (in multiplicative notation use \(i^{c_q}\)). This is a
+to be a coboundary (in multiplicative notation use $i^{c_q}$). This is a
 necessary condition on the object-level duality in any such fusion category.
 
 ## 3. A commutator invariant valid for every complex cochain
 
-For an ordinary multiplicative two-cocycle (c), write
+For an ordinary multiplicative two-cocycle $c$, write
 
-\[
+```math
 C_c(a,b)=c(a,b)c(b,a)^{-1}\quad\text{when }ab=ba,
 \qquad J(c)=C_c(P,E)C_c(S,E).
-\]
+```
 
-Every coboundary has (J=1). The key point is that (J) of (1) is independent
+Every coboundary has $J=1$. The key point is that $J$ of (1) is independent
 of the choice of the stabilizer cochain, not merely of the eight convenient
 finite-valued representatives.
 
-Indeed, another cochain is \(\beta\gamma\), where \(\gamma\) is an arbitrary
-complex two-cocycle on (L). Its contribution to (1) is
-\(\phi_q^*\gamma\,T^*\gamma\). Since (E) is central,
-\(C_\gamma(-,E)\) is a character of (L); it kills (Z=[P,S]) and has square
-one on (P,S). Moreover
+Indeed, another cochain is $\beta\gamma$, where $\gamma$ is an arbitrary
+complex two-cocycle on $L$. Its contribution to (1) is
+$`\phi_q^*\gamma\,T^*\gamma`$. Since $E$ is central,
+$C_\gamma(-,E)$ is a character of $L$; it kills $Z=[P,S]$ and has square
+one on $(P,S)$. Moreover
 
-\[
+```math
 TP=P,\quad TS=S,\quad TE=ZE,
 \qquad \phi_qP=P(ZE)^a,\quad\phi_qS=S(ZE)^b,\quad\phi_qE=E
-\]
+```
 
-for some (a,b\in\mathbb F_2). Consequently the changes in the two factors of
-(J) are respectively \(C_\gamma(P,Z)\) and \(C_\gamma(S,Z)\). Their product
-is one: it is \(C_\gamma(PS,Z)\), and (Z=(PS)^2), so lifts of (PS) and (Z)
-commute in the central extension defined by \(\gamma\). This proves
+for some $a,b\in\mathbb F_2$. Consequently the changes in the two factors of
+$J$ are respectively $C_\gamma(P,Z)$ and $C_\gamma(S,Z)$. Their product
+is one: it is $C_\gamma(PS,Z)$, and $Z=(PS)^2$, so lifts of $PS$ and $Z$
+commute in the central extension defined by $\gamma$. This proves
 independence for **all** complex two-cocycles. Coboundary changes of the
 cochains are included.
 
-It remains to calculate (J) for one cochain, which is the previously checked
-cochain in `POINTED_BIMODULE.md`. For (A=(x,y,n,e)), (B=(u,v,m,f)), it is
+It remains to calculate $J$ for one cochain, which is the previously checked
+cochain in `POINTED_BIMODULE.md`. For $A=(x,y,n,e)$, $B=(u,v,m,f)$, it is
 
-\[
+```math
 \begin{split}
 b(A,B)={}&2nf+2nm+2yf+3ym+2ymf+2yu+yem\\
          &+xm+2xmf+2xu+3xem+2xym\pmod4.
 \end{split}
-\]
+```
 
 The fixed pointed cocycle is
 
-\[
+```math
 w((x,y,n),(u,v,m),(a,b,\ell))
 =\ell\bigl(3m(x+y)+x'u+y'v+2y'u\bigr)+2t nm\ell\pmod4,
-\]
+```
 
-where (x+y) inside the first term means addition in \(\mathbb F_2\),
-\((x',y')=\operatorname{swap}^{m}(x,y)\), and (t=1) for negative TY sign
-((t=0) works as well).
+where $x+y$ inside the first term means addition in $\mathbb F_2$,
+$(x',y')=\mathrm{swap}^{m}(x,y)$, and $t=1$ for negative TY sign
+($t=0$ works as well).
 
-Substitution in (1) gives, for (q=(x,y,n)),
+Substitution in (1) gives, for $q=(x,y,n)$,
 
-\[
+```math
 \boxed{\ J(i^{c_q})=(-1)^{x+y+n}.\ }
-\tag{2}
-\]
+\qquad\text{(2)}
+```
 
-The correction \(\kappa_q\) contributes zero on the pairs involving (E),
-because (p_1(E)=1\). Thus (2) is independent of the TY sign. Precisely the
-two noncentral reflection cosets have (x+y+n=1\). They therefore cannot be
+The correction $\kappa_q$ contributes zero on the pairs involving $E$,
+because $p_1(E)=1$. Thus (2) is independent of the TY sign. Precisely the
+two noncentral reflection cosets have $x+y+n=1$. They therefore cannot be
 the duality shift. This is the promised categorical obstruction.
 
 ## 4. Consequences of the duality test alone
 
-For R9_2_1975 the reflection type \((\alpha,a)=(2,2)\) is excluded. In its
-archived tensor, (X_8^*=X_{10}\), and the invertible lifts of that shift are
+For R9_2_1975 the reflection type $(\alpha,a)=(2,2)$ is excluded. In its
+archived tensor, $`X_8^*=X_{10}`$, and the invertible lifts of that shift are
 objects 4 and 5, both of order two. The remaining type is
-\((\alpha,a)=(3,2)\); here (X_8^*=X_{11}\), with shift lifts 6 and 7 of order
+$(\alpha,a)=(3,2)$; here $`X_8^*=X_{11}`$, with shift lifts 6 and 7 of order
 four. These assertions are direct bindings to `new_results_inputs.json`.
 
 The same theorem eliminates the reflection alternative in the corresponding
@@ -186,11 +186,11 @@ uniform Morita reductions of R9_2_137, R9_2_1607 and R9_2_1976, leaving their
 zero-shift alternative. It does not exclude any of those source rings.
 
 The rotation shift genuinely passes this duality test: for the displayed
-\(\beta\) and (q=ps\), equation (1) has an explicit eighth-root-valued
+$\beta$ and $q=ps$, equation (1) has an explicit eighth-root-valued
 one-cochain trivialization. The checker records and verifies all 256 equations.
 Thus the rotation case cannot be rejected by restricting a search to fourth
-roots. A zero-shift witness is obtained by multiplying \(\beta\) by the
-Schur-multiplier cocycle of the central extension (D_{16}\to D_8\).
+roots. A zero-shift witness is obtained by multiplying $\beta$ by the
+Schur-multiplier cocycle of the central extension $D_{16}\to D_8$.
 
 These rotation pointed-bimodule and duality cochains do not solve the
 pentagons involving noninvertible multiplication. No vanishing of the

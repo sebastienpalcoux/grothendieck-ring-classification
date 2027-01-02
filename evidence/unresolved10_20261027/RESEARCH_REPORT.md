@@ -52,18 +52,18 @@ previous extreme-branch exclusion, its invertibles form $G=D_8$, with
 central subgroup $H=\langle z\rangle\cong C_2$, and its other simples are
 $X_q$, indexed by $Q=G/H\cong V_4$. Its rules are
 
-\[
+```math
  gX_q=X_qg=X_{q+gH},\qquad
  X_pX_q=\sum_{gH=p+q+\alpha}g+2\sum_{t\in Q}X_t,
  \qquad X_q^*=X_{q+\alpha}.
-\]
+```
 
 Here $\alpha$ is either a reflection coset or the rotation coset. Write
 
-\[
+```math
  d=4+3\sqrt2,\qquad d^2=2+8d,\qquad
  D=8+4d^2=144+96\sqrt2.
-\]
+```
 
 The established sphericalization and Galois reduction allows us to use a
 pseudo-unitary representative for the central-dimension argument below.
@@ -85,9 +85,9 @@ coboundary. It includes both the opposite-bimodule operation and the
 normalizer correction. For commuting arguments put
 $C_c(A,B)=c(A,B)/c(B,A)$. The new invariant is
 
-\[
+```math
  C_{c_q}(P,E)C_{c_q}(S,E)=(-1)^{x+y+n},\qquad q=(x,y,n).
-\]
+```
 
 The right side is $-1$ exactly on the reflection cosets. The invariant
 does not change under any choice of $\gamma$: commutation with a central
@@ -104,9 +104,9 @@ surviving rotation shift without imposing any finite root bound.
 
 For either lift of the rotation coset, the explicit base cochain satisfies
 
-\[
+```math
  C_{c_q}(P,E)=1,\qquad C_\beta(P,Z)=-1.
-\]
+```
 
 Replacing $\beta$ by $\beta\gamma$ changes the first expression by
 $C_\gamma(P,Z)$. Duality therefore forces $C_\gamma(P,Z)=1$, and hence
@@ -117,11 +117,11 @@ $A=\langle p,z\rangle\cong V_4$. The relative-center argument can be
 performed entirely within this strict pointed subcategory, avoiding any
 assumption about a global diagonal $D_8$ normalization. For a central
 object $W$, the multiplicity space
-$V=\operatorname{Hom}(X_0,F(W))$ carries two invertible operators satisfying
+$V=\mathrm{Hom}(X_0,F(W))$ carries two invertible operators satisfying
 
-\[
+```math
  U_pU_z=-U_zU_p.
-\]
+```
 
 Taking determinants shows that $\dim V$ is even. Thus every central
 restriction has even multiplicity at $X_0$.
@@ -132,9 +132,9 @@ Let $\sigma(\sqrt2)=-\sqrt2$. The complexified rank-twelve ring has eight
 one-dimensional irreducible representations and one of degree two. Its
 formal codegrees are
 
-\[
+```math
  D,\quad \sigma(D),\quad 16\ \text{(six times)},\quad 4.
-\]
+```
 
 For nontrivial $\psi\in\widehat Q$, the scalar representations are
 $g\mapsto\psi(gH)$ and $X_q\mapsto t\psi(q)$, with
@@ -148,19 +148,19 @@ $B=A_{\sigma(\mathrm{FP})}$ must have the same action. Indeed, writing
 $\lambda_E=\chi_E/\dim E$ on central elements, the distinguished-object
 theorem and symmetry of the unnormalized modular $S$ matrix give
 
-\[
+```math
  \frac{D}{f_E}\lambda_E(F(B))
  =S_{A_E,B}=S_{B,A_E}
  =\frac{D}{\sigma(D)}\sigma\!\left(\frac D{f_E}\right)
  =\frac D{\sigma(f_E)}.
-\]
+```
 
 Central elements of a semisimple algebra are determined by these scalars.
 Consequently
 
-\[
+```math
  \boxed{F(B)=1+X_0+X_1+X_2+X_3.}
-\]
+```
 
 Its multiplicity at $X_0$ is one, contradicting the even-multiplicity
 condition. Rotation is impossible as well. Together with the previous
@@ -194,9 +194,9 @@ pairing to $F(B)$. Each of the four distinct selfdual $X_q$ occurs once,
 so restricting the pairing to it is again nondegenerate and symmetric.
 Consequently
 
-\[
+```math
  \nu_2(X_q)=+1\quad\text{for every }q.
-\]
+```
 
 This reasoning transports a particular pairing. It does **not** assert
 that a tensor functor preserves numerical Frobenius--Schur indicators.
@@ -204,11 +204,11 @@ that a tensor functor preserves numerical Frobenius--Schur indicators.
 The dimension-weighted total second indicator is Morita invariant in
 the canonical positive spherical structures, because
 
-\[
+```math
  \sum_V\dim(V)\nu_2(V)
- =\frac1D\sum_{Z\in\operatorname{Irr}Z(\mathcal C)}
+ =\frac1D\sum_{Z\in\mathrm{Irr}\,Z(\mathcal C)}
        \dim(Z)^2\theta_Z^2.
-\]
+```
 
 If the TY sign is $\varepsilon$, the integral contribution on the
 rank-nine side is $4+2\varepsilon$. The pointed contribution on the
@@ -216,9 +216,9 @@ rank-twelve side is also $4+2\varepsilon$: the even Klein four contributes
 four, the two odd reflections contribute $2\varepsilon$, and the
 order-four rotations contribute zero. Cancelling these equal terms gives
 
-\[
+```math
  \sum_{\text{four large source simples }V}\nu_2(V)=4.
-\]
+```
 
 In R9\_2\_1607 only two large simples are selfdual, so this sum is at
 most two. In R9\_2\_1976 none is selfdual, so it is zero. Both contradict
@@ -237,20 +237,20 @@ This case received a separate construction attempt rather than another
 necessary-condition search. The actual Radchenko--Wheeler precursor is
 obtained from the finite quantum dilogarithm associated with
 
-\[
+```math
  \gamma=\begin{pmatrix}145&12\\12&1\end{pmatrix},\quad
  \tau=6+\sqrt{37},\quad G=C_{12}\times C_{12}.
-\]
+```
 
 In the parent $\mathrm{GH}(C_{12},1)$ category, a direct algebraic
 calculation reduces associativity of $1+\rho_0$ to
 
-\[
+```math
  E(l,l)=1\qquad (l=1,\ldots,11).
-\]
+```
 
 These identities are now proved. Conjugating $\gamma$ by
-$\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ gives the
+$`\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)`$ gives the
 Hirzebruch--Jung cycle $(14,2,\ldots,2)$ of length twelve. The associated
 double-sine product has modulus one because the norm-minus-one unit
 $\tau$ preserves both the lattice $\mathbb Z[\sqrt{37}]$ and every
@@ -264,7 +264,7 @@ The resulting multiplication is separable without unitarity. Put
 $c=6-\sqrt{37}$ and normalize its non-unit coefficient by
 $b^2=(c-1)/\sqrt c$. Its invariant pairing has inverse copairing
 $1+cr$; the associated Frobenius comultiplication satisfies
-$m\Delta=(1+c)\operatorname{id}$. Since $1+c\ne0$, this explicitly
+$m\Delta=(1+c)\mathrm{id}$. Since $1+c\ne0$, this explicitly
 splits multiplication. The audited tensor functor to the twisted
 $\mathrm{GH}(C_6,2)$ precursor transports it to a connected separable
 algebra $1+\sigma$.
@@ -341,14 +341,14 @@ twist data remove the all-selfdual candidate: it would require five
 selfdual twist-one simples of a particular dimension where only two
 exist. The single surviving ring has generators $u,v,x,y$ satisfying
 
-\[
+```math
  \begin{gathered}
  u^2=v^2=1,\quad uy=y,\quad x^*=ux,\quad y^*=y,\\
  x^2=u+(1+u+v+uv)x+2(1+v)y,\\
  xy=2(1+u)(1+v)x+(4+5v)y,\\
  y^2=1+u+(4+5v)(1+u)x+(8+11v)y.
  \end{gathered}
-\]
+```
 
 Here $u,v$ are central. The remaining second-indicator signs and their
 palindromic parity constraints are consistent, so the reduction stops
@@ -360,7 +360,7 @@ $D_8$ Morita category. Zero shift remains, for both previously surviving
 TY signs. In the positive-sign branch the third-indicator constraint
 requires ninth roots in the twist spectrum. A new divisibility and Galois
 orbit argument restricts the possible central dimensions in this sector
-to $Bd$, with $B\in\{1,2,3,4,6,8,12\}$, but leaves consistent possibilities.
+to $Bd$, with $`B\in\{1,2,3,4,6,8,12\}`$, but leaves consistent possibilities.
 
 **R9\_2\_1607.** The zero-shift branch passes pointed-module cochain
 checks, but the symmetric Galois-unit pairing excludes it as shown in

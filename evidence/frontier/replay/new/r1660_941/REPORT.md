@@ -10,15 +10,15 @@ category is pseudo-unitary.
 
 Let C categorify R6_8_1660, let
 
-\[
+```math
 d=3+2\sqrt2+2\sqrt3+\sqrt6,\qquad D=4(1+d^2),
-\]
+```
 
-and use source simples \(1,g,X,gX,\sigma,T=\sigma X\).
+and use source simples $1,g,X,gX,\sigma,T=\sigma X$.
 Let h be the unique nontrivial invertible in Z(C). The established center
-analysis gives \(F(h)=g\), \(\theta_h=-1\), and says that these two
+analysis gives $F(h)=g$, $\theta_h=-1$, and says that these two
 invertibles are the only integral central simples. Put
-\(E=\langle h\rangle'\subset Z(C)\).
+$E=\langle h\rangle'\subset Z(C)$.
 
 **Theorem.** E has dimension D²/2 and Müger center sVec. It does not split
 as M tensor sVec with M nondegenerate. Its only fusion subcategories are
@@ -32,14 +32,14 @@ categorification in the positive representative.
 ### Exact inherited inputs
 
 The only proper nontrivial fusion subcategories of C have based rings
-\(\{1,g\}\) and \(\{1,g,\sigma\}\). Every one of X, gX, T generates C.
+$`\{1,g\}`$ and $`\{1,g,\sigma\}`$. Every one of X, gX, T generates C.
 The complete central phase-mass theorem says that the central simples
 whose forgetful images contain sigma are precisely eight objects, all with
 restriction
 
-\[
+```math
 2X+2gX+\sigma+3T.
-\]
+```
 
 Thus no nonintegral central simple forgets entirely inside the source
 Ising subcategory. A simple without sigma, X, gX, or T would forget to
@@ -84,10 +84,10 @@ dimension identity gives H=E. Otherwise H' is nonpointed, since the
 integral part of E is exactly sVec. Both H and H' dominate C, so both
 dimensions are at least D. But
 
-\[
-\operatorname{FPdim}(H)\operatorname{FPdim}(H')
-=\operatorname{FPdim}(E)\operatorname{FPdim}(\mathrm{sVec})=D^2.
-\]
+```math
+\mathrm{FPdim}(H)\mathrm{FPdim}(H')
+=\mathrm{FPdim}(E)\mathrm{FPdim}(\mathrm{sVec})=D^2.
+```
 
 They would therefore both have dimension D, contrary to the strict
 dominant-image bound. No such H exists.
@@ -147,18 +147,18 @@ b, and two selfdual objects of dimension d. Write their odd indicators
 as u1,u2; v,v; and w1,w2, respectively. If x=nu_n(X) and t=nu_n(T) in
 R1660, then
 
-\[
+```math
 u_1+u_2=t,\qquad v=t/2,\qquad w_1+w_2=2x
 \quad(n\ \text{odd}).
-\]
+```
 
 Indeed the dimension-weighted indicator is Morita invariant, and
 sqrt(2)d=a+b. Thus equality of the weighted totals reads
 
-\[
+```math
 1+a(u_1+u_2)+2bv+d(w_1+w_2)
 =1+(a+b)t+2dx.
-\]
+```
 
 The numbers 1,a,b,d form a basis of Q(sqrt(2),sqrt(3)). For odd n that
 field is linearly disjoint from Q(zeta_n): each of its three quadratic
@@ -170,7 +170,7 @@ two d spaces have dimension three. The established x=2+omega, t=2
 therefore force every a/b third rotation to be identity. The two d
 rotations have combined eigenvalue multiplicities (4,2,0) for
 (1,omega,omega²); hence their unordered traces are either
-\(\{2+\omega,2+\omega\}\) or \(\{3,1+2\omega\}\).
+$`\{2+\omega,2+\omega\}`$ or $`\{3,1+2\omega\}`$.
 The conjugate branch conjugates these expressions. These constraints
 are feasible and yield no contradiction; they narrow the proposed
 Morita construction's indicator target.
@@ -178,15 +178,15 @@ Morita construction's indicator target.
 ## 5. A tempting SU(2) level-22 match cannot give a direct condensation
 
 One R941 dimension is
-\(a=2+\sqrt2+\sqrt3+\sqrt6=\cot(\pi/24)\). This equals the quantum
+$a=2+\sqrt2+\sqrt3+\sqrt6=\cot(\pi/24)$. This equals the quantum
 dimension of the label-10 simple in SU(2) at level 22. The coincidence
 does not give a model. The global dimension of that modular category is
 
-\[
+```math
 W=\frac{24}{2\sin^2(\pi/24)}
  =192+120\sqrt2+96\sqrt3+72\sqrt6
  =(3-\sqrt3)D.
-\]
+```
 
 If its full right-module fusion category for a connected étale algebra
 had dimension D, the algebra would have dimension 3-sqrt(3), strictly
@@ -202,13 +202,13 @@ global dimensions agree, and covers Galois forms with the same based
 ring.
 
 Two more exact dimension matches can also be ruled out. Write
-\(W_{10}=24(2+\sqrt3)\) and
-\(E_6=\operatorname{FPdim}(\operatorname{Ad}(E_6))=6+2\sqrt3\).
+$W_{10}=24(2+\sqrt3)$ and
+$E_6=\mathrm{FPdim}(\mathrm{Ad}(E_6))=6+2\sqrt3$.
 Then
 
-\[
+```math
 W E_6=12D,\qquad W^2W_{10}=144D^2.
-\]
+```
 
 The first identity suggests full modules over a dimension-12 connected
 separable central commutative algebra in SU(2)_22 tensor Ad(E6);
@@ -217,16 +217,16 @@ modules over a dimension-12 algebra in
 SU(2)_22 tensor SU(2)_22 tensor SU(2)_10. Both are impossible.
 
 Here is an exact positivity argument that avoids searching for algebras.
-Put \(r=\sqrt2,s=\sqrt3,c=2\cos(\pi/24)\). In the independent basis
-\((1,r,s,rs,c,cr,cs,crs)\), multiplication has nonnegative rational
-coefficients because \(r^2=2,s^2=3,c^2=2+(r+rs)/2\). All the simple
+Put $r=\sqrt2,s=\sqrt3,c=2\cos(\pi/24)$. In the independent basis
+$(1,r,s,rs,c,cr,cs,crs)$, multiplication has nonnegative rational
+coefficients because $r^2=2,s^2=3,c^2=2+(r+rs)/2$. All the simple
 dimensions lie in the real cyclotomic field
-\(\mathbb Q(\zeta_{48}+\zeta_{48}^{-1})\), of degree eight, while
-\(\mathbb Q(r,s)\) has degree four and does not contain c; this proves
+$\mathbb Q(\zeta_{48}+\zeta_{48}^{-1})$, of degree eight, while
+$\mathbb Q(r,s)$ has degree four and does not contain c; this proves
 the displayed basis is independent. All the simple
 FP dimensions in the displayed source categories have nonnegative
 coefficients in this basis. Their quantum dimensions follow from
-\(q_0=1,q_1=2\cos(\pi/(k+2)),q_{j+1}=q_1q_j-q_{j-1}\).
+$q_0=1,q_1=2\cos(\pi/(k+2)),q_{j+1}=q_1q_j-q_{j-1}$.
 The explicit lists show that the only tensor-product simples with
 rational dimensions are the invertibles: four in the first source,
 eight in the second. Since no irrational coefficient can cancel in a
@@ -236,7 +236,7 @@ is supported on these invertibles.
 A connected separable algebra supported on a pointed fusion subcategory
 of rank m has dimension at most m. Indeed A is a simple right A-module;
 for invertible g the free module gA is simple as well, and adjunction
-gives \([A:g]=\dim\operatorname{Hom}_A(gA,A)\in\{0,1\}\).
+gives $`[A:g]=\dim\mathrm{Hom}_A(gA,A)\in\{0,1\}`$.
 The required dimension 12 exceeds respectively 4 and 8, proving both
 obstructions. `quantum_routes.py` checks the dimension lists, all
 products, and both exact global identities in under a second.

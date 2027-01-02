@@ -4,9 +4,9 @@ All eight characters of R8_3_901 split over
 `L = Q(sqrt(3), sqrt(5), i)`, a degree-eight field. A primitive element
 `u = sqrt(3)+sqrt(5)+i` satisfies
 
-\[
+```math
  u^8-28u^6+238u^4+372u^2+441=0.
-\]
+```
 
 `octic_complex_character_table.py` provides `OcticTable(R,a)` with the
 same arithmetic interface as the previously reviewed quartic and sextic

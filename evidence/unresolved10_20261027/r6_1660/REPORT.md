@@ -19,25 +19,25 @@ long numerical computation was used.
 
 Write the simples as `1,g,X,gX,σ,T`, with `T=σX`. The ring is determined by
 
-\[
+```math
 g^2=1,\quad g\sigma=\sigma,\quad \sigma^2=1+g,\qquad
 X^2=1+\bigl(3(1+g)+4\sigma\bigr)X.
-\]
+```
 
 Its FP dimensions are `1,1,d,d,√2,√2d`, where
 
-\[
+```math
 d=3+2\sqrt2+2\sqrt3+\sqrt6.
-\]
+```
 
 The published spherical/Galois reduction and complete higher-indicator
 argument are inputs here, not newly proved classification theorems. In a
 positive spherical Galois representative they give
 
-\[
+```math
 \nu_3(X)=\nu_3(gX)=2+\omega^{\epsilon},\qquad
 \nu_3(T)=2,\qquad \epsilon\in\{1,2\},\quad \omega=e^{2\pi i/3}.
-\]
+```
 
 The two signs are complex conjugates. Relevant source files are
 `manuscripts/rank6/papers/chapters/frontier_spherical_reduction.tex`,
@@ -89,10 +89,10 @@ arbitrary real algebraic coefficients remain real under every embedding.
 
 For a positive spherical fusion category set
 
-\[
-W_3(\mathcal C)=\sum_{Z\in\operatorname{Irr}(\mathcal C)}
-  \operatorname{FPdim}(Z)\nu_3(Z).
-\]
+```math
+W_3(\mathcal C)=\sum_{Z\in\mathrm{Irr}(\mathcal C)}
+  \mathrm{FPdim}(Z)\nu_3(Z).
+```
 
 **Proposition.** A pseudo-unitary categorification of this ring is not
 Morita equivalent to its conjugate. Consequently no member of its Morita
@@ -100,16 +100,16 @@ class admits a real form.
 
 **Proof.** Here `ν3(1)=1` and `ν3(g)=ν3(σ)=0`, so
 
-\[
+```math
 W_3=1+2d(2+\omega^\epsilon)+2\sqrt2\,d,
-\qquad \operatorname{Im}(W_3)=\pm\sqrt3\,d\ne0.
-\]
+\qquad \mathrm{Im}(W_3)=\pm\sqrt3\,d\ne0.
+```
 
 The center indicator formula gives
 
-\[
-\tau_3(Z(\mathcal C))=\operatorname{FPdim}(\mathcal C)\,W_3(\mathcal C).
-\]
+```math
+\tau_3(Z(\mathcal C))=\mathrm{FPdim}(\mathcal C)\,W_3(\mathcal C).
+```
 
 Morita equivalence induces a braided equivalence of centers, and an
 equivalence between pseudo-unitary centers preserves their canonical
@@ -165,9 +165,9 @@ If their multiplicities are `a,b,c`, the four spin fibers impose
 `a+c=b+c=1`. Thus the part of the negative charge-conjugation
 representation meeting the spin fibers is exactly one of
 
-\[
+```math
 V_{16,2}\oplus V_{20,2},\qquad V_{44,2}.
-\]
+```
 
 This follows from the full source-bound character tables, without
 selecting the previously rejected rank-37 witness. It is an explicit

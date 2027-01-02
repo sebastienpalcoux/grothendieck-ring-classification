@@ -8,10 +8,10 @@ The group G=S4×C2 and subgroup H=⟨((12),1),((34),0)⟩≅C2² are the same as
 R9_2_392. Let s denote permutation sign and e the external bit. The new
 associator is
 
-\[
+```math
 \omega(a,b,c)=\Omega(a_0,b_0,c_0)
  (-1)^{e(a)\alpha(b,c)+s(a)e(b)e(c)},
-\]
+```
 
 where a0 is the S4 coordinate and Ω is the explicit eighth-root-valued S4
 associator used in the earlier R9_1_92 construction. The cup-product factor is
@@ -30,14 +30,14 @@ The imported Ω was also independently checked against its earlier source:
 In the ordered subgroup basis (1,y,x,xy), the explicit trivialization is
 ψ(a,b)=ζ8^q(a,b), with
 
-\[
+```math
 q=\begin{pmatrix}
 0&0&0&0\\
 0&1&2&7\\
 0&4&0&0\\
 0&1&6&7
 \end{pmatrix}.
-\]
+```
 
 All 64 relative algebra equations δψ=ω|H⁻¹ hold. Hence A=⊕h∈H h with
 multiplication ψ is an actual algebra object in the unitary pointed category

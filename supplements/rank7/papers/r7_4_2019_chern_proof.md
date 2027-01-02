@@ -2,11 +2,11 @@
 
 The category is the group-theoretical category
 
-\[
+```math
 \mathcal C(\Gamma,\Omega,S_3,1),\qquad \Gamma=Q_8\rtimes S_3,
-\quad [\Omega]=c_2(V)-\operatorname{inf}c_2(R)
+\quad [\Omega]=c_2(V)-\mathrm{inf}\,c_2(R)
 \in H^4(B\Gamma,\mathbb Z)=H^3(\Gamma,U(1)).
-\]
+```
 
 Here the specified semidirect action and representations are explicit below.
 This gives a unitary fusion category over the complex numbers, with census
@@ -17,26 +17,26 @@ It does not require a global table of 48^3 cocycle values.
 
 Write the imaginary quaternion axes as i,j,k. The action of p in S3 is
 
-\[
-e_a\longmapsto \operatorname{sgn}(p)e_{p(a)}.
-\]
+```math
+e_a\longmapsto \mathrm{sgn}(p)e_{p(a)}.
+```
 
 View the unit quaternions as SU(2), and distinguish the scalar complex
 imaginary unit I from the quaternion i. The matrices/quaternions
 
-\[
+```math
 r=-\frac{1+i+j+k}{2},\qquad
 s=I\frac{i-j}{\sqrt2}
-\]
+```
 
 satisfy r^3=s^2=1 and srs=r^{-1}. Conjugation by r implements the cycle
 (123), and conjugation by s implements the signed transposition (12).
 Thus they give a unitary representation R:S3→U(2) implementing the entire
 semidirect action. Its determinant is the sign character. The formula
 
-\[
+```math
 V(q,p)=qR(p)
-\]
+```
 
 defines a genuine unitary representation of Γ. We use the ordinary second
 Chern classes of these representations and the natural isomorphism
@@ -46,26 +46,26 @@ H^4(BΓ,Z)≅H^3(Γ,U(1)) for finite groups, coming from
 Put z=−1 in Q8 and K=〈z〉×S3. Let L be the sign line of 〈z〉, and put
 x=c1(L), y=c1(det R). On K, V=L⊗R. By the splitting principle,
 
-\[
+```math
 c_2(L\otimes R)=x^2+xy+c_2(R),
 \qquad [\Omega]|_K=x^2+xy.
-\]
+```
 
 Writing elements of K as (a,p), with a in {0,1}, and writing ε(p) for the
 parity of p, a representative for this restriction is
 
-\[
+```math
 \omega_K((a,p),(b,q),(c,r))
-=(-1)^{abc+a\epsilon(q)\epsilon(r)}.\tag{1}
-\]
+=(-1)^{abc+a\epsilon(q)\epsilon(r)}.\qquad\text{(1)}
+```
 
 For completeness, take the real logarithm
 L3((a,p),(b,q),(c,r))=a(bc+ε(q)ε(r))/2. Its integer coboundary on four
 arguments is
 
-\[
+```math
 ab\bigl(cd+\epsilon(r)\epsilon(s)\bigr),
-\]
+```
 
 which represents x²+xy, since ab and ε(p)ε(q) represent the respective
 first Chern classes. This also verifies the cocycle identity directly.
@@ -94,11 +94,11 @@ the three simple objects are 1, ε and v, the representations of S3 of
 dimensions 1,1,2. At z, the projective stabilizer multiplier obtained
 from (1) is
 
-\[
+```math
 \alpha_z(p,q)
 =\frac{\omega_K(z,p,q)\omega_K(p,q,z)}{\omega_K(p,z,q)}
 =(-1)^{\epsilon(p)\epsilon(q)}.
-\]
+```
 
 The one-dimensional projective representation u(p)=I^{ε(p)} has this
 multiplier. Write t for the corresponding object above z. The other two
@@ -106,9 +106,9 @@ objects in the central z sector are tε and tv. The tensorator at (z,z)
 is trivial: all three cocycle factors
 ωK(p,z,z), ωK(z,z,p), ωK(z,p,z) equal 1. Therefore
 
-\[
+```math
 t^2=\epsilon,
-\]
+```
 
 because u(p)^2=(−1)^{ε(p)}. More generally every mixed tensorator on
 central Q8 degrees is trivial; hence t commutes with Rep(S3), and the
@@ -126,9 +126,9 @@ Let X be the simple associated to the free noncentral orbit. Its
 stabilizer is trivial, so FPdim(X)=6, and there is exactly one such
 simple. For Y among 1,ε,v,t,tε,tv,
 
-\[
-YX=XY=\operatorname{FPdim}(Y)X.
-\]
+```math
+YX=XY=\mathrm{FPdim}(Y)X.
+```
 
 One can see this directly from the free orbit, or from support and
 dimension. In X², the ordered pairs of noncentral quaternions with
@@ -140,21 +140,21 @@ multiplicities are their dimensions. Thus each central sector contributes
 1,1,2. For each noncentral quaternion there are four ordered pairs of
 noncentral quaternions with that product. It follows that
 
-\[
+```math
 X^2=1+\epsilon+2v+t+t\epsilon+2tv+4X.
-\]
+```
 
 This determines every fusion coefficient. In the model basis
 
-\[
+```math
 [1,\epsilon,v,t,t\epsilon,tv,X],
-\]
+```
 
 the map to the census basis is
 
-\[
+```math
 [0,6,5,1,2,3,4].
-\]
+```
 
 `verify_r7_4_2019_chern.py` verifies the rational quaternion representation
 relations, all 672 finite action identities, all 20,736 Bockstein

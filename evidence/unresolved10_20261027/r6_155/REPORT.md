@@ -10,23 +10,23 @@ The source is the project at commit `6a426acf6465dd674351be92dcca41b72f371521`. 
 
 Write the basis as `1,h,g,hg,X,Y`, with invertible group V4, `hX=X`, `gX=Y`, and `X*=Y`. The nonpointed products are
 
-\[
+```math
 XY=1+h+4(X+Y),\qquad X^2=Y^2=g+hg+4(X+Y).
-\]
+```
 
 Consequently `d=FPdim(X)=4+3sqrt(2)` and `D=FPdim(C)=72+48sqrt(2)`.
 
 The existing sphericalization and Galois argument reduces arbitrary complex existence to a pseudo-unitary Galois representative; it does not assert unitarity. The prior center proof then forces
 
-\[
+```math
 Z(\mathcal C)\simeq \mathcal S\boxtimes\mathcal B,
-\]
+```
 
 where S is a semion category, B is a rank-26 prime modular candidate, and the full center has rank 52 and exponent 24. The unique central lifts of h,g,hg have twists `-1,i,-i` after conjugation. Their mutual monodromy satisfies
 
-\[
+```math
 M_{h,g}=\theta_{hg}/(\theta_h\theta_g)=1.
-\]
+```
 
 The rank-26 modular datum and all fusion coefficients have already been determined, but its categorical realization and the required algebra object have not. Ordinary/generalized indicators, odd/even cyclic Clifford constraints, low-dimensional braid-spectrum tests, and the rank-22 fermion module constraints previously passed. These are not new accomplishments of this pass. The precise old statements are in `manuscripts/rank6/papers/chapters/frontier_155*.tex`, `even_clifford_retry.tex`, and `fermion_azumaya_20261016.tex`.
 
@@ -34,9 +34,9 @@ The rank-26 modular datum and all fusion coefficients have already been determin
 
 The four rank-nine targets have global dimension `2D=144+96sqrt(2)`. This suggests a fermionic relative product with an Ising category I. Let psi be its fermion. The specified central fermion h in C makes
 
-\[
+```math
 A=1\oplus(h\boxtimes\psi)
-\]
+```
 
 a connected central Tannakian algebra in C boxtimes I, since the product of the two self-braidings is +1. Its module category E is a fusion category of dimension 2D. This is a valid conditional construction whenever C exists; it supplies no construction of C.
 
@@ -51,10 +51,10 @@ The fixed-point splitting is justified by `H^2(C2,C*)=0`; the two projective sta
 
 However **E cannot be Morita equivalent to any of the four rank-nine targets**. Indeed, in
 
-\[
+```math
 Z(\mathcal C\boxtimes\mathcal I)
- \simeq\mathcal S\boxtimes\mathcal B\boxtimes\mathcal I\boxtimes\mathcal I^{\rm rev},
-\]
+ \simeq\mathcal S\boxtimes\mathcal B\boxtimes\mathcal I\boxtimes\mathcal I^{\mathrm{rev}},
+```
 
 the algebra A lies entirely in B boxtimes I: h belongs to B because its monodromy with g is trivial. The center of the central quotient is the category of local A-modules in this product. The entire semion factor S is therefore unaffected and remains a nondegenerate pointed factor of Z(E). All four rank-nine targets have, by the previous pointed-center proof, at most sVec as their pointed central subcategory (the noncommutative target has only Vec). None permits a semion. Morita equivalence preserves the braided center, giving the contradiction.
 

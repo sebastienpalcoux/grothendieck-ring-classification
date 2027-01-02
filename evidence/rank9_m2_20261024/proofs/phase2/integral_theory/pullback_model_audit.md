@@ -10,13 +10,13 @@ Liu–Palcoux–Ren, *Classification of Grothendieck rings of complex fusion cat
 
 Write its simples as `1,h,V,P,Q`, of dimensions `1,1,2,3,3`. The relevant products, read from the published fusion matrices, are
 
-\[
+```math
 h^2=1,\quad hV=V,\quad hP=Q,\quad
 V^2=1+h+V,\quad VP=VQ=P+Q,
-\]
-\[
+```
+```math
 P^2=Q^2=h+V+P+Q,\qquad PQ=1+V+P+Q.
-\]
+```
 
 In particular `P*=Q`. These are the actual nonselfdual seed rules, not those of `Rep(S4)`.
 
@@ -26,24 +26,24 @@ Let the seed category be `L`. Its adjoint subcategory is all of `L`: `PQ` contai
 
 Since dimension 24 has only two prime divisors, ENO Theorem 1.6 says that `L` is solvable. Definition 1.2 and Proposition 4.4 express solvability by successive cyclic-prime extensions and equivariantizations. The last nontrivial step cannot be an extension because `L_ad=L`. The only possible equivariantizing prime is two, since its character group embeds into the invertibles. Consequently
 
-\[
+```math
 \mathcal L=\mathcal B^{C_2}
-\]
+```
 
 for an actual coherent action, not merely an order-two ring automorphism.
 
 The action of `h` on the source simples determines the forgetful images:
 
-\[
+```math
 F(1)=F(h)=1,\quad F(V)=a+a^{-1},\quad F(P)=F(Q)=X.
-\]
+```
 
 Here `a` has order three and `X` has dimension three. This follows from the standard orbit/stabilizer description of equivariant simples: a fixed simple downstairs has two equivariant lifts, whereas a free orbit has one lift. Cyclic stabilizers have no nontrivial projective representation obstruction. Thus `B` has type `(1^3,3)` and
 
-\[
+```math
 aX=Xa=X,\quad X^*=X,\qquad
 X^2=1+a+a^{-1}+2X.
-\]
+```
 
 The outer involution exchanges `a,a^{-1}` and fixes `X`.
 
@@ -51,9 +51,9 @@ The outer involution exchanges `a,a^{-1}` and fixes `X`.
 
 The same solvability argument applies to `B`: it has dimension 12, its adjoint category is itself, and its invertible group is `C3`. Thus
 
-\[
+```math
 \mathcal B=\mathcal P^{C_3}.
-\]
+```
 
 The character group fixes `X` and acts freely on the three invertibles. Hence `P` has four invertible simples, with `C3` transitive on the three nonidentity ones. Its group is `V4`, not `C4`, because `Aut(C4)` has no element of order three. Therefore `P=Vec_{V4}^{omega}` for some associator `omega`.
 
@@ -65,9 +65,9 @@ This central symmetric category is Tannakian: its forgetful functor to `Rep(C3)`
 
 De-equivariantization by this embedded central `Rep(S3)` gives
 
-\[
-\mathcal L\simeq(\operatorname{Vec}_{V_4}^{\omega})^{S_3}
-\]
+```math
+\mathcal L\simeq(\mathrm{Vec}_{V_4}^{\omega})^{S_3}
+```
 
 with an actual coherent `S3` action. Equivariantization/de-equivariantization are inverse 2-equivalences (DGNO Theorem 4.18(i), Proposition 4.19; also ENO Proposition 2.10). Their compatibility with the normal subgroup `C3` identifies the intermediate category with the `B` above. In particular the normal `C3` acts transitively on the three nonidentity elements of `V4`. The resulting object action of `S3` is faithful: a homomorphism `S3 -> Aut(V4)=S3` nontrivial on its normal `C3` cannot factor through the abelianization.
 
@@ -77,15 +77,15 @@ There is no need to guess a cocycle representative or to promote a bare outer au
 
 For `A=C9` or `A=C3 x C3`, choose a surjective homomorphism `q:A -> C3`, and set
 
-\[
-G_A=\operatorname{Dih}(A)=A\rtimes_{-1}C_2.
-\]
+```math
+G_A=\mathrm{Dih}(A)=A\rtimes_{-1}C_2.
+```
 
 The map `q` extends to a surjection `G_A -> S3`, carrying the involution to a transposition. Pulling back the actual `S3` action constructed above gives an actual `G_A` action, including all associativity/coherence data. Define
 
-\[
-\mathcal C_A=(\operatorname{Vec}_{V_4}^{\omega})^{G_A}.
-\]
+```math
+\mathcal C_A=(\mathrm{Vec}_{V_4}^{\omega})^{G_A}.
+```
 
 This is a fusion category of dimension `4*18=72`.
 
@@ -97,20 +97,20 @@ Put `E_A=P^A` and `K=ker(q)`, of order three. The intermediate category contains
 
 The invertibles of `E_A` form the character group `Ahat`. Its restriction map
 
-\[
+```math
 \mathrm{grade}:\widehat A\longrightarrow\widehat K\simeq C_3
-\]
+```
 
 is surjective, with kernel the inflated `C3` character group. Every character of `K` extends to `A`. Choose extensions `lambda_j` of the three characters and let `X_j=lambda_j X_0`. These are all the noninvertible simples, each of dimension three. A different choice of extension differs by a kernel character, which fixes `X_0`, so the label is well defined up to isomorphism. The existence of `X_0` already trivializes the relevant projective stabilizer obstruction.
 
 For `b,c in Ahat` and `j,k in C3`, tensor multiplication is consequently
 
-\[
+```math
 bc=b+c,\qquad bX_j=X_jb=X_{j+\mathrm{grade}(b)},
-\]
-\[
+```
+```math
 X_jX_k=\sum_{\mathrm{grade}(b)=j+k}b+2X_{j+k}.
-\]
+```
 
 The action of the outer involution is `b -> -b` and `X_j -> X_{-j}`. This is precisely the quotient tensor and involution in `pullback_equivariant_models.py`. The cyclic case uses `Ahat=C9` with grade reduction modulo three. The split case uses `Ahat=C3 x C3` with grade the second coordinate.
 

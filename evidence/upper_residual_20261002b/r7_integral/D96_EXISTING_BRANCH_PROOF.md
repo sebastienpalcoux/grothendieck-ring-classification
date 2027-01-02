@@ -8,7 +8,7 @@ this evidence directory independently readable.
 
 For the two present tensors the dimensions are
 
-\(1^2,2,3^2,6^2\), the universal grading is trivial, and the sign
+$1^2,2,3^2,6^2$, the universal grading is trivial, and the sign
 invertible fixes the dimension-two object and both dimension-six
 objects, while exchanging the dimension-three objects. The exact
 source verifier checks each of these premises at the actual census
@@ -17,25 +17,25 @@ ring.
 
 The old proof forces, successively,
 
-\[
+```math
 \mathcal C=\mathcal D^{C_2},\quad
 \mathcal D:\ 1^3,3^5,
 \quad
 \mathcal D=(\mathrm{Vec}_{A}^{\omega})^{C_3},\quad |A|=16,
-\]
+```
 
 and then combines the steps to
 
-\(\mathcal C=(\mathrm{Vec}_{A}^{\omega})^{S_3}\).
+$\mathcal C=(\mathrm{Vec}_{A}^{\omega})^{S_3}$.
 The only possible action orbit pattern on
 
-\(A\) is 
-\([1,3,6,6]\). Its order-three automorphism is fixed-point-free;
+$A$ is
+$[1,3,6,6]$. Its order-three automorphism is fixed-point-free;
 the transposition has exactly two fixed elements. The elementary
 order-sixteen group argument in the existing proof forces
 
-\(A=C_4^2\) or 
-\(C_2^4\), and an involution of either group fixes at least four
+$A=C_4^2$ or
+$C_2^4$, and an involution of either group fixes at least four
 elements. The contradiction excludes categorification generally.
 
 The current verifier independently repeats the complete involution

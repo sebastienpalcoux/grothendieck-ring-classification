@@ -39,15 +39,15 @@ There is a useful conditional route when the associator of the pointed S3 subcat
 
 With that hypothesis, the regular subgroup algebra A_G exists. The central self-dual representative rho=11 satisfies rho g=g rho and rho^2=1+sum_g g rho. Since H^2(S3,C*)=0, the corresponding pointed bimodule sector has the regular bimodule structure. Its Morita dual has the Rep(S3) sector (1,u,T) and noninvertible sector (S,uS,W=TS), of dimensions d,d,2d. The Rep(S3) action gives uW=W and TW=S+uS+W. Consequently
 
-\[
+```math
 S^2=\alpha+aS+b\,uS+cW,\qquad a+b+2c=6,
-\]
+```
 
 where alpha is 1 or u. If alpha=u, dual reversal requires a=b. Moreover
 
-\[
+```math
 W^2=1+u+T+(a+b+c)(S+uS)+(a+b+3c)W.
-\]
+```
 
 Hence every coefficient is at most nine. The twenty ordered choices are a tiny list; no new census is required. `R350_conditional_Morita_candidates.json` contains their full tensors and exact basis identifications with the existing rank-six classification, together with the retained recorded decisions. Every one is recorded there as excluded. Physical census row ordinals are kept separately from the permanent classification IDs; they must not be conflated.
 

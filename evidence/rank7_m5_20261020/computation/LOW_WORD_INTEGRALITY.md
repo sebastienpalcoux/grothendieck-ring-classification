@@ -4,25 +4,25 @@ This is an exact necessary condition on a proposed center spectrum. It does not 
 
 Let the positive global dimension of the proposed fusion category be `D`, so the normalized center matrix satisfies `S[0,Y] = d_Y / D`. For the distinguished center simple `A_E` corresponding to a one-dimensional ring character `chi_E` of formal codegree `f_E`, the existing induction identities give
 
-\[
+```math
  d_{A_E}=D/f_E,\qquad S_{A_E,Y}=\chi_E(FY)/f_E.
-\]
+```
 
 The fusion character at `Y` therefore has value
 
-\[
+```math
  \lambda_E(Y)=\frac{D\chi_E(FY)}{f_Ed_Y}.
-\]
+```
 
 For a word `w=(E_1,...,E_k)`, simultaneous diagonalization of the fusion matrices gives the coefficient of the unit:
 
-\[
+```math
  \tau(w)=[\mathbf1:A_{E_1}\otimes\cdots\otimes A_{E_k}]
  =\sum_Y\frac{d_Y^2}{D^2}\prod_{j=1}^k\lambda_{E_j}(Y)
  =\frac{D^{k-2}}{\prod_j f_{E_j}}
    \sum_Y\frac{\prod_j\chi_{E_j}(FY)}{d_Y^{k-2}}
  \in\mathbb Z_{\ge0}.
-\]
+```
 
 Repeated restriction rows are counted with their multiplicities. This formula uses no conjugation because it computes a unit coefficient, rather than a coefficient at a prescribed output object. The `k=3` case is the already imposed symmetric low Verlinde condition. The `k=4` and `k=5` conditions are further linear integrality constraints on unknown row multiplicities.
 

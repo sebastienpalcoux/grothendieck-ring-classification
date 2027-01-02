@@ -13,27 +13,27 @@ assertion that an arbitrary original category is positive.
 
 Use simples `(1,g,X,gX,sigma,T)` with T=sigma X, and put
 
-\[
+```math
 d=3+2\sqrt2+2\sqrt3+\sqrt6,\qquad D=4(1+d^2).
-\]
+```
 
 The already established complete-indicator theorem forces, in one of its
 two conjugate branches,
 
-\[
+```math
 \nu_3(1)=1,\quad \nu_3(g)=\nu_3(\sigma)=0,\quad
 \nu_3(X)=\nu_3(gX)=2+\omega,\quad \nu_3(T)=2,
 \qquad \omega=e^{2\pi i/3}.
-\]
+```
 
 The other branch conjugates these values. The positive source dimensions
 are `(1,1,d,d,sqrt(2),sqrt(2)d)`. Consequently
 
-\[
+```math
 W_3(C):=\sum_V d_V\nu_3(V)
 =1+(3+2\sqrt2)d\ \mathbin{\pm}\ i\sqrt3d.
-\tag{1}
-\]
+\qquad\text{(1)}
+```
 
 In particular Im(W3) is nonzero.
 
@@ -50,11 +50,11 @@ to its tensor opposite nor an antilinear tensor autoequivalence.
 **Proof.** For a positive spherical category A, the Ng--Schauenburg center
 formula gives
 
-\[
-W_n(A)=\frac{1}{\operatorname{FPdim}(A)}
-       \sum_{Z\in\operatorname{Irr}Z(A)}d_Z^2\theta_Z^n.
-\tag{2}
-\]
+```math
+W_n(A)=\frac{1}{\mathrm{FPdim}(A)}
+       \sum_{Z\in\mathrm{Irr}\,Z(A)}d_Z^2\theta_Z^n.
+\qquad\text{(2)}
+```
 
 To derive (2), multiply the formula for nu_n(V) by d_V and sum over V;
 the coefficient sum is dim(FZ)=d_Z. A Morita equivalence gives a braided
@@ -131,9 +131,9 @@ FPdim(H) FPdim(H')=D^2. This proves primeness.
 
 For B and A as stated, DMNO Corollary 3.30 gives
 
-\[
+```math
 Z(B_A)\simeq B\boxtimes(B_A^0)^{\mathrm{rev}}.
-\]
+```
 
 B is nontrivial because B_A has dimension D>1. Primeness forces
 B_A^0=Vec, and the formula identifies B with Z(C). The local-module
@@ -150,24 +150,24 @@ nonmodular sources, or noncentral module constructions.
 
 The common dimension of the two target rings is
 
-\[
+```math
 D=144+96\sqrt2+80\sqrt3+56\sqrt6.
-\]
+```
 
 Consider the natural quantum-group source
 
-\[
+```math
 B=SU(2)_6\boxtimes SU(2)_{10}.
-\]
+```
 
 The standard quantum dimensions give
 
-\[
-W:=\operatorname{FPdim}(B)
+```math
+W:=\mathrm{FPdim}(B)
 =(16+8\sqrt2)(48+24\sqrt3),\qquad
 \frac WD=24-8\sqrt6.
-\tag{3}
-\]
+\qquad\text{(3)}
+```
 
 **Theorem.** Neither target ring can be obtained as the full module fusion
 category B_A of a connected etale algebra A in B. Neither can its center
@@ -177,10 +177,10 @@ Galois forms with the same based source rings and these FP dimensions.
 
 **Proof.** Put r=sqrt(2), s=sqrt(3), c=sqrt(2+r). The eight elements
 
-\[
+```math
 1,r,s,rs,c,cr,cs,crs
-\tag{4}
-\]
+\qquad\text{(4)}
+```
 
 are linearly independent over Q. Indeed K=Q(r,s) is biquadratic. If c
 were in K=L+sqrt(3)L, L=Q(r), the equality c^2 in L would force either
@@ -192,16 +192,16 @@ The rational cone spanned by (4) is closed under multiplication: its
 relations are r^2=2, s^2=3 and c^2=2+r, all with nonnegative coefficients.
 Every simple dimension of SU(2)_6 lies in this cone, from the list
 
-\[
+```math
 1,c,1+r,rc,1+r,c,1.
-\]
+```
 
 The list for SU(2)_10 is
 
-\[
+```math
 1,\tfrac{r+rs}{2},1+s,\tfrac{3r+rs}{2},2+s,r+rs,
 2+s,\tfrac{3r+rs}{2},1+s,\tfrac{r+rs}{2},1.
-\]
+```
 
 Hence every object dimension of B, or of B boxtimes B, has nonnegative
 coordinates in (4). But (3) has coefficient -8 on rs and so cannot be
@@ -210,9 +210,9 @@ the dimension of any object in either source.
 For full modules, the dimension formula requires FPdim(A)=W/D. For
 local modules with target the center, it requires
 
-\[
-D^2=W^2/\operatorname{FPdim}(A)^2,
-\]
+```math
+D^2=W^2/\mathrm{FPdim}(A)^2,
+```
 
 again forcing FPdim(A)=W/D by positivity. Both are impossible. Reversing
 braidings or taking Galois forms does not change the relevant based FP

@@ -13,17 +13,17 @@ These are primary preprint statements checked on 2026-10-21. We have not indepen
 
 For the HI rules, let `d` be the positive solution of `d^2=N*d+1`. Directly summing squared simple dimensions gives
 
-\[
+```math
 D_N=N(1+d^2)=\frac{N^3+4N+N^2\sqrt{N^2+4}}2,
 \qquad
 p_N(x)=x^2-N(N^2+4)x+N^2(N^2+4).
-\]
+```
 
 The specified near-group rules have noninvertible dimension `N*d` and total dimension `N*D_N`, whose minimal polynomial is
 
-\[
+```math
 q_N(x)=x^2-N^2(N^2+4)x+N^4(N^2+4).
-\]
+```
 
 For each of the 277 tensors the verifier reconstructs the dual involution and the integer Casimir matrix `C=sum_i N_i N_(i*)`, and checks `N_(i*)=N_i^T`. The positive FP-dimension vector is an eigenvector of `C` with eigenvalue equal to the global FP dimension, so this is its spectral radius. Morita equivalence preserves that dimension. A proposed quadratic dimension therefore has to be a root of the exact characteristic polynomial of `C`.
 

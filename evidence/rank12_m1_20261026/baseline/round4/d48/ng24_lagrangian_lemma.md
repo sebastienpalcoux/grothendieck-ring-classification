@@ -10,20 +10,20 @@ The only normal abelian subgroups of S4 are 1 and V. Naidu–Nikshych, Theorem 4
 
 Since nu is normalized, omega(a,b,c)=1 whenever at least one argument lies in V. For a in V and arbitrary h,g in S4, formula (19) of that paper gives
 
-\[
+```math
  \beta_a(h,g)=\omega(a,h,g)\,
  \omega(h,h^{-1}ah,g)^{-1}\,
  \omega(h,g,(hg)^{-1}ahg)=1.
-\]
+```
 
 Indeed, each of the three factors has an argument in V, because V is normal. Thus both the twisted multiplicativity condition (26) and the twisted conjugation condition (27) reduce exactly to ordinary bicharacter multiplicativity and ordinary S4-invariance on V.
 
 Identify V with F2². Its alternating bicharacters are precisely
 
-\[
+```math
  B_0(u,v)=1,\qquad
  B_1(u,v)=(-1)^{u_1v_2+u_2v_1}.
-\]
+```
 
 Conjugation by S4 induces GL2(F2). Every matrix in this group has determinant one in F2, so both forms are invariant. Hence K=V contributes exactly two Lagrangians. K=1 contributes exactly the canonical third Lagrangian, and there are no other possible subgroups. This proves the count.
 

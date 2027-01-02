@@ -12,16 +12,16 @@ Consequently D realizes R8_3_721 independently of upstream census completeness. 
 
 The existing construction supplies the source category C, its connected separable algebra A, and therefore D before any tensor completion. Its source rules are
 
-\[
+```math
 g^4=1,\qquad g\rho=\rho g^{-1},\qquad
 \rho^2=1+2\sum_{i=0}^{3}g^i\rho,\qquad \dim(\rho)=4+\sqrt{17}.
-\]
+```
 
 The existing categorical proof and finite Gram factorization force rank eight. Label the actual dual simples
 
-\[
+```math
 (1,a_0,a_1,b_0,b_1,d,c,e)
-\]
+```
 
 with dimensions `(1,a,a,a+1,a+1,2a+1,2a,2a+2)`, where `a=(3+sqrt(17))/2`. The column order agrees with `r721_dual_fusion.py`. The final verifier freshly checks that all eight columns are precisely the unique recorded rank-eight Gram factor, that the unit column is the underlying object `1+rho`, that all 64 entries of `B B^T` equal the directly reconstructed free-bimodule Gram matrix, and that all eight dimensions equal the underlying dimensions divided by `dim(A)`.
 
@@ -31,11 +31,11 @@ This completion does not re-prove the external GH(C8) existence theorem or the p
 
 Free induction satisfies `I(X) tensor_A I(Y) = I(X tensor A tensor Y)`. Accordingly every actual fusion tensor obeys
 
-\[
+```math
 \sum_{x,y}B_{ix}B_{jy}N_{xy}^{z}
 =\sum_{a\in\{1,\rho\}}\sum_{u,t}
 N^{\mathcal C}_{ia}{}^uN^{\mathcal C}_{uj}{}^t B_{tz}.
-\]
+```
 
 All 512 such equations are imposed, together with unit, duality, Frobenius reciprocity and both rational components of the dimension equations. The unique dimensions force `1,d,c,e` to be self-dual. Each equal-dimension pair is either fixed or exchanged, yielding exactly four possible dualities. No commutativity assumption is imposed.
 
@@ -43,10 +43,10 @@ The existing rational covectors are freshly checked against the reconstructed eq
 
 The equation system is reduced over the rationals. Its free coordinates are themselves actual tensor coefficients, so they have the same four-value domain. After clearing denominators, every other coefficient has the form
 
-\[
+```math
  n_r=(c_r+\sum_j a_{rj}x_j)/D,
  \qquad 0\le n_r\le3,\quad n_r\in\mathbb Z.
-\]
+```
 
 For a candidate value of one free coordinate, exact minimum and maximum sums over the other remaining domains give a necessary interval. A value is removed only if that interval cannot meet `[0,3D]`. The implementation repeatedly applies these deductions, checks the necessary gcd congruences, then branches over every remaining value of a selected coefficient. Fixed coordinates are checked for exact integrality. There is no floating point, SAT solver, MILP solver, native helper, associativity pruning, omitted branch, or time budget in this final proof.
 

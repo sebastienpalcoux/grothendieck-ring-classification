@@ -691,7 +691,7 @@ $$
 
 respectively. The verifier selects distinct primes $p$ coprime to $DE$ until their product $P$ exceeds both bounds. Each is proved prime by trial division. Each admits 32 distinct primitive 120th roots and two distinct square roots of $z^{12}+z^{-12}$ at each such root. All 64 evaluations are checked. Conjugate coefficients are evaluated at the inverse root with the same value of $h$. Every dot product in the C++ kernel has at most 140 terms, each below $250000000^2$. The entire sum fits into an unsigned 64-bit integer.
 
-Vanishing in all 64 evaluations implies vanishing of the polynomial coefficients modulo $p$ by interpolation first in $h$, then in $z$. Hence each cleared difference divided by $P$ is an algebraic integer. All its conjugates have modulus less than one, forcing its norm to be zero. The present table passes $54\,725$ pentagon and 733 metric entries at 21 primes, totaling 1,344 residue maps.
+Vanishing in all 64 evaluations implies vanishing of the polynomial coefficients modulo $p$ by interpolation first in $h$, then in $z$. Hence each cleared difference divided by $P$ is an algebraic integer. All its conjugates have modulus less than one, forcing its norm to be zero. The present table passes $`54\,725`$ pentagon and 733 metric entries at 21 primes, totaling 1,344 residue maps.
 
 ## Centers and modular data
 

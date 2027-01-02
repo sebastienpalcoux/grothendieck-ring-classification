@@ -38,11 +38,11 @@ are themselves selfdual, as also stated explicitly in Ostrik §5.1(a).
 Write `a_ij^k` and `b_ij^k` for the multiplicities of `X_k^+` and `X_k^-`
 in `X_i^+ X_j^+`. Then
 
-\[
+```math
  a_{ij}^k+b_{ij}^k=N_{ij}^k,\qquad
  T_{ij}^k=a_{ij}^k-b_{ij}^k,\qquad
  |T_{ij}^k|\leq N_{ij}^k,\quad T_{ij}^k\equiv N_{ij}^k\pmod2.
-\]
+```
 
 The signed quotient `T = K_0(C~)/(epsilon+1)` has the same unit and duality,
 cyclic trace symmetry, dual reversal, and every ordered associativity
@@ -105,10 +105,10 @@ If `f` is a formal codegree in either quotient, its formal codegree in the
 sphericalization is `2f`. The sphericalization has global dimension
 `2 delta`. Central induction therefore requires
 
-\[
+```math
  \frac{2\delta}{2f}=\frac{\delta}{f}
  \quad\text{to be an algebraic integer}
-\]
+```
 
 for every formal codegree in both sectors. This is Ostrik, Theorem 2.13
 and Corollary 2.14. In this computation both sectors are commutative, so the
@@ -118,9 +118,9 @@ The exact obstruction used is simple: if `p` and `q` are the monic minimal
 polynomials of `delta` and `f`, of degrees `d` and `e`, then integrality of
 `delta/f` implies, for every rational prime `ell`,
 
-\[
+```math
  e\,v_\ell(|p(0)|)\ \geq\ d\,v_\ell(|q(0)|).
-\]
+```
 
 Indeed, take norms in a common number field and cancel its degree. The
 receipt records a codegree polynomial and a prime violating this inequality
@@ -159,10 +159,10 @@ Apply it inside the sphericalization to the negative lift `X_i^-`, whose
 indicator is `-1`. Its multiplicity in every `X_j^+ (X_j^+)*` is even.
 Hence
 
-\[
+```math
  \frac{N_{j,j^*}^{i}-T_{j,j^*}^{i}}2\equiv0\pmod2,
  \qquad T_{j,j^*}^{i}\equiv N_{j,j^*}^{i}\pmod4.
-\]
+```
 
 The ordered form `X* tensor X` gives the same collection of conditions by
 replacing `j` with `j*`; no commutativity is used.

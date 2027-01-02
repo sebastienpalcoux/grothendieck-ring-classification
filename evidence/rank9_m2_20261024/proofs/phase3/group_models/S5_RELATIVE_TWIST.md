@@ -8,9 +8,9 @@ for which a transposition lifts to an involution; starting from either
 Schur double cover this is achieved, when necessary, by adding
 ε(g)ε(h). Define
 
-\[
+```math
 \omega(g,h,k)=(-1)^{\epsilon(g)\alpha(h,k)}.
-\]
+```
 
 This is an actual normalized three-cocycle: it is the cup product of the
 one-cocycle ε and the two-cocycle α, followed by F2→{±1}. The saved
@@ -23,30 +23,30 @@ C2 coordinate, so ε|H=x+y. The restriction of α is cohomologous over F2
 to x(h)y(k). The script solves and verifies a normalized one-cochain f
 such that
 
-\[
+```math
 \alpha(h,k)=x(h)y(k)+f(h)+f(k)+f(hk)\quad\text{in }F_2.
-\]
+```
 
 In particular, this step is checked as an equality of cochains, not
 merely inferred from a cohomology dimension. Index F2² by x+2y. Let r be
 the following normalized Z/4-valued two-cochain on F2², with rows and
 columns in order 0,1,2,3:
 
-\[
+```math
 r=\begin{pmatrix}
 0&0&0&0\\
 0&0&0&2\\
 0&1&0&3\\
 0&3&0&3
 \end{pmatrix}.
-\]
+```
 
 Directly, its coboundary is
 `δr(a,b,c)=2(x(a)+y(a))x(b)y(c) mod4`. Therefore
 
-\[
+```math
 \psi(h,k)=i^{\,r((x(h),y(h)),(x(k),y(k)))+2\epsilon(h)f(k)}
-\]
+```
 
 satisfies δψ=ω|H. Since ω takes values ±1, this also equals ω^{-1}|H,
 which is the algebra convention used below. The script verifies this
@@ -75,26 +75,26 @@ For t∈G representing an H double coset, put
 an irreducible projective representation ρ of K_t. With the conventions
 used here, its multiplier is
 
-\[
+```math
 \alpha_t(a,c)=
 \frac{\psi(a,c)\,\omega(a,t,t^{-1}ct)}
 {\omega(a,c,t)\,\omega(t,t^{-1}at,t^{-1}ct)\,
  \psi(t^{-1}at,t^{-1}ct)}.
-\tag{1}
-\]
+\qquad\text{(1)}
+```
 
 To verify this convention, let L_a and R_b be left and right algebra
 multiplications on a bimodule. On its degree-g fiber, the three module
 identities read
 
-\[
+```math
 L_aL_c=\frac{\psi(a,c)}{\omega(a,c,g)}L_{ac},\qquad
 R_cR_a=\omega(g,a,c)\psi(a,c)R_{ac},
-\]
-\[
+```
+```math
 R_cL_a=\omega(a,g,c)L_aR_c.
-\tag{2}
-\]
+\qquad\text{(2)}
+```
 
 On the degree-t fiber define `ρ(a)=R_{t^{-1}at}^{-1}L_a`.
 Substituting (2) gives (1). The categorical dimension of this simple is
@@ -123,12 +123,12 @@ the degree-u vector space using L_l from the degree-t space. For a∈H
 stabilizing uH, write s=l^{-1}al∈K_t and c=t^{-1}st. The character of
 `R_c^{-1}L_a` on the degree-u fiber is
 
-\[
+```math
 \chi_u(a)=
 \frac{\psi(a,l)\omega(l,s,t)}
 {\omega(a,l,t)\psi(l,s)\omega(l,t,c)}\chi_t(s).
-\tag{3}
-\]
+\qquad\text{(3)}
+```
 
 This follows by writing `al=ls` and twice applying the left action and
 bimodule identities (2).
@@ -136,12 +136,12 @@ bimodule identities (2).
 For an arbitrary fiber v=uk, k∈H, normalize it by R_k from degree u.
 If a stabilizes vH, put c=u^{-1}au and b=v^{-1}av=k^{-1}ck. Then
 
-\[
+```math
 \chi_v(a)=
 \frac{\omega(u,c,k)\psi(c,k)}
 {\omega(a,u,k)\omega(u,k,b)\psi(k,b)}\chi_u(a).
-\tag{4}
-\]
+\qquad\text{(4)}
+```
 
 Indeed, move L_a past R_k, and then compare R_kR_c with R_bR_k using
 (2). Equations (3),(4) are the function `char_at` in the implementation.
@@ -154,34 +154,34 @@ right-H-coset representatives u from the support of M and set v=u^{-1}t.
 Only terms with v in the support of N occur. The balanced tensor-product
 relation is
 
-\[
+```math
 R_hm_u\otimes n_v
 =\omega(u,h,v)\,m_u\otimes L_hn_v.
-\tag{5}
-\]
+\qquad\text{(5)}
+```
 
 A summand contributes to the trace of `R_b^{-1}L_a` precisely when a
 stabilizes uH. Put h=u^{-1}au∈H. Using (2),(5) and the three-cocycle
 identity, its contribution is
 
-\[
+```math
 \frac{\omega(u,h,v)}
 {\omega(a,u,v)\omega(u,v,b)}\,
 \chi^M_u(a)\chi^N_v(h).
-\]
+```
 
 Therefore
 
-\[
+```math
 \chi^{M\otimes_A N}_t(a)
-=\sum_{\substack{uH\subset\operatorname{supp}(M)\\
-                  u^{-1}t\in\operatorname{supp}(N)\\
+=\sum_{\substack{uH\subset\mathrm{supp}(M)\\
+                  u^{-1}t\in\mathrm{supp}(N)\\
                   u^{-1}au\in H}}
 \frac{\omega(u,u^{-1}au,u^{-1}t)}
 {\omega(a,u,u^{-1}t)\omega(u,u^{-1}t,t^{-1}at)}
 \chi^M_u(a)\chi^N_{u^{-1}t}(u^{-1}au).
-\tag{6}
-\]
+\qquad\text{(6)}
+```
 
 For clarity, before applying the three-cocycle identity the extra scalar
 from the last right action is
@@ -193,12 +193,12 @@ which is easy to miss in a twisted calculation.
 All these characters have the same multiplier α_t. Thus the multiplicity
 of the simple (t,ρ) is the ordinary projective-character inner product
 
-\[
+```math
 N_{M,N}^{(t,\rho)}=
 \frac1{|K_t|}\sum_{a\in K_t}
  \chi^{M\otimes_A N}_t(a)\overline{\chi_\rho(a)}.
-\tag{7}
-\]
+\qquad\text{(7)}
+```
 
 No numerical approximation is used. The implementation accumulates powers
 of ζ8 as eight integer coefficients and reduces with ζ8^4=-1. The result

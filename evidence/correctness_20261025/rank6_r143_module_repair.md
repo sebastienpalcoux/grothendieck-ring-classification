@@ -14,25 +14,25 @@ Start with the known unitary Haagerup–Izumi C5 category, with simples `α_g,α
 
 For the dual object inventory use the exact categorical derivation in [Izumi, *The classification of 3^n subfactors and related fusion categories*, Quantum Topology9 (2018)](https://ems.press/content/serial-article-files/36852), §7, printed pp527–529, equation(7.1) and the dimension identity preceding Proposition7.4. Its hypotheses are the actual Q-system above. Specializing `G=C5` gives six dual simples
 
-\[
+```math
 1,\ a,\ b_1,b_2,\ c_1,c_2
-\]
+```
 
 of dimensions `1,d,d−1,d−1,d+1,d+1`. In the primary notation these are `id,ρhat,σ1,σ2,η1,η2`. The displayed identity `sum_j n_j²=(|G|−|G2|)/2=2` already forces exactly two σ objects with multiplicity1; the more general Theorem7.5 is unnecessary here. The displayed Proposition7.4 inventory has an evident omission of the ρhat-type in its text; the preceding derivation and (7.1) explicitly include it, and those formulas are used here.
 
 The canonical module has simples `i_g=α_gι` for `g∈C5` and `τ`, with relative dimensions `1,1,1,1,1,d−1`. The same primary derivation gives
 
-\[
+```math
 \iota a=\iota+\tau,\qquad
 \iota b_j=\tau,\qquad
 \iota c_j=\alpha_j\iota+\alpha_{-j}\iota+\tau.
-\]
+```
 
 The left C5 action fixes τ because it is the unique module simple of its dimension. Thus the top-left five-by-five blocks of the six right-action matrices are
 
-\[
+```math
 I,\quad I,\quad0,\quad0,\quad P+P^{-1},\quad P^2+P^{-2},
-\]
+```
 
 where P is the cyclic shift. For each nonunit simple all five entries connecting the i-labels to τ are1. The τ-diagonal entries are respectively4,3,3,5,5, forced by the positive dimension vector and `d²=1+5d`. The unit matrix has τ-diagonal1 and no connecting entries. These exact matrices require no center formula.
 
@@ -44,16 +44,16 @@ The objects a,c1,c2 are self-dual: `1+a=barιι`, and `c_j=barι α_jι=c_{-j}`.
 
 Write
 
-\[
-T(i,j,k)=\dim\operatorname{Hom}(1,X_iX_jX_k)
+```math
+T(i,j,k)=\dim\mathrm{Hom}(1,X_iX_jX_k)
        =N_{ij}^{k^*}.
-\]
+```
 
 Commutativity and Frobenius reciprocity make T symmetric in all three labels, and duality preserves T. For each of the two possible dualities impose the exact module identities
 
-\[
+```math
 M_iM_j=\sum_k T(i,j,k^*)M_k.
-\]
+```
 
 After the unit coefficients are fixed, this is a rational linear system in35 unordered nonunit triples. No multiplicity bound is imposed.
 
@@ -66,9 +66,9 @@ Thus the actual category has a unique possible full fusion tensor. The exact lin
 
 `rank6_r143_module_repair.py` independently constructs the canonical action matrices, verifies their span dimension and commutativity, solves both duality branches, and forces the unique tensor by the inequalities above. Only after this reconstruction does it import the existing formula constructor and census. All216 tensor coefficients agree, with one model-to-census map
 
-\[
+```math
 (0,3,1,2,4,5).
-\]
+```
 
 It also verifies all1296 associativity equalities. Maximum multiplicity2 is a conclusion. The census tensor hash is `aac7d0adf7fe999392b64a087ab3539cc73ac141c5ea9e6af7a1f192d5cf342f`. Normal and optimized Python runs pass with identical receipts. The existence claim remains a genuine Q-system dual construction; the linear calculation identifies its ring rather than manufacturing a category from integer feasibility.
 

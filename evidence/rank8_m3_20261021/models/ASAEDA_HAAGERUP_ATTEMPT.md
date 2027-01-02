@@ -23,11 +23,11 @@ The rank-eight based rings are even more restrictive. Lemmas 3.7 and
 3.15 identify AH4 and AH6 with the same `C4` ring, and AH5 with the `V4`
 ring, with
 
-\[
+```math
 \alpha_g\alpha_h=\alpha_{g+h},\quad
 \rho\alpha_g=\alpha_{-g}\rho,\quad
 \rho^2=1+2\sum_{g\in G}\alpha_g\rho.
-\]
+```
 
 Both have maximum multiplicity two. The accompanying executable
 reconstructs all their coefficients independently and checks full
@@ -41,11 +41,11 @@ rank-eight members of the family.
 
 The exact source dimensions of `R8_3_721`, in census order, are
 
-\[
+```math
 \left(1,\frac{3+\sqrt{17}}2,\frac{3+\sqrt{17}}2,
 4+\sqrt{17},\frac{5+\sqrt{17}}2,3+\sqrt{17},
 \frac{5+\sqrt{17}}2,5+\sqrt{17}\right).
-\]
+```
 
 All 64 positive dimension-character identities are checked in
 `Q(sqrt(17))`, and the sum of squares is `136+32*sqrt(17)`.

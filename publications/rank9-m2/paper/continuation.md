@@ -1408,22 +1408,22 @@ the dual permutation is `(0,2,1,4,3,5,6,7,8)`, and the global dimension is 168. 
 
 Suppose that C categorifies this ring. Since its dimension is integral, C has its canonical positive spherical structure. Write F: Z(C) → C and I for its right adjoint. For any irreducible representation E of the complexified fusion ring, there is a distinguished simple A\_E in I(1) satisfying
 
-\[
+```math
 [I(1):A_E]=\dim E,\qquad \dim A_E=\frac{\dim C}{f_E},\qquad\theta_{A_E}=1.
-\]
+```
 
 For a scalar ring character χ, the associated central simple satisfies
 
-\[
-\frac{S_{A_\chi,Z}}{\dim A_\chi}=\chi(F(Z)). \tag{1}
-\]
+```math
+\frac{S_{A_\chi,Z}}{\dim A_\chi}=\chi(F(Z)). \qquad\text{(1)}
+```
 
 The induction matrix is a Gram matrix:
 
-\[
+```math
 B_{ij}=[FI(b_j):b_i]=\sum_Z [F(Z):b_i][F(Z):b_j],
-\qquad FI(b_j)=\sum_t b_t b_j b_t^* . \tag{2}
-\]
+\qquad FI(b_j)=\sum_t b_t b_j b_t^* . \qquad\text{(2)}
+```
 
 The order of multiplication in (2) matters because the source ring is noncommutative. Removing any specified central-simple summands from this Gram decomposition leaves a positive semidefinite matrix.
 
@@ -1449,14 +1449,14 @@ By free-module adjunction, Q of each simple in a two-element orbit is simple, wi
 
 The order-three group of invertibles fixes Y, X and Z under both left and right multiplication: it acts on a one-element set of dimension-three simples and a two-element set of dimension-six simples. Applying Q to the source products now forces all of the following:
 
-\[
+```math
 \begin{aligned}
 &a^3=1,\quad aY=Ya=Y,\quad aX=Xa=X,\quad aZ=Za=Z,\\
 &Y^2=1+a+a^2+2Y,\quad YX=XY=3X,\quad YZ=ZY=3Z,\\
 &X^2=2X+4Z,\quad Z^2=4X+2Z,\\
 &XZ=ZX=1+a+a^2+3Y+2X+2Z.
-\end{aligned} \tag{3}
-\]
+\end{aligned} \qquad\text{(3)}
+```
 
 In particular D is integral. We next give a short theoretical obstruction to (3).
 
@@ -1464,7 +1464,7 @@ In particular D is integral. We next give a short theoretical obstruction to (3)
 
 In basis `(1,a,a²,Y,X,Z)`, (2) gives
 
-\[
+```math
 B=\begin{pmatrix}
 6&3&3&8&4&4\\
 3&6&3&8&4&4\\
@@ -1473,19 +1473,19 @@ B=\begin{pmatrix}
 4&4&4&12&52&24\\
 4&4&4&12&24&52
 \end{pmatrix}.
-\]
+```
 
 Since (3) is commutative, all six irreducible ring representations are scalar. Its formal codegrees are `3,3,4,28,28,84`, as verified by the characteristic polynomial of the Casimir/induction matrix:
 
-\[
+```math
 \det(fI-B)=(f-3)^2(f-4)(f-28)^2(f-84).
-\]
+```
 
 Consequently I\_D(1) has six distinct simple constituents, of dimensions `1,3,3,21,28,28`, each with multiplicity one. The dimension-one constituent is the central tensor unit. Let v range over the restriction vectors of the five other constituents. Each has `v_0=1`, and
 
-\[
-\sum v=(5,3,3,8,4,4). \tag{4}
-\]
+```math
+\sum v=(5,3,3,8,4,4). \qquad\text{(4)}
+```
 
 The two dimension-three constituents each have `v_a+v_{a²}=2`, with no Y, X or Z coordinates. Thus only two of the total six a/a² coordinates in (4) remain. For each dimension-28 constituent, its dimension equation modulo three says `v_a+v_{a²}≡0 (mod 3)` after subtracting its unit coordinate. The remaining budget is at most two, so both dimension-28 constituents have zero a and a² coordinates. The dimension-21 constituent therefore has `v_a+v_{a²}=2`.
 
@@ -1493,20 +1493,20 @@ Consider the three pairs of a/a² coordinates belonging to dimensions 3,3,21. Ea
 
 Let t be the Y-coordinate of the dimension-21 constituent, and let y₁,y₂ be those of the two dimension-28 constituents. Equation (4) gives `t+y₁+y₂=8`. Remove from B the outer products of all six distinguished restriction vectors, and call the residual matrix M. Its a,Y principal entries satisfy
 
-\[
+```math
 M_{aa}=3,\quad M_{aY}=8-t,\quad
 M_{YY}=28-t^2-y_1^2-y_2^2\le28-t^2-\frac{(8-t)^2}{2}.
-\]
+```
 
 Therefore
 
-\[
+```math
 \begin{aligned}
 \det M_{\{a,Y\}}
 &\le84-3t^2-\frac52(8-t)^2\\
 &=-\frac{(11t-40)^2}{22}-\frac{36}{11}<0.
 \end{aligned}
-\]
+```
 
 This contradicts (2). Hence (3) has no fusion categorification, and the proposed central Tannakian lift of g cannot exist.
 
@@ -1516,33 +1516,33 @@ For reference only, the full tensor (3) matches the already excluded lower-censu
 
 Set z=−1+√(−7) and z̄=−1−√(−7). Direct substitution in all 81 multiplication equations gives two scalar ring characters
 
-\[
+```math
 \chi_+=(1,z,\bar z,z,\bar z,1,2,3,3),\qquad
 \chi_-=(1,\bar z,z,\bar z,z,1,2,3,3).
-\]
+```
 
 Their formal codegrees are both 56. Thus there are two distinct distinguished central simples A₊,A₋ of dimension three, each occurring once in I(1), and each having twist one.
 
 Their restrictions contain the unit once. The remaining dimension two can only be either `2g` or `u`: no additional tensor unit is allowed, because its multiplicity is exactly one. The source induction matrix has `B_{0,5}=1`. A restriction `1+2g` would contribute two to this entry and is impossible. Therefore
 
-\[
-F(A_+)=F(A_-)=1+u. \tag{5}
-\]
+```math
+F(A_+)=F(A_-)=1+u. \qquad\text{(5)}
+```
 
 Using (1) and (5), for every σ,τ∈{+,-} we obtain
 
-\[
+```math
 S_{A_\sigma,A_\tau}=3\chi_\sigma(1+u)=9
-=\dim A_\sigma\dim A_\tau. \tag{6}
-\]
+=\dim A_\sigma\dim A_\tau. \qquad\text{(6)}
+```
 
 We spell out why (6) gives actual centralization without any assumption of unitarity. The balancing formula, together with the trivial twists of Aσ and Aτ, says
 
-\[
+```math
 9=\sum_W N_{A_\sigma,A_\tau}^{W}\theta_W\dim W,
 \qquad
 9=\sum_W N_{A_\sigma,A_\tau}^{W}\dim W.
-\]
+```
 
 All dimensions are positive, and twists are roots of unity. Equality in the triangle inequality forces θ\_W=1 for every constituent W. The balancing identity for the double braiding consequently says that the double braiding is the identity. Thus A₊ and A₋ centralize one another and themselves. The fusion subcategory E that they generate is symmetric. Its twist is identically one: this follows on all tensor words from balancing and then on their summands and duals. A positive spherical symmetric fusion category with trivial twist is Tannakian. Thus
 
@@ -1558,9 +1558,9 @@ It follows that `Inv E` injects into `{1,g}`. If it were nontrivial, E would con
 
 Let E′ be its centralizer in Z(C). The centralizer dimension theorem and de-equivariantization give a fusion category `(E′)_G` of dimension
 
-\[
-\operatorname{FPdim}((E')_G)=\frac{168^2}{|G|^2}.
-\]
+```math
+\mathrm{FPdim}((E')_G)=\frac{168^2}{|G|^2}.
+```
 
 This rational number is an algebraic integer, so it is an integer. A rational number whose square is an integer is itself an integer; hence `|G|` divides 168.
 

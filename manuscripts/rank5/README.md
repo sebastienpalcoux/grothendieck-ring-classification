@@ -23,9 +23,9 @@ Publication edition of **24 November 2026**, with an updated byline and AI discl
 
 The paper proves that every complex fusion category of rank five has a pseudo-unitary Galois conjugate and admits a spherical structure. It gives the sharp bounds
 
-\[
-\mu\leq 4,\qquad \operatorname{FPdim}\leq 48+24\sqrt{3},
-\]
+```math
+\mu\leq 4,\qquad \mathrm{FPdim}\leq 48+24\sqrt{3},
+```
 
 and classifies seventeen Grothendieck rings, each admitting a unitary realization. This classifies the possible based rings; it does not identify all tensor-equivalence classes of their categorifications. The introductory model-source discussion gives conventions and construction references for each model family.
 

@@ -22,9 +22,9 @@ Let `F:D -> C` be a linear pivotal Frobenius monoidal functor between
 pivotal semisimple rigid categories. A Frobenius monoidal functor
 preserves duals: its canonical comparison
 
-\[
+```math
         F(V^*)\xrightarrow{\sim}F(V)^*
-\]
+```
 
 is invertible. The pivotal condition makes this comparison commute with
 the pivotal transpose. Consequently a selfduality isomorphism
@@ -34,10 +34,10 @@ gives a selfduality isomorphism of `F(V)` of the same sign.
 Equivalently, if `b:V tensor V -> 1_D` is the corresponding pairing,
 the transported pairing is
 
-\[
+```math
  F(V)\otimes F(V)\xrightarrow{F_2}F(V\otimes V)
  \xrightarrow{F(b)}F(1_D)\xrightarrow{F^0}1_C.
-\]
+```
 
 Its inverse copairing uses the comonoidal structure and the unit map.
 The two snake equations are precisely the Frobenius interchange
@@ -55,9 +55,9 @@ cannot contain a positive-indicator selfdual simple exactly once.
 For a symmetric separable Frobenius algebra `A` in a pivotal fusion
 category `H`, the forgetful functor
 
-\[
+```math
                 U:{}_A H_A\longrightarrow H
-\]
+```
 
 has precisely this pivotal Frobenius structure. Its monoidal map is the
 projection onto tensor product over `A`; the comonoidal map is the
@@ -104,10 +104,10 @@ structures. No unitarity assumption has been added.
 Put `u=6+sqrt(37)`. In `H`, the simples are `g^j` and `b_j=g^j sigma`,
 for `j in C6`, with
 
-\[
+```math
  g^j b_k=b_{j+k},\quad b_k g^j=b_{k-j},\qquad
  b_jb_k=g^{j-k}+2\sum_t b_t.
-\]
+```
 
 All `b_j` are selfdual and have positive dimension `u`. Write
 `epsilon=nu_2(g^3) in {+1,-1}`. The unit has indicator plus one and
@@ -117,39 +117,39 @@ No pointed associator class is assumed.
 
 The known necessary indicator theorem for R1768 gives
 
-\[
+```math
  \nu_2(1)=1,\quad\nu_2(g_C)=-1,\qquad
  \nu_2(X_i)=1\quad(i=2,\ldots,7).
-\]
+```
 
 Its six noninvertible dimensions are
 `u-1,u,u+1,u+1,u,u-1`. Thus
 
-\[
+```math
                   T_2(C)=\sum_X\dim(X)\nu_2(X)=6u.
-\]
+```
 
 In canonical positive spherical structures this weighted total is
 Morita invariant, because
 
-\[
+```math
  T_2(C)=\frac1{\dim(C)}
-  \sum_{Z\in\operatorname{Irr}Z(C)}\dim(Z)^2\theta_Z^2.
-\]
+  \sum_{Z\in\mathrm{Irr}\,Z(C)}\dim(Z)^2\theta_Z^2.
+```
 
 Consequently
 
-\[
+```math
             1+\epsilon+u\sum_{j=0}^5\nu_2(b_j)=6u.
-\]
+```
 
 The irrationality of `u` first forces `epsilon=-1` and then forces the
 sum of the six large indicators to be six. Every summand is plus or
 minus one, so
 
-\[
+```math
                       \boxed{\nu_2(b_j)=+1\text{ for every }j.}
-\]
+```
 
 ## 4. The quaternionic invertible of R1768 cannot forget to a bimodule
 
@@ -157,17 +157,17 @@ Let `Q` be the unique nontrivial invertible simple in the putative
 R1768 dual. It is selfdual and has `nu_2(Q)=-1` in its canonical
 positive pivotal structure. Since `Q` is invertible,
 
-\[
+```math
                  \dim_H U(Q)=\dim_H A=1+u.
-\]
+```
 
 Every simple of `H` has FP dimension either one or `u`. Since `u` is
 irrational, the nonnegative integral dimension equation
 `a+b u=1+u` forces `a=b=1`. In particular, for some indices `j,k`,
 
-\[
+```math
                      U(Q)=g^j\oplus b_k.
-\]
+```
 
 The pivotal Frobenius forgetful functor transports the negative-sign
 pairing of `Q` to a nondegenerate negative-sign pairing on this object.

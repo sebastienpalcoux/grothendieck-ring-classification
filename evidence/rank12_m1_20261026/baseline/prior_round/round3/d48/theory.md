@@ -26,16 +26,16 @@ Write `p_i:G_i -> S4` for the projection. Both groups have order 48. The chosen 
 
 Let `q:G -> Q` have a group-homomorphic section `s` with image `H`, and let `p:G -> K` be a group homomorphism. For any normalized additive 3-cocycle `v` on `K`, put
 
-\[
+```math
  w(a,b,c)=v(p(a),p(b),p(c))
           -v(p(s(q(a))),p(s(q(b))),p(s(q(c)))).
-\]
+```
 
 Both summands are pullbacks along homomorphisms, so `w` is a normalized 3-cocycle. For `a,b,c in H`, the two summands coincide; hence `w|H=0` identically. Thus the ordinary subgroup algebra
 
-\[
+```math
  A_H=\bigoplus_{h\in H} h
-\]
+```
 
 exists in `Vec_G^(exp(2 pi i w))` with its ordinary multiplication. It is connected and separable: the usual averaging splitting has denominator `|H|`, and all associators involving three subgroup degrees are trivial. Its bimodule category is a fusion category of dimension `|G|`.
 

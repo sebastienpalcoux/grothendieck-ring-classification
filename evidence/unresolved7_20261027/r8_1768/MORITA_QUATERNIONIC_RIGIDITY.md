@@ -23,16 +23,16 @@ of R1768.
 In the canonical positive spherical structure on `C`, the source
 indicators are
 
-\[
+```math
                  (1,-1,1,1,1,1,1,1).
-\]
+```
 
 The source dimensions are
 
-\[
+```math
  (1,1,5+\sqrt{37},6+\sqrt{37},7+\sqrt{37},
              7+\sqrt{37},6+\sqrt{37},5+\sqrt{37}).
-\]
+```
 
 Suppose a dual category `D` contains a quaternionic invertible `Q`.
 Choose **any** simple object `m` in the connecting module category,
@@ -47,15 +47,15 @@ positive-indicator selfdual source simple occurs in `U_m(Q)` with even
 multiplicity. All six noninvertibles are of that type. Each has
 coefficient one at `sqrt(37)` in its dimension. Consequently
 
-\[
+```math
    [\sqrt{37}]\dim_C U_m(Q)\quad\text{is an even integer}.
-\]
+```
 
 Because `Q` is invertible,
 
-\[
+```math
                       \dim_C U_m(Q)=\dim_C A_m.
-\]
+```
 
 Thus the square-root coefficient of the internal-end dimension must
 be even at **every** simple module object. It is not enough for it to
@@ -72,9 +72,9 @@ Their complete induction matrices and root dimensions are in
 For an induction matrix `B` and root algebra `A`, internal-end dimensions
 at every simple module are exactly
 
-\[
+```math
              \dim A_m=\frac{(B_m\cdot\mathbf d)^2}{\dim A}.
-\]
+```
 
 This uses only FP dimensions and the standard canonical normalization
 of module dimensions. It does not require completion of the still
@@ -98,14 +98,14 @@ depend on the unresolved based-action completions.
 For transparency, the square-root coefficients for the four factors
 are respectively
 
-\[
+```math
 \begin{split}
  &(0,10,12,14,14,12,10,0),\\
  &(10,0,0,12,12,14,14,10),\\
  &(12,0,0,10,10,14,14,12),\\
  &(14,0,0,10,10,12,12,14).
 \end{split}
-\]
+```
 
 The positions with coefficient zero have full dimension one, not
 some unspecified rational integer; the verifier checks both rational
@@ -124,9 +124,9 @@ the unit and the unique selfdual nonidentity invertible contribute
 `1+epsilon`, with `epsilon in {+1,-1}`. Its six large simples are
 selfdual of dimension `u`, so
 
-\[
+```math
                   T_2(H)=1+\epsilon+u\sum_{j=0}^5\nu_2(b_j).
-\]
+```
 
 Morita invariance and irrationality of `u` force `epsilon=-1` and
 all six large indicators to be plus one. Thus `H` necessarily contains

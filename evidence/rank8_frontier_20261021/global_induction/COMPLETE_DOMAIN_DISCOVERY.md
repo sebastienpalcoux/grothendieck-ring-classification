@@ -9,18 +9,18 @@ The matrix is accumulated in packed integer-index and floating-value
 arrays, with positive row scaling. The full nonnegative feasibility
 problem is proposed through the phase-I linear program
 
-\[
+```math
   \min \mathbf 1^t(s_++s_-),\qquad
   Ax+s_+-s_-=b,\quad x,s_+,s_-\geq0.
-\]
+```
 
 A numerical optimum near zero is only a proposal. The retained support
 and values are converted to rational numbers, and the original exact
 operator checks every equality and nonnegativity condition. A numerical
 dual is likewise only a proposal: after undoing row scaling and changing
 its sign, it is rationally reconstructed and cleared to an integer vector
-\(y\). The original full-domain oracle must verify
-\(y^t A\geq0\) and \(y^t b<0\). If a rounded ray fails, an exact rational
+$y$. The original full-domain oracle must verify
+$y^t A\geq0$ and $y^t b<0$. If a rounded ray fails, an exact rational
 linear solve on proposed active constraints may supply another candidate;
 the same whole-domain checks remain mandatory.
 

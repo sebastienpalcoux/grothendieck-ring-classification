@@ -15,18 +15,18 @@ The distinguished simple `A_E` of the induction of the unit has dimension
 `beta_E` and multiplicity one. Write `v_E` for its restriction. The
 induction/character formula gives
 
-\[
+```math
  S(A_E,Z)=\beta_E\chi_E(FZ).
-\]
+```
 
 The orientation follows by specializing Deshpande,
 [arXiv:1611.04486](https://arxiv.org/abs/1611.04486), Lemma 4.3 and
 Corollary 4.5, to the identity bimodule and one-dimensional characters.
 Symmetry of the modular S-matrix therefore gives the linear equations
 
-\[
+```math
  \beta_E\chi_E(v_F)-\beta_F\chi_F(v_E)=0.
-\]
+```
 
 This is symmetry, not conjugate symmetry. No complex conjugation is
 inserted into this equation even when the character field is nonreal.
@@ -37,9 +37,9 @@ old column sets for each character cannot omit an actual choice.
 
 The partial-S eigenvalue
 
-\[
- \lambda_{E,Z}=\frac{\beta_E\chi_E(FZ)}{\operatorname{FPdim}(Z)}
-\]
+```math
+ \lambda_{E,Z}=\frac{\beta_E\chi_E(FZ)}{\mathrm{FPdim}(Z)}
+```
 
 is an eigenvalue of an integral fusion matrix in the center, so it is an
 algebraic integer. In a full splitting field `L`, the characteristic

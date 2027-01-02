@@ -31,10 +31,10 @@ for `C3`, and its odd basis is `[4,5]`. Every nonzero tensor coefficient
 respects this faithful `C2` grading. Write `g` for source index1 and
 `rho` for source index3. The neutral rules are
 
-\[
+```math
 g^3=1,\qquad \rho g=g^{-1}\rho,\qquad
 \rho^2=1+\rho+g\rho+g^2\rho.
-\]
+```
 
 The simple `Y` at source index4 obeys `gY=Yg=Y` and
 `Y^2=1+g+g^2`; source index5 is `Z=rho Y=Y rho`.

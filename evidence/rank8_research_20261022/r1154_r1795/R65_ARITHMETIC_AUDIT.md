@@ -36,16 +36,16 @@ multiplicity one and noninvertible coefficient sum at most 11.
 
 The displayed bound 40 is a bound on finite **representatives of joint
 relative traces**, not a bound on possible twists. The source global
-dimension is \(250+110\sqrt5\), of norm 2000, so the inherited categorical
+dimension is $250+110\sqrt5$, of norm 2000, so the inherited categorical
 Cauchy theorem permits exponent primes 2 and 5. Write a root order as
-\(n=2^a5^b\).
+$n=2^a5^b$.
 
-For powers \(j=1,2,3,4\), the reduced root order is
-\(m=n/\gcd(n,j)\). If \(a\ge4\), every such \(m\) is divisible by 4:
+For powers $j=1,2,3,4$, the reduced root order is
+$m=n/\gcd(n,j)$. If $a\ge4$, every such $m$ is divisible by 4:
 the rational Ramanujan trace vanishes, and the quadratic-character Gauss
-trace vanishes as well. If \(b\ge2\), every such \(m\) is divisible by 25;
+trace vanishes as well. If $b\ge2$, every such $m$ is divisible by 25;
 again both trace components vanish. Thus every order outside
-\(a\le3,b\le1\) contributes the all-zero four-tuple, which is present in
+$a\le3,b\le1$ contributes the all-zero four-tuple, which is present in
 the domain. The remaining orders divide 40.
 
 These are the trace types of **central twists**. The independent rotation
@@ -55,17 +55,17 @@ restriction on central twists is not imposed on those operators.
 
 Independently of the inherited Gauss-sum implementation, the audit computes
 all relative traces for every primitive root of every order dividing 40 by
-arithmetic in \(\mathbb Q[x]/\Phi_{\operatorname{lcm}(5,n)}(x)\).
-The averaging subgroup consists of units \(u\) with \(u\equiv\pm1\pmod5\),
+arithmetic in $\mathbb Q[x]/\Phi_{\mathrm{lcm}(5,n)}(x)$.
+The averaging subgroup consists of units $u$ with $u\equiv\pm1\pmod5$,
 and the fixed radical is represented by
-\(\sqrt5=1+2(\zeta_5+\zeta_5^{-1})\). This gives exactly the same 13 joint
+$\sqrt5=1+2(\zeta_5+\zeta_5^{-1})$. This gives exactly the same 13 joint
 trace types. Direct polynomial checks at orders 16, 25, 80 and 200 also
 confirm the zero tuple outside the finite box; completeness follows from
 the preceding valuation argument, not from these sample checks.
 
 The forced phase types are independently checked in this same cyclotomic
-arithmetic: primitive order 16 gives \((0,0,0,0)\), primitive order 8 gives
-\((0,0,0,-1)\), and primitive order 4 gives \((0,-1,0,1)\).
+arithmetic: primitive order 16 gives $(0,0,0,0)$, primitive order 8 gives
+$(0,0,0,-1)$, and primitive order 4 gives $(0,-1,0,1)$.
 
 ## Audit boundary
 

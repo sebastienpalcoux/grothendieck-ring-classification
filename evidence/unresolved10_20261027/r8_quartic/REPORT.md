@@ -13,18 +13,18 @@ class. This is not advertised as a new theorem in the literature.
 
 Put
 
-\[
+```math
 a=2+\sqrt2+\sqrt3+\sqrt6,\quad
 b=2+2\sqrt2+\sqrt3+\sqrt6,\quad
 c=3+2\sqrt2+2\sqrt3+\sqrt6.
-\]
+```
 
 Both rings have global FP dimension
 
-\[
+```math
 D=2(1+a^2+b^2+c^2)
  =144+96\sqrt2+80\sqrt3+56\sqrt6.
-\]
+```
 
 For **R8_3_928**, the dimension vector in the supplied basis is
 `(1,a,a,b,b,c,c,1)`. Its nontrivial invertible is `g=X7`, acting freely as

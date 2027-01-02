@@ -9,19 +9,19 @@ Commutativity makes these summands multiplicity one, and their dimensions are
 
 The central-character identity gives the unnormalized entry
 
-\[
+```math
 \widetilde S_{E,V}=d_E\chi_E(F(V)).
-\]
+```
 
 Consequently the normalized entries are
 `S_{E,V}=chi_E(v)/f_E` and `S_{1,V}=z/D`, where `v=F(V)` and
 `z=FPdim(V)`. Substitution into Verlinde gives
 
-\[
+```math
 N_{EF}^{G}
 =\frac{D}{f_Ef_Ff_G}
   \sum_v m_v\frac{\chi_E(v)\chi_F(v)\overline{\chi_G(v)}}{z_v}.
-\]
+```
 
 The implementation in `integral_gram/verlinde.py` uses the fully symmetric
 product without conjugation. Its values are therefore **`N_{EF}^{G*}`**.

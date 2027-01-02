@@ -10,7 +10,7 @@ The independent replay is:
 
 It uses only Python's standard library and imports no discovery, character,
 or algebraic-number code. Its exact arithmetic uses the basis
-\(1,\sqrt2,i,i\sqrt2\). It reads the original tensors and the ten exact
+$1,\sqrt2,i,i\sqrt2$. It reads the original tensors and the ten exact
 reciprocity receipts, checks the supplied distinct scalar characters directly
 against all multiplication coefficients, recomputes their formal codegrees,
 and verifies their central dimensions. It regenerates every candidate column
@@ -25,40 +25,40 @@ of the two-dimensional algebra character.
 
 ## Necessary categorical constraints
 
-Suppose first that \(\mathcal C\) is pseudo-unitary. Set
-\(D=\operatorname{FPdim}(\mathcal C)\), and let \(F:Z(\mathcal C)\to\mathcal C\)
-be the forgetful functor with adjoint \(I\). For each scalar ring character
-\(\chi\), let \(A_\chi\) be the associated central simple and let
-\(v_\chi\) record the multiplicities of the original simples in \(F(A_\chi)\).
+Suppose first that $\mathcal C$ is pseudo-unitary. Set
+$D=\mathrm{FPdim}(\mathcal C)$, and let $F:Z(\mathcal C)\to\mathcal C$
+be the forgetful functor with adjoint $I$. For each scalar ring character
+$\chi$, let $A_\chi$ be the associated central simple and let
+$v_\chi$ record the multiplicities of the original simples in $F(A_\chi)$.
 Ostrik's Theorem 2.13 gives
 
-\[
+```math
 (v_\chi)_0=1,\qquad
 \sum_i(v_\chi)_i d_i=\beta_\chi,\qquad
 \beta_\chi=\frac D{f_\chi},\qquad
 f_\chi=\sum_i\chi(i)\chi(i^*).
-\]
+```
 
 These columns are distinct central-simple columns, even if some central
 dimensions or some underlying forgetful objects coincide.
 
 The exact adjunction Gram matrix is
 
-\[
+```math
 B_{ij}=[F I(X_j):X_i]
       =\sum_{a,k}N_{aj}^{k}N_{ka^*}^{i}
-      =\sum_{A\in\operatorname{Irr}Z(\mathcal C)}
+      =\sum_{A\in\mathrm{Irr}\,Z(\mathcal C)}
          [F A:X_i][F A:X_j].
-\]
+```
 
 Consequently, after removing any chosen columns, the residual matrix is
 entrywise nonnegative and positive semidefinite. In particular,
-\((v_\chi)_i\leq B_{0i}\), \((v_\chi)_i^2\leq B_{ii}\), and every residual
+$`(v_\chi)_i\leq B_{0i}`$, $`(v_\chi)_i^2\leq B_{ii}`$, and every residual
 two-by-two principal minor is nonnegative. These are necessary conditions
 without any assumption about the unchosen central simples.
 
-For these rings, all \(d_i\) and \(\beta_\chi\) have nonnegative integer
-coordinates in \(1,\sqrt2\). Splitting the dimension equation into those two
+For these rings, all $d_i$ and $\beta_\chi$ have nonnegative integer
+coordinates in $1,\sqrt2$. Splitting the dimension equation into those two
 coordinates, together with the stated finite bounds, exhausts every
 nonnegative integral column. The independent enumeration agrees exactly
 with the receipt's lists.
@@ -66,25 +66,25 @@ with the receipt's lists.
 ## Derivation and normalization of S reciprocity
 
 The correspondence used in Ostrik's Theorem 2.13 is defined immediately
-before the theorem. A simple representation \(E\) of the original ring gives
-a scalar action \(\widehat E\) of the central ring via \(F\). For a scalar
-character \(\chi\), this is simply \(\widehat E=\chi\circ F\).
+before the theorem. A simple representation $E$ of the original ring gives
+a scalar action $\widehat E$ of the central ring via $F$. For a scalar
+character $\chi$, this is simply $\widehat E=\chi\circ F$.
 
 Ostrik's Example 2.9 identifies the character corresponding to a central
-simple \(A_\chi\) as
+simple $A_\chi$ as
 
-\[
+```math
 \chi(F B)=\frac{S_{A_\chi,B}}{\dim A_\chi}.
-\]
+```
 
-Substitute \(B=A_\psi\) and use symmetry of the unnormalized modular
+Substitute $B=A_\psi$ and use symmetry of the unnormalized modular
 S-matrix. The result is precisely
 
-\[
+```math
 \beta_\chi\,\chi(v_\psi)
  =
 \beta_\psi\,\psi(v_\chi).
-\]
+```
 
 There is no complex conjugation and no dual index in this equation. No
 commutativity of the original ring is assumed; only the selected characters

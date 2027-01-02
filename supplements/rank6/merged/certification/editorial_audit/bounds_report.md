@@ -14,9 +14,9 @@ The concrete replacements are in `bounds_patches.json`. The helper `build_bounds
 
 The sharp statement
 
-\[
+```math
 D\le810+360\sqrt5,\qquad \mu\le40
-\]
+```
 
 is a consequence of the completed rank-six classification and the realization of `C5+40`. The proofs in the early bounds sections do not give this explicit cutoff before the census is classified.
 

@@ -1,8 +1,8 @@
 # Independent audit of the direct dimension-24 quotient completion
 
-**Accepted.** The direct enumeration proves that a central \(C_2\)
+**Accepted.** The direct enumeration proves that a central $C_2$
 de-equivariantization of any of R9_1_12, R9_1_62, R9_1_87, R9_1_108 with
-profile \(1^4,2^5\) has based ring R9_1_117. No completeness claim about a
+profile $1^4,2^5$ has based ring R9_1_117. No completeness claim about a
 fusion-ring catalogue is used, and multiplicity-freeness of the quotient
 is proved by the positive equations before the binary search.
 
@@ -18,14 +18,14 @@ These exact versions were independently read and replayed successfully.
 The proof audit covers the following completeness points.
 
 1. **Canonical restriction covers every quotient.** The standard
-   \(C_2\)-equivariantization classification has two stabilizer characters
+   $C_2$-equivariantization classification has two stabilizer characters
    for a fixed quotient simple, and one induced simple for a free orbit.
    Thus the source sign orbits determine the canonical restriction matrix
    after a harmless relabeling of quotient simples. The labels
-   \((1,a,b,c,m,x,x',y,y')\) and involution
-   \((b\ c)(x\ x')(y\ y')\) leave no additional orbit type unexamined.
+   $(1,a,b,c,m,x,x',y,y')$ and involution
+   $(b\ c)(x\ x')(y\ y')$ leave no additional orbit type unexamined.
    The unique source sign of the required profile has original ID
-   \(2,7,3,6\), respectively. Source dimension vectors are checked exactly
+   $2,7,3,6$, respectively. Source dimension vectors are checked exactly
    against every source product.
 
 2. **Duality is not guessed.** The code enumerates every
@@ -37,7 +37,7 @@ The proof audit covers the following completeness points.
 
 3. **Variable identifications are necessary identities.** The
    disjoint-set unions use exactly Frobenius reciprocity
-   \(N_{ij}^k=N_{i^*k}^{j}=N_{kj^*}^{i}\) and simultaneous action of the
+   $`N_{ij}^k=N_{i^*k}^{j}=N_{kj^*}^{i}`$ and simultaneous action of the
    quotient involution. Unit, duality, dimension, and every coefficient
    of the tensor-functor identity are imposed. No target tensor enters
    these constraints.
@@ -45,8 +45,8 @@ The proof audit covers the following completeness points.
 4. **The binary bound is proved.** After collecting repeated variables,
    each equation has positive integer coefficients and nonnegative
    right-hand side. In any nonnegative integer solution, a variable of
-   coefficient \(w\) in a row of right-hand side \(r\) is bounded by
-   \(\lfloor r/w\rfloor\). The final addition to the verifier explicitly
+   coefficient $w$ in a row of right-hand side $r$ is bounded by
+   $\lfloor r/w\rfloor$. The final addition to the verifier explicitly
    records a row witness giving an upper bound at most one for every
    variable in every duality branch. I inspected this change and
    replayed the resulting version. Thus the search covers all
@@ -59,7 +59,7 @@ The proof audit covers the following completeness points.
    sound because the tested value was forced even before those
    additional restrictions. If any variables remain, both values
    are visited. Full assignments are checked against all
-   \(9^4=6561\) associativity equations.
+   $9^4=6561$ associativity equations.
 
 6. **Identification is subsequent to enumeration.** The R9_1_117 input
    is used only after an associative tensor has been found.
@@ -82,7 +82,7 @@ witness, and original source tensor hash. This closes the global
 quotient-identification gap.
 
 An additional structural argument forcing the same quotient to be a
-\(C_3\) extension of a TY category of dimension eight was independently
+$C_3$ extension of a TY category of dimension eight was independently
 derived and checked by the signed-audit agent. It is preserved separately
 as an optional appendix; the accepted finite completion above is sufficient
 for the main proof and does not depend on that additional argument.

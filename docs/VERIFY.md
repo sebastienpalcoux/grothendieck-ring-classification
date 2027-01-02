@@ -45,6 +45,17 @@ The first check tests the rank-eight profile maps and the [open census download]
 
 ## Earlier atlas editions and evidence
 
+### Checking the original evidence files
+
+GitHub displays a typeset edition of 130 Markdown files in the evidence and supplements directories. The historical checks use the [original files](../data/manuscript_editions/github-math/originals.zip). The [checksum list](../data/manuscript_editions/github-math/receipt.json) records both editions. Run `python3 tools/markdown_edition.py --check` from the repository root to verify them without changing any files.
+
+For the historical checks below, prepare a separate copy in a new directory. This takes about as much space as the checkout. The command verifies both editions before restoring the original Markdown in that copy. Run the remaining commands from the copy.
+
+```sh
+python3 tools/markdown_edition.py --stage ../classification-check
+cd ../classification-check
+```
+
 > **AI-generated research; independent human verification pending.** Exact checks establish only their stated computational scope.
 
 ## Rank-seven correction (13 December 2026)

@@ -21,9 +21,9 @@ to a caller-supplied census tensor; `get_certificate(ring_id)` retrieves one.
 For fusion matrices `N_i[j,k] = N_ij^k` and positive Frobenius–Perron dimensions
 `d_i`, unitary categorifiability requires
 
-\[
+```math
  Q_3=\sum_i d_i^{-1}N_i\otimes N_i\otimes N_i\succeq0.
-\]
+```
 
 This is Huang–Liu–Palcoux–Wu, *Complete Positivity of Comultiplication and
 Primary Criteria for Unitary Categorification*, IMRN 2024(1), 817–860,
@@ -60,13 +60,13 @@ strictly positive weights. A nonzero nonnegative constant to the power
 `1/p` tends to 1, while a zero remains zero. Thus, for every `i,j,k,l` with
 `N_ij^l > 0`, the following necessary inequality holds:
 
-\[
+```math
  \boxed{\frac{1}{d_l}\sum_{n\in S}N_{lk}^{n}d_n
  \ \leq\ \frac{1}{d_j}
  \sum_{\substack{m:\,N_{jk}^{m}>0\\
                     \exists n\in S:\,N_{im}^{n}>0}}
  N_{jk}^{m}d_m.}
-\]
+```
 
 This is a direct consequence of Lim's theorem, rather than an assumption
 about continuity of category data. There are only finitely many terms; the

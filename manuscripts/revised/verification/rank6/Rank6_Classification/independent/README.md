@@ -24,11 +24,11 @@ An absolute or relative path to either Python file also works from another direc
 The input comprises the 136 seeds in `izumi40.tex`. The script reconstructs the arrays of Izumi's equations (8.15)–(8.24) in the [Cuntz algebra classification](https://arxiv.org/pdf/1512.04288). It uses all eight multiplicity indices and the five group elements.
 
 Write $z=e^{2\pi i/60}$, $q=z^{12}$, $\xi=z^{10}$, $\zeta=z^5$ and $X=60x$, where $x$ is the radical in the construction. Arithmetic takes place in the rational polynomial quotient by
-\[
+```math
 \Phi_{60}(z),\qquad \rho^2-\phi,\qquad
 X^2-\frac{15}{2}\big(-120+60L+V(3L-5)W\big).
-\]
-Here $L=1+2(q+q^{-1})$, $\phi=(1+L)/2$, $V=\zeta+\zeta^{-1}$ and $W=(4q-L+1)/i$. The coefficient vector at index $j+16b+32c$ records the monomial $z^j\rho^b X^c$ for $0\le j<16$ and $b,c\in\{0,1\}$. Conjugation inverts $z$ and fixes $\rho,X$. Vanishing in this quotient implies vanishing at the specified complex values. There is no need to prove that all 64 monomials are independent after evaluation.
+```
+Here $L=1+2(q+q^{-1})$, $\phi=(1+L)/2$, $V=\zeta+\zeta^{-1}$ and $W=(4q-L+1)/i$. The coefficient vector at index $j+16b+32c$ records the monomial $z^j\rho^b X^c$ for $0\le j<16$ and $`b,c\in\{0,1\}`$. Conjugation inverts $z$ and fixes $\rho,X$. Vanishing in this quotient implies vanishing at the specified complex values. There is no need to prove that all 64 monomials are independent after evaluation.
 
 After checking the seed orbits, Fourier, trace, Gram and conjugation equations, the script multiplies every cubic residual by $900^3$. For the left side it puts all signs and sixth-root phases into the middle coefficient. The right uses the phase $900 q^{-hk}$ and the constant $900^3 c_u/(d\sqrt5)$ with its two signs. The C++ loop groups the actual nonzero entries of the three arrays by their contraction indices. It visits every output, including outputs required to vanish by charge. The computation uses neither a modular evaluation nor a charge restriction.
 
@@ -39,10 +39,10 @@ There are 2,216 nonzero entries in $b$. The final check covers **6,553,600 cubic
 The input consists of the six matrices in `fourcoeff.tex`. The script labels a carrier $(i,b)$ by $2i+b$ and adds six in the second copy. Each path records the carrier output before attaching its coefficient, and the chosen coefficient copy. The code expands the actual rank-twelve associators, including the inverse oppositely ordered crossing. It compares the two pentagon paths on every quadruple of simples.
 
 Use $z=e^{\pi i/24}$ and $W=3r$, with $r$ as in the construction. The defining reductions are
-\[
+```math
 z^{16}=z^8-1,\qquad
 W^2=6(-2+2\sqrt2-\sqrt3+\sqrt6).
-\]
+```
 There are 32 coordinates, with $z^jW^k$ at index $j+16k$ for $0\le j<16$ and $k=0,1$. The six printed blocks are scaled by 18 and each assembled associator by $D=144$. The short path uses an extra factor $D$ to match the three factors on the long path. For speed, each matrix entry is stored using the two exponent parities and eight integer coefficients. Python checks the support of all 32 coordinates for every entry and each multiplication column. Every final residual still has all 32 coordinates.
 
 This test checks the twelve duality corners, unit constraints, grading and even tensor, then the unitarity of 5,064 associators. There are **43,812,864 pentagon entries** across 80,768 output sectors of $12^4$ ordered quadruples. The computation adds 1,519,170,560 long-path products and subtracts 91,363,072 short-path products.

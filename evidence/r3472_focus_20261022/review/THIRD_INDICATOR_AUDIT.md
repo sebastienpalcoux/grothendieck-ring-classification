@@ -6,9 +6,9 @@ Reviewed on 22 October 2026 by a separate audit agent.
 positive spherical structure of every pseudo-unitary categorification of
 R8_3_3472,
 
-\[
+```math
 \nu_3(1)=1,\qquad \nu_3(X_i)=2\quad(i>0),
-\]
+```
 
 and proves that each nonunit third-rotation operator is the identity.
 It does not prove nonexistence or produce a categorification. The inherited
@@ -48,9 +48,9 @@ uses the global dimension, not its square root.
 
 The norm computation gives
 
-\[
+```math
 D D'=9800=2^3 5^2 7^2.
-\]
+```
 
 If a prime ideal above 3 divided `D`, it would divide `DD'=9800`, which is
 impossible. If 3 divided `N`, every prime ideal above 3 would divide `N`,
@@ -74,13 +74,13 @@ to exactly the exponent required by NSW.
 
 The source formula, for a spherical fusion category, is
 
-\[
+```math
 \nu_{an}(\mathcal C)
 =\sigma(\nu_a(\mathcal C))\frac{\dim(\mathcal C)}
  {\sigma(\dim(\mathcal C))},
 \qquad \sigma(\zeta_N)=\zeta_N^{\widetilde n},
 \qquad n\widetilde n\equiv1\pmod N.
-\]
+```
 
 Here the weighted indicator is
 `nu_a(C)=sum_i d_i nu_a(X_i)`, not an unweighted sum or an indicator of
@@ -99,9 +99,9 @@ modulo 8 here.
 
 It follows that
 
-\[
+```math
 \sum_i d_i\nu_3(X_i)=D/D'=99+70\sqrt2.
-\]
+```
 
 The equality is an equality of complex numbers. It is not merely a
 statement about an absolute value, a norm, or a real part. The denominator
@@ -112,18 +112,18 @@ additional simple-dimension weight missing from the expression.
 
 The source tensor is self-dual and has
 
-\[
-h_i=\dim\operatorname{Hom}(1,X_i^{\otimes3})
+```math
+h_i=\dim\mathrm{Hom}(1,X_i^{\otimes3})
 =(1,2,2,2,2,2,2,2)_i.
-\]
+```
 
 Writing `delta=7+5sqrt(2)`, the seven nonunit dimensions consist of three
 copies of `delta-1`, one of `delta`, and three of `delta+1`. Consequently
 
-\[
+```math
 \sum_{i>0}d_i=7\delta,\qquad
 \sum_i d_i h_i=1+14\delta=\delta^2=D/D'.
-\]
+```
 
 BNRW Section 2.2.5 explicitly defines the indicator as the trace of the
 rotation operator on `Hom(1,X_i^n)` and states that its `n`th power is
@@ -135,9 +135,9 @@ all eigenvalues are 1.
 The canonical spherical dimensions in a pseudo-unitary category satisfy
 `d_i>0`. Taking real parts in the weighted equality yields
 
-\[
-0=\sum_i d_i\bigl(h_i-\operatorname{Re}\nu_3(X_i)\bigr).
-\]
+```math
+0=\sum_i d_i\bigl(h_i-\mathrm{Re}\,\nu_3(X_i)\bigr).
+```
 
 Every summand is nonnegative. Each must therefore vanish, proving
 `E_i=I` and `nu_3(X_i)=h_i`. This does not assume that the indicators
@@ -156,9 +156,9 @@ Ng--Schauenburg Theorem 4.1 expresses `D nu_3(X_i)` as the pivotal
 trace of the cube of the center twist on induction of `X_i`. Decomposing
 that induction and using adjunction gives exactly
 
-\[
+```math
 \sum_Z \theta_Z^3\dim(Z)[F(Z):X_i]=2D\quad(i>0).
-\]
+```
 
 The note's normalization is therefore correct. This is a restriction
 on any actual categorification and on a necessary phase relaxation; it

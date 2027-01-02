@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify GitHub math pages and restore the original Markdown for evidence checks
+        run: python tools/markdown_edition.py --restore-originals
       - run: python tools/restore_data.py
       - run: python -m pip install -r supplements/rank7/requirements-m5.txt -r supplements/rank5/sharp/requirements.txt pypdf==6.10.0
       - run: python tools/validate_release.py

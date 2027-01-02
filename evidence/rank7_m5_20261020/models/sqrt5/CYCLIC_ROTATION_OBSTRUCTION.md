@@ -12,7 +12,7 @@ X_i, fusion coefficients N_ij^k, and indicators nu_n. Put
 h_n(X)=dim Hom(1,X^n). For every object X there are nonnegative integers
 u_0,...,u_3 and v_0,...,v_7 such that
 
-\[
+```math
 \begin{aligned}
 \sum_{j=0}^3u_j&=h_4(X),&
 \sum_{j=0}^3i^ju_j&=\nu_4(X),&
@@ -22,15 +22,15 @@ u_0,...,u_3 and v_0,...,v_7 such that
 \sum_{j=0}^7i^jv_j&=\nu_4(X^2),&
 \sum_{j=0}^7(-1)^jv_j&=\nu_2(X^4).
 \end{aligned}
-\]
+```
 
 For X=X_i, the coupling terms are determined by the same simple-object
 indicators used elsewhere in the system:
 
-\[
+```math
 \nu_4(X_i^2)=\sum_kN_{ii}^k\nu_4(X_k),\qquad
 \nu_2(X_i^r)=\sum_k[X_i^r:X_k]\nu_2(X_k)\quad(r=2,4).
-\]
+```
 
 All h_n and tensor-power multiplicities are computed from the fusion tensor.
 
@@ -41,11 +41,11 @@ Hence E_4 and E_8 are diagonalizable with fourth and eighth roots of unity
 as eigenvalues. Take u_j and v_j to be their eigenspace dimensions. The
 block identifications give
 
-\[
-\operatorname{Tr}E_4^2=\nu_2(X^2),\quad
-\operatorname{Tr}E_8^2=\nu_4(X^2),\quad
-\operatorname{Tr}E_8^4=\nu_2(X^4).
-\]
+```math
+\mathrm{Tr}\,E_4^2=\nu_2(X^2),\quad
+\mathrm{Tr}\,E_8^2=\nu_4(X^2),\quad
+\mathrm{Tr}\,E_8^4=\nu_2(X^4).
+```
 
 Taking traces proves the displayed relations. Additivity of ordinary
 indicators on the Grothendieck group gives the source-fusion coupling.
@@ -56,10 +56,10 @@ prime-divisor, or modular-compression assumption enters this theorem. □
 **Explicit C4 form.** Write nu_4(X)=a+ib, m=h_4(X), and r=nu_2(X^2).
 Then, in eigenvalue order1,i,-1,-i,
 
-\[
+```math
 (u_0,u_1,u_2,u_3)=\tfrac14
 (m+r+2a,\ m-r+2b,\ m+r-2a,\ m-r-2b).
-\]
+```
 
 These four quantities must be nonnegative integers.
 
@@ -68,10 +68,10 @@ nu_4(X^2)=s+it. Write uniquely
 nu_8(X)=eta_0+eta_1 zeta_8+eta_2 zeta_8^2+eta_3 zeta_8^3.
 Define
 
-\[
+```math
 A_0=(m+q+2s)/4,\quad A_2=(m+q-2s)/4,\quad
 A_1=(m-q+2t)/4,\quad A_3=(m-q-2t)/4.
-\]
+```
 
 Then v_j=(A_j+eta_j)/2 and v_(j+4)=(A_j-eta_j)/2 for0<=j<4.
 They must all be nonnegative integers. In coordinates1,sqrt(2),i,i sqrt(2),
@@ -85,9 +85,9 @@ Let F:Z(C)->C be forgetful, I its adjoint, D=dim(C), and d_i=dim(X_i).
 For each central simple Y put v_Yi=[F(Y):X_i] and z_Y=sum_i v_Yi d_i.
 Choose the twist convention in the center-indicator formula so that
 
-\[
-D\nu_n(X_i)=\sum_Yv_{Yi}z_Y\theta_Y^n. \tag{1}
-\]
+```math
+D\nu_n(X_i)=\sum_Yv_{Yi}z_Y\theta_Y^n. \qquad\text{(1)}
+```
 
 This is Ng–Schauenburg's spherical center formula. Using the opposite center
 convention replaces every twist by its inverse and conjugates cyclic
@@ -97,9 +97,9 @@ Let K be a number field containing D and all d_i, and let t_K denote the
 normalized relative field trace from a common cyclotomic overfield. Applying
 it to(1) gives the exact linear identity
 
-\[
-D\,t_K(\nu_n(X_i))=\sum_Yv_{Yi}z_Y\,t_K(\theta_Y^n). \tag{2}
-\]
+```math
+D\,t_K(\nu_n(X_i))=\sum_Yv_{Yi}z_Y\,t_K(\theta_Y^n). \qquad\text{(2)}
+```
 
 No constancy of fusion coefficients on Galois packets is required for this
 averaging: v_Yi are integers and z_Y belongs to K. If K contains zeta_8,

@@ -52,7 +52,7 @@ repetitions allowed. The remaining character (1,-1,0,0,0,0,0) has codegree 2.
 It suffices to examine multiplication by X_2. Restrict it to the g=+1 sector,
 using the basis (1+g,X_2,...,X_6). Its matrix is
 
-\[
+```math
 M=\begin{pmatrix}
 0&1&0&0&0&0\\
 2&0&u&v&w&z\\
@@ -61,7 +61,7 @@ M=\begin{pmatrix}
 0&w&c&f&j&k\\
 0&z&d&h&k&l
 \end{pmatrix}.
-\]
+```
 
 Here u=1. All other entries range independently over their bounded parity
 and, for repeated triples, modulo-four domains. Using a superset of actual

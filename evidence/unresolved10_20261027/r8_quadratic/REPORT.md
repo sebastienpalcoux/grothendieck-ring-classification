@@ -23,18 +23,18 @@ investigator's report; see the last section here for the initial handoff.
 
 Set `n=12`, `G=(Z/n)^2`, and
 
-\[
+```math
  B((x,y),(a,b))=\exp(2\pi i(yb-xa)/n),\quad
  q(x,y)=(-1)^{x+y}\exp(2\pi i(y^2-x^2)/(2n)).
-\]
+```
 
 The diagonal subgroup `L={(l,l)}` is Lagrangian, with `q|L=1`.
 Let `E` be the **actual** finite quantum dilogarithm constructed by
 Radchenko–Wheeler for
 
-\[
+```math
  \gamma=\begin{pmatrix}145&12\\12&1\end{pmatrix}.
-\]
+```
 
 Write `d=-n/E(0)`, `c=d/n=6-sqrt(37)`, and choose `kappa=sqrt(d)/sqrt(n)`.
 Thus `kappa^2=c`, `c^2=nc+1`, and `E(0)=n-c=-1/c`.
@@ -44,19 +44,19 @@ The actual Fourier scalar is `lambda=1`: the eta-multiplier exponent is
 Use the algebraic Leavitt realization, its untwisted crossed product by
 `L`, and the old primitive idempotent
 
-\[
+```math
  p=\frac1n\sum_{l\in L}\lambda_l.
-\]
+```
 
 The idempotent object `rho_0=(p,tau)` generates the previously verified
 `GH(C12,1)` category. Primed letters below denote the algebraic dual
 generators; no adjoint or positivity is used. Define
 
-\[
+```math
  r=\frac1{\sqrt n}\sum_{l\in L}S_l\lambda_l,
  \qquad s=\frac1{\sqrt n}\sum_{l\in L}\lambda_{-l}S'_l,
  \qquad t'=\frac1{\sqrt n}p\sum_{l\in L}T'_l.
-\]
+```
 
 Their source/target corners are understood as in the earlier audited
 orbifold construction. We have `sr=1`, and `t'` spans
@@ -65,15 +65,15 @@ as `s`, and its other component as `b t'`.
 
 **Construction lemma.** Under the boundary condition
 
-\[
-                  E(l,l)=1\quad(1\le l\le11),                 \tag{B}
-\]
+```math
+                  E(l,l)=1\quad(1\le l\le11),                 \qquad\text{(B)}
+```
 
 the proof below constructs the algebra, for either square root of
 
-\[
-                     b^2=\frac{c-1}{\kappa},                 \tag{N}
-\]
+```math
+                     b^2=\frac{c-1}{\kappa},                 \qquad\text{(N)}
+```
 
 These components define a connected separable algebra on `1+rho_0`.
 Consequently its image under the audited tensor functor
@@ -87,26 +87,26 @@ rotation computation gives `lambda=1` on the one-dimensional parent
 trivalent space (and on the target's two-dimensional space). It remains
 to verify
 
-\[
+```math
        p s+b^2(t')^2\tau^2(p)
-           =p\tau(s)+b^2t'\tau(t').                         \tag{A}
-\]
+           =p\tau(s)+b^2t'\tau(t').                         \qquad\text{(A)}
+```
 
 Put `S'_L=sum_(l in L) S'_l` and
 
-\[
+```math
              F(h)=\sum_{l\in L}B(l,h)E(-h-l).
-\]
+```
 
 Expanding the explicit RW formula for `rho(T'_l)` and cancelling Leavitt
 generators gives
 
-\[
+```math
  t'\tau(t')=
  \frac1{\sqrt d}pS'_L+
  \frac1{n^2}\sum_{h\in G,\,r\in L}F(h)
-                    pT'_{-h}T'_{h+r}.                    \tag{1}
-\]
+                    pT'_{-h}T'_{h+r}.                    \qquad\text{(1)}
+```
 
 For clarity, in the first RW term, the sum over the diagonal index is
 `sum_(r in L) B(h-l,r)^(-1)=n 1_L(h)`; its middle term vanishes because
@@ -115,17 +115,17 @@ For clarity, in the first RW term, the sum over the diagonal index is
 
 The other three expressions in (A) are
 
-\[
+```math
  p s=\frac1{\sqrt n}pS'_L,
  \qquad
- (t')^2\tau^2(p)=\frac1n\sum_{h,r\in L}pT'_{-h}T'_{h+r},     \tag{2}
-\]
+ (t')^2\tau^2(p)=\frac1n\sum_{h,r\in L}pT'_{-h}T'_{h+r},     \qquad\text{(2)}
+```
 
-\[
+```math
  p\tau(s)=\frac{\sqrt n}{d}pS'_L+
     \frac1{\sqrt n\sqrt d}\sum_{h\in G,\,r\in L}
-                   q(h)^{-1}pT'_{-h}T'_{h+r}.              \tag{3}
-\]
+                   q(h)^{-1}pT'_{-h}T'_{h+r}.              \qquad\text{(3)}
+```
 
 These use `p lambda_l=p`, `T'_L U_l=T'_L`, and the fact that all
 diagonal bicharacter factors are one. In (2), the source projection
@@ -135,16 +135,16 @@ can be removed using `T'_l tau^2(p)=tau(p) T'_l` and
 Comparing the `S'_L` coefficient gives precisely (N). All remaining
 coefficients are equivalent to
 
-\[
+```math
  F(h)=n\mathbf1_L(h)-\frac{n}{c-1}q(h)^{-1}
-     =n\mathbf1_L(h)+(E(0)-1)q(h)^{-1}.                    \tag{4}
-\]
+     =n\mathbf1_L(h)+(E(0)-1)q(h)^{-1}.                    \qquad\text{(4)}
+```
 
 The finite Fourier identity `Ehat(x)=q(x)E(x)` converts the left side to
 
-\[
- F(h)=q(h)^{-1}\sum_{k\in L}B(-h,k)E(k).                  \tag{5}
-\]
+```math
+ F(h)=q(h)^{-1}\sum_{k\in L}B(-h,k)E(k).                  \qquad\text{(5)}
+```
 
 Indeed `q(h+l)=q(h)B(h,l)`, so the sum is the sum of
 `Ehat(-h-l)` over `L`, divided by `q(h)`; Fourier orthogonality kills
@@ -164,17 +164,17 @@ copairing is `chi=1+c r` (with its two components in
 
 Associativity makes
 
-\[
+```math
         \Delta=(m\otimes1)(1\otimes\chi)
-\]
+```
 
 an `A`-bimodule map. As `A` is connected, every endomorphism of its right
 regular module is scalar: `End_A(A)=Hom(1,A)=C`. Therefore `m Delta` is
 scalar, and its value on the unit is
 
-\[
+```math
                      m\chi=(1+c)1_A.
-\]
+```
 
 Since `1+c=7-sqrt(37) != 0`, `Delta/(1+c)` is an `A`-bimodule section of
 the multiplication. This proves separability. No C*-structure,
@@ -209,34 +209,34 @@ that `Z[sqrt(37)]` is an ideal of the maximal order.
 Put `tau=6+sqrt(37)`, `epsilon=tau^2`,
 `delta=diag(1,-1)`, and
 
-\[
+```math
  j=T^{-12}S=\begin{pmatrix}-12&-1\\1&0\end{pmatrix},
  \qquad\gamma'=j\gamma j^{-1}=\delta\gamma\delta.
-\]
+```
 
 Then `j tau=-tau`, and the denominator of this modular transformation
 is `tau>0`. For `u=(l,l)` and
 
-\[
+```math
  z=\frac{l\tau+l}{\epsilon^{-1}-1},
  \qquad z/\epsilon=z+l\tau+l,
-\]
+```
 
 RW's cocycle identity, applied to `j gamma=gamma' j`, gives
 
-\[
+```math
  \Phi_{j,0,0}(z/\epsilon;\tau)\Phi_{\gamma,l,0}(z;\tau)
  =\Phi_{\gamma',-l,0}(z/\tau;-\tau)\Phi_{j,l,-l}(z;\tau).
-                                                               \tag{6}
-\]
+                                                               \qquad\text{(6)}
+```
 
 The two factors belonging to `j` are exactly equal. Indeed, for arbitrary
 nonreal `tau`, the q-Pochhammer definition gives
 
-\[
+```math
  \Phi_{j,l,-l}(z;\tau)
-      =\Phi_{j,0,0}(z+l\tau+l;\tau),                          \tag{7}
-\]
+      =\Phi_{j,0,0}(z+l\tau+l;\tau),                          \qquad\text{(7)}
+```
 
 because their numerator arguments differ by the integer `l`, and their
 denominator arguments differ by an integer: `j tau=-12-1/tau`, so
@@ -249,33 +249,33 @@ nonzero and finite: its possible zeros and poles lie in `Z tau+Z`, while
 Cancelling (7) in (6) proves equality of the two `Phi` values. The
 associated index on the right is
 
-\[
+```math
        u j^{-1}=(-l,-11l)\equiv(-l,l)\pmod{12\mathbb Z^2}.
-\]
+```
 
 Both period lattices are `12 Z^2`. Also `mu_(gamma')=mu_gamma=1`:
 this follows from the eta cocycle for `j gamma=gamma' j`, taking the
 limit at `tau`, where the three relevant denominator factors are
 `tau`, `epsilon`, and `epsilon`, all positive. Thus
 
-\[
-                 F_{\gamma'}(-l,l)=F_\gamma(l,l).            \tag{8}
-\]
+```math
+                 F_{\gamma'}(-l,l)=F_\gamma(l,l).            \qquad\text{(8)}
+```
 
 RW's reflection formula (immediately preceding its equation (17)) gives
 
-\[
+```math
  \Phi_{\delta\gamma\delta,1-l,1}(z;-\tau)
                   =\Phi_{\gamma,l,0}(z;\tau)^{-1}.
-\]
+```
 
 Its fixed-point simultaneous-index-shift identity (16), with shift
 `-1`, turns the left side into `Phi_(gamma',-l,0)(z;-tau)`.
 This is the value at index `(-l,l)`. As both eta multipliers are one,
 
-\[
-                 F_{\gamma'}(-l,l)=F_\gamma(l,l)^{-1}.       \tag{9}
-\]
+```math
+                 F_{\gamma'}(-l,l)=F_\gamma(l,l)^{-1}.       \qquad\text{(9)}
+```
 
 Equations (8) and (9) prove `E(l,l)^2=1`. The proof works equally for
 nonprimitive diagonal points; no ray modulus needs to be chosen.
@@ -291,10 +291,10 @@ wrong-dual obstruction, not because the arithmetic boundary is missing.
 
 For completeness, the earlier arithmetic route was suggested by the square root
 
-\[
+```math
  P=\begin{pmatrix}12&1\\1&0\end{pmatrix},\qquad
  \det(P)=-1,\quad P^2=\gamma
-\]
+```
 
 swaps the two coordinates modulo 12, fixing every element of `L`.
 The real quadratic unit `6+sqrt(37)` has norm minus one. This supplies a
@@ -325,10 +325,10 @@ subgroup and `s` be the semion's nontrivial invertible object. In
 associator, hence `1+h` is an actual connected separable subgroup
 algebra. Its bimodule dual must have rank ten and dimension pattern
 
-\[
+```math
           1^{\times4},\quad a^{\times4},\quad(2a+2)^{\times2},
           \qquad a=6+3\sqrt5.
-\]
+```
 
 This follows from left/right diagonal-orbit stabilizers: two pointed
 orbits of size two, two `a`-orbits of size two, and two `b=a+1`-orbits of

@@ -31,9 +31,9 @@ The tensor SHA256 is
 It has a faithful `C2` grading whose neutral basis is `[0,1,2,5]` and whose
 odd basis is `[3,4,6,7]`. In the neutral component write `g=1`, `X=5`:
 
-\[
+```math
 g^3=1,\quad gX=Xg=X,\quad X^2=1+g+g^2+3X.
-\]
+```
 
 The odd invertible `t=3` obeys `t²=1`, `tgt^{-1}=g^{-1}`, and
 `tXt^{-1}=X`. These claims are exact statements about all relevant source
@@ -48,9 +48,9 @@ Choose skeletal identifications `t⊗t ≅ 1`; their associativity discrepancy
 is a normalized scalar 3-cocycle `ω` on `C2`. Twist the associator of the
 whole graded category `C` by the inflated cocycle `ω^{-1}`:
 
-\[
+```math
 \alpha'_{U,V,W}=\omega(|U|,|V|,|W|)^{-1}\alpha_{U,V,W}
-\]
+```
 
 for homogeneous objects. The cocycle identity is precisely the additional
 pentagon condition. This gives a fusion category with the same fusion ring,
@@ -72,9 +72,9 @@ By Thornton, *On braided near-group categories*, Theorem 1.3,
 `D` has a spherical structure. That theorem does not assume braiding.
 Its spherical dimensions are `dim(g)=1` and
 
-\[
+```math
 d=\dim(X),\qquad d^2=3+3d,
-\]
+```
 
 so its dimension field is `Q(√21)`; either root is allowed.
 
@@ -95,13 +95,13 @@ and the free orbit `{g,g²}`. A fixed simple gives two equivariant lifts,
 since a projective representation of `C2` over `C` can be linearized:
 rescale its generator to make its square 1. Thus
 
-\[
+```math
 F(1)=F(\varepsilon)=1,\quad F(Y)=g\oplus g^2,
 \quad F(A)=F(B)=X,
-\]
-\[
+```
+```math
 \dim(1,\varepsilon,Y,A,B)=(1,1,2,d,d).
-\]
+```
 
 The sign representation `ε` is central, satisfies `ε²=1`, fixes `Y`,
 and exchanges `A,B`.
@@ -111,16 +111,16 @@ and exchanges `A,B`.
 The fusion rules are forced up to nonnegative integers `a,b` with `a+b=3`.
 First `Y` is self-dual, and forgetful images plus Frobenius reciprocity give
 
-\[
+```math
 Y^2=1+\varepsilon+Y.
-\]
+```
 
 Both `YA` and `AY` have underlying object `2X`. Since `εY=Y` and `ε`
 is central, they are invariant under interchanging `A,B`. Hence
 
-\[
+```math
 YA=AY=A+B,
-\]
+```
 
 and the same holds with `B`. Moreover `B=εA`, so `A,B` commute with one
 another. These relations prove that the entire based ring is commutative;
@@ -129,18 +129,18 @@ commutativity is not inferred merely from commutativity of `K_0(D)`.
 The duality must either fix both `A,B` or interchange them. In the latter
 case Frobenius reciprocity and the forgetful images force
 
-\[
+```math
 A^2=\varepsilon+Y+aA+bB,\qquad B^2=A^2.
-\]
+```
 
 Dualizing this equality forces `a=b`, contradicting `a+b=3`. Thus both
 `A` and `B` are self-dual, and the remaining products are
 
-\[
+```math
 A^2=B^2=1+Y+aA+bB,
 \qquad AB=\varepsilon+Y+bA+aB,
 \qquad a+b=3.
-\]
+```
 
 All four ordered pairs `(a,b)` are retained. Interchanging `A,B` groups
 them into two isomorphism classes, but that identification is unnecessary.
@@ -150,18 +150,18 @@ them into two isomorphism classes, but that identification is unnecessary.
 Set `s=a-b`; then `s∈{-3,-1,1,3}`. The preceding fusion rules have the
 one-dimensional character
 
-\[
+```math
 \chi(1)=1,\quad\chi(\varepsilon)=-1,\quad\chi(Y)=0,
 \quad\chi(A)=x,\quad\chi(B)=-x,
 \quad x^2=1+s x.
-\]
+```
 
 As all basis elements are self-dual, its formal codegree is
 
-\[
+```math
 f=\sum_Z\chi(Z)^2=2+2x^2
  =s^2+4\;\pm\;s\sqrt{s^2+4}.
-\]
+```
 
 It lies in `Q(√5)\Q` if `|s|=1`, and in `Q(√13)\Q` if `|s|=3`.
 Neither field equals `Q(√21)`.
@@ -189,10 +189,10 @@ The same argument applies to a coherent inversion action on any complex
 near-group category `NG(C3,m)` with odd `m>0`. There must exist an odd
 integer `s` with `|s|≤m` such that
 
-\[
+```math
 \mathbb Q\bigl(\sqrt{s^2+4}\bigr)
 \subseteq\mathbb Q\bigl(\sqrt{m^2+12}\bigr).
-\]
+```
 
 It is a necessary condition, not an existence assertion. At `m=3` it fails
 for all possible `s`. The parity assumption is essential: for even `m`,

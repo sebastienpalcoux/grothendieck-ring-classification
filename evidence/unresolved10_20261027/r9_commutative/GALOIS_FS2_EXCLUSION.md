@@ -28,10 +28,10 @@ source commit `6a426acf6465dd674351be92dcca41b72f371521`.
 Every source has four invertibles, one TY object $Y$ of dimension 2,
 and four large objects of dimension
 
-\[
+```math
 d=4+3\sqrt2,\qquad d^2=2+8d,\qquad
 D=144+96\sqrt2=8+4d^2.
-\]
+```
 
 The short verifier `verify_source_checks.py` independently checks these
 dimensions, dualities, and hashes. Its receipt is `source_checks.json`.
@@ -44,11 +44,11 @@ reflection duality shift. The new all-complex commuting-pair obstruction
 excludes the reflection shifts. Thus a remaining categorification must
 have the uniform zero-shift rules
 
-\[
+```math
 gX_q=X_qg=X_{q+gH},\qquad
 X_pX_q=\sum_{gH=p+q}g+2\sum_{t\in Q}X_t,
 \qquad X_q^*=X_q.
-\]
+```
 
 The existing spherical/Galois existence gate allows us to work with a
 pseudo-unitary representative of this Morita pair. This does not assert
@@ -71,9 +71,9 @@ https://www.math.uni-hamburg.de/home/runkel/PDF/corr.pdf.
 In explicit duality notation, its pairing gives an isomorphism
 $\phi_L:L\to L^*$ satisfying
 
-\[
+```math
 \phi_L=\phi_L^*j_L,
-\]
+```
 
 where $j$ is the pivotal structure. This is stronger than merely
 braided commutativity of the multiplication; it is the property used here.
@@ -84,21 +84,21 @@ $\sigma(\sqrt2)=-\sqrt2$. For the zero-shift uniform ring the complete
 list of irreducibles consists of eight one-dimensional representations
 and one two-dimensional representation. Their formal codegrees are
 
-\[
+```math
 D,\quad D'=\sigma(D),\quad 16\text{ (six times)},\quad4.
-\]
+```
 
 The distinguished central objects therefore have dimensions
 
-\[
+```math
 1,\quad D/D',\quad D/16\text{ (six times)},\quad D/4.
-\]
+```
 
 Their multiplicities in $L$ are respectively 1 for the scalar
 representations and 2 for the two-dimensional representation.
 In particular $B$ occurs once and its dimension $D/D'$ is unique
-among these constituents. Since $L\cong L^*$, duality must preserve
-this unique dimension and consequently $B^*\cong B$.
+among these constituents. Since $`L\cong L^*`$, duality must preserve
+this unique dimension and consequently $`B^*\cong B`$.
 
 The pairing of $L$ cannot pair this summand with any other simple
 summand. Its restriction to $B$ is therefore nondegenerate and still
@@ -107,10 +107,10 @@ pivotally symmetric. Thus $B$ is symmetrically selfdual.
 The normalized central-character calculation, with the factor
 $\dim(E)$ retained for the two-dimensional representation, gives
 
-\[
+```math
 F(B)=\mathbf1+\sum_{q\in Q}X_q.
-\tag{1}
-\]
+\qquad\text{(1)}
+```
 
 For a full proof see the sibling `GALOIS_PARITY_EXCLUSION.md`, §4.
 The same proof applies with zero shift: the rational codegrees remain
@@ -125,10 +125,10 @@ Every $X_q$ is selfdual and appears once in (1). Restricting the
 pairing to each of these pairwise nonisomorphic simple summands is
 again nondegenerate and symmetric. Hence
 
-\[
+```math
 \boxed{\nu_2^{\mathcal D}(X_q)=+1\quad\text{for every }q\in Q.}
-\tag{2}
-\]
+\qquad\text{(2)}
+```
 
 We are **not** claiming that numerical Frobenius–Schur indicators
 are preserved by arbitrary tensor functors. The transported object is
@@ -138,21 +138,21 @@ a particular symmetric pairing, and multiplicity one is essential.
 
 For a pseudo-unitary fusion category define
 
-\[
+```math
 T_2(\mathcal C)=\sum_{V\in\mathrm{Irr}(\mathcal C)}
 \dim(V)\nu_2(V).
-\]
+```
 
 The center-induction indicator formula gives
 
-\[
+```math
 T_2(\mathcal C)=\frac1{\dim\mathcal C}
 \sum_{Z\in\mathrm{Irr}(Z(\mathcal C))}\theta_Z^2\dim(Z)^2.
-\tag{3}
-\]
+\qquad\text{(3)}
+```
 
 Indeed, multiply
-$\nu_2(V)=\operatorname{Tr}(\theta_{I(V)}^2)/\dim\mathcal C$
+$\nu_2(V)=\mathrm{Tr}(\theta_{I(V)}^2)/\dim\mathcal C$
 by $\dim V$, sum over $V$, and use Frobenius reciprocity:
 $\sum_V\dim(V)[I(V):Z]=\dim F(Z)=\dim Z$.
 Formula (3) is invariant under Morita equivalence because the centers
@@ -161,13 +161,13 @@ agree. The indicator formula is Ng–Schauenburg,
 *Frobenius–Schur indicators and exponents of spherical categories*,
 https://arxiv.org/pdf/math/0601012.
 
-Write the TY sign in the source as $\varepsilon\in\{+1,-1\}$,
+Write the TY sign in the source as $`\varepsilon\in\{+1,-1\}`$,
 so $\nu_2(Y)=\varepsilon$. Its four invertibles have trivial
 associator and second indicator 1. Thus its integral contribution is
 
-\[
+```math
 T_{2,\mathrm{integral}}(\mathcal C)=4+2\varepsilon.
-\]
+```
 
 In the rank-twelve dual, the forced pointed associator is trivial on
 the even Klein four subgroup, while the two odd reflections have
@@ -175,18 +175,18 @@ second indicator $\varepsilon$. The two order-four rotations are
 not selfdual and have second indicator zero. Thus its pointed
 contribution is also exactly
 
-\[
+```math
 T_{2,\mathrm{pointed}}(\mathcal D)=4+2\varepsilon.
-\]
+```
 
 These signs are part of the earlier TY-origin associator calculation;
 Galois conjugation does not change them because they are $+1,-1$.
 Using (2) and cancelling these equal integral contributions in (3) gives
 
-\[
+```math
 \boxed{\sum_{\text{four large }V\text{ in }\mathcal C}\nu_2(V)=4.}
-\tag{4}
-\]
+\qquad\text{(4)}
+```
 
 Now a nonselfdual simple has second indicator zero, whereas a
 selfdual simple has second indicator $+1$ or $-1$:

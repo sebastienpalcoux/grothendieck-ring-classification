@@ -10,16 +10,16 @@ The precise remaining gap is stated at the end.
 
 Use the proved pseudo-unitary Galois reduction. Let
 
-\[
-B=\mathcal I\boxtimes\mathcal I^{\rm rev},\quad
+```math
+B=\mathcal I\boxtimes\mathcal I^{\mathrm{rev}},\quad
 p=(g,1),\ q=(1,g),\ e=pq,\ u=(\sigma,1),\ z=(1,\sigma),\ w=uz.
-\]
+```
 
 The remaining relative center has simples B and Bt, and
 
-\[
+```math
 t^*=et,\qquad t^2=e+(2u+2uq+3w)t.
-\]
+```
 
 Write Y=ut, Z=zt, S=wt and T=σX. These letters Z and z denote
 objects here, not a center functor. The frozen release proves a coherent
@@ -49,25 +49,25 @@ For a simple b of B, the product b² is supported only on the four
 invertibles of B, because σ²=1+g in each factor. Consequently neither
 b*b=b² nor
 
-\[
+```math
 (bt)^*(bt)=b^2 e t^2=b^2+b^2e(2u+2uq+3w)t
-\]
+```
 
 contains u, uq, z, or pz. All 18 simple-source diagonal multiplicities
 are therefore zero for all four negative targets.
 
 Now let U=⊕ᵢmᵢUᵢ be arbitrary and V a self-dual target. Duality gives
 
-\[
+```math
 N_{U_i^*,U_j}^{V}=N_{U_j^*,U_i}^{V}.
-\]
+```
 
 Thus
 
-\[
+```math
 [U^*U:V]=\sum_i m_i^2N_{U_i^*,U_i}^{V}
  +2\sum_{i<j}m_im_jN_{U_i^*,U_j}^{V}.
-\]
+```
 
 For the four negative targets the first sum vanishes and the second is
 even. This proves the assertion for every U without bounded enumeration.
@@ -85,16 +85,16 @@ contradiction.
 
 For even n put
 
-\[
+```math
 a=\nu_n(t),\quad c=\nu_n(Y),\quad f=\nu_n(Z),\quad s=\nu_n(S),
 \quad x=\nu_n(X),\quad v=\nu_n(T),\quad h=\nu_n(\sigma).
-\]
+```
 
 Then necessarily
 
-\[
-\boxed{2a+\sqrt2(c+f)+s=(2+\sqrt2h)x+(\sqrt2+h)v.}\tag{1}
-\]
+```math
+\boxed{2a+\sqrt2(c+f)+s=(2+\sqrt2h)x+(\sqrt2+h)v.}\qquad\text{(1)}
+```
 
 Proof. The canonical central lifts of p and q are order-two invertibles
 with twist −1. Central-invertible indicator transport therefore makes
@@ -104,16 +104,16 @@ Wₙ(D)=∑ᵢdᵢνₙ(i). The spherical center formula makes Wₙ Morita invar
 and multiplicative under Deligne products. Since E is Morita equivalent
 to C⊠Iᵒᵖ,
 
-\[
+```math
 W_n(E)=W_n(C)W_n(I).
-\]
+```
 
 The B contribution is Wₙ(I)², the contribution of Bt is
 d[4a+2√2(c+f)+2s], and
 
-\[
+```math
 W_n(C)=(2+\sqrt2h)+d(2x+\sqrt2v),\quad W_n(I)=2+\sqrt2h.
-\]
+```
 
 Subtracting the B contribution and dividing by 2d proves (1).
 This uses only Morita invariance, central transport, duality, and the
@@ -123,10 +123,10 @@ For n not divisible by 8, Q(ζₙ) does not contain √2, while all six
 unknown indicators in (1) lie in Q(ζₙ). The ordinary Ising modular
 indicator formula, with ν₂(σ)=−1, gives
 
-\[
+```math
 \nu_n(\sigma)=\sqrt2\cos(n\ell\pi/8),\quad
 \ell\in\{3,5,11,13\},\qquad n\text{ even}.
-\]
+```
 
 These four choices give the same even-indicator sequence. Hence:
 
@@ -153,10 +153,10 @@ Theorem 4.1 supplies the center formula used for Wₙ. Primary source:
 The frozen release already combines the fermion stabilizer Clifford
 action with even cyclic multiplicities. Its constraints are exactly
 
-\[
+```math
 a+b+c=4,\quad a,b,c\ge0,\quad
 (4-a,4-b,4-c)\in(2\mathbb Z_{\ge0})^3.
-\]
+```
 
 The six possibilities give ν₃(T)∈{2,2ω,2ω²,−4,−4ω,−4ω²}.
 Each of these six is feasible as an abstract Clifford/rotation

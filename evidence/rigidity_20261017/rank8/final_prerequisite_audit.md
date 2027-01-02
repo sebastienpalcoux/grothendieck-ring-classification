@@ -29,18 +29,18 @@ In the ordered basis `(1,g,r,s)=(0,7,5,6)`, the tensor is
 
 Thus all four neutral labels are self-dual and
 
-\[
+```math
 g^2=1,\qquad gr=rg=s,\qquad
 r^2=s^2=1+2r+2s,\qquad rs=g+2r+2s.
-\]
+```
 
 For `a=1` in source labels, `a*=2`, `a²=7=g`, and `a x a*=x` for every neutral simple label. These are identities of actual simple objects in any categorification, because an invertible tensor product preserves simplicity. Commutativity of the based ring is sufficient here; no braiding is inferred or required.
 
 The usual inner functor `Ad(a)(X)=a⊗X⊗a*` is a tensor autoequivalence, with its tensorator formed by evaluating the adjacent `a*⊗a`. It preserves the neutral subcategory and fixes its simple isomorphism classes. The dual identification `(a⊗a)* ≅ a*⊗a*` and the associativity constraints give a monoidal natural isomorphism
 
-\[
+```math
 Ad(a)\circ Ad(a)\simeq_\otimes Ad(a\otimes a).
-\]
+```
 
 Any chosen isomorphism `a⊗a ≅ g`, together with its dual, then identifies the latter inner functor with `Ad(g)`. This only asserts a monoidal isomorphism between two functors. It does not assert a strict group action, a trivial pointed associator, or a chosen trivialization of every higher coherence scalar.
 
@@ -48,9 +48,9 @@ Any chosen isomorphism `a⊗a ≅ g`, together with its dual, then identifies th
 
 Put `d=2+√5`. The source has positive dimension vector
 
-\[
+```math
 (1,1,1,d,d,d,d,1),
-\]
+```
 
 which satisfies every source multiplication equation. Positivity identifies it with the Frobenius–Perron character. Consequently the source is a two-dimension fusion ring in the precise sense of the published Schopieray Lemma 3.1.
 
@@ -64,45 +64,45 @@ Equip the pseudo-unitary category with its canonical positive spherical structur
 
 Write
 
-\[
+```math
 D=20+8\sqrt5,\qquad \bar D=20-8\sqrt5.
-\]
+```
 
 The four neutral ring characters, in order `(1,g,r,s)`, are
 
-\[
+```math
 (1,1,d,d),\quad (1,1,\bar d,\bar d),\quad
 (1,-1,1,-1),\quad(1,-1,-1,1),
-\]
+```
 
 where `d̄=2−√5`. They are linearly independent and exhaust the four-dimensional commutative algebra. Their squared-character sums give formal codegrees `D,D̄,4,4`.
 
 Let `A₀,A₁,B,C` be the corresponding simple summands of the induced unit in the center of the neutral category. Each occurs once and has twist one; their dimensions are
 
-\[
+```math
 1,\quad D/\bar D=9+4\sqrt5,\quad D/4=5+2\sqrt5,\quad D/4.
-\]
+```
 
 Use the canonical normalization `s=S/D` and the actual center twist matrix `t`. The relevant standard dimension-block identity is
 
-\[
+```math
 s_{A_\sigma,Y}=\sigma\!\left(\frac{\dim Y}{D}\right).
-\]
+```
 
 It follows either from the formal-codegree central character identity or from Schopieray's dimension-block Lemma 2.1. Every center dimension belongs to `K=Q(√5)`, since its forgetful image is a direct sum of the four neutral simples. The first two rows of the induced-unit block are therefore
 
-\[
+```math
 \begin{pmatrix}
 1/D&1/\bar D&1/4&1/4\\
 1/\bar D&1/D&1/4&1/4
 \end{pmatrix}.
-\]
+```
 
 For `w=e_{A₀}−e_{A₁}`, projection of `s w` to this known twist-one block is `λw`, where
 
-\[
+```math
 \lambda=1/D-1/\bar D=-1/\sqrt5.
-\]
+```
 
 The modular diagonal torus acts on `w` by the quadratic character `χ₅`, of conductor five. To see this without assuming unknown center data, use `ρ(h_b)=σ_b(s)s⁻¹`: the dimension rows are fixed or exchanged according to `χ₅(b)`, and the resulting action on their two coordinate vectors is the same permutation. This gives `ρ(h_b)w=χ₅(b)w`.
 
@@ -110,9 +110,9 @@ The distinction between two uses of “unitary” matters. The category need onl
 
 If `P` projects to the entire twist-one space, including any unknown additional simples, the compression bound gives
 
-\[
+```math
 \|Psw\|^2\le \|w\|^2/5.
-\]
+```
 
 The known two-coordinate projection already has that norm. Orthogonality therefore forces equality and `Psw=−w/√5`. The proof does not assume that the induced-unit constituents are all twist-one center simples.
 
@@ -122,17 +122,17 @@ I checked the retained refinement of the local compression argument. Here are it
 
 For `M=ℓᵃ`, a nontrivial local torus character `α` of conductor `ℓᶜ`, and primitive vectors `Ωₐ`, every irreducible representation with a nonzero unipotent-fixed vector embeds in `C[Ωₐ]`. On the unipotent-fixed `α` eigenspace there is an orthogonal decomposition into the big-cell line `C F_α` and the small-cell subspace `Σ_α`. The compression `A=P s P` satisfies
 
-\[
+```math
 A F_\alpha=G_\alpha,
 \quad F_\alpha(p,q)=\alpha(q)[q\text{ unit}],
 \quad G_\alpha(p,q)=\alpha(-p)[q\equiv0\pmod{\ell^c}].
-\]
+```
 
 Its restriction from `Σ_α` to the big cell has rank one, norm `ℓ^(−c/2)`, and adjoint image `C G_{ᾱ}`. The two output supports are disjoint. Hence the entire maximal singular subspace is exactly
 
-\[
-\operatorname{span}(F_\alpha,G_{\bar\alpha}).
-\]
+```math
+\mathrm{span}(F_\alpha,G_{\bar\alpha}).
+```
 
 Both functions depend only on the primitive vector modulo `ℓᶜ`. The pullback space from `Ω_c` is invariant under the entire group, not just the torus and unipotent subgroup. Thus the cyclic subrepresentation of any equality vector factors through reduction modulo `ℓᶜ`. If the vector lies in an irreducible summand, that whole summand factors through the same reduction.
 
@@ -144,16 +144,16 @@ This establishes the retained conductor-equality lemma, including the nonprimiti
 
 Define the rational linear functional
 
-\[
+```math
 \ell(z)=-20\,[\sqrt5]\,(z/D),
-\]
+```
 
 where `[√5]` means the coefficient in the basis `(1,√5)`. It has values `(2,2,−1,−1)` on the four neutral dimensions. For each center simple `Y`, the dimension-block row identity gives the exact coordinate relation
 
-\[
+```math
 (s w)_Y=\frac{z_Y}{D}-\overline{\frac{z_Y}{D}}
 =-\frac{\sqrt5}{10}\ell(z_Y).
-\]
+```
 
 Consequently `ell(z_Y)≠0` implies `θ_Y⁵=1`. In fact saturation also shows that outside the known induced-unit block this twist cannot equal one. The weaker divisibility assertion is sufficient for the indicator argument.
 
@@ -163,56 +163,56 @@ The character-weighted lemma's signs and inverse exponent are correct. For this 
 
 Let `N` be the order of the center twist. Because `Q(√5)⊂Q(ζ_N)`, five divides the cyclotomic conductor. Choose an integer `m` coprime to `N` with `m≡3 (mod 5)`, and let `τ(ζ_N)=ζ_N^m`. Such a lift exists by CRT. Its restriction `σ` to `K` is the nontrivial automorphism. Modular Galois symmetry gives a permutation `π` and signs `ε_Y` such that
 
-\[
+```math
 z_{\pi Y}=\epsilon_Y\frac D{\sigma D}\sigma(z_Y),
 \qquad \theta_{\pi Y}=\tau^2(\theta_Y).
-\]
+```
 
 The functional then transforms by
 
-\[
+```math
 \ell(z_{\pi Y})=-\epsilon_Y\ell(z_Y),
 \quad
 \tau(\ell(z_Y)z_Y)
 =-\frac{\sigma D}{D}\ell(z_{\pi Y})z_{\pi Y}.
-\]
+```
 
 Thus the modular signs cancel; dropping them before this calculation would not be justified. The zero-weight support is also invariant under `π`.
 
 Write `n_{Y,X}=[F(Y):X]=[Y:I(X)]`. Since `z_Y=Σ_X n_{Y,X} dim(X)` and `ell` is rational-linear, weighting the induction trace formula by `ell(dim X)` gives
 
-\[
+```math
 \sum_Y\ell(z_Y)z_Y\theta_Y^n
 =D\sum_X\ell(\dim X)\nu_n(X).
-\tag{*}
-\]
+\qquad\text{(*)}
+```
 
 At `n=1`, only the unit has nonzero first indicator, so the right side is `D ell(1)=2D`. Apply `τ`. Every term with nonzero weight has fifth-power twist one; for such a term,
 
-\[
+```math
 \tau(\theta_Y)=\theta_Y^m
 =\theta_{\pi Y}^{\,2},
-\]
+```
 
 because `2m²≡m (mod 5)`. Reindexing by `π` therefore gives
 
-\[
+```math
 -\frac{\sigma D}{D}
  \sum_Y\ell(z_Y)z_Y\theta_Y^2
 =2\sigma D.
-\]
+```
 
 Cancel `σD` and use `(*)` at `n=2`:
 
-\[
+```math
 2+2\nu_2(g)-\nu_2(r)-\nu_2(s)=-2.
-\]
+```
 
 All three nontrivial neutral simples are self-dual. Their second indicators are therefore `±1` in the spherical pivotal structure. The only sign solution is
 
-\[
+```math
 \nu_2(g)=-1,\qquad \nu_2(r)=\nu_2(s)=1.
-\]
+```
 
 This argument does not assume that the Galois permutation is an involution, that it fixes the unit, or that the full twist conductor is five. It only needs conductor five on the support of `ell`. It does not use third indicators or any decorated rotation.
 

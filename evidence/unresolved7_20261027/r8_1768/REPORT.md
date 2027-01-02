@@ -104,18 +104,18 @@ different construction of R1768.
 
 The old construction used
 
-\[
+```math
  A_0=\begin{pmatrix}12&1\\1&0\end{pmatrix},\qquad
  \gamma_0=A_0^2=\begin{pmatrix}145&12\\12&1\end{pmatrix}.
-\]
+```
 
 Consider instead
 
-\[
+```math
  A_1=\begin{pmatrix}7&12\\3&5\end{pmatrix},\qquad
  \gamma_1=A_1^2=I+12A_1
  =\begin{pmatrix}85&144\\36&61\end{pmatrix}.
-\]
+```
 
 Both matrices `A_i` have determinant minus one and trace twelve. The
 new `gamma_1` has determinant one and trace 146. Since `A_1` is
@@ -123,21 +123,21 @@ unimodular, the row lattice of `gamma_1-I` is exactly `12 Z^2`, so the
 RW group is again `G=C12 x C12`. Its positive fixed point is
 `tau=(1+sqrt(37))/3`, and
 
-\[
+```math
  36\tau+61=73+12\sqrt{37}=(6+\sqrt{37})^2.
-\]
+```
 
 Substitution into RW's definitions gives, for `u=(x,y),v=(a,b)`,
 
-\[
+```math
  B_1(u,v)=\exp\!\left(\frac{2\pi i}{12}
  [7xb+7ya+3yb]\right),
-\]
+```
 
-\[
+```math
  q_1(x,y)=\exp\!\left(\frac{2\pi i}{24}
  [14xy+3y^2+12y]\right).
-\]
+```
 
 These formulas are exact on the group. The term eliminated from the
 Gaussian is `12(x-x^2)`, which is divisible by 24.
@@ -145,9 +145,9 @@ Gaussian is `12(x-x^2)`, which is divisible by 24.
 The eta multiplier is one. The exact Dedekind sum is
 `s(61,36)=19/216`, and its exponent is
 
-\[
+```math
  \frac{146}{432}-\frac{19}{216}-\frac14=0.
-\]
+```
 
 In particular RW supplies an actual finite quantum dilogarithm `E_1`
 and an actual complex near-group category for this input. This uses the
@@ -158,18 +158,18 @@ of every spherical near-group category.
 
 Set
 
-\[
+```math
  L_1=\{(x,0)\},\quad
  H_1=\{(x,6t):x\in C_{12},t\in C_2\},\quad
  K_1=\{(2x,0):x\in C_6\}.
-\]
+```
 
 Then `L_1=L_1^perp`, `q_1|L_1=1`, and `H_1^perp=K_1`. On `H_1`,
 
-\[
+```math
  B_1((x,6t),(a,6s))=(-1)^{xs+at},\qquad
  q_1(x,6t)=(-1)^{xt+t}.
-\]
+```
 
 The cocycle `omega((x,6t),(a,6s))=(-1)^(ta)` has commutator `B_1|H_1`.
 Thus every hypothesis used in the previously audited twisted
@@ -186,9 +186,9 @@ Morita data.
 The metric datum itself is isometric to the old one. An explicit map
 from old to new coordinates is
 
-\[
+```math
  (x,y)\longmapsto(2x+11y,5x+7y)\pmod {12}.
-\]
+```
 
 It preserves both `B` and `q`, not just their underlying groups, and
 takes the old diagonal isotropic subgroup to `L_1`. The exact verifier
@@ -200,9 +200,9 @@ identity at all 20,736 pairs.
 The old norm-minus-one matrix acts trivially on its diagonal subgroup.
 The new matrix acts on `L_1` as
 
-\[
+```math
              (x,0)\longmapsto(7x,0)\pmod {12}.
-\]
+```
 
 Consequently the previous fixed-coset proof of `E(l)=1` for every
 nonzero isotropic `l` does not transfer. It cannot be used to manufacture
@@ -227,9 +227,9 @@ independent of the chosen arithmetic solution. In a category with these
 the right-module induction factor from the previous proof. If its dual
 has a nonidentity invertible object, then
 
-\[
+```math
                 A\cong g^3 A g^{-3}\quad\text{as algebras}.
-\]
+```
 
 Indeed the FP dimensions and conjugation rule leave only `g^3 A` as
 the possible underlying nontrivial invertible bimodule; the internal-end

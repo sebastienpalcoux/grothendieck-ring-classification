@@ -21,9 +21,9 @@ These distinct cycles are an immediate contradiction. The companion generator is
 
 **Theorem.** Suppose a complex fusion category `C` has dimension 96, trivial universal grading, and simple dimensions `(1^3,2^3,3,6^2)`. Assume its invertible group is `C3`, whose generator cycles the three two-dimensional objects and fixes the three- and six-dimensional objects. Then
 
-\[
-\mathcal C\simeq\mathcal B^{C_3},\qquad \operatorname{FPdim}(\mathcal B)=32.
-\]
+```math
+\mathcal C\simeq\mathcal B^{C_3},\qquad \mathrm{FPdim}(\mathcal B)=32.
+```
 
 The category `B` has type `(1^4,2^7)`, its adjoint category is tensor equivalent to `Rep(D8)`, and its universal grading group is `V4`. Each nontrivial component of this grading has two simple objects of dimension two. The outer `C3` action cycles the three nontrivial invertibles of `B`, the three nontrivial grading components, and their three distinct order-two invertible stabilizers.
 
@@ -48,9 +48,9 @@ A rank-one module category over `Vec_{V4}^omega` requires the associator class t
 
 The extension homomorphism
 
-\[
-U\longrightarrow\operatorname{BrPic}(\operatorname{Vec}_{V_4})
-\]
+```math
+U\longrightarrow\mathrm{BrPic}(\mathrm{Vec}_{V_4})
+```
 
 is injective. A kernel component would be equivalent as a bimodule category to the regular neutral component and would therefore have rank four, whereas all seven nontrivial components have rank one.
 
@@ -68,16 +68,16 @@ The adjoint category is proper. This uses an actual prime-power grading theorem,
 
 For any of these six simples, dimension counting now gives
 
-\[
+```math
 XX^*=1+g_X+T
-\]
+```
 
 where `g_X` is the nontrivial element of its order-two stabilizer. Thus
 
-\[
-\mathcal B_{ad}=\operatorname{TY}(V_4,\chi,\tau),\qquad
-\operatorname{FPdim}(\mathcal B_{ad})=8.
-\]
+```math
+\mathcal B_{ad}=\mathrm{TY}(V_4,\chi,\tau),\qquad
+\mathrm{FPdim}(\mathcal B_{ad})=8.
+```
 
 The outer `C3` preserves this category and permutes the three nonzero invertibles. In the Tambara–Yamagami classification it therefore preserves the nondegenerate symmetric bicharacter `chi`. Over `F2^2`, the nonalternating form has automorphism group of order two, whereas the alternating form has automorphism group `GL(2,2)=S3`. Thus `chi` must be the alternating form. Its two signs give `Rep(D8)` and `Rep(Q8)`.
 
@@ -87,10 +87,10 @@ The universal grading group has order four. Its three nontrivial components each
 
 The extension homomorphism `V4 -> BrPic(B_ad)` is injective: a nonidentity kernel component would have the rank of the regular adjoint category, namely five, but all such components have rank two. Nikshych–Riepel Section 9 computes
 
-\[
-\operatorname{BrPic}(\operatorname{Rep}(Q_8))\cong S_3,\qquad
-\operatorname{BrPic}(\operatorname{Rep}(D_8))\cong S_4.
-\]
+```math
+\mathrm{BrPic}(\mathrm{Rep}(Q_8))\cong S_3,\qquad
+\mathrm{BrPic}(\mathrm{Rep}(D_8))\cong S_4.
+```
 
 There is no embedding of `V4` into `S3`, excluding the quaternion choice. This leaves `B_ad=Rep(D8)` as asserted. The group `S4` does contain a normal `V4` with an order-three normalizer action, so this group-level argument does not exclude the dihedral branch or resolve its extension coherence.
 

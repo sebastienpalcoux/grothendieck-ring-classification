@@ -14,20 +14,20 @@ construction consequence omitted that scope; the author agreed to correct it.
 
 Starting with the inherited positive-indicator values, independently expand
 
-\[
+```math
 1+2d(2+\omega)+2\sqrt2d
 =1+(3+2\sqrt2)d+i\sqrt3d.
-\]
+```
 
 The other branch is its conjugate. The imaginary part cannot vanish because
 d is positive. Ng–Schauenburg, arXiv:math/0601012v3, Theorem 4.1, gives the
 source indicator as the normalized twist trace of induction. Summing with
 dimension coefficients gives
 
-\[
-W_n=\operatorname{FPdim}(C)^{-1}
-\sum_{Z\in\operatorname{Irr}Z(C)}\operatorname{FPdim}(Z)^2\theta_Z^n.
-\]
+```math
+W_n=\mathrm{FPdim}(C)^{-1}
+\sum_{Z\in\mathrm{Irr}\,Z(C)}\mathrm{FPdim}(Z)^2\theta_Z^n.
+```
 
 Morita equivalence preserves the braided center and, for pseudo-unitary
 categories, its unique positive spherical structure. Hence it preserves W_n.
@@ -70,10 +70,10 @@ FP dimension.
 I independently checked the complete simple-dimension lists using the
 standard sine formula and verified exactly with SymPy that
 
-\[
+```math
 (16+8\sqrt2)(48+24\sqrt3)
 =(24-8\sqrt6)(144+96\sqrt2+80\sqrt3+56\sqrt6).
-\]
+```
 
 For K=Q(√2,√3), c=√(2+√2) does not belong to K. Writing c=a+b√3 with
 a,b∈Q(√2) forces a=0 or b=0, because c² lies in Q(√2). The two alternatives

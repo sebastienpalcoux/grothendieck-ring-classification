@@ -14,9 +14,9 @@ order is not claimed and is not used below.
 Take its cyclic near-group category N for C36, with parameters in Eq2.19.
 In the notation of Izumi1512.04288v2, Lemma2.14 of the new paper identifies
 
-\[
+```math
 \langle g,h\rangle_I=\chi(g,h)^{-1},\qquad a_I(g)=a(g)^{-1}.
-\]
+```
 
 For H=<6> of order6, H=H-perp and a_I(6j)=(-1)^j. Thus g_a modulo H is
 3, and Izumi's square formula has pointed term alpha(-g_a)=alpha(3).
@@ -68,10 +68,10 @@ merely apply a C*-theorem to a category whose unitarity is not established.
 
 6. On the pointed part of sigma^2, the projector is the Fourier average
 
-   \[
+   ```math
    |H|^{-1}\sum_{h\in H}a_I(h)\langle h,g\rangle_I
        =1_{g+g_a\in H^\perp}.
-   \]
+   ```
 
    Thus the pointed support is the single coset -g_a when H=H-perp.
    The second character-projector calculation in the proof of
@@ -84,10 +84,10 @@ merely apply a C*-theorem to a category whose unitarity is not established.
 
 The resulting presentation is therefore
 
-\[
+```math
 \alpha^6=1,\quad\sigma\alpha=\alpha^{-1}\sigma,\quad
 \sigma^2=\alpha^3+\sum_{j=0}^{5}\alpha^j\sigma.
-\]
+```
 
 This is the desired R623-type presentation. The project still needs its
 usual exact based-ring binding to the stored R12_1_623 tensor before a

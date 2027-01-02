@@ -15,9 +15,9 @@ The exclusions allow every possible pointed associator. They do not assume that 
 
 **Criterion.** Let a based ring have a faithful finite-group grading whose neutral part is the pointed ring of a finite group G. For a simple basis element X in a homogeneous component, let
 
-\[
+```math
 H_L(X)=\{g\in G:gX=X\},\qquad H_R(X)=\{g\in G:Xg=X\}.
-\]
+```
 
 If the based ring is the Grothendieck ring of a complex fusion category, then both stabilizers are normal abelian subgroups and are isomorphic. In particular, their exponents and element-order distributions must agree.
 
@@ -36,57 +36,57 @@ Primary references, inspected in full at the relevant statements:
 
 Let V=F2², with coordinates u=(u0,u1), and let
 
-\[
+```math
 T(u_0,u_1)=(u_1,u_0+u_1),\qquad
 B(u,v)=u_0v_0+u_0v_1+u_1v_1.
-\]
+```
 
 Then T has order three and B is T-invariant. Define the T-invariant trilinear form
 
-\[
+```math
 F(u,v,w)=\sum_{j=0}^{2}(T^ju)_0(T^jv)_1(T^jw)_1.
-\]
+```
 
 All expressions in these forms take values in F2. Write the group
 
-\[
+```math
 G=(V\oplus C_2)\rtimes C_3\cong A_4\times C_2
-\]
+```
 
 in normal coordinates a=(k,u,z), with product
 
-\[
+```math
 (k,u,z)(l,v,t)=(k+l,u+T^kv,z+t).
-\]
+```
 
 Here C3 acts only on V and fixes the last C2. For a=(k,u,z), b=(l,v,t), c=(m,w,s), define
 
-\[
+```math
 f_0(a,b,c)=B(u,T^kv)s+zts,
-\]
-\[
+```
+```math
 f_1(a,b,c)=F(u,T^kv,T^{k+l}w)+zts.
-\]
+```
 
 For ε=(ε0,ε1)∈F2² set
 
-\[
+```math
 \omega_\varepsilon(a,b,c)=(-1)^{\varepsilon_0f_0(a,b,c)+\varepsilon_1f_1(a,b,c)}.
-\]
+```
 
 These are normalized group 3-cocycles. For f0, the bilinear T-invariant form gives the group 2-cocycle B_G(a,b)=B(u,T^kv); its cup product with the central-coordinate homomorphism, together with the ordinary cubic zts, gives f0. For f1, a T-invariant trilinear form on the normal abelian subgroup extends by the displayed semidirect-product formula; expansion of the cocycle identity cancels all terms. Independently, the verifier checks every one of the 24^4 cocycle equations with integers, for each of the four displayed choices.
 
 Fix e0=(1,0)∈V and the involution h=(0,e0,1). Set H={1,h}≅C2. Both B(e0,e0)=1 and F(e0,e0,e0)=1, so
 
-\[
+```math
 f_0(h,h,h)=f_1(h,h,h)=1+1=0.
-\]
+```
 
 All other normalized subgroup triples contain the identity. Thus every ωε restricts *pointwise* to the trivial cocycle on H. The ordinary subgroup algebra A=1⊕h is therefore an actual connected separable unitary algebra in Vec_G^{ωε}. Its bimodule category
 
-\[
-\mathcal C_\varepsilon=\operatorname{Bimod}_{\mathrm{Vec}_G^{\omega_\varepsilon}}(A)
-\]
+```math
+\mathcal C_\varepsilon=\mathrm{Bimod}_{\mathrm{Vec}_G^{\omega_\varepsilon}}(A)
+```
 
 is an actual unitary fusion category. There is no conjectural reconstruction, action-lifting assumption or scalar-search nonexistence inference.
 

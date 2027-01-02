@@ -8,19 +8,19 @@ and source signed Galois-to-pseudo-unitary gate as explicit dependencies.
 Let `G=D8`, `H=Z(G)`, `Q=G/H=V4`. In the uniform rank-twelve ring the four
 noninvertibles satisfy
 
-\[
+```math
  gX_q=X_qg=X_{q+gH},\qquad
  X_pX_q=\sum_{gH=p+q+\alpha}g+2\sum_{t\in Q}X_t.
-\]
+```
 
 Thus `X_q*=X_(q+α)` and `d=FPdim(X_q)=4+3 sqrt(2)` satisfies
 `d²=2+8d`. The global FP dimension is
 
-\[
+```math
  D=8+4d^2=144+96\sqrt2,
  \quad D'=144-96\sqrt2,
  \quad D/D'=17+12\sqrt2=1+4d.
-\]
+```
 
 ## Complete irreducible calculation without diagonalizing a matrix
 
@@ -41,9 +41,9 @@ These eight scalar irreducibles and one degree-two irreducible exhaust
 the semisimple algebra, since `8*1²+2²=12`. The regular Casimir therefore
 has characteristic polynomial
 
-\[
+```math
  (t-16)^6(t-8)^4(t^2-288t+2304).
-\]
+```
 
 The element `v=1+Σ_q X_q` is central. It acts by `1` on every rational
 block above and by `1+4d=D/D′`, respectively `1+4d′=D′/D`, on the two
@@ -57,9 +57,9 @@ For an irreducible `E` of degree `e_E`, write `f_E` for its formal codegree
 and `λ_E(v)=χ_E(v)/e_E` for the eigenvalue of a central element. The
 induction-character identity and modular `S` symmetry imply
 
-\[
+```math
  \lambda_E(FB)=f_E/\sigma(f_E).
-\]
+```
 
 Indeed, `dim A_E=D/f_E`, `dim B=D/σ(D)`, and the two symmetric
 `S` entries are `(D/f_E)λ_E(FB)` and `D/σ(f_E)`. The irreducible
@@ -70,9 +70,9 @@ There is therefore no missing factor of two on the matrix block.
 All central eigenvalues of `FB` and `v` agree. Faithfulness of the full
 semisimple algebra, and centrality of `FB`, give the exact restriction
 
-\[
+```math
                   \boxed{F(B)=1+X_0+X_1+X_2+X_3.}
-\]
+```
 
 In particular, every `X_q` has multiplicity exactly one, which is the
 input needed by the separate parity argument.
@@ -101,9 +101,9 @@ The small signed spectrum has a transparent explanation. After the permitted
 gauges, the first branch is the original tensor. Its only nonzero,
 equal-dual scalar dimension vectors are
 
-\[
+```math
  (1,d,d,d,d,1,1,1,2),\qquad d=4\pm3\sqrt2.
-\]
+```
 
 Their intrinsic global dimensions are `144±96 sqrt(2)`. In the second
 signed branch, the corresponding vectors have all four noninvertible

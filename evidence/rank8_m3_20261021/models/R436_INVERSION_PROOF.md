@@ -7,9 +7,9 @@ The census tensor SHA256 is
 Its basis subset `[0,1,2,5]` is the near-group ring
 `NG(C3,3)`, with `g=1`, `g^2=2`, `X=5` and
 
-\[
+```math
 g^3=1,\qquad gX=Xg=X,\qquad X^2=1+g+g^2+3X.
-\]
+```
 
 The odd invertible `t=3` has `t^2=1` and conjugates `g` to `g^2`.
 The companion executable constructs the abstract crossed based ring for

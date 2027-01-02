@@ -11,18 +11,18 @@ import the new Galois verifier or its dynamic program.
 Write s for the normalized center S matrix. For each low simple Aχ,
 the established low-row formula is
 
-\[
+```math
 s_{A_\chi,Z}=\chi(F(Z))/f_\chi.
-\]
+```
 
 The Galois automorphism σ₅ of Q(ζ₄₈) negates √2 and √3 and fixes √6.
 Its signed permutation π satisfies
 σ₅(sᵢⱼ)=εⱼsᵢ,π(j). Thus the matrix B₅ in the new verifier is characterized by
 
-\[
+```math
 f_\chi\,\sigma_5(\chi(v))
 =\sigma_5(f_\chi)\,\chi(B_5v).
-\]
+```
 
 The six characters form an invertible character table, so all 36
 basis identities imply B₅v=ε_ZF(πZ). The displayed B₅ passes these exact
@@ -83,9 +83,9 @@ Types 3 and 7 have e=0, types 1,2,4,6 have e∈{0,1}, and eσ∈{0,2,4}.
 Subtracting 3/2 times the irrational-coefficient equation from the
 rational equation gives e₁=e₄. The remaining equation is
 
-\[
+```math
 e_2+3e_4+3e_\sigma+8e_6=15.
-\]
+```
 
 Its only possibilities are
 (e₁,e₂,e₃,e₄,eσ,e₆,e₇)=(1,0,0,1,4,0,0) and (0,1,0,0,2,1,0).
@@ -96,9 +96,9 @@ Only types 1,4,σ can now contribute odd pairs. B₅ exchanges types 1
 and 4, so o₁=o₄. Therefore 2o₁+oσ=3. The capacities o₁≤1 and oσ≤2
 force o₁=1 and oσ=1. Hence
 
-\[
+```math
 t_\sigma=8-2e_\sigma-2o_\sigma=8-4-2=2,
-\]
+```
 
 contradicting four-divisibility. This contradiction does not need the
 AMV/FS16 residue test; the old dimension and rank equations, Galois

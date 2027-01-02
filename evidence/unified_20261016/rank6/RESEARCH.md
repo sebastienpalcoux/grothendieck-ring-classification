@@ -8,11 +8,11 @@ Verlinde coefficient; the earlier weaker necessary system still passes.
 
 Let B be a braided fusion category containing a fermion f, and let A=1+f be the regular algebra of its underlying Vec(C2). Let M=B_A and write M_i for the matrices of the simple objects of B acting on the simple right A-modules. Then
 
-\[
+```math
 \sum_i M_i[a,b]M_i[c,d]
  = \sum_i M_i[c,a]M_i[d,b]
-\tag{1}
-\]
+\qquad\text{(1)}
+```
 
 for all module labels a,b,c,d.
 

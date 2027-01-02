@@ -12,28 +12,28 @@ Let `C_-` denote this known category. There is a pointed unitary fusion
 category `P_-` of dimension four, with group of invertibles `V4`, and a
 genuine categorical action of `S3` such that
 
-\[
+```math
 \mathcal C_-\simeq\mathcal P_-^{S_3}.
-\]
+```
 
 This action, including all coherence data, is obtained by
 Tannakian de-equivariantization of `C_-`; it is not inferred from a
 permutation of a fusion ring. For either `A=C9` or `A=C3×C3`, fix a
 surjection `q:A→C3`. Pull the action back along
 
-\[
-\operatorname{Dih}(A)=A\rtimes C_2\longrightarrow C_3\rtimes C_2=S_3,
+```math
+\mathrm{Dih}(A)=A\rtimes C_2\longrightarrow C_3\rtimes C_2=S_3,
 \qquad (a,\epsilon)\longmapsto(q(a),\epsilon),
-\]
+```
 
 where both involutions act by inversion. Then
 
-\[
+```math
 \begin{split}
-K_0(\mathcal P_-^{\operatorname{Dih}(C_9)})&\cong R9\_2\_1396,\\
-K_0(\mathcal P_-^{\operatorname{Dih}(C_3\times C_3)})&\cong R9\_2\_1397.
+K_0(\mathcal P_-^{\mathrm{Dih}(C_9)})&\cong R9\_2\_1396,\\
+K_0(\mathcal P_-^{\mathrm{Dih}(C_3\times C_3)})&\cong R9\_2\_1397.
 \end{split}
-\]
+```
 
 The proof below establishes existence of the action. The accompanying
 integer replay establishes the full two based-ring identifications.
@@ -43,13 +43,13 @@ integer replay establishes the full two based-ring identifications.
 Write the simple objects of `C_-` as `1,g,Y,V,W`, of dimensions
 `1,1,2,3,3`. The fusion rules are
 
-\[
+```math
 \begin{gathered}
 g^2=1,\quad gY=Y,\quad gV=W,\quad gW=V,\\
 Y^2=1+g+Y,\qquad YV=YW=V+W,\\
 V^2=W^2=g+Y+V+W,\qquad VW=1+Y+V+W.
 \end{gathered}
-\]
+```
 
 Thus `V*=W`, whereas `1,g,Y` are self-dual. These are the exact rules of
 `LPR-24`. Liu–Palcoux–Ren, *Classification of Grothendieck rings of complex
@@ -79,9 +79,9 @@ By Theorem 1.6 of the same paper, every fusion category of dimension
 `p^a q^b` is solvable. Applying the observation to `C_-` (dimension 24,
 exactly two invertibles) yields
 
-\[
-\mathcal C_-\simeq\mathcal B^{C_2},\qquad \operatorname{FPdim}(\mathcal B)=12.
-\]
+```math
+\mathcal C_-\simeq\mathcal B^{C_2},\qquad \mathrm{FPdim}(\mathcal B)=12.
+```
 
 Its central `Rep(C2)` has underlying objects `1,g`. The inverse
 construction is the Tannakian de-equivariantization reviewed in that
@@ -104,9 +104,9 @@ fixed dimension-three object. This lists every orbit. The dimension sum
 `1+1+1+9=12` confirms completeness. The three invertibles form `C3`, and
 applying `F` to the rules above gives
 
-\[
+```math
 a^3=1,\qquad aX=X,\qquad X^2=1+a+a^{-1}+2X.
-\]
+```
 
 In particular `B_ad=B`. Applying the solvability observation again to
 `B` gives a central Tannakian `Rep(C3)` whose forgetful functor into `B`
@@ -134,10 +134,10 @@ as is already forced by `F(Y)=a+a^{-1}`.
 Equivariantizing the preserved central subcategory gives a full central
 Tannakian subcategory
 
-\[
-\operatorname{Rep}(C_3)^{C_2}\ \subset\
+```math
+\mathrm{Rep}(C_3)^{C_2}\ \subset\
 \mathcal Z(\mathcal B^{C_2})=\mathcal Z(\mathcal C_-),
-\]
+```
 
 whose forgetful image in `C_-` is full. Here the displayed inclusion is
 the canonical central-lift construction for equivariant objects of a
@@ -183,12 +183,12 @@ are the nine characters `Â` of `A`. The three other simples `X_j`
 (`j∈C3=K̂`) have dimension three. Write
 `p:Â→K̂` for character restriction. Then
 
-\[
+```math
 \begin{gathered}
 gh=g+h,\qquad gX_j=X_{j+p(g)},\\
 X_jX_k=\sum_{p(g)=j+k}g+2X_{j+k}.
 \end{gathered}
-\]
+```
 
 These identities follow without additional coherence choices. The
 kernel `K` acts trivially through the pulled-back action; the full
@@ -207,11 +207,11 @@ The fixed-channel traces are inherited exactly from the original seed
 `C_-`, which is the same involution equivariantization on the inflated
 `B` subcategory. In the standard choices of the two equivariant lifts:
 
-\[
-\operatorname{tr}(s\mid\operatorname{Hom}(1,X_0^2))=-1,
+```math
+\mathrm{tr}(s\mid\mathrm{Hom}(1,X_0^2))=-1,
 \qquad
-\operatorname{tr}(s\mid\operatorname{Hom}(X_0,X_0^2))=0.
-\]
+\mathrm{tr}(s\mid\mathrm{Hom}(X_0,X_0^2))=0.
+```
 
 Indeed `V²` contains `g` and not `1`, while it contains one copy each
 of `V,W`. All unit-channel traces are `1`. Every fusion multiplicity

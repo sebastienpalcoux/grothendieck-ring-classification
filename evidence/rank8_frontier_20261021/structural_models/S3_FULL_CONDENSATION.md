@@ -13,9 +13,9 @@ Xi,Y(-i). Quotienting the exact left action gives four module simples.
 The source S3 fixes the pointed simple and permutes the other three as
 the full symmetric group. Both source noninvertibles act by
 
-\[
+```math
 \begin{pmatrix}0&1&1&1\\1&2&2&2\\1&2&2&2\\1&2&2&2\end{pmatrix}.
-\]
+```
 
 The executable
 checks the quotient intertwiner and all source multiplication relations.

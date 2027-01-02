@@ -6,17 +6,17 @@ Exact proof for the 25 October 2026 correction release, integrated into the curr
 
 **Theorem.** Let N₁ and N₂ be the actual unitary C5+5 near-group categories with Evans–Gannon parameters
 
-\[
+```math
 (m,\kappa)=(1,-1),\qquad (m,\kappa)=(2,\omega),
 \quad \omega=e^{2\pi i/3}.
-\]
+```
 
 Inside each unitary Drinfeld center, the five invertible objects generate a nondegenerate pointed category Pᵢ. Their Müger centralizers Bᵢ=Pᵢ′ are unitary modular categories, and
 
-\[
+```math
 K_0(B_1)\cong R8\_2\_820,
 \qquad K_0(B_2)\cong R8\_2\_869.
-\]
+```
 
 The proof identifies the **fusion rings** of the actual centralizers. It does not assume, or claim to newly verify, equality of their entire modular data with the proposed data in Evans–Gannon Proposition 7(b). In particular, it does not use the floating-point comparison after their Conjecture 2. The original project verifiers remain useful for exact algebraic character tables and tensor transports; their old assertion that the candidate S matrix was already identified categorically is not a premise here.
 
@@ -37,36 +37,36 @@ We also use the usual ribbon balancing identity and Verlinde diagonalization for
 
 Write ζ=e^(2πi/5), and reserve κ for the near-group scalar parameter. Set
 
-\[
+```math
 a=\frac{5+3\sqrt5}{2},\qquad b=a+1,\qquad c=a+2,
 \qquad \mathcal D=45b=9a^2=5c^2.
-\]
+```
 
 The identities a²=5+5a and c²=9b fix all normalizations. The seed has five invertible objects and a single object ρ of dimension a, so Dim(N)=5c. Its center has dimension (5c)²=225b.
 
 The actual invertible center objects a_g, g∈C5, have twists ζ^(mg²) and restricted normalized pairing proportional to ζ^(-2mgh). Since 2m is invertible modulo5, their pointed subcategory P is nondegenerate. Müger's theorem gives
 
-\[
-Z(N)\simeq P\boxtimes B,\qquad \operatorname{Dim}(B)=\mathcal D.
-\]
+```math
+Z(N)\simeq P\boxtimes B,\qquad \mathrm{Dim}(B)=\mathcal D.
+```
 
 EG (4.51) gives40 simple center objects: five a's, five b's, ten c's and twenty d's. Since P has5 simples, B has8. Monodromy with the known invertibles identifies four of them as
 
-\[
+```math
 1=a_0,\quad B=b_0,\quad C_1=c_{1,-1},\quad C_2=c_{2,-2}.
-\]
+```
 
 These are self-dual: their underlying objects are self-dual and the relevant half-braiding is unique in the actual tube inventory. The four remaining simples, denoted D₁,…,D₄, are actual d-type objects of dimension a. No group Γ labelling or D self-duality is assumed. Alternatively, the pointed action shifts monodromy characters nondegenerately, placing four of the twenty d objects in each of the five monodromy classes.
 
 In the ordered basis (1,B,C₁,C₂,D₁,…,D₄), the dimensions are
 
-\[
+```math
 \mathbf d=(1,b,c,c,a,a,a,a).
-\]
+```
 
 Let M be the actual unnormalized S matrix of B, so MM*=𝒟I. Its first four columns, directly from the known blocks of EG (4.57), are
 
-\[
+```math
 \begin{aligned}
 \mathbf d&=(1,b,c,c,a,a,a,a)^t,\\
 \mathbf s_B&=(b,1,c,c,-a,-a,-a,-a)^t,\\
@@ -74,21 +74,21 @@ Let M be the actual unnormalized S matrix of B, so MM*=𝒟I. Its first four col
  c(\zeta^{4mk}+\zeta^{-4mk}),0,0,0,0)^t,
  \quad k=1,2.
 \end{aligned}
-\]
+```
 
 All these entries are real. The entire D–D block is left unknown. The center normalization denominator is5c; passing to its pointed centralizer multiplies normalized S by√5, giving the denominator√𝒟=3a=(5c)/√5 used here.
 
 For X=C_k, Verlinde's sum for N_X uses only those four known columns because M_(C_k,D_j)=0. For X=B, every unknown D column has eigenvalue M_(B,D_j)/d_(D_j)=−1. Eliminate their sum by MM*=𝒟I:
 
-\[
+```math
 N_B=-I+\frac{(b+1)\mathbf d\mathbf d^t+
  (1+b^{-1})\mathbf s_B\mathbf s_B^t+
  2\mathbf s_1\mathbf s_1^t+2\mathbf s_2\mathbf s_2^t}{\mathcal D}.
-\]
+```
 
 Thus no unknown S entry occurs in these three multiplication matrices. Exact evaluation for m=1 and2 gives the same partial fusion. Put E=ΣᵢDᵢ. Besides the unit, commutativity, and C₁↔C₂ symmetry, the complete partial products are
 
-\[
+```math
 \begin{aligned}
 B^2&=1+B+C_1+C_2+E,\\
 BC_i&=B+2C_i+C_j+E &&(j\ne i),\\
@@ -97,8 +97,8 @@ C_1C_2&=B+2C_1+2C_2+E,\\
 BD_i&=B+C_1+C_2+E-D_i,\\
 C_kD_i&=B+C_1+C_2+E.
 \end{aligned}
-\tag{1}
-\]
+\qquad\text{(1)}
+```
 
 The verifier `rank8-ng-partial-fusion.py` evaluates these identities exactly and sets every candidate D–D matrix entry to `None` before calculating. It also checks squared-dimension Gauss normalization. That Gauss check uses dimensions **squared**; the induction trace in §3 correctly uses dimensions weighted by forgetful multiplicities.
 
@@ -106,18 +106,18 @@ The verifier `rank8-ng-partial-fusion.py` evaluates these identities exactly and
 
 Let i↦i* be the still-unknown involution on the four D labels. Frobenius reciprocity applied to (1) forces
 
-\[
+```math
 D_iD_j=\delta_{j,i^*}1+(1-\delta_{j,i^*})B+C_1+C_2+
  \sum_k n_{ij}^kD_k.
-\tag{2}
-\]
+\qquad\text{(2)}
+```
 
 Comparing dimensions with a²=5+5a gives
 
-\[
+```math
 \sum_k n_{ij}^k=2+\delta_{j,i^*}.
-\tag{3}
-\]
+\qquad\text{(3)}
+```
 
 In lowered notation F_ijk=n_ij^(k*), the coefficients are nonnegative integers, fully symmetric in the three indices, and invariant under simultaneous duality. Equation (3) bounds each by3. These necessary conditions define a complete finite domain; no assumption about a census's completeness is needed.
 
@@ -134,16 +134,16 @@ Every surviving assignment was reconstructed as a full8×8×8 tensor and checked
 The two classes are the following explicit rings, now necessarily self-dual:
 
 - R_E: the unique labelled completion in which
-  \[
+  ```math
   D_i^2=1+C_1+C_2+E-D_i,\qquad
   D_iD_j=B+C_1+C_2+D_i+D_j\quad(i\ne j).
-  \]
+  ```
 - R_C: the other class, with eight labelled completions. Label its four D objects by x∈{1,2,3,4}, representing the nonzero elements of C9 modulo sign. Its lowered D–D–D coefficients are
-  \[
+  ```math
   F_{xyz}=1-\sum_{s,t\in\{\pm1\}}
    \mathbf1_{x+sy+tz=0\pmod9}.
-  \tag{4}
-  \]
+  \qquad\text{(4)}
+  ```
 
 Together with (1), (2) and self-duality, these specify the entire two tensors. For R_E, the same formula using Γ=C3² and representatives (1,0),(0,1),(1,1),(1,2) gives its displayed rules. These finite groups are **labels for explicit integer rings**, not assumed labels for the actual tube objects.
 
@@ -153,50 +153,50 @@ The exact exhaustive certificate is `rank8-neargroup-associativity-classify.py`.
 
 Write A_m(h)=ζ^(2mh²). Izumi's actual anti-linear operators on the five-dimensional space Hom(ρ,ρ²), in its stated orthonormal basis T_h, are
 
-\[
+```math
 j_1(T_h)=A_m(h)T_{-h},\qquad
 j_2(T_h)=\frac{\overline\kappa}{\sqrt5}
  \sum_k\overline{\langle h,k\rangle}T_k,
 \quad \langle h,k\rangle=\zeta^{mhk}.
-\]
+```
 
 Anti-linearity matters: composing gives
 
-\[
-\nu_3(\rho)=\operatorname{Tr}(j_1j_2)
+```math
+\nu_3(\rho)=\mathrm{Tr}(j_1j_2)
  =\frac\kappa{\sqrt5}\sum_h\langle h,h\rangle^{-1}A_m(h)
  =\frac\kappa{\sqrt5}\sum_h\zeta^{mh^2}
  =\kappa\left(\frac m5\right).
-\tag{5}
-\]
+\qquad\text{(5)}
+```
 
 Consequently the two actual indicators are −1 and −ω. The exact verifier constructs both rotation matrices, checks that their cubes are the identity, and checks these traces; it uses no candidate S or census tensor.
 
 Let t₁,…,t₄ be the unknown actual twists of the factor's four D objects. The other factor twists are1,1,ζ^(-m),ζ^(-4m). The forgetful image of each b, c or d center object contains ρ once; a-type objects contain it zero times. Tensoring a factor simple by a_g multiplies its twist by ζ^(mg²). Define
 
-\[
+```math
 G_3(m)=\sum_{g=0}^4\zeta^{3mg^2}
  =\left(\frac{3m}{5}\right)\sqrt5,
 \qquad
 L_3(m)=\zeta^{-3m}+\zeta^{-12m}.
-\]
+```
 
 The ten unordered c-label pairs are (u+t,u−t), with u∈C5 and t∈{1,2} modulo sign, so their total cubed-twist sum is G₃(m)L₃(m). Applying Ng–Schauenburg Theorem4.1 to induction ofρ gives exactly
 
-\[
+```math
 \nu_3(\rho)=\frac{G_3(m)}{5c}
  \left(b+cL_3(m)+a\sum_i t_i^3\right).
-\tag{6}
-\]
+\qquad\text{(6)}
+```
 
 Substitution of (5) into (6) yields
 
-\[
+```math
 \sum_i t_i^3=4\quad\text{for }N_1,
 \qquad
 \sum_i t_i^3=1+3\omega^2\ne4\quad\text{for }N_2.
-\tag{7}
-\]
+\qquad\text{(7)}
+```
 
 These are exact identities over Q(ζ₁₅). As the actual factor is unitary, |t_i|=1. Equality in the triangle inequality for the first sum forces every t_i³=1. The second sum precludes that conclusion for all four simultaneously. No individual actual tube twist was guessed or numerically recognized.
 
@@ -210,37 +210,37 @@ For any actual modular category with this ring and positive dimensions, the colu
 
 Put T_D=Σ_i t_i and T_C=θ_C1+θ_C2. Balancing BD_i in (1), using θ_B=1 and the known actual entry M_(B,D_i)=−a, gives
 
-\[
+```math
 aT_D=-b-cT_C.
-\tag{8}
-\]
+\qquad\text{(8)}
+```
 
 In either ring, each D_i² contains exactly three D labels once:
 
-\[
+```math
 D_i^2=1+C_1+C_2+\sum_{j\ne f(i)}D_j.
-\]
+```
 
 Balancing this square, then applying (8) and b=a+1, gives
 
-\[
+```math
 r_i t_i^2=-1-t_{f(i)},
 \qquad r_i=M_{D_i,D_i}/a.
-\tag{9}
-\]
+\qquad\text{(9)}
+```
 
 **For R_E:** every entry of its D character block divided by a is1 or−2, and f(i)=i. If r_i=1, (9) is t_i²+t_i+1=0. If r_i=−2, it is (t_i−1)(2t_i+1)=0; its only unit-modulus root is1. Therefore every actual unitary modular realization of R_E with the established partial data and θ_B=1 has
 
-\[
+```math
 t_i^3=1\quad\text{for all four }i.
-\tag{10}
-\]
+\qquad\text{(10)}
+```
 
 **For R_C:** with labels x,y∈{1,2,3,4}, the D character block divided by a is
 
-\[
+```math
 Y_{xy}=-2\cos(4\pi xy/9).
-\]
+```
 
 Its row3 is1 except for Y₃₃=−2. Every other row has its sole rational entry in column3, equal to1; its other entries are real roots of the irreducible polynomial X³−3X−1. If a column permutation π makes Y symmetric, π must fix3. Otherwise take i=π⁻¹(3)≠3: the (3,i) entry is−2 whereas the (i,3) entry is irrational. Thus three actual diagonal ratios r_i, for i≠3, are real cubic irrationals.
 

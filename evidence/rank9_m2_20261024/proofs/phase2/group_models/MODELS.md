@@ -7,18 +7,18 @@ The two previously unresolved rings
 
 are respectively the representation rings of
 
-\[
- G_A=(C_2\times C_2)\rtimes\operatorname{Dih}(A),
+```math
+ G_A=(C_2\times C_2)\rtimes\mathrm{Dih}(A),
  \qquad A=C_9,\ C_3\times C_3.
-\]
+```
 
 Here `Dih(A)=A⋊C2`, with the involution acting by inversion. Fix a
 surjection `q:A→C3`. On `V=F2²`, an element `a∈A` acts by `R^{q(a)}` and
 the inversion involution acts by `S`, where
 
-\[
+```math
  R(x,y)=(y,x+y),\qquad S(x,y)=(x,x+y).
-\]
+```
 
 The identities `R³=S²=1` and `SRS=R⁻¹` define the semidirect product.
 Thus these are explicit finite groups of order 72, and `Rep(G_A)` are

@@ -24,9 +24,9 @@ unit-product system. Its 17 positive restriction variables consist of
 seven distinguished twist-one restrictions and ten higher restrictions.
 Nine higher vectors have multiplicity two. The vector
 
-\[
+```math
  u=(0,1,1,1,1,1,1,1)
-\]
+```
 
 has multiplicity 98. The center verifier independently reconstructs the
 full system and verifies `restriction_bindings`, which associate every
@@ -36,37 +36,37 @@ entire integer witness by SHA256. It therefore need not reconstruct the
 large center matrix a second time.
 
 The numerical discovery first used the related rational point with
-weight \(49/50\) on \(10u\). The full center column for \(10u\) is exactly
-100 times that for \(u\), as independently proved by the center verifier.
-Every phase coefficient \(v_i\dim(v)\) likewise scales quadratically.
-Multiplying each phase weight on \(10u\) by 100 gives the saved extension
-on 98 copies of \(u\). The final verifier uses the integral point
+weight $49/50$ on $10u$. The full center column for $10u$ is exactly
+100 times that for $u$, as independently proved by the center verifier.
+Every phase coefficient $v_i\dim(v)$ likewise scales quadratically.
+Multiplying each phase weight on $10u$ by 100 gives the saved extension
+on 98 copies of $u$. The final verifier uses the integral point
 directly and does not depend on this discovery history.
 
 ## Complete relative-trace domain
 
-Let \(K=\mathbb Q(\sqrt2)\). The spherical Cauchy restriction allows only
-the primes \(2,5,7\) in a twist order. For a root \(\theta\), replace
-\((\theta,\theta^2,\theta^3,\theta^4)\) by its joint normalized relative
-trace to \(K\). This yields a tuple of pairs in the basis
-\((1,\sqrt2)\). The degree-four domain has exactly 37 distinct types.
+Let $K=\mathbb Q(\sqrt2)$. The spherical Cauchy restriction allows only
+the primes $2,5,7$ in a twist order. For a root $\theta$, replace
+$(\theta,\theta^2,\theta^3,\theta^4)$ by its joint normalized relative
+trace to $K$. This yields a tuple of pairs in the basis
+$(1,\sqrt2)$. The degree-four domain has exactly 37 distinct types.
 
 The verifier regenerates these types from the Ramanujan/quadratic
-Gauss-sum formula. For an order \(m\), a power \(1\le k\le4\), and
-\(g=(m,k), n=m/g\), the rational coordinate is
-\(\mu(n)/\varphi(n)\). The radical coordinate is zero unless
-\(n=8z\) with \((z,8)=1\), in which case it is
+Gauss-sum formula. For an order $m$, a power $1\le k\le4$, and
+$g=(m,k), n=m/g$, the rational coordinate is
+$\mu(n)/\varphi(n)$. The radical coordinate is zero unless
+$n=8z$ with $(z,8)=1$, in which case it is
 
-\[
+```math
  \frac{\epsilon\,2\mu(z)\chi_8(z)\chi_8(k/g)}{\varphi(n)},
  \qquad \epsilon\in\{1,-1\}.
-\]
+```
 
-Here \(\chi_8(a)=(2/a)\) for odd \(a\), with value zero for even \(a\).
+Here $\chi_8(a)=(2/a)$ for odd $a$, with value zero for even $a$.
 One common sign is used throughout a tuple. All orders dividing
-\(2^5\cdot5\cdot7=1120\) are visited, and the all-zero tuple is included.
+$2^5\cdot5\cdot7=1120$ are visited, and the all-zero tuple is included.
 This is complete for arbitrary permitted orders: if a prime exponent
-exceeds that divisor box, then for every \(k\le4\) both the rational
+exceeds that divisor box, then for every $k\le4$ both the rational
 Möbius term and the radical Gauss term vanish. For 2 the reduced order
 has 2-part at least 16; for 5 or 7 the reduced order retains a square
 factor. Thus 1120 is a compression bound, not a bound on the categorical
@@ -78,47 +78,47 @@ verifier has no dependency on that implementation.
 
 ## Exact equations checked
 
-For each of the ten higher restriction vectors \(v\), introduce
-\(x_{v,t}\ge0\) for each of the 37 joint types \(t\). Their sum equals
-the fixed integer multiplicity \(m_v\), giving ten equations. Write
-\(z_v=\sum_i v_i d_i\), and let \(L_i\) be the contribution from the
+For each of the ten higher restriction vectors $v$, introduce
+$x_{v,t}\ge0$ for each of the 37 joint types $t$. Their sum equals
+the fixed integer multiplicity $m_v$, giving ten equations. Write
+$z_v=\sum_i v_i d_i$, and let $L_i$ be the contribution from the
 seven distinguished restrictions, whose twists are one. For
-\(k=1,2,3\) and \(i>0\), impose
+$k=1,2,3$ and $i>0$, impose
 
-\[
+```math
  L_i+\sum_{v,t}x_{v,t}v_i z_v t_k
  =D\nu_k(X_i),\qquad
  \nu_1(X_i)=0,\quad\nu_2(X_i)=1,\quad\nu_3(X_i)=2.
-\]
+```
 
 Each equality has two rational coordinates, giving 42 equations.
 
-For each nonunit \(X_i\), introduce three nonnegative rotation weights
-\(a_i,b_i,c_i\), corresponding to the normalized fourth-root trace
-types \((-1,1),(0,-1),(1,1)\), where the second coordinate is the
+For each nonunit $X_i$, introduce three nonnegative rotation weights
+$a_i,b_i,c_i$, corresponding to the normalized fourth-root trace
+types $(-1,1),(0,-1),(1,1)$, where the second coordinate is the
 trace of the square of the rotation. Impose
 
-\[
+```math
  \begin{aligned}
- a_i+b_i+c_i&=\dim\operatorname{Hom}(1,X_i^{\otimes4})
+ a_i+b_i+c_i&=\dim\mathrm{Hom}(1,X_i^{\otimes4})
                  =\sum_j(N_{ii}^j)^2,\\
  a_i-b_i+c_i&=\nu_2(X_i^{\otimes2})=\sum_jN_{ii}^j,\\
  L_i+\sum_{v,t}x_{v,t}v_i z_v t_4&=D(-a_i+c_i).
  \end{aligned}
-\]
+```
 
 The first two equations give 14 rows; the last equation has two
-rational coordinates for each \(i\), giving another 14. The square
+rational coordinates for each $i$, giving another 14. The square
 trace identity is the usual tensor-rotation identity used by the
 existing `streaming.Cone`: rotating a fourfold tensor twice has trace
-\(\nu_2(X_i^{\otimes2})\). Its value follows from additivity and the
+$\nu_2(X_i^{\otimes2})$. Its value follows from additivity and the
 already forced positive second indicators.
 
-Thus the extension has \(10+42+14+14=80\) rational equations and
-\(10\cdot37+7\cdot3=391\) nonnegative variables. The central unit is
+Thus the extension has $10+42+14+14=80$ rational equations and
+$10\cdot37+7\cdot3=391$ nonnegative variables. The central unit is
 absent from the displayed nonunit moments because its restriction has
 zero nonunit coordinates. The fourth-square trace includes its source
-unit contribution through \(\sum_jN_{ii}^j\).
+unit contribution through $\sum_jN_{ii}^j$.
 
 ## Replay and scope
 

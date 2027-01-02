@@ -22,9 +22,9 @@ All labels start at zero. Fix $z=\exp(2\pi i/48)$. Each row in `polynomials` is 
 ## Audits
 
 The generator convention is $S^2=C=(ST)^3$. The program checks $STS=T^{-1}ST^{-1}$ and $CT=TC$, so multiplying the first identity on the right by $TST$ proves the cube identity exactly. In this convention balancing takes the form
-$$
+```math
 S_{ij}=T_iT_j\sum_k N_{ij}^{k}S_{0k}T_k^{-1}.
-$$
+```
 The Gauss sum is $D$, the positive square root of the global dimension. The signed row permutations obey the twist-square law at all sixteen units modulo 48. Together with the checked commutation of $T^{16}$ and $ST^3S^{-1}$, these give the congruence criterion of Coste and Gannon, Theorem 2(b), with $N=48$. The orders 16 and 3 both occur in the twist spectrum, proving exact level. [Coste and Gannon](https://arxiv.org/abs/math/9909080)
 
 The rank-40 fusion coefficients are first proposed by reduction at a split prime. The characteristic-zero identities $E_{ix}E_{jx}=E_{0x}\sum_kN_{ij}^kE_{kx}$, for $E=48S$, identify all 64,000 coefficients uniquely. The script checks all balancing and Vafa identities, the full based ring maps to ranks 18 and 6, all ordinary second indicators, and the vacuum vector $b$, for which $Sb=Tb=b$ and $\dim b=D$.

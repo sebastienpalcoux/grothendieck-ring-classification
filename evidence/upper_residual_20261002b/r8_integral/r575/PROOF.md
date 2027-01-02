@@ -17,15 +17,15 @@ associative fusion ring or a prospective self-duality of a Hopf algebra.
 Put `ζ=exp(2πi/16)`, `ω=ζ²`, and `i=ζ⁴`. Let
 `G=D₈={(p,q):p∈Z/4,q∈Z/2}` with multiplication
 
-\[
+```math
 (p,q)(r,s)=(p+(-1)^q r,q+s),\qquad
 \tau(p,q)=(-p+q,q).
-\]
+```
 
 The vector space `H` has basis `h(p,q,j)`, where `j∈Z/2`. Its structure
 maps are
 
-\[
+```math
 \begin{aligned}
 h(p,q,j)h(r,s,k)&=
  \delta_{(p,q),\tau^j(r,s)}\omega^{qjk}h(p,q,j+k),\\
@@ -34,7 +34,7 @@ h(p,q,j)h(r,s,k)&=
 \varepsilon h(p,q,j)&=\delta_{p,0}\delta_{q,0},\\
 S h(p,q,j)&=\zeta^{(4p-2)qj}h(\tau^j((p,q)^{-1}),j).
 \end{aligned}
-\]
+```
 
 Every exponent and index is read in the indicated finite cyclic group. The
 supplied exact checker verifies all 4096 algebra-associativity identities,
@@ -50,9 +50,9 @@ idempotents at the two points are diagonal matrix units and `t=Σ_g h(g,1)`
 interchanges their eigenspaces; `t²=ω^q` is a nonzero scalar on each such
 orbit. Consequently
 
-\[
+```math
 H\cong\mathbb C^4\oplus M_2(\mathbb C)^3
-\]
+```
 
 as an algebra. In particular `H` is semisimple.
 
@@ -60,20 +60,20 @@ as an algebra. In particular `H` is semisimple.
 
 Define a bilinear pairing on basis elements by
 
-\[
+```math
 P(h(p,q,j),h(r,s,k))=
 \delta_{s,j}\delta_{k,q}\,i^{-3rp}\zeta^{jq}/4.
-\]
+```
 
 It is symmetric. The checker verifies both Hopf-pairing identities for
 every ordered triple of basis elements, for a total of 8192 exact scalar
 identities, and both unit identities. Its four Fourier blocks are
 invertible: in the same ordered basis the inverse matrix is
 
-\[
+```math
 (P^{-1})_{(p,q,j),(r,s,k)}=
 \delta_{s,j}\delta_{k,q}\,i^{-rp}\zeta^{-jq}.
-\]
+```
 
 Both inverse-matrix identities are checked exactly. Therefore `P` gives a
 Hopf isomorphism between `H` and its **ordinary** linear dual.
@@ -82,9 +82,9 @@ Davydov–Runkel use the dual convention
 `H^∨=(H*)^{op,cop}`; see their equation (2.3), footnote 2 and equation
 (2.6). Hence the map required by their theorem is
 
-\[
+```math
 \Gamma=S\circ P^{-1}:H^\vee\longrightarrow H,
-\]
+```
 
 with matrices acting on coordinate columns. The antipode changes both
 opposite structures, so this is a Hopf isomorphism. To remove any possible
@@ -95,19 +95,19 @@ identities. It also verifies that the matrix of `Γ` is symmetric.
 
 Set
 
-\[
+```math
 \lambda(h(p,q,j))=\tfrac12\delta_{j,0},\qquad
 \Lambda=\tfrac12(h(0,0,0)+h(0,0,1)).
-\]
+```
 
 The checker verifies that `λ` is a two-sided cointegral, that `Λ` is a
 two-sided integral with `ε(Λ)=1`, and that
 
-\[
+```math
 (\mathrm{id}\otimes\lambda)\Delta=1_H\lambda,
 \qquad \Gamma(\lambda)=4\Lambda,
 \qquad \lambda(\Gamma(\lambda))=1.
-\]
+```
 
 Thus the distinguished grouplike appearing in Davydov–Runkel's theorem is
 `g=1`. In `Vec` the twist and the natural double-dual identification are
@@ -146,10 +146,10 @@ Let `M` be the unique odd simple, represented by the one-dimensional
 object of the additional `Vec` summand. The tensor product in
 Davydov–Runkel's equation (2.15) gives
 
-\[
+```math
 X\otimes M=M\otimes X=\dim(X)M,\qquad
-M\otimes M=\bigoplus_{X\in\operatorname{Irr}(H)}\dim(X)X.
-\]
+M\otimes M=\bigoplus_{X\in\mathrm{Irr}(H)}\dim(X)X.
+```
 
 Here the second product is the left regular `H`-module. It follows that
 `FPdim(M)=4` and `FPdim(C)=32`. All 512 coefficients of the resulting

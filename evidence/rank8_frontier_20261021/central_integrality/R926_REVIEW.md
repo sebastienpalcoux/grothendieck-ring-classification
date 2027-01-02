@@ -10,9 +10,9 @@ one. The distinguished central simple A_E has dimension D/f_E, and
 Deshpande, [arXiv:1611.04486, equation (39)](https://arxiv.org/html/1611.04486v1),
 combined with character orthogonality gives
 
-\[
+```math
 S_{A_E,Z}=\frac{D}{f_E}\chi_E(FZ).
-\]
+```
 
 By symmetry of S, division by dim(Z) is a fusion-matrix eigenvalue. It must be
 an algebraic integer. Here every term is in Q(zeta_24), whose ring of integers

@@ -11,10 +11,10 @@ route into a construction.
 
 The tensor is the non-self-dual ring R′(4), with basis 1,h,g,hg,X,Y and
 
-\[
+```math
 X^*=Y,
 XY=1+h+4(X+Y),\qquad X^2=g+hg+4(X+Y).
-\]
+```
 
 The August 2026 primary paper by Yue Meng and Zhiqiang Yu,
 *Classification of some Z/2 × Z/2-quadratic fusion categories of rank 6*,
@@ -54,15 +54,15 @@ parameterization from a unitary classification or from numerical modular data.
 
 **Theorem.** Under these hypotheses,
 
-\[
+```math
 G\cong C_4\times C_2^3.
-\]
+```
 
 Moreover E is supported on a subgroup H≅C2³ satisfying
 
-\[
+```math
 2G\subset H\subset G[2],\quad q|_H=1,
-\]
+```
 
 and the quotient quadratic group G/H is the four-object pointed center of
 R′(4), with twists 1,-1,i,-i (up to conjugation).
@@ -71,15 +71,15 @@ R′(4), with twists 1,-1,i,-i (up to conjugation).
 category has one copy of each element of an isotropic subgroup H, so |H|=8.
 For the quadratic form q, its associated monodromy bicharacter is
 
-\[
+```math
 b(g,h)=q(g+h)/(q(g)q(h))=\chi(g,h)^{-2}.
-\]
+```
 
 Since χ is nondegenerate,
 
-\[
-\operatorname{rad}(b)=G[2].
-\]
+```math
+\mathrm{rad}(b)=G[2].
+```
 
 Every invertible object of M_E^0 has underlying M-object of dimension 8.
 By (2), it is supported on G. The simple local E-modules in this pointed
@@ -115,16 +115,16 @@ not an exclusion of R′(4).
 The remaining group is not eliminated by this argument. On
 G=C4×C2³, use coordinates (a,b1,b2,b3), and define
 
-\[
+```math
 \chi(x,y)=i^{aa'}(-1)^{b_1b'_1+b_2b'_2+b_3b'_3}.
-\]
+```
 
 It is symmetric and nondegenerate. Set
 
-\[
+```math
 H=\{(a,b): a\equiv0\pmod2,
 \ b_1+b_2+b_3\equiv0\pmod2\}.
-\]
+```
 
 Then |H|=8, H⊂G[2], 2G⊂H and q|H=1. The quotient has twists
 1,-1,-i,i. The restriction χ|H has a radical of order two, so the associated

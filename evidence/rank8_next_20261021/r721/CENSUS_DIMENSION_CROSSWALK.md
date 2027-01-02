@@ -2,9 +2,9 @@
 
 Among the complete accepted census of **4,500 rank-eight fusion rings of multiplicity at most three**, exactly one has the FP-dimension multiset
 
-\[
+```math
 \{1,a,a,a+1,a+1,2a+1,2a,2a+2\},\qquad a=(3+\sqrt{17})/2.
-\]
+```
 
 It is **R8_3_721**, source tensor SHA-256
 
@@ -33,9 +33,9 @@ All four duality shards are included: 2,621 selfdual tensors, 1,278 with one dua
 
 For each tensor let `M[j,k]=sum_i N[i,j,k]`. Any positive dimension homomorphism `d` satisfies
 
-\[
+```math
 Md=\left(\sum_i d_i\right)d.
-\]
+```
 
 For the required multiset, the sum is `21+5 sqrt(17)`, whose minimal polynomial is `x^2-42x+16`. Therefore that polynomial must divide the characteristic polynomial of M. The verifier calculates this divisibility over the integers for **every** source tensor; there is no floating-point tolerance or heuristic shortlist.
 

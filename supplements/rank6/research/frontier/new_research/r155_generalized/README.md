@@ -11,10 +11,10 @@ rank-26 matrix. The semion partner adds 6 to the twist exponent modulo 24,
 and its restriction is obtained by tensoring with the original invertible g.
 For every original simple V and every central simple Z, the trace used is
 
-\[
-\nu_{m,1}^{Z}(V)=\sum_{A\in\operatorname{Irr}Z(C)}
+```math
+\nu_{m,1}^{Z}(V)=\sum_{A\in\mathrm{Irr}\,Z(C)}
 s_{ZA}\theta_A^m[F(A):V],
-\]
+```
 
 where s is the normalized center S matrix. This is Ng–Schauenburg,
 *Congruence Subgroups and Generalized Frobenius–Schur Indicators*,
@@ -35,10 +35,10 @@ degree-one identities
 For a target (i,j) in Z(B)=B⊠Bᵣₑᵥ, its underlying object is i⊗j and its
 twist is θᵢ/θⱼ. With normalized B matrix s, its generator trace is
 
-\[
+```math
 \sum_{a,b}s_{ia}s_{j^*,b}
  (\theta_a/\theta_b)^2N_{ab}^{k}.
-\]
+```
 
 The dual on the second S row is essential: the reverse-braided factor
 has conjugate normalized S. Using a fusion-matrix convention

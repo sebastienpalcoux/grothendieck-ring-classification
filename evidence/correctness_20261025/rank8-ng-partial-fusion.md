@@ -16,36 +16,36 @@ These columns are real. The D-D block is left entirely unknown. Normalization is
 
 For any self-dual known object X, ordinary fusion is
 
-\[
+```math
 (N_X)_{jk}=D^{-1}\sum_l \frac{M_{Xl}}{d_l}M_{jl}\overline{M_{kl}}.
-\]
+```
 
 For X=C_k, M_{C_k,D_l}=0, so this sum uses only the four known columns. For X=B, the eigenvalue on every D column is −1. Eliminate their entire unknown contribution by unitarity to obtain
 
-\[
+```math
 N_B=-I+D^{-1}\left((b+1)dd^t+(1+b^{-1})s_Bs_B^t+2s_1s_1^t+2s_2s_2^t\right).
-\]
+```
 
 This proves N_B,N_C1,N_C2 exactly without using any D-D entry, any individual D twist, any candidate group Γ, or any unproved D self-duality. `rank8-ng-partial-fusion.py` evaluates precisely these formulas over the exact field and confirms the same integer matrices for m=1 and2. It sets every D-D matrix entry to `None` before the calculation, so accidental use of that block would fail. Its receipt is `rank8-ng-partial-fusion.json`. In particular,
 
-\[
+```math
 BD_i=B+C_1+C_2+\sum_{j\ne i}D_j,
 \qquad
 C_kD_i=B+C_1+C_2+\sum_jD_j.
-\]
+```
 
 The known-known products and all other entries of these three matrices are included in the receipt. Commutativity supplies their transpose products. For two D objects with unknown involution i↦i*, Frobenius reciprocity now fixes
 
-\[
+```math
 D_iD_j=\delta_{j,i^*}1+(1-\delta_{j,i^*})B+C_1+C_2+
 \sum_k n_{ij}^kD_k.
-\]
+```
 
 Since a²=5+5a, comparison of exact dimensions yields
 
-\[
+```math
 \sum_k n_{ij}^k=2+\delta_{j,i^*}.
-\]
+```
 
 Thus every remaining coefficient lies in0..3. In lowered notation F_ijk=n_ij^(k*), commutativity and Frobenius reciprocity make F completely symmetric, and duality gives F_i*j*k*=F_ijk. These are exactly the complete domains used by the independent `rank8-neargroup-associativity-classify.py` enumeration. The only involution types on four objects are identity, one transposition and two transpositions; none is silently omitted.
 

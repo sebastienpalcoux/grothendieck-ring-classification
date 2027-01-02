@@ -17,29 +17,29 @@ Proposition 7(b) supplies the center formulas used here. The paragraph immediate
 
 Set
 
-\[
+```math
  a=\frac{5+3\sqrt5}{2},\qquad
  b=a+1=\frac{7+3\sqrt5}{2},\qquad
  c=a+2=\frac{9+3\sqrt5}{2}.
-\]
+```
 
 The near-group category has dimensions five copies of 1 and one copy of a. Since `a²=5b`, its global dimension is `5c`. Its unitary Drinfeld center therefore has global dimension `25c²=225b`.
 
 Write `h(g,h)=exp(2πi mgh/5)`. The five invertible center objects `a_g` have restricted normalized S pairing `h(g,h)²`. This pairing is nondegenerate because `2m` is invertible modulo 5. They generate a nondegenerate pointed fusion subcategory P of dimension five. The Müger decomposition theorem gives
 
-\[
+```math
  Z(\mathcal C_m)\simeq P\boxtimes B_m,
- \qquad B_m=P',\qquad \operatorname{FPdim}(B_m)=45b.
-\]
+ \qquad B_m=P',\qquad \mathrm{FPdim}(B_m)=45b.
+```
 
 In particular, B_m is an existing unitary modular category.
 
 Its simple objects can be read off directly from monodromy with `a_g`. For objects `a_h,b_h,d_{h,γ}` the monodromy is trivial precisely when `h=0`. For `c_{k,l}` it is trivial precisely when `k+l=0`. Consequently its complete basis is
 
-\[
+```math
  a_0,\ b_0,\ c_{1,-1},\ c_{2,-2},\ d_{0,\gamma_1},\ldots,d_{0,\gamma_4},
  \qquad \{\gamma_i\}=(G'\setminus\{0\})/\{\pm1\}.
-\]
+```
 
 There are eight objects, all self-dual, of dimensions `(1,b,c,c,a,a,a,a)`. These dimensions sum in squares to `45b`, independently checking that the list exhausts the centralizer.
 
@@ -47,23 +47,23 @@ There are eight objects, all self-dual, of dimensions `(1,b,c,c,a,a,a,a)`. These
 
 Let M be the unnormalized S matrix of B_m, so `S=M/sqrt(45b)`. Its first row is the dimension vector above. With B=`b_0`, C_k=`c_{k,-k}`, and D_γ=`d_{0,γ}`, its other blocks are
 
-\[
+```math
 \begin{aligned}
  M_{B,B}&=1,& M_{B,C_k}&=c,&M_{B,D_\gamma}&=-a,\\
  M_{C_k,C_l}&=c\bigl(h(k,l)^2+\overline{h(k,l)^2}\bigr),&
  M_{C_k,D_\gamma}&=0,\\
  M_{D_\gamma,D_\eta}&=-a\bigl(h'(\gamma,\eta)+\overline{h'(\gamma,\eta)}\bigr).
 \end{aligned}
-\]
+```
 
 Here `h'((x,y),(u,v))=exp(2πi(xu+yv)/3)` in the first case, and `h'(x,y)=exp(2πi·2xy/9)` in the second. Choose representatives `((1,0),(0,1),(1,1),(1,2))` in the first case and `(1,2,3,4)` in the second.
 
 The standard-library verifier `verify_neargroup_centralizer.py` evaluates this matrix and every Verlinde coefficient using exact rational arithmetic in
 
-\[
+```math
  K=\mathbb Q[q,z]/(q^2-5,\ z^3-3z+1),
  \qquad q=\sqrt5,\quad z=2\cos(2\pi/9).
-\]
+```
 
 The fifth-root cosine values are `(-1±q)/2`; the ninth-root values follow the integral recurrence `P_0=2`, `P_1=z`, `P_{r+1}=zP_r-P_{r-1}`. Thus there is no floating-point approximation in the identification. It checks `M²=45b I`, all 512 Verlinde coefficients, the fusion axioms, and the complete source-tensor equality under the following unital maps:
 

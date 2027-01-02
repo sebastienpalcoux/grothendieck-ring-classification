@@ -12,55 +12,55 @@ The proof separates a categorical reduction from an exhaustive finite arithmetic
 
 ## 1. A hypothetical category has simple integral center
 
-Write the source basis as \(X_0=1,X_1,\ldots,X_6\). Its positive dimension character is
+Write the source basis as $X_0=1,X_1,\ldots,X_6$. Its positive dimension character is
 
-\[
+```math
 d=(1,5,5,8,8,9,10),\qquad D=\sum_i d_i^2=360.
-\]
+```
 
-The verifier checks every character identity and that each nonidentity basis element generates the entire based ring. Thus a hypothetical categorification \(\mathcal C\) is integral, simple, and nonpointed. Integrality implies pseudo-unitarity, with its canonical spherical structure [ENO, Proposition 8.24].
+The verifier checks every character identity and that each nonidentity basis element generates the entire based ring. Thus a hypothetical categorification $\mathcal C$ is integral, simple, and nonpointed. Integrality implies pseudo-unitarity, with its canonical spherical structure [ENO, Proposition 8.24].
 
-The category cannot be braided. Otherwise its Müger center, being a fusion subcategory of a simple category, is trivial or all of \(\mathcal C\). In the first case \(\mathcal C\) is modular, but modular divisibility would require \(D/d_1^2=360/25\) to be an algebraic integer, which it is not [EGNO, Proposition 8.14.6; LPR, Theorem 5.9]. In the second case it is symmetric and its fusion ring is a finite-group representation ring, including the super-Tannakian possibility. The source has exact character rows
+The category cannot be braided. Otherwise its Müger center, being a fusion subcategory of a simple category, is trivial or all of $\mathcal C$. In the first case $\mathcal C$ is modular, but modular divisibility would require $D/d_1^2=360/25$ to be an algebraic integer, which it is not [EGNO, Proposition 8.14.6; LPR, Theorem 5.9]. In the second case it is symmetric and its fusion ring is a finite-group representation ring, including the super-Tannakian possibility. The source has exact character rows
 
-\[
+```math
 a=(1,0,0,-2,3,-1,0),\qquad b=(1,2,-1,-1,-1,0,1),
-\]
+```
 
 but
 
-\[
+```math
 \sum_{i=0}^6\frac{a_i^2b_i}{d_i}=-\frac58.
-\]
+```
 
-For a finite-group representation ring, its ring characters are evaluations at conjugacy classes. The coefficient of the class sum of a class \(L\) in the square of the class sum of a class \(K\) is the displayed expression times the positive factor \(|K|^2/|G|\), when \(a,b\) correspond to \(K,L\). All rows here are real. A class-sum product counts factorizations, so that coefficient cannot be negative. This excludes the symmetric case without extending a unitary-only criterion to arbitrary fusion categories.
+For a finite-group representation ring, its ring characters are evaluations at conjugacy classes. The coefficient of the class sum of a class $L$ in the square of the class sum of a class $K$ is the displayed expression times the positive factor $|K|^2/|G|$, when $a,b$ correspond to $K,L$. All rows here are real. A class-sum product counts factorizations, so that coefficient cannot be negative. This excludes the symmetric case without extending a unitary-only criterion to arbitrary fusion categories.
 
-By LPR, Theorem 5.1, a nonpointed simple complex fusion category that admits no braiding has simple Drinfeld center. Consequently \(\mathcal Z(\mathcal C)\) is simple, integral and modular, of dimension \(D^2=129600\). Integrality follows because the forgetful functor preserves Frobenius–Perron dimensions.
+By LPR, Theorem 5.1, a nonpointed simple complex fusion category that admits no braiding has simple Drinfeld center. Consequently $\mathcal Z(\mathcal C)$ is simple, integral and modular, of dimension $D^2=129600$. Integrality follows because the forgetful functor preserves Frobenius–Perron dimensions.
 
-Let \(A\ne1\) be a central simple, of integer dimension \(z\). Modular divisibility gives \(D^2/z^2\in\mathbb Z\), hence \(z\mid360\). Simplicity rules out nonidentity invertibles. LPR, Theorem 5.10 (Nikshych, Corollary 6.16), says a nondegenerate integral braided category containing a simple of nontrivial prime-power dimension has a nontrivial symmetric fusion subcategory. This is impossible in our simple modular center. Thus
+Let $A\ne1$ be a central simple, of integer dimension $z$. Modular divisibility gives $D^2/z^2\in\mathbb Z$, hence $z\mid360$. Simplicity rules out nonidentity invertibles. LPR, Theorem 5.10 (Nikshych, Corollary 6.16), says a nondegenerate integral braided category containing a simple of nontrivial prime-power dimension has a nontrivial symmetric fusion subcategory. This is impossible in our simple modular center. Thus
 
-\[
+```math
 z\in\mathcal D=\{6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360\}.
-\]
+```
 
 These are precisely the divisors of 360 greater than one that are not prime powers.
 
 ## 2. Exact central-induction constraints
 
-Let \(F:\mathcal Z(\mathcal C)\to\mathcal C\) be forgetful and \(I\) its adjoint. For every central simple \(A\), put
+Let $F:\mathcal Z(\mathcal C)\to\mathcal C$ be forgetful and $I$ its adjoint. For every central simple $A$, put
 
-\[
+```math
 m_A=([F(A):X_i])_{i=0}^6\in\mathbb Z_{\ge0}^7.
-\]
+```
 
-Frobenius reciprocity and \(FI(X)\cong\bigoplus_Y Y\otimes X\otimes Y^*\) give
+Frobenius reciprocity and $FI(X)\cong\bigoplus_Y Y\otimes X\otimes Y^*$ give
 
-\[
+```math
 \sum_A m_A m_A^t=B,\qquad B=\sum_a N_aN_a^t.
-\]
+```
 
 In the source basis,
 
-\[
+```math
 B=\begin{pmatrix}
 7&6&6&5&9&9&10\\
 6&32&23&39&39&45&49\\
@@ -70,11 +70,11 @@ B=\begin{pmatrix}
 9&45&45&73&69&85&88\\
 10&49&49&78&78&88&106
 \end{pmatrix}.
-\]
+```
 
 The complete orthogonal character table, checked directly against every source product, is
 
-\[
+```math
 \begin{array}{rrrrrrr}
 1&1&1&0&0&1&-2\\
 1&0&0&1&0&-1&0\\
@@ -84,79 +84,79 @@ The complete orthogonal character table, checked directly against every source p
 1&-1&2&-1&-1&0&1\\
 1&5&5&8&8&9&10
 \end{array}.
-\]
+```
 
-Its formal codegrees are \(8,3,15,4,9,9,360\). Since the based ring is commutative, the seven simple constituents of \(I(1)\) have multiplicity one. Their dimensions are \(D/f\), namely
+Its formal codegrees are $8,3,15,4,9,9,360$. Since the based ring is commutative, the seven simple constituents of $I(1)$ have multiplicity one. Their dimensions are $D/f$, namely
 
-\[
+```math
 1,24,40,40,45,90,120
-\]
+```
 
-[Ostrik, Theorem 2.13]. The dimension-one constituent is the central unit, whose forgetful row is \(e_0\).
+[Ostrik, Theorem 2.13]. The dimension-one constituent is the central unit, whose forgetful row is $e_0$.
 
-Write the other six rows as \(\ell_1,\ldots,\ell_6\), in the indicated dimension order, and order the two dimension-40 rows lexicographically. They obey
+Write the other six rows as $\ell_1,\ldots,\ell_6$, in the indicated dimension order, and order the two dimension-40 rows lexicographically. They obey
 
-\[
+```math
 \ell_{a,0}=1,\qquad \ell_a\cdot d=z_a,\qquad
 \sum_a\ell_a=Be_0-e_0,
-\]
+```
 
-and every partial remainder \(B-e_0e_0^t-\sum_{a\le k}\ell_a\ell_a^t\) is entrywise nonnegative and positive semidefinite. The coordinate bounds
+and every partial remainder $B-e_0e_0^t-\sum_{a\le k}\ell_a\ell_a^t$ is entrywise nonnegative and positive semidefinite. The coordinate bounds
 
-\[
+```math
 0\le\ell_{a,i}\le\min(B_{0i},\lfloor\sqrt{B_{ii}}\rfloor)
-\]
+```
 
 make the search finite. The verifier enumerates the full integer boxes with the dimension equations and only these necessary conditions. It uses exact Schur elimination, treating a zero diagonal pivot by requiring its entire row to vanish. There are exactly **336** possible six-row blocks. The dimension-specific row domains contain 14, 44, 66, 542, and 1101 rows for dimensions 24, 40, 45, 90, and 120. The recursion node counts, by depth, are
 
-\[
+```math
 1,8,78,212,398,336,336.
-\]
+```
 
 Thus no numerical spectral threshold or preexisting list of blocks is used for coverage.
 
 ## 3. The uniform modular obstruction
 
-Fix one of the 336 blocks. Delete coordinate zero from the remaining Gram matrix to obtain a positive-definite integer \(6\times6\) matrix
+Fix one of the 336 blocks. Delete coordinate zero from the remaining Gram matrix to obtain a positive-definite integer $6\times6$ matrix
 
-\[
+```math
 R=(B-e_0e_0^t-\sum_a\ell_a\ell_a^t)_{1\ldots6,1\ldots6}.
-\]
+```
 
-Each remaining central simple has forgetful row \((0,v)\), with \(v\in\mathbb Z_{\ge0}^6\). Such a row must satisfy:
+Each remaining central simple has forgetful row $(0,v)$, with $v\in\mathbb Z_{\ge0}^6$. Such a row must satisfy:
 
-1. \(v\cdot(5,5,8,8,9,10)\in\mathcal D\);
-2. \(v_iv_j\le R_{ij}\) for all \(i,j\);
-3. \(v^tR^{-1}v\le1\).
+1. $v\cdot(5,5,8,8,9,10)\in\mathcal D$;
+2. $v_iv_j\le R_{ij}$ for all $i,j$;
+3. $v^tR^{-1}v\le1$.
 
-The third condition follows from \(R-vv^t\succeq0\); for positive-definite \(R\), it is exactly the rank-one Schur-complement condition. It does not assume a bound on the number or multiplicities of central simples.
+The third condition follows from $R-vv^t\succeq0$; for positive-definite $R$, it is exactly the rank-one Schur-complement condition. It does not assume a bound on the number or multiplicities of central simples.
 
-All rows belong to the finite box \(0\le v_i\le\lfloor\sqrt{B_{i+1,i+1}}\rfloor\). The dimension condition and the initial entrywise bounds leave 4700 rows before the block-specific tests; each block retains between 1 and 111 rows. Rational inversion is exact: the verifier computes a positive integer \(h\) and an integer matrix \(H=hR^{-1}\), checks \(RH=hI\), and tests \(v^tHv\le h\).
+All rows belong to the finite box $0\le v_i\le\lfloor\sqrt{B_{i+1,i+1}}\rfloor$. The dimension condition and the initial entrywise bounds leave 4700 rows before the block-specific tests; each block retains between 1 and 111 rows. Rational inversion is exact: the verifier computes a positive integer $h$ and an integer matrix $H=hR^{-1}$, checks $RH=hI$, and tests $v^tHv\le h$.
 
 Index the lower-triangular matrix entries by
 
-\[
+```math
 (0,0),(1,0),(1,1),(2,0),(2,1),(2,2),\ldots,(5,5).
-\]
+```
 
-For every block, the certificate provides \(p\in\{2,3\}\) and \(y\in\mathbb F_p^{21}\) such that
+For every block, the certificate provides $`p\in\{2,3\}`$ and $y\in\mathbb F_p^{21}$ such that
 
-\[
-y\cdot\operatorname{vech}(vv^t)=0\pmod p
+```math
+y\cdot\mathrm{vech}(vv^t)=0\pmod p
 \quad\text{for every admissible row }v,
 \qquad
-y\cdot\operatorname{vech}(R)=1\pmod p.
-\]
+y\cdot\mathrm{vech}(R)=1\pmod p.
+```
 
 There are 218 certificates modulo 2 and 118 modulo 3. These identities contradict
 
-\[
+```math
 R=\sum_{A\notin I(1)}v_Av_A^t,
-\]
+```
 
 regardless of repetitions among the rows. This rules out every possible block and proves the theorem.
 
-For example, the first block has only three admissible rows. Its dual vector is the coordinate functional on matrix entry \((1,0)\), modulo 2: all three admissible outer products have an even entry there, while the residual matrix has an odd entry there. The remaining blocks use exactly the same finite-field argument; their complete data are in the adjacent certificate.
+For example, the first block has only three admissible rows. Its dual vector is the coordinate functional on matrix entry $(1,0)$, modulo 2: all three admissible outer products have an even entry there, while the residual matrix has an odd entry there. The remaining blocks use exactly the same finite-field argument; their complete data are in the adjacent certificate.
 
 ## 4. Reproduction and audit
 

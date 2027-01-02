@@ -10,13 +10,13 @@ Suppose C is a categorification. In the zero-based census labelling, g=5 is an i
 
 The module simples are
 
-\[
+```math
 (0,0),(1,0),(3,+),(3,-),(4,0),(7,+),(7,-).
-\]
+```
 
 The labels 0,1,4 stand for free g-orbits; 3 and 7 split into two modules each. On the two split objects, the antisymmetric parts of the action matrices form a signed two-dimensional representation T of the source ring. Each entry has the same parity as its corresponding source multiplicity and absolute value at most that multiplicity; duality takes T_i to T_i^t. The complete signed representation domain has one class modulo changing signs on the two split labels. A representative is
 
-\[
+```math
 \begin{aligned}
 T_0=T_5&=\begin{pmatrix}1&0\\0&1\end{pmatrix},&
 T_1=T_2&=\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\\
@@ -24,7 +24,7 @@ T_3&=\begin{pmatrix}-1&1\\1&-1\end{pmatrix},&
 T_4=T_6&=\begin{pmatrix}0&1\\1&0\end{pmatrix},&
 T_7&=\begin{pmatrix}-1&-1\\-1&-1\end{pmatrix}.
 \end{aligned}
-\]
+```
 
 The source-bound verifier derives the seven-object module matrices from these and checks every module equation. Completeness is established by certified annihilating polynomials of the source fusion matrices and the three ring generators 1,4,6: their bounded signed domains leave eight generator tuples, whose reconstructed full representations give exactly the one stated gauge class. No two-generator cutoff is used.
 
@@ -32,65 +32,65 @@ The source-bound verifier derives the seven-object module matrices from these an
 
 Write L_i for the seven-by-seven left action matrices and m_0 for the module corresponding to A. The action of g on M is the identity. Hence the distinguished induction Gram matrix is 2I_7. A nonnegative integral factorization of 2I_7 must have exactly two copies of each standard basis column: off-diagonal zero entries force every column to have support one, and the diagonal two can only be 1²+1². No simple dual object has zero restriction. It follows that E has exactly fourteen simples, two above each of the seven module labels. Their dimensions are
 
-\[
+```math
 1^2,(1+\sqrt2)^4,(2+\sqrt2)^4,(2+2\sqrt2)^2,(3+2\sqrt2)^2.
-\]
+```
 
 Every dual action matrix R_y is integral and nonnegative and commutes with all L_i. Its first column is a standard basis vector e_j. For each module label a, the linking-category associativity identity is
 
-\[
+```math
 Q_a:=\sum_i (L_i)_{aa}L_i
-   =\sum_{y\in\operatorname{Irr}(E)}
+   =\sum_{y\in\mathrm{Irr}(E)}
       R_y[:,a]R_y[:,a]^t.
-\]
+```
 
 In particular every entry satisfies the finite exact bound
 
-\[
+```math
 0\le (R_y)_{ba}\le\lfloor\sqrt{(Q_a)_{bb}}\rfloor.
-\]
+```
 
 The common matrix commutant has dimension eleven. Specifying a first column leaves four free physical matrix entries. Exhausting those entries within the displayed integer bounds gives candidate counts
 
-\[
+```math
 (2,4,2,2,2,2,2)
-\]
+```
 
 for the seven standard first columns. The first domain contains the identity and a unique nontrivial permutation P with P²=I. This is the action of the second invertible u in E. Multiplication on the right by P pairs the candidates freely in each first-column domain; hence multiplication by u pairs the two actual dual simples above that column. After fixing the unit, there are exactly two joint candidate tuples. Exactly one satisfies all seven linking Gram identities. Thus the entire set of fourteen action matrices is forced, up to the already accounted label choices.
 
 We next reconstruct the full fusion tensor, despite the three-dimensional kernel of this action. For a product yz, any coefficient vector n satisfies
 
-\[
+```math
 \sum_w n_wR_w=R_yR_z,\qquad
 n_1=\delta_{z,y^*},\qquad
 n_u=\delta_{zu,y^*}.
-\]
+```
 
 The first column bounds each coefficient by the corresponding entry of R_yR_z. The coefficient equations with the two reciprocity conditions have rank twelve; complete bounded enumeration leaves unique products whenever the first factor has label
 
-\[
+```math
 0,1,4,5,6,7,10,11,12,13.
-\]
+```
 
 These ten forced fusion matrices generate the entire fourteen-dimensional based algebra: the fourteen words
 
-\[
+```math
 1,u,4,5,6,7,10,11,12,13,44,46,4\,11,4\,13
-\]
+```
 
 have linearly independent class vectors. Associativity therefore determines every other fusion matrix as the unique rational linear combination of the corresponding word matrices. The verifier checks all resulting entries against their original complete nonnegative product domains and checks all 14^4 associativity equations.
 
 In the final certificate labelling the subset
 
-\[
+```math
 B_0=(0,2,5,6,9,10,13)
-\]
+```
 
 is closed and is the neutral component of a faithful C2 grading; its complement consists precisely of its products with u. The restricted module is regular, since these seven objects carry m_0 bijectively to the seven module simples (using dual labels if the opposite matrix convention is adopted). Conjugation by u permutes the local neutral labels by
 
-\[
+```math
 (0,1,3,2,4,6,5).
-\]
+```
 
 This is the duality permutation of the neutral ring.
 
@@ -98,9 +98,9 @@ This is the duality permutation of the neutral ring.
 
 Let B⊂E be the actual fusion subcategory corresponding to B_0. Its ring is PSU(3)_5. To make this identification independently checkable, the certificate compares the complete fusion matrix of Y_1 with Bonderson–Rowell–Wang, *On Realizing Modular Data*, §2.4, under the map from their basis (1,W,Y_1,Y_2,V,U_1,U_2) to our local neutral basis
 
-\[
+```math
 (0,4,5,6,1,3,2).
-\]
+```
 
 The seven vectors obtained from the unit by successive powers of that matrix are independent. Thus one matched generator fixes the entire rank-seven tensor, rather than merely its dimension profile. The checker also verifies that the neutral based automorphism group is exactly C2, generated by duality, and that its adjoint subcategory is all of B. In particular U(B)=1.
 

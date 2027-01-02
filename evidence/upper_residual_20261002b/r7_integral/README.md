@@ -33,14 +33,14 @@ identical mathematical content and passed with optimization enabled.
 
 Correction to the retained pre-failure summary: R7_2_213 has invertibles
 
-\(C_4\), whereas R7_2_70 and R7_4_358 have invertibles
+$C_4$, whereas R7_2_70 and R7_4_358 have invertibles
 
-\(V_4\). Its exclusion is simpler: the forced order-eight representation
+$V_4$. Its exclusion is simpler: the forced order-eight representation
 subcategory would have 
-\(V_4\) linear-character group. The complete source tensor establishes
+$V_4$ linear-character group. The complete source tensor establishes
 this distinction; no relabelling can turn 
-\(C_4\) into 
-\(V_4\).
+$C_4$ into
+$V_4$.
 
 The checker verifies algebraic premises and finite calculations. The written
 proofs and their primary citations supply the category theory; no automated
